@@ -8,6 +8,11 @@ export function afterControllerChange(s: Staleness): Staleness {
   return { controlled: true, stale: s.controlled || s.stale };
 }
 
+/** A hard reload loads a page uncontrolled under an active worker, which still counts as its controller. */
+export function withActiveWorker(s: Staleness, active: boolean): Staleness {
+  return active ? { ...s, controlled: true } : s;
+}
+
 /** A stale page reloads on a route change, except into a run. */
 export function reloadsOn(stale: boolean, path: string): boolean {
   return stale && !path.startsWith("/play/");
@@ -42,7 +47,11 @@ export function registerServiceWorker(
 
   window.addEventListener("load", () => {
     container
-      .register("/sw.js", { scope: "/" })
+      .getRegistration()
+      .then((existing) => {
+        staleness = withActiveWorker(staleness, existing?.active != null);
+        return container.register("/sw.js", { scope: "/" });
+      })
       .then((registration) => {
         document.addEventListener("visibilitychange", () => {
           if (document.visibilityState === "visible") {

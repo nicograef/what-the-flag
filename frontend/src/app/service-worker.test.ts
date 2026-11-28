@@ -3,6 +3,7 @@ import {
   afterControllerChange,
   reloadsOn,
   type Staleness,
+  withActiveWorker,
 } from "@/app/service-worker";
 
 it.each([
@@ -59,4 +60,12 @@ it.each([
   for (let i = 0; i < changes; i++) s = afterControllerChange(s);
   expect(s).toEqual({ controlled: true, stale });
   expect(reloadsOn(s.stale, path)).toBe(reload);
+});
+
+it("a hard reload under an active worker turns stale on the next controller change", () => {
+  const loaded = withActiveWorker({ controlled: false, stale: false }, true);
+  expect(afterControllerChange(loaded)).toEqual({
+    controlled: true,
+    stale: true,
+  });
 });
