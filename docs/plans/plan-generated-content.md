@@ -4,23 +4,23 @@
 
 ## Goal
 
-Facts, phrase sets and memory hooks come from two committed build-time layers, and only judged items reach the catalogue.
+Facts and phrase sets come from two committed build-time layers, and only judged items reach the catalogue.
 The importer derives facts and phrase sets from vendored data without a model.
-The draft tool drafts facts and hooks with Claude, as a free dry run by default and as a paid batch only after the owner approves it.
-A curator judges every item by id and hash. The importer emits the shipped items into `Country.Facts`, `Country.PhraseSets` and `Country.Hooks`.
+The draft tool drafts facts with Claude, as a free dry run by default and as a paid batch only after the owner approves it.
+A curator judges every item by id and hash. The importer emits the shipped items into `Country.Facts` and `Country.PhraseSets`.
 
 ## Architectural decisions
 
-- **No migration, no route, no wire change.** Shipped items live in the embedded artefact (D13). The consumer plans (did you know, memory hooks) add selection, API and UI.
-- **Boundary with the consumer plans.** This plan owns every importer, `country` schema, content-package and `data/` change, including the did-you-know item checks, phrase-set resolution and the hook id checks.
-  The consumer plans own the quiz-core selection, the presenter, the frontend, the copy and `stats.sql`. Both state this boundary under their own Architectural decisions.
+- **No migration, no route, no wire change.** Shipped items live in the embedded artefact (D13). The consumer plan, did you know, adds selection, API and UI.
+- **Boundary with the consumer plan.** This plan owns every importer, `country` schema, content-package and `data/` change, including the did-you-know item checks and phrase-set resolution.
+  plan-did-you-know owns the quiz-core selection, the presenter, the frontend and the copy. Both plans state this boundary under their own Architectural decisions.
 - **Files**, one writer each:
 
   | Path | Holds | Writer |
   | --- | --- | --- |
   | `data/generated/facts.derived.json`, `data/generated/phrase-sets.derived.json` | Derived items | The importer; `data/generated/` joins `ownedDirs` |
-  | `data/drafted/facts.drafted.json`, `data/drafted/memory-hooks.drafted.json` | Drafted items and the `calls` map | The draft tool; an absent file reads as empty |
-  | `data/facts.json`, `data/phrase-sets.json`, `data/memory-hooks.json` | `{"judgements": [...]}` sorted by id; `phrase-sets.json` also `wiktionaryCodes` | The curator and `make content-judge` |
+  | `data/drafted/facts.drafted.json` | Drafted items and the `calls` map | The draft tool; an absent file reads as empty |
+  | `data/facts.json`, `data/phrase-sets.json` | `{"judgements": [...]}` sorted by id; `phrase-sets.json` also `wiktionaryCodes` | The curator and `make content-judge` |
 
 - **Item JSON**: `{id, text {de, en}, source {name, url}, basis, hash}`; a phrase set has `language, lang, dir, words [{key, word, transliteration?}]` instead of `text`.
   A draft adds `refs`, `lead`, `model` and `contract`. Files are sorted by id and written with two-space `json.MarshalIndent` and a final newline.
@@ -38,32 +38,32 @@ A curator judges every item by id and hash. The importer emits the shipped items
   - A build or derive failure writes nothing. Gate problems write only `data/generated/`, then fail. `-check` never writes.
 - **`make content-judge` is an importer mode**, not a draft-tool mode: `importdata -judge=<status> -ids=<glob>`. Only the importer holds every item's fresh status.
   `-ids` matches with `path.Match`, so `fact.*.landlocked` works. The recipe reads `STATUS` and `IDS` as quoted shell variables, as `hide-run` reads `RUN`.
-- **`country` schema**: `Country` gains `Facts []Fact`, `PhraseSets []PhraseSet`, `Hooks []Hook`, always written as arrays.
-  - `Fact{ID, Text Names, Source Source}`, `PhraseSet{ID, Language, Lang, Dir, Words []Word, Source}`, `Hook{Attribute, Text Names}`, `Source{Name, URL}`.
+- **`country` schema**: `Country` gains `Facts []Fact` and `PhraseSets []PhraseSet`, always written as arrays.
+  - `Fact{ID, Text Names, Source Source}`, `PhraseSet{ID, Language, Lang, Dir, Words []Word, Source}`, `Source{Name, URL}`.
   - `Word{Key, Word, Transliteration}`; `Key` is one of `hello`, `thanks`, `bye`, `yes`, `no`.
   - `country.NewCatalogue(ds Dataset) *Catalogue` (new) lets the importer resolve against the dataset it just built; `Load()` uses it.
-- **Card-value labels** (card-value guard and hook guard): after normalising, every whole-word occurrence of the target's own de and en name is blanked before labels match.
+- **Card-value labels**: after normalising, every whole-word occurrence of the target's own de and en name is blanked before labels match.
   Names such as Dschibuti, São Tomé, Sierra Leone, South Africa, Guinea-Bissau and the two Kongos hold a capital, language, continent or neighbour label.
 - **Draft tool** `backend/cmd/contentdraft` (new), on `github.com/anthropics/anthropic-sdk-go/v2`:
-  - `make content-draft SCOPE='<codes and hook ids>'` is a dry run: it calls only the token-counting endpoint. `SPEND=1` runs the paid batch.
+  - `make content-draft SCOPE='<country codes>'` is a dry run: it calls only the token-counting endpoint. `SPEND=1` runs the paid batch.
   - `CONTENT_MODEL ?= claude-opus-5-5` in the Makefile; the owner confirms the model with each batch.
-  - Each call sends adaptive thinking (Opus 5.5 always thinks), effort `medium`, `max_tokens` 4,000 for a fact call and 2,000 for a hook call, and a JSON-schema `output_config.format`.
+  - Each call sends adaptive thinking (Opus 5.5 always thinks), effort `medium`, `max_tokens` 4,000 per call, and a JSON-schema `output_config.format`.
   - No server-side fallback: a refusal or a `max_tokens` stop is a failed call and stops the batch.
   - The model sits behind `model.go — model` (`countTokens`, `draft`). Tests fake it with recorded replies from `testdata/`.
-  - `contract.go — contractVersion(kind)`: the first 12 hex characters of SHA-256 over the kind's embedded prompt and its reply schema. A prompt edit redrafts only its own kind; there is no version constant to bump.
+  - `contract.go — contractVersion()`: the first 12 hex characters of SHA-256 over the embedded fact prompt and its reply schema. A prompt edit redrafts every call; there is no version constant to bump.
   - A draft's `basis` holds the values of its cited refs, plus its lead id and that lead's revision.
-- **Spend**: no criterion, lane or implementer runs `SPEND=1`. Each paid batch waits for the owner's approval of its dry run (AGENTS.md rule, phase 6).
+- **Spend**: no criterion, lane or implementer runs `SPEND=1`. Each paid batch waits for the owner's approval of its dry run (AGENTS.md rule, phase 5).
 - **Vendored inputs**:
   - `data/sources/wikidata/geography.rq` + `.csv` (phase 3): header `iso2,property,item,labelEn,labelDe,elevation`. Rows for P610, P1589 and P1622 on best-rank statements.
     Elevations are normalised to metres (`psn:P2044`). Labels fall back to `mul` as in `capitals.rq`.
-  - `heritage.rq` + `.csv` (phase 6): header `iso2,site,labelEn,labelDe,articleDe,articleEn,sitelinks`.
-  - `sitelinks.rq` + `.csv` (phase 6): header `iso2,item,articleDe,articleEn,flag,flagArticleDe,flagArticleEn`.
-  - `data/sources/wiktionary/` (phase 5): `manifest.csv` (`entry,title,revision,url`), one `<entry>.html` per entry holding the rendered translations section, `LICENSE` (CC BY-SA 4.0).
-  - `data/sources/wikipedia/` (phase 6): `manifest.csv` (`id,lang,title,revision,url`), `<lang>/<Qid>.txt` plain-text leads, `LICENSE` (CC BY-SA 4.0).
+  - `heritage.rq` + `.csv` (phase 5): header `iso2,site,labelEn,labelDe,articleDe,articleEn,sitelinks`.
+  - `sitelinks.rq` + `.csv` (phase 5): header `iso2,item,articleDe,articleEn`.
+  - `data/sources/wiktionary/` (phase 4): `manifest.csv` (`entry,title,revision,url`), one `<entry>.html` per entry holding the rendered translations section, `LICENSE` (CC BY-SA 4.0).
+  - `data/sources/wikipedia/` (phase 5): `manifest.csv` (`id,lang,title,revision,url`), `<lang>/<Qid>.txt` plain-text leads, `LICENSE` (CC BY-SA 4.0).
     A lead's id is `<lang>:<Qid>`. The fetch takes each lead and its revision id from one TextExtracts request at the current revision.
-  - CLDR (phase 5): `supplemental/likelySubtags.json` and `scriptMetadata.json` (cldr-core package root, inference from the cldr-json layout).
+  - CLDR (phase 4): `supplemental/likelySubtags.json` and `scriptMetadata.json` (cldr-core package root, inference from the cldr-json layout).
 - **Docs follow the phases**: `decisions.md` gains the next free D number. Glossary rows move to the main table as their thing ships, without the PRD column.
-  Credits gain Wiktionary in phase 5 and Wikipedia in phase 6, reaching copy.md's follow-up text.
+  Credits gain Wiktionary in phase 4 and Wikipedia in phase 5, reaching copy.md's follow-up text.
 - **Cuts beyond the PRD**:
   - The Wikidata-lexeme coverage probe goes. The did-you-know checks need a Latin transliteration for every non-Latin word, and lexemes carry no systematic transliteration (inference). Wiktionary is the input.
   - The leads' as-of re-pin goes. TextExtracts serves only the current revision (inference); the manifest records each revision id and the fetch date, as Wikidata records its fetch date.
@@ -94,8 +94,8 @@ A curator judges every item by id and hash. The importer emits the shipped items
 
 ## Open questions / Risks
 
-- **No shipped content until the owner judges.** Every phase ships an empty `facts`, `phraseSets` and `hooks` per country.
-  The did-you-know golden needs one accepted DE fact; the memory-hooks golden needs the written `hook.DE.flag`. Each is the owner's judgement after phase 2 and phase 4.
+- **Only judged content ships.** A country's `facts` and `phraseSets` stay empty until the owner judges an item of it.
+  The did-you-know goldens need one accepted DE fact, which `fact.DE.highest-point` is, and an accepted `phrases.hu` after phase 4.
 - **First paid batch.** Run a scope of about five countries first. 4,000 tokens may not hold thinking plus three drafts at effort `medium`. A truncated reply stops the batch and its finished calls stay recorded.
 - **Wiktionary layout.** The extractor picks each entry's table by its gloss, pinned per entry in code. A layout change upstream fails the derive stage loudly, never silently.
 - **Fetch load.** Wikidata rate-limits during outages (the script's 65 s retry). The leads come to about 1,700 pages in batches of 20 titles; the fetch runs once per phase that adds a source.
@@ -220,7 +220,7 @@ The curator reads `make data-review`, then accepts a whole kind with `make conte
 `make data` adds `highest-point`, `lowest-point` and `driving-side` facts from a vendored Wikidata geography query.
 
 - `data/sources/wikidata/geography.rq` (new) and its CSV of the header decision, CRLF as served. The `wikidata` source fetches it beside `capitals.csv`; run `scripts/fetch-data-sources.sh wikidata` once.
-- `content/geography.go — ReadGeography()` (new) reads the CSV strictly and checks its header. `content.Load()` calls it into `Files.Geography`, which phase 6's statements read too.
+- `content/geography.go — ReadGeography()` (new) reads the CSV strictly and checks its header. `content.Load()` calls it into `Files.Geography`, which phase 5's statements read too.
 - `deriveFacts()` reads `src.content.Geography` and gains the three kinds:
   - highest point when the point and its elevation are present;
   - lowest point only below 0;
@@ -238,41 +238,9 @@ The curator reads `make data-review`, then accepts a whole kind with `make conte
 - [x] `grep -q 'geography.rq' data/SOURCES.md && grep -q 'geography.rq' NOTICE`
 - [x] `make check && make POSTGRES_DB="$POSTGRES_DB" be-integration TEST_ARGS=-count=1`
 
-## Phase 4: Written memory hooks
+## Phase 4: Derived phrase sets from Wiktionary
 
-**Depends on**: 2, 3
-
-### Context
-
-- `backend/internal/content/files.go — Load()`, `item.go — ParseID()`, `resolve.go — Resolve()`, `guard.go — normalise(), CardValueGuard()`.
-- `backend/cmd/importdata/content.go — contentStage()`; `backend/internal/country/schema.go — Country`; `countries.json`.
-- `data/SOURCES.md`, `NOTICE`, `docs/UBIQUITOUS_LANGUAGE.md`.
-
-### What to build
-
-A curator writes `hook.DE.flag` into `data/memory-hooks.json`, and `make data` ships it into `Country.Hooks`.
-
-- `data/memory-hooks.json` (new) is `{"judgements": []}`; `Load()` reads it, and `data/drafted/memory-hooks.drafted.json` when present.
-- `ParseID()` reads `hook.<CC>.<attribute>`. The attribute list is `flag`, `capital`, `region`, `currency`, `language`, `calling_code`, `neighbour`.
-  `Resolve()` fails on a target outside the pool and on an attribute outside the list.
-- `guard.go — HookGuard()`: a hook names no pool country but its target, and its neighbours for `neighbour`. It names no capital, continent, currency or language label but the target's own values of its attribute.
-  Labels match as in the card-value guard, the own-name blanking step included.
-- `Country.Hooks` holds `{attribute, text}` of each shipped hook, sorted by attribute; the source stays out.
-- `TestHookGuard` rows: `names another country` fails; `neighbour hook names neighbour` passes; `region hook names another continent` fails; `own name holds a country name` (a GW hook naming Guinea-Bissau) passes.
-  `TestResolve` gains `hook target not in pool` and `hook attribute unknown`.
-- The glossary main table gains Hook guard. `SOURCES.md` and `NOTICE` list `memory-hooks.json`.
-
-### Acceptance criteria
-
-- [ ] `cd backend && go test ./internal/content -count=1 -run '^TestHookGuard$' -v | grep -cE -- '--- PASS: TestHookGuard/(names_another_country|neighbour_hook_names_neighbour|region_hook_names_another_continent|own_name_holds_a_country_name) ' | grep -qx 4`
-- [ ] `cd backend && go test ./internal/content -count=1 -run '^TestResolve$' -v | grep -cE -- '--- PASS: TestResolve/hook_(target_not_in_pool|attribute_unknown) ' | grep -qx 2`
-- [ ] `make data-check && jq -e '.countries | all(.[]; (.hooks | type) == "array")' backend/internal/country/dataset/countries.json && jq -e '(.judgements | type) == "array"' data/memory-hooks.json`
-- [ ] `grep -Eq '^\| Hook guard \| [^|]+ \| [^|]+ \|$' docs/UBIQUITOUS_LANGUAGE.md && grep -q 'data/memory-hooks.json' NOTICE && grep -q '^| .memory-hooks.json. |' data/SOURCES.md`
-- [ ] `make check && make POSTGRES_DB="$POSTGRES_DB" be-integration TEST_ARGS=-count=1`
-
-## Phase 5: Derived phrase sets from Wiktionary
-
-**Depends on**: 3, 4
+**Depends on**: 3
 
 ### Context
 
@@ -299,7 +267,8 @@ A curator writes `hook.DE.flag` into `data/memory-hooks.json`, and `make data` s
   - `lang` is the language code; `dir` comes from the script metadata of the mapped script, else the likely script.
   - The source is Wiktionary with the hello entry's URL; `basis` lists all five entries and revisions.
 - **Checks** in `content/phrases.go — CheckPhraseSet(), PhraseSetsFor()` (new), joined into `Resolve()`:
-  - `ParseID()` reads `phrases.<lang>` and `phrases.<lang>.<CC>`, the latter limited to pool country `<CC>`;
+  - `ParseID()` dispatches on the id's first segment: `fact.<CC>.<key>` as before, `phrases.<lang>` and `phrases.<lang>.<CC>`, the latter limited to pool country `<CC>`; any other kind fails;
+  - `Resolve()` fails on a judgement whose id's kind is not its curated file's kind, such as a `phrases.hu` entry in `data/facts.json`;
   - the did-you-know checks: language unknown; limited to a country where it is not official; de or en; under four words; a word key outside the five; `dir` not `ltr` or `rtl`; `lang` not the code or the code plus subtags; a non-Latin word without a transliteration, or a Latin word with one;
   - per official language, the set limited to the country, else the unlimited set, into `Country.PhraseSets` sorted by id;
   - one `warn:` line lists the official languages without a shipped set.
@@ -315,23 +284,24 @@ A curator writes `hook.DE.flag` into `data/memory-hooks.json`, and `make data` s
   - `TestExtractPhrases` over literal HTML rows: the first translation, a rendered transliteration, a missing transliteration, a mapped code, `wiktionary code maps to itself`, `wiktionary code without a table`.
   - `TestCheckPhraseSet`, one row per did-you-know check.
   - `TestPhraseSetsFor`: a limited set replaces the unlimited one only for its country.
-
-- **Judging phrase sets**: `make content-judge` routes each id to the curated file of its kind (`phrase.*` → `data/phrase-sets.json`) and keeps that file's other keys, such as `wiktionaryCodes`. `TestStamp` gains `phrase set judged into its own file`.
+  - `TestResolve` gains `id of another kind`.
+- **Judging phrase sets**: `make content-judge` routes each id to the curated file of its kind (`phrases.*` → `data/phrase-sets.json`) and keeps that file's other keys, such as `wiktionaryCodes`. `TestStamp` gains `phrase set judged into its own file`.
 
 ### Acceptance criteria
 
 - [ ] `cd backend && go test ./cmd/importdata -count=1 -run '^TestExtractPhrases$' -v | grep -cE -- '--- PASS: TestExtractPhrases/wiktionary_code_(maps_to_itself|without_a_table) ' | grep -qx 2`
 - [ ] `cd backend && go test ./internal/content -count=1 -run '^TestCheckPhraseSet$' -v | grep -q -- '--- PASS: TestCheckPhraseSet '`
 - [ ] `cd backend && go test ./internal/content -count=1 -run '^TestPhraseSetsFor$' -v | grep -q -- '--- PASS: TestPhraseSetsFor '`
+- [ ] `cd backend && go test ./internal/content -count=1 -run '^(TestResolve|TestStamp)$' -v | grep -cE -- '--- PASS: (TestResolve/id_of_another_kind|TestStamp/phrase_set_judged_into_its_own_file) ' | grep -qx 2`
 - [ ] `test -s data/sources/wiktionary/manifest.csv && test -s data/sources/wiktionary/LICENSE && jq -e '.supplemental.likelySubtags' data/sources/cldr/supplemental/likelySubtags.json >/dev/null && jq -e '.scriptMetadata' data/sources/cldr/scriptMetadata.json >/dev/null`
 - [ ] `make data-check && jq -e 'any(.items[]; .id == "phrases.hu")' data/generated/phrase-sets.derived.json && jq -e '.countries | all(.[]; (.phraseSets | type) == "array")' backend/internal/country/dataset/countries.json`
 - [ ] `grep -q 'Wikimedia Pageviews, Wiktionary; Flaggen' frontend/src/app/messages.ts && grep -q 'Wiktionary' NOTICE && grep -q '^| .phrase-sets.json. |' data/SOURCES.md && ! grep -qiE 'lexeme coverage query|coverage query over lexemes' docs/prds/prd-generated-content.md`
 - [ ] `! grep -q 'TestImporterRejects' docs/prds/prd-did-you-know.md && grep -q 'TestPhraseSetsFor' docs/prds/prd-did-you-know.md && grep -q 'This PRD specifies them' docs/prds/prd-did-you-know.md`
 - [ ] `make check && make POSTGRES_DB="$POSTGRES_DB" be-integration TEST_ARGS=-count=1`
 
-## Phase 6: Draft tool dry run for facts
+## Phase 5: Draft tool dry run for facts
 
-**Depends on**: 5
+**Depends on**: 4
 
 ### Context
 
@@ -347,20 +317,20 @@ A curator writes `hook.DE.flag` into `data/memory-hooks.json`, and `make data` s
 
 - **Fetch**:
   - `heritage.rq` and `sitelinks.rq` (new) join the `wikidata` source.
-  - A `wikipedia` source reads both CSVs and fetches the de and en leads of each country article, of its three heritage sites with the most sitelinks (ties by id), and of its flag article.
+  - A `wikipedia` source reads both CSVs and fetches the de and en leads of each country article, and of its three heritage sites with the most sitelinks (ties by id).
     The leads go to `data/sources/wikipedia/<lang>/<Qid>.txt` with the manifest and `LICENSE`. Run `scripts/fetch-data-sources.sh wikidata wikipedia` once.
 - **Content**: `statements.go — ReadHeritage(), ReadSitelinks(), Statements()` and `leads.go — ReadLeads()` (new); `Load()` reads them.
-  A statement ref is subject, property, value. A catalogue ref is target, attribute, value.
+  A statement ref is subject, property, value.
 - **Draft tool** `backend/cmd/contentdraft/` (new):
   - `main.go — main(), run()`: flags `-scope`, `-model`, `-spend`, and `-root ..`. The API key comes only from the environment.
   - `calls.go — planCalls()`: one call per country code in scope, at most 200 calls.
     - A call sends the country's statements, its de and en leads with their ids, and the anchors already covered: derived kinds (P610 and its point, P1589 and its point, P1622) and judged drafts.
-    - The inputs hash is SHA-256 over `contractVersion("fact")` and everything sent. A call whose hash equals its `calls` entry is skipped.
+    - The inputs hash is SHA-256 over `contractVersion()` and everything sent. A call whose hash equals its `calls` entry is skipped.
   - `contract.go — contractVersion(), factPrompt()` with `prompts/facts.md` (embedded): the PRD's prompt contract, quoting the knowledge and did-you-know editorial rules.
     The reply schema is `{drafts: [{anchor, text {de, en}, refs, lead}]}`; `lead` is an enum of the call's lead ids. `contractVersion()` follows the header decision.
-  - `model.go — model, anthropicModel`: `countTokens()` over `client.Messages.CountTokens`; `draft()` is wired in phase 7.
+  - `model.go — model, anthropicModel`: `countTokens()` over `client.Messages.CountTokens`; `draft()` is wired in phase 6.
   - The dry run prints one line per call and per skip, the input-token total, and calls × 4,000 as worst-case output, thinking included. It never calls `draft()`.
-- `Makefile`: `content-draft` (`## Dry-run a draft batch, or spend with SPEND=1 after the owner's approval (SCOPE=<codes and hook ids>)`) runs `-scope="$$SCOPE" -model="$$CONTENT_MODEL" -spend="$${SPEND:-0}"`, and joins `CLASS_developer`.
+- `Makefile`: `content-draft` (`## Dry-run a draft batch, or spend with SPEND=1 after the owner's approval (SCOPE=<country codes>)`) runs `-scope="$$SCOPE" -model="$$CONTENT_MODEL" -spend="$${SPEND:-0}"`, and joins `CLASS_developer`.
 - **Docs**:
   - AGENTS.md lists `make content-draft` and quotes the PRD's spend rule.
   - Credits gain Wikipedia before Wiktionary, matching copy.md's follow-up row. That row and the note "`credits` is a kept key. Its new text replaces …" leave copy.md; a Follow-ups section left empty goes with its heading.
@@ -373,7 +343,7 @@ A curator writes `hook.DE.flag` into `data/memory-hooks.json`, and `make data` s
 
 ### Acceptance criteria
 
-- [ ] `head -n1 data/sources/wikidata/heritage.csv | grep -q '^iso2,site,labelEn,labelDe,articleDe,articleEn,sitelinks' && head -n1 data/sources/wikidata/sitelinks.csv | grep -q '^iso2,item,articleDe,articleEn,flag,flagArticleDe,flagArticleEn'`
+- [ ] `head -n1 data/sources/wikidata/heritage.csv | grep -q '^iso2,site,labelEn,labelDe,articleDe,articleEn,sitelinks' && head -n1 data/sources/wikidata/sitelinks.csv | grep -qx 'iso2,item,articleDe,articleEn'`
 - [ ] `test -s data/sources/wikipedia/manifest.csv && test -s data/sources/wikipedia/LICENSE && test -s data/sources/wikipedia/de/Q912.txt && test -s data/sources/wikipedia/en/Q183.txt`
 - [ ] `cd backend && go test ./cmd/contentdraft -count=1 -run '^TestPlanCalls$' -v | grep -q -- '--- PASS: TestPlanCalls '`
 - [ ] `cd backend && go test ./cmd/contentdraft -count=1 -run '^TestDryRun$' -v | grep -q -- '--- PASS: TestDryRun '`
@@ -382,9 +352,9 @@ A curator writes `hook.DE.flag` into `data/memory-hooks.json`, and `make data` s
 - [ ] `! grep -q 'as-of date' docs/prds/prd-generated-content.md && ! grep -q 'copy.md#follow-ups' docs/prds/prd-generated-content.md && ! grep -q "copy.md's Follow-ups" docs/prds/prd-generated-content.md`
 - [ ] `make check && make POSTGRES_DB="$POSTGRES_DB" be-integration TEST_ARGS=-count=1`
 
-## Phase 7: Paid fact drafts
+## Phase 6: Paid fact drafts
 
-**Depends on**: 6
+**Depends on**: 5
 
 ### Context
 
@@ -429,39 +399,4 @@ With the owner's approval, `make content-draft SCOPE='ML' SPEND=1` drafts up to 
 - [ ] `cd backend && go test ./cmd/contentdraft -count=1 -run '^TestDraftBatch$' -v | grep -cE -- '--- PASS: TestDraftBatch/(unchanged_inputs_make_no_call|judged_draft_kept|guard_failure_not_written|failed_call_stops_batch|bad_anchor_dropped) ' | grep -qx 5`
 - [ ] `cd backend && go test ./internal/content -count=1 -run '^(TestResolve|TestStamp)$' -v | grep -cE -- '--- PASS: (TestResolve/accepted_unverified_draft|TestStamp/refuses_unverified) ' | grep -qx 2`
 - [ ] `grep -Eq '^\| Paid batch \| [^|]+ \| [^|]+ \|$' docs/UBIQUITOUS_LANGUAGE.md && grep -Eq '^\| Copy guard \| [^|]+ \| [^|]+ \|$' docs/UBIQUITOUS_LANGUAGE.md`
-- [ ] `make check && make POSTGRES_DB="$POSTGRES_DB" be-integration TEST_ARGS=-count=1`
-
-## Phase 8: Drafted memory hooks
-
-**Depends on**: 7
-
-### Context
-
-- `backend/cmd/contentdraft/calls.go — planCalls()`, `batch.go — runBatch()`, `contract.go — contractVersion()`; new `prompts/hooks.md`, `testdata/` hook reply.
-- `backend/internal/content/factcheck.go — FactCheck()`, `files.go — Load()`, `resolve.go — Resolve()`, `guard.go — HookGuard(), CopyGuard()`.
-
-### What to build
-
-`make content-draft SCOPE='hook.ML.flag'` dry-runs one hook call at 2,000 worst-case tokens. With approval, `SPEND=1` drafts the hook into `data/drafted/memory-hooks.drafted.json` for judgement.
-
-- `planCalls()` accepts hook ids from the worklist beside country codes. A hook id with any judgement is not requested.
-  A hook call sends the target's catalogue values for the attribute and, for `flag`, the de and en leads of the flag article. Its inputs hash uses `contractVersion("hook")`, so adding the hook prompt redrafts no fact call.
-- `prompts/hooks.md` and `hookPrompt()` hold the hook contract and the memory-hooks PRD's rules.
-  The reply schema is `{text {de, en}, refs, lead}`; `lead` is an enum of the call's lead ids and absent when none was sent.
-- `FactCheck()` on hooks: refs are catalogue refs of the target and attribute matching the current catalogue; each number equals a catalogue value. A `flag` hook's one ref is (target, flag, target).
-- `runBatch()` sets the source to the flag lead's URL, else the target's Wikidata page from `sitelinks.csv`, and `basis` to its cited refs' catalogue values plus the lead id and revision.
-  It drops a reply whose `lead` is not among the call's lead ids, runs the copy guard and the fact check, and records the call under the hook id.
-- `Resolve()` reads the drafted hooks; the hook guard and the copy guard run over every shipped hook.
-- **Tests**:
-  - `TestFactCheck` gains `hook number not a catalogue value`.
-  - `TestPlanCalls` gains `judged hook not requested`.
-  - `TestDraftBatch` gains `hook draft recorded` over a recorded hook reply.
-
-- **Judging drafted hooks**: `make content-judge` routes `hook.*` ids to `data/memory-hooks.json`, keeping its written items. `TestStamp` gains `hook judged into its own file`.
-
-### Acceptance criteria
-
-- [ ] `cd backend && go test ./internal/content -count=1 -run '^TestFactCheck$' -v | grep -q -- '--- PASS: TestFactCheck/hook_number_not_a_catalogue_value '`
-- [ ] `cd backend && go test ./cmd/contentdraft -count=1 -run '^TestPlanCalls$' -v | grep -q -- '--- PASS: TestPlanCalls/judged_hook_not_requested '`
-- [ ] `cd backend && go test ./cmd/contentdraft -count=1 -run '^TestDraftBatch$' -v | grep -q -- '--- PASS: TestDraftBatch/hook_draft_recorded '`
 - [ ] `make check && make POSTGRES_DB="$POSTGRES_DB" be-integration TEST_ARGS=-count=1`

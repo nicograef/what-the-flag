@@ -5,8 +5,7 @@ Plans and their slugs:
 - [plan-story-share-image.md](plan-story-share-image.md): `story-share-image`;
 - [plan-installable-app.md](plan-installable-app.md): `installable-app`;
 - [plan-generated-content.md](plan-generated-content.md): `generated-content`;
-- [plan-did-you-know.md](plan-did-you-know.md): `did-you-know`;
-- [plan-memory-hooks.md](plan-memory-hooks.md): `memory-hooks`.
+- [plan-did-you-know.md](plan-did-you-know.md): `did-you-know`.
 
 The lead is the orchestrating session. A lane is one plan phase. It lives in `../what-the-flag-wt/w<wave>/<lane>/repo` on branch `lane/<lane>`.
 
@@ -21,13 +20,11 @@ At most 2 lanes run at once, because the host has 2 vCPUs. Lanes within a wave s
 | 3 | gc1 (generated-content 1) | D19 |
 | 4 | story1 (story-share-image 1), gc2 | |
 | 5 | inst1 (installable-app 1), gc3 | |
-| 6 | gc4 | |
-| 7 | inst2, gc5 | D20 |
-| 8 | inst3, gc6 | |
-| 9 | gc7 | No paid batch inside a criterion |
-| 10 | dyk1 (did-you-know 1), gc8 | Owner gate: an accepted DE fact |
-| 11 | mh2 | Owner gate: a written `hook.DE.flag` |
-| 12 | dyk2 | Owner gate: an accepted `phrases.hu` |
+| 6 | gc4 (phrase sets), inst2 | D20 |
+| 7 | inst3, gc5 (draft dry run) | |
+| 8 | gc6 (paid fact drafts) | No paid batch inside a criterion |
+| 9 | dyk1 (did-you-know 1) | Owner gate met: `fact.DE.highest-point` is accepted |
+| 10 | dyk2 | Owner gate: an accepted `phrases.hu` |
 
 - The glossary, `docs/redesign/*`, `prd-redesign.md` and `game-rules.md` change in many phases. Waves keep those phases in sequence.
 - Every lane starts from the main tip at its wave's dispatch.
@@ -56,8 +53,7 @@ Every make call passes `POSTGRES_DB=wtf_<lane>` on the command line, because mak
 ## Owner gates
 
 Curated judgements are the owner's:
-- dyk1 needs an accepted DE fact;
-- mh2 needs a written `hook.DE.flag`;
+- dyk1 needs an accepted DE fact: `fact.DE.highest-point` is accepted;
 - dyk2 needs an accepted `phrases.hu`.
 
 The lead asks for each one when its wave comes up.
@@ -79,13 +75,10 @@ The lead asks for each one when its wave comes up.
 | generated-content 2 | gc2 | landed | 00ecf8a |
 | installable-app 1 | inst1 | landed | 53b238c |
 | generated-content 3 | gc3 | landed | 2622261 |
-| generated-content 4 | gc4 | running | |
-| installable-app 2 | inst2 | waiting | wave 6 lands |
+| generated-content 4 | gc4 | waiting | |
+| installable-app 2 | inst2 | waiting | |
+| installable-app 3 | inst3 | waiting | wave 6 lands |
 | generated-content 5 | gc5 | waiting | wave 6 lands |
-| installable-app 3 | inst3 | waiting | wave 7 lands |
 | generated-content 6 | gc6 | waiting | wave 7 lands |
-| generated-content 7 | gc7 | waiting | wave 8 lands |
-| did-you-know 1 | dyk1 | waiting | wave 9 lands; owner gate |
-| generated-content 8 | gc8 | waiting | wave 9 lands |
-| memory-hooks 2 | mh2 | waiting | wave 10 lands; owner gate |
-| did-you-know 2 | dyk2 | waiting | wave 11 lands; owner gate |
+| did-you-know 1 | dyk1 | waiting | wave 8 lands |
+| did-you-know 2 | dyk2 | waiting | wave 9 lands; owner gate |

@@ -1,7 +1,7 @@
 # Plan: Did you know? (facts and phrases)
 
 > Source PRD: docs/prds/prd-did-you-know.md. Written against the code as it stands after [plan-simple-sharing.md](plan-simple-sharing.md) lands: no quiz board, no challenge, no `lastQuizId`, result rows 1–7, questions in `run_questions`.
-> Content comes from [plan-generated-content.md](plan-generated-content.md): phase 1 here needs its phase 2 (`Country.Facts`, `make content-judge`) plus one accepted DE fact; phase 2 here needs its phase 5 (`Country.PhraseSets`) plus an accepted `phrases.hu`.
+> Content comes from [plan-generated-content.md](plan-generated-content.md): phase 1 here needs its phase 2 (`Country.Facts`, `make content-judge`) plus one accepted DE fact; phase 2 here needs its phase 4 (`Country.PhraseSets`) plus an accepted `phrases.hu`.
 
 ## Goal
 
@@ -36,7 +36,7 @@ The run id picks the card, so a reload shows the same one. A completed run, or a
   - The draw hashes the run id directly instead of seeding a `math/rand` source.
   - `run-phrases` uses one fixed target and retries the run, instead of choosing a target per run, which would change the golden.
   - The PRD's importer tests are plan-generated-content's `TestCheckPhraseSet` and `TestPhraseSetsFor`; this plan adds none.
-  - Phase 2 rewrites the PRD's `run-phrases` Contract bullet to match; plan-generated-content phase 5 rewrites its Boundaries row and Importer tests.
+  - Phase 2 rewrites the PRD's `run-phrases` Contract bullet to match; plan-generated-content phase 4 rewrites its Boundaries row and Importer tests.
 
 ## Inventory
 
@@ -57,10 +57,8 @@ The run id picks the card, so a reload shows the same one. A completed run, or a
 
 - **Owner prerequisites (curator acts, not criteria).** Only judged items ship, so the implementer never judges or writes content.
   - Before phase 1, after plan-generated-content phase 2: one shipped DE fact, such as `make content-judge STATUS=accepted IDS='fact.DE.currency-shared'` after reading `make data-review`.
-  - Before phase 2, after plan-generated-content phase 5: an accepted `phrases.hu`.
+  - Before phase 2, after plan-generated-content phase 4: an accepted `phrases.hu`.
   - Each phase's first step probes its prerequisite and stops the run before any code when it fails.
-- **Shared files with plan-memory-hooks.** Both edit `present.go`, `quiz_integration_test.go`, `run-timeout.json`, `api.ts`, `fake-run.ts`, `play.test.tsx`, and `game-rules.md`, `UBIQUITOUS_LANGUAGE.md`, `prd-redesign.md`, `screens.md`, `design-system.md`, `copy.md`.
-  Run the two plans one after the other, never as parallel lanes.
 - **Rendering.** `node docs/redesign/tools/render.cjs` needs Playwright with Chromium (`NODE_PATH` at a scratch install) and network access to Google Fonts.
   It re-renders every screen; only the PNGs phase 1 names are kept.
 
