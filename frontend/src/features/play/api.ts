@@ -31,6 +31,7 @@ export const questionTypes = [
   "calling_code_not_neighbour",
   "currency_name",
   "currency_not_name",
+  "name_not_language",
 ] as const;
 
 export type QuestionType = (typeof questionTypes)[number];

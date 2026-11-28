@@ -23,6 +23,7 @@
   "flag_language",
   "capital_language",
   "calling_code_capital",
+  "name_not_language",
   "regional_language_name",
   "capital_not_neighbour",
   "calling_code_neighbour",

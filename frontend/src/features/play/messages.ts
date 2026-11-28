@@ -15,6 +15,7 @@ export interface SentenceVars {
   region: string;
   neighbours: string;
   currencies: string;
+  languages: string;
 }
 
 export const messages = defineMessages<{
@@ -210,6 +211,7 @@ export const messages = defineMessages<{
         "Welches Land grenzt NICHT an das Land mit dieser Landesvorwahl?",
       currency_name: "In welchem Land zahlt man mit dieser Währung?",
       currency_not_name: "In welchem Land zahlt man NICHT mit dieser Währung?",
+      name_not_language: "Welche Sprache ist NICHT Amtssprache dieses Landes?",
     },
     notPill: "NICHT",
     flag: "Flagge",
@@ -394,6 +396,10 @@ export const messages = defineMessages<{
         pick: (v) => `${v.chosen} – Währung: ${v.prompt}.`,
         target: (v) => `${v.target} – Währung: ${v.currencies}.`,
       },
+      name_not_language: {
+        pick: null,
+        target: (v) => `${v.target} – Amtssprachen: ${v.languages}.`,
+      },
     },
     headCompleted: "Du hast die Welt durchgespielt",
     headFirst: "Dein erster Rekord!",
@@ -504,6 +510,8 @@ export const messages = defineMessages<{
       currency_name: "In which country do people pay with this currency?",
       currency_not_name:
         "In which country do people NOT pay with this currency?",
+      name_not_language:
+        "Which language is NOT an official language of this country?",
     },
     notPill: "NOT",
     flag: "Flag",
@@ -687,6 +695,10 @@ export const messages = defineMessages<{
       currency_not_name: {
         pick: (v) => `${v.chosen} – currency: ${v.prompt}.`,
         target: (v) => `${v.target} – currency: ${v.currencies}.`,
+      },
+      name_not_language: {
+        pick: null,
+        target: (v) => `${v.target} – official languages: ${v.languages}.`,
       },
     },
     headCompleted: "You've played the whole world",
