@@ -394,6 +394,8 @@ Card-value guard, over every shipped fact:
 - The text names none of the target's learning-card values: capital, continent, official languages, currencies, calling code, neighbours.
 - It matches the de and en catalogue labels as normalised whole words, and allows a trailing German "s".
   So "Afrikas" matches "Afrika", and "Europa" does not match "Euro".
+- Whole-word occurrences of the target's own de and en names are blanked first, so "Dschibuti – …" does not hit the capital Dschibuti.
+- The calling code matches with its "+", as the card shows it, so "1.000" does not hit +1.
 
 Hook guard, over every shipped hook, edited and written ones included:
 
@@ -493,8 +495,8 @@ The catalogue carries shipped items only. Status, basis and hash never reach it.
   - `currency-shared` counts a multi-currency holder of the currency.
 - Wiktionary extraction, a table test over literal HTML rows: the first translation, its rendered transliteration, a missing transliteration, a mapped code.
 - Importer:
-  - each Gate rule joins the table of `TestImporterRejects`;
-  - a Judge failure still writes the derived files; `-check` writes nothing;
+  - each Gate rule is a row of `TestResolve`;
+  - `TestJudgeFailureWritesOnlyDerived`: a Judge failure still writes the derived files; `-check` writes nothing;
   - `make data-check` diffs the derived files and the artefact.
 - Draft tool, with the model faked at the client boundary, as it is external and paid:
   - a dry run makes no draft call;
@@ -525,7 +527,7 @@ The catalogue carries shipped items only. Status, basis and hash never reach it.
 
 | Document | Change |
 | --- | --- |
-| `docs/decisions.md` | The next free D number: content comes from two committed build-time layers, derived and drafted. A curator judges each item by id and hash, and the judgement wins. Nothing is generated at runtime |
+| `docs/decisions.md` | D19: content comes from two committed build-time layers, derived and drafted. A curator judges each item by id and hash, and the judgement wins. Nothing is generated at runtime |
 | `docs/UBIQUITOUS_LANGUAGE.md` | The pipeline's follow-up rows move into the main table |
 | `AGENTS.md` | The `content-draft` and `content-judge` targets; the spend rule quoted above; the data row names generated content |
 | `data/SOURCES.md` | Rows for the leads, the Wiktionary entries and the new Wikidata queries; CLDR names likely subtags and script metadata; mledoze names `landlocked` and `area`; the three curated files; the generated folder |
