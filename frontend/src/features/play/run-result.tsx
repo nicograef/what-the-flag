@@ -19,7 +19,7 @@ import {
   type ResultAction,
 } from "@/features/play/result-head";
 import { ShareSheet } from "@/features/play/share-sheet";
-import { buildShareText } from "@/features/play/share-text";
+import { buildShareText, shareUrl } from "@/features/play/share-text";
 import { useApiClient } from "@/lib/api";
 import { useLocale } from "@/lib/i18n/locale";
 import { useMessages } from "@/lib/i18n/messages";
@@ -305,6 +305,11 @@ export function RunResult({
           score,
           shareId: result.shareId,
         })}
+        story={{
+          name: run.name,
+          score,
+          link: shareUrl(result.shareId).replace(/^https?:\/\//, ""),
+        }}
         onClose={() => setOpener(null)}
       />
     </section>

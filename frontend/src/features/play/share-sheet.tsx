@@ -3,23 +3,27 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet } from "@/components/ui/sheet";
 import { messages } from "@/features/play/messages";
+import type { StoryRun } from "@/features/play/story-image";
+import { StoryRow } from "@/features/play/story-row";
 import { useMessages } from "@/lib/i18n/messages";
 
 const copiedMs = 2000;
 
 /**
  * Shows what friends receive, then hands the text to the system share sheet where the browser
- * has one, or copies it.
+ * has one, or copies it. Below, the story row offers the run as a story image.
  */
 export function ShareSheet({
   opener,
   text,
+  story,
   onClose,
 }: {
   /** The share button that opened the sheet; null while it is closed. */
   opener: HTMLElement | null;
   /** The whole message, link included. */
   text: string;
+  story: StoryRun;
   onClose: () => void;
 }): ReactNode {
   const t = useMessages(messages);
@@ -89,6 +93,7 @@ export function ShareSheet({
       >
         {copied ? t.copied : ""}
       </p>
+      <StoryRow run={story} />
     </Sheet>
   );
 }
