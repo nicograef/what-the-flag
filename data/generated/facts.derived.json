@@ -35,6 +35,22 @@
       "hash": "b2f600938138"
     },
     {
+      "id": "fact.AD.highest-point",
+      "text": {
+        "de": "Andorra – höchster Punkt: Comapedrosa, 2.942 m.",
+        "en": "Andorra – highest point: Coma Pedrosa, 2,942 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q62467"
+      },
+      "basis": {
+        "elevation": "2942.0",
+        "point": "Q62467"
+      },
+      "hash": "707bceaa220d"
+    },
+    {
       "id": "fact.AD.landlocked",
       "text": {
         "de": "Andorra – Binnenstaat: kein Zugang zum offenen Meer.",
@@ -65,6 +81,38 @@
         "ratio": "4.2717"
       },
       "hash": "0f4a69d8f3ab"
+    },
+    {
+      "id": "fact.AE.highest-point",
+      "text": {
+        "de": "Vereinigte Arabische Emirate – höchster Punkt: Dschabal Jais, 1.911 m.",
+        "en": "United Arab Emirates – highest point: Jebel Jais, 1,911 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q3492099"
+      },
+      "basis": {
+        "elevation": "1911.0",
+        "point": "Q3492099"
+      },
+      "hash": "a6caf3a75ff3"
+    },
+    {
+      "id": "fact.AF.highest-point",
+      "text": {
+        "de": "Afghanistan – höchster Punkt: Noshak, 7.492 m.",
+        "en": "Afghanistan – highest point: Noshaq, 7,492 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q271700"
+      },
+      "basis": {
+        "elevation": "7492.0",
+        "point": "Q271700"
+      },
+      "hash": "8ca116fea4dc"
     },
     {
       "id": "fact.AF.landlocked",
@@ -133,6 +181,37 @@
       "hash": "2c2acb5fb5db"
     },
     {
+      "id": "fact.AG.driving-side",
+      "text": {
+        "de": "Antigua und Barbuda – Straßenverkehr: Hier fährt man links.",
+        "en": "Antigua and Barbuda – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q781"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "cd0d64ec2cad"
+    },
+    {
+      "id": "fact.AG.highest-point",
+      "text": {
+        "de": "Antigua und Barbuda – höchster Punkt: Mount Obama, 402 m.",
+        "en": "Antigua and Barbuda – highest point: Mount Obama, 402 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1718336"
+      },
+      "basis": {
+        "elevation": "402.0",
+        "point": "Q1718336"
+      },
+      "hash": "32091ee411a5"
+    },
+    {
       "id": "fact.AL.area-vs-germany",
       "text": {
         "de": "Albanien – Fläche: Deutschland ist etwa 12-mal so groß.",
@@ -150,6 +229,22 @@
       "hash": "48b9eec9cefc"
     },
     {
+      "id": "fact.AL.highest-point",
+      "text": {
+        "de": "Albanien – höchster Punkt: Korab, 2.764 m.",
+        "en": "Albania – highest point: Korab, 2,764 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q912579"
+      },
+      "basis": {
+        "elevation": "2764.0",
+        "point": "Q912579"
+      },
+      "hash": "f0352f3f35f5"
+    },
+    {
       "id": "fact.AM.area-vs-germany",
       "text": {
         "de": "Armenien – Fläche: Deutschland ist etwa 12-mal so groß.",
@@ -165,6 +260,22 @@
         "ratio": "12.0067"
       },
       "hash": "bc77a463842f"
+    },
+    {
+      "id": "fact.AM.highest-point",
+      "text": {
+        "de": "Armenien – höchster Punkt: Aragaz, 4.090 m.",
+        "en": "Armenia – highest point: Mount Aragats, 4,090 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q203568"
+      },
+      "basis": {
+        "elevation": "4090.0",
+        "point": "Q203568"
+      },
+      "hash": "3fe72ae7f2a5"
     },
     {
       "id": "fact.AM.landlocked",
@@ -199,6 +310,22 @@
       "hash": "70e0749c4547"
     },
     {
+      "id": "fact.AO.highest-point",
+      "text": {
+        "de": "Angola – höchster Punkt: Môco, 2.619 m.",
+        "en": "Angola – highest point: Mount Moco, 2,619 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1348116"
+      },
+      "basis": {
+        "elevation": "2619.0",
+        "point": "Q1348116"
+      },
+      "hash": "fbb64338b18a"
+    },
+    {
       "id": "fact.AR.area-vs-germany",
       "text": {
         "de": "Argentinien – Fläche: etwa 7,8-mal so groß wie Deutschland.",
@@ -216,6 +343,39 @@
       "hash": "df14cebb154e"
     },
     {
+      "id": "fact.AR.highest-point",
+      "text": {
+        "de": "Argentinien – höchster Punkt: Aconcagua, 6.962 m.",
+        "en": "Argentina – highest point: Aconcagua, 6,962 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q39739"
+      },
+      "basis": {
+        "elevation": "6962.0",
+        "point": "Q39739"
+      },
+      "hash": "732efdd5b84d"
+    },
+    {
+      "id": "fact.AR.lowest-point",
+      "text": {
+        "de": "Argentinien – tiefster Punkt: Laguna del Carbón, 105 m unter dem Meeresspiegel.",
+        "en": "Argentina – lowest point: Laguna del Carbón, 105 m below sea level."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1780252"
+      },
+      "basis": {
+        "belowSeaLevel": "105",
+        "elevation": "-105.0",
+        "point": "Q1780252"
+      },
+      "hash": "13d192dd7a6e"
+    },
+    {
       "id": "fact.AT.currency-shared",
       "text": {
         "de": "Österreich – Währung: wird auch in 26 weiteren Ländern verwendet.",
@@ -231,6 +391,22 @@
         "currency": "EUR"
       },
       "hash": "ca2c7f2eca59"
+    },
+    {
+      "id": "fact.AT.highest-point",
+      "text": {
+        "de": "Österreich – höchster Punkt: Großglockner, 3.798 m.",
+        "en": "Austria – highest point: Grossglockner, 3,798 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q3388"
+      },
+      "basis": {
+        "elevation": "3798.0",
+        "point": "Q3388"
+      },
+      "hash": "27eb47ce7774"
     },
     {
       "id": "fact.AT.landlocked",
@@ -282,6 +458,54 @@
       "hash": "db566fe1cea0"
     },
     {
+      "id": "fact.AU.driving-side",
+      "text": {
+        "de": "Australien – Straßenverkehr: Hier fährt man links.",
+        "en": "Australia – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q408"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "3756c4748f76"
+    },
+    {
+      "id": "fact.AU.highest-point",
+      "text": {
+        "de": "Australien – höchster Punkt: Mawson Peak, 2.745 m.",
+        "en": "Australia – highest point: Mawson Peak, 2,745 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q2114101"
+      },
+      "basis": {
+        "elevation": "2745.0",
+        "point": "Q2114101"
+      },
+      "hash": "f8697b844586"
+    },
+    {
+      "id": "fact.AU.lowest-point",
+      "text": {
+        "de": "Australien – tiefster Punkt: Kati Thanda–Lake Eyre, 15 m unter dem Meeresspiegel.",
+        "en": "Australia – lowest point: Kati Thanda–Lake Eyre, 15 m below sea level."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q179970"
+      },
+      "basis": {
+        "belowSeaLevel": "15",
+        "elevation": "-15.0",
+        "point": "Q179970"
+      },
+      "hash": "38b5a471e356"
+    },
+    {
       "id": "fact.AZ.area-vs-germany",
       "text": {
         "de": "Aserbaidschan – Fläche: Deutschland ist etwa 4,1-mal so groß.",
@@ -314,6 +538,23 @@
       "hash": "7c6eea29228b"
     },
     {
+      "id": "fact.AZ.lowest-point",
+      "text": {
+        "de": "Aserbaidschan – tiefster Punkt: Kaspisches Meer, 28 m unter dem Meeresspiegel.",
+        "en": "Azerbaijan – lowest point: Caspian Sea, 28 m below sea level."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q5484"
+      },
+      "basis": {
+        "belowSeaLevel": "28",
+        "elevation": "-28.0",
+        "point": "Q5484"
+      },
+      "hash": "6cbca8d58591"
+    },
+    {
       "id": "fact.BA.area-vs-germany",
       "text": {
         "de": "Bosnien und Herzegowina – Fläche: Deutschland ist etwa 7-mal so groß.",
@@ -329,6 +570,22 @@
         "ratio": "6.9737"
       },
       "hash": "112315c0eb22"
+    },
+    {
+      "id": "fact.BA.highest-point",
+      "text": {
+        "de": "Bosnien und Herzegowina – höchster Punkt: Maglić, 2.386 m.",
+        "en": "Bosnia and Herzegovina – highest point: Maglić, 2,386 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q837723"
+      },
+      "basis": {
+        "elevation": "2386.0",
+        "point": "Q837723"
+      },
+      "hash": "af94cc4b039f"
     },
     {
       "id": "fact.BB.area-vs-germany",
@@ -365,6 +622,37 @@
       "hash": "ae3e433bca3a"
     },
     {
+      "id": "fact.BB.driving-side",
+      "text": {
+        "de": "Barbados – Straßenverkehr: Hier fährt man links.",
+        "en": "Barbados – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q244"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "0b65f5412e93"
+    },
+    {
+      "id": "fact.BB.highest-point",
+      "text": {
+        "de": "Barbados – höchster Punkt: Mount Hillaby, 340 m.",
+        "en": "Barbados – highest point: Mount Hillaby, 340 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1854502"
+      },
+      "basis": {
+        "elevation": "340.0",
+        "point": "Q1854502"
+      },
+      "hash": "78b9c93d18b2"
+    },
+    {
       "id": "fact.BD.area-vs-germany",
       "text": {
         "de": "Bangladesch – Fläche: Deutschland ist etwa 2,4-mal so groß.",
@@ -380,6 +668,37 @@
         "ratio": "2.4200"
       },
       "hash": "969dd449722a"
+    },
+    {
+      "id": "fact.BD.driving-side",
+      "text": {
+        "de": "Bangladesch – Straßenverkehr: Hier fährt man links.",
+        "en": "Bangladesh – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q902"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "9669d6f73d9e"
+    },
+    {
+      "id": "fact.BD.highest-point",
+      "text": {
+        "de": "Bangladesch – höchster Punkt: Mowdok Mual, 1.054 m.",
+        "en": "Bangladesh – highest point: Mowdok tiang, 1,054 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q2696459"
+      },
+      "basis": {
+        "elevation": "1054.0",
+        "point": "Q2696459"
+      },
+      "hash": "67ba30348c50"
     },
     {
       "id": "fact.BE.currency-shared",
@@ -399,6 +718,22 @@
       "hash": "8d9dd5082db5"
     },
     {
+      "id": "fact.BE.highest-point",
+      "text": {
+        "de": "Belgien – höchster Punkt: Botrange, 694 m.",
+        "en": "Belgium – highest point: Signal de Botrange, 694 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q322824"
+      },
+      "basis": {
+        "elevation": "694.24",
+        "point": "Q322824"
+      },
+      "hash": "e782b33e7e62"
+    },
+    {
       "id": "fact.BF.currency-shared",
       "text": {
         "de": "Burkina Faso – Währung: wird auch in 7 weiteren Ländern verwendet.",
@@ -414,6 +749,22 @@
         "currency": "XOF"
       },
       "hash": "c1135fcdbc74"
+    },
+    {
+      "id": "fact.BF.highest-point",
+      "text": {
+        "de": "Burkina Faso – höchster Punkt: Tena Kourou, 749 m.",
+        "en": "Burkina Faso – highest point: Mount Tenakourou, 749 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q116675"
+      },
+      "basis": {
+        "elevation": "749.0",
+        "point": "Q116675"
+      },
+      "hash": "7831da5364bf"
     },
     {
       "id": "fact.BF.landlocked",
@@ -465,6 +816,22 @@
       "hash": "5b569d141f22"
     },
     {
+      "id": "fact.BG.highest-point",
+      "text": {
+        "de": "Bulgarien – höchster Punkt: Musala, 2.925 m.",
+        "en": "Bulgaria – highest point: Musala, 2,925 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q209341"
+      },
+      "basis": {
+        "elevation": "2925.4",
+        "point": "Q209341"
+      },
+      "hash": "ef4ecd9ed64a"
+    },
+    {
       "id": "fact.BH.area-vs-germany",
       "text": {
         "de": "Bahrain – Fläche: Deutschland ist etwa 470-mal so groß.",
@@ -482,6 +849,22 @@
       "hash": "cca23912d8b4"
     },
     {
+      "id": "fact.BH.highest-point",
+      "text": {
+        "de": "Bahrain – höchster Punkt: Dschabal ad-Duchan, 134 m.",
+        "en": "Bahrain – highest point: Mountain of Smoke, 134 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1032812"
+      },
+      "basis": {
+        "elevation": "134.0",
+        "point": "Q1032812"
+      },
+      "hash": "82b4be891d2a"
+    },
+    {
       "id": "fact.BI.area-vs-germany",
       "text": {
         "de": "Burundi – Fläche: Deutschland ist etwa 13-mal so groß.",
@@ -497,6 +880,22 @@
         "ratio": "12.8301"
       },
       "hash": "430cc45d5cdb"
+    },
+    {
+      "id": "fact.BI.highest-point",
+      "text": {
+        "de": "Burundi – höchster Punkt: Mont Heha, 2.684 m.",
+        "en": "Burundi – highest point: Mount Heha, 2,684 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1649074"
+      },
+      "basis": {
+        "elevation": "2684.0",
+        "point": "Q1649074"
+      },
+      "hash": "da4e7ff0d349"
     },
     {
       "id": "fact.BI.landlocked",
@@ -548,6 +947,22 @@
       "hash": "13f41a5bea57"
     },
     {
+      "id": "fact.BJ.highest-point",
+      "text": {
+        "de": "Benin – höchster Punkt: Mont Sokbaro, 658 m.",
+        "en": "Benin – highest point: Mont Sokbaro, 658 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q923330"
+      },
+      "basis": {
+        "elevation": "658.0",
+        "point": "Q923330"
+      },
+      "hash": "fbae54467c91"
+    },
+    {
       "id": "fact.BN.area-vs-germany",
       "text": {
         "de": "Brunei Darussalam – Fläche: Deutschland ist etwa 62-mal so groß.",
@@ -565,6 +980,37 @@
       "hash": "bf6ee4719cd2"
     },
     {
+      "id": "fact.BN.driving-side",
+      "text": {
+        "de": "Brunei Darussalam – Straßenverkehr: Hier fährt man links.",
+        "en": "Brunei – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q921"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "7bdec5aad54a"
+    },
+    {
+      "id": "fact.BN.highest-point",
+      "text": {
+        "de": "Brunei Darussalam – höchster Punkt: Bukit Pagon, 1.850 m.",
+        "en": "Brunei – highest point: Bukit Pagon, 1,850 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1003282"
+      },
+      "basis": {
+        "elevation": "1850.0",
+        "point": "Q1003282"
+      },
+      "hash": "d078566255f6"
+    },
+    {
       "id": "fact.BO.area-vs-germany",
       "text": {
         "de": "Bolivien – Fläche: etwa 3,1-mal so groß wie Deutschland.",
@@ -580,6 +1026,22 @@
         "ratio": "3.0763"
       },
       "hash": "f3dd5cb56f75"
+    },
+    {
+      "id": "fact.BO.highest-point",
+      "text": {
+        "de": "Bolivien – höchster Punkt: Sajama, 6.542 m.",
+        "en": "Bolivia – highest point: Nevado Sajama, 6,542 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q272593"
+      },
+      "basis": {
+        "elevation": "6542.0",
+        "point": "Q272593"
+      },
+      "hash": "2aca551e8b75"
     },
     {
       "id": "fact.BO.landlocked",
@@ -631,6 +1093,22 @@
       "hash": "ee2bf7e105de"
     },
     {
+      "id": "fact.BR.highest-point",
+      "text": {
+        "de": "Brasilien – höchster Punkt: Pico da Neblina, 2.994 m.",
+        "en": "Brazil – highest point: Pico da Neblina, 2,994 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q739484"
+      },
+      "basis": {
+        "elevation": "2994.0",
+        "point": "Q739484"
+      },
+      "hash": "deb249a69bbe"
+    },
+    {
       "id": "fact.BS.area-vs-germany",
       "text": {
         "de": "Bahamas – Fläche: Deutschland ist etwa 26-mal so groß.",
@@ -665,6 +1143,37 @@
       "hash": "f90b41b310eb"
     },
     {
+      "id": "fact.BS.driving-side",
+      "text": {
+        "de": "Bahamas – Straßenverkehr: Hier fährt man links.",
+        "en": "Bahamas – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q778"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "37e35bcddb22"
+    },
+    {
+      "id": "fact.BS.highest-point",
+      "text": {
+        "de": "Bahamas – höchster Punkt: Mount Alvernia, 63 m.",
+        "en": "Bahamas – highest point: Mount Alvernia, 63 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q746274"
+      },
+      "basis": {
+        "elevation": "63.0",
+        "point": "Q746274"
+      },
+      "hash": "5ebb0afa7c60"
+    },
+    {
       "id": "fact.BT.area-vs-germany",
       "text": {
         "de": "Bhutan – Fläche: Deutschland ist etwa 9,3-mal so groß.",
@@ -682,6 +1191,37 @@
       "hash": "50b28e7f9ed3"
     },
     {
+      "id": "fact.BT.driving-side",
+      "text": {
+        "de": "Bhutan – Straßenverkehr: Hier fährt man links.",
+        "en": "Bhutan – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q917"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "264f392c2b32"
+    },
+    {
+      "id": "fact.BT.highest-point",
+      "text": {
+        "de": "Bhutan – höchster Punkt: Gangkhar Puensum, 7.570 m.",
+        "en": "Bhutan – highest point: Gangkhar Puensum, 7,570 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q219986"
+      },
+      "basis": {
+        "elevation": "7570.0",
+        "point": "Q219986"
+      },
+      "hash": "ed8800e5a69b"
+    },
+    {
       "id": "fact.BT.landlocked",
       "text": {
         "de": "Bhutan – Binnenstaat: kein Zugang zum offenen Meer.",
@@ -697,6 +1237,37 @@
       "hash": "892d962041e0"
     },
     {
+      "id": "fact.BW.driving-side",
+      "text": {
+        "de": "Botsuana – Straßenverkehr: Hier fährt man links.",
+        "en": "Botswana – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q963"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "c159b7de8a46"
+    },
+    {
+      "id": "fact.BW.highest-point",
+      "text": {
+        "de": "Botsuana – höchster Punkt: Otse Hill, 1.491 m.",
+        "en": "Botswana – highest point: Otse Hill, 1,491 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q3491942"
+      },
+      "basis": {
+        "elevation": "1491.0",
+        "point": "Q3491942"
+      },
+      "hash": "8dccc28d1c4e"
+    },
+    {
       "id": "fact.BW.landlocked",
       "text": {
         "de": "Botsuana – Binnenstaat: kein Zugang zum offenen Meer.",
@@ -710,6 +1281,22 @@
         "landlocked": "true"
       },
       "hash": "d1a7e97989f0"
+    },
+    {
+      "id": "fact.BY.highest-point",
+      "text": {
+        "de": "Belarus – höchster Punkt: Dsjarschynskaja Hara, 345 m.",
+        "en": "Belarus – highest point: Dziaržynkaja hara, 345 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q921447"
+      },
+      "basis": {
+        "elevation": "345.0",
+        "point": "Q921447"
+      },
+      "hash": "3ab1b177fa0d"
     },
     {
       "id": "fact.BY.landlocked",
@@ -742,6 +1329,22 @@
         "ratio": "15.5497"
       },
       "hash": "afd6ed88c55b"
+    },
+    {
+      "id": "fact.BZ.highest-point",
+      "text": {
+        "de": "Belize – höchster Punkt: Doyle’s Delight, 1.124 m.",
+        "en": "Belize – highest point: Doyle's Delight, 1,124 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q47490"
+      },
+      "basis": {
+        "elevation": "1124.0",
+        "point": "Q47490"
+      },
+      "hash": "34100bb4b82e"
     },
     {
       "id": "fact.CA.area-rank",
@@ -795,6 +1398,22 @@
       "hash": "2789ed6b2523"
     },
     {
+      "id": "fact.CA.highest-point",
+      "text": {
+        "de": "Kanada – höchster Punkt: Mount Logan, 5.959 m.",
+        "en": "Canada – highest point: Mount Logan, 5,959 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q120306"
+      },
+      "basis": {
+        "elevation": "5959.0",
+        "point": "Q120306"
+      },
+      "hash": "edc46ac0fab4"
+    },
+    {
       "id": "fact.CD.area-vs-germany",
       "text": {
         "de": "Kongo-Kinshasa – Fläche: etwa 6,6-mal so groß wie Deutschland.",
@@ -812,6 +1431,22 @@
       "hash": "13efebe58f29"
     },
     {
+      "id": "fact.CD.highest-point",
+      "text": {
+        "de": "Kongo-Kinshasa – höchster Punkt: Mount Stanley, 5.109 m.",
+        "en": "DR Congo – highest point: Mount Stanley, 5,109 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q221666"
+      },
+      "basis": {
+        "elevation": "5109.0",
+        "point": "Q221666"
+      },
+      "hash": "16af32894bfb"
+    },
+    {
       "id": "fact.CF.currency-shared",
       "text": {
         "de": "Zentralafrikanische Republik – Währung: wird auch in 5 weiteren Ländern verwendet.",
@@ -827,6 +1462,22 @@
         "currency": "XAF"
       },
       "hash": "02268c26391e"
+    },
+    {
+      "id": "fact.CF.highest-point",
+      "text": {
+        "de": "Zentralafrikanische Republik – höchster Punkt: Ngaoui, 1.410 m.",
+        "en": "Central African Republic – highest point: Mont Ngaoui, 1,410 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q2422162"
+      },
+      "basis": {
+        "elevation": "1410.0",
+        "point": "Q2422162"
+      },
+      "hash": "9972900ddddc"
     },
     {
       "id": "fact.CF.landlocked",
@@ -861,6 +1512,22 @@
       "hash": "24248dd53b28"
     },
     {
+      "id": "fact.CG.highest-point",
+      "text": {
+        "de": "Kongo-Brazzaville – höchster Punkt: Mont Nabebe, 1.020 m.",
+        "en": "Congo – highest point: Mont Nabemba, 1,020 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q3113296"
+      },
+      "basis": {
+        "elevation": "1020.0",
+        "point": "Q3113296"
+      },
+      "hash": "8b315194ec68"
+    },
+    {
       "id": "fact.CH.currency-shared",
       "text": {
         "de": "Schweiz – Währung: wird auch in einem weiteren Land verwendet.",
@@ -876,6 +1543,22 @@
         "currency": "CHF"
       },
       "hash": "913a818caa6f"
+    },
+    {
+      "id": "fact.CH.highest-point",
+      "text": {
+        "de": "Schweiz – höchster Punkt: Dufourspitze, 4.634 m.",
+        "en": "Switzerland – highest point: Dufourspitze, 4,634 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q3403"
+      },
+      "basis": {
+        "elevation": "4634.0",
+        "point": "Q3403"
+      },
+      "hash": "9bccfab8377f"
     },
     {
       "id": "fact.CH.landlocked",
@@ -910,6 +1593,22 @@
       "hash": "7aed88f2d6a9"
     },
     {
+      "id": "fact.CI.highest-point",
+      "text": {
+        "de": "Côte d’Ivoire – höchster Punkt: Mont Nimba, 1.752 m.",
+        "en": "Ivory Coast – highest point: Mount Richard-Molard, 1,752 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q849129"
+      },
+      "basis": {
+        "elevation": "1752.0",
+        "point": "Q849129"
+      },
+      "hash": "a2354fa8051f"
+    },
+    {
       "id": "fact.CL.area-vs-germany",
       "text": {
         "de": "Chile – Fläche: etwa 2,1-mal so groß wie Deutschland.",
@@ -927,6 +1626,22 @@
       "hash": "defb79209593"
     },
     {
+      "id": "fact.CL.highest-point",
+      "text": {
+        "de": "Chile – höchster Punkt: Nevado Ojos del Salado, 6.893 m.",
+        "en": "Chile – highest point: Ojos del Salado, 6,893 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q233836"
+      },
+      "basis": {
+        "elevation": "6893.0",
+        "point": "Q233836"
+      },
+      "hash": "4434c438114c"
+    },
+    {
       "id": "fact.CM.currency-shared",
       "text": {
         "de": "Kamerun – Währung: wird auch in 5 weiteren Ländern verwendet.",
@@ -942,6 +1657,22 @@
         "currency": "XAF"
       },
       "hash": "27483678128b"
+    },
+    {
+      "id": "fact.CM.highest-point",
+      "text": {
+        "de": "Kamerun – höchster Punkt: Kamerunberg, 4.095 m.",
+        "en": "Cameroon – highest point: Mount Cameroon, 4,095 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q190562"
+      },
+      "basis": {
+        "elevation": "4095.0",
+        "point": "Q190562"
+      },
+      "hash": "256bdb1478c6"
     },
     {
       "id": "fact.CN.area-rank",
@@ -978,6 +1709,39 @@
       "hash": "31b14b80ff86"
     },
     {
+      "id": "fact.CN.highest-point",
+      "text": {
+        "de": "China – höchster Punkt: Mount Everest, 8.849 m.",
+        "en": "China – highest point: Mount Everest, 8,849 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q513"
+      },
+      "basis": {
+        "elevation": "8848.86",
+        "point": "Q513"
+      },
+      "hash": "11d69b25962b"
+    },
+    {
+      "id": "fact.CN.lowest-point",
+      "text": {
+        "de": "China – tiefster Punkt: Aydingköl, 154 m unter dem Meeresspiegel.",
+        "en": "China – lowest point: Ayding Lake, 154 m below sea level."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q792880"
+      },
+      "basis": {
+        "belowSeaLevel": "154",
+        "elevation": "-154.0",
+        "point": "Q792880"
+      },
+      "hash": "bd7bde838a84"
+    },
+    {
       "id": "fact.CO.area-vs-germany",
       "text": {
         "de": "Kolumbien – Fläche: etwa 3,2-mal so groß wie Deutschland.",
@@ -1012,6 +1776,22 @@
       "hash": "fbd87d8c3099"
     },
     {
+      "id": "fact.CR.highest-point",
+      "text": {
+        "de": "Costa Rica – höchster Punkt: Cerro Chirripó, 3.820 m.",
+        "en": "Costa Rica – highest point: Cerro Chirripó, 3,820 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q252362"
+      },
+      "basis": {
+        "elevation": "3820.0",
+        "point": "Q252362"
+      },
+      "hash": "b4ef42d00f44"
+    },
+    {
       "id": "fact.CU.area-vs-germany",
       "text": {
         "de": "Kuba – Fläche: Deutschland ist etwa 3,2-mal so groß.",
@@ -1029,6 +1809,22 @@
       "hash": "fef8a0b22c5d"
     },
     {
+      "id": "fact.CU.highest-point",
+      "text": {
+        "de": "Kuba – höchster Punkt: Pico Turquino, 1.974 m.",
+        "en": "Cuba – highest point: Pico Turquino, 1,974 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1145743"
+      },
+      "basis": {
+        "elevation": "1974.0",
+        "point": "Q1145743"
+      },
+      "hash": "2d5d0792000d"
+    },
+    {
       "id": "fact.CV.area-vs-germany",
       "text": {
         "de": "Cabo Verde – Fläche: Deutschland ist etwa 89-mal so groß.",
@@ -1044,6 +1840,39 @@
         "ratio": "88.5480"
       },
       "hash": "b0e8a42baa84"
+    },
+    {
+      "id": "fact.CV.highest-point",
+      "text": {
+        "de": "Cabo Verde – höchster Punkt: Pico do Fogo, 2.829 m.",
+        "en": "Cape Verde – highest point: Pico do Fogo, 2,829 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q499108"
+      },
+      "basis": {
+        "elevation": "2829.0",
+        "point": "Q499108"
+      },
+      "hash": "b2377bbbc68a"
+    },
+    {
+      "id": "fact.CV.lowest-point",
+      "text": {
+        "de": "Cabo Verde – tiefster Punkt: Pedra de Lume salt ponds, 30 m unter dem Meeresspiegel.",
+        "en": "Cape Verde – lowest point: Pedra de Lume salt ponds, 30 m below sea level."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q65688954"
+      },
+      "basis": {
+        "belowSeaLevel": "30",
+        "elevation": "-30.0",
+        "point": "Q65688954"
+      },
+      "hash": "aeacf162292a"
     },
     {
       "id": "fact.CY.area-vs-germany",
@@ -1080,6 +1909,53 @@
       "hash": "495c07a3fe1c"
     },
     {
+      "id": "fact.CY.driving-side",
+      "text": {
+        "de": "Zypern – Straßenverkehr: Hier fährt man links.",
+        "en": "Cyprus – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q229"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "ff641b1c07e0"
+    },
+    {
+      "id": "fact.CY.highest-point",
+      "text": {
+        "de": "Zypern – höchster Punkt: Olympos, 1.952 m.",
+        "en": "Cyprus – highest point: Mount Olympus, 1,952 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q819979"
+      },
+      "basis": {
+        "elevation": "1952.0",
+        "point": "Q819979"
+      },
+      "hash": "43cab9c5ba6f"
+    },
+    {
+      "id": "fact.CZ.highest-point",
+      "text": {
+        "de": "Tschechien – höchster Punkt: Schneekoppe, 1.603 m.",
+        "en": "Czechia – highest point: Sněžka, 1,603 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q617511"
+      },
+      "basis": {
+        "elevation": "1603.3",
+        "point": "Q617511"
+      },
+      "hash": "b4f927c7a46a"
+    },
+    {
       "id": "fact.CZ.landlocked",
       "text": {
         "de": "Tschechien – Binnenstaat: kein Zugang zum offenen Meer.",
@@ -1112,6 +1988,22 @@
       "hash": "344072cec662"
     },
     {
+      "id": "fact.DE.highest-point",
+      "text": {
+        "de": "Deutschland – höchster Punkt: Zugspitze, 2.962 m.",
+        "en": "Germany – highest point: Zugspitze, 2,962 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q3375"
+      },
+      "basis": {
+        "elevation": "2962.06",
+        "point": "Q3375"
+      },
+      "hash": "3793c7485c39"
+    },
+    {
       "id": "fact.DJ.area-vs-germany",
       "text": {
         "de": "Dschibuti – Fläche: Deutschland ist etwa 15-mal so groß.",
@@ -1127,6 +2019,55 @@
         "ratio": "15.3928"
       },
       "hash": "57962dac52e9"
+    },
+    {
+      "id": "fact.DJ.highest-point",
+      "text": {
+        "de": "Dschibuti – höchster Punkt: Mousa Alli, 2.028 m.",
+        "en": "Djibouti – highest point: Mousa Ali, 2,028 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1951029"
+      },
+      "basis": {
+        "elevation": "2028.0",
+        "point": "Q1951029"
+      },
+      "hash": "d0b1f079dfef"
+    },
+    {
+      "id": "fact.DJ.lowest-point",
+      "text": {
+        "de": "Dschibuti – tiefster Punkt: Assalsee, 153 m unter dem Meeresspiegel.",
+        "en": "Djibouti – lowest point: Lake Assal, 153 m below sea level."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q81239"
+      },
+      "basis": {
+        "belowSeaLevel": "153",
+        "elevation": "-153.0",
+        "point": "Q81239"
+      },
+      "hash": "dd8ca580eb16"
+    },
+    {
+      "id": "fact.DK.highest-point",
+      "text": {
+        "de": "Dänemark – höchster Punkt: Møllehøj, 171 m.",
+        "en": "Denmark – highest point: Møllehøj, 171 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q689106"
+      },
+      "basis": {
+        "elevation": "170.86",
+        "point": "Q689106"
+      },
+      "hash": "919c0c934509"
     },
     {
       "id": "fact.DM.area-vs-germany",
@@ -1180,6 +2121,37 @@
       "hash": "b974269aa399"
     },
     {
+      "id": "fact.DM.driving-side",
+      "text": {
+        "de": "Dominica – Straßenverkehr: Hier fährt man links.",
+        "en": "Dominica – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q784"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "623dea2be12b"
+    },
+    {
+      "id": "fact.DM.highest-point",
+      "text": {
+        "de": "Dominica – höchster Punkt: Morne Diablotins, 1.447 m.",
+        "en": "Dominica – highest point: Morne Diablotins, 1,447 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1638549"
+      },
+      "basis": {
+        "elevation": "1447.0",
+        "point": "Q1638549"
+      },
+      "hash": "65c24b6e1c31"
+    },
+    {
       "id": "fact.DO.area-vs-germany",
       "text": {
         "de": "Dominikanische Republik – Fläche: Deutschland ist etwa 7,3-mal so groß.",
@@ -1214,6 +2186,39 @@
       "hash": "f73558d18383"
     },
     {
+      "id": "fact.DO.highest-point",
+      "text": {
+        "de": "Dominikanische Republik – höchster Punkt: Pico Duarte, 3.101 m.",
+        "en": "Dominican Republic – highest point: Pico Duarte, 3,101 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q783742"
+      },
+      "basis": {
+        "elevation": "3101.0",
+        "point": "Q783742"
+      },
+      "hash": "ae73024f1c96"
+    },
+    {
+      "id": "fact.DO.lowest-point",
+      "text": {
+        "de": "Dominikanische Republik – tiefster Punkt: Lago Enriquillo, 46 m unter dem Meeresspiegel.",
+        "en": "Dominican Republic – lowest point: Lake Enriquillo, 46 m below sea level."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1464758"
+      },
+      "basis": {
+        "belowSeaLevel": "46",
+        "elevation": "-46.0",
+        "point": "Q1464758"
+      },
+      "hash": "156b19008c45"
+    },
+    {
       "id": "fact.DZ.area-vs-germany",
       "text": {
         "de": "Algerien – Fläche: etwa 6,7-mal so groß wie Deutschland.",
@@ -1231,6 +2236,23 @@
       "hash": "30b2c9cc251a"
     },
     {
+      "id": "fact.DZ.lowest-point",
+      "text": {
+        "de": "Algerien – tiefster Punkt: Schott Melghir, 35 m unter dem Meeresspiegel.",
+        "en": "Algeria – lowest point: Chott Melrhir, 35 m below sea level."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q584255"
+      },
+      "basis": {
+        "belowSeaLevel": "35",
+        "elevation": "-35.0",
+        "point": "Q584255"
+      },
+      "hash": "0cb97066523d"
+    },
+    {
       "id": "fact.EC.currency-shared",
       "text": {
         "de": "Ecuador – Währung: wird auch in 12 weiteren Ländern verwendet.",
@@ -1246,6 +2268,22 @@
         "currency": "USD"
       },
       "hash": "f6e50915827d"
+    },
+    {
+      "id": "fact.EC.highest-point",
+      "text": {
+        "de": "Ecuador – höchster Punkt: Chimborazo, 6.263 m.",
+        "en": "Ecuador – highest point: Chimborazo, 6,263 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q14081"
+      },
+      "basis": {
+        "elevation": "6263.47",
+        "point": "Q14081"
+      },
+      "hash": "9d4dc7bbd06e"
     },
     {
       "id": "fact.EE.area-vs-germany",
@@ -1282,6 +2320,22 @@
       "hash": "626fe1b51da9"
     },
     {
+      "id": "fact.EE.highest-point",
+      "text": {
+        "de": "Estland – höchster Punkt: Suur Munamägi, 317 m.",
+        "en": "Estonia – highest point: Suur Munamägi, 317 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q504991"
+      },
+      "basis": {
+        "elevation": "317.4",
+        "point": "Q504991"
+      },
+      "hash": "00666c675c3e"
+    },
+    {
       "id": "fact.EG.area-vs-germany",
       "text": {
         "de": "Ägypten – Fläche: etwa 2,8-mal so groß wie Deutschland.",
@@ -1316,6 +2370,23 @@
       "hash": "8eae1a158d73"
     },
     {
+      "id": "fact.EG.lowest-point",
+      "text": {
+        "de": "Ägypten – tiefster Punkt: Qattara-Senke, 134 m unter dem Meeresspiegel.",
+        "en": "Egypt – lowest point: Qattara Depression, 134 m below sea level."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q841050"
+      },
+      "basis": {
+        "belowSeaLevel": "134",
+        "elevation": "-134.0",
+        "point": "Q841050"
+      },
+      "hash": "7e1d83cbb3c6"
+    },
+    {
       "id": "fact.ER.area-vs-germany",
       "text": {
         "de": "Eritrea – Fläche: Deutschland ist etwa 3-mal so groß.",
@@ -1331,6 +2402,23 @@
         "ratio": "3.0367"
       },
       "hash": "f0e7e25d9416"
+    },
+    {
+      "id": "fact.ER.lowest-point",
+      "text": {
+        "de": "Eritrea – tiefster Punkt: Kulul, 75 m unter dem Meeresspiegel.",
+        "en": "Eritrea – lowest point: Lake Kulul, 75 m below sea level."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q612647"
+      },
+      "basis": {
+        "belowSeaLevel": "75",
+        "elevation": "-75.0",
+        "point": "Q612647"
+      },
+      "hash": "903230e0cc61"
     },
     {
       "id": "fact.ES.currency-shared",
@@ -1350,6 +2438,22 @@
       "hash": "0750ff653fa2"
     },
     {
+      "id": "fact.ES.highest-point",
+      "text": {
+        "de": "Spanien – höchster Punkt: Teide, 3.715 m.",
+        "en": "Spain – highest point: Teide, 3,715 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q38954"
+      },
+      "basis": {
+        "elevation": "3715.0",
+        "point": "Q38954"
+      },
+      "hash": "3d0be46cc85d"
+    },
+    {
       "id": "fact.ET.area-vs-germany",
       "text": {
         "de": "Äthiopien – Fläche: etwa 3,1-mal so groß wie Deutschland.",
@@ -1367,6 +2471,22 @@
       "hash": "0fbcba9d9663"
     },
     {
+      "id": "fact.ET.highest-point",
+      "text": {
+        "de": "Äthiopien – höchster Punkt: Ras Daschän, 4.533 m.",
+        "en": "Ethiopia – highest point: Ras Dashen, 4,533 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q275435"
+      },
+      "basis": {
+        "elevation": "4533.0",
+        "point": "Q275435"
+      },
+      "hash": "0a9759f75dcc"
+    },
+    {
       "id": "fact.ET.landlocked",
       "text": {
         "de": "Äthiopien – Binnenstaat: kein Zugang zum offenen Meer.",
@@ -1380,6 +2500,23 @@
         "landlocked": "true"
       },
       "hash": "8355adc01e4d"
+    },
+    {
+      "id": "fact.ET.lowest-point",
+      "text": {
+        "de": "Äthiopien – tiefster Punkt: Danakil-Senke, 125 m unter dem Meeresspiegel.",
+        "en": "Ethiopia – lowest point: Danakil Depression, 125 m below sea level."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q14213070"
+      },
+      "basis": {
+        "belowSeaLevel": "125",
+        "elevation": "-125.0",
+        "point": "Q14213070"
+      },
+      "hash": "f9fa0269b543"
     },
     {
       "id": "fact.FI.currency-shared",
@@ -1399,6 +2536,22 @@
       "hash": "dd8fec1e1627"
     },
     {
+      "id": "fact.FI.highest-point",
+      "text": {
+        "de": "Finnland – höchster Punkt: Haltitunturi, 1.361 m.",
+        "en": "Finland – highest point: Halti, 1,361 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q216035"
+      },
+      "basis": {
+        "elevation": "1361.4",
+        "point": "Q216035"
+      },
+      "hash": "48b5d259a6e3"
+    },
+    {
       "id": "fact.FJ.area-vs-germany",
       "text": {
         "de": "Fidschi – Fläche: Deutschland ist etwa 20-mal so groß.",
@@ -1414,6 +2567,37 @@
         "ratio": "19.5443"
       },
       "hash": "a6494888973a"
+    },
+    {
+      "id": "fact.FJ.driving-side",
+      "text": {
+        "de": "Fidschi – Straßenverkehr: Hier fährt man links.",
+        "en": "Fiji – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q712"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "91d35f72d223"
+    },
+    {
+      "id": "fact.FJ.highest-point",
+      "text": {
+        "de": "Fidschi – höchster Punkt: Tomanivi, 1.324 m.",
+        "en": "Fiji – highest point: Mount Tomanivi, 1,324 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1513944"
+      },
+      "basis": {
+        "elevation": "1324.0",
+        "point": "Q1513944"
+      },
+      "hash": "9df9b34c7b8f"
     },
     {
       "id": "fact.FM.area-vs-germany",
@@ -1450,6 +2634,22 @@
       "hash": "4e198bc974bb"
     },
     {
+      "id": "fact.FM.highest-point",
+      "text": {
+        "de": "Mikronesien – höchster Punkt: Dolohmwar, 791 m.",
+        "en": "Micronesia – highest point: Dolohmwar, 791 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1236265"
+      },
+      "basis": {
+        "elevation": "791.0",
+        "point": "Q1236265"
+      },
+      "hash": "76b6765813b0"
+    },
+    {
       "id": "fact.FR.currency-shared",
       "text": {
         "de": "Frankreich – Währung: wird auch in 26 weiteren Ländern verwendet.",
@@ -1467,6 +2667,39 @@
       "hash": "862a5e6f83d4"
     },
     {
+      "id": "fact.FR.highest-point",
+      "text": {
+        "de": "Frankreich – höchster Punkt: Mont Blanc, 4.806 m.",
+        "en": "France – highest point: Mont Blanc, 4,806 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q583"
+      },
+      "basis": {
+        "elevation": "4805.59",
+        "point": "Q583"
+      },
+      "hash": "e5f3a91662a0"
+    },
+    {
+      "id": "fact.FR.lowest-point",
+      "text": {
+        "de": "Frankreich – tiefster Punkt: Étang de Lavalduc, 10 m unter dem Meeresspiegel.",
+        "en": "France – lowest point: Étang de Lavalduc, 10 m below sea level."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q3591700"
+      },
+      "basis": {
+        "belowSeaLevel": "10",
+        "elevation": "-10.0",
+        "point": "Q3591700"
+      },
+      "hash": "6e7594be636d"
+    },
+    {
       "id": "fact.GA.currency-shared",
       "text": {
         "de": "Gabun – Währung: wird auch in 5 weiteren Ländern verwendet.",
@@ -1482,6 +2715,53 @@
         "currency": "XAF"
       },
       "hash": "13333bc00e21"
+    },
+    {
+      "id": "fact.GA.highest-point",
+      "text": {
+        "de": "Gabun – höchster Punkt: Mont Bengoué, 1.070 m.",
+        "en": "Gabon – highest point: Mont Bengoué, 1,070 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q3210770"
+      },
+      "basis": {
+        "elevation": "1070.0",
+        "point": "Q3210770"
+      },
+      "hash": "f14f9ceba4ec"
+    },
+    {
+      "id": "fact.GB.driving-side",
+      "text": {
+        "de": "Vereinigtes Königreich – Straßenverkehr: Hier fährt man links.",
+        "en": "United Kingdom – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q145"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "2a3777975228"
+    },
+    {
+      "id": "fact.GB.highest-point",
+      "text": {
+        "de": "Vereinigtes Königreich – höchster Punkt: Ben Nevis, 1.345 m.",
+        "en": "United Kingdom – highest point: Ben Nevis, 1,345 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q104674"
+      },
+      "basis": {
+        "elevation": "1344.527",
+        "point": "Q104674"
+      },
+      "hash": "fb79f64d2369"
     },
     {
       "id": "fact.GD.area-vs-germany",
@@ -1535,6 +2815,37 @@
       "hash": "0398fb6df291"
     },
     {
+      "id": "fact.GD.driving-side",
+      "text": {
+        "de": "Grenada – Straßenverkehr: Hier fährt man links.",
+        "en": "Grenada – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q769"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "8df5c151271f"
+    },
+    {
+      "id": "fact.GD.highest-point",
+      "text": {
+        "de": "Grenada – höchster Punkt: Mount Saint Catherine, 840 m.",
+        "en": "Grenada – highest point: Mount Saint Catherine, 840 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q525281"
+      },
+      "basis": {
+        "elevation": "840.0",
+        "point": "Q525281"
+      },
+      "hash": "c95c264b24f7"
+    },
+    {
       "id": "fact.GE.area-vs-germany",
       "text": {
         "de": "Georgien – Fläche: Deutschland ist etwa 5,1-mal so groß.",
@@ -1552,6 +2863,22 @@
       "hash": "05642d41d12c"
     },
     {
+      "id": "fact.GE.highest-point",
+      "text": {
+        "de": "Georgien – höchster Punkt: Schchara, 5.193 m.",
+        "en": "Georgia – highest point: Shkhara, 5,193 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q217457"
+      },
+      "basis": {
+        "elevation": "5193.2",
+        "point": "Q217457"
+      },
+      "hash": "ecdee69c3e9e"
+    },
+    {
       "id": "fact.GM.area-vs-germany",
       "text": {
         "de": "Gambia – Fläche: Deutschland ist etwa 33-mal so groß.",
@@ -1567,6 +2894,22 @@
         "ratio": "33.4095"
       },
       "hash": "7a09ba7154bb"
+    },
+    {
+      "id": "fact.GN.highest-point",
+      "text": {
+        "de": "Guinea – höchster Punkt: Mont Nimba, 1.752 m.",
+        "en": "Guinea – highest point: Mount Richard-Molard, 1,752 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q849129"
+      },
+      "basis": {
+        "elevation": "1752.0",
+        "point": "Q849129"
+      },
+      "hash": "aa5877c0d8c1"
     },
     {
       "id": "fact.GQ.area-vs-germany",
@@ -1603,6 +2946,22 @@
       "hash": "2d5933437d15"
     },
     {
+      "id": "fact.GQ.highest-point",
+      "text": {
+        "de": "Äquatorialguinea – höchster Punkt: Pico Basilé, 3.011 m.",
+        "en": "Equatorial Guinea – highest point: Pico Basilé, 3,011 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1518286"
+      },
+      "basis": {
+        "elevation": "3011.0",
+        "point": "Q1518286"
+      },
+      "hash": "aa8dd00d80b2"
+    },
+    {
       "id": "fact.GR.area-vs-germany",
       "text": {
         "de": "Griechenland – Fläche: Deutschland ist etwa 2,7-mal so groß.",
@@ -1637,6 +2996,39 @@
       "hash": "cca81ca21db1"
     },
     {
+      "id": "fact.GR.highest-point",
+      "text": {
+        "de": "Griechenland – höchster Punkt: Berg Olymp, 2.918 m.",
+        "en": "Greece – highest point: Mount Olympus, 2,918 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q80344"
+      },
+      "basis": {
+        "elevation": "2917.727",
+        "point": "Q80344"
+      },
+      "hash": "1e16e1dd44d8"
+    },
+    {
+      "id": "fact.GR.lowest-point",
+      "text": {
+        "de": "Griechenland – tiefster Punkt: Calypsotief, 5.269 m unter dem Meeresspiegel.",
+        "en": "Greece – lowest point: Calypso Deep, 5,269 m below sea level."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1027846"
+      },
+      "basis": {
+        "belowSeaLevel": "5269",
+        "elevation": "-5269.0",
+        "point": "Q1027846"
+      },
+      "hash": "b16a7a95484a"
+    },
+    {
       "id": "fact.GT.area-vs-germany",
       "text": {
         "de": "Guatemala – Fläche: Deutschland ist etwa 3,3-mal so groß.",
@@ -1652,6 +3044,22 @@
         "ratio": "3.2796"
       },
       "hash": "0a517696fa2b"
+    },
+    {
+      "id": "fact.GT.highest-point",
+      "text": {
+        "de": "Guatemala – höchster Punkt: Tajumulco, 4.203 m.",
+        "en": "Guatemala – highest point: Volcán Tajumulco, 4,203 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q818467"
+      },
+      "basis": {
+        "elevation": "4203.0",
+        "point": "Q818467"
+      },
+      "hash": "a67d9a177ba6"
     },
     {
       "id": "fact.GW.area-vs-germany",
@@ -1688,6 +3096,53 @@
       "hash": "b53df3800602"
     },
     {
+      "id": "fact.GW.highest-point",
+      "text": {
+        "de": "Guinea-Bissau – höchster Punkt: Monte Torin, 262 m.",
+        "en": "Guinea-Bissau – highest point: Monte Torin, 262 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q109837809"
+      },
+      "basis": {
+        "elevation": "262.0",
+        "point": "Q109837809"
+      },
+      "hash": "d127c1a859ed"
+    },
+    {
+      "id": "fact.GY.driving-side",
+      "text": {
+        "de": "Guyana – Straßenverkehr: Hier fährt man links.",
+        "en": "Guyana – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q734"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "11c8c181618d"
+    },
+    {
+      "id": "fact.GY.highest-point",
+      "text": {
+        "de": "Guyana – höchster Punkt: Roraima-Tepui, 2.810 m.",
+        "en": "Guyana – highest point: Mount Roraima, 2,810 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q4777"
+      },
+      "basis": {
+        "elevation": "2810.0",
+        "point": "Q4777"
+      },
+      "hash": "c98d9930e3c3"
+    },
+    {
       "id": "fact.HN.area-vs-germany",
       "text": {
         "de": "Honduras – Fläche: Deutschland ist etwa 3,2-mal so groß.",
@@ -1703,6 +3158,22 @@
         "ratio": "3.1746"
       },
       "hash": "2c7f908fba06"
+    },
+    {
+      "id": "fact.HN.highest-point",
+      "text": {
+        "de": "Honduras – höchster Punkt: Cerro Las Minas, 2.849 m.",
+        "en": "Honduras – highest point: Cerro Las Minas, 2,849 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1055875"
+      },
+      "basis": {
+        "elevation": "2849.0",
+        "point": "Q1055875"
+      },
+      "hash": "caba29ccc632"
     },
     {
       "id": "fact.HR.area-vs-germany",
@@ -1739,6 +3210,22 @@
       "hash": "25e02d216c11"
     },
     {
+      "id": "fact.HR.highest-point",
+      "text": {
+        "de": "Kroatien – höchster Punkt: Dinara, 1.831 m.",
+        "en": "Croatia – highest point: Dinara, 1,831 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q3183447"
+      },
+      "basis": {
+        "elevation": "1831.0",
+        "point": "Q3183447"
+      },
+      "hash": "bceb8f1bae5f"
+    },
+    {
       "id": "fact.HT.area-vs-germany",
       "text": {
         "de": "Haiti – Fläche: Deutschland ist etwa 13-mal so groß.",
@@ -1756,6 +3243,22 @@
       "hash": "87de5ce115fa"
     },
     {
+      "id": "fact.HT.highest-point",
+      "text": {
+        "de": "Haiti – höchster Punkt: Pic la Selle, 2.674 m.",
+        "en": "Haiti – highest point: Pic la Selle, 2,674 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1971319"
+      },
+      "basis": {
+        "elevation": "2674.0",
+        "point": "Q1971319"
+      },
+      "hash": "7b5045b367f8"
+    },
+    {
       "id": "fact.HU.area-vs-germany",
       "text": {
         "de": "Ungarn – Fläche: Deutschland ist etwa 3,8-mal so groß.",
@@ -1771,6 +3274,22 @@
         "ratio": "3.8388"
       },
       "hash": "7d529e4dcd89"
+    },
+    {
+      "id": "fact.HU.highest-point",
+      "text": {
+        "de": "Ungarn – höchster Punkt: Kékes, 1.014 m.",
+        "en": "Hungary – highest point: Kékes, 1,014 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q747618"
+      },
+      "basis": {
+        "elevation": "1014.0",
+        "point": "Q747618"
+      },
+      "hash": "0dac645236b1"
     },
     {
       "id": "fact.HU.landlocked",
@@ -1803,6 +3322,37 @@
         "ratio": "5.3332"
       },
       "hash": "3c8f39026a68"
+    },
+    {
+      "id": "fact.ID.driving-side",
+      "text": {
+        "de": "Indonesien – Straßenverkehr: Hier fährt man links.",
+        "en": "Indonesia – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q252"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "dbc9a0a875b3"
+    },
+    {
+      "id": "fact.ID.highest-point",
+      "text": {
+        "de": "Indonesien – höchster Punkt: Carstensz-Pyramide, 4.884 m.",
+        "en": "Indonesia – highest point: Puncak Jaya, 4,884 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1045888"
+      },
+      "basis": {
+        "elevation": "4884.0",
+        "point": "Q1045888"
+      },
+      "hash": "1d25e783c585"
     },
     {
       "id": "fact.IE.area-vs-germany",
@@ -1839,6 +3389,37 @@
       "hash": "1a5e81fb1a5a"
     },
     {
+      "id": "fact.IE.driving-side",
+      "text": {
+        "de": "Irland – Straßenverkehr: Hier fährt man links.",
+        "en": "Ireland – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q27"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "2dc09da531c5"
+    },
+    {
+      "id": "fact.IE.highest-point",
+      "text": {
+        "de": "Irland – höchster Punkt: Carrantuohill, 1.039 m.",
+        "en": "Ireland – highest point: Carrauntoohil, 1,039 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q503368"
+      },
+      "basis": {
+        "elevation": "1038.6",
+        "point": "Q503368"
+      },
+      "hash": "5b9c119dc590"
+    },
+    {
       "id": "fact.IL.area-vs-germany",
       "text": {
         "de": "Israel – Fläche: Deutschland ist etwa 17-mal so groß.",
@@ -1871,6 +3452,39 @@
         "currency": "ILS"
       },
       "hash": "6bd4fc349579"
+    },
+    {
+      "id": "fact.IL.highest-point",
+      "text": {
+        "de": "Israel – höchster Punkt: Har Meron, 1.208 m.",
+        "en": "Israel – highest point: Meron, 1,208 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q540520"
+      },
+      "basis": {
+        "elevation": "1208.0",
+        "point": "Q540520"
+      },
+      "hash": "0c1d996cf432"
+    },
+    {
+      "id": "fact.IL.lowest-point",
+      "text": {
+        "de": "Israel – tiefster Punkt: Totes Meer, 442 m unter dem Meeresspiegel.",
+        "en": "Israel – lowest point: Dead Sea, 442 m below sea level."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q23883"
+      },
+      "basis": {
+        "belowSeaLevel": "441.53",
+        "elevation": "-441.53",
+        "point": "Q23883"
+      },
+      "hash": "638482aea92a"
     },
     {
       "id": "fact.IN.area-vs-germany",
@@ -1907,6 +3521,70 @@
       "hash": "df2636f0c0b6"
     },
     {
+      "id": "fact.IN.driving-side",
+      "text": {
+        "de": "Indien – Straßenverkehr: Hier fährt man links.",
+        "en": "India – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q668"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "65da02fc718b"
+    },
+    {
+      "id": "fact.IN.highest-point",
+      "text": {
+        "de": "Indien – höchster Punkt: Kangchendzönga, 8.586 m.",
+        "en": "India – highest point: Kanchenjunga, 8,586 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q82019"
+      },
+      "basis": {
+        "elevation": "8586.0",
+        "point": "Q82019"
+      },
+      "hash": "8bfa2590516a"
+    },
+    {
+      "id": "fact.IN.lowest-point",
+      "text": {
+        "de": "Indien – tiefster Punkt: Kuttanad, 2 m unter dem Meeresspiegel.",
+        "en": "India – lowest point: Kuttanad, 2 m below sea level."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1435109"
+      },
+      "basis": {
+        "belowSeaLevel": "2.2",
+        "elevation": "-2.2",
+        "point": "Q1435109"
+      },
+      "hash": "d6df9e8e26ea"
+    },
+    {
+      "id": "fact.IQ.highest-point",
+      "text": {
+        "de": "Irak – höchster Punkt: Cheekha Dar, 3.611 m.",
+        "en": "Iraq – highest point: Cheekha Dar, 3,611 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1068860"
+      },
+      "basis": {
+        "elevation": "3611.0",
+        "point": "Q1068860"
+      },
+      "hash": "a8672010c2a0"
+    },
+    {
       "id": "fact.IR.area-vs-germany",
       "text": {
         "de": "Iran – Fläche: etwa 4,6-mal so groß wie Deutschland.",
@@ -1922,6 +3600,23 @@
         "ratio": "4.6153"
       },
       "hash": "557e7382c2e0"
+    },
+    {
+      "id": "fact.IR.lowest-point",
+      "text": {
+        "de": "Iran – tiefster Punkt: Kaspisches Meer, 28 m unter dem Meeresspiegel.",
+        "en": "Iran – lowest point: Caspian Sea, 28 m below sea level."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q5484"
+      },
+      "basis": {
+        "belowSeaLevel": "28",
+        "elevation": "-28.0",
+        "point": "Q5484"
+      },
+      "hash": "741c4f4cfe3d"
     },
     {
       "id": "fact.IS.area-vs-germany",
@@ -1941,6 +3636,22 @@
       "hash": "6191c67ee533"
     },
     {
+      "id": "fact.IS.highest-point",
+      "text": {
+        "de": "Island – höchster Punkt: Hvannadalshnúkur, 2.110 m.",
+        "en": "Iceland – highest point: Hvannadalshnúkur, 2,110 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q140084"
+      },
+      "basis": {
+        "elevation": "2110.0",
+        "point": "Q140084"
+      },
+      "hash": "6dea13b8a809"
+    },
+    {
       "id": "fact.IT.currency-shared",
       "text": {
         "de": "Italien – Währung: wird auch in 26 weiteren Ländern verwendet.",
@@ -1956,6 +3667,39 @@
         "currency": "EUR"
       },
       "hash": "0096408b8c6c"
+    },
+    {
+      "id": "fact.IT.highest-point",
+      "text": {
+        "de": "Italien – höchster Punkt: Mont Blanc, 4.806 m.",
+        "en": "Italy – highest point: Mont Blanc, 4,806 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q583"
+      },
+      "basis": {
+        "elevation": "4805.59",
+        "point": "Q583"
+      },
+      "hash": "b0df32e2a58f"
+    },
+    {
+      "id": "fact.IT.lowest-point",
+      "text": {
+        "de": "Italien – tiefster Punkt: Contane, 3 m unter dem Meeresspiegel.",
+        "en": "Italy – lowest point: Contane, 3 m below sea level."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q3687778"
+      },
+      "basis": {
+        "belowSeaLevel": "3.44",
+        "elevation": "-3.44",
+        "point": "Q3687778"
+      },
+      "hash": "a784d757e197"
     },
     {
       "id": "fact.JM.area-vs-germany",
@@ -1992,6 +3736,37 @@
       "hash": "90afd37b1f51"
     },
     {
+      "id": "fact.JM.driving-side",
+      "text": {
+        "de": "Jamaika – Straßenverkehr: Hier fährt man links.",
+        "en": "Jamaica – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q766"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "ede8e230fe48"
+    },
+    {
+      "id": "fact.JM.highest-point",
+      "text": {
+        "de": "Jamaika – höchster Punkt: Blue Mountain Peak, 2.256 m.",
+        "en": "Jamaica – highest point: Blue Mountain Peak, 2,256 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q885798"
+      },
+      "basis": {
+        "elevation": "2256.0",
+        "point": "Q885798"
+      },
+      "hash": "d7e65919641b"
+    },
+    {
       "id": "fact.JO.area-vs-germany",
       "text": {
         "de": "Jordanien – Fläche: Deutschland ist etwa 4-mal so groß.",
@@ -2026,6 +3801,134 @@
       "hash": "e90402ef22f0"
     },
     {
+      "id": "fact.JO.highest-point",
+      "text": {
+        "de": "Jordanien – höchster Punkt: Dschabal Umm ad-Dami, 1.854 m.",
+        "en": "Jordan – highest point: Jabal Umm ad Dami, 1,854 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1261902"
+      },
+      "basis": {
+        "elevation": "1854.0",
+        "point": "Q1261902"
+      },
+      "hash": "a8d732438502"
+    },
+    {
+      "id": "fact.JO.lowest-point",
+      "text": {
+        "de": "Jordanien – tiefster Punkt: Totes Meer, 442 m unter dem Meeresspiegel.",
+        "en": "Jordan – lowest point: Dead Sea, 442 m below sea level."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q23883"
+      },
+      "basis": {
+        "belowSeaLevel": "441.53",
+        "elevation": "-441.53",
+        "point": "Q23883"
+      },
+      "hash": "8901510e5525"
+    },
+    {
+      "id": "fact.JP.driving-side",
+      "text": {
+        "de": "Japan – Straßenverkehr: Hier fährt man links.",
+        "en": "Japan – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q17"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "676ccd57e2e8"
+    },
+    {
+      "id": "fact.JP.highest-point",
+      "text": {
+        "de": "Japan – höchster Punkt: Fuji, 3.777 m.",
+        "en": "Japan – highest point: Mount Fuji, 3,777 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q39231"
+      },
+      "basis": {
+        "elevation": "3777.24",
+        "point": "Q39231"
+      },
+      "hash": "0496781408de"
+    },
+    {
+      "id": "fact.JP.lowest-point",
+      "text": {
+        "de": "Japan – tiefster Punkt: Hachirōgata, 15 m unter dem Meeresspiegel.",
+        "en": "Japan – lowest point: Hachirōgata, 15 m below sea level."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1364781"
+      },
+      "basis": {
+        "belowSeaLevel": "15",
+        "elevation": "-15.0",
+        "point": "Q1364781"
+      },
+      "hash": "0508d457ee81"
+    },
+    {
+      "id": "fact.KE.driving-side",
+      "text": {
+        "de": "Kenia – Straßenverkehr: Hier fährt man links.",
+        "en": "Kenya – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q114"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "de9600e802e8"
+    },
+    {
+      "id": "fact.KE.highest-point",
+      "text": {
+        "de": "Kenia – höchster Punkt: Mount-Kenya-Massiv, 5.199 m.",
+        "en": "Kenya – highest point: Mount Kenya, 5,199 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q172070"
+      },
+      "basis": {
+        "elevation": "5199.0",
+        "point": "Q172070"
+      },
+      "hash": "ff9cdd0f1640"
+    },
+    {
+      "id": "fact.KG.highest-point",
+      "text": {
+        "de": "Kirgisistan – höchster Punkt: Pik Pobedy, 7.439 m.",
+        "en": "Kyrgyzstan – highest point: Jengish Chokusu, 7,439 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q332762"
+      },
+      "basis": {
+        "elevation": "7439.0",
+        "point": "Q332762"
+      },
+      "hash": "b38296dca347"
+    },
+    {
       "id": "fact.KG.landlocked",
       "text": {
         "de": "Kirgisistan – Binnenstaat: kein Zugang zum offenen Meer.",
@@ -2039,6 +3942,22 @@
         "landlocked": "true"
       },
       "hash": "68df2548c0c0"
+    },
+    {
+      "id": "fact.KH.highest-point",
+      "text": {
+        "de": "Kambodscha – höchster Punkt: Phnom Aural, 1.813 m.",
+        "en": "Cambodia – highest point: Phnom Aural, 1,813 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q539772"
+      },
+      "basis": {
+        "elevation": "1813.0",
+        "point": "Q539772"
+      },
+      "hash": "cc3e82e976e0"
     },
     {
       "id": "fact.KI.area-vs-germany",
@@ -2075,6 +3994,37 @@
       "hash": "eff017d25c22"
     },
     {
+      "id": "fact.KI.driving-side",
+      "text": {
+        "de": "Kiribati – Straßenverkehr: Hier fährt man links.",
+        "en": "Kiribati – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q710"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "d58a6c14d477"
+    },
+    {
+      "id": "fact.KI.highest-point",
+      "text": {
+        "de": "Kiribati – höchster Punkt: Banaba, 81 m.",
+        "en": "Kiribati – highest point: Banaba Island, 81 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q271901"
+      },
+      "basis": {
+        "elevation": "81.0",
+        "point": "Q271901"
+      },
+      "hash": "2cc8cc3954ec"
+    },
+    {
       "id": "fact.KM.area-vs-germany",
       "text": {
         "de": "Komoren – Fläche: Deutschland ist etwa 190-mal so groß.",
@@ -2090,6 +4040,22 @@
         "ratio": "191.7905"
       },
       "hash": "c0638b77dd93"
+    },
+    {
+      "id": "fact.KM.highest-point",
+      "text": {
+        "de": "Komoren – höchster Punkt: Karthala, 2.361 m.",
+        "en": "Comoros – highest point: Mount Karthala, 2,361 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q527548"
+      },
+      "basis": {
+        "elevation": "2361.0",
+        "point": "Q527548"
+      },
+      "hash": "0054a53fbc4e"
     },
     {
       "id": "fact.KN.area-rank",
@@ -2160,6 +4126,37 @@
       "hash": "ff1f9cc92a32"
     },
     {
+      "id": "fact.KN.driving-side",
+      "text": {
+        "de": "St. Kitts und Nevis – Straßenverkehr: Hier fährt man links.",
+        "en": "Saint Kitts and Nevis – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q763"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "7ed101c91604"
+    },
+    {
+      "id": "fact.KN.highest-point",
+      "text": {
+        "de": "St. Kitts und Nevis – höchster Punkt: Mount Liamuiga, 1.156 m.",
+        "en": "Saint Kitts and Nevis – highest point: Mount Liamuiga, 1,156 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1269774"
+      },
+      "basis": {
+        "elevation": "1156.0",
+        "point": "Q1269774"
+      },
+      "hash": "dd2f7602d965"
+    },
+    {
       "id": "fact.KP.area-vs-germany",
       "text": {
         "de": "Nordkorea – Fläche: Deutschland ist etwa 3-mal so groß.",
@@ -2175,6 +4172,22 @@
         "ratio": "2.9627"
       },
       "hash": "f935e777fd0a"
+    },
+    {
+      "id": "fact.KP.highest-point",
+      "text": {
+        "de": "Nordkorea – höchster Punkt: Paektusan, 2.744 m.",
+        "en": "North Korea – highest point: Baekdu Mountain, 2,744 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q107635"
+      },
+      "basis": {
+        "elevation": "2744.0",
+        "point": "Q107635"
+      },
+      "hash": "938ad672ee51"
     },
     {
       "id": "fact.KR.area-vs-germany",
@@ -2194,6 +4207,22 @@
       "hash": "6fdfa80e8188"
     },
     {
+      "id": "fact.KR.highest-point",
+      "text": {
+        "de": "Südkorea – höchster Punkt: Hallasan, 1.947 m.",
+        "en": "South Korea – highest point: Hallasan, 1,947 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q494645"
+      },
+      "basis": {
+        "elevation": "1947.06",
+        "point": "Q494645"
+      },
+      "hash": "2fc71c1d7cfa"
+    },
+    {
       "id": "fact.KW.area-vs-germany",
       "text": {
         "de": "Kuwait – Fläche: Deutschland ist etwa 20-mal so groß.",
@@ -2209,6 +4238,22 @@
         "ratio": "20.0423"
       },
       "hash": "9b4c841cbc02"
+    },
+    {
+      "id": "fact.KW.highest-point",
+      "text": {
+        "de": "Kuwait – höchster Punkt: Mutla Ridge, 140 m.",
+        "en": "Kuwait – highest point: Mutla Ridge, 140 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q4116111"
+      },
+      "basis": {
+        "elevation": "140.0",
+        "point": "Q4116111"
+      },
+      "hash": "6babfb6f2ec6"
     },
     {
       "id": "fact.KZ.area-vs-germany",
@@ -2228,6 +4273,22 @@
       "hash": "abafb3fe7678"
     },
     {
+      "id": "fact.KZ.highest-point",
+      "text": {
+        "de": "Kasachstan – höchster Punkt: Khan Tengri, 7.010 m.",
+        "en": "Kazakhstan – highest point: Khan Tengri, 7,010 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q211529"
+      },
+      "basis": {
+        "elevation": "7010.0",
+        "point": "Q211529"
+      },
+      "hash": "47748918b6fb"
+    },
+    {
       "id": "fact.KZ.landlocked",
       "text": {
         "de": "Kasachstan – Binnenstaat: kein Zugang zum offenen Meer.",
@@ -2241,6 +4302,22 @@
         "landlocked": "true"
       },
       "hash": "69c65028b545"
+    },
+    {
+      "id": "fact.LA.highest-point",
+      "text": {
+        "de": "Laos – höchster Punkt: Phu Bia, 2.819 m.",
+        "en": "Laos – highest point: Phou Bia, 2,819 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q239485"
+      },
+      "basis": {
+        "elevation": "2819.0",
+        "point": "Q239485"
+      },
+      "hash": "98d7ded5ad57"
     },
     {
       "id": "fact.LA.landlocked",
@@ -2273,6 +4350,22 @@
         "ratio": "34.1670"
       },
       "hash": "1f028bd7eca5"
+    },
+    {
+      "id": "fact.LB.highest-point",
+      "text": {
+        "de": "Libanon – höchster Punkt: Al-Qurnat as-Sauda, 3.088 m.",
+        "en": "Lebanon – highest point: Qurnat as Sawda', 3,088 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q311330"
+      },
+      "basis": {
+        "elevation": "3088.0",
+        "point": "Q311330"
+      },
+      "hash": "e08c46d2c222"
     },
     {
       "id": "fact.LC.area-vs-germany",
@@ -2324,6 +4417,37 @@
         "currency": "XCD"
       },
       "hash": "27cba8ab2f8d"
+    },
+    {
+      "id": "fact.LC.driving-side",
+      "text": {
+        "de": "St. Lucia – Straßenverkehr: Hier fährt man links.",
+        "en": "Saint Lucia – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q760"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "3dc2a5a3898a"
+    },
+    {
+      "id": "fact.LC.highest-point",
+      "text": {
+        "de": "St. Lucia – höchster Punkt: Mount Gimie, 952 m.",
+        "en": "Saint Lucia – highest point: Mount Gimie, 952 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1811114"
+      },
+      "basis": {
+        "elevation": "952.4",
+        "point": "Q1811114"
+      },
+      "hash": "63facd7c861a"
     },
     {
       "id": "fact.LI.area-rank",
@@ -2393,6 +4517,22 @@
       "hash": "573c8638454a"
     },
     {
+      "id": "fact.LI.highest-point",
+      "text": {
+        "de": "Liechtenstein – höchster Punkt: Grauspitz, 2.599 m.",
+        "en": "Liechtenstein – highest point: Grauspitz, 2,599 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q665000"
+      },
+      "basis": {
+        "elevation": "2599.0",
+        "point": "Q665000"
+      },
+      "hash": "3f46a6954871"
+    },
+    {
       "id": "fact.LI.landlocked",
       "text": {
         "de": "Liechtenstein – Binnenstaat: kein Zugang zum offenen Meer.",
@@ -2425,6 +4565,37 @@
       "hash": "04fb6e14ce74"
     },
     {
+      "id": "fact.LK.driving-side",
+      "text": {
+        "de": "Sri Lanka – Straßenverkehr: Hier fährt man links.",
+        "en": "Sri Lanka – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q854"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "cfa13a58082e"
+    },
+    {
+      "id": "fact.LK.highest-point",
+      "text": {
+        "de": "Sri Lanka – höchster Punkt: Pidurutalagala, 2.524 m.",
+        "en": "Sri Lanka – highest point: Pidurutalagala, 2,524 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1146327"
+      },
+      "basis": {
+        "elevation": "2524.0",
+        "point": "Q1146327"
+      },
+      "hash": "3ce715d7df20"
+    },
+    {
       "id": "fact.LR.area-vs-germany",
       "text": {
         "de": "Liberia – Fläche: Deutschland ist etwa 3,2-mal so groß.",
@@ -2442,6 +4613,22 @@
       "hash": "d6be6970d3e3"
     },
     {
+      "id": "fact.LR.highest-point",
+      "text": {
+        "de": "Liberia – höchster Punkt: Mount Wuteve, 1.440 m.",
+        "en": "Liberia – highest point: Mount Wuteve, 1,440 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1950836"
+      },
+      "basis": {
+        "elevation": "1440.0",
+        "point": "Q1950836"
+      },
+      "hash": "dce4966aa36d"
+    },
+    {
       "id": "fact.LS.area-vs-germany",
       "text": {
         "de": "Lesotho – Fläche: Deutschland ist etwa 12-mal so groß.",
@@ -2457,6 +4644,37 @@
         "ratio": "11.7646"
       },
       "hash": "7720dee86b5f"
+    },
+    {
+      "id": "fact.LS.driving-side",
+      "text": {
+        "de": "Lesotho – Straßenverkehr: Hier fährt man links.",
+        "en": "Lesotho – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1013"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "a34cc56946d8"
+    },
+    {
+      "id": "fact.LS.highest-point",
+      "text": {
+        "de": "Lesotho – höchster Punkt: Thabana Ntlenyana, 3.482 m.",
+        "en": "Lesotho – highest point: Thabana Ntlenyana, 3,482 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q733132"
+      },
+      "basis": {
+        "elevation": "3482.0",
+        "point": "Q733132"
+      },
+      "hash": "87dbc066778d"
     },
     {
       "id": "fact.LS.landlocked",
@@ -2508,6 +4726,22 @@
       "hash": "b59b4a208b1c"
     },
     {
+      "id": "fact.LT.highest-point",
+      "text": {
+        "de": "Litauen – höchster Punkt: Aukštojas, 294 m.",
+        "en": "Lithuania – highest point: Aukštojas Hill, 294 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q771431"
+      },
+      "basis": {
+        "elevation": "293.84",
+        "point": "Q771431"
+      },
+      "hash": "dc326e394552"
+    },
+    {
       "id": "fact.LU.currency-shared",
       "text": {
         "de": "Luxemburg – Währung: wird auch in 26 weiteren Ländern verwendet.",
@@ -2523,6 +4757,22 @@
         "currency": "EUR"
       },
       "hash": "7eb0e6ced3b9"
+    },
+    {
+      "id": "fact.LU.highest-point",
+      "text": {
+        "de": "Luxemburg – höchster Punkt: Kneiff, 560 m.",
+        "en": "Luxembourg – highest point: Kneiff, 560 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q24457"
+      },
+      "basis": {
+        "elevation": "560.0",
+        "point": "Q24457"
+      },
+      "hash": "d56ae1aae286"
     },
     {
       "id": "fact.LU.landlocked",
@@ -2574,6 +4824,22 @@
       "hash": "f75acd7f0d22"
     },
     {
+      "id": "fact.LV.highest-point",
+      "text": {
+        "de": "Lettland – höchster Punkt: Gaiziņkalns, 312 m.",
+        "en": "Latvia – highest point: Gaiziņkalns, 312 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1122342"
+      },
+      "basis": {
+        "elevation": "311.94",
+        "point": "Q1122342"
+      },
+      "hash": "ba4662b47649"
+    },
+    {
       "id": "fact.LY.area-vs-germany",
       "text": {
         "de": "Libyen – Fläche: etwa 4,9-mal so groß wie Deutschland.",
@@ -2589,6 +4855,72 @@
         "ratio": "4.9271"
       },
       "hash": "caf828614213"
+    },
+    {
+      "id": "fact.LY.highest-point",
+      "text": {
+        "de": "Libyen – höchster Punkt: Bikku Bitti, 2.267 m.",
+        "en": "Libya – highest point: Bikku Bitti, 2,267 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q860146"
+      },
+      "basis": {
+        "elevation": "2267.0",
+        "point": "Q860146"
+      },
+      "hash": "903c1ad1b5ae"
+    },
+    {
+      "id": "fact.LY.lowest-point",
+      "text": {
+        "de": "Libyen – tiefster Punkt: Sabkhat Ghuzayyil, 47 m unter dem Meeresspiegel.",
+        "en": "Libya – lowest point: Sabkhat Ghuzayyil, 47 m below sea level."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q48212"
+      },
+      "basis": {
+        "belowSeaLevel": "47",
+        "elevation": "-47.0",
+        "point": "Q48212"
+      },
+      "hash": "1ce46e62da87"
+    },
+    {
+      "id": "fact.MA.highest-point",
+      "text": {
+        "de": "Marokko – höchster Punkt: Tubqal, 4.167 m.",
+        "en": "Morocco – highest point: Jbel Toubkal, 4,167 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q503433"
+      },
+      "basis": {
+        "elevation": "4167.0",
+        "point": "Q503433"
+      },
+      "hash": "4898b8eeea86"
+    },
+    {
+      "id": "fact.MA.lowest-point",
+      "text": {
+        "de": "Marokko – tiefster Punkt: Sabcha Tah, 55 m unter dem Meeresspiegel.",
+        "en": "Morocco – lowest point: Sebkha Tah, 55 m below sea level."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q3476951"
+      },
+      "basis": {
+        "belowSeaLevel": "55",
+        "elevation": "-55.0",
+        "point": "Q3476951"
+      },
+      "hash": "9fff59ccd19a"
     },
     {
       "id": "fact.MC.area-rank",
@@ -2642,6 +4974,22 @@
       "hash": "fe5b15ff6669"
     },
     {
+      "id": "fact.MC.highest-point",
+      "text": {
+        "de": "Monaco – höchster Punkt: Chemin des Révoires, 162 m.",
+        "en": "Monaco – highest point: Chemin des Révoires, 162 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1069352"
+      },
+      "basis": {
+        "elevation": "162.0",
+        "point": "Q1069352"
+      },
+      "hash": "3410dc9a5c97"
+    },
+    {
       "id": "fact.MD.area-vs-germany",
       "text": {
         "de": "Republik Moldau – Fläche: Deutschland ist etwa 11-mal so groß.",
@@ -2657,6 +5005,22 @@
         "ratio": "10.5511"
       },
       "hash": "8942696406f3"
+    },
+    {
+      "id": "fact.MD.highest-point",
+      "text": {
+        "de": "Republik Moldau – höchster Punkt: Dealul Bălănești, 430 m.",
+        "en": "Moldova – highest point: Bălănești Hill, 430 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q47940"
+      },
+      "basis": {
+        "elevation": "430.0",
+        "point": "Q47940"
+      },
+      "hash": "df78b4c83c77"
     },
     {
       "id": "fact.MD.landlocked",
@@ -2706,6 +5070,38 @@
         "currency": "EUR"
       },
       "hash": "d98ac6a57c6a"
+    },
+    {
+      "id": "fact.ME.highest-point",
+      "text": {
+        "de": "Montenegro – höchster Punkt: Zla Kolata, 2.534 m.",
+        "en": "Montenegro – highest point: Zla Kolata, 2,534 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q2720697"
+      },
+      "basis": {
+        "elevation": "2534.0",
+        "point": "Q2720697"
+      },
+      "hash": "925f8e630098"
+    },
+    {
+      "id": "fact.MG.highest-point",
+      "text": {
+        "de": "Madagaskar – höchster Punkt: Maromokotro, 2.876 m.",
+        "en": "Madagascar – highest point: Maromokotro, 2,876 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1147144"
+      },
+      "basis": {
+        "elevation": "2876.0",
+        "point": "Q1147144"
+      },
+      "hash": "4a601021ccc2"
     },
     {
       "id": "fact.MH.area-rank",
@@ -2759,6 +5155,22 @@
       "hash": "468069f0b403"
     },
     {
+      "id": "fact.MH.highest-point",
+      "text": {
+        "de": "Marshallinseln – höchster Punkt: Likiep, 10 m.",
+        "en": "Marshall Islands – highest point: Likiep Atoll, 10 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q518353"
+      },
+      "basis": {
+        "elevation": "10.0",
+        "point": "Q518353"
+      },
+      "hash": "b079090e6b02"
+    },
+    {
       "id": "fact.MK.area-vs-germany",
       "text": {
         "de": "Nordmazedonien – Fläche: Deutschland ist etwa 14-mal so groß.",
@@ -2774,6 +5186,22 @@
         "ratio": "13.8885"
       },
       "hash": "2382782e1aab"
+    },
+    {
+      "id": "fact.MK.highest-point",
+      "text": {
+        "de": "Nordmazedonien – höchster Punkt: Korab, 2.764 m.",
+        "en": "North Macedonia – highest point: Korab, 2,764 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q912579"
+      },
+      "basis": {
+        "elevation": "2764.0",
+        "point": "Q912579"
+      },
+      "hash": "60bdd4ff8dcb"
     },
     {
       "id": "fact.MK.landlocked",
@@ -2825,6 +5253,22 @@
       "hash": "3eccde0b7106"
     },
     {
+      "id": "fact.ML.highest-point",
+      "text": {
+        "de": "Mali – höchster Punkt: Hombori Tondo, 1.153 m.",
+        "en": "Mali – highest point: Mount Hombori, 1,153 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1454300"
+      },
+      "basis": {
+        "elevation": "1153.0",
+        "point": "Q1454300"
+      },
+      "hash": "7584ef06a9b1"
+    },
+    {
       "id": "fact.ML.landlocked",
       "text": {
         "de": "Mali – Binnenstaat: kein Zugang zum offenen Meer.",
@@ -2838,6 +5282,22 @@
         "landlocked": "true"
       },
       "hash": "cf8d7fb8e798"
+    },
+    {
+      "id": "fact.MM.highest-point",
+      "text": {
+        "de": "Myanmar – höchster Punkt: Hkakabo Razi, 5.881 m.",
+        "en": "Myanmar – highest point: Hkakabo Razi, 5,881 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q870063"
+      },
+      "basis": {
+        "elevation": "5881.0",
+        "point": "Q870063"
+      },
+      "hash": "9fc6a81c7f07"
     },
     {
       "id": "fact.MN.area-vs-germany",
@@ -2855,6 +5315,22 @@
         "ratio": "4.3799"
       },
       "hash": "c9832c5b97bf"
+    },
+    {
+      "id": "fact.MN.highest-point",
+      "text": {
+        "de": "Mongolei – höchster Punkt: Chüiten-Gipfel, 4.374 m.",
+        "en": "Mongolia – highest point: Hüiten Peak, 4,374 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1091113"
+      },
+      "basis": {
+        "elevation": "4374.0",
+        "point": "Q1091113"
+      },
+      "hash": "65f2835d60a7"
     },
     {
       "id": "fact.MN.landlocked",
@@ -2887,6 +5363,39 @@
         "ratio": "2.8862"
       },
       "hash": "686ea4580c32"
+    },
+    {
+      "id": "fact.MR.highest-point",
+      "text": {
+        "de": "Mauretanien – höchster Punkt: Kediet Ijill, 915 m.",
+        "en": "Mauritania – highest point: Kediet ej Jill, 915 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q2595789"
+      },
+      "basis": {
+        "elevation": "915.0",
+        "point": "Q2595789"
+      },
+      "hash": "f28122fef173"
+    },
+    {
+      "id": "fact.MR.lowest-point",
+      "text": {
+        "de": "Mauretanien – tiefster Punkt: Sebkha de Ndrhamcha, 5 m unter dem Meeresspiegel.",
+        "en": "Mauritania – lowest point: Sebkha de Ndrhamcha, 5 m below sea level."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q7442787"
+      },
+      "basis": {
+        "belowSeaLevel": "5",
+        "elevation": "-5.0",
+        "point": "Q7442787"
+      },
+      "hash": "4947ebbd2732"
     },
     {
       "id": "fact.MT.area-rank",
@@ -2940,6 +5449,37 @@
       "hash": "104a0205dfe3"
     },
     {
+      "id": "fact.MT.driving-side",
+      "text": {
+        "de": "Malta – Straßenverkehr: Hier fährt man links.",
+        "en": "Malta – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q233"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "7c7bf8f7108c"
+    },
+    {
+      "id": "fact.MT.highest-point",
+      "text": {
+        "de": "Malta – höchster Punkt: Ta’ Dmejrek, 253 m.",
+        "en": "Malta – highest point: Ta' Dmejrek, 253 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1850604"
+      },
+      "basis": {
+        "elevation": "253.0",
+        "point": "Q1850604"
+      },
+      "hash": "d5e0f6981b06"
+    },
+    {
       "id": "fact.MU.area-vs-germany",
       "text": {
         "de": "Mauritius – Fläche: Deutschland ist etwa 180-mal so groß.",
@@ -2955,6 +5495,37 @@
         "ratio": "175.0559"
       },
       "hash": "ec46f1a98ffd"
+    },
+    {
+      "id": "fact.MU.driving-side",
+      "text": {
+        "de": "Mauritius – Straßenverkehr: Hier fährt man links.",
+        "en": "Mauritius – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1027"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "4e4a98f20a4c"
+    },
+    {
+      "id": "fact.MU.highest-point",
+      "text": {
+        "de": "Mauritius – höchster Punkt: Piton de la Petite Rivière Noire, 828 m.",
+        "en": "Mauritius – highest point: Piton de la Petite Rivière Noire, 828 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1760978"
+      },
+      "basis": {
+        "elevation": "828.0",
+        "point": "Q1760978"
+      },
+      "hash": "e12f02f0d975"
     },
     {
       "id": "fact.MV.area-rank",
@@ -2991,6 +5562,21 @@
       "hash": "67d49bad6edf"
     },
     {
+      "id": "fact.MV.driving-side",
+      "text": {
+        "de": "Malediven – Straßenverkehr: Hier fährt man links.",
+        "en": "Maldives – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q826"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "9d82ee6d6ed6"
+    },
+    {
       "id": "fact.MW.area-vs-germany",
       "text": {
         "de": "Malawi – Fläche: Deutschland ist etwa 3-mal so groß.",
@@ -3006,6 +5592,37 @@
         "ratio": "3.0140"
       },
       "hash": "d383904dfa32"
+    },
+    {
+      "id": "fact.MW.driving-side",
+      "text": {
+        "de": "Malawi – Straßenverkehr: Hier fährt man links.",
+        "en": "Malawi – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1020"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "35db1d27baa1"
+    },
+    {
+      "id": "fact.MW.highest-point",
+      "text": {
+        "de": "Malawi – höchster Punkt: Mulanje Massiv, 3.002 m.",
+        "en": "Malawi – highest point: Mulanje Massif, 3,002 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1510436"
+      },
+      "basis": {
+        "elevation": "3002.0",
+        "point": "Q1510436"
+      },
+      "hash": "98d332fc545c"
     },
     {
       "id": "fact.MW.landlocked",
@@ -3040,6 +5657,70 @@
       "hash": "1962c26b6236"
     },
     {
+      "id": "fact.MX.highest-point",
+      "text": {
+        "de": "Mexiko – höchster Punkt: Citlaltépetl, 5.636 m.",
+        "en": "Mexico – highest point: Citlaltepetl, 5,636 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q238147"
+      },
+      "basis": {
+        "elevation": "5636.0",
+        "point": "Q238147"
+      },
+      "hash": "70c4f23b1363"
+    },
+    {
+      "id": "fact.MX.lowest-point",
+      "text": {
+        "de": "Mexiko – tiefster Punkt: Laguna Salada, 10 m unter dem Meeresspiegel.",
+        "en": "Mexico – lowest point: Laguna Salada, 10 m below sea level."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q2004295"
+      },
+      "basis": {
+        "belowSeaLevel": "10",
+        "elevation": "-10.0",
+        "point": "Q2004295"
+      },
+      "hash": "de80f36957ad"
+    },
+    {
+      "id": "fact.MY.driving-side",
+      "text": {
+        "de": "Malaysia – Straßenverkehr: Hier fährt man links.",
+        "en": "Malaysia – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q833"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "bbbc02ec67be"
+    },
+    {
+      "id": "fact.MY.highest-point",
+      "text": {
+        "de": "Malaysia – höchster Punkt: Kinabalu, 4.095 m.",
+        "en": "Malaysia – highest point: Mount Kinabalu, 4,095 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q60967"
+      },
+      "basis": {
+        "elevation": "4095.0",
+        "point": "Q60967"
+      },
+      "hash": "024fe59a8618"
+    },
+    {
       "id": "fact.MZ.area-vs-germany",
       "text": {
         "de": "Mosambik – Fläche: etwa 2,2-mal so groß wie Deutschland.",
@@ -3057,6 +5738,37 @@
       "hash": "4dae927e3b0d"
     },
     {
+      "id": "fact.MZ.driving-side",
+      "text": {
+        "de": "Mosambik – Straßenverkehr: Hier fährt man links.",
+        "en": "Mozambique – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1029"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "b17f39da82ff"
+    },
+    {
+      "id": "fact.MZ.highest-point",
+      "text": {
+        "de": "Mosambik – höchster Punkt: Monte Binga, 2.436 m.",
+        "en": "Mozambique – highest point: Monte Binga, 2,436 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1353678"
+      },
+      "basis": {
+        "elevation": "2436.0",
+        "point": "Q1353678"
+      },
+      "hash": "300b3dcc41cd"
+    },
+    {
       "id": "fact.NA.area-vs-germany",
       "text": {
         "de": "Namibia – Fläche: etwa 2,3-mal so groß wie Deutschland.",
@@ -3072,6 +5784,37 @@
         "ratio": "2.3119"
       },
       "hash": "f849106d5e4f"
+    },
+    {
+      "id": "fact.NA.driving-side",
+      "text": {
+        "de": "Namibia – Straßenverkehr: Hier fährt man links.",
+        "en": "Namibia – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1030"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "6781313292dc"
+    },
+    {
+      "id": "fact.NA.highest-point",
+      "text": {
+        "de": "Namibia – höchster Punkt: Brandbergmassiv, 2.573 m.",
+        "en": "Namibia – highest point: Brandberg, 2,573 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q897834"
+      },
+      "basis": {
+        "elevation": "2573.0",
+        "point": "Q897834"
+      },
+      "hash": "83cf6aa97075"
     },
     {
       "id": "fact.NE.area-vs-germany",
@@ -3108,6 +5851,22 @@
       "hash": "077dd51d702e"
     },
     {
+      "id": "fact.NE.highest-point",
+      "text": {
+        "de": "Niger – höchster Punkt: Idoukal-n-Taghès, 2.022 m.",
+        "en": "Niger – highest point: Mont Idoukal-n-Taghès, 2,022 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q3042286"
+      },
+      "basis": {
+        "elevation": "2022.0",
+        "point": "Q3042286"
+      },
+      "hash": "f38a8fc587f9"
+    },
+    {
       "id": "fact.NE.landlocked",
       "text": {
         "de": "Niger – Binnenstaat: kein Zugang zum offenen Meer.",
@@ -3140,6 +5899,22 @@
       "hash": "e16f696c7459"
     },
     {
+      "id": "fact.NG.highest-point",
+      "text": {
+        "de": "Nigeria – höchster Punkt: Chappal Waddi, 2.419 m.",
+        "en": "Nigeria – highest point: Chappal Waddi, 2,419 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q976055"
+      },
+      "basis": {
+        "elevation": "2419.0",
+        "point": "Q976055"
+      },
+      "hash": "2bece1c454a8"
+    },
+    {
       "id": "fact.NI.area-vs-germany",
       "text": {
         "de": "Nicaragua – Fläche: Deutschland ist etwa 2,7-mal so groß.",
@@ -3155,6 +5930,22 @@
         "ratio": "2.7392"
       },
       "hash": "21db1dbffe78"
+    },
+    {
+      "id": "fact.NI.highest-point",
+      "text": {
+        "de": "Nicaragua – höchster Punkt: Cerro Mogotón, 2.107 m.",
+        "en": "Nicaragua – highest point: Cerro Mogotón, 2,107 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q2092378"
+      },
+      "basis": {
+        "elevation": "2107.0",
+        "point": "Q2092378"
+      },
+      "hash": "0ddce0e759ed"
     },
     {
       "id": "fact.NL.currency-shared",
@@ -3174,6 +5965,38 @@
       "hash": "fc177dee932a"
     },
     {
+      "id": "fact.NL.highest-point",
+      "text": {
+        "de": "Niederlande – höchster Punkt: Mount Scenery, 870 m.",
+        "en": "Netherlands – highest point: Mount Scenery, 870 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1301834"
+      },
+      "basis": {
+        "elevation": "870.0",
+        "point": "Q1301834"
+      },
+      "hash": "69c032ea9402"
+    },
+    {
+      "id": "fact.NO.highest-point",
+      "text": {
+        "de": "Norwegen – höchster Punkt: Galdhøpiggen, 2.469 m.",
+        "en": "Norway – highest point: Galdhøpiggen, 2,469 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q203942"
+      },
+      "basis": {
+        "elevation": "2468.854",
+        "point": "Q203942"
+      },
+      "hash": "1e39f0c029d4"
+    },
+    {
       "id": "fact.NP.area-vs-germany",
       "text": {
         "de": "Nepal – Fläche: Deutschland ist etwa 2,4-mal so groß.",
@@ -3189,6 +6012,37 @@
         "ratio": "2.4264"
       },
       "hash": "03736d75ccc3"
+    },
+    {
+      "id": "fact.NP.driving-side",
+      "text": {
+        "de": "Nepal – Straßenverkehr: Hier fährt man links.",
+        "en": "Nepal – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q837"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "9ce2cb1c3f11"
+    },
+    {
+      "id": "fact.NP.highest-point",
+      "text": {
+        "de": "Nepal – höchster Punkt: Mount Everest, 8.849 m.",
+        "en": "Nepal – highest point: Mount Everest, 8,849 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q513"
+      },
+      "basis": {
+        "elevation": "8848.86",
+        "point": "Q513"
+      },
+      "hash": "b596604dc8a1"
     },
     {
       "id": "fact.NP.landlocked",
@@ -3257,6 +6111,84 @@
       "hash": "ec794612ec51"
     },
     {
+      "id": "fact.NR.driving-side",
+      "text": {
+        "de": "Nauru – Straßenverkehr: Hier fährt man links.",
+        "en": "Nauru – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q697"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "7596fa5bf3d3"
+    },
+    {
+      "id": "fact.NR.highest-point",
+      "text": {
+        "de": "Nauru – höchster Punkt: Command Ridge, 71 m.",
+        "en": "Nauru – highest point: Command Ridge, 71 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q2667931"
+      },
+      "basis": {
+        "elevation": "71.0",
+        "point": "Q2667931"
+      },
+      "hash": "4a8dde3f85e7"
+    },
+    {
+      "id": "fact.NZ.driving-side",
+      "text": {
+        "de": "Neuseeland – Straßenverkehr: Hier fährt man links.",
+        "en": "New Zealand – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q664"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "17c2d4b3b507"
+    },
+    {
+      "id": "fact.NZ.highest-point",
+      "text": {
+        "de": "Neuseeland – höchster Punkt: Mount Cook, 3.724 m.",
+        "en": "New Zealand – highest point: Aoraki / Mount Cook, 3,724 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q5059"
+      },
+      "basis": {
+        "elevation": "3724.0",
+        "point": "Q5059"
+      },
+      "hash": "46b81b500df0"
+    },
+    {
+      "id": "fact.OM.highest-point",
+      "text": {
+        "de": "Oman – höchster Punkt: Dschabal Schams, 3.018 m.",
+        "en": "Oman – highest point: Jebel Shams, 3,018 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1261915"
+      },
+      "basis": {
+        "elevation": "3018.0",
+        "point": "Q1261915"
+      },
+      "hash": "449a86cb8874"
+    },
+    {
       "id": "fact.PA.area-vs-germany",
       "text": {
         "de": "Panama – Fläche: Deutschland ist etwa 4,7-mal so groß.",
@@ -3272,6 +6204,22 @@
         "ratio": "4.7352"
       },
       "hash": "c171d5d11c3b"
+    },
+    {
+      "id": "fact.PA.highest-point",
+      "text": {
+        "de": "Panama – höchster Punkt: Volcán Barú, 3.475 m.",
+        "en": "Panama – highest point: Volcan Baru, 3,475 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q594726"
+      },
+      "basis": {
+        "elevation": "3475.0",
+        "point": "Q594726"
+      },
+      "hash": "4c9bb5c40cd1"
     },
     {
       "id": "fact.PE.area-vs-germany",
@@ -3291,6 +6239,69 @@
       "hash": "c25cf924bbcc"
     },
     {
+      "id": "fact.PE.highest-point",
+      "text": {
+        "de": "Peru – höchster Punkt: Huascarán, 6.768 m.",
+        "en": "Peru – highest point: Huascarán, 6,768 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q200935"
+      },
+      "basis": {
+        "elevation": "6768.0",
+        "point": "Q200935"
+      },
+      "hash": "8fc5529da69e"
+    },
+    {
+      "id": "fact.PG.driving-side",
+      "text": {
+        "de": "Papua-Neuguinea – Straßenverkehr: Hier fährt man links.",
+        "en": "Papua New Guinea – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q691"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "eb98b11f4124"
+    },
+    {
+      "id": "fact.PG.highest-point",
+      "text": {
+        "de": "Papua-Neuguinea – höchster Punkt: Mount Wilhelm, 4.509 m.",
+        "en": "Papua New Guinea – highest point: Mount Wilhelm, 4,509 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q277441"
+      },
+      "basis": {
+        "elevation": "4509.0",
+        "point": "Q277441"
+      },
+      "hash": "a2ea7d55c8e6"
+    },
+    {
+      "id": "fact.PH.highest-point",
+      "text": {
+        "de": "Philippinen – höchster Punkt: Apo, 2.954 m.",
+        "en": "Philippines – highest point: Mount Apo, 2,954 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q455963"
+      },
+      "basis": {
+        "elevation": "2954.0",
+        "point": "Q455963"
+      },
+      "hash": "e1fa4f3bc0bf"
+    },
+    {
       "id": "fact.PK.area-vs-germany",
       "text": {
         "de": "Pakistan – Fläche: etwa 2,5-mal so groß wie Deutschland.",
@@ -3308,6 +6319,53 @@
       "hash": "a51a82953146"
     },
     {
+      "id": "fact.PK.driving-side",
+      "text": {
+        "de": "Pakistan – Straßenverkehr: Hier fährt man links.",
+        "en": "Pakistan – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q843"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "dca2fd1da04a"
+    },
+    {
+      "id": "fact.PK.highest-point",
+      "text": {
+        "de": "Pakistan – höchster Punkt: K2, 8.611 m.",
+        "en": "Pakistan – highest point: K2, 8,611 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q43512"
+      },
+      "basis": {
+        "elevation": "8611.0",
+        "point": "Q43512"
+      },
+      "hash": "3dcb35d353c9"
+    },
+    {
+      "id": "fact.PL.highest-point",
+      "text": {
+        "de": "Polen – höchster Punkt: Rysy, 2.501 m.",
+        "en": "Poland – highest point: Rysy, 2,501 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q672936"
+      },
+      "basis": {
+        "elevation": "2501.0",
+        "point": "Q672936"
+      },
+      "hash": "b62722fbc8c1"
+    },
+    {
       "id": "fact.PS.area-vs-germany",
       "text": {
         "de": "Palästina – Fläche: Deutschland ist etwa 57-mal so groß.",
@@ -3323,6 +6381,39 @@
         "ratio": "57.4138"
       },
       "hash": "c140b7fa8563"
+    },
+    {
+      "id": "fact.PS.highest-point",
+      "text": {
+        "de": "Palästina – höchster Punkt: Nabi Yunis, 1.026 m.",
+        "en": "Palestine – highest point: Mount Nabi Yunis, 1,026 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q6922335"
+      },
+      "basis": {
+        "elevation": "1026.0",
+        "point": "Q6922335"
+      },
+      "hash": "8388b4afb098"
+    },
+    {
+      "id": "fact.PS.lowest-point",
+      "text": {
+        "de": "Palästina – tiefster Punkt: Totes Meer, 442 m unter dem Meeresspiegel.",
+        "en": "Palestine – lowest point: Dead Sea, 442 m below sea level."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q23883"
+      },
+      "basis": {
+        "belowSeaLevel": "441.53",
+        "elevation": "-441.53",
+        "point": "Q23883"
+      },
+      "hash": "d68f74ec7e77"
     },
     {
       "id": "fact.PT.area-vs-germany",
@@ -3359,6 +6450,22 @@
       "hash": "6516f5a544c2"
     },
     {
+      "id": "fact.PT.highest-point",
+      "text": {
+        "de": "Portugal – höchster Punkt: Ponta do Pico, 2.351 m.",
+        "en": "Portugal – highest point: Mount Pico, 2,351 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q928681"
+      },
+      "basis": {
+        "elevation": "2351.0",
+        "point": "Q928681"
+      },
+      "hash": "818da7c2190f"
+    },
+    {
       "id": "fact.PW.area-vs-germany",
       "text": {
         "de": "Palau – Fläche: Deutschland ist etwa 780-mal so groß.",
@@ -3393,6 +6500,38 @@
       "hash": "8124d6f1e9d9"
     },
     {
+      "id": "fact.PW.highest-point",
+      "text": {
+        "de": "Palau – höchster Punkt: Mount Ngerchelchuus, 242 m.",
+        "en": "Palau – highest point: Mount Ngerchelchuus, 242 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1191219"
+      },
+      "basis": {
+        "elevation": "242.0",
+        "point": "Q1191219"
+      },
+      "hash": "53693181f7fa"
+    },
+    {
+      "id": "fact.PY.highest-point",
+      "text": {
+        "de": "Paraguay – höchster Punkt: Cerro Tres Kandú, 842 m.",
+        "en": "Paraguay – highest point: Cerro Tres Kandú, 842 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1055965"
+      },
+      "basis": {
+        "elevation": "842.0",
+        "point": "Q1055965"
+      },
+      "hash": "53f0d42ff148"
+    },
+    {
       "id": "fact.PY.landlocked",
       "text": {
         "de": "Paraguay – Binnenstaat: kein Zugang zum offenen Meer.",
@@ -3425,6 +6564,38 @@
       "hash": "44bdce992abf"
     },
     {
+      "id": "fact.QA.highest-point",
+      "text": {
+        "de": "Katar – höchster Punkt: Qurain Abu l-Baul, 103 m.",
+        "en": "Qatar – highest point: Qurayn Abu al Bawl, 103 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1633034"
+      },
+      "basis": {
+        "elevation": "103.0",
+        "point": "Q1633034"
+      },
+      "hash": "feda370a90b9"
+    },
+    {
+      "id": "fact.RO.highest-point",
+      "text": {
+        "de": "Rumänien – höchster Punkt: Moldoveanu, 2.544 m.",
+        "en": "Romania – highest point: Moldoveanu Peak, 2,544 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q746524"
+      },
+      "basis": {
+        "elevation": "2544.0",
+        "point": "Q746524"
+      },
+      "hash": "328fc009d82d"
+    },
+    {
       "id": "fact.RS.area-vs-germany",
       "text": {
         "de": "Serbien – Fläche: Deutschland ist etwa 4-mal so groß.",
@@ -3440,6 +6611,22 @@
         "ratio": "4.0415"
       },
       "hash": "d8ad192495ad"
+    },
+    {
+      "id": "fact.RS.highest-point",
+      "text": {
+        "de": "Serbien – höchster Punkt: Rudoka, 2.658 m.",
+        "en": "Serbia – highest point: Velika Rudoka, 2,658 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q20568528"
+      },
+      "basis": {
+        "elevation": "2658.0",
+        "point": "Q20568528"
+      },
+      "hash": "78621b652ed6"
     },
     {
       "id": "fact.RS.landlocked",
@@ -3491,6 +6678,39 @@
       "hash": "c1b217415ec6"
     },
     {
+      "id": "fact.RU.highest-point",
+      "text": {
+        "de": "Russland – höchster Punkt: Elbrus, 5.642 m.",
+        "en": "Russia – highest point: Mount Elbrus, 5,642 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q43105"
+      },
+      "basis": {
+        "elevation": "5642.0",
+        "point": "Q43105"
+      },
+      "hash": "10864be15d01"
+    },
+    {
+      "id": "fact.RU.lowest-point",
+      "text": {
+        "de": "Russland – tiefster Punkt: Kaspisches Meer, 28 m unter dem Meeresspiegel.",
+        "en": "Russia – lowest point: Caspian Sea, 28 m below sea level."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q5484"
+      },
+      "basis": {
+        "belowSeaLevel": "28",
+        "elevation": "-28.0",
+        "point": "Q5484"
+      },
+      "hash": "49401b32198c"
+    },
+    {
       "id": "fact.RW.area-vs-germany",
       "text": {
         "de": "Ruanda – Fläche: Deutschland ist etwa 14-mal so groß.",
@@ -3506,6 +6726,22 @@
         "ratio": "13.5589"
       },
       "hash": "0e231ca1cc70"
+    },
+    {
+      "id": "fact.RW.highest-point",
+      "text": {
+        "de": "Ruanda – höchster Punkt: Karisimbi, 4.507 m.",
+        "en": "Rwanda – highest point: Mount Karisimbi, 4,507 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q737859"
+      },
+      "basis": {
+        "elevation": "4507.0",
+        "point": "Q737859"
+      },
+      "hash": "fc6d6189b5eb"
     },
     {
       "id": "fact.RW.landlocked",
@@ -3540,6 +6776,22 @@
       "hash": "09c227e7d471"
     },
     {
+      "id": "fact.SA.highest-point",
+      "text": {
+        "de": "Saudi-Arabien – höchster Punkt: Dschabal Sauda, 3.207 m.",
+        "en": "Saudi Arabia – highest point: Jabal Sawda, 3,207 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1261892"
+      },
+      "basis": {
+        "elevation": "3207.0",
+        "point": "Q1261892"
+      },
+      "hash": "184ecf2c44d3"
+    },
+    {
       "id": "fact.SB.area-vs-germany",
       "text": {
         "de": "Salomonen – Fläche: Deutschland ist etwa 12-mal so groß.",
@@ -3555,6 +6807,37 @@
         "ratio": "12.3586"
       },
       "hash": "624ab0d64aa0"
+    },
+    {
+      "id": "fact.SB.driving-side",
+      "text": {
+        "de": "Salomonen – Straßenverkehr: Hier fährt man links.",
+        "en": "Solomon Islands – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q685"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "0b1225a27637"
+    },
+    {
+      "id": "fact.SB.highest-point",
+      "text": {
+        "de": "Salomonen – höchster Punkt: Mount Popomanaseu, 2.335 m.",
+        "en": "Solomon Islands – highest point: Mount Popomanaseu, 2,335 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q760819"
+      },
+      "basis": {
+        "elevation": "2335.0",
+        "point": "Q760819"
+      },
+      "hash": "48e794222331"
     },
     {
       "id": "fact.SC.area-vs-germany",
@@ -3574,6 +6857,37 @@
       "hash": "28be265d3eb8"
     },
     {
+      "id": "fact.SC.driving-side",
+      "text": {
+        "de": "Seychellen – Straßenverkehr: Hier fährt man links.",
+        "en": "Seychelles – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1042"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "f80efb7f5bba"
+    },
+    {
+      "id": "fact.SC.highest-point",
+      "text": {
+        "de": "Seychellen – höchster Punkt: Morne Seychellois, 905 m.",
+        "en": "Seychelles – highest point: Morne Seychellois, 905 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1579060"
+      },
+      "basis": {
+        "elevation": "905.0",
+        "point": "Q1579060"
+      },
+      "hash": "e9eaaa7beb6c"
+    },
+    {
       "id": "fact.SD.area-vs-germany",
       "text": {
         "de": "Sudan – Fläche: etwa 5,3-mal so groß wie Deutschland.",
@@ -3589,6 +6903,38 @@
         "ratio": "5.2814"
       },
       "hash": "2e83ae4eb3c0"
+    },
+    {
+      "id": "fact.SD.highest-point",
+      "text": {
+        "de": "Sudan – höchster Punkt: Deriba Caldera, 3.042 m.",
+        "en": "Sudan – highest point: Deriba Caldera, 3,042 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q2520348"
+      },
+      "basis": {
+        "elevation": "3042.0",
+        "point": "Q2520348"
+      },
+      "hash": "8c22f87ede68"
+    },
+    {
+      "id": "fact.SE.highest-point",
+      "text": {
+        "de": "Schweden – höchster Punkt: Kebnekaise, 2.097 m.",
+        "en": "Sweden – highest point: Kebnekaise, 2,097 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q214011"
+      },
+      "basis": {
+        "elevation": "2096.8",
+        "point": "Q214011"
+      },
+      "hash": "1789de462da2"
     },
     {
       "id": "fact.SG.area-vs-germany",
@@ -3625,6 +6971,37 @@
       "hash": "fd098dc33d32"
     },
     {
+      "id": "fact.SG.driving-side",
+      "text": {
+        "de": "Singapur – Straßenverkehr: Hier fährt man links.",
+        "en": "Singapore – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q334"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "5a94ba49690b"
+    },
+    {
+      "id": "fact.SG.highest-point",
+      "text": {
+        "de": "Singapur – höchster Punkt: Bukit Timah, 164 m.",
+        "en": "Singapore – highest point: Bukit Timah, 164 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q720209"
+      },
+      "basis": {
+        "elevation": "163.63",
+        "point": "Q720209"
+      },
+      "hash": "e8de67864077"
+    },
+    {
       "id": "fact.SI.area-vs-germany",
       "text": {
         "de": "Slowenien – Fläche: Deutschland ist etwa 18-mal so groß.",
@@ -3657,6 +7034,22 @@
         "currency": "EUR"
       },
       "hash": "7f877251bd03"
+    },
+    {
+      "id": "fact.SI.highest-point",
+      "text": {
+        "de": "Slowenien – höchster Punkt: Triglav, 2.864 m.",
+        "en": "Slovenia – highest point: Triglav, 2,864 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1024"
+      },
+      "basis": {
+        "elevation": "2864.0",
+        "point": "Q1024"
+      },
+      "hash": "6e8a329645e8"
     },
     {
       "id": "fact.SK.area-vs-germany",
@@ -3723,6 +7116,22 @@
         "ratio": "4.9779"
       },
       "hash": "0b981e0a5d33"
+    },
+    {
+      "id": "fact.SL.highest-point",
+      "text": {
+        "de": "Sierra Leone – höchster Punkt: Bintumani, 1.945 m.",
+        "en": "Sierra Leone – highest point: Mount Bintumani, 1,945 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q769525"
+      },
+      "basis": {
+        "elevation": "1945.0",
+        "point": "Q769525"
+      },
+      "hash": "c878dde9f7b8"
     },
     {
       "id": "fact.SM.area-rank",
@@ -3808,6 +7217,38 @@
       "hash": "88671610d698"
     },
     {
+      "id": "fact.SN.highest-point",
+      "text": {
+        "de": "Senegal – höchster Punkt: Népin Cliff, 531 m.",
+        "en": "Senegal – highest point: Népin Cliff, 531 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q98596662"
+      },
+      "basis": {
+        "elevation": "531.0",
+        "point": "Q98596662"
+      },
+      "hash": "acefbcb15470"
+    },
+    {
+      "id": "fact.SO.highest-point",
+      "text": {
+        "de": "Somalia – höchster Punkt: Shimbiris, 2.460 m.",
+        "en": "Somalia – highest point: Shimbiris, 2,460 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q649162"
+      },
+      "basis": {
+        "elevation": "2460.0",
+        "point": "Q649162"
+      },
+      "hash": "caf07c894bb4"
+    },
+    {
       "id": "fact.SR.area-vs-germany",
       "text": {
         "de": "Suriname – Fläche: Deutschland ist etwa 2,2-mal so groß.",
@@ -3823,6 +7264,53 @@
         "ratio": "2.1799"
       },
       "hash": "3549f8e6abee"
+    },
+    {
+      "id": "fact.SR.driving-side",
+      "text": {
+        "de": "Suriname – Straßenverkehr: Hier fährt man links.",
+        "en": "Suriname – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q730"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "ab0e10ff0a51"
+    },
+    {
+      "id": "fact.SR.highest-point",
+      "text": {
+        "de": "Suriname – höchster Punkt: Julianatop, 1.280 m.",
+        "en": "Suriname – highest point: Julianatop, 1,280 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1549215"
+      },
+      "basis": {
+        "elevation": "1280.0",
+        "point": "Q1549215"
+      },
+      "hash": "185d01f6c402"
+    },
+    {
+      "id": "fact.SS.highest-point",
+      "text": {
+        "de": "Südsudan – höchster Punkt: Kinyeti, 3.187 m.",
+        "en": "South Sudan – highest point: Kinyeti, 3,187 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q948298"
+      },
+      "basis": {
+        "elevation": "3187.0",
+        "point": "Q948298"
+      },
+      "hash": "09834d5bebd3"
     },
     {
       "id": "fact.SS.landlocked",
@@ -3857,6 +7345,22 @@
       "hash": "cb7e628bef7b"
     },
     {
+      "id": "fact.ST.highest-point",
+      "text": {
+        "de": "São Tomé und Príncipe – höchster Punkt: Pico de São Tomé, 2.024 m.",
+        "en": "São Tomé and Príncipe – highest point: Pico de São Tomé, 2,024 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1471391"
+      },
+      "basis": {
+        "elevation": "2024.0",
+        "point": "Q1471391"
+      },
+      "hash": "08943b6426bb"
+    },
+    {
       "id": "fact.SV.area-vs-germany",
       "text": {
         "de": "El Salvador – Fläche: Deutschland ist etwa 17-mal so groß.",
@@ -3874,6 +7378,55 @@
       "hash": "8a62daf791e7"
     },
     {
+      "id": "fact.SV.highest-point",
+      "text": {
+        "de": "El Salvador – höchster Punkt: El Pital, 2.730 m.",
+        "en": "El Salvador – highest point: Cerro El Pital, 2,730 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q74214"
+      },
+      "basis": {
+        "elevation": "2730.0",
+        "point": "Q74214"
+      },
+      "hash": "6733353a5bfa"
+    },
+    {
+      "id": "fact.SY.highest-point",
+      "text": {
+        "de": "Syrien – höchster Punkt: Hermon, 2.814 m.",
+        "en": "Syria – highest point: Mount Hermon, 2,814 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q215471"
+      },
+      "basis": {
+        "elevation": "2813.95",
+        "point": "Q215471"
+      },
+      "hash": "2e37c7c1d8be"
+    },
+    {
+      "id": "fact.SY.lowest-point",
+      "text": {
+        "de": "Syrien – tiefster Punkt: See Genezareth, 214 m unter dem Meeresspiegel.",
+        "en": "Syria – lowest point: Sea of Galilee, 214 m below sea level."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q126982"
+      },
+      "basis": {
+        "belowSeaLevel": "213.725",
+        "elevation": "-213.725",
+        "point": "Q126982"
+      },
+      "hash": "22a6fbe088ad"
+    },
+    {
       "id": "fact.SZ.area-vs-germany",
       "text": {
         "de": "Eswatini – Fläche: Deutschland ist etwa 21-mal so groß.",
@@ -3889,6 +7442,37 @@
         "ratio": "20.5663"
       },
       "hash": "a3f98926a42a"
+    },
+    {
+      "id": "fact.SZ.driving-side",
+      "text": {
+        "de": "Eswatini – Straßenverkehr: Hier fährt man links.",
+        "en": "Eswatini – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1050"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "bee6385aa275"
+    },
+    {
+      "id": "fact.SZ.highest-point",
+      "text": {
+        "de": "Eswatini – höchster Punkt: Emlembe, 1.862 m.",
+        "en": "Eswatini – highest point: Emlembe, 1,862 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1337951"
+      },
+      "basis": {
+        "elevation": "1862.0",
+        "point": "Q1337951"
+      },
+      "hash": "17a7c02856b9"
     },
     {
       "id": "fact.SZ.landlocked",
@@ -3940,6 +7524,22 @@
       "hash": "c15e25ca0b0c"
     },
     {
+      "id": "fact.TD.highest-point",
+      "text": {
+        "de": "Tschad – höchster Punkt: Emi Koussi, 3.445 m.",
+        "en": "Chad – highest point: Emi Koussi, 3,445 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q257441"
+      },
+      "basis": {
+        "elevation": "3445.0",
+        "point": "Q257441"
+      },
+      "hash": "268111de960b"
+    },
+    {
       "id": "fact.TD.landlocked",
       "text": {
         "de": "Tschad – Binnenstaat: kein Zugang zum offenen Meer.",
@@ -3989,6 +7589,53 @@
       "hash": "3f221af183bd"
     },
     {
+      "id": "fact.TG.highest-point",
+      "text": {
+        "de": "Togo – höchster Punkt: Mont Agou, 986 m.",
+        "en": "Togo – highest point: Mount Agou, 986 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1753509"
+      },
+      "basis": {
+        "elevation": "986.0",
+        "point": "Q1753509"
+      },
+      "hash": "cded549ef925"
+    },
+    {
+      "id": "fact.TH.driving-side",
+      "text": {
+        "de": "Thailand – Straßenverkehr: Hier fährt man links.",
+        "en": "Thailand – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q869"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "5a37c601bb95"
+    },
+    {
+      "id": "fact.TH.highest-point",
+      "text": {
+        "de": "Thailand – höchster Punkt: Doi Inthanon, 2.565 m.",
+        "en": "Thailand – highest point: Doi Inthanon, 2,565 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1140075"
+      },
+      "basis": {
+        "elevation": "2565.0",
+        "point": "Q1140075"
+      },
+      "hash": "bf6633ce90b3"
+    },
+    {
       "id": "fact.TJ.area-vs-germany",
       "text": {
         "de": "Tadschikistan – Fläche: Deutschland ist etwa 2,5-mal so groß.",
@@ -4004,6 +7651,22 @@
         "ratio": "2.4956"
       },
       "hash": "7f22951f2e7d"
+    },
+    {
+      "id": "fact.TJ.highest-point",
+      "text": {
+        "de": "Tadschikistan – höchster Punkt: Pik Kommunisma, 7.495 m.",
+        "en": "Tajikistan – highest point: Ismoil Somoni Peak, 7,495 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q41413"
+      },
+      "basis": {
+        "elevation": "7495.0",
+        "point": "Q41413"
+      },
+      "hash": "87499ba0220d"
     },
     {
       "id": "fact.TJ.landlocked",
@@ -4055,6 +7718,53 @@
       "hash": "e9d7ee419be4"
     },
     {
+      "id": "fact.TL.driving-side",
+      "text": {
+        "de": "Timor-Leste – Straßenverkehr: Hier fährt man links.",
+        "en": "Timor-Leste – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q574"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "0bb8b383dd86"
+    },
+    {
+      "id": "fact.TL.highest-point",
+      "text": {
+        "de": "Timor-Leste – höchster Punkt: Tatamailau, 2.963 m.",
+        "en": "Timor-Leste – highest point: Tatamailau, 2,963 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1539961"
+      },
+      "basis": {
+        "elevation": "2963.0",
+        "point": "Q1539961"
+      },
+      "hash": "4bdd3597c932"
+    },
+    {
+      "id": "fact.TM.highest-point",
+      "text": {
+        "de": "Turkmenistan – höchster Punkt: Airibaba, 3.139 m.",
+        "en": "Turkmenistan – highest point: Aýrybaba, 3,139 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q794684"
+      },
+      "basis": {
+        "elevation": "3139.0",
+        "point": "Q794684"
+      },
+      "hash": "afa40570f9c0"
+    },
+    {
       "id": "fact.TM.landlocked",
       "text": {
         "de": "Turkmenistan – Binnenstaat: kein Zugang zum offenen Meer.",
@@ -4087,6 +7797,39 @@
       "hash": "c92f95a0381e"
     },
     {
+      "id": "fact.TN.highest-point",
+      "text": {
+        "de": "Tunesien – höchster Punkt: Djebel Chambi, 1.544 m.",
+        "en": "Tunisia – highest point: Jebel ech Chambi, 1,544 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1232136"
+      },
+      "basis": {
+        "elevation": "1544.0",
+        "point": "Q1232136"
+      },
+      "hash": "7f295e16b390"
+    },
+    {
+      "id": "fact.TN.lowest-point",
+      "text": {
+        "de": "Tunesien – tiefster Punkt: Chott el Gharsa, 17 m unter dem Meeresspiegel.",
+        "en": "Tunisia – lowest point: Shatt al Gharsah, 17 m below sea level."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q590855"
+      },
+      "basis": {
+        "belowSeaLevel": "17",
+        "elevation": "-17.0",
+        "point": "Q590855"
+      },
+      "hash": "bd94110ec5ae"
+    },
+    {
       "id": "fact.TO.area-vs-germany",
       "text": {
         "de": "Tonga – Fläche: Deutschland ist etwa 480-mal so groß.",
@@ -4104,6 +7847,37 @@
       "hash": "ab0d1ea8a48c"
     },
     {
+      "id": "fact.TO.driving-side",
+      "text": {
+        "de": "Tonga – Straßenverkehr: Hier fährt man links.",
+        "en": "Tonga – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q678"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "fc96e864fcf3"
+    },
+    {
+      "id": "fact.TO.highest-point",
+      "text": {
+        "de": "Tonga – höchster Punkt: Kao, 1.030 m.",
+        "en": "Tonga – highest point: Kao, 1,030 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1520405"
+      },
+      "basis": {
+        "elevation": "1030.0",
+        "point": "Q1520405"
+      },
+      "hash": "c0349620a50d"
+    },
+    {
       "id": "fact.TR.area-vs-germany",
       "text": {
         "de": "Türkei – Fläche: etwa 2,2-mal so groß wie Deutschland.",
@@ -4119,6 +7893,22 @@
         "ratio": "2.1942"
       },
       "hash": "65b2e5b0a5f7"
+    },
+    {
+      "id": "fact.TR.highest-point",
+      "text": {
+        "de": "Türkei – höchster Punkt: Ararat, 5.137 m.",
+        "en": "Türkiye – highest point: Mount Ararat, 5,137 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q72303"
+      },
+      "basis": {
+        "elevation": "5137.0",
+        "point": "Q72303"
+      },
+      "hash": "d367102da320"
     },
     {
       "id": "fact.TT.area-vs-germany",
@@ -4153,6 +7943,37 @@
         "sharedWith": "AG BB BS CA DM DO GD JM KN LC US VC"
       },
       "hash": "52079c48d79c"
+    },
+    {
+      "id": "fact.TT.driving-side",
+      "text": {
+        "de": "Trinidad und Tobago – Straßenverkehr: Hier fährt man links.",
+        "en": "Trinidad and Tobago – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q754"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "3dd2ea135472"
+    },
+    {
+      "id": "fact.TT.highest-point",
+      "text": {
+        "de": "Trinidad und Tobago – höchster Punkt: Cerro del Aripo, 940 m.",
+        "en": "Trinidad and Tobago – highest point: El Cerro del Aripo, 940 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1056103"
+      },
+      "basis": {
+        "elevation": "940.0",
+        "point": "Q1056103"
+      },
+      "hash": "9443c75d01df"
     },
     {
       "id": "fact.TV.area-rank",
@@ -4206,6 +8027,37 @@
       "hash": "ee69fe7c674c"
     },
     {
+      "id": "fact.TV.driving-side",
+      "text": {
+        "de": "Tuvalu – Straßenverkehr: Hier fährt man links.",
+        "en": "Tuvalu – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q672"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "5dae7a0cfb79"
+    },
+    {
+      "id": "fact.TV.highest-point",
+      "text": {
+        "de": "Tuvalu – höchster Punkt: Niulakita, 5 m.",
+        "en": "Tuvalu – highest point: Niulakita, 5 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q632489"
+      },
+      "basis": {
+        "elevation": "4.6",
+        "point": "Q632489"
+      },
+      "hash": "4f40cf93ad34"
+    },
+    {
       "id": "fact.TW.area-vs-germany",
       "text": {
         "de": "Taiwan – Fläche: Deutschland ist etwa 9,9-mal so groß.",
@@ -4223,6 +8075,22 @@
       "hash": "4e747fb6a817"
     },
     {
+      "id": "fact.TW.highest-point",
+      "text": {
+        "de": "Taiwan – höchster Punkt: Yu Shan, 3.952 m.",
+        "en": "Taiwan – highest point: Yushan Main Peak, 3,952 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q500275"
+      },
+      "basis": {
+        "elevation": "3952.0",
+        "point": "Q500275"
+      },
+      "hash": "5831687ee4ba"
+    },
+    {
       "id": "fact.TZ.area-vs-germany",
       "text": {
         "de": "Tansania – Fläche: etwa 2,6-mal so groß wie Deutschland.",
@@ -4238,6 +8106,84 @@
         "ratio": "2.6465"
       },
       "hash": "deb5a157ecc7"
+    },
+    {
+      "id": "fact.TZ.driving-side",
+      "text": {
+        "de": "Tansania – Straßenverkehr: Hier fährt man links.",
+        "en": "Tanzania – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q924"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "92f093e1584c"
+    },
+    {
+      "id": "fact.TZ.highest-point",
+      "text": {
+        "de": "Tansania – höchster Punkt: Kibo, 5.895 m.",
+        "en": "Tanzania – highest point: Mount Kibo, 5,895 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1394606"
+      },
+      "basis": {
+        "elevation": "5895.0",
+        "point": "Q1394606"
+      },
+      "hash": "9e6bf0d31b51"
+    },
+    {
+      "id": "fact.UA.highest-point",
+      "text": {
+        "de": "Ukraine – höchster Punkt: Howerla, 2.061 m.",
+        "en": "Ukraine – highest point: Hoverla, 2,061 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q627508"
+      },
+      "basis": {
+        "elevation": "2061.0",
+        "point": "Q627508"
+      },
+      "hash": "6268f7c6a3f4"
+    },
+    {
+      "id": "fact.UG.driving-side",
+      "text": {
+        "de": "Uganda – Straßenverkehr: Hier fährt man links.",
+        "en": "Uganda – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1036"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "82f67394a850"
+    },
+    {
+      "id": "fact.UG.highest-point",
+      "text": {
+        "de": "Uganda – höchster Punkt: Mount Stanley, 5.109 m.",
+        "en": "Uganda – highest point: Mount Stanley, 5,109 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q221666"
+      },
+      "basis": {
+        "elevation": "5109.0",
+        "point": "Q221666"
+      },
+      "hash": "a1fcd25ed4a8"
     },
     {
       "id": "fact.UG.landlocked",
@@ -4323,6 +8269,55 @@
       "hash": "e6b15d290750"
     },
     {
+      "id": "fact.US.highest-point",
+      "text": {
+        "de": "Vereinigte Staaten – höchster Punkt: Denali, 6.190 m.",
+        "en": "United States – highest point: Denali, 6,190 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q130018"
+      },
+      "basis": {
+        "elevation": "6190.0",
+        "point": "Q130018"
+      },
+      "hash": "18ffdcfcd696"
+    },
+    {
+      "id": "fact.US.lowest-point",
+      "text": {
+        "de": "Vereinigte Staaten – tiefster Punkt: Badwater, 86 m unter dem Meeresspiegel.",
+        "en": "United States – lowest point: Badwater Basin, 86 m below sea level."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q799720"
+      },
+      "basis": {
+        "belowSeaLevel": "86",
+        "elevation": "-86.0",
+        "point": "Q799720"
+      },
+      "hash": "8a6809fc0db6"
+    },
+    {
+      "id": "fact.UY.highest-point",
+      "text": {
+        "de": "Uruguay – höchster Punkt: Cerro Catedral, 514 m.",
+        "en": "Uruguay – highest point: Cerro Catedral, 514 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1055837"
+      },
+      "basis": {
+        "elevation": "513.7",
+        "point": "Q1055837"
+      },
+      "hash": "4f0ce21e155a"
+    },
+    {
       "id": "fact.UZ.doubly-landlocked",
       "text": {
         "de": "Usbekistan – doppelter Binnenstaat: Auch alle Nachbarländer haben keinen Zugang zum offenen Meer.",
@@ -4337,6 +8332,22 @@
         "landlockedNeighbours": "AF KG KZ TJ TM"
       },
       "hash": "73e79e221aea"
+    },
+    {
+      "id": "fact.UZ.highest-point",
+      "text": {
+        "de": "Usbekistan – höchster Punkt: Hasrat Sulton, 4.643 m.",
+        "en": "Uzbekistan – highest point: Khazret Sultan, 4,643 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q519822"
+      },
+      "basis": {
+        "elevation": "4643.0",
+        "point": "Q519822"
+      },
+      "hash": "b50844052f4b"
     },
     {
       "id": "fact.UZ.landlocked",
@@ -4405,6 +8416,22 @@
       "hash": "c4968fbc39a2"
     },
     {
+      "id": "fact.VA.highest-point",
+      "text": {
+        "de": "Vatikanstadt – höchster Punkt: Vatikanischer Hügel, 75 m.",
+        "en": "Vatican City – highest point: Vatican Hill, 75 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1053000"
+      },
+      "basis": {
+        "elevation": "75.0",
+        "point": "Q1053000"
+      },
+      "hash": "daf67e0ba9db"
+    },
+    {
       "id": "fact.VA.landlocked",
       "text": {
         "de": "Vatikanstadt – Binnenstaat: kein Zugang zum offenen Meer.",
@@ -4471,6 +8498,37 @@
       "hash": "dc3f3da9bc7e"
     },
     {
+      "id": "fact.VC.driving-side",
+      "text": {
+        "de": "St. Vincent und die Grenadinen – Straßenverkehr: Hier fährt man links.",
+        "en": "Saint Vincent and the Grenadines – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q757"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "99cf8b415e80"
+    },
+    {
+      "id": "fact.VC.highest-point",
+      "text": {
+        "de": "St. Vincent und die Grenadinen – höchster Punkt: Soufrière, 1.220 m.",
+        "en": "Saint Vincent and the Grenadines – highest point: La Soufrière, 1,220 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q26544"
+      },
+      "basis": {
+        "elevation": "1220.0",
+        "point": "Q26544"
+      },
+      "hash": "1c3b8b1dfaf1"
+    },
+    {
       "id": "fact.VE.area-vs-germany",
       "text": {
         "de": "Venezuela – Fläche: etwa 2,6-mal so groß wie Deutschland.",
@@ -4486,6 +8544,22 @@
         "ratio": "2.5663"
       },
       "hash": "107b3c7b6615"
+    },
+    {
+      "id": "fact.VE.highest-point",
+      "text": {
+        "de": "Venezuela – höchster Punkt: Pico Bolívar, 4.978 m.",
+        "en": "Venezuela – highest point: Pico Bolívar, 4,978 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q213704"
+      },
+      "basis": {
+        "elevation": "4978.0",
+        "point": "Q213704"
+      },
+      "hash": "33f0e1dedc81"
     },
     {
       "id": "fact.VU.area-vs-germany",
@@ -4505,6 +8579,22 @@
       "hash": "80feb9c4755a"
     },
     {
+      "id": "fact.VU.highest-point",
+      "text": {
+        "de": "Vanuatu – höchster Punkt: Tabwemasana, 1.879 m.",
+        "en": "Vanuatu – highest point: Mount Tabwemasana, 1,879 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1542459"
+      },
+      "basis": {
+        "elevation": "1879.0",
+        "point": "Q1542459"
+      },
+      "hash": "5edb9ab5ed3c"
+    },
+    {
       "id": "fact.WS.area-vs-germany",
       "text": {
         "de": "Samoa – Fläche: Deutschland ist etwa 130-mal so groß.",
@@ -4520,6 +8610,37 @@
         "ratio": "125.6559"
       },
       "hash": "74000137a990"
+    },
+    {
+      "id": "fact.WS.driving-side",
+      "text": {
+        "de": "Samoa – Straßenverkehr: Hier fährt man links.",
+        "en": "Samoa – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q683"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "37cdfd14cc2e"
+    },
+    {
+      "id": "fact.WS.highest-point",
+      "text": {
+        "de": "Samoa – höchster Punkt: Silisili, 1.858 m.",
+        "en": "Samoa – highest point: Silisili, 1,858 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1147814"
+      },
+      "basis": {
+        "elevation": "1858.0",
+        "point": "Q1147814"
+      },
+      "hash": "bf6a90ad3555"
     },
     {
       "id": "fact.XK.area-vs-germany",
@@ -4556,6 +8677,22 @@
       "hash": "a8a9c1a9623e"
     },
     {
+      "id": "fact.XK.highest-point",
+      "text": {
+        "de": "Kosovo – höchster Punkt: Gjeravica, 2.656 m.",
+        "en": "Kosovo – highest point: Gjeravica, 2,656 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q341983"
+      },
+      "basis": {
+        "elevation": "2656.0",
+        "point": "Q341983"
+      },
+      "hash": "01ff12f73585"
+    },
+    {
       "id": "fact.XK.landlocked",
       "text": {
         "de": "Kosovo – Binnenstaat: kein Zugang zum offenen Meer.",
@@ -4569,6 +8706,22 @@
         "landlocked": "true"
       },
       "hash": "2373419fa85d"
+    },
+    {
+      "id": "fact.YE.highest-point",
+      "text": {
+        "de": "Jemen – höchster Punkt: Dschabal an-Nabi Schuʿaib, 3.666 m.",
+        "en": "Yemen – highest point: Jabal an Nabi Shu'ayb, 3,666 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1261935"
+      },
+      "basis": {
+        "elevation": "3666.0",
+        "point": "Q1261935"
+      },
+      "hash": "b1dadbcaa646"
     },
     {
       "id": "fact.ZA.area-vs-germany",
@@ -4605,6 +8758,37 @@
       "hash": "c8cd017385ba"
     },
     {
+      "id": "fact.ZA.driving-side",
+      "text": {
+        "de": "Südafrika – Straßenverkehr: Hier fährt man links.",
+        "en": "South Africa – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q258"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "b75e514ee353"
+    },
+    {
+      "id": "fact.ZA.highest-point",
+      "text": {
+        "de": "Südafrika – höchster Punkt: Mafadi, 3.450 m.",
+        "en": "South Africa – highest point: Mafadi, 3,450 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1883683"
+      },
+      "basis": {
+        "elevation": "3450.0",
+        "point": "Q1883683"
+      },
+      "hash": "fba11582fdd9"
+    },
+    {
       "id": "fact.ZM.area-vs-germany",
       "text": {
         "de": "Sambia – Fläche: etwa 2,1-mal so groß wie Deutschland.",
@@ -4622,6 +8806,37 @@
       "hash": "6e0d6fabe789"
     },
     {
+      "id": "fact.ZM.driving-side",
+      "text": {
+        "de": "Sambia – Straßenverkehr: Hier fährt man links.",
+        "en": "Zambia – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q953"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "ef1a680959fc"
+    },
+    {
+      "id": "fact.ZM.highest-point",
+      "text": {
+        "de": "Sambia – höchster Punkt: Mafinga Central, 2.339 m.",
+        "en": "Zambia – highest point: Mafinga Central, 2,339 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q18351462"
+      },
+      "basis": {
+        "elevation": "2339.0",
+        "point": "Q18351462"
+      },
+      "hash": "78b1cc9b3062"
+    },
+    {
       "id": "fact.ZM.landlocked",
       "text": {
         "de": "Sambia – Binnenstaat: kein Zugang zum offenen Meer.",
@@ -4635,6 +8850,37 @@
         "landlocked": "true"
       },
       "hash": "3fb74129b53a"
+    },
+    {
+      "id": "fact.ZW.driving-side",
+      "text": {
+        "de": "Simbabwe – Straßenverkehr: Hier fährt man links.",
+        "en": "Zimbabwe – traffic: drives on the left."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q954"
+      },
+      "basis": {
+        "drivingSide": "Q11920728"
+      },
+      "hash": "d110133fcd63"
+    },
+    {
+      "id": "fact.ZW.highest-point",
+      "text": {
+        "de": "Simbabwe – höchster Punkt: Inyangani, 2.592 m.",
+        "en": "Zimbabwe – highest point: Mount Nyangani, 2,592 m."
+      },
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q152294"
+      },
+      "basis": {
+        "elevation": "2592.0",
+        "point": "Q152294"
+      },
+      "hash": "d0e7d918c668"
     },
     {
       "id": "fact.ZW.landlocked",
