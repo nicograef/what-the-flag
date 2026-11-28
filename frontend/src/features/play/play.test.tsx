@@ -256,15 +256,41 @@ it("shows the learning card with the correct option, the pick and the sentence",
     "Kontinent",
     "Amtssprache",
     "Währung",
+    "Landesvorwahl",
   ]);
   expect([...card.querySelectorAll("dd")].map((d) => d.textContent)).toEqual([
     "Berlin",
     "Europa",
     "Deutsch",
     "Euro",
+    "+49",
   ]);
   expect(screen.getAllByRole("region", { name: "Merk dir das" })).toHaveLength(
     1,
+  );
+});
+
+it("shows the calling code on the learning card", async () => {
+  const germany = sampleQuestions[0];
+  const api = new FakeApi();
+  const ids = fakeRun(api, [
+    {
+      ...germany,
+      type: "calling_code_name",
+      prompt: { kind: "text", text: { de: "+49", en: "+49" } },
+    },
+  ]);
+  const { user } = renderRoute(`/play/${ids.runId}`, { api });
+  await screen.findByRole("heading", {
+    name: "Aus welchem Land kommt ein Anruf mit dieser Landesvorwahl?",
+  });
+
+  await answer(user, "Frankreich");
+
+  const card = await learningCard();
+  expect(card).toHaveTextContent("Deutschland – Landesvorwahl: +49.");
+  expect(within(card).getByText("Landesvorwahl").nextSibling).toHaveTextContent(
+    "+49",
   );
 });
 

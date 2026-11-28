@@ -91,6 +91,7 @@ export const messages = defineMessages<{
   factRegion: string;
   factLanguages: (n: number) => string;
   factCurrencies: (n: number) => string;
+  factCallingCode: string;
   learnTimeout: string;
   learnTooFast: string;
   /** One learning sentence per type id; `pick` is null where the pick is a country. */
@@ -185,6 +186,9 @@ export const messages = defineMessages<{
       capital_language:
         "Welche Sprache ist im Land mit dieser Hauptstadt Amtssprache?",
       regional_language_name: "In welchem Land wird diese Sprache gesprochen?",
+      name_calling_code: "Welche Landesvorwahl hat dieses Land?",
+      calling_code_name:
+        "Aus welchem Land kommt ein Anruf mit dieser Landesvorwahl?",
     },
     flag: "Flagge",
     flagOption: (n) => `Flagge ${n}`,
@@ -243,6 +247,7 @@ export const messages = defineMessages<{
     factRegion: "Kontinent",
     factLanguages: (n) => (n === 1 ? "Amtssprache" : "Amtssprachen"),
     factCurrencies: (n) => (n === 1 ? "Währung" : "Währungen"),
+    factCallingCode: "Landesvorwahl",
     learnTimeout: "Zeit abgelaufen.",
     learnTooFast: "Unter 0,3 Sekunden zählt eine Antwort als falsch.",
     sentences: {
@@ -312,6 +317,14 @@ export const messages = defineMessages<{
       regional_language_name: {
         pick: null,
         target: (v) => `${v.prompt} – gesprochen in: ${v.spokenIn}.`,
+      },
+      name_calling_code: {
+        pick: (v) => `${v.chosen} – Landesvorwahl: ${v.pick}.`,
+        target: (v) => `${v.target} – Landesvorwahl: ${v.correct}.`,
+      },
+      calling_code_name: {
+        pick: null,
+        target: (v) => `${v.target} – Landesvorwahl: ${v.prompt}.`,
       },
     },
     headCompleted: "Du hast die Welt durchgespielt",
@@ -405,6 +418,9 @@ export const messages = defineMessages<{
       capital_language:
         "Which language is official in the country with this capital?",
       regional_language_name: "In which country is this language spoken?",
+      name_calling_code: "Which country calling code does this country have?",
+      calling_code_name:
+        "Which country does a call with this country calling code come from?",
     },
     flag: "Flag",
     flagOption: (n) => `Flag ${n}`,
@@ -463,6 +479,7 @@ export const messages = defineMessages<{
     factLanguages: (n) =>
       n === 1 ? "Official language" : "Official languages",
     factCurrencies: (n) => (n === 1 ? "Currency" : "Currencies"),
+    factCallingCode: "Calling code",
     learnTimeout: "Time ran out.",
     learnTooFast: "An answer under 0.3 seconds counts as wrong.",
     sentences: {
@@ -532,6 +549,14 @@ export const messages = defineMessages<{
       regional_language_name: {
         pick: null,
         target: (v) => `${v.prompt} – spoken in: ${v.spokenIn}.`,
+      },
+      name_calling_code: {
+        pick: (v) => `${v.chosen} – calling code: ${v.pick}.`,
+        target: (v) => `${v.target} – calling code: ${v.correct}.`,
+      },
+      calling_code_name: {
+        pick: null,
+        target: (v) => `${v.target} – calling code: ${v.prompt}.`,
       },
     },
     headCompleted: "You've played the whole world",

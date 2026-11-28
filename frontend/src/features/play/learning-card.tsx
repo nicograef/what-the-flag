@@ -119,6 +119,9 @@ export function LearningCard({
       fact.currencies.map((c) => c[locale]).join(", "),
     ],
   ];
+  if (fact.callingCode !== null) {
+    facts.push([t.factCallingCode, fact.callingCode]);
+  }
 
   return (
     <section

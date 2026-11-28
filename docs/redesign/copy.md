@@ -108,6 +108,7 @@ One neutral rank per level. The label reads "Level {n} · {rank}".
 | factLanguages (n) | Amtssprachen | Official languages |
 | factCurrencies (1) | Währung | Currency |
 | factCurrencies (n) | Währungen | Currencies |
+| factCallingCode (when the target has one) | Landesvorwahl | Calling code |
 | learnTimeout | Zeit abgelaufen. | Time ran out. |
 | learnTooFast | Unter 0,3 Sekunden zählt eine Antwort als falsch. | An answer under 0.3 seconds counts as wrong. |
 
@@ -151,6 +152,8 @@ It stands before a dash or after a colon, as in "Schweiz – Hauptstadt: Bern". 
 | `capital_currency` | {chosen} – Währung: {pick}. / {chosen} – currency: {pick}. | {target} – Hauptstadt: {prompt}, Währung: {correct}. / {target} – capital: {prompt}, currency: {correct}. |
 | `capital_language` | {chosen} – Amtssprache: {pick}. / {chosen} – official language: {pick}. | {target} – Hauptstadt: {prompt}, Amtssprache: {correct}. / {target} – capital: {prompt}, official language: {correct}. |
 | `regional_language_name` | — | {prompt} – gesprochen in: {spokenIn}. / {prompt} – spoken in: {spokenIn}. |
+| `name_calling_code` | {chosen} – Landesvorwahl: {pick}. / {chosen} – calling code: {pick}. | {target} – Landesvorwahl: {correct}. / {target} – calling code: {correct}. |
+| `calling_code_name` | — | {target} – Landesvorwahl: {prompt}. / {target} – calling code: {prompt}. |
 
 - "—" marks a country answer: the pick is a country, and the payload holds none of its facts.
 - In a NOT miss the pick holds the relation the question denies. Its pick sentence says so, such as "{pick} – grenzt an: {target}."

@@ -19,6 +19,7 @@ const poland: Fact = {
   region: label("Europa"),
   languages: [label("Polnisch")],
   currencies: [label("Złoty")],
+  callingCode: "+48",
   chosenCountry: label("Ungarn"),
 };
 
