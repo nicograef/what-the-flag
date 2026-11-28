@@ -73,10 +73,15 @@ func extractPhrases(pages map[string][]byte) (phraseTables, error) {
 	return tables, nil
 }
 
-// readTerms adds every term of a table under key. A transliteration belongs to the term before it, and a term marked
-// for checking is skipped.
+// readTerms adds every term of a table under key. A transliteration belongs to the term before it in the same row,
+// and a term marked for checking is skipped.
 func readTerms(table *html.Node, key string, tables phraseTables) {
-	var last *phraseTerm
+	// last is the code and index of the term a transliteration would belong to.
+	type ref struct {
+		code string
+		i    int
+	}
+	var last *ref
 	var walk func(n *html.Node)
 	walk = func(n *html.Node) {
 		for c := n.FirstChild; c != nil; c = c.NextSibling {
@@ -84,10 +89,15 @@ func readTerms(table *html.Node, key string, tables phraseTables) {
 			case c.Type != html.ElementNode:
 			case hasClass(c, "ttbc"):
 				last = nil
+			case c.DataAtom == atom.Li || c.DataAtom == atom.Dd:
+				last = nil
+				walk(c)
+				last = nil
 			case c.DataAtom == atom.Span && hasClass(c, "tr"):
-				if last != nil && last.tr == "" {
-					last.tr = text(c)
+				if last != nil && tables[last.code][key][last.i].tr == "" {
+					tables[last.code][key][last.i].tr = text(c)
 				}
+				last = nil
 			case c.DataAtom == atom.Span && attr(c, "lang") != "":
 				code := attr(c, "lang")
 				if tables[code] == nil {
@@ -95,7 +105,7 @@ func readTerms(table *html.Node, key string, tables phraseTables) {
 				}
 				script, _, _ := strings.Cut(attr(c, "class"), " ")
 				tables[code][key] = append(tables[code][key], phraseTerm{word: text(c), script: script})
-				last = &tables[code][key][len(tables[code][key])-1]
+				last = &ref{code, len(tables[code][key]) - 1}
 			default:
 				walk(c)
 			}

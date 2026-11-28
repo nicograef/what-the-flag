@@ -43,6 +43,8 @@ func TestExtractPhrases(t *testing.T) {
 			[]country.Word{{Key: "hello", Word: "здра̏во"}}, "", ""},
 		{"mapped code", serboCroatian, map[string]content.WiktionaryCode{"hr": {Code: "sh", Script: "Latn"}}, "hr",
 			[]country.Word{{Key: "hello", Word: "zdrȁvo"}}, "", ""},
+		{"transliteration in another row", `<li>Hungarian: <span class="Latn" lang="hu">szia</span></li><li>Klingon: <span lang="tlh-Latn" class="tr Latn">nuqneH</span></li>`, nil, "hu",
+			[]country.Word{{Key: "hello", Word: "szia"}}, "", ""},
 		{"term to be checked", hungarian + unchecked, nil, "fj", nil, "", "1 official languages have no Wiktionary row: fj"},
 		{"wiktionary code maps to itself", hungarian, map[string]content.WiktionaryCode{"hu": {Code: "hu"}}, "hu",
 			[]country.Word{{Key: "hello", Word: "szia"}}, "wiktionaryCodes maps hu to itself", ""},
