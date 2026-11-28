@@ -141,7 +141,7 @@ Refactor triggers, so the model grows only when a consumer exists:
 | Committed artefact diff | Unintended fact changes | `git diff` of `countries.json` |
 | Question-space check over every (type, target, prompt) | Unfair, unplayable or unlabelled questions | `make check` (K1) |
 | Review dump | Odd questions no rule describes | `make data-review`, on demand (K1) |
-| Copy guard, fact check, card-value and hook guards, stale judgements | Copied prose, unsupported numbers, card values in content, changed items shipping unread | Importer ([generated content](prd-generated-content.md)) |
+| Copy guard, fact check, card-value guard, stale judgements | Copied prose, unsupported numbers, card values in content, changed items shipping unread | Importer ([generated content](prd-generated-content.md)) |
 | depguard on the domain cores | HTTP or SQL inside rules | `backend/.golangci.yml` |
 
 ### Schema
@@ -188,7 +188,7 @@ Curated files:
 | `regional-languages.json` | Per language: `spokenIn`, `blockedIn`, `source` | An https `source` |
 | `capital-traps.json` (K6) | Per country: one or two trap cities `{de, en}` | `source`, `reason` |
 | `former-names.json` (K6) | Per entry: former name `{de, en}`, country, last year in use | `source` |
-| `facts.json`, `phrase-sets.json`, `memory-hooks.json` | Judgements and written content items ([generated content](prd-generated-content.md)) | A hash per judgement; a `reason` on edits and rejections; an https `source` on written items |
+| `facts.json`, `phrase-sets.json` | Judgements and written content items ([generated content](prd-generated-content.md)) | A hash per judgement; a `reason` on edits and rejections; an https `source` on written items |
 
 Rules for `regional-languages.json`:
 
