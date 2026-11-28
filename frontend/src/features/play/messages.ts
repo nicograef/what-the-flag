@@ -201,6 +201,12 @@ export const messages = defineMessages<{
         "Welches Land grenzt an das Land mit dieser Hauptstadt?",
       capital_not_neighbour:
         "Welches Land grenzt NICHT an das Land mit dieser Hauptstadt?",
+      calling_code_capital:
+        "Welche Hauptstadt hat das Land mit dieser Landesvorwahl?",
+      calling_code_neighbour:
+        "Welches Land grenzt an das Land mit dieser Landesvorwahl?",
+      calling_code_not_neighbour:
+        "Welches Land grenzt NICHT an das Land mit dieser Landesvorwahl?",
     },
     notPill: "NICHT",
     flag: "Flagge",
@@ -362,6 +368,21 @@ export const messages = defineMessages<{
         target: (v) =>
           `${v.target} – Hauptstadt: ${v.prompt}, grenzt an: ${v.neighbours}.`,
       },
+      calling_code_capital: {
+        pick: (v) => `${v.chosen} – Hauptstadt: ${v.pick}.`,
+        target: (v) =>
+          `${v.target} – Landesvorwahl: ${v.prompt}, Hauptstadt: ${v.correct}.`,
+      },
+      calling_code_neighbour: {
+        pick: null,
+        target: (v) =>
+          `${v.target} – Landesvorwahl: ${v.prompt}, grenzt an: ${v.neighbours}.`,
+      },
+      calling_code_not_neighbour: {
+        pick: (v) => `${v.chosen} – grenzt an: ${v.target}.`,
+        target: (v) =>
+          `${v.target} – Landesvorwahl: ${v.prompt}, grenzt an: ${v.neighbours}.`,
+      },
     },
     headCompleted: "Du hast die Welt durchgespielt",
     headFirst: "Dein erster Rekord!",
@@ -463,6 +484,12 @@ export const messages = defineMessages<{
       capital_neighbour: "Which country borders the country with this capital?",
       capital_not_neighbour:
         "Which country does NOT border the country with this capital?",
+      calling_code_capital:
+        "What is the capital of the country with this country calling code?",
+      calling_code_neighbour:
+        "Which country borders the country with this country calling code?",
+      calling_code_not_neighbour:
+        "Which country does NOT border the country with this country calling code?",
     },
     notPill: "NOT",
     flag: "Flag",
@@ -623,6 +650,21 @@ export const messages = defineMessages<{
         pick: (v) => `${v.chosen} – borders: ${v.target}.`,
         target: (v) =>
           `${v.target} – capital: ${v.prompt}, borders: ${v.neighbours}.`,
+      },
+      calling_code_capital: {
+        pick: (v) => `${v.chosen} – capital: ${v.pick}.`,
+        target: (v) =>
+          `${v.target} – calling code: ${v.prompt}, capital: ${v.correct}.`,
+      },
+      calling_code_neighbour: {
+        pick: null,
+        target: (v) =>
+          `${v.target} – calling code: ${v.prompt}, borders: ${v.neighbours}.`,
+      },
+      calling_code_not_neighbour: {
+        pick: (v) => `${v.chosen} – borders: ${v.target}.`,
+        target: (v) =>
+          `${v.target} – calling code: ${v.prompt}, borders: ${v.neighbours}.`,
       },
     },
     headCompleted: "You've played the whole world",

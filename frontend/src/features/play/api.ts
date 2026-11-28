@@ -26,6 +26,9 @@ export const questionTypes = [
   "name_not_neighbour",
   "capital_neighbour",
   "capital_not_neighbour",
+  "calling_code_capital",
+  "calling_code_neighbour",
+  "calling_code_not_neighbour",
 ] as const;
 
 export type QuestionType = (typeof questionTypes)[number];

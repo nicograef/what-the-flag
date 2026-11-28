@@ -164,6 +164,9 @@ It stands before a dash or after a colon, as in "Schweiz – Hauptstadt: Bern". 
 | `name_not_neighbour` | {chosen} – grenzt an: {target}. / {chosen} – borders: {target}. | {target} – grenzt an: {neighbours}. / {target} – borders: {neighbours}. |
 | `capital_neighbour` | — | {target} – Hauptstadt: {prompt}, grenzt an: {neighbours}. / {target} – capital: {prompt}, borders: {neighbours}. |
 | `capital_not_neighbour` | {chosen} – grenzt an: {target}. / {chosen} – borders: {target}. | {target} – Hauptstadt: {prompt}, grenzt an: {neighbours}. / {target} – capital: {prompt}, borders: {neighbours}. |
+| `calling_code_capital` | {chosen} – Hauptstadt: {pick}. / {chosen} – capital: {pick}. | {target} – Landesvorwahl: {prompt}, Hauptstadt: {correct}. / {target} – calling code: {prompt}, capital: {correct}. |
+| `calling_code_neighbour` | — | {target} – Landesvorwahl: {prompt}, grenzt an: {neighbours}. / {target} – calling code: {prompt}, borders: {neighbours}. |
+| `calling_code_not_neighbour` | {chosen} – grenzt an: {target}. / {chosen} – borders: {target}. | {target} – Landesvorwahl: {prompt}, grenzt an: {neighbours}. / {target} – calling code: {prompt}, borders: {neighbours}. |
 
 - "—" marks a country answer: the pick is a country, and the payload holds none of its facts.
 - In a NOT miss the pick holds the relation the question denies. Its pick sentence says so, such as "{pick} – grenzt an: {target}."
