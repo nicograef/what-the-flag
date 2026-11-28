@@ -135,8 +135,8 @@ How the model is called:
 | Module | Context | Does |
 | --- | --- | --- |
 | Content package | Knowledge | Ids, item and judgement schemas, hashing, judgement resolution, copy guard, fact check, card-value guard, hook guard. The importer, the review dump and the draft tool import it; the server never does |
-| Importer | Knowledge | Derives facts and phrase sets into the derived files. Resolves judgements, runs the guards, emits shipped items |
-| Draft tool | Knowledge | `make content-draft`: dry run by default, a paid batch on request. `make content-judge`: stamps judgements by id or glob |
+| Importer | Knowledge | Derives facts and phrase sets into the derived files. Resolves judgements, runs the guards, emits shipped items. `make content-judge`: stamps judgements by id or glob |
+| Draft tool | Knowledge | `make content-draft`: dry run by default, a paid batch on request |
 | Review dump | Knowledge | `make data-review` gains a content section read from the generated and curated files |
 | Fetch script | Knowledge | Gains the `wikipedia` and `wiktionary` sources and the new Wikidata queries |
 | `country` package | Knowledge | `Country` gains the shipped `Facts`, `PhraseSets` and `Hooks` the consumer PRDs define |
@@ -214,6 +214,7 @@ A judgement holds the id, a status and the fields its status needs:
   - It writes `accepted` or `rejected` entries.
   - It refuses to accept an unverified or invalid item.
   - A glob never stamps an `edited` judgement. An edited judgement is re-stamped only by its exact id, and only when its numbers pass the number check.
+  - A glob re-stamps judgements of its own status and leaves any other judgement alone. An exact id may turn an accepted item rejected or back.
   - Example: `IDS='fact.*.landlocked'` accepts every landlocked fact after one read of the review.
 
 ### Gate

@@ -18,6 +18,7 @@ A Go backend on Postgres serves a React SPA through a Caddy edge.
 | `make fe` | Starts the Vite dev server, which proxies `/api` to :8080 |
 | `make check` | Runs the steps of CI's backend and frontend jobs |
 | `make be-integration` | Runs CI's integration tests against the `make db` database |
+| `make content-judge` | Stamps judgements into a curated file: `STATUS=accepted\|rejected\|edited IDS=<id or glob>` |
 | `make e2e` | Runs CI's e2e job: builds the production stack, serves it with local TLS and runs `scripts/smoke.sh` |
 | `make help` | Lists every target, the production ones included |
 

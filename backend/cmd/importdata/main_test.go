@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"crypto/sha256"
+	"io"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -18,17 +19,21 @@ func TestJudgeFailureWritesOnlyDerived(t *testing.T) {
 		name    string
 		curated string
 		derived string // the committed derived file, empty for none
-		check   bool
+		opts    options
 		code    int
 		stderr  string
 		// data lists the files under data/ that run adds or changes; owned, whether it writes the dataset and flags.
 		data  []string
 		owned bool
 	}{
-		{"judge failure", stale, "", false, 1, "fact.ML.landlocked: stale", []string{"data/generated/facts.derived.json"}, false},
-		{"check", stale, "", true, 1, "fact.ML.landlocked: stale", nil, false},
-		{"hand-edited derived file", `{"judgements": []}`, `{"items": [{"id": "fact.ML.landlocked", "hash": "edited"`, false, 0, "",
+		{"judge failure", stale, "", options{}, 1, "fact.ML.landlocked: stale", []string{"data/generated/facts.derived.json"}, false},
+		{"check", stale, "", options{check: true}, 1, "fact.ML.landlocked: stale", nil, false},
+		{"hand-edited derived file", `{"judgements": []}`, `{"items": [{"id": "fact.ML.landlocked", "hash": "edited"`, options{}, 0, "",
 			[]string{"data/generated/facts.derived.json"}, true},
+		// -judge stamps from the resolution even while the gate fails, and writes only the curated file.
+		{"judge restamps despite gate failure", stale, "", options{judge: "accepted", ids: "fact.ML.landlocked"}, 0, "",
+			[]string{"data/facts.json"}, false},
+		{"judge glob matching nothing", stale, "", options{judge: "accepted", ids: "fact.*.no-such-kind"}, 1, "match no generated item", nil, false},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -50,7 +55,7 @@ func TestJudgeFailureWritesOnlyDerived(t *testing.T) {
 			}
 			before := snapshot(t, root)
 			var stderr bytes.Buffer
-			if code := run(root, tt.check, &stderr); code != tt.code || !strings.Contains(stderr.String(), tt.stderr) {
+			if code := run(root, tt.opts, io.Discard, &stderr); code != tt.code || !strings.Contains(stderr.String(), tt.stderr) {
 				t.Fatalf("exit %d, want %d with %q; stderr:\n%s", code, tt.code, tt.stderr, stderr.String())
 			}
 			after := snapshot(t, root)

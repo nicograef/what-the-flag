@@ -1,7 +1,8 @@
 // Command importdata builds the country dataset, the keyed flag files and the derived content from data/,
-// and ships the content items data/facts.json judges.
+// and ships the content items data/facts.json judges. With -judge it only stamps judgements into data/facts.json.
 //
-// Exit codes: 0 done, 1 an input violates an invariant, a judgement fails the gate or, with -check, an owned file is stale.
+// Exit codes: 0 done, 1 an input violates an invariant, a judgement fails the gate, with -check an owned file is stale,
+// or with -judge nothing is stamped.
 package main
 
 import (
@@ -19,9 +20,19 @@ import (
 
 func main() {
 	rootDir := flag.String("root", "..", "repository root")
-	check := flag.Bool("check", false, "compare the owned files with the build instead of writing them")
+	var o options
+	flag.BoolVar(&o.check, "check", false, "compare the owned files with the build instead of writing them")
+	flag.StringVar((*string)(&o.judge), "judge", "", "stamp the items -ids matches with this status (accepted, rejected or edited) instead of building")
+	flag.StringVar(&o.ids, "ids", "", "the ids to judge, an exact id or a path.Match glob such as fact.*.landlocked")
 	flag.Parse()
-	os.Exit(run(*rootDir, *check, os.Stderr))
+	os.Exit(run(*rootDir, o, os.Stdout, os.Stderr))
+}
+
+// options selects run's mode: build and write, compare with -check, or stamp judgements with -judge.
+type options struct {
+	check bool
+	judge content.Status
+	ids   string
 }
 
 // stages holds a pipeline's output: the dataset, every owned file, the derived files among them, and the judged content.
@@ -53,12 +64,19 @@ func pipeline(src sources) (stages, error) {
 }
 
 // run writes nothing on a build or derive failure, only the derived files on a gate failure, and nothing with check.
-func run(rootDir string, check bool, stderr io.Writer) int {
+// With judge it writes only the curated file, even while the gate fails.
+func run(rootDir string, o options, stdout, stderr io.Writer) int {
 	fail := func(lines ...string) int {
 		for _, l := range lines {
 			_, _ = fmt.Fprintln(stderr, l)
 		}
 		return 1
+	}
+	switch {
+	case o.judge != "" && (o.check || o.ids == ""):
+		return fail("-judge takes -ids and no -check")
+	case o.judge == "" && o.ids != "":
+		return fail("-ids takes -judge")
 	}
 	root, err := os.OpenRoot(rootDir)
 	if err != nil {
@@ -75,7 +93,10 @@ func run(rootDir string, check bool, stderr io.Writer) int {
 		return fail(err.Error())
 	}
 
-	if check {
+	if o.judge != "" {
+		return judge(root, src.content.Facts, st.res, o, stdout, fail)
+	}
+	if o.check {
 		diffs, err := compare(root, st.all)
 		if err != nil {
 			return fail(err.Error())
@@ -109,6 +130,30 @@ func run(rootDir string, check bool, stderr io.Writer) int {
 	}
 	for _, w := range warnings {
 		_, _ = fmt.Fprintln(stderr, "warn: "+w)
+	}
+	return 0
+}
+
+// judge stamps the matched items into the curated file and prints their ids.
+func judge(root *os.Root, judgements []content.Judgement, res content.Resolution, o options, stdout io.Writer, fail func(...string) int) int {
+	stamped, ids, err := content.Stamp(judgements, res, o.judge, o.ids)
+	if err != nil {
+		return fail(err.Error())
+	}
+	if err := root.WriteFile(content.CuratedFactsPath, content.MarshalCurated(stamped), 0o644); err != nil {
+		return fail(err.Error())
+	}
+	for _, id := range ids {
+		_, _ = fmt.Fprintln(stdout, id)
+	}
+	var bare []string
+	for _, j := range stamped {
+		if j.Status == content.StatusRejected && j.Reason == "" {
+			bare = append(bare, j.ID)
+		}
+	}
+	if len(bare) > 0 {
+		_, _ = fmt.Fprintf(stdout, "Give each rejection a reason in %s; make data fails until then: %s\n", content.CuratedFactsPath, strings.Join(bare, " "))
 	}
 	return 0
 }
