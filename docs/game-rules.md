@@ -101,6 +101,13 @@ A run ends with one of three end reasons:
 
 After a `wrong` or `timeout` end, the result shows one learning card: the correct option beside the pick, one sentence and the target's facts. A completed run has none. A finished run never changes.
 
+## Sharing
+
+A finished run with a score above 0 can be shared as a share link.
+
+- A share link shows the name and score of an ended, visible run, and starts a fresh, independent run.
+- A hidden, unknown or unfinished run's link names nobody; its page still starts a run.
+
 ## Leaderboard
 
 One global leaderboard holds every visible ended run.

@@ -41,7 +41,7 @@ Owner:
 
 - As the owner, I want no data kept beyond the chosen name, answers and times, so that the site holds no personal data.
 - As the owner, I want rate limits and a minimum answer time, so that floods and naive bots fail.
-- As the owner, I want to hide a player's runs from the leaderboards with one command, so that I can remove abuse.
+- As the owner, I want to hide a player's runs from the leaderboards and share links with one command, given a run or a share link, so that I can remove abuse.
 - As the owner, I want usage and anomaly statistics from one command, so that the beta shows whether the game works.
 - As the owner, I want all country data checked in with sources and licences, so that nothing loads at runtime.
 - As the owner, I want one command that rebuilds the dataset from the vendored sources, so that fixes are reproducible.
@@ -129,14 +129,15 @@ The PRD adds what those rules leave to the implementation:
 - The result offers a share button: the system share sheet on phones, else a copy to the clipboard.
 - The text names the player's name, the score, a dare and the share link `/s/<shareId>`, nothing that spoils a question.
 - `index.html` carries fixed Open Graph tags and a static image, so a shared link shows a preview.
+- The share link opens a share page: the sharer's name and score with a dare, or the start page's headline when the server names nobody. Its one button starts a fresh, independent run.
 
 ### Abuse protection
 
 - Run starts are rate limited per client address, generous enough for a school class behind one address.
-- Leaderboard reads are rate limited per client address as well.
+- Leaderboard and share reads are rate limited per client address as well, from one bucket.
 - IPv6 addresses count per /64 network, and each /48 has four times that limit. A global cap per minute stops floods.
 - Client addresses live only in process memory and are never stored.
-- The owner hides every run of a live run's player with `make prod-hide` and reads anomalies with `make prod-stats`.
+- The owner hides every run of a player with `make prod-hide`, given a run id or a share id, and reads anomalies with `make prod-stats`.
 - `make prod-stats` reports runs per day, the share-start share, the replay rate, the median score and the fastest runs.
 - It also shows where runs end: ended runs by final position, and misses by question type.
 - The PRD accepts that a determined bot with a lookup table can still post a high score.
@@ -155,6 +156,7 @@ No route negotiates language. There is no authentication. State-changing request
 | `POST /runs/{id}/answers` | Answer the current question; returns correctness, the correct option and the score |
 | `GET /leaderboard` | The global top 100 players; rate limited |
 | `GET /me` | The requester's player: the last name, the best score, and the world rank with its score |
+| `GET /shares/{id}` | A share link's name and score of a finished, visible run, else 404; never reads or sets the player cookie; rate limited |
 
 ### Frontend
 
@@ -163,6 +165,7 @@ No route negotiates language. There is no authentication. State-changing request
 | `/` | Name form that starts a fresh run |
 | `/play/:runId` | The run, then its result: score, the missed question, world rank, personal best, share, play again |
 | `/leaderboard` | The global list |
+| `/s/:shareId` | The share page: the sharer's name, score and dare, then a start of a fresh run |
 
 - The navbar links to the leaderboard and holds the language switch.
 - The language follows the browser, with a switch that is remembered on the device. It refetches nothing.

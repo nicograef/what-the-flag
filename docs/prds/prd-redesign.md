@@ -35,6 +35,7 @@ The result screen leads with what matters at that moment: the gap after a near m
 It then shows one learning card about the missed question.
 
 Sharing opens a sheet that shows exactly what friends will receive: the name, the score, a dare and the link.
+The link opens a share page that names the sharer, shows the score and dares one more; one hold starts a fresh run.
 
 ## User Stories
 
@@ -64,6 +65,12 @@ Player:
 - As a player whose connection drops while answering, I want my answer kept and retried, so that a hiccup doesn't count as a miss.
 - As a player who answers all 197 countries, I want a celebration worth a screenshot, so that the rarest result feels like it.
 
+Friend with a share link:
+
+- As a friend who gets a share link, I want to see who dares me and with what score, so that I know my target.
+- As a friend who gets a share link, I want to start at once with one hold, so that I never wait for the sharer.
+- As a friend whose link names nobody, I want the page to still start a run, so that a broken link never blocks me.
+
 Everyone:
 
 - As a visitor with low vision or a screen reader, I want large targets, strong contrast and announcements, so that I can play as well as anyone.
@@ -89,6 +96,7 @@ Everyone:
 | Own leaderboard row | the `own` flag the server sets from the player key |
 | Level, 1 to 10 | `level` on every question, on the result, and on a correct answer's outcome as the next question's level |
 | Learning card | finished-run `fact`, as Learning card below |
+| Sharer's name and score | `GET /api/shares/{shareId}` → `{ name, score }`; 404 `share_not_found` for a link that names nobody |
 
 - The first-visit layout shows while `lastName` is null. A failing `/api/me` also shows it.
 - The client never computes the level.
@@ -129,12 +137,12 @@ The run hook holds the answer flow below the UI:
 
   | Route | Header |
   | --- | --- |
-  | `/`, not found | 56 px: wordmark (links home) left; leaderboard icon and language switch right |
+  | `/`, `/s/:shareId`, not found | 56 px: wordmark (links home) left; leaderboard icon and language switch right |
   | `/leaderboard` | The same, without the leaderboard icon |
   | `/play/:runId` | None; the play header (level, streak, gap) respects the top safe-area inset |
 
 - The data credit line closes every route except `/play/:runId`, as the data licence requires. It is a 13 px caption link to NOTICE with a 44 px target.
-- Routes: `/`, `/play/:runId`, `/leaderboard`, not found.
+- Routes: `/`, `/s/:shareId`, `/play/:runId`, `/leaderboard`, not found.
 - Where a screen in `docs/redesign/screens/` differs from this PRD, this PRD wins.
 
 ### Hold to answer
@@ -158,7 +166,7 @@ The mechanics:
   The expiry sends no answer while a hold runs.
 - The long-press context menu, image callouts and text selection are suppressed on options.
 - Where the device supports it, a 12 ms vibration confirms the commit.
-- The first-visit start uses `HoldButton`. On the returning home, Play is a plain button.
+- The first-visit start and the share page's accept use `HoldButton`. On the returning home, Play is a plain button.
 - `HoldButton` labels name the hold where the primary pointer is coarse. Elsewhere they read "Starten".
 - On touch, the hold hint shows during the first three questions of a first run.
   A first run is one whose player had no ended run: `best` was null when the play screen loaded.
@@ -233,6 +241,21 @@ The result shows the first row whose condition holds.
 - The share text holds the player's name, the score, a dare and the share link `/s/<shareId>`. It never names a question, option or country.
 - One text serves every share action.
 
+### Share page
+
+- Route `/s/:shareId`, with the 56 px header and the data credit line, like home.
+- With a found share it shows, from top:
+  - `challengedBy` with the name in `accent`;
+  - the score medallion with `inARow`;
+  - `target` with min(score + 1, 197);
+  - the name form, then one `HoldButton` labelled `holdToAccept` or `accept`.
+- A known `lastName` replaces the field with `playingAs` and `changeName`, as on home.
+- Without a found share it shows home's `headline` and the button labelled `holdToStart` or `start`.
+  A 404 and any other failed lookup render alike, so the page never blocks a start.
+- While the lookup loads, the head holds its space empty. The button works at once: a start never needs the share.
+- The start sends `fromShare: true`, then opens `/play/<runId>`. The run is an ordinary run in every other respect.
+- The page has no leaderboard, no waiting state, no polling and no own-run state.
+
 ### Leaderboard
 
 - One board, the global top 100, without tabs.
@@ -290,11 +313,12 @@ Frontend feature tests with `FakeApi` and `renderRoute()`:
 - The learning card shows the correct option, the pick and the sentence. It shows the correct option only for a too-fast pick. A completed run shows none.
 - The share text holds name, score, dare and share link and no option text. The clipboard path shows "Kopiert!".
 - The first-visit layout shows for a null `lastName` and for a failing `/api/me`.
+- The share page names the sharer and dares one more; a share of 197 dares 197; a 404 shows the headline and a start; the start posts `fromShare: true` and opens the play route.
 - The leaderboard pins the own row from `/api/me` when it is outside the list.
 - The resume banner shows on a reload mid-question. An expired open run shows the timeout result.
 - A network error while answering keeps the pick and retries; a later success continues the run. A retry after a lost response shows the stored outcome; a 409 shows the next state without an alert.
 - The sheet closes on Escape and returns focus.
-- The credit line shows on home and leaderboard, and never on `/play`.
+- The credit line shows on home, the share page and leaderboard, and never on `/play`.
 - Every string exists in both languages; the existing message typing covers this.
 
 Unit tests for the share text builder and the result-head selection, which have many cases.

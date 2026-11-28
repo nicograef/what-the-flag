@@ -19,3 +19,4 @@ Durable architecture decisions the PRD does not state. A replaced line gets `rep
 - D15: The UI has one dark theme, from CSS variables named by the redesign's tokens. The game look is part of the identity, and one theme halves the contrast checks.
 - D16: The UI font is Baloo 2, self-hosted from `@fontsource-variable/baloo-2` with the latin and latin-ext subsets. D12 allows only same-origin fonts, and latin-ext covers catalogue names such as Chișinău and Złoty.
 - D17: Questions are drawn when first served and stored per run. Stored questions show where people fail.
+- D18: A share link carries a public share id the server resolves, never the run id or the name and score. The server then owns forgery, hiding and any personal preview.

@@ -46,6 +46,7 @@
 | Run | One visitor's pass through freshly drawn questions, until the first wrong or late answer; its id is private. | game, round, session, attempt |
 | Share id | A run's public id, which a share link carries instead of the private run id. | public run id, quiz id |
 | Share link | The public link `/s/<shareId>` that a share sends. | challenge link, invite |
+| Share page | The page a share link opens: the sharer's name and score, then a start of a fresh run. | challenge page, lobby |
 | Player name | The free text a visitor enters to start a run; the leaderboards show it. | username, account, nickname |
 | Player | A visitor recognised by a player key, without signup; runs belong to a player, and a later account would attach to one. | user, account, profile |
 | Player key | The random key in the HttpOnly cookie `wtf_player` that identifies a player; the server stores only its hash. | session, token, user id |
@@ -53,7 +54,7 @@
 | Score | The number of correct answers of a run. | points, high score |
 | End reason | Why a run ended: `wrong`, `timeout` or `completed`. | status, outcome |
 | Global leaderboard | The top 100 players of all time, each with their best visible ended run. | ranking, high-score list |
-| Hidden run | A run the owner removed from every leaderboard. | banned, deleted |
+| Hidden run | A run the owner removed from every leaderboard and share link. | banned, deleted |
 | Level | The difficulty step of a run position, 1 to 10: one per five questions, level 10 from question 46 on. It sets the question types and target fame a question can have; the server sends it with every question and the result. | stage, band, round; tier (a tier is a question type's difficulty) |
 | Rank name | The neutral title of a level shown beside its number, from Neuling (1) to Legende (10). | level name, theme |
 | Personal best | The highest score over a player's ended runs, kept on the server per player key and sent as `best`. | high score; record is fine in UI copy |
