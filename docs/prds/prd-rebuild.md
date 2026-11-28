@@ -81,18 +81,19 @@ Stored questions keep a shared quiz identical forever and show which questions p
 
 | Need | Source | Licence |
 | --- | --- | --- |
-| Country, language and currency codes, English country names, regions, area | mledoze/countries, pinned commit | ODbL-1.0 |
-| German country names; German and English language names | Unicode CLDR `de` and `en`, pinned release | Unicode-3.0 |
+| Country, language and currency codes, English country names, regions, subregions | mledoze/countries, pinned commit | ODbL-1.0 |
+| German country names; German and English language names; language status per territory | Unicode CLDR `de` and `en`, pinned release | Unicode-3.0 |
 | German and English currency unit names and currency families | Curated in the repository | ODbL-1.0 |
 | Regional, minority, creole and indigenous languages and the countries they are spoken in | Curated in the repository | ODbL-1.0 |
-| Capital names in German and English | Wikidata SPARQL export of capitals only, checked in | CC0 |
+| Capital names in German and English; each country's German Wikipedia article | Wikidata SPARQL exports, checked in | CC0 |
+| Fame: German Wikipedia user pageviews over 12 months | Wikimedia pageviews, pinned by end month | CC0 |
 | Flags as 4:3 SVG | lipis/flag-icons v7.6.0 | MIT |
 
 - The raw sources are committed unchanged. An importer command builds the generated files from them.
 - A gate step fails when the generated files differ from the importer's output.
 - A curated override file fixes what the sources get wrong: primary capitals, spellings, missing labels.
 - The quiz pool holds 197 countries: the 193 UN members, Vatican City, Palestine, Kosovo and Taiwan.
-- Each entry has a code, both names, a primary capital, a continent, official languages, regional languages, currencies, a flag key and its look-alikes.
+- Each entry has a code, both names, a primary capital, a continent and subregion, official, regional and blocked languages, currencies, a fame tier, a flag key and its look-alikes.
 - Every attribute value carries a German and an English label.
 - The derived dataset is licensed ODbL-1.0; the code stays MIT. A notice file credits every source.
 - The backend loads the dataset into memory at start. The database stores country codes and attribute values only.
@@ -131,7 +132,6 @@ The PRD adds what those rules leave to the implementation:
 - The text names the score and the quiz link, nothing that spoils a question.
 - The challenge page `/q/<quizId>` shows the creator's name and score, or that the creator still plays. Below it are the quiz's list and the name form.
 - `index.html` carries fixed Open Graph tags and a static image, so a shared link shows a preview.
-- [prd-challenge-preview.md](prd-challenge-preview.md) gives each challenge link its own preview.
 
 ### Abuse protection
 
@@ -167,7 +167,7 @@ No route negotiates language. There is no authentication. State-changing request
 | `/` | Name form that starts a fresh quiz |
 | `/q/:quizId` | Challenge: the creator's score, the quiz's list, a name form for the same quiz |
 | `/play/:runId` | The run, then its result: score, the missed question, ranks, personal best, share, play again |
-| `/leaderboard` | The global list |
+| `/leaderboard` | The global list, and the latest quiz's list as a second tab |
 
 - The navbar links to the leaderboard and holds the language switch.
 - The language follows the browser, with a switch that is remembered on the device. It refetches nothing.
@@ -202,7 +202,7 @@ No route negotiates language. There is no authentication. State-changing request
 ## Out of Scope
 
 - Accounts, logins, profiles, avatars, friends and duels. An anonymous player key recognises a returning browser without either.
-- An installable app. Milestones and confetti come with [prd-redesign.md](prd-redesign.md), the daily quiz with [prd-daily-quiz.md](prd-daily-quiz.md).
+- Features after the rebuild. Each has its own PRD in the [docs index](../README.md).
 - A word filter for names; the owner hides abusive runs.
 - Captchas from third parties, stored IP addresses, per-run flag URLs and client obfuscation.
 - Monetisation and languages beyond German and English.
@@ -214,9 +214,7 @@ No route negotiates language. There is no authentication. State-changing request
 
 Later, each after the beta shows the need:
 
-- Further attributes from the vendored data: neighbours, landlocked, area, position, domain, calling code, demonym, ISO code.
-- Attributes from Wikidata in batches, such as population, driving side and memberships, and country shapes from Natural Earth.
-- Question formats beyond four options: either-or, tap on a map, estimate a number.
+- Further attributes and question types: [prd-quiz-knowledge.md](prd-quiz-knowledge.md) and [prd-question-engine.md](prd-question-engine.md) rank them.
 - Self-hosted proof of work before a global top-100 entry, if bots show up in the beta.
 - A report button on leaderboard entries, and a Playwright browser test.
 
@@ -227,8 +225,7 @@ Before the public launch:
 
 Tuning after the beta, read off `make prod-stats`:
 
-- The positions where harder question and fame tiers unlock, and the fame tiers' area-rank cut-offs, are guesses.
-- Area is a poor fame proxy for small, well-known states. The curated fame list grows with what the beta shows.
+- The positions where harder question and fame tiers unlock, and the fame tiers' pageview-rank cut-offs, are guesses.
 - mledoze does not tell official from widely used languages. The languages override fixes the wrong entries the beta reports.
 
 Other notes:

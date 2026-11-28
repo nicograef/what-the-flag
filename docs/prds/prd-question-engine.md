@@ -2,14 +2,17 @@
 
 ## Problem Statement
 
-Players judge What The Flag by its questions, and today the options are too often random.
-A famous target sits among obscure options, so players can answer by recognition, not knowledge.
-West African flags meet East African ones, so the hard trap never forms.
-Difficulty stops rising at question 16.
-Some questions give the answer away: "Hauptstadt von Singapur?" offers "Singapur".
-A run can ask for the Euro three times, or repeat one type back to back.
-A miss teaches nothing, because the result screen never says which country the question was about.
-Every answer is stored, yet nothing measures which wrong options lure players.
+Players judge What The Flag by its questions. Random options fail them in several ways:
+
+- A famous target sits among obscure options, so players answer by recognition, not knowledge.
+- West African flags meet East African ones, so the hard trap never forms.
+- Difficulty stops rising early in a run.
+- Some questions give the answer away: "Hauptstadt von Singapur?" offers "Singapur".
+- A run asks for the Euro three times, or repeats one type back to back.
+
+A miss teaches nothing unless the result names the country the question was about.
+Every answer is stored, but only a query over them shows which wrong options lure players.
+Replays need new kinds of questions, each fair by the same rules.
 
 ## Solution
 
@@ -72,8 +75,12 @@ These rules apply to every question:
 
 ### Question model
 
-- An **attribute** is one kind of fact about a country: name, flag, capital, continent, official language, currency, regional language, calling code (K10), neighbour (K11) or former name (K6).
-- A **question type** has five parts: a prompt attribute, an answer attribute, a polarity (positive or NOT), a tier from 1 to 10 and a fame cap from 1 to 3.
+- An **attribute** is one kind of fact about a country.
+  The attributes: name, flag, capital, continent, official language, currency, regional language, calling code (K10), neighbour (K11), former name (K6).
+- A **question type** has five parts:
+  - a prompt attribute and an answer attribute;
+  - a polarity, positive or NOT;
+  - a tier from 1 to 10 and a fame cap from 1 to 3.
 - **Prompt kinds:**
   - A subject prompt shows the target by name, flag or capital.
   - A value prompt shows a value whose answer is a country: a regional language, calling code, continent, currency or former name.
@@ -163,7 +170,7 @@ Why fame first in the early game: this is the owner's own language insight, appl
 An obscure distractor makes the familiar answer easy to spot.
 A familiar one can only be ruled out with knowledge.
 
-Examples (inference, after K3):
+Examples (inference):
 
 - Question 3, flag → name, Germany: options from famous Europe, such as France, Spain and Poland, not Liechtenstein.
 - Question 20, capital → name, Bamako: Senegal, Guinea and Burkina Faso (Western Africa), not Lesotho.
@@ -294,18 +301,18 @@ Time budget:
 - `chosenCountry` names the country of the picked option when exactly one pool country holds it. A country answer always has one.
   - It is null for a value several pool countries hold, on a timeout, and on a too-fast pick of the correct option.
 - `spokenIn` exists only for `regional_language_name`: the countries where the language is official or regional.
-- The learning card shows the correct option beside the pick, one sentence and a row of these facts. [prd-redesign.md](prd-redesign.md) owns its UI and copy.
+- [prd-redesign.md](prd-redesign.md#learning-card) owns the card's UI and copy.
 - A miss on a referring prompt needs no extra line: the target line resolves the referent ("+49" → Deutschland).
 - After a NOT miss, the target's facts show why the three wrong options held the relation.
 - All text comes from the catalogue. No Wikipedia prose is shown, so no CC BY-SA obligation arises.
-- Did-you-know facts are a separate, later field, `result.didYouKnow`, rendered by `DidYouKnowCard` ([prd-did-you-know.md](prd-did-you-know.md)).
+- Did-you-know facts are a separate field: [prd-did-you-know.md](prd-did-you-know.md).
 
 ### Question types and modes, ranked by fun per cost
 
 | # | Item | Tier | Fun | Cost | Needs | Phase |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Learning card | — | High | S | — | Now (E3) |
-| 2 | Familiar and same-subregion options; the level ladder | — | High | S | K1, K3, K4 | Now (E1, E2) |
+| 1 | Learning card | — | High | S | — | Shipped (E3) |
+| 2 | Familiar and same-subregion options; the level ladder | — | High | S | K1, K3, K4 | Shipped (E1, E2) |
 | 3 | Calling codes: "Welche Landesvorwahl hat Polen?", "Aus welchem Land kommt ein Anruf mit dieser Landesvorwahl? [+43]" | 5 | High in Europe | S | K10 | Next (E10) |
 | 4 | First NOT type: "Welches Land liegt NICHT auf diesem Kontinent? [Afrika]". It is easy by design and teaches the format | 5 | Medium | S | E1, E2 | Next (E11) |
 | 5 | Neighbours and NOT neighbours, by name and by capital | 3, 6, 7, 9 | Highest | M | K11, E11 | Next (E12) |
@@ -413,10 +420,10 @@ Each phase ships alone. E1 to E4 need no new question type.
 
 | Phase | Horizon | Ships | Depends on | Cost |
 | --- | --- | --- | --- | --- |
-| E1 Fair options and the level ladder | Now | True, contested and false sets; the level table; today's 16 types on tiers 1–9; type-first selection; familiar groups; the giveaway rule | K1; better after K3 | S |
-| E2 Subregion groups and variety | Now | Subregion groups from level 4; the two variety rules | K4 | S |
-| E3 Learning card | Now | The `result.fact` payload and its presenter; the card's UI and copy ship with [prd-redesign.md](prd-redesign.md) | — | S |
-| E4 Measurement | Now | Two `stats.sql` queries: per (type, level), with timeout share, and per (type, target, option) | — | S |
+| E1 Fair options and the level ladder | Shipped | True, contested and false sets; the level table; today's 16 types on tiers 1–9; type-first selection; familiar groups; the giveaway rule | K1; better after K3 | S |
+| E2 Subregion groups and variety | Shipped | Subregion groups from level 4; the two variety rules | K4 | S |
+| E3 Learning card | Shipped | The `result.fact` payload and its presenter; the card's UI and copy ship with [prd-redesign.md](prd-redesign.md) | — | S |
+| E4 Measurement | Shipped | Two `stats.sql` queries: per (type, level), with timeout share, and per (type, target, option) | — | S |
 | E5 Capital traps | Next | Trap option kind and its rules | K6 | M |
 | E6 Former names | Next | `former_name_name` on the value-prompt rule | K6, E10 | S |
 | E7 Evidence-driven tuning | Next | New look-alike pairs, primary currencies, fame overrides, tier moves, the step size | E4 data | S each |
@@ -459,48 +466,27 @@ Each phase ships alone. E1 to E4 need no new question type.
 
 ## Further Notes
 
-Scope changes against [prd-rebuild.md](prd-rebuild.md):
-
-| Item | Change |
-| --- | --- |
-| Level ladder, candidate groups, variety rules, giveaway rule, learning card | In scope; game-rules.md changes |
-| Capital traps | A new curated set and option kind; extends the Data table |
-| Former names, calling codes, currency prompts, NOT types | New question types in the existing four-option format |
-| Neighbours | Pulled from Further Notes into Next (E12) by owner decision |
-| Largest by area, landlocked, memberships | Further Notes items, in scope only at E8 and E9 |
-| Themed quiz | A new mode; needs a PRD entry |
-
 Doc changes this PRD owes:
 
 - `docs/game-rules.md`:
-  - The tier table and the two position lines become the level table, the type tier table and the fame ceilings (E1).
-  - "Wrong options come from the target's continent …" becomes the familiar and subregion group rule (E1, E2).
-  - "Within the allowed tiers, the type is drawn at random" gains the variety rules (E2) and the NOT cap (E11).
-  - New lines: the defensible-set sentence and the giveaway rule (E1).
-  - The result paragraph gains the learning card, with the redesign's learning-card phase (E3).
+  - The type-drawing line gains the NOT cap (E11).
   - A capital question from level 3 may offer the target's trap city (E5).
   - "A calling code is the ITU country code, such as +49; the NANP countries share +1" (E10).
   - "A NOT question shows three options that hold the relation; the correct option is the one that does not" (E11).
   - "Neighbours share a land border both states agree on; a border a player could argue either way is never asked" (E12).
+- `docs/prds/prd-rebuild.md`: a themed quiz (E9) adds a mode to the game.
 - `docs/UBIQUITOUS_LANGUAGE.md` gains the terms below.
 
-New and changed terms for `docs/UBIQUITOUS_LANGUAGE.md`; "Level" and "Learning card" are already there:
+New and changed terms for `docs/UBIQUITOUS_LANGUAGE.md`:
 
 | Term | Definition | Avoid |
 | --- | --- | --- |
 | Question type (changed) | A prompt attribute, an answer attribute, a polarity, a difficulty tier and a fame cap, e.g. flag to capital. | mode, quiz mode |
 | Difficulty tier (changed) | How hard a question type is, 1 to 10; a level asks the tiers of its type window. | level |
-| Type window | The tiers a level asks: L−2 to L, extended down until it holds four types. | tier range |
-| Fame ceiling | The least famous fame tier a level allows for targets and first-group distractors. | fame gate |
 | Fame cap | The least famous fame tier a question type allows for its targets at any level. | fame limit |
-| Defensible set | The true set plus the contested set: every value or country a player could argue is correct. | blocked set |
-| True set | The option codes that hold a question's relation beyond dispute. | correct set |
-| Contested set | The option codes a player could argue either way; never an option. | grey set |
-| Candidate group | One set of possible options, such as same subregion; groups are drawn in order. | proximity level |
 | NOT question | A question whose correct option is the one that does not hold the relation; its type id contains `_not_`. | negative question, inverse question |
 | Referring prompt | A prompt that names the target by flag, capital or calling code and asks a further fact about it. | chain |
-| Giveaway | A question whose prompt gives the answer away through a shared name word; it is never asked, and in neighbour questions such a country is never an option. | eponym |
+| Giveaway (changed) | A question whose prompt gives the answer away through a shared name word; it is never asked, and in neighbour questions such a country is never an option. | eponym |
 | Capital trap | A famous city of the target that players take for its capital; offered only as a distractor. | decoy city |
 | Former name | A name a country had before, used as a prompt whose answer is the country. | old name |
 | Value prompt | A prompt that shows an attribute value whose answer is a country, such as a regional language or a calling code. | reverse question |
-| Lure share | The share of answers to a question that picked one given distractor. | pick rate |

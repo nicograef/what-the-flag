@@ -5,16 +5,21 @@
 Curated country facts are What The Flag's only edge over other quizzes. So are the rules that turn them into fair options.
 The database, the API and the UI are only the environment they run in.
 
-The owner curates alone, and today a data edit can create an unfair question that no check catches.
-The language relation is spread over three overlapping lists. 65 of its 155 curated entries cite no source.
-Fame comes from area, so the opening questions ask about Chad and Mauritania.
-Vendored data that would make options more plausible sits unused.
+The owner curates alone, so a data edit can create an unfair question unless a check catches it.
+A relation spread over overlapping lists, or a fact without a source, cannot be audited.
+Fame from area makes the opening questions ask about Chad and Mauritania.
+Vendored data that would make options more plausible, such as calling codes and borders, sits unused.
 The owner wants to know which data to add next, and in which shape, before the schema grows by accident.
 
 ## Solution
 
 The knowledge stays one embedded, validated artefact. It is built from vendored sources plus small curated overlays.
-Three gates protect it: the importer as the only way in, the committed artefact diff, and an exhaustive check over every question the artefact can produce.
+Three gates protect it:
+
+- the importer as the only way in;
+- the committed artefact diff;
+- an exhaustive check over every question the artefact can produce.
+
 Each (country, language) pair gets exactly one status, held as three disjoint lists.
 Every curated fact carries a URL. CLDR flags likely gaps, and the curator decides on each.
 German Wikipedia pageviews replace area as the fame signal.
@@ -48,23 +53,13 @@ Curator (the owner):
 
 ### Current state
 
-- The only entity is Country, with 197 in the pool. Its attributes are name, capital, continent, other continents, official, regional and blocked languages, currencies, fame, flag key and look-alikes.
-- `cmd/importdata` builds `internal/country/dataset/countries.json`. It reads vendored mledoze, CLDR, Wikidata and flag-icons data plus three curated files. `make check` fails when the artefact differs from the importer's output.
-- Currency options show unit names with currency families. Language options respect language families.
-- Language distractors exclude the target's regional and blocked languages. Regional prompts are never official in the target.
-- Fame uses area rank: up to rank 50 is tier 1, up to 120 tier 2. All 24 overrides raise a country. Tier 1 holds 23 African countries, CF, TD, MR, NE and SS among them.
-- There are 3 look-alike pairs.
-
-Critique of the landed language work:
-
-| Defect | Evidence | Fix |
-| --- | --- | --- |
-| `regionalLanguages` also holds official languages | 55 pairs overlap with `languages`, because the importer adds every country a language is official in. `spokenIn` lists official countries too (ca: AD; qu: BO, EC) | Make the lists disjoint (K2) |
-| The five-country cap is a build error, so curators truncate lists | Quechua omits Chile | Delete the cap; add `blockedIn` (K2) |
-| A diaspora country can be the correct answer | Welsh `spokenIn` is [AR, GB] | Move AR to `blockedIn` (K2) |
-| Facts cannot be audited | 65 of 155 entries cite `regional.json note (no URL)`; the importer accepts any non-blank source | Require an https URL and backfill (K2) |
-| Dead field | `kind` is validated but never emitted | Delete it (K2) |
-| The value prompt is a one-off patch | A presenter branch, a `prompt` column tied to one type id, extra switch cases | Generalise when `calling_code_name`, the second value-prompt type, lands ([engine](prd-question-engine.md) E10) |
+- K1 to K4 and K9 have shipped. The question-kinds plan carries K10 and K11.
+- The only entity is Country, with 197 in the pool. Schema lists its fields; its Change column marks what later phases add.
+- The importer builds the embedded artefact from vendored mledoze, CLDR, Wikidata, Wikimedia and flag-icons data plus three curated files.
+- The three language lists are disjoint, and every regional-language entry cites an https source.
+- Fame comes from the German Wikipedia pageview rank. There are 3 look-alike pairs.
+- The value prompt is a one-off patch: a presenter branch and a `prompt` column tied to one type id.
+  It generalises when `calling_code_name`, the second value-prompt type, lands ([engine](prd-question-engine.md) E10).
 
 ### Data inventory
 
@@ -72,12 +67,10 @@ Vendored but unused. Counts are facts over the pool.
 
 | Data | Source | Value | Decision |
 | --- | --- | --- | --- |
-| Subregion: 24 values, 2 to 17 countries each | mledoze | Plausible distractors from the same subregion | Now (K4), as a grouping key |
-| Language status and population share per territory | CLDR `supplemental/territoryInfo.json`, already in the fetch's sparse checkout but not copied | Checkable completeness and official status | Now (K2), warn-only |
 | Validated secondary capitals | Wikidata, dropped after validation | Seats such as La Paz, kept out of capital traps | Next (K6) |
 | Calling codes: 183 distinct, 181 with one holder; +1 shared by 13 NANP members, +7 by RU and KZ (fact, explorer script) | mledoze `idd` | Calling-code questions and referents | Next (K10) |
 | Land borders: 158 countries have some, 111 have at least 3 (fact); LK→IN is the only asymmetric entry | mledoze `borders` | Neighbour and NOT-neighbour questions, two-hop distractors | Next (K11), with a blocked-pair overlay |
-| Area | mledoze | "Which is largest?" | Later (K7), an S step of its own. Today it feeds only the fame rank; after K3 nothing reads it |
+| Area | mledoze | "Which is largest?" | Later (K7), an S step of its own. Nothing reads it |
 | Landlocked: 45 countries | mledoze | "Welches Land ist ein Binnenstaat?" | Later (K8). Needs a Caspian rule |
 | Organisation flags (EU, UN, ASEAN …) | flag-icons | Membership questions | Later (K8) |
 | `tld`, `cioc`, official names, `latlng`, demonyms (no German) | mledoze | Niche or leaking | Rejected |
@@ -86,9 +79,6 @@ Missing data, to curate or fetch:
 
 | Data | Source | Value | Phase |
 | --- | --- | --- | --- |
-| Familiarity rank | Wikimedia pageviews, dewiki, `agent=user`, 12 full months, joined by each country's dewiki sitelink | Fame that matches German players | Now (K3) |
-| Complete spoken-in lists with a diaspora split | Curated, checked against CLDR | Fair regional and language questions | Now (K2) |
-| German language labels without pejorative or archaic terms | `languageLabels` override | Replaces szl "Schlesisch (Wasserpolnisch)", hmn "Miao", fan "Pangwe", tpi "Neumelanesisch" | Now (K2) |
 | Capital traps, about 25 rows | Curated with sources | The Sydney-for-Canberra moment | Next (K6) |
 | Former country names, about 15 rows | Curated; Wikidata P1448/P1365 as a draft | A value-prompt question type | Next (K6) |
 | More look-alike pairs | Curated from beta pick rates | Fair flag questions | Next, on evidence |
@@ -99,14 +89,14 @@ Missing data, to curate or fetch:
 
 | Source | Licence | Status |
 | --- | --- | --- |
-| mledoze/countries | ODbL-1.0 | Vendored; also read `subregion`, `idd` and `borders` |
-| Unicode CLDR `cldr-core`, `cldr-localenames-full` | Unicode-3.0 | Vendored; also copy `territoryInfo.json` |
-| Wikidata SPARQL | CC0-1.0 | Capitals vendored; dewiki sitelinks in K3; batches later |
+| mledoze/countries | ODbL-1.0 | Vendored; `subregion` read; `idd` (K10) and `borders` (K11) next |
+| Unicode CLDR `cldr-core`, `cldr-localenames-full` | Unicode-3.0 | Vendored, `territoryInfo.json` included |
+| Wikidata SPARQL | CC0-1.0 | Capitals and dewiki sitelinks vendored; batches later |
 | lipis/flag-icons | MIT | Vendored |
-| Wikimedia pageviews | Inference: CC0. The web-researcher verifies this before vendoring | New CSV under `data/sources/wikimedia/` |
+| Wikimedia pageviews | CC0-1.0 | Vendored |
 | Wikipedia article text | CC BY-SA 4.0 | Never copied. Facts only, in own words, cited by URL. Did-you-know facts follow this rule until the owner decides that PRD's licence |
 
-A new source updates `data/SOURCES.md`, `NOTICE` and the footer credit in `frontend/src/app/messages.ts` in one change.
+A new source updates `data/SOURCES.md`, `NOTICE` and the footer credit in one change.
 
 ### Domain architecture
 
@@ -135,7 +125,7 @@ Refactor triggers, so the model grows only when a consumer exists:
   - `borders`/`blockedBorders`.
 
   The engine's true and contested sets are the one reader of statuses. Revisit when a relation needs a status beyond true, regional and blocked.
-- A separate `internal/question` package: when `quiz` grows several times beyond its 915 non-test lines.
+- A separate `internal/question` package: when `quiz` grows several times beyond its roughly 1,300 non-test lines.
 
 ### Protections
 
@@ -163,17 +153,17 @@ Country after this PRD:
 | name, capital | 1 | `{de, en}` | — |
 | region | 1 | Main continent | — |
 | otherRegions | 0..n | Continents it also counts in; never a wrong option | — |
-| subregion | 1 | mledoze subregion, an opaque grouping key | New (K4) |
+| subregion | 1 | mledoze subregion, an opaque grouping key | — |
 | area | 1 | km², from mledoze | New (K7) |
 | languages | 1..n | Official at national level | — |
-| regionalLanguages | 0..n | Regional, minority, indigenous or creole languages established here and not official here | Official ones removed (K2) |
-| blockedLanguages | 0..n | Languages with a lesser status or a community here; never asked, never a wrong option | Widened by `blockedIn` (K2) |
+| regionalLanguages | 0..n | Regional, minority, indigenous or creole languages established here and not official here | — |
+| blockedLanguages | 0..n | Languages with a lesser status or a community here; never asked, never a wrong option | — |
 | currencies | 1..n | ISO 4217 | — |
 | callingCode | 0..1 | ITU country code such as "+49"; empty for an excluded country | New (K10) |
 | blockedCallingCodes | 0..n | Codes an excluded country uses in practice; never a referent, and the country is never an option for them | New (K10) |
 | borders | 0..n | Pool countries sharing an undisputed land border; sorted, symmetric | New (K11) |
 | blockedBorders | 0..n | Pool countries whose land border with this one a player could argue either way; symmetric, disjoint from `borders` | New (K11) |
-| fame | 1 | 1..3 from the dewiki pageview rank | New source (K3) |
+| fame | 1 | 1..3 from the dewiki pageview rank | — |
 | flagKey, lookalikes | 1, 0..n | — | — |
 
 The three language lists are disjoint. A pair's list is its status:
@@ -192,25 +182,25 @@ Curated files:
 | --- | --- | --- |
 | `overrides.json` | Corrections to sources and editorial judgements, including the `callingCodes` and `borders` sections | `reason`, citing a statute or source where it states a fact |
 | `currency-units.json` | Unit labels and families | Non-empty de, en and family |
-| `regional-languages.json` | Per language: `spokenIn`, the new `blockedIn`, `source`; no `kind` | An https `source` |
+| `regional-languages.json` | Per language: `spokenIn`, `blockedIn`, `source` | An https `source` |
 | `capital-traps.json` (K6) | Per country: one or two trap cities `{de, en}` | `source`, `reason` |
 | `former-names.json` (K6) | Per entry: former name `{de, en}`, country, last year in use | `source` |
 
-Rules for `regional-languages.json` (K2):
+Rules for `regional-languages.json`:
 
 - `spokenIn` lists countries where the language is established and not official. Listing an official country is an error, because the dataset already knows it.
 - `blockedIn` lists countries with a diaspora or a small community.
 - Neither list has a cap. K1's check fails any case with fewer than three wrong countries.
-- An entry needs at least one `spokenIn` country. The 7 entries that name only official countries (mfe, mi, rm, ss, st, tpi, ve) are deleted.
-- So all 148 remaining entries are prompt-eligible (fact: 148 of today's 155 name a non-official country).
+- An entry needs at least one `spokenIn` country, so every entry is prompt-eligible.
 - Completeness rule: every pool country with an established community appears in `spokenIn` or `blockedIn`, or has the language as official.
 
 `overrides.blockedLanguages` stays for other countries' official languages with a lesser status, such as Arabic in Israel. Both inputs feed `blockedLanguages`.
 
-The generator follows the disjoint lists (K2):
+The generator follows the disjoint lists:
 
-- A country counts as spoken-in for a prompt when the language is in its `languages`, `regionalLanguages` or `blockedLanguages`. This replaces today's `RegionalLanguages`-only predicate. Otherwise Andorra becomes a wrong option for Catalan, Bolivia and Ecuador for Quechua, and Argentina for Welsh.
-- Prompts come from `regionalLanguages` alone. The official-language filter goes, because the lists are disjoint.
+- A country counts as spoken-in for a prompt when the language is in its `languages`, `regionalLanguages` or `blockedLanguages`.
+  So Andorra is never a wrong option for Catalan, Bolivia and Ecuador for Quechua, or Argentina for Welsh.
+- Prompts come from `regionalLanguages` alone.
 - `values()` for the regional attribute serves no answer type and keeps `regionalLanguages`.
 
 Calling codes (K10):
@@ -229,7 +219,8 @@ Calling codes (K10):
 | PS | — | +972 | Israeli networks also serve the territories (inference; the curator confirms the source) |
 | KZ | — | +7 | Shares +7 with Russia; a move to +997 is announced (guess) |
 
-- A country without a code is contested in every calling-code question. +7 then has one holder, but RU still cannot be a calling-code referent, because KZ blocks +7.
+- A country without a code is contested in every calling-code question.
+- +7 then has one holder. RU still cannot be a calling-code referent, because KZ blocks +7.
 
 Borders (K11):
 
@@ -317,15 +308,15 @@ Each phase ships alone. K1 goes first because it guards the rest. K2 depends on 
 
 | Phase | Horizon | Ships | Depends on | Cost |
 | --- | --- | --- | --- | --- |
-| K1 Question-space check | Now | One deterministic function returning each case's true, contested and false sets, shared by `Generate`, the check and the dump. The check runs in `make check`. `make data-review` prints one fixed-seed question per (type, target, prompt) as Markdown to stdout | — | M |
-| K2 Honest language relation | Now | Disjoint lists, `blockedIn`, the build cap deleted, `kind` deleted, four label fixes, the 7 official-only entries deleted. The generator reads spoken-in from all three lists and prompts from `regionalLanguages`. `territoryInfo` is vendored and its diff printed. Gaps found are fixed, Quechua in Chile first. The 65 sources are backfilled: a `nico:web-researcher` agent drafts, the owner spot-checks 10% | K1 | M |
-| K3 Fame from pageviews | Now | A new Wikidata query `data/sources/wikidata/articles.rq` fetches each country's dewiki sitelink, joined on ISO alpha-2 through `wdt:P297` like `capitals.rq`. The fetch script reads monthly `agent=user` views of that title over the last 12 full months into a CSV; the end month is its pin. The rank replaces area with the same cut-offs. The importer then rejects redundant `fameTiers` overrides, and lowering overrides become possible | — | S |
-| K4 Subregion | Now | `subregion` on Country, read from mledoze | — | S |
+| K1 Question-space check | Shipped | One deterministic function returning each case's true, contested and false sets, shared by `Generate`, the check and the dump. The check runs in `make check`. `make data-review` prints one fixed-seed question per (type, target, prompt) as Markdown to stdout | — | M |
+| K2 Honest language relation | Shipped | Disjoint lists, `blockedIn`, the build cap deleted, `kind` deleted, four label fixes, the 7 official-only entries deleted. The generator reads spoken-in from all three lists and prompts from `regionalLanguages`. `territoryInfo` is vendored and its diff printed. Gaps found are fixed, Quechua in Chile first. The 65 sources are backfilled: a `nico:web-researcher` agent drafts, the owner spot-checks 10% | K1 | M |
+| K3 Fame from pageviews | Shipped | A new Wikidata query `data/sources/wikidata/articles.rq` fetches each country's dewiki sitelink, joined on ISO alpha-2 through `wdt:P297` like `capitals.rq`. The fetch script reads monthly `agent=user` views of that title over the last 12 full months into a CSV; the end month is its pin. The rank replaces area with the same cut-offs. The importer then rejects redundant `fameTiers` overrides, and lowering overrides become possible | — | S |
+| K4 Subregion | Shipped | `subregion` on Country, read from mledoze | — | S |
 | K5 Stable stored questions | Before the public launch | One final reset, then each stored question also stores its displayed texts | — | S–M |
 | K6 Trap and former-name data | Next | `capital-traps.json`, `former-names.json` and their importer checks, shipped with engine E5 and E6 | K1 | S each |
 | K7 Area | Later | `area` on Country, read from mledoze, for engine E8 | — | S |
 | K8 More attributes | Later | Landlocked and memberships, each with its question type, once the beta shows a need for variety | — | M each |
-| K9 German names | Now | A curation pass of German country and capital names against the Auswärtiges Amt list; differences land as `countryNames` and `capitalLabels` overrides with the list as source, except named `nameExceptions` | — | S |
+| K9 German names | Shipped | A curation pass of German country and capital names against the Auswärtiges Amt list; differences land as `countryNames` and `capitalLabels` overrides with the list as source, except named `nameExceptions` | — | S |
 | K10 Calling codes | Next | `callingCode`, `blockedCallingCodes`, the `callingCodes` overrides, the invariants; shipped with engine E10 | K1 | S |
 | K11 Borders | Next | `borders`, `blockedBorders`, the `borders` overrides, the XK/PS rule, the symmetry invariant; shipped with engine E12 | K1 | M |
 
@@ -351,7 +342,7 @@ K3's join and its failure modes:
     - no false country is in the target's `borders` or `blockedBorders`;
     - no false country holds or blocks the prompt calling code.
 - Thin pools, fewer than six candidates, go to `t.Log` as a report.
-- It replaces "every type occurs in 200 seeds" as the feasibility guard. `checkRun` keeps the sampling properties.
+- It is the feasibility guard. `checkRun` keeps the sampling properties.
 - An importer table test loads the real sources once. Its six rows each mutate one fact:
   - a `spokenIn` country where the language is official;
   - an asymmetric look-alike;
@@ -373,45 +364,22 @@ K3's join and its failure modes:
 
 ## Further Notes
 
-Scope changes against [prd-rebuild.md](prd-rebuild.md):
-
-| Item | Change |
-| --- | --- |
-| Pageviews as the fame source | In scope under "Tuning after the beta"; adds a row to the Data table |
-| CLDR `territoryInfo` | In scope; adds a source file under the existing CLDR row |
-| Subregion | Pulls "position" from Further Notes forward, as an internal grouping key only |
-| K5 stored texts | Changes the Implementation Decisions line "The database stores country codes and attribute values only" |
-| Capital traps, former names | New curated sets; extend the Data table |
-| Area | Stays in Further Notes until K7 |
-| Calling codes | A new attribute (K10); extends the Data table |
-| Borders | Pulled from Further Notes into Next (K11) by owner decision |
-| Landlocked, memberships | Stay in Further Notes until K8 |
-
 Doc changes this PRD owes:
 
 | Doc | Change | Phase |
 | --- | --- | --- |
 | `docs/game-rules.md` | The capital rule, once the curator has confirmed each choice against its source | K6 |
-| `docs/game-rules.md` | "The 50 largest by area are tier 1 …" becomes "the 50 most-viewed on German Wikipedia over 12 months are tier 1, ranks 51 to 120 tier 2" | K3 |
-| `docs/game-rules.md` | The language bullets restate: each (country, language) pair has one status, official, regional or blocked; diaspora countries are blocked; a regional-language question's wrong options hold the language in no status; "at most five" goes | K2 |
-| `data/SOURCES.md` | The `regional-languages.json` row drops "each with its kind" and names `spokenIn`, `blockedIn` and the source; the CLDR row gains `territoryInfo.json` | K2 |
-| `data/SOURCES.md`, `NOTICE`, footer credit | The Wikimedia pageviews source and the sitelink query | K3 |
 | `data/SOURCES.md`, the curated-file list in `NOTICE`, the `AGENTS.md` layout | `capital-traps.json` and `former-names.json` | K6 |
 | `data/SOURCES.md` | The mledoze row names `idd`; the overrides row names the `callingCodes` section | K10 |
 | `data/SOURCES.md` | The mledoze row names `borders`; the overrides row names the `borders` section | K11 |
-| `docs/UBIQUITOUS_LANGUAGE.md` | The glossary changes below | With each term's phase |
+| `docs/prds/prd-rebuild.md` | The Data table gains each new curated set and attribute | K6, K10, K11 |
+| `docs/prds/prd-rebuild.md` | "The database stores country codes and attribute values only" gains the stored texts | K5 |
+| `docs/UBIQUITOUS_LANGUAGE.md` | The glossary terms below | With each term's phase |
 
-Glossary changes for `docs/UBIQUITOUS_LANGUAGE.md`:
+New glossary terms for `docs/UBIQUITOUS_LANGUAGE.md`:
 
 | Term | Definition | Avoid |
 | --- | --- | --- |
-| Regional language (changed) | A curated regional, minority, indigenous or creole language established in a country where it is not official. | dialect |
-| Blocked language (changed) | A language with a lesser status or a community in a country; never asked about it and never a wrong option for it. | excluded language |
-| Spoken-in list | A regional language's countries where it is established and not official; the possible correct answers of its question. | heartland |
-| Subregion | The mledoze subregion of a country, used only to group distractors. | area, zone |
-| Question space | Every question the generator can produce from the catalogue: each type, target and prompt. | question pool |
-| Review dump | A Markdown listing of one fixed-seed question per case of the question space, for editorial review. | sample report |
-| Fame tier (changed) | How well known a country is, from its German Wikipedia pageview rank and adjusted by a curated list. | popularity |
 | Calling code | A country's ITU country code, such as +49; German copy says "Landesvorwahl". | phone code, Vorwahl |
 | Blocked calling code | A code an excluded country uses in practice; it never refers to a country. | alias code |
 | Neighbour | A pool country sharing an undisputed land border with another. | adjacent country |

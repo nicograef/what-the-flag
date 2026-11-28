@@ -6,7 +6,8 @@ Every screen of the final design (A+). Each entry links the annotated screenshot
 - Where an image differs from a note or from [prd-redesign.md](../prds/prd-redesign.md), the note and the PRD win.
 - Names, scores and ranks are sample data. Real quiz ids are UUIDs.
 - Learning cards on the images show sample sentences. The app shows the template sentences of [copy.md](copy.md#learning-sentences).
-- Images show follow-up features: the daily card, the "Heute" tab, the did-you-know card and the per-quiz preview. Each is absent until its PRD ships.
+- Images show follow-up features: the overtaken card, the daily card, the "Heute" tab, the did-you-know card, a memory hook and the per-quiz preview.
+  Each is absent until its PRD ships; the notes link each PRD.
 - Images show a header per screen. The PRD's header table wins, and the data credit line closes every route except play.
 
 Flows:
@@ -38,12 +39,14 @@ Clean: [screens/F-Home.png](screens/F-Home.png) · Prototype: [prototypes/F-Home
 
 Route /. Shown when `/api/me` has a `lastName`. Record first, then the ways in.
 
-1. The image shows an overtaken card. It is not part of v1.
+1. The image shows an overtaken card, specified in [prd-overtaken-card.md](../prds/prd-overtaken-card.md). It is absent until that PRD ships.
 2. Personal best: `best` from `/api/me` as the hero number. Below it "Dein bester Platz: N weltweit" from `worldRank`, when set. No level is shown.
-3. The image shows the daily quiz card. It is absent until that PRD ships.
+3. The image shows the daily quiz card, specified in [prd-daily-quiz.md](../prds/prd-daily-quiz.md). It is absent until that PRD ships.
 4. Primary action, a plain button (a mistaken start costs nothing). 72 px tall, in the thumb zone.
 5. `lastName` is shown, not asked again. "Name ändern" swaps the line for the name field.
 6. "Dein letztes Quiz" links to `/q/:lastQuizId`, when set.
+
+[prd-installable-app.md](../prds/prd-installable-app.md) adds an install row below the playing-as line, and an error banner in place of the layout. Neither is in the image.
 
 ## 03 · Question (playable)
 
@@ -100,8 +103,9 @@ Route /play/:runId when the run ended near the personal best. Order: head, score
 1. The head follows the PRD's result table. "So knapp!" needs a gap of at most 3, or at most 15 % of the best. A far miss reads "Vorbei!" or "Zeit abgelaufen".
 2. Run strip: one square per answer in blocks of five. The miss square carries a cross. The same pattern goes into the share text.
 3. Gap bar: the questions to a new record. It shows only on a tie or a near miss.
-4. Learning card, exactly one per run: the correct answer beside the pick, one template sentence and a fact row. The image shows a curated hook, which is out of scope.
-5. The image shows a did-you-know card. It is absent until that PRD ships.
+4. Learning card, exactly one per run: the correct answer beside the pick, one template sentence and a fact row.
+   The image shows a curated hook in place of the sentence. [prd-memory-hooks.md](../prds/prd-memory-hooks.md) adds hooks under the sentence; they are absent until it ships.
+5. The image shows a did-you-know card, specified in [prd-did-you-know.md](../prds/prd-did-you-know.md). It is absent until that PRD ships.
 6. After a near miss, Play again leads and Share follows. Both are guarded for 1 s, so a late tap from the last question does nothing.
 
 ## 06b · Game over, text question
@@ -113,7 +117,7 @@ Clean: [screens/F-GameOverPhrases.png](screens/F-GameOverPhrases.png) · Prototy
 The same result screen after a text question.
 
 1. Learning card for a text question: the correct option and the pick as chips. When one pool country holds the pick, the sentence names it: "Polen – Währung: Złoty."
-2. The image shows a phrase card from the did-you-know PRD. It is absent until that PRD ships.
+2. The image shows a phrase card from [prd-did-you-know.md](../prds/prd-did-you-know.md). It is absent until that PRD ships.
 3. The source line belongs to that card.
 
 ## 07 · Game over, new record
@@ -126,7 +130,7 @@ The result screen when `best.isNew` holds. At this peak, Share leads.
 
 1. Crown, gold headline and a soft glow. The line reads "vorher {old}" from `best.previous`. A creator run adds its world rank. A first run reads "Dein erster Rekord!" without "vorher".
 2. The same learning card as on the near-miss screen.
-3. The image shows a did-you-know card. It is absent until that PRD ships.
+3. The image shows a did-you-know card, specified in [prd-did-you-know.md](../prds/prd-did-you-know.md). It is absent until that PRD ships.
 4. Share leads at a peak (first record, record, challenge won or tied, all done). Play again leads otherwise.
 
 ## 08 · Share sheet
@@ -144,6 +148,8 @@ Opened from any share button. Shows what friends will receive, then hands off to
    A run of more than 10 answers shows "🟩 ×{k}", then the last two blocks. It spoils no question.
 4. `navigator.share` where available (phones), else copy to the clipboard with a "Kopiert!" confirmation.
 
+[prd-story-share-image.md](../prds/prd-story-share-image.md) adds a story image row below the text actions. It is not in the image.
+
 ## 09 · Link preview image
 
 ![09 · Link preview image](screens/annotated/F-LinkPreview.png)
@@ -152,9 +158,9 @@ Clean: [screens/F-LinkPreview.png](screens/F-LinkPreview.png) · Prototype: [pro
 
 The Open Graph image for /q/<quizId>, specified in [prd-challenge-preview.md](../prds/prd-challenge-preview.md). Until it ships, every link shows the static `og.png`.
 
-1. Creator name and score, the call to beat it. The name is escaped and cut at 20 characters (the name limit).
+1. Creator name and score, the call to beat it. The name limit is 20 characters; a name too wide for the title breaks at any rune.
 2. The rules in one line.
-3. Score medallion; the flags are decoration and must not be flags of this quiz.
+3. Score medallion; the stripe cards behind it are decoration in token colours that form no national flag.
 
 ## 10 · Challenge link opened
 
@@ -203,7 +209,7 @@ A run on the player's own quiz (`creator.own`) skips this screen and uses the no
 
 Clean: [screens/F-Leaderboard.png](screens/F-Leaderboard.png) · Prototype: [prototypes/F-Leaderboard.dc.html](prototypes/F-Leaderboard.dc.html)
 
-Route /leaderboard. Tabs: world and "Letztes Quiz". The image's "Heute" tab is absent until the daily quiz ships.
+Route /leaderboard. Tabs: world and "Letztes Quiz". The image's "Heute" tab is absent until [prd-daily-quiz.md](../prds/prd-daily-quiz.md) ships.
 
 1. Tabs, 44 px, `role=tablist`. "Letztes Quiz" shows the quiz of `lastQuizId` and is absent while it is null.
 2. Podium for the top three (2-1-3 order) with fixed medal colours and inks.

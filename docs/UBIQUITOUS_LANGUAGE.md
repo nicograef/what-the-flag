@@ -55,3 +55,27 @@
 | Result guard | The 1000 ms after a result renders in which its buttons ignore presses. | cooldown, debounce |
 | Learning card | The one card on the result screen after a miss: the correct option beside the pick, one sentence and a row of the target's key facts. | fact card, tip, info box |
 | Run strip | One square per answer of a run in blocks of five, shown on the result and in the share text. | emoji grid, history |
+
+## Terms of follow-up PRDs
+
+These terms belong to features not yet built. Each row moves into the table above when its PRD ships.
+
+| Term | Definition | Avoid | PRD |
+| --- | --- | --- | --- |
+| Daily quiz | The one quiz of a Europe/Berlin calendar day, the same for everyone: an ordinary quiz plus a date, without a creator. | Tagesquiz (in English text), quiz of the day | [daily quiz](prds/prd-daily-quiz.md) |
+| Daily try | The one run a player key may start on the daily quiz during its day, by either start route. | attempt; "daily run" for the try, as a daily run is any run on a daily quiz | [daily quiz](prds/prd-daily-quiz.md) |
+| Daily leaderboard | The quiz leaderboard of today's daily quiz, shown in the "Heute" tab. | today board, daily ranking | [daily quiz](prds/prd-daily-quiz.md) |
+| Challenge preview | The personal Open Graph tags and image of a challenge link, naming the creator and score once the creator run has ended and is visible. | OG card, share card, link card | [challenge preview](prds/prd-challenge-preview.md) |
+| Static preview | The site's fixed Open Graph tags and `og.png`, used by every page and by a challenge link without a challenge preview. | default preview, fallback card | [challenge preview](prds/prd-challenge-preview.md) |
+| Story image | A 1080×1920 PNG of a finished run that the browser draws for stories, showing score, level, run strip and challenge link but no player or question. | story card, share image, screenshot | [story share image](prds/prd-story-share-image.md) |
+| Did-you-know card | The card under the learning card on a missed run's result, holding one did-you-know fact or one phrase set. | fun fact card, trivia card | [did you know](prds/prd-did-you-know.md) |
+| Did-you-know fact | A curated, sourced sentence in own words about a country that names none of its learning-card values. | trivia; bare "fact", which is the learning card's `fact` | [did you know](prds/prd-did-you-know.md) |
+| Phrase set | Up to five basic words (hello, thank you, goodbye, yes, no) in an official language of a country, with their source. | phrasebook, vocabulary | [did you know](prds/prd-did-you-know.md) |
+| Memory hook | A short, curated, hand-written trick under the learning sentence for remembering one attribute of the missed question's target, keyed by target and attribute. | mnemonic, tip, Eselsbrücke, versus hook | [memory hooks](prds/prd-memory-hooks.md) |
+| Shared quiz | A quiz with a visible creator run on which the player has a run and another player has an ended visible run; a daily quiz is never one. | challenge quiz, common quiz | [overtaken card](prds/prd-overtaken-card.md) |
+| Overtake | Another player's best visible ended run on a shared quiz that scores above the player's best there and ended after the player's latest run on it ended. | beaten, passed | [overtaken card](prds/prd-overtaken-card.md) |
+| Overtaken card | The returning home's card that names the newest overtake on the player's three latest shared quizzes and links to that quiz's challenge page. | challenge card, alert, notification | [overtaken card](prds/prd-overtaken-card.md) |
+| Installed app | What The Flag launched from its home-screen icon, in its own window without the browser bar (`display: standalone`). | PWA, native app | [installable app](prds/prd-installable-app.md) |
+| Offline shell | The cached `/` the service worker serves when a navigation's network fetch fails; it shows the error banner. | offline mode, offline game | [installable app](prds/prd-installable-app.md) |
+| Install row | The returning home's last element, a hideable offer to install the app that never shows inside the installed app. | install banner, install button | [installable app](prds/prd-installable-app.md) |
+| Stale page | A page whose controlling service worker a newer one replaced; it reloads on its next route change outside a run. | outdated client, old version | [installable app](prds/prd-installable-app.md) |

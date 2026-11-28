@@ -1,7 +1,6 @@
 # PRD: UI/UX redesign ("A+")
 
 > Design handoff: [docs/redesign/](../redesign/README.md). Screens and numbered specs: [screens.md](../redesign/screens.md).
-> Follow-ups split out as separately shippable PRDs: [daily quiz](prd-daily-quiz.md), [challenge link preview](prd-challenge-preview.md), [did you know](prd-did-you-know.md).
 > Data and rules come from the server's API, pinned by the contract goldens in `backend/internal/contract/testdata/`. This PRD owns presentation: screens, hold, tokens, copy and motion.
 
 ## Problem Statement
@@ -93,27 +92,24 @@ Everyone:
 
 ### Data sources
 
-The redesign reads its data from the approved plans.
+| Data | Source |
+| --- | --- |
+| Last name, personal best, world rank and score, latest quiz | `GET /api/me` → `{ lastName, best, worldRank, worldBest, lastQuizId }`; all null without a known player |
+| New record and the best before the run | finished-run `best: { score, isNew, previous }` |
+| Own leaderboard row | the `own` flag the server sets from the player key |
+| Own quiz | challenge response `creator.own`: true when the creator run belongs to the requesting player |
+| Level, 1 to 10 | `level` on every question, on the result, and on a correct answer's outcome as the next question's level |
+| Learning card | finished-run `fact`, as Learning card below |
 
-| Data | Source | Plan |
-| --- | --- | --- |
-| Last name, personal best, world rank and score, latest quiz | `GET /api/me` → `{ lastName, best, worldRank, worldBest, lastQuizId }`; all null without a known player | anonymous player, phase 3 |
-| New record and the best before the run | finished-run `best: { score, isNew, previous }` | anonymous player, phase 3 |
-| Own leaderboard row | the `own` flag the server sets from the player key | anonymous player, phase 2 |
-| Own quiz | challenge response `creator.own`: true when the creator run belongs to the requesting player | anonymous player, phase 2 |
-| Level, 1 to 10 | `level` on every question, on the result, and on a correct answer's outcome as the next question's level | domain, phase 5; the outcome's level with the redesign |
-| Learning card | finished-run `fact: { name, flag, capital, region, languages, currencies, chosenCountry, spokenIn }` | domain, phase 7 |
-
-- The browser stores no name, record, level, rank or quiz list. Locale storage stays.
 - The first-visit layout shows while `lastName` is null. A failing `/api/me` also shows it.
 - The client never computes the level.
 
-### Frontend changes below the UI
+### Run hook
 
-Routes, query keys, the API client and i18n stay. These change:
+The run hook holds the answer flow below the UI:
 
-- `use-run.ts`:
-  - a `revealDelay(outcome)` input replaces the fixed 800 ms and 1500 ms;
+- The reveal delay depends on the outcome, as Guard times lists.
+- Answers:
   - a commit latch keyed by position lets one answer per question through;
   - the latch covers a hold, a click, a key and the expiry;
   - an answer that fails with a network error retries with backoff until the deadline plus the 2 s grace;
@@ -122,13 +118,13 @@ Routes, query keys, the API client and i18n stay. These change:
   - a retry of an answer whose response was lost gets the stored outcome back, so it reveals as usual;
   - a 409 `not_current_question` means the server never served that position: the hook refetches the state and shows it;
   - a resume flag holds when the first data fetched after mount has `deadline − serverNow < limitMs`.
-- `renderRoute()` gets a retry-delay override for mutations, as it has for queries.
+- `renderRoute()` takes a retry-delay override for mutations, as it does for queries.
 
 ### Look and design system
 
-- One dark theme replaces the light and dark system themes (D15).
+- The UI has one dark theme (D15).
 - The token set, type scale, radii, component specs and timings are fixed in [design-system.md](../redesign/design-system.md).
-- The A+ tokens replace the shadcn tokens in one commit, with no alias layer. A gate grep keeps the old class names out.
+- No alias layer maps the old shadcn token names. A gate grep keeps them out.
 - Text and control colours meet WCAG AA; controls use the 3:1 `border-strong` outline.
 - The typeface is Baloo 2 (SIL OFL), self-hosted from `@fontsource-variable/baloo-2` (D16).
   - It loads the latin and latin-ext subsets, so names such as Chișinău and Złoty render in one font.
@@ -177,7 +173,7 @@ The mechanics:
 - `HoldButton` labels name the hold where the primary pointer is coarse. Elsewhere they read "Starten" and "Annehmen".
 - On touch, the hold hint shows during the first three questions of a first run.
   A first run is one whose player had no ended run: `best` was null when the play screen loaded.
-- `HoldButton` is built first. The device matrix checks it before release; its findings change the hold, not the screens.
+- The device matrix checks `HoldButton` before release; its findings change the hold, not the screens.
 
 ### Guard times
 
@@ -275,7 +271,7 @@ States, from the challenge endpoint:
 
 ### Leaderboard
 
-- Tabs: world, and "Letztes Quiz" for `lastQuizId` when it is set. The daily tab ships with its PRD.
+- Tabs: world, and "Letztes Quiz" for `lastQuizId` when it is set.
 - Podium for ranks 1–3, then 50 px rows.
 - The own row is highlighted in place inside the top 100.
 - On the world tab, an own row outside the top 100 is pinned to the bottom from `/api/me`: `worldRank`, "Du" and `worldBest`, with a Play button.
@@ -338,7 +334,6 @@ Frontend feature tests with `FakeApi` and `renderRoute()`:
 - A network error while answering keeps the pick and retries; a later success continues the run. A retry after a lost response shows the stored outcome; a 409 shows the next state without an alert.
 - The sheet closes on Escape and returns focus.
 - The credit line shows on home, challenge and leaderboard, and never on `/play`.
-- Follow-up features are absent: the daily card, the "Heute" tab and the did-you-know card.
 - Every string exists in both languages; the existing message typing covers this.
 
 Unit tests for the share text builder and the result-head selection, which have many cases.
@@ -357,25 +352,19 @@ Visual changes have no snapshot tests. The screens in `docs/redesign/screens/` a
 
 ## Out of Scope
 
-- Rule changes. A+ renders the game rules as amended by the player and domain plans.
-- Daily quiz, per-quiz link preview images, did-you-know facts and phrases: separate PRDs. Each is absent until it ships.
-- The overtaken card. It is a later follow-up to the player plan, where `/api/me` gains `overtaken` for the latest 3 quizzes.
+- Rule changes. A+ renders [game-rules.md](../game-rules.md).
+- The follow-ups, each absent until its own PRD ships:
+  - the daily quiz: [prd-daily-quiz.md](prd-daily-quiz.md);
+  - per-quiz link preview images: [prd-challenge-preview.md](prd-challenge-preview.md);
+  - did-you-know facts and phrases: [prd-did-you-know.md](prd-did-you-know.md);
+  - the overtaken card on home: [prd-overtaken-card.md](prd-overtaken-card.md);
+  - a story image in the share sheet: [prd-story-share-image.md](prd-story-share-image.md);
+  - curated memory hooks on the learning card: [prd-memory-hooks.md](prd-memory-hooks.md);
+  - the installable app with its offline home: [prd-installable-app.md](prd-installable-app.md).
 - A light theme, sound effects, music and custom haptic patterns.
 - Accounts, friends lists, push or e-mail notifications.
-- Curated memory hooks per question.
-- Image generation of the share card for story formats.
 
 ## Further Notes
-
-Documents this PRD changes:
-
-| Document | Change | When |
-| --- | --- | --- |
-| `docs/prds/prd-rebuild.md` | Look, Sharing and Out of Scope point to this PRD and the follow-ups | with this PRD |
-| `docs/decisions.md` | D15 dark-only theme, D16 self-hosted Baloo 2 | with this PRD |
-| `docs/UBIQUITOUS_LANGUAGE.md` | Rank name, Hold to answer, Arming, Result guard, Learning card, Run strip; the plan terms it uses: Level, Personal best, Player, Player key, the leaderboards | with this PRD |
-| `docs/game-rules.md` | The result paragraph names the learning card | with the learning-card phase |
-| `frontend/index.html` | `color-scheme: dark` and one `theme-color` | with the token phase |
 
 - If the device matrix shows that assistive tech cannot answer on touch, a "one tap" setting follows. It answers on tap after arming.
 - What to watch in `make prod-stats` after release:

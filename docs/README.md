@@ -10,6 +10,10 @@
 | [prds/prd-daily-quiz.md](prds/prd-daily-quiz.md) | How does the daily quiz work? |
 | [prds/prd-challenge-preview.md](prds/prd-challenge-preview.md) | How does a challenge link get its own preview? |
 | [prds/prd-did-you-know.md](prds/prd-did-you-know.md) | Where do the facts and phrases on the result come from? |
+| [prds/prd-memory-hooks.md](prds/prd-memory-hooks.md) | Which tricks help a player remember a missed answer, and where do they come from? |
+| [prds/prd-overtaken-card.md](prds/prd-overtaken-card.md) | How does home tell a player that someone overtook them in a shared quiz? |
+| [prds/prd-story-share-image.md](prds/prd-story-share-image.md) | How does a run become an image for Instagram and WhatsApp stories? |
+| [prds/prd-installable-app.md](prds/prd-installable-app.md) | How does the game install to the home screen, open offline and update? |
 | [redesign/README.md](redesign/README.md) | Where are the redesign's screens, specs, copy and prototypes? |
 | [UBIQUITOUS_LANGUAGE.md](UBIQUITOUS_LANGUAGE.md) | What does a domain term mean, and which word do we avoid? |
 | [decisions.md](decisions.md) | Which architecture decisions does the PRD not state, and why? |

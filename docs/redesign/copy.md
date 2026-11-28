@@ -243,20 +243,45 @@ These strings ship with their PRD and stay out of `messages.ts` until then.
 
 | PRD | Key | de | en |
 | --- | --- | --- | --- |
-| Daily quiz | dailyTitle | Tagesquiz | Daily quiz |
+| [Daily quiz](../prds/prd-daily-quiz.md) | dailyTitle | Tagesquiz | Daily quiz |
 | Daily quiz | dailyBody | Gleiche Fragen für alle. Ein Versuch. | Same questions for everyone. One try. |
 | Daily quiz | dailyPlayed | Heute: Platz {rank} mit {n} | Today: rank {rank} with {n} |
 | Daily quiz | dailyHead | Tagesquiz vom {date} | Daily quiz of {date} |
 | Daily quiz | tabToday | Heute | Today |
-| Daily quiz | subToday | Tagesquiz vom {date} | Daily quiz of {date} |
 | Daily quiz | shareDaily | Tagesquiz {date}: {n} in Folge\n{strip}\n{url} | Daily quiz {date}: {n} in a row\n{strip}\n{url} |
 | Daily quiz | errors.daily_played | Du hast das heutige Tagesquiz schon gespielt. | You've already played today's daily quiz. |
-| Did you know | dykTitle | Wusstest du? | Did you know? |
+| [Did you know](../prds/prd-did-you-know.md) | dykTitle | Wusstest du? | Did you know? |
 | Did you know | phrasesTitle | Wusstest du? So spricht man in: {country} | Did you know? This is how they talk in: {country} |
-| Did you know | phraseWords | Hallo, Danke, Tschüss, Ja, Nein | Hello, Thank you, Goodbye, Yes, No |
+| Did you know | phraseHello | Hallo | Hello |
+| Did you know | phraseThanks | Danke | Thank you |
+| Did you know | phraseBye | Tschüss | Goodbye |
+| Did you know | phraseYes | Ja | Yes |
+| Did you know | phraseNo | Nein | No |
+| Did you know | phrasesLanguage | Sprache: {language} | Language: {language} |
 | Did you know | source | Quelle: {source} | Source: {source} |
-| Challenge preview | ogTitle | {name} schafft {score}. Und du? | {name} got {score}. Can you beat it? |
-| Challenge preview | ogDescription | Gleiche Fragen. 15 Sekunden pro Frage. Ein Fehler und es ist vorbei. | Same questions. 15 seconds per question. One miss and it's over. |
+| [Challenge preview](../prds/prd-challenge-preview.md) | ogTitle | {name} schafft {score}. Und du? | none |
+| Challenge preview | ogDescription | Gleiche Fragen. 15 Sekunden pro Frage. Ein Fehler und es ist vorbei. | none |
+| Challenge preview | inARow | in Folge | none |
+| [Overtaken card](../prds/prd-overtaken-card.md) | overtakenTitle | {name} hat dich überholt | {name} overtook you |
+| Overtaken card | overtakenBody | In {creator}s Quiz: {theirs} gegen deine {yours} | In {creator}'s quiz: {theirs} to your {yours} |
+| Overtaken card | overtakenBodyOwn | In deinem Quiz: {theirs} gegen deine {yours} | In your quiz: {theirs} to your {yours} |
+| Overtaken card | overtakenAction | Zurückholen | Win it back |
+| [Story share image](../prds/prd-story-share-image.md) | storyShare | Als Story teilen | Share to your story |
+| Story share image | storySave | Story-Bild speichern | Save story image |
+| Story share image | challengeLine | Gleiche Fragen. Schaffst du mehr? | Same questions. Can you beat it? |
+| Story share image | storyAlt | Story-Bild: {n} in Folge, Level {level} | Story image: {n} in a row, level {level} |
+| [Installable app](../prds/prd-installable-app.md) | installRow | Als App installieren | Install as an app |
+| Installable app | installHide | Ausblenden | Hide |
+| Installable app | installSheetTitle | Zum Home-Bildschirm | Add to Home Screen |
+| Installable app | installSheetBody | Dann startet What The Flag wie eine App, ohne Browserleiste. | What The Flag then opens like an app, without the browser bar. |
+| Installable app | installStep1 | Öffne das Teilen-Menü des Browsers. | Open the browser's share menu. |
+| Installable app | installStep2 | Wähle „Zum Home-Bildschirm“. | Choose "Add to Home Screen". |
+| Installable app | installStep3 | Tippe auf „Hinzufügen“. | Tap "Add". |
+
+- The challenge preview's strings live in the backend, which serves only German, so they have no English text.
+- `challengeLine` holds the third line of `shareText`; with the story image, `shareText` builds that line from it.
+- The [memory hooks](../prds/prd-memory-hooks.md) add no key: hook text comes from the data, in both languages.
+- The installable app's offline banner uses the generic error messages and `retry`.
 
 ## Formats
 

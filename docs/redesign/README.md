@@ -12,7 +12,7 @@ Start here, then read the PRD.
 | 3 | [design-system.md](design-system.md) | Tokens, type, components, timings, motion, accessibility |
 | 4 | [copy.md](copy.md) | Every string in German and English |
 | 5 | [analysis.md](analysis.md) | Why: review of the old UI, UX principles, variants, mechanics review |
-| 6 | Follow-up PRDs | [prd-daily-quiz.md](../prds/prd-daily-quiz.md), [prd-challenge-preview.md](../prds/prd-challenge-preview.md), [prd-did-you-know.md](../prds/prd-did-you-know.md) |
+| 6 | Follow-up PRDs | [prd-daily-quiz.md](../prds/prd-daily-quiz.md), [prd-challenge-preview.md](../prds/prd-challenge-preview.md), [prd-did-you-know.md](../prds/prd-did-you-know.md), [prd-overtaken-card.md](../prds/prd-overtaken-card.md), [prd-story-share-image.md](../prds/prd-story-share-image.md), [prd-memory-hooks.md](../prds/prd-memory-hooks.md), [prd-installable-app.md](../prds/prd-installable-app.md) |
 
 ## What's in the folder
 
@@ -58,7 +58,7 @@ Rules from `AGENTS.md` that the redesign touches most:
 - UI strings live only in a feature's `messages.ts` built with `defineMessages`, German and English. `copy.md` lists them.
 - Components reach the server only through feature API functions over `ApiClient`. Feature tests fake the server only via `FakeApi` and `renderRoute()`.
 - Code lives in `features/<name>/`, file names kebab-case.
-- Data comes from the approved plans, as the PRD's [data sources](../prds/prd-redesign.md#data-sources) list. The browser stores only the locale.
+- Data comes from the server API, as the PRD's [data sources](../prds/prd-redesign.md#data-sources) list. The browser stores only the locale.
 - The edge CSP allows only same-origin fonts and styles (D12): self-host Baloo 2, never link Google Fonts, and build the sheet on a native `<dialog>`.
 
 Where the new pieces go:
@@ -75,7 +75,7 @@ Where the new pieces go:
 | `Podium`, `RankRow`, leaderboard tabs | `frontend/src/features/leaderboard/` |
 | Header per route, credit line, no header while playing | `frontend/src/app/layout.tsx` |
 
-`NotPill` lands with the question-kinds plan; `DidYouKnowCard` with [prd-did-you-know.md](../prds/prd-did-you-know.md).
+`NotPill` lands with the question-kinds plan. Each follow-up's components land with its PRD, such as `DidYouKnowCard` with [prd-did-you-know.md](../prds/prd-did-you-know.md).
 
 ## Status
 

@@ -18,9 +18,6 @@ Lead: the orchestrating session. Lanes live under `../what-the-flag-wt/w<wave>/<
 | 2 | redesign | redesign 10–12 | domain-engine has landed; the lead rebases the lane first |
 | 3 | kinds | question-kinds 1–6 | domain-engine and redesign have landed |
 
-- The redesign lane stops after its phase 9. Its phases 10 and 11 read `level` and `result.fact`.
-- Wave 2 runs redesign and domain-engine at once. They share only `features/play/api.ts`, where domain-engine adds the `fact` schema; the lead's rebase before redesign 10 folds it in.
-
 ## File ownership
 
 | Files | Owner | Other lanes |
