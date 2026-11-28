@@ -79,6 +79,11 @@ type me struct {
 	WorldBest *int    `json:"worldBest"`
 }
 
+type shared struct {
+	Name  string `json:"name"`
+	Score int    `json:"score"`
+}
+
 type entry struct {
 	Rank  int    `json:"rank"`
 	Name  string `json:"name"`
@@ -570,6 +575,43 @@ func TestMe(t *testing.T) {
 		got.WorldRank == nil || got.WorldBest == nil || *got.WorldBest != 2 {
 		t.Fatalf("/api/me after a better run = %+v, want its name, best 2 and world best 2", got)
 	}
+}
+
+func TestShare(t *testing.T) {
+	srv := newServer(t)
+	c := newClient(t, srv)
+	s := playScore(t, c, map[string]any{"name": "sharer"}, 1)
+	res := readState(t, c, s.RunID).Result
+	if res == nil {
+		t.Fatal("an ended run has no result")
+	}
+	path := "/api/shares/" + res.ShareID
+
+	resp := c.get(path)
+	if cookies := resp.Header.Values("Set-Cookie"); len(cookies) != 0 {
+		t.Fatalf("a share read with the sharer's key set cookies %v", cookies)
+	}
+	if got := decodeGolden[shared](t, "share", resp, http.StatusOK, nil); got != (shared{"sharer", 1}) {
+		t.Fatalf("share = %+v, want sharer with 1", got)
+	}
+
+	playing := startRun(t, newClient(t, srv), map[string]any{"name": "playing"})
+	var playingShare string
+	if err := postgres.TestPool(t).QueryRow(context.Background(),
+		`SELECT share_id FROM runs WHERE id = $1`, playing.RunID).Scan(&playingShare); err != nil {
+		t.Fatalf("share id of %s: %v", playing.RunID, err)
+	}
+	for _, id := range []string{"nope", "00000000-0000-4000-8000-000000000000", playingShare} {
+		expectError(t, c.get("/api/shares/"+id), http.StatusNotFound, "share_not_found")
+	}
+
+	// make hide's statement, given the share id.
+	if _, err := postgres.TestPool(t).Exec(context.Background(),
+		`UPDATE runs SET hidden = true WHERE player_id IN (SELECT player_id FROM runs WHERE $1 IN (id, share_id))`,
+		res.ShareID); err != nil {
+		t.Fatalf("hide sharer: %v", err)
+	}
+	expectError(t, c.get(path), http.StatusNotFound, "share_not_found")
 }
 
 func TestBestPrevious(t *testing.T) {

@@ -94,6 +94,18 @@ func (l *Leaderboards) Player(ctx context.Context, id quiz.PlayerID, now time.Ti
 	return sum, nil
 }
 
+// Share returns the name and score of the share id's finished, visible run.
+func (l *Leaderboards) Share(ctx context.Context, id quiz.ShareID) (quiz.SharedRun, error) {
+	row, err := db.New(l.db).ShareRun(ctx, uuid.UUID(id))
+	if errors.Is(err, pgx.ErrNoRows) {
+		return quiz.SharedRun{}, quiz.ErrShareNotFound
+	}
+	if err != nil {
+		return quiz.SharedRun{}, err
+	}
+	return quiz.SharedRun{Name: row.Name, Score: int(row.Score)}, nil
+}
+
 func entry(player uuid.UUID, name string, score int32, rank int64, own *quiz.PlayerID) quiz.Entry {
 	return quiz.Entry{Rank: int(rank), Name: name, Score: int(score), Own: isOwn(player, own)}
 }

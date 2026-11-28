@@ -128,3 +128,9 @@ LEFT JOIN runs o ON o.player_id = r.player_id AND o.id <> r.id
 LEFT JOIN run_answers a ON a.run_id = o.id AND a.correct IS NULL
 WHERE r.id = @id
 GROUP BY r.id;
+
+-- A share link shows only a finished, visible run.
+-- name: ShareRun :one
+SELECT name, score
+FROM runs
+WHERE share_id = @share_id AND finished_at IS NOT NULL AND NOT hidden;

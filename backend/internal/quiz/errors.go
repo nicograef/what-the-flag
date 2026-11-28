@@ -8,4 +8,5 @@ var (
 	ErrRunNotFound        = errors.New("quiz: run not found")
 	ErrNotCurrentQuestion = errors.New("quiz: not the current question")
 	ErrInvalidOption      = errors.New("quiz: option outside 0..3")
+	ErrShareNotFound      = errors.New("quiz: share not found")
 )

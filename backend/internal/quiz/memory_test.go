@@ -87,3 +87,5 @@ func (m *memory) Best(context.Context, RunID, time.Time) (Best, error) { return 
 func (m *memory) Player(context.Context, PlayerID, time.Time) (PlayerSummary, error) {
 	return PlayerSummary{}, errNoLists
 }
+
+func (m *memory) Share(context.Context, ShareID) (SharedRun, error) { return SharedRun{}, errNoLists }

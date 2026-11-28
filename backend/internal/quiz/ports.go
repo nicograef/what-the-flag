@@ -61,6 +61,8 @@ type Leaderboards interface {
 	// Best compares a finished run with its player's other ended runs.
 	Best(ctx context.Context, id RunID, now time.Time) (Best, error)
 	Player(ctx context.Context, id PlayerID, now time.Time) (PlayerSummary, error)
+	// Share returns the shared run of a finished, visible run; any other share id is ErrShareNotFound.
+	Share(ctx context.Context, id ShareID) (SharedRun, error)
 }
 
 // Entry is one leaderboard row, a player's best run; Own marks the requester's player.
@@ -69,6 +71,12 @@ type Entry struct {
 	Name  string
 	Score int
 	Own   bool
+}
+
+// SharedRun is what a share link shows of its run.
+type SharedRun struct {
+	Name  string
+	Score int
 }
 
 // Best is a finished run's player's best score over all their ended runs. IsNew holds when the run scored

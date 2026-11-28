@@ -441,6 +441,25 @@ func (q *Queries) RunGlobalRank(ctx context.Context, arg RunGlobalRankParams) (i
 	return global_rank, err
 }
 
+const shareRun = `-- name: ShareRun :one
+SELECT name, score
+FROM runs
+WHERE share_id = $1 AND finished_at IS NOT NULL AND NOT hidden
+`
+
+type ShareRunRow struct {
+	Name  string
+	Score int32
+}
+
+// A share link shows only a finished, visible run.
+func (q *Queries) ShareRun(ctx context.Context, shareID uuid.UUID) (ShareRunRow, error) {
+	row := q.db.QueryRow(ctx, shareRun, shareID)
+	var i ShareRunRow
+	err := row.Scan(&i.Name, &i.Score)
+	return i, err
+}
+
 const updateRun = `-- name: UpdateRun :exec
 UPDATE runs
 SET score = $1, finished_at = $2, end_reason = $3

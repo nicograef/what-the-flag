@@ -56,6 +56,7 @@ func (h *Handler) Register(mux *http.ServeMux) {
 	mux.HandleFunc("POST /api/runs/{id}/answers", h.answer)
 	mux.HandleFunc("GET /api/leaderboard", h.leaderboard)
 	mux.HandleFunc("GET /api/me", h.me)
+	mux.HandleFunc("GET /api/shares/{id}", h.share)
 }
 
 // allowStart takes a token from the client's, its network's and the global bucket, and answers a refusal with 429.
@@ -208,4 +209,27 @@ func (h *Handler) me(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	httpx.WriteJSON(w, http.StatusOK, meResponse{LastName: me.LastName, Best: me.Best, WorldRank: me.WorldRank, WorldBest: me.WorldBest})
+}
+
+type shareResponse struct {
+	Name  string `json:"name"`
+	Score int    `json:"score"`
+}
+
+// share answers a share link's lookup; it neither reads nor sets the player cookie.
+func (h *Handler) share(w http.ResponseWriter, r *http.Request) {
+	if !h.allowRead(w, r) {
+		return
+	}
+	id, err := uuid.Parse(r.PathValue("id"))
+	if err != nil {
+		httpx.MapError(w, r, errUnparsableShare, errorTable)
+		return
+	}
+	shared, err := h.svc.Share(r.Context(), quiz.ShareID(id))
+	if err != nil {
+		httpx.MapError(w, r, err, errorTable)
+		return
+	}
+	httpx.WriteJSON(w, http.StatusOK, shareResponse{Name: shared.Name, Score: shared.Score})
 }
