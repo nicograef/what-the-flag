@@ -286,7 +286,7 @@ Grammar:
 - Plurals: a template with a count has a (1) and an (n) form. The importer picks one, as the message function does (copy.md Formats).
 - Genitive: no template puts a country in the genitive. copy.md's genitive rule fits personal names; "die Niederlande" needs "der Niederlande".
 - Numbers: de groups thousands with "." and decimals with ","; en uses "," and ".". Elevations are whole metres.
-- `{r}` has one decimal below 10, else two significant digits: "2,5", "48", "810.000".
+- `{r}` has one decimal below 10, dropped when it is 0, else two significant digits: "2,5", "7", "48", "810.000".
 - Place names take the Wikidata de and en labels, with the `mul` fallback `capitals.rq` uses. An item without a label is not generated; the report lists it.
 
 Determinism:

@@ -9,7 +9,7 @@ import (
 
 func TestDeriveFacts(t *testing.T) {
 	// The 11 largest and 11 smallest areas of a literal pool, with DE and AT between them.
-	// Edges: RU leads CA, BR leads AU and SM leads LI by far; DZ leads CD by 1.6 %; MT trails GD by 8.9 %.
+	// Edges: RU leads CA, BR leads AU and SM leads LI by far; DZ leads CD by 1.2 %; MT trails GD by 8.9 %.
 	pool := []struct {
 		code        string
 		area        float64
@@ -27,8 +27,8 @@ func TestDeriveFacts(t *testing.T) {
 		{"IN", 3287590, false, nil, nil, ""},
 		{"AR", 2780400, false, nil, []string{"ARS", "USD"}, ""},
 		{"KZ", 2724900, true, nil, nil, "+7"},
-		{"DZ", 2381741, false, nil, nil, ""},
-		{"CD", 2344858, false, nil, nil, ""},
+		{"DZ", 2499798, false, nil, nil, ""},
+		{"CD", 2470000, false, nil, nil, ""},
 		{"DE", 357114, false, []string{"AT"}, []string{"EUR"}, ""},
 		{"AT", 83871, true, []string{"DE", "LI"}, []string{"EUR"}, ""},
 		{"GD", 344, false, nil, []string{"XCD"}, "+1"},
@@ -45,7 +45,7 @@ func TestDeriveFacts(t *testing.T) {
 	}
 	names := map[string]country.Names{
 		"AR": {De: "Argentinien", En: "Argentina"}, "AT": {De: "Österreich", En: "Austria"}, "AU": {De: "Australien", En: "Australia"},
-		"CA": {De: "Kanada", En: "Canada"}, "DE": {De: "Deutschland", En: "Germany"}, "KN": {De: "St. Kitts und Nevis", En: "Saint Kitts and Nevis"},
+		"CA": {De: "Kanada", En: "Canada"}, "DZ": {De: "Algerien", En: "Algeria"}, "DE": {De: "Deutschland", En: "Germany"}, "KN": {De: "St. Kitts und Nevis", En: "Saint Kitts and Nevis"},
 		"KZ": {De: "Kasachstan", En: "Kazakhstan"}, "LI": {De: "Liechtenstein", En: "Liechtenstein"}, "RU": {De: "Russland", En: "Russia"},
 		"US": {De: "Vereinigte Staaten", En: "United States"}, "VA": {De: "Vatikanstadt", En: "Vatican City"},
 	}
@@ -82,6 +82,8 @@ func TestDeriveFacts(t *testing.T) {
 			De: "Vatikanstadt – Fläche: Deutschland ist etwa 810.000-mal so groß.", En: "Vatican City – area: Germany is about 810,000 times its size."}},
 		{"one decimal below 10", "fact.KZ.area-vs-germany", &country.Names{
 			De: "Kasachstan – Fläche: etwa 7,6-mal so groß wie Deutschland.", En: "Kazakhstan – area: about 7.6 times the size of Germany."}},
+		{"zero decimal dropped", "fact.DZ.area-vs-germany", &country.Names{
+			De: "Algerien – Fläche: etwa 7-mal so groß wie Deutschland.", En: "Algeria – area: about 7 times the size of Germany."}},
 		{"neighbour of Germany", "fact.AT.area-vs-germany", nil},
 		{"larger than Germany", "fact.RU.area-vs-germany", &country.Names{
 			De: "Russland – Fläche: etwa 48-mal so groß wie Deutschland.", En: "Russia – area: about 48 times the size of Germany."}},

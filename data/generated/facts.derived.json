@@ -316,8 +316,8 @@
     {
       "id": "fact.BA.area-vs-germany",
       "text": {
-        "de": "Bosnien und Herzegowina – Fläche: Deutschland ist etwa 7,0-mal so groß.",
-        "en": "Bosnia and Herzegovina – area: Germany is about 7.0 times its size."
+        "de": "Bosnien und Herzegowina – Fläche: Deutschland ist etwa 7-mal so groß.",
+        "en": "Bosnia and Herzegovina – area: Germany is about 7 times its size."
       },
       "source": {
         "name": "mledoze/countries",
@@ -328,7 +328,7 @@
         "germanyArea": "357114",
         "ratio": "6.9737"
       },
-      "hash": "0b431a0150d8"
+      "hash": "112315c0eb22"
     },
     {
       "id": "fact.BB.area-vs-germany",
@@ -997,8 +997,8 @@
     {
       "id": "fact.CR.area-vs-germany",
       "text": {
-        "de": "Costa Rica – Fläche: Deutschland ist etwa 7,0-mal so groß.",
-        "en": "Costa Rica – area: Germany is about 7.0 times its size."
+        "de": "Costa Rica – Fläche: Deutschland ist etwa 7-mal so groß.",
+        "en": "Costa Rica – area: Germany is about 7 times its size."
       },
       "source": {
         "name": "mledoze/countries",
@@ -1009,7 +1009,7 @@
         "germanyArea": "357114",
         "ratio": "6.9885"
       },
-      "hash": "5c2715ae61d6"
+      "hash": "fbd87d8c3099"
     },
     {
       "id": "fact.CU.area-vs-germany",
@@ -1318,8 +1318,8 @@
     {
       "id": "fact.ER.area-vs-germany",
       "text": {
-        "de": "Eritrea – Fläche: Deutschland ist etwa 3,0-mal so groß.",
-        "en": "Eritrea – area: Germany is about 3.0 times its size."
+        "de": "Eritrea – Fläche: Deutschland ist etwa 3-mal so groß.",
+        "en": "Eritrea – area: Germany is about 3 times its size."
       },
       "source": {
         "name": "mledoze/countries",
@@ -1330,7 +1330,7 @@
         "germanyArea": "357114",
         "ratio": "3.0367"
       },
-      "hash": "2f5434c13f6b"
+      "hash": "f0e7e25d9416"
     },
     {
       "id": "fact.ES.currency-shared",
@@ -1994,8 +1994,8 @@
     {
       "id": "fact.JO.area-vs-germany",
       "text": {
-        "de": "Jordanien – Fläche: Deutschland ist etwa 4,0-mal so groß.",
-        "en": "Jordan – area: Germany is about 4.0 times its size."
+        "de": "Jordanien – Fläche: Deutschland ist etwa 4-mal so groß.",
+        "en": "Jordan – area: Germany is about 4 times its size."
       },
       "source": {
         "name": "mledoze/countries",
@@ -2006,7 +2006,7 @@
         "germanyArea": "357114",
         "ratio": "3.9972"
       },
-      "hash": "495764f82d84"
+      "hash": "9dcaa4382198"
     },
     {
       "id": "fact.JO.currency-shared",
@@ -2162,8 +2162,8 @@
     {
       "id": "fact.KP.area-vs-germany",
       "text": {
-        "de": "Nordkorea – Fläche: Deutschland ist etwa 3,0-mal so groß.",
-        "en": "North Korea – area: Germany is about 3.0 times its size."
+        "de": "Nordkorea – Fläche: Deutschland ist etwa 3-mal so groß.",
+        "en": "North Korea – area: Germany is about 3 times its size."
       },
       "source": {
         "name": "mledoze/countries",
@@ -2174,7 +2174,7 @@
         "germanyArea": "357114",
         "ratio": "2.9627"
       },
-      "hash": "9975fcb1a476"
+      "hash": "f935e777fd0a"
     },
     {
       "id": "fact.KR.area-vs-germany",
@@ -2993,8 +2993,8 @@
     {
       "id": "fact.MW.area-vs-germany",
       "text": {
-        "de": "Malawi – Fläche: Deutschland ist etwa 3,0-mal so groß.",
-        "en": "Malawi – area: Germany is about 3.0 times its size."
+        "de": "Malawi – Fläche: Deutschland ist etwa 3-mal so groß.",
+        "en": "Malawi – area: Germany is about 3 times its size."
       },
       "source": {
         "name": "mledoze/countries",
@@ -3005,7 +3005,7 @@
         "germanyArea": "357114",
         "ratio": "3.0140"
       },
-      "hash": "31da6ff2df59"
+      "hash": "d383904dfa32"
     },
     {
       "id": "fact.MW.landlocked",
@@ -3427,8 +3427,8 @@
     {
       "id": "fact.RS.area-vs-germany",
       "text": {
-        "de": "Serbien – Fläche: Deutschland ist etwa 4,0-mal so groß.",
-        "en": "Serbia – area: Germany is about 4.0 times its size."
+        "de": "Serbien – Fläche: Deutschland ist etwa 4-mal so groß.",
+        "en": "Serbia – area: Germany is about 4 times its size."
       },
       "source": {
         "name": "mledoze/countries",
@@ -3439,7 +3439,7 @@
         "germanyArea": "357114",
         "ratio": "4.0415"
       },
-      "hash": "42d86b9539dc"
+      "hash": "d8ad192495ad"
     },
     {
       "id": "fact.RS.landlocked",
@@ -3525,8 +3525,8 @@
     {
       "id": "fact.SA.area-vs-germany",
       "text": {
-        "de": "Saudi-Arabien – Fläche: etwa 6,0-mal so groß wie Deutschland.",
-        "en": "Saudi Arabia – area: about 6.0 times the size of Germany."
+        "de": "Saudi-Arabien – Fläche: etwa 6-mal so groß wie Deutschland.",
+        "en": "Saudi Arabia – area: about 6 times the size of Germany."
       },
       "source": {
         "name": "mledoze/countries",
@@ -3537,7 +3537,7 @@
         "germanyArea": "357114",
         "ratio": "6.0196"
       },
-      "hash": "26a795787c10"
+      "hash": "09c227e7d471"
     },
     {
       "id": "fact.SB.area-vs-germany",
@@ -3710,8 +3710,8 @@
     {
       "id": "fact.SL.area-vs-germany",
       "text": {
-        "de": "Sierra Leone – Fläche: Deutschland ist etwa 5,0-mal so groß.",
-        "en": "Sierra Leone – area: Germany is about 5.0 times its size."
+        "de": "Sierra Leone – Fläche: Deutschland ist etwa 5-mal so groß.",
+        "en": "Sierra Leone – area: Germany is about 5 times its size."
       },
       "source": {
         "name": "mledoze/countries",
@@ -3722,7 +3722,7 @@
         "germanyArea": "357114",
         "ratio": "4.9779"
       },
-      "hash": "927451b6f15a"
+      "hash": "0b981e0a5d33"
     },
     {
       "id": "fact.SM.area-rank",

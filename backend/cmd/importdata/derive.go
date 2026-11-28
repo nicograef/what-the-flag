@@ -182,9 +182,12 @@ func areaRanks(countries []country.Country, mledoze map[string]mledozeCountry) m
 	return ranks
 }
 
-// ratioText renders an area ratio of at least 1: one decimal below 10, else two significant digits.
+// ratioText renders an area ratio of at least 1: one decimal below 10, dropped when it is 0, else two significant digits.
 func ratioText(lang string, r float64) string {
 	if d := math.Round(r*10) / 10; d < 10 {
+		if d == math.Trunc(d) {
+			return content.FormatNumber(lang, d, 0)
+		}
 		return content.FormatNumber(lang, d, 1)
 	}
 	unit := math.Pow(10, math.Floor(math.Log10(r))-1)
