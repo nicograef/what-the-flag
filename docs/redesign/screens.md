@@ -143,8 +143,7 @@ Opened from any share button. Shows what friends will receive, then hands off to
 2. Preview of the message as a chat bubble: the static `og.png`, then the share text. At most 640 px of height the image shrinks to 22 % of it, so the actions stay in view.
 3. Share text: "Nico schafft 27 in Folge bei What The Flag. Und du?", then the share link `/s/<shareId>`. It spoils no question.
 4. `navigator.share` where available (phones), else copy to the clipboard with a "Kopiert!" confirmation.
-
-[prd-story-share-image.md](../prds/prd-story-share-image.md) adds a story image row below the text actions. It is not in the image.
+5. Story row below the text actions: a 72×128 thumbnail of the story image beside a save link, and a story share where the browser shares files. The image does not show this row.
 
 ## 10 · Share link opened
 

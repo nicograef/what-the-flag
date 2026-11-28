@@ -204,6 +204,11 @@ It stands before a dash or after a colon, as in "Schweiz – Hauptstadt: Bern". 
 | copied | Kopiert! | Copied! |
 | close (sr) | Schließen | Close |
 | shareText | {name} schafft {n} in Folge bei What The Flag. Und du?\n{url} | {name} got {n} in a row on What The Flag. Can you beat that?\n{url} |
+| storyShare | Als Story teilen | Share to your story |
+| storySave | Story-Bild speichern | Save story image |
+| storyAlt | Story-Bild: {name} mit {n} in Folge | Story image: {name} with {n} in a row |
+
+- The story image reads `challengedBy`, `inARow` and `target` from the share page's keys.
 
 ## Share page
 
@@ -243,9 +248,6 @@ These strings ship with their PRD and stay out of `messages.ts` until then.
 | Did you know | phrasesLanguage | Sprache: {language} | Language: {language} |
 | Did you know | source | Quelle: {source} | Source: {source} |
 | [Generated content](../prds/prd-generated-content.md) | credits | Länderdaten: mledoze/countries (ODbL 1.0), Wikidata, Unicode CLDR, Wikimedia Pageviews, Wikipedia, Wiktionary; Flaggen: flag-icons (MIT) | Country data: mledoze/countries (ODbL 1.0), Wikidata, Unicode CLDR, Wikimedia pageviews, Wikipedia, Wiktionary; Flags: flag-icons (MIT) |
-| [Story share image](../prds/prd-story-share-image.md) | storyShare | Als Story teilen | Share to your story |
-| Story share image | storySave | Story-Bild speichern | Save story image |
-| Story share image | storyAlt | Story-Bild: {name} mit {n} in Folge | Story image: {name} with {n} in a row |
 | [Installable app](../prds/prd-installable-app.md) | installRow | Als App installieren | Install as an app |
 | Installable app | installHide | Ausblenden | Hide |
 | Installable app | installSheetTitle | Zum Home-Bildschirm | Add to Home Screen |
@@ -254,7 +256,6 @@ These strings ship with their PRD and stay out of `messages.ts` until then.
 | Installable app | installStep2 | Wähle „Zum Home-Bildschirm“. | Choose "Add to Home Screen". |
 | Installable app | installStep3 | Tippe auf „Hinzufügen“. | Tap "Add". |
 
-- The story image reads `challengedBy`, `inARow` and `target` from the share page's keys.
 - `credits` is a kept key. Its new text replaces the current one when the generated-content PRD ships.
 - The [memory hooks](../prds/prd-memory-hooks.md) add no key: hook text comes from the data, in both languages.
 - The installable app's offline banner uses the generic error messages and `retry`.
