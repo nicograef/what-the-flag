@@ -5,17 +5,21 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 
-/** Bakes the build's /assets/ paths and their content hash into the service worker as its precache and cache name. */
+/** Bakes the build's /assets/ paths into the service worker as its precache, and their and the shell's content hash as its cache name. */
 function serviceWorker(): Plugin {
   return {
     name: "service-worker",
     apply: "build",
+    // Vite's HTML plugin emits index.html in its own generateBundle, so the shell is in the bundle only from here.
+    enforce: "post",
     generateBundle(_options, bundle) {
       const precache = Object.keys(bundle)
         .filter((file) => file.startsWith("assets/"))
         .sort()
         .map((file) => `/${file}`);
-      const hash = createHash("sha256");
+      const shell = bundle["index.html"];
+      if (shell?.type !== "asset") throw new Error("index.html asset missing");
+      const hash = createHash("sha256").update(shell.source);
       for (const path of precache) {
         const out = bundle[path.slice(1)]!;
         hash.update(out.type === "chunk" ? out.code : out.source);
