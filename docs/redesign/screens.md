@@ -22,7 +22,7 @@ Flows:
 
 Clean: [screens/F-HomeFirst.png](screens/F-HomeFirst.png) · Prototype: [prototypes/F-HomeFirst.dc.html](prototypes/F-HomeFirst.dc.html)
 
-Route /. Shown while `/api/me` has no `lastName`, and when `/api/me` fails. The only job: get a name and start.
+Route /. Shown while `/api/me` has no `lastName`. The only job: get a name and start.
 
 1. One headline. The flag collage is decoration (`aria-hidden`). At most 640 px of height the collage hides and the headline shrinks to 34 px, so the start button stays in view.
 2. Three plain rules, not steps: time limit, harder every 5 questions, one miss ends the run.
@@ -42,8 +42,7 @@ Route /. Shown when `/api/me` has a `lastName`. Record first, then the ways in.
 2. Primary action, a plain button (a mistaken start costs nothing). 72 px tall, in the thumb zone.
 3. `lastName` is shown, not asked again. "Name ändern" swaps the line for the name field.
 4. Install row: below the playing-as line, 44 px, a phone icon and a hide button. Absent in the installed app and on a first visit. Not in the image.
-
-[prd-installable-app.md](../prds/prd-installable-app.md) adds an error banner in place of the layout. It is not in the image.
+5. Error banner: while `/api/me` fails, only the danger banner with the generic error text and "Erneut versuchen" shows, in place of either layout. Not in the image.
 
 ## 03 · Question (playable)
 
