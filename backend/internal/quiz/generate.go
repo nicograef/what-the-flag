@@ -172,7 +172,11 @@ func Generate(cat Catalogue, stored []Question, rnd Rand) (Question, error) {
 }
 
 // stale reports whether every value c has for t's answer is in avoid, the recent correct answers.
+// A NOT question's correct answer is no value of c, so it is never stale.
 func stale(t QuestionType, c *country.Country, avoid map[string]bool) bool {
+	if t.Not {
+		return false
+	}
 	vs := values(c, t.Answer)
 	return len(avoid) > 0 && len(vs) > 0 && !slices.ContainsFunc(vs, func(v string) bool { return !avoid[v] })
 }

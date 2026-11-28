@@ -85,6 +85,7 @@ var Types = []QuestionType{
 	{Prompt: AttrFlag, Answer: AttrLanguage, Tier: 8, FameCap: 3},
 	{Prompt: AttrCapital, Answer: AttrLanguage, Tier: 8, FameCap: 3},
 	{Prompt: AttrCallingCode, Answer: AttrCapital, Tier: 8, FameCap: 1},
+	{Prompt: AttrName, Answer: AttrLanguage, Not: true, Tier: 8, FameCap: 1},
 	{Prompt: AttrRegionalLanguage, Answer: AttrName, Tier: 9, FameCap: 3},
 	{Prompt: AttrCapital, Answer: AttrNeighbour, Not: true, Tier: 9, FameCap: 2},
 	{Prompt: AttrCallingCode, Answer: AttrNeighbour, Tier: 9, FameCap: 1},

@@ -77,7 +77,22 @@ func targetCases(cat Catalogue, pool []country.Country, t QuestionType, target *
 	if t.Answer == AttrNeighbour && len(neighbours(pool, target)) < neighboursNeeded(t) {
 		return nil
 	}
+	if t.Not && t.Answer == AttrLanguage && distinctFamilies(cat, target.Languages) < 3 {
+		return nil
+	}
 	return []Case{{Type: t, Target: target.Code}}
+}
+
+// distinctFamilies counts the language families among langs; a language without a family is its own.
+func distinctFamilies(cat Catalogue, langs []string) int {
+	n, seen := 0, map[string]bool{}
+	for _, l := range langs {
+		if f := cat.Family(country.LabelLanguage, l); f == "" || !seen[f] {
+			seen[f] = f != ""
+			n++
+		}
+	}
+	return n
 }
 
 // currencyCases returns a currency prompt's cases. A positive case shows the target's first currency when the
@@ -191,6 +206,8 @@ func eligible(t QuestionType, target *country.Country) bool {
 		return len(target.Borders) >= neighboursNeeded(t)
 	case t.Prompt == AttrCurrency:
 		return len(target.Currencies) > 0
+	case t.Not && t.Answer == AttrLanguage:
+		return len(target.Languages) >= 3
 	case (t.Prompt == AttrName && t.Answer == AttrCapital) || (t.Prompt == AttrCapital && t.Answer == AttrName):
 		return !giveaway(target)
 	}
