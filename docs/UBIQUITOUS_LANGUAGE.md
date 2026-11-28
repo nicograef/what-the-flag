@@ -43,7 +43,7 @@
 | Contested set | The options of a case a player could defend though they are not true, such as another continent of the target or a look-alike's value. | grey zone |
 | Defensible set | The true set and the contested set together; no wrong option lies in it. | fair set |
 | Review dump | A Markdown listing of one fixed-seed question per case of the question space, for editorial review: `make data-review`. | sample report |
-| Content item | One id'd fact, phrase set or memory hook, generated or written. A fact's id reads `fact.<CC>.<key>`, such as `fact.ML.landlocked`. Code: `content.Item`. | entry, record |
+| Content item | One id'd fact or phrase set, generated or written. A fact's id reads `fact.<CC>.<key>`, such as `fact.ML.landlocked`. Code: `content.Item`. | entry, record |
 | Derived item | A content item the importer computes from structured data through a fixed template, without a model; `make data` writes derived items to `data/generated/`. | template fact, computed fact |
 | Written item | A content item a curator writes in a curated file under an id no generator holds. | manual item, custom fact |
 | Judgement | A curated entry that accepts, edits, rejects or writes a content item by id, stamped with its hash. Code: `content.Judgement`, in `data/facts.json`. | approval; override, which corrects a source |
@@ -82,12 +82,10 @@ These terms belong to features not yet built. Each row moves into the table abov
 | Did-you-know card | The card under the learning card on a missed run's result, holding one did-you-know fact or one phrase set. | fun fact card, trivia card | [did you know](prds/prd-did-you-know.md) |
 | Did-you-know fact | A shipped, sourced sentence about a country, derived, drafted or written, that names none of its learning-card values. | trivia; bare "fact", which is the learning card's `fact` | [did you know](prds/prd-did-you-know.md) |
 | Phrase set | Up to five basic words (hello, thank you, goodbye, yes, no) in an official language of a country, with their source. | phrasebook, vocabulary | [did you know](prds/prd-did-you-know.md) |
-| Memory hook | A short trick under the learning sentence for remembering one attribute of the missed question's target, keyed by target and attribute, drafted or written and judged by id. | mnemonic, tip, Eselsbrücke, versus hook | [memory hooks](prds/prd-memory-hooks.md) |
-| Draft | A content item the draft tool writes with a Claude model from vendored statements, leads and catalogue values. | AI fact, LLM fact | [generated content](prds/prd-generated-content.md) |
+| Draft | A content item the draft tool writes with a Claude model from vendored statements and leads. | AI fact, LLM fact | [generated content](prds/prd-generated-content.md) |
 | Anchor | The Wikidata entity or property a drafted fact rests on; the last part of its id. | key, topic | [generated content](prds/prd-generated-content.md) |
 | Copy guard | The check that fails a text sharing 8 consecutive normalised words with its same-language source text. | plagiarism check | [generated content](prds/prd-generated-content.md) |
-| Fact check | The check that a draft's refs exist in the vendored statements or the catalogue and each number in its text equals a cited value. | verification | [generated content](prds/prd-generated-content.md) |
-| Hook guard | The check that a shipped hook names no country or label but its target and the target's values of its attribute. | spoiler check | [generated content](prds/prd-generated-content.md) |
+| Fact check | The check that a draft's refs exist in the vendored statements and each number in its text equals a cited value. | verification | [generated content](prds/prd-generated-content.md) |
 | Unverified draft | A stored draft whose fact check fails against the current vendored data after a refetch; it ships only as an edit. | blocked fact | [generated content](prds/prd-generated-content.md) |
 | Paid batch | One draft-tool invocation with spend enabled, run after the owner approved its dry run. | job; run, which is a game term | [generated content](prds/prd-generated-content.md) |
 | Offline shell | The cached `/` the service worker serves when a navigation's network fetch fails; it shows the error banner. | offline mode, offline game | [installable app](prds/prd-installable-app.md) |

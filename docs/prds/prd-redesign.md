@@ -341,7 +341,6 @@ Visual changes have no snapshot tests. The screens in `docs/redesign/screens/` a
 - Rule changes. A+ renders [game-rules.md](../game-rules.md).
 - The follow-ups, each absent until its own PRD ships:
   - did-you-know facts and phrases: [prd-did-you-know.md](prd-did-you-know.md);
-  - curated memory hooks on the learning card: [prd-memory-hooks.md](prd-memory-hooks.md);
   - the installable app with its offline home: [prd-installable-app.md](prd-installable-app.md).
 - A light theme, sound effects, music and custom haptic patterns.
 - Accounts, friends lists, push or e-mail notifications.
