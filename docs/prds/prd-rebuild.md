@@ -129,6 +129,7 @@ The PRD adds what those rules leave to the implementation:
 - The result offers a share button: the system share sheet on phones, else a copy to the clipboard.
 - The text names the player's name, the score, a dare and the share link `/s/<shareId>`, nothing that spoils a question.
 - `index.html` carries fixed Open Graph tags and a static image, so a shared link shows a preview.
+- The share sheet also offers a story image for Instagram and WhatsApp stories: a 1080×1920 PNG with the name, the score, the dare and the share link, drawn by the browser.
 - The share link opens a share page: the sharer's name and score with a dare, or the start page's headline when the server names nobody. Its one button starts a fresh, independent run.
 
 ### Abuse protection

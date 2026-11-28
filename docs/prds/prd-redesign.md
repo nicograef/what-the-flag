@@ -240,6 +240,7 @@ The result shows the first row whose condition holds.
 - The preview shows the static `og.png`, the image friends receive.
 - The share text holds the player's name, the score, a dare and the share link `/s/<shareId>`. It never names a question, option or country.
 - One text serves every share action.
+- Below the two actions, a story row shows a 72×128 thumbnail of the story image ([prd-story-share-image.md](prd-story-share-image.md)) beside a save link, and a story share where the browser shares files.
 
 ### Share page
 
@@ -340,7 +341,6 @@ Visual changes have no snapshot tests. The screens in `docs/redesign/screens/` a
 - Rule changes. A+ renders [game-rules.md](../game-rules.md).
 - The follow-ups, each absent until its own PRD ships:
   - did-you-know facts and phrases: [prd-did-you-know.md](prd-did-you-know.md);
-  - a story image in the share sheet: [prd-story-share-image.md](prd-story-share-image.md);
   - curated memory hooks on the learning card: [prd-memory-hooks.md](prd-memory-hooks.md);
   - the installable app with its offline home: [prd-installable-app.md](prd-installable-app.md).
 - A light theme, sound effects, music and custom haptic patterns.
