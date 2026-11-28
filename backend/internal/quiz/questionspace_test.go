@@ -40,14 +40,16 @@ func newSpace(cat sharedPool) space {
 	return s
 }
 
-// holds reports whether option is a true answer of c.
+// holds reports whether option holds c's relation: the true answer of a positive case, a wrong option of a NOT case.
 func (s space) holds(c Case, option string) bool {
 	switch o := s.byCode[option]; c.Type.Prompt {
 	case AttrRegionalLanguage:
 		return o != nil && slices.Contains(o.RegionalLanguages, c.Prompt)
 	case AttrCallingCode:
 		return o != nil && o.CallingCode == c.Prompt
-	case AttrName, AttrFlag, AttrCapital, AttrRegion, AttrLanguage, AttrCurrency:
+	case AttrRegion:
+		return o != nil && o.Region == c.Prompt
+	case AttrName, AttrFlag, AttrCapital, AttrLanguage, AttrCurrency:
 	}
 	if c.Type.Answer.identifiesCountry() {
 		return option == c.Target
@@ -74,7 +76,16 @@ func (s space) defensibleOf(c Case) map[string]bool {
 	}
 	flag := c.Type.Prompt == AttrFlag || c.Type.Answer == AttrFlag
 	if a.identifiesCountry() {
-		add(target.Code)
+		if c.Type.Prompt.identifiesCountry() {
+			add(target.Code)
+		}
+		if c.Type.Prompt == AttrRegion {
+			for _, o := range s.cat.pool {
+				if o.Region == c.Prompt || slices.Contains(o.OtherRegions, c.Prompt) {
+					add(o.Code)
+				}
+			}
+		}
 		if c.Type.Prompt == AttrCallingCode {
 			for _, o := range s.cat.pool {
 				if o.CallingCode == c.Prompt || o.CallingCode == "" || slices.Contains(o.BlockedCallingCodes, c.Prompt) {
@@ -166,19 +177,26 @@ func (s space) problems(q Question) []string {
 	if q.Type.PromptStored() != (q.Prompt != "") {
 		add("prompt %q does not fit type %s", q.Prompt, q.Type.ID())
 	}
-	if !s.holds(c, q.Options[q.Correct]) {
-		add("correct option %s is not true", q.Options[q.Correct])
+	def := s.defensible(c)
+	switch correct := q.Options[q.Correct]; {
+	case !q.Type.Not && !s.holds(c, correct):
+		add("correct option %s is not true", correct)
+	case q.Type.Not && def[correct]:
+		add("correct option %s of a NOT question is defensible", correct)
 	}
 	if namesCapital(q.Type) && sharesNameWord(s.byCode[q.Target]) {
 		add("type %s gives %s away: its name and capital share a word", q.Type.ID(), q.Target)
 	}
-	def := s.defensible(c)
 	a := q.Type.Answer
 	kind := a.LabelKind()
 	flag := a.identifiesCountry() && (q.Type.Prompt == AttrFlag || q.Type.Answer == AttrFlag)
 	for i, o := range q.Options {
-		if i != q.Correct && def[o] {
+		switch {
+		case i == q.Correct:
+		case !q.Type.Not && def[o]:
 			add("wrong option %s is defensible", o)
+		case q.Type.Not && !s.holds(c, o):
+			add("wrong option %s of a NOT question does not hold", o)
 		}
 		l := s.text(a, o)
 		if l.De == "" || l.En == "" {
@@ -267,13 +285,17 @@ func TestQuestionSpace(t *testing.T) {
 			thin[c.Type.ID()] = append(thin[c.Type.ID()], c.Target+c.Prompt)
 		}
 		q, ok := Draw(cat, c, c.Type.Tier, newRand(1))
+		short := n < 3
+		if c.Type.Not {
+			short = len(sets.True) < 3 || (!c.Type.valuePrompt() && n == 0)
+		}
 		switch {
-		case !ok && n < 3:
+		case !ok && short:
 			// Too few false candidates make a case ineligible; Generate then asks another type.
 			ineligible = append(ineligible, strings.TrimSuffix(name, " []"))
 			continue
 		case !ok:
-			t.Errorf("%s: no question, though %d false candidates remain", name, n)
+			t.Errorf("%s: no question, though %d true and %d false candidates remain", name, len(sets.True), n)
 			continue
 		}
 		for _, p := range s.problems(q) {
@@ -339,6 +361,7 @@ func TestQuestionSpace(t *testing.T) {
 		{"unlabelled option", Question{Type: nameLanguage, Target: "DE", Options: [4]string{"de", "fr", "xx", "ru"}}, "lacks a de or en label"},
 		{"giveaway target", Question{Type: typeOf(t, "name_capital"), Target: "SG", Options: [4]string{"SG", "MY", "TH", "VN"}}, "gives SG away"},
 		{"prompt on a prompt-less type", Question{Type: flagName, Target: "DE", Prompt: "li", Options: [4]string{"DE", "FR", "IT", "ES"}}, "does not fit"},
+		{"not option outside true set", Question{Type: typeOf(t, "region_not_name"), Target: "JP", Prompt: "Africa", Options: [4]string{"JP", "NG", "EG", "FR"}}, "FR of a NOT question does not hold"},
 		{"nanp holder as option", Question{Type: typeOf(t, "calling_code_name"), Target: "US", Prompt: "+1", Options: [4]string{"US", "CA", "MX", "BR"}}, "CA is defensible"},
 	}
 	for _, b := range broken {

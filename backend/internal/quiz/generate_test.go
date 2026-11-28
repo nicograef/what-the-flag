@@ -73,6 +73,44 @@ func TestFameCapHolds(t *testing.T) {
 	}
 }
 
+// TestNotCap plays seeded runs over the real catalogue. While other types still fit, a NOT question never follows
+// a NOT question, and a position and the four before it hold at most the level's NOT maximum.
+func TestNotCap(t *testing.T) {
+	cat := realCatalogue(t)
+	nots := 0
+	for seed := range uint64(40) {
+		rnd := newRand(seed)
+		var stored []Question
+		for len(cat.pool)-len(stored) > 20 {
+			q, err := Generate(cat, stored, rnd)
+			if err != nil {
+				t.Fatalf("seed %d position %d: %v", seed, len(stored), err)
+			}
+			position := len(stored)
+			stored = append(stored, q)
+			if !q.Type.Not {
+				continue
+			}
+			nots++
+			if position > 0 && stored[position-1].Type.Not {
+				t.Fatalf("seed %d position %d: %s follows a NOT question", seed, position, q.Type.ID())
+			}
+			n := 0
+			for _, p := range stored[max(0, position-4):] {
+				if p.Type.Not {
+					n++
+				}
+			}
+			if want := map[bool]int{true: 2, false: 1}[Level(position) == 10]; Level(position) < 5 || n > want {
+				t.Fatalf("seed %d position %d level %d: %d NOT questions within five positions", seed, position, Level(position), n)
+			}
+		}
+	}
+	if nots == 0 {
+		t.Fatal("no NOT question was asked")
+	}
+}
+
 func TestLevel(t *testing.T) {
 	// The play API accepts levels 1 to 10 only.
 	for _, tt := range []struct{ position, want int }{{0, 1}, {4, 1}, {5, 2}, {44, 9}, {45, 10}, {500, 10}} {
@@ -166,9 +204,23 @@ func checkRun(t *testing.T, s space, seed uint64) {
 			}
 			return 1
 		}
+		qc := Case{Type: q.Type, Target: q.Target, Prompt: q.Prompt}
+		if q.Type.Not {
+			// A NOT question's wrong options come from the true set group by group, the more famous tier first.
+			rank := func(c *country.Country) int { return 3*group(c) + c.Fame - 1 }
+			for i, o := range q.Options {
+				for j := range pool {
+					c := &pool[j]
+					if i != q.Correct && s.holds(qc, c.Code) && rank(c) < rank(s.byCode[o]) && !slices.Contains(q.Options[:], c.Code) {
+						fail("wrong option %s has rank %d, though %s of rank %d holds", o, rank(s.byCode[o]), c.Code, rank(c))
+					}
+				}
+			}
+			continue
+		}
 		// A distractor may come from a later group only when every country of an earlier one
 		// is an option, is defensible or clashes with an option.
-		def := s.defensible(Case{Type: q.Type, Target: q.Target, Prompt: q.Prompt})
+		def := s.defensible(qc)
 		flag := q.Type.Prompt == AttrFlag || q.Type.Answer == AttrFlag
 		clashes := func(c *country.Country) bool {
 			return def[c.Code] || slices.ContainsFunc(q.Options[:], func(o string) bool {

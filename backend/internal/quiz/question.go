@@ -25,17 +25,28 @@ func (a Attr) identifiesCountry() bool {
 	return a == AttrName || a == AttrFlag || a == AttrCapital
 }
 
-// QuestionType pairs a prompt attribute with an answer attribute; Tier 1 is the easiest.
-// FameCap, 1 to 3, is the least famous fame tier the type allows for its targets at any level.
+// QuestionType pairs a prompt attribute with an answer attribute under a polarity; Tier 1 is the easiest.
+// A NOT type asks for the one option that does not hold the relation. FameCap, 1 to 3, is the least famous
+// fame tier the type allows for its targets at any level.
 type QuestionType struct {
 	Prompt, Answer Attr
+	Not            bool
 	Tier           int
 	FameCap        int
 }
 
-// ID is the type's wire name, such as flag_capital.
+// ID is the type's wire name, such as flag_capital, or region_not_name for a NOT type.
 func (t QuestionType) ID() string {
+	if t.Not {
+		return string(t.Prompt) + "_not_" + string(t.Answer)
+	}
 	return string(t.Prompt) + "_" + string(t.Answer)
+}
+
+// valuePrompt reports whether the type shows a value whose answer is a country, such as a calling code
+// whose holder it asks for.
+func (t QuestionType) valuePrompt() bool {
+	return !t.Prompt.identifiesCountry() && t.Answer == AttrName
 }
 
 // PromptStored reports whether a question of the type stores the code its prompt shows:
@@ -57,6 +68,7 @@ var Types = []QuestionType{
 	{Prompt: AttrName, Answer: AttrLanguage, Tier: 4, FameCap: 3},
 	{Prompt: AttrName, Answer: AttrCallingCode, Tier: 5, FameCap: 1},
 	{Prompt: AttrCallingCode, Answer: AttrName, Tier: 5, FameCap: 1},
+	{Prompt: AttrRegion, Answer: AttrName, Not: true, Tier: 5, FameCap: 3},
 	{Prompt: AttrFlag, Answer: AttrCurrency, Tier: 6, FameCap: 3},
 	{Prompt: AttrCapital, Answer: AttrCurrency, Tier: 7, FameCap: 3},
 	{Prompt: AttrFlag, Answer: AttrLanguage, Tier: 8, FameCap: 3},

@@ -17,12 +17,15 @@ type Case struct {
 	Prompt string
 }
 
-// optionSets splits a case's candidate options by status. True holds the correct answers; Contested holds the
-// answers a player could defend though they are not true. False holds every other candidate, in ordered groups.
+// optionSets splits a case's candidate options by status. True holds the answers that hold the relation;
+// Contested holds the answers a player could defend though they do not. False holds every other candidate, in
+// ordered groups. TrueGroups, for a NOT case only, orders the true set by the same groups and, within a group
+// of countries, by fame tier, the most famous first.
 type optionSets struct {
-	True      []string
-	Contested []string
-	False     [][]string
+	True       []string
+	Contested  []string
+	False      [][]string
+	TrueGroups [][]string
 }
 
 // Cases enumerates the question space: every type with every pool target and, for a prompt type, every prompt.
@@ -31,7 +34,7 @@ func Cases(cat Catalogue) []Case {
 	var cases []Case
 	for _, t := range Types {
 		for i := range pool {
-			cases = append(cases, targetCases(t, &pool[i])...)
+			cases = append(cases, targetCases(pool, t, &pool[i])...)
 		}
 	}
 	return cases
@@ -39,7 +42,7 @@ func Cases(cat Catalogue) []Case {
 
 // targetCases returns the cases of one type and target: one per prompt for a prompt type, else one,
 // and none for a target the type would give away or that lies beyond its fame cap.
-func targetCases(t QuestionType, target *country.Country) []Case {
+func targetCases(pool []country.Country, t QuestionType, target *country.Country) []Case {
 	if !eligible(t, target) {
 		return nil
 	}
@@ -52,7 +55,16 @@ func targetCases(t QuestionType, target *country.Country) []Case {
 		return cases
 	case AttrCallingCode:
 		return []Case{{Type: t, Target: target.Code, Prompt: target.CallingCode}}
-	case AttrName, AttrFlag, AttrCapital, AttrRegion, AttrLanguage, AttrCurrency:
+	case AttrRegion:
+		// A continent NOT asks about every continent the target lies in by no count.
+		var cases []Case
+		for _, r := range continents(pool) {
+			if r != target.Region && !slices.Contains(target.OtherRegions, r) {
+				cases = append(cases, Case{Type: t, Target: target.Code, Prompt: r})
+			}
+		}
+		return cases
+	case AttrName, AttrFlag, AttrCapital, AttrLanguage, AttrCurrency:
 	}
 	return []Case{{Type: t, Target: target.Code}}
 }
@@ -87,17 +99,21 @@ func giveaway(c *country.Country) bool {
 	return shares(c.Name.De, c.Capital.De) || shares(c.Name.En, c.Capital.En)
 }
 
-// Draw builds one question for c at a run level, or reports false when fewer than three wrong options fit.
-// The correct option is the target when the true set holds it, else a uniform draw from the true set.
-// The level orders the candidate groups.
+// Draw builds one question for c at a run level, or reports false when its options do not fit.
+// A positive question's correct option is the target when the true set holds it, else a uniform draw from the
+// true set, and three false candidates join it. A NOT question's three wrong options come from the true set;
+// its correct option is the target of a value prompt, else a false candidate. The level orders the groups.
 func Draw(cat Catalogue, c Case, level int, rnd Rand) (Question, bool) {
 	return draw(cat, cat.Pool(), c, level, nil, rnd)
 }
 
 // draw is Draw over a pool the caller already holds, since Catalogue.Pool clones it.
-// A drawn correct option avoids the codes in avoid; a true set inside avoid draws no question.
+// A drawn correct option avoids the codes in avoid; a correct option only avoid holds draws no question.
 func draw(cat Catalogue, pool []country.Country, c Case, level int, avoid map[string]bool, rnd Rand) (Question, bool) {
 	sets := candidates(cat, pool, c, level)
+	if c.Type.Not {
+		return drawNot(cat, pool, c, sets, avoid, rnd)
+	}
 	correct := c.Target
 	if !slices.Contains(sets.True, correct) {
 		fresh := sets.True
@@ -109,53 +125,123 @@ func draw(cat Catalogue, pool []country.Country, c Case, level int, avoid map[st
 		}
 		correct = fresh[rnd.IntN(len(fresh))]
 	}
-
-	answer := c.Type.Answer
-	kind := answer.LabelKind()
-	lookalikes := flagType(c.Type) && answer.identifiesCountry()
-	var texts []country.Names
-	families := map[string]bool{}
-	// mark records an option's text and family; the true and contested sets are marked so no candidate repeats them.
-	mark := func(v string) {
-		if l, ok := optionText(cat, pool, answer, v); ok {
-			texts = append(texts, l)
-		}
-		if f := cat.Family(kind, v); kind != "" && f != "" {
-			families[f] = true
-		}
-	}
+	f := newFitter(cat, pool, c.Type)
+	// The true and contested sets are marked, so no false candidate repeats their text or family.
 	for _, v := range slices.Concat(sets.True, sets.Contested) {
-		mark(v)
+		f.mark(v)
 	}
-	clashes := func(v string, l country.Names, picked []string) bool {
-		if slices.ContainsFunc(texts, func(t country.Names) bool { return t.De == l.De || t.En == l.En }) {
-			return true
-		}
-		if kind != "" && families[cat.Family(kind, v)] {
-			return true
-		}
-		return lookalikes && slices.ContainsFunc(picked, func(p string) bool { return slices.Contains(countryOf(pool, p).Lookalikes, v) })
-	}
-
-	options := []string{correct}
+	f.picked = []string{correct}
 	for _, group := range sets.False {
-		group = slices.Clone(group)
-		rnd.Shuffle(len(group), func(i, j int) { group[i], group[j] = group[j], group[i] })
-		for _, v := range group {
-			l, ok := optionText(cat, pool, answer, v)
-			if !ok || l.De == "" || l.En == "" || clashes(v, l, options) {
-				continue
-			}
-			mark(v)
-			options = append(options, v)
-			if len(options) == 4 {
-				q := shuffled(c.Type, c.Target, options, rnd)
-				q.Prompt = c.Prompt
-				return q, true
+		for _, v := range shuffle(group, rnd) {
+			if f.fits(v) {
+				f.take(v)
+				if len(f.picked) == 4 {
+					return f.question(c, rnd), true
+				}
 			}
 		}
 	}
 	return Question{}, false
+}
+
+// drawNot draws a NOT question: three wrong options over the true groups, then the correct option, which must
+// not repeat the text or family of any true or contested value.
+func drawNot(cat Catalogue, pool []country.Country, c Case, sets optionSets, avoid map[string]bool, rnd Rand) (Question, bool) {
+	f := newFitter(cat, pool, c.Type)
+	f.picked = []string{""}
+	for _, group := range sets.TrueGroups {
+		for _, v := range shuffle(group, rnd) {
+			if len(f.picked) < 4 && f.fits(v) {
+				f.take(v)
+			}
+		}
+	}
+	if len(f.picked) < 4 {
+		return Question{}, false
+	}
+	for _, v := range slices.Concat(sets.True, sets.Contested) {
+		f.mark(v)
+	}
+	groups := sets.False
+	if c.Type.valuePrompt() {
+		groups = [][]string{{c.Target}}
+	}
+	for _, group := range groups {
+		for _, v := range shuffle(group, rnd) {
+			if !avoid[v] && f.fits(v) {
+				f.picked[0] = v
+				return f.question(c, rnd), true
+			}
+		}
+	}
+	return Question{}, false
+}
+
+// shuffle returns a shuffled copy of codes.
+func shuffle(codes []string, rnd Rand) []string {
+	codes = slices.Clone(codes)
+	rnd.Shuffle(len(codes), func(i, j int) { codes[i], codes[j] = codes[j], codes[i] })
+	return codes
+}
+
+// fitter collects a question's options, the correct one first, and rejects a candidate that breaks a rule
+// between options: no shared text in de or en, no shared family, no look-alike flags.
+type fitter struct {
+	cat        Catalogue
+	pool       []country.Country
+	answer     Attr
+	kind       country.LabelKind
+	lookalikes bool
+	texts      []country.Names
+	families   map[string]bool
+	picked     []string
+}
+
+func newFitter(cat Catalogue, pool []country.Country, t QuestionType) *fitter {
+	return &fitter{
+		cat: cat, pool: pool, answer: t.Answer, kind: t.Answer.LabelKind(),
+		lookalikes: flagType(t) && t.Answer.identifiesCountry(), families: map[string]bool{},
+	}
+}
+
+// mark records v's text and family, so no later candidate repeats them.
+func (f *fitter) mark(v string) {
+	if l, ok := optionText(f.cat, f.pool, f.answer, v); ok {
+		f.texts = append(f.texts, l)
+	}
+	if fam := f.cat.Family(f.kind, v); f.kind != "" && fam != "" {
+		f.families[fam] = true
+	}
+}
+
+// fits reports whether v has de and en text and clashes with no marked value and no picked option.
+func (f *fitter) fits(v string) bool {
+	l, ok := optionText(f.cat, f.pool, f.answer, v)
+	if !ok || l.De == "" || l.En == "" {
+		return false
+	}
+	if slices.ContainsFunc(f.texts, func(t country.Names) bool { return t.De == l.De || t.En == l.En }) {
+		return false
+	}
+	if f.kind != "" && f.families[f.cat.Family(f.kind, v)] {
+		return false
+	}
+	return !f.lookalikes || !slices.ContainsFunc(f.picked, func(p string) bool {
+		o := countryOf(f.pool, p)
+		return o != nil && slices.Contains(o.Lookalikes, v)
+	})
+}
+
+func (f *fitter) take(v string) {
+	f.mark(v)
+	f.picked = append(f.picked, v)
+}
+
+// question shuffles the four picked options into c's question.
+func (f *fitter) question(c Case, rnd Rand) Question {
+	q := shuffled(c.Type, c.Target, f.picked, rnd)
+	q.Prompt = c.Prompt
+	return q
 }
 
 // shuffled builds the question from options whose first entry is the correct one.
@@ -215,17 +301,35 @@ func candidates(cat Catalogue, pool []country.Country, c Case, level int) option
 					sets.Contested = append(sets.Contested, o.Code)
 				}
 			}
-		case AttrName, AttrFlag, AttrCapital, AttrRegion, AttrLanguage, AttrCurrency:
+		case AttrRegion:
+			for i := range pool {
+				o := &pool[i]
+				switch {
+				case o.Region == c.Prompt:
+					sets.True = append(sets.True, o.Code)
+				case slices.Contains(o.OtherRegions, c.Prompt):
+					sets.Contested = append(sets.Contested, o.Code)
+				}
+			}
+		case AttrName, AttrFlag, AttrCapital, AttrLanguage, AttrCurrency:
 			sets.True = []string{target.Code}
 		}
 		if flagType(c.Type) {
 			sets.Contested = append(sets.Contested, target.Lookalikes...)
 		}
 		sets.False = make([][]string, 3)
+		if c.Type.Not {
+			sets.TrueGroups = make([][]string, 3*len(sets.False))
+		}
 		for i := range pool {
 			code := pool[i].Code
-			if !slices.Contains(sets.True, code) && !slices.Contains(sets.Contested, code) {
-				g := group(&pool[i])
+			switch g := group(&pool[i]); {
+			case slices.Contains(sets.True, code):
+				if c.Type.Not {
+					r := 3*g + pool[i].Fame - 1
+					sets.TrueGroups[r] = append(sets.TrueGroups[r], code)
+				}
+			case !slices.Contains(sets.Contested, code):
 				sets.False[g] = append(sets.False[g], code)
 			}
 		}
@@ -254,7 +358,9 @@ func candidates(cat Catalogue, pool []country.Country, c Case, level int) option
 		}
 	}
 	// index maps each value to its entry in order and groups; a true or contested value maps to -1.
+	// trueGroup holds the best group of any country holding each true value.
 	index := make(map[string]int, 2*len(pool))
+	trueGroup := map[string]int{}
 	for _, v := range sets.True {
 		index[v] = -1
 	}
@@ -285,6 +391,10 @@ func candidates(cat Catalogue, pool []country.Country, c Case, level int) option
 		g := group(&pool[i])
 		for _, v := range values(&pool[i], answer) {
 			switch k, ok := index[v]; {
+			case slices.Contains(sets.True, v):
+				if best, seen := trueGroup[v]; !seen || g < best {
+					trueGroup[v] = g
+				}
 			case !ok:
 				index[v] = len(order)
 				order = append(order, v)
@@ -297,6 +407,12 @@ func candidates(cat Catalogue, pool []country.Country, c Case, level int) option
 	sets.False = make([][]string, 3)
 	for k, v := range order {
 		sets.False[groups[k]] = append(sets.False[groups[k]], v)
+	}
+	if c.Type.Not {
+		sets.TrueGroups = make([][]string, len(sets.False))
+		for _, v := range sets.True {
+			sets.TrueGroups[trueGroup[v]] = append(sets.TrueGroups[trueGroup[v]], v)
+		}
 	}
 	return sets
 }
@@ -347,6 +463,18 @@ func countryOf(pool []country.Country, code string) *country.Country {
 		}
 	}
 	return nil
+}
+
+// continents returns the pool's continents, sorted.
+func continents(pool []country.Country) []string {
+	var out []string
+	for i := range pool {
+		if !slices.Contains(out, pool[i].Region) {
+			out = append(out, pool[i].Region)
+		}
+	}
+	slices.Sort(out)
+	return out
 }
 
 func regionSize(pool []country.Country, region string) int {

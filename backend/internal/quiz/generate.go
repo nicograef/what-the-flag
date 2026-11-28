@@ -30,6 +30,20 @@ func fameCeiling(level int) int {
 	return 3
 }
 
+// notMax is the most NOT questions a level allows among a position and the four before it.
+func notMax(level int) int {
+	switch {
+	case level <= 4:
+		return 0
+	case level <= 9:
+		return 1
+	}
+	return 2
+}
+
+// notSpan is the span of positions, the drawn one included, over which notMax counts.
+const notSpan = 5
+
 // window returns the types a level asks: tiers level-2 to level, extended one tier down
 // while it holds fewer than four types, as far as tier 1.
 func window(level int) []QuestionType {
@@ -49,18 +63,21 @@ func window(level int) []QuestionType {
 // varietyWindow is the span of positions, the drawn one included, in which no language or currency is the correct answer twice.
 const varietyWindow = 8
 
-// varietyStep is one relaxation of the variety rules: the type to skip and the values a correct answer avoids.
+// varietyStep is one relaxation of the variety rules: the type to skip, the values a correct answer avoids
+// and whether NOT types are skipped.
 type varietyStep struct {
-	skip  QuestionType
-	avoid map[string]bool
+	skip    QuestionType
+	avoid   map[string]bool
+	skipNot bool
 }
 
 // Generate draws the question at position len(stored) of a quiz whose questions by position are stored.
-// It shuffles the level's window and takes the first type with an unused target within the fame ceiling,
-// then that target and one of its cases, each uniformly. When nothing fits it retries without the ceiling,
-// then with every type. Each pass relaxes the variety rules in steps: no type twice in a row, and no language
-// or currency the correct answer twice within varietyWindow positions. It returns errQuizExhausted when every
-// pool country was a target.
+// It shuffles the level's window and takes the first type with an unused target within the fame ceiling and the
+// type's fame cap, then that target and one of its cases, each uniformly. When nothing fits it retries without
+// the ceiling, then with every type; the fame cap always holds. Each pass relaxes the variety rules in steps:
+// no type twice in a row, no language or currency the correct answer twice within varietyWindow positions, and
+// the NOT cap: no NOT question after a NOT question nor beyond the level's notMax within notSpan positions.
+// It returns errQuizExhausted when every pool country was a target.
 func Generate(cat Catalogue, stored []Question, rnd Rand) (Question, error) {
 	pool := cat.Pool()
 	used := make(map[string]bool, len(stored))
@@ -88,6 +105,13 @@ func Generate(cat Catalogue, stored []Question, rnd Rand) (Question, error) {
 		}
 	}
 	level := Level(position)
+	nots := 0
+	for _, q := range stored[max(0, position-notSpan+1):] {
+		if q.Type.Not {
+			nots++
+		}
+	}
+	notCapped := nots >= notMax(level) || (position > 0 && last.Not)
 	passes := []struct {
 		types   []QuestionType
 		ceiling int
@@ -96,13 +120,16 @@ func Generate(cat Catalogue, stored []Question, rnd Rand) (Question, error) {
 		{window(level), 3},
 		{Types, 3},
 	}
-	// The variety rules relax in steps: both, then only the value rule, then none. A step that would retry
-	// the one before, because nothing was skipped or avoided, is left out.
-	steps := []varietyStep{{last, recent}}
+	// The variety rules relax in steps: all, then the value rule and the NOT cap, then the NOT cap, then none.
+	// A step that would retry the one before, because nothing more was skipped or avoided, is left out.
+	steps := []varietyStep{{last, recent, notCapped}}
 	if position > 0 {
-		steps = append(steps, varietyStep{avoid: recent})
+		steps = append(steps, varietyStep{avoid: recent, skipNot: notCapped})
 	}
 	if len(recent) > 0 {
+		steps = append(steps, varietyStep{skipNot: notCapped})
+	}
+	if notCapped {
 		steps = append(steps, varietyStep{})
 	}
 	targets := make([]*country.Country, 0, len(unused))
@@ -118,7 +145,7 @@ func Generate(cat Catalogue, stored []Question, rnd Rand) (Question, error) {
 			types := slices.Clone(pass.types)
 			rnd.Shuffle(len(types), func(i, j int) { types[i], types[j] = types[j], types[i] })
 			for _, t := range types {
-				if t == step.skip {
+				if t == step.skip || (step.skipNot && t.Not) {
 					continue
 				}
 				targets = targets[:0]
@@ -127,12 +154,13 @@ func Generate(cat Catalogue, stored []Question, rnd Rand) (Question, error) {
 						targets = append(targets, c)
 					}
 				}
-				// A target whose case draws no question leaves the list, and another is picked.
+				// A target without a case, or whose case draws no question, leaves the list, and another is picked.
 				for len(targets) > 0 {
 					i := rnd.IntN(len(targets))
-					cases := targetCases(t, targets[i])
-					if q, ok := draw(cat, pool, cases[rnd.IntN(len(cases))], level, step.avoid, rnd); ok {
-						return q, nil
+					if cases := targetCases(pool, t, targets[i]); len(cases) > 0 {
+						if q, ok := draw(cat, pool, cases[rnd.IntN(len(cases))], level, step.avoid, rnd); ok {
+							return q, nil
+						}
 					}
 					targets[i] = targets[len(targets)-1]
 					targets = targets[:len(targets)-1]
