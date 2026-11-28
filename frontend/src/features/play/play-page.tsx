@@ -272,7 +272,7 @@ function Run({ runId }: { runId: string }): ReactNode {
         ? t.tooFast
         : t.wrong;
     outcome = (
-      <strong className="rounded-3xl bg-danger px-6 py-3 text-[22px] leading-tight font-extrabold text-danger-ink shadow-[0_16px_50px_rgb(0_0_0/0.35)]">
+      <strong className="rounded-3xl border-2 border-transparent bg-danger px-6 py-3 text-[22px] leading-tight font-extrabold text-danger-ink shadow-[0_16px_50px_rgb(0_0_0/0.35)]">
         {title}
       </strong>
     );
