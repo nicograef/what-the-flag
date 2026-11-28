@@ -24,7 +24,10 @@
 | Fame ceiling | The least famous fame tier a level allows for targets and first-group wrong options. | fame gate |
 | Fame cap | The least famous fame tier a question type allows for its targets at any level. Code: `QuestionType.FameCap`. | fame limit |
 | Candidate group | One set of possible wrong options, such as the famous countries of the target's continent; groups are drawn in order. | proximity level |
-| Giveaway | A name-capital pair sharing a word, such as Guatemala and Guatemala-Stadt; name → capital and capital → name skip its country. | leak |
+| Giveaway | A name-capital pair sharing a word, such as Guatemala and Guatemala-Stadt; name → capital and capital → name skip its country. In a neighbour question, a country sharing a name word with the target, such as South Sudan for Sudan, is never an option. | leak |
+| Neighbour | A pool country sharing an undisputed land border with another. Code: `Country.Borders`, `AttrNeighbour`. | adjacent country |
+| Blocked border | A land border a player could argue either way, such as Spain and the United Kingdom at Gibraltar; never asked in either direction. Code: `Country.BlockedBorders`. | disputed border |
+| Two-hop neighbour | A neighbour of a country's neighbour that is not its own neighbour; the first distractor group of neighbour questions. | ring 2 |
 | Fame tier | How well known a country is, from its German Wikipedia pageview rank in the quiz pool and adjusted by a curated list. | popularity |
 | Question | A target country, a question type, four options and the correct option. | task, challenge |
 | Option | One of the four selectable answers of a question. | choice, answer |
