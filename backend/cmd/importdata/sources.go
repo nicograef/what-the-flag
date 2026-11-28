@@ -172,6 +172,8 @@ type listOverride struct {
 	Add    []string `json:"add"`
 	Remove []string `json:"remove"`
 	Reason string   `json:"reason"`
+	// Source, optional, must be an https URL.
+	Source string `json:"source"`
 }
 
 type unMemberOverride struct {
@@ -220,9 +222,11 @@ type lookalike struct {
 	Reason string   `json:"reason"`
 }
 
+// otherRegions names a country's further continents; Source, optional, must be an https URL.
 type otherRegions struct {
 	Regions []string `json:"regions"`
 	Reason  string   `json:"reason"`
+	Source  string   `json:"source"`
 }
 
 func readSources(root *os.Root) (sources, error) {

@@ -58,7 +58,7 @@ A run climbs one level every five questions; the server sends the level with eve
 - A question that shows a flag never offers a continent, language or currency of the target's look-alike as a wrong option.
 - No two options of a question show the same text.
 - Continents are Africa, Americas, Asia, Europe and Oceania.
-- A country that spans or is also counted in a second continent, such as Russia, Turkey or Cyprus, has a main one, the correct option. Its other continent is never offered.
+- A country that spans or is also counted in a second continent, such as Russia, Turkey or Cyprus, has a main one, the correct option. Its other continent is never offered. A country with integral parts on another continent, such as France with French Guiana and Réunion, also counts there.
 - Each language has at most one status in a country: official, regional or blocked.
 - A country's official languages are those official at national level, or its de facto national language where none is official. A language question asks for one; its wrong options are official languages of other countries.
 - A regional language is a regional, minority, creole or indigenous language of a curated list, established in a country where it is not official.

@@ -148,13 +148,21 @@
   "otherRegions": {
     "AM": {"regions": ["Europe"], "reason": "Lies south of the Caucasus in Asia, yet is often counted as European"},
     "AZ": {"regions": ["Europe"], "reason": "Its north-east lies north of the Greater Caucasus watershed, in Europe"},
+    "CL": {"regions": ["Oceania"], "reason": "Easter Island, a special territory of Chile, lies in Polynesia, in Oceania", "source": "https://en.wikipedia.org/wiki/Easter_Island"},
     "CY": {"regions": ["Asia"], "reason": "Counted as European, yet the island lies off Anatolia, in Asia"},
+    "DK": {"regions": ["Americas"], "reason": "Greenland, part of the Kingdom of Denmark, lies on the North American continent", "source": "https://en.wikipedia.org/wiki/Greenland"},
     "EG": {"regions": ["Asia"], "reason": "The Sinai Peninsula lies in Asia"},
+    "ES": {"regions": ["Africa"], "reason": "The Canary Islands, Ceuta and Melilla are integral parts of Spain in Africa", "source": "https://en.wikipedia.org/wiki/Canary_Islands"},
+    "FR": {"regions": ["Africa", "Americas", "Oceania"], "reason": "Overseas France includes French Guiana and the Antilles in the Americas, Réunion and Mayotte in Africa, and French Polynesia and New Caledonia in Oceania", "source": "https://en.wikipedia.org/wiki/Overseas_France"},
     "GE": {"regions": ["Europe"], "reason": "Its north lies beyond the Greater Caucasus watershed, in Europe"},
     "ID": {"regions": ["Oceania"], "reason": "Western New Guinea lies on the Australian continent, in Oceania"},
     "KZ": {"regions": ["Europe"], "reason": "Its land west of the Ural River lies in Europe"},
+    "NL": {"regions": ["Americas"], "reason": "Bonaire, Sint Eustatius and Saba are special municipalities of the Netherlands in the Caribbean", "source": "https://en.wikipedia.org/wiki/Caribbean_Netherlands"},
+    "PT": {"regions": ["Africa"], "reason": "Madeira, an autonomous region of Portugal, lies on the African plate off Morocco", "source": "https://en.wikipedia.org/wiki/Madeira"},
     "RU": {"regions": ["Asia"], "reason": "Siberia and the Far East, east of the Urals, lie in Asia"},
-    "TR": {"regions": ["Europe"], "reason": "East Thrace, with the west of Istanbul, lies in Europe"}
+    "TR": {"regions": ["Europe"], "reason": "East Thrace, with the west of Istanbul, lies in Europe"},
+    "US": {"regions": ["Oceania"], "reason": "Hawaii, a US state, lies in Polynesia, in Oceania", "source": "https://en.wikipedia.org/wiki/Hawaii"},
+    "YE": {"regions": ["Africa"], "reason": "Socotra, a Yemeni governorate, lies off the Horn of Africa", "source": "https://en.wikipedia.org/wiki/Socotra"}
   },
   "fameTiers": {
     "CD": {"tier": 2, "reason": "A one-month spike lifts its pageview rank to 14; its median month ranks 56"},

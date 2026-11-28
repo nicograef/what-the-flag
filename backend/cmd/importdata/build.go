@@ -397,6 +397,9 @@ func (b *builder) otherRegions() map[string][]string {
 	for _, code := range slices.Sorted(maps.Keys(ov)) {
 		o, name := ov[code], "otherRegions "+code
 		requireReason(&b.p, name, o.Reason)
+		if o.Source != "" {
+			requireSource(&b.p, name, o.Source)
+		}
 		if !b.inPool(code) {
 			b.p.add("%s: not a pool code", name)
 			continue
@@ -430,6 +433,9 @@ func (b *builder) codeLists(section string, ov map[string]listOverride, source f
 	for _, code := range slices.Sorted(maps.Keys(ov)) {
 		o, name := ov[code], section+" "+code
 		requireReason(&b.p, name, o.Reason)
+		if o.Source != "" {
+			requireSource(&b.p, name, o.Source)
+		}
 		if !b.inPool(code) {
 			b.p.add("%s: not a pool code", name)
 			continue

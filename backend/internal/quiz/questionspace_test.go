@@ -394,7 +394,7 @@ func TestQuestionSpace(t *testing.T) {
 		}
 	}
 	t.Logf("%d cases", len(cases))
-	if want := []string{"flag_region ID"}; !slices.Equal(ineligible, want) {
+	if want := []string{"name_region FR", "flag_region FR", "flag_region ID", "capital_region FR"}; !slices.Equal(ineligible, want) {
 		t.Errorf("ineligible cases %q, want %q", ineligible, want)
 	}
 	for _, id := range slices.Sorted(maps.Keys(thin)) {

@@ -1281,7 +1281,9 @@
       },
       "region": "Americas",
       "subregion": "South America",
-      "otherRegions": [],
+      "otherRegions": [
+        "Oceania"
+      ],
       "languages": [
         "es"
       ],
@@ -1700,7 +1702,9 @@
       },
       "region": "Europe",
       "subregion": "Northern Europe",
-      "otherRegions": [],
+      "otherRegions": [
+        "Americas"
+      ],
       "languages": [
         "da"
       ],
@@ -1983,7 +1987,9 @@
       },
       "region": "Europe",
       "subregion": "Southern Europe",
-      "otherRegions": [],
+      "otherRegions": [
+        "Africa"
+      ],
       "languages": [
         "es"
       ],
@@ -2167,7 +2173,11 @@
       },
       "region": "Europe",
       "subregion": "Western Europe",
-      "otherRegions": [],
+      "otherRegions": [
+        "Africa",
+        "Americas",
+        "Oceania"
+      ],
       "languages": [
         "fr"
       ],
@@ -4772,7 +4782,9 @@
       },
       "region": "Europe",
       "subregion": "Western Europe",
-      "otherRegions": [],
+      "otherRegions": [
+        "Americas"
+      ],
       "languages": [
         "nl"
       ],
@@ -5230,7 +5242,9 @@
       },
       "region": "Europe",
       "subregion": "Southern Europe",
-      "otherRegions": [],
+      "otherRegions": [
+        "Africa"
+      ],
       "languages": [
         "pt"
       ],
@@ -6740,7 +6754,9 @@
       },
       "region": "Americas",
       "subregion": "North America",
-      "otherRegions": [],
+      "otherRegions": [
+        "Oceania"
+      ],
       "languages": [
         "en"
       ],
@@ -7089,7 +7105,9 @@
       },
       "region": "Asia",
       "subregion": "Western Asia",
-      "otherRegions": [],
+      "otherRegions": [
+        "Africa"
+      ],
       "languages": [
         "ar"
       ],
