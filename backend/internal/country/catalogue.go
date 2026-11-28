@@ -36,13 +36,18 @@ func Load() (*Catalogue, error) {
 	if err := json.Unmarshal(dataset, &file); err != nil {
 		return nil, fmt.Errorf("parse country dataset: %w", err)
 	}
+	return NewCatalogue(file), nil
+}
+
+// NewCatalogue holds a dataset whose countries are sorted by code, such as the one the importer just built.
+func NewCatalogue(ds Dataset) *Catalogue {
 	codes := map[string]bool{}
-	for _, c := range file.Countries {
+	for _, c := range ds.Countries {
 		if c.CallingCode != "" {
 			codes[c.CallingCode] = true
 		}
 	}
-	return &Catalogue{pool: file.Countries, labels: file.Labels, callingCodes: codes}, nil
+	return &Catalogue{pool: ds.Countries, labels: ds.Labels, callingCodes: codes}
 }
 
 // Pool returns every pool country sorted by code, in a fresh outer slice.

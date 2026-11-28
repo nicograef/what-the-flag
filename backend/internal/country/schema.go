@@ -34,6 +34,19 @@ type Country struct {
 	Lookalikes          []string `json:"lookalikes"`
 }
 
+// Fact is a shipped did-you-know sentence about a country.
+type Fact struct {
+	ID     string `json:"id"`
+	Text   Names  `json:"text"`
+	Source Source `json:"source"`
+}
+
+// Source names what a content card links: a name and an https URL.
+type Source struct {
+	Name string `json:"name"`
+	URL  string `json:"url"`
+}
+
 // Labels names every attribute code the pool uses, per kind: CLDR language codes,
 // official and regional ones alike, ISO 4217 currency codes and regions.
 type Labels struct {

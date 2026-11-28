@@ -1,0 +1,108 @@
+package content
+
+import (
+	"bytes"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io/fs"
+	"slices"
+	"strings"
+
+	"github.com/nicograef/what-the-flag/internal/country"
+)
+
+// Repo-relative paths of the content files.
+const (
+	GeneratedDir     = "data/generated"
+	DerivedFactsPath = GeneratedDir + "/facts.derived.json"
+	CuratedFactsPath = "data/facts.json"
+)
+
+// Files holds every content file, its entries in file order.
+type Files struct {
+	DerivedFacts []Item
+	Facts        []Judgement
+}
+
+// itemJSON is an item as its generated file holds it.
+type itemJSON struct {
+	ID     string            `json:"id"`
+	Text   country.Names     `json:"text"`
+	Source country.Source    `json:"source"`
+	Basis  map[string]string `json:"basis"`
+	Hash   string            `json:"hash"`
+}
+
+// Load reads the content files from a file system rooted at the repository.
+// An absent generated file reads as empty; the curated file must exist.
+func Load(fsys fs.FS) (Files, error) {
+	var f Files
+	var err error
+	if f.DerivedFacts, err = readItems(fsys, DerivedFactsPath); err != nil {
+		return Files{}, err
+	}
+	var curated struct {
+		Judgements []Judgement `json:"judgements"`
+	}
+	if err := readStrict(fsys, CuratedFactsPath, &curated); err != nil {
+		return Files{}, err
+	}
+	if curated.Judgements == nil {
+		return Files{}, fmt.Errorf("%s: no judgements array", CuratedFactsPath)
+	}
+	f.Facts = curated.Judgements
+	return f, nil
+}
+
+func readItems(fsys fs.FS, name string) ([]Item, error) {
+	var file struct {
+		Items []itemJSON `json:"items"`
+	}
+	if err := readStrict(fsys, name, &file); errors.Is(err, fs.ErrNotExist) {
+		return nil, nil
+	} else if err != nil {
+		return nil, err
+	}
+	items := make([]Item, len(file.Items))
+	for i, it := range file.Items {
+		items[i] = Item{ID: it.ID, Text: it.Text, Source: it.Source, Basis: it.Basis}
+		if h := items[i].Hash(); it.Hash != h {
+			return nil, fmt.Errorf("%s: %s: hash %q is not the item's hash %q", name, it.ID, it.Hash, h)
+		}
+	}
+	return items, nil
+}
+
+// readStrict decodes a JSON file into v and rejects unknown fields and trailing data.
+func readStrict(fsys fs.FS, name string, v any) error {
+	raw, err := fs.ReadFile(fsys, name)
+	if err != nil {
+		return err
+	}
+	dec := json.NewDecoder(bytes.NewReader(raw))
+	dec.DisallowUnknownFields()
+	if err := dec.Decode(v); err != nil {
+		return fmt.Errorf("%s: %w", name, err)
+	}
+	if dec.More() {
+		return fmt.Errorf("%s: data after the top-level value", name)
+	}
+	return nil
+}
+
+// MarshalItems renders a generated file: its items sorted by id, each with its hash.
+func MarshalItems(items []Item) ([]byte, error) {
+	sorted := slices.SortedFunc(slices.Values(items), func(a, b Item) int { return strings.Compare(a.ID, b.ID) })
+	file := struct {
+		Items []itemJSON `json:"items"`
+	}{Items: make([]itemJSON, len(sorted))}
+	for i, it := range sorted {
+		file.Items[i] = itemJSON{ID: it.ID, Text: it.Text, Source: it.Source, Basis: it.Basis, Hash: it.Hash()}
+	}
+	raw, err := json.MarshalIndent(file, "", "  ")
+	if err != nil {
+		return nil, err
+	}
+	return append(raw, '\n'), nil
+}
