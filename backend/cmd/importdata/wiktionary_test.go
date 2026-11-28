@@ -19,11 +19,11 @@ func TestExtractPhrases(t *testing.T) {
 	const (
 		hungarian = `<li>Hungarian: <span class="Latn" lang="hu"><a href="/wiki/szia">szia</a></span>, ` +
 			`<span class="Latn" lang="hu"><a href="/wiki/sziasztok">sziasztok</a></span></li>`
-		russian = `<li>Russian: <span class="Cyrl" lang="ru"><a href="/wiki/привет">приве́т</a></span>` +
+		russian = `<li>Russian: <span class="Cyrl" lang="ru"><a href="/wiki/привет" title="привет">приве́т</a></span>` +
 			`<span class="tpos">&#160;<a href="https://ru.wiktionary.org/wiki/привет">(ru)</a></span> (<span lang="ru-Latn" class="tr Latn">privét</span>), ` +
 			`<span class="Cyrl" lang="ru"><a href="/wiki/здорово">здоро́во</a></span> (<span lang="ru-Latn" class="tr Latn">zdoróvo</span>)</li>`
-		serboCroatian = `<li>Serbo-Croatian:<dl><dd>Cyrillic: <span class="Cyrl" lang="sh"><a href="/wiki/здраво">здра̏во</a></span></dd>` +
-			`<dd>Latin: <span class="Latn" lang="sh"><a href="/wiki/zdravo">zdrȁvo</a></span></dd></dl></li>`
+		serboCroatian = `<li>Serbo-Croatian:<dl><dd>Cyrillic: <span class="Cyrl" lang="sh"><a href="/wiki/здраво" title="здраво">здра̏во</a></span></dd>` +
+			`<dd>Latin: <span class="Latn" lang="sh"><a href="/wiki/zdravo" title="zdravo">zdrȁvo</a></span></dd></dl></li>`
 		// Fijian waits for checking, so it gives no term.
 		unchecked = `<li>Fijian: <span class="ttbc"><sup class="ttbc">(please verify)</sup> <span class="Latn" lang="fj">bula</span></span></li>`
 	)
@@ -38,14 +38,16 @@ func TestExtractPhrases(t *testing.T) {
 		warning string
 	}{
 		{"first translation", hungarian, nil, "hu", []country.Word{{Key: "hello", Word: "szia"}}, "", ""},
-		{"rendered transliteration", russian, nil, "ru", []country.Word{{Key: "hello", Word: "приве́т", Transliteration: "privét"}}, "", ""},
+		{"rendered transliteration", russian, nil, "ru", []country.Word{{Key: "hello", Word: "привет", Transliteration: "privét"}}, "", ""},
+		{"title of an inflected form", `<li>Serbo-Croatian:<dl><dd>Cyrillic: <span class="Cyrl" lang="sh"><a href="/wiki/захваљивати" title="захваљивати">захваљујем</a></span></dd></dl></li>`,
+			map[string]content.WiktionaryCode{"sr": {Code: "sh", Script: "Cyrl"}}, "sr", []country.Word{{Key: "hello", Word: "захваљујем"}}, "", ""},
 		{"missing transliteration", serboCroatian, map[string]content.WiktionaryCode{"sr": {Code: "sh", Script: "Cyrl"}}, "sr",
-			[]country.Word{{Key: "hello", Word: "здра̏во", Transliteration: "zdrȁvo"}}, "", ""},
+			[]country.Word{{Key: "hello", Word: "здраво", Transliteration: "zdravo"}}, "", ""},
 		{"unpaired transliteration", `<li>Serbo-Croatian:<dl><dd>Cyrillic: <span class="Cyrl" lang="sh">здра̏во</span>, <span class="Cyrl" lang="sh">ћа̑о</span></dd>` +
 			`<dd>Latin: <span class="Latn" lang="sh">zdrȁvo</span></dd></dl></li>`,
 			map[string]content.WiktionaryCode{"sr": {Code: "sh", Script: "Cyrl"}}, "sr", []country.Word{{Key: "hello", Word: "здра̏во"}}, "", ""},
 		{"mapped code", serboCroatian, map[string]content.WiktionaryCode{"hr": {Code: "sh", Script: "Latn"}}, "hr",
-			[]country.Word{{Key: "hello", Word: "zdrȁvo"}}, "", ""},
+			[]country.Word{{Key: "hello", Word: "zdravo"}}, "", ""},
 		{"transliteration in another row", `<li>Hungarian: <span class="Latn" lang="hu">szia</span></li><li>Klingon: <span lang="tlh-Latn" class="tr Latn">nuqneH</span></li>`, nil, "hu",
 			[]country.Word{{Key: "hello", Word: "szia"}}, "", ""},
 		{"slash pair", `<li>Chinese:<dl><dd>Mandarin: <span class="Hant" lang="cmn">謝謝</span><span class="Zsym mention">&#160;/ </span>` +

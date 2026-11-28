@@ -6,9 +6,11 @@ import (
 	"maps"
 	"slices"
 	"strings"
+	"unicode"
 
 	"golang.org/x/net/html"
 	"golang.org/x/net/html/atom"
+	"golang.org/x/text/unicode/norm"
 
 	"github.com/nicograef/what-the-flag/internal/content"
 	"github.com/nicograef/what-the-flag/internal/country"
@@ -115,7 +117,7 @@ func readTerms(table *html.Node, key string, tables phraseTables) {
 					tables[code] = map[string][]phraseTerm{}
 				}
 				script, _, _ := strings.Cut(attr(c, "class"), " ")
-				tables[code][key] = append(tables[code][key], phraseTerm{word: text(c), script: script, row: row})
+				tables[code][key] = append(tables[code][key], phraseTerm{word: termWord(c), script: script, row: row})
 				r := ref{code, len(tables[code][key]) - 1}
 				if variant {
 					last = append(last, r)
@@ -142,6 +144,36 @@ func attr(n *html.Node, name string) string {
 
 func hasClass(n *html.Node, class string) bool {
 	return slices.Contains(strings.Fields(attr(n, "class")), class)
+}
+
+// termWord returns a term's entry title where it differs from the rendered form only in combining marks, such as the
+// stress in приве́т or the vowel marks of Arabic; else the rendered form, such as an inflected захваљујем whose title
+// is the infinitive. The title is the everyday spelling; the marks are dictionary aids.
+func termWord(span *html.Node) string {
+	shown := text(span)
+	var links []*html.Node
+	for d := range span.Descendants() {
+		if d.DataAtom == atom.A {
+			links = append(links, d)
+		}
+	}
+	if len(links) != 1 {
+		return shown
+	}
+	if title := norm.NFC.String(attr(links[0], "title")); title != "" && withoutMarks(title) == withoutMarks(shown) {
+		return title
+	}
+	return shown
+}
+
+// withoutMarks decomposes s and drops its combining marks.
+func withoutMarks(s string) string {
+	return strings.Map(func(r rune) rune {
+		if unicode.Is(unicode.Mn, r) {
+			return -1
+		}
+		return r
+	}, norm.NFD.String(s))
 }
 
 // text returns a node's text content with its whitespace collapsed.

@@ -93,27 +93,27 @@
       "words": [
         {
           "key": "hello",
-          "word": "السَّلَامُ عَلَيْكُمْ",
+          "word": "السلام عليكم",
           "transliteration": "as-salāmu ʕalaykum"
         },
         {
           "key": "thanks",
-          "word": "شُكْرًا",
+          "word": "شكرا",
           "transliteration": "šukran"
         },
         {
           "key": "bye",
-          "word": "مَعَ السَّلَامَة",
+          "word": "مع السلامة",
           "transliteration": "maʕa s-salāma"
         },
         {
           "key": "yes",
-          "word": "نَعَم",
+          "word": "نعم",
           "transliteration": "naʕam"
         },
         {
           "key": "no",
-          "word": "لَا",
+          "word": "لا",
           "transliteration": "lā"
         }
       ],
@@ -128,7 +128,7 @@
         "thank-you": "95726075",
         "yes": "95824417"
       },
-      "hash": "bc5baae2b4fb"
+      "hash": "c7ab61e2219d"
     },
     {
       "id": "phrases.ay",
@@ -202,17 +202,17 @@
       "words": [
         {
           "key": "hello",
-          "word": "віта́ю",
+          "word": "вітаю",
           "transliteration": "vitáju"
         },
         {
           "key": "thanks",
-          "word": "дзя́куй",
+          "word": "дзякуй",
           "transliteration": "dzjákuj"
         },
         {
           "key": "bye",
-          "word": "да пабачэ́ння",
+          "word": "да пабачэння",
           "transliteration": "da pabačénnja"
         },
         {
@@ -237,7 +237,7 @@
         "thank-you": "95726075",
         "yes": "95824417"
       },
-      "hash": "f2d70f428120"
+      "hash": "d5753843f8a9"
     },
     {
       "id": "phrases.bg",
@@ -247,17 +247,17 @@
       "words": [
         {
           "key": "hello",
-          "word": "здра́сти",
+          "word": "здрасти",
           "transliteration": "zdrásti"
         },
         {
           "key": "thanks",
-          "word": "благодаря́",
+          "word": "благодаря",
           "transliteration": "blagodarjá"
         },
         {
           "key": "bye",
-          "word": "дови́ждане",
+          "word": "довиждане",
           "transliteration": "dovíždane"
         },
         {
@@ -282,7 +282,7 @@
         "thank-you": "95726075",
         "yes": "95824417"
       },
-      "hash": "0b88a06ffab7"
+      "hash": "0ae73f24c5e3"
     },
     {
       "id": "phrases.bm",
@@ -361,11 +361,11 @@
       "words": [
         {
           "key": "hello",
-          "word": "zdrȁvo"
+          "word": "zdravo"
         },
         {
           "key": "thanks",
-          "word": "hvála"
+          "word": "hvala"
         },
         {
           "key": "bye",
@@ -391,7 +391,7 @@
         "thank-you": "95726075",
         "yes": "95824417"
       },
-      "hash": "a715f30285b3"
+      "hash": "e683812b6ec5"
     },
     {
       "id": "phrases.ca",
@@ -736,17 +736,17 @@
       "words": [
         {
           "key": "hello",
-          "word": "سَلَام",
+          "word": "سلام",
           "transliteration": "salām"
         },
         {
           "key": "thanks",
-          "word": "مَمْنونَم",
+          "word": "ممنونم",
           "transliteration": "mamnunam"
         },
         {
           "key": "bye",
-          "word": "خُداحافِظ",
+          "word": "خداحافظ",
           "transliteration": "xodâhâfez"
         },
         {
@@ -771,7 +771,7 @@
         "thank-you": "95726075",
         "yes": "95824417"
       },
-      "hash": "44d22e7aa56f"
+      "hash": "38d18fc95a1c"
     },
     {
       "id": "phrases.ff",
@@ -1061,22 +1061,22 @@
       "words": [
         {
           "key": "hello",
-          "word": "שָׁלוֹם",
+          "word": "שלום",
           "transliteration": "shalóm"
         },
         {
           "key": "bye",
-          "word": "לְהִתְרָאוֹת",
+          "word": "להתראות",
           "transliteration": "l'hitra'ót"
         },
         {
           "key": "yes",
-          "word": "כֵּן",
+          "word": "כן",
           "transliteration": "ken"
         },
         {
           "key": "no",
-          "word": "לֹא",
+          "word": "לא",
           "transliteration": "lo"
         }
       ],
@@ -1091,7 +1091,7 @@
         "thank-you": "95726075",
         "yes": "95824417"
       },
-      "hash": "898fb5d98560"
+      "hash": "4d266f205e31"
     },
     {
       "id": "phrases.hi",
@@ -1146,11 +1146,11 @@
       "words": [
         {
           "key": "hello",
-          "word": "zdrȁvo"
+          "word": "zdravo"
         },
         {
           "key": "thanks",
-          "word": "hvála"
+          "word": "hvala"
         },
         {
           "key": "bye",
@@ -1176,7 +1176,7 @@
         "thank-you": "95726075",
         "yes": "95824417"
       },
-      "hash": "a715f30285b3"
+      "hash": "e683812b6ec5"
     },
     {
       "id": "phrases.ht",
@@ -1689,15 +1689,15 @@
       "words": [
         {
           "key": "hello",
-          "word": "salvē"
+          "word": "salve"
         },
         {
           "key": "thanks",
-          "word": "gratiās"
+          "word": "gratias"
         },
         {
           "key": "bye",
-          "word": "valē"
+          "word": "vale"
         },
         {
           "key": "yes",
@@ -1719,7 +1719,7 @@
         "thank-you": "95726075",
         "yes": "95824417"
       },
-      "hash": "471496d4854c"
+      "hash": "c1f61c08388e"
     },
     {
       "id": "phrases.lb",
@@ -2694,17 +2694,17 @@
       "words": [
         {
           "key": "hello",
-          "word": "приве́т",
+          "word": "привет",
           "transliteration": "privét"
         },
         {
           "key": "thanks",
-          "word": "спаси́бо",
+          "word": "спасибо",
           "transliteration": "spasíbo"
         },
         {
           "key": "bye",
-          "word": "проща́й",
+          "word": "прощай",
           "transliteration": "proščáj"
         },
         {
@@ -2729,7 +2729,7 @@
         "thank-you": "95726075",
         "yes": "95824417"
       },
-      "hash": "1c08d5dc2ee3"
+      "hash": "62431cbbe0d0"
     },
     {
       "id": "phrases.rw",
@@ -2892,23 +2892,23 @@
       "words": [
         {
           "key": "hello",
-          "word": "žívjo"
+          "word": "živjo"
         },
         {
           "key": "thanks",
-          "word": "hvála"
+          "word": "hvala"
         },
         {
           "key": "bye",
-          "word": "adíjo"
+          "word": "adijo"
         },
         {
           "key": "yes",
-          "word": "dà"
+          "word": "da"
         },
         {
           "key": "no",
-          "word": "nè"
+          "word": "ne"
         }
       ],
       "source": {
@@ -2922,7 +2922,7 @@
         "thank-you": "95726075",
         "yes": "95824417"
       },
-      "hash": "a458a7fc9266"
+      "hash": "f78f20d93e47"
     },
     {
       "id": "phrases.sm",
@@ -3068,13 +3068,13 @@
       "words": [
         {
           "key": "hello",
-          "word": "здра̏во",
-          "transliteration": "zdrȁvo"
+          "word": "здраво",
+          "transliteration": "zdravo"
         },
         {
           "key": "thanks",
-          "word": "хва́ла",
-          "transliteration": "hvála"
+          "word": "хвала",
+          "transliteration": "hvala"
         },
         {
           "key": "bye",
@@ -3103,7 +3103,7 @@
         "thank-you": "95726075",
         "yes": "95824417"
       },
-      "hash": "b58e3fb7cc06"
+      "hash": "3ef75bf11750"
     },
     {
       "id": "phrases.st",
@@ -3594,17 +3594,17 @@
       "words": [
         {
           "key": "hello",
-          "word": "приві́т",
+          "word": "привіт",
           "transliteration": "pryvít"
         },
         {
           "key": "thanks",
-          "word": "дя́кую",
+          "word": "дякую",
           "transliteration": "djákuju"
         },
         {
           "key": "bye",
-          "word": "до поба́чення",
+          "word": "до побачення",
           "transliteration": "do pobáčennja"
         },
         {
@@ -3629,7 +3629,7 @@
         "thank-you": "95726075",
         "yes": "95824417"
       },
-      "hash": "cc8ef7901d38"
+      "hash": "5322b1e6f87b"
     },
     {
       "id": "phrases.ur",
@@ -3639,17 +3639,17 @@
       "words": [
         {
           "key": "hello",
-          "word": "سَلام عَلَیکُم",
+          "word": "سلام علیکم",
           "transliteration": "salām 'alaikum"
         },
         {
           "key": "thanks",
-          "word": "شُکْرِیَہ",
+          "word": "شکریہ",
           "transliteration": "śukriya"
         },
         {
           "key": "bye",
-          "word": "خُدا حافِظ",
+          "word": "خدا حافظ",
           "transliteration": "xudā hāfiz"
         },
         {
@@ -3674,7 +3674,7 @@
         "thank-you": "95726075",
         "yes": "95824417"
       },
-      "hash": "53a71daf767a"
+      "hash": "9261ba12cdf0"
     },
     {
       "id": "phrases.uz",
