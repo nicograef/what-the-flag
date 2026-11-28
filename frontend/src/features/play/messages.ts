@@ -125,6 +125,9 @@ export const messages = defineMessages<{
   copied: string;
   close: string;
   shareText: (name: string, n: number, url: string) => string;
+  storyShare: string;
+  storySave: string;
+  storyAlt: (name: string, n: number) => string;
   errors: Record<
     "invalid_name" | "run_not_found" | "not_current_question",
     string
@@ -393,6 +396,9 @@ export const messages = defineMessages<{
     close: "Schließen",
     shareText: (name, n, url) =>
       `${name} schafft ${n} in Folge bei What The Flag. Und du?\n${url}`,
+    storyShare: "Als Story teilen",
+    storySave: "Story-Bild speichern",
+    storyAlt: (name, n) => `Story-Bild: ${name} mit ${n} in Folge`,
     errors: {
       invalid_name:
         "Erlaubt sind 1 bis 20 Zeichen mit mindestens einem Buchstaben oder einer Ziffer: Buchstaben, Ziffern, Leerzeichen, _, - und Punkt.",
@@ -666,6 +672,9 @@ export const messages = defineMessages<{
     close: "Close",
     shareText: (name, n, url) =>
       `${name} got ${n} in a row on What The Flag. Can you beat that?\n${url}`,
+    storyShare: "Share to your story",
+    storySave: "Save story image",
+    storyAlt: (name, n) => `Story image: ${name} with ${n} in a row`,
     errors: {
       invalid_name:
         "Use 1 to 20 characters with at least one letter or digit: letters, digits, spaces, _, - and full stops.",
