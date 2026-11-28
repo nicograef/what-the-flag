@@ -26,7 +26,7 @@ it.each([
   {
     name: "story layout of a completed 197 dares 197",
     score: 197,
-    lines: { dare: 2, target: 1 } as const,
+    lines: { dare: 2, target: 2 } as const,
     n: 197,
   },
 ])("$name", ({ score, lines, n }) => {

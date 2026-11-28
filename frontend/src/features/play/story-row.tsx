@@ -36,11 +36,14 @@ export function StoryRow({ run }: { run: StoryRun }): ReactNode {
         inARow: shareMessages[locale].inARow,
         target: shareMessages[locale].target,
       },
-    ).then((image) => {
-      if (!live || !image) return;
-      url = URL.createObjectURL(image.file);
-      setStory({ image, url });
-    });
+    )
+      // A paint that throws shows no row, as a missing capability does.
+      .catch(() => null)
+      .then((image) => {
+        if (!live || !image) return;
+        url = URL.createObjectURL(image.file);
+        setStory({ image, url });
+      });
     return () => {
       live = false;
       if (url) URL.revokeObjectURL(url);

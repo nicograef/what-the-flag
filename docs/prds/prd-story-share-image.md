@@ -195,7 +195,7 @@ The full link wins because a viewer can copy it from a screenshot with Live Text
 | `docs/redesign/screens.md` | Screen 08 lists the story row |
 | `docs/redesign/copy.md` | The three keys move from Follow-ups to Share |
 | `docs/UBIQUITOUS_LANGUAGE.md` | Story image moves from the follow-up table into the main table |
-| `docs/prds/prd-redesign.md` | Sharing names the story row beside the two actions; Out of Scope drops the story image |
+| `docs/prds/prd-redesign.md` | Sharing names the story row below the two actions; Out of Scope drops the story image |
 | `docs/prds/prd-rebuild.md` | Sharing names the story image |
 
 - Browser support for file shares is uneven; the save link covers every browser.
