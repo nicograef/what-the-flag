@@ -39,7 +39,7 @@ what-the-flag.de {
 			file_server
 		}
 
-		# Unhashed files from public/: the favicon, the flags and the Open Graph image.
+		# Unhashed files from public/: the favicon, the flags, the Open Graph image and the app icons.
 		@public path *.png *.svg
 		handle @public {
 			header {
