@@ -15,7 +15,7 @@ The project curates three files without an upstream source; NOTICE puts them und
 
 | File | Holds |
 | --- | --- |
-| `overrides.json` | Corrections to the sources, language families, blocked languages the `callingCodes` section, which excludes a country from calling-code questions and names the codes it uses, and the `borders` section, which removes mledoze errors and blocks borders a player could argue, each with its reason |
+| `overrides.json` | Corrections to the sources, language families, blocked languages, the `callingCodes` section, which excludes a country from calling-code questions and names the codes it uses, and the `borders` section, which removes mledoze errors and blocks borders a player could argue, each with its reason |
 | `currency-units.json` | Each pool currency's unit name without the country, in German and English, and its currency family |
 | `regional-languages.json` | Regional, minority, creole and indigenous languages, each with `spokenIn`, the pool countries where it is established and not official, `blockedIn`, those with a diaspora or a small community, and its https `source` |
 

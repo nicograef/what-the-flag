@@ -71,12 +71,12 @@ A run climbs one level every five questions; the server sends the level with eve
 - A currency prompt shows a unit name; a country pays with it when every currency it has carries that name. A country that holds such a currency beside another, or one of its family, is never an option.
 - A NOT currency question asks only about a country whose continent has three countries paying with that unit, such as Denmark for the Euro.
 - No two options of a language question share a language family, such as Hindi and Urdu.
-- Neighbours share a land border both states agree on; a border a player could argue either way is never asked.
+- Neighbours share an undisputed land border, that is a land border both states agree on; a border a player could argue either way is never asked.
 - A neighbour question needs one neighbour, a NOT neighbour question three. Its wrong options come first from the neighbours' neighbours, then the subregion, the continent and the rest of the pool, at every level.
 - A neighbour whose name shares a word with the target's, such as Sudan and South Sudan, is never an option.
 - A calling code is the ITU country code, such as +49; the NANP countries share +1.
 - A calling code names a country only when exactly one country holds it and no country uses it in practice. So +1, +7 and the codes the excluded countries use never prompt for a capital or a neighbour.
-- Calling-code questions ask only about fame tier 1 countries. VA, XK, PS and KZ have no calling code in the quiz: a player could argue theirs, so no calling-code question offers them or a code they use.
+- Calling-code questions ask only about fame tier 1 countries. VA, XK, PS and KZ have no calling code in the quiz: a player could argue theirs, so no calling-code question offers them, and a code they use never names a country.
 
 ## Runs
 
