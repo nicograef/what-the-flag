@@ -71,9 +71,9 @@ The lead asks for each one when its wave comes up.
 
 | Phase | Lane | Status | Note |
 | --- | --- | --- | --- |
-| simple-sharing 1 | ss1 | running | |
-| simple-sharing 2 | ss2 | waiting | ss1 lands |
-| memory-hooks 1 | mh1 | waiting | ss1 lands |
+| simple-sharing 1 | ss1 | landed | a6cd4bd; migration 000008 |
+| simple-sharing 2 | ss2 | running | |
+| memory-hooks 1 | mh1 | running | |
 | generated-content 1 | gc1 | waiting | wave 2 lands |
 | story-share-image 1 | story1 | waiting | gc1 lands |
 | generated-content 2 | gc2 | waiting | gc1 lands |
