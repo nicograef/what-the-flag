@@ -7,18 +7,19 @@ Terms are defined in [UBIQUITOUS_LANGUAGE.md](UBIQUITOUS_LANGUAGE.md).
 ## Questions
 
 A question asks about one target country and shows four options; exactly one is correct.
-It pairs a prompt attribute with an answer attribute. Each question type has a difficulty tier:
+It pairs a prompt attribute with an answer attribute. Each question type has a difficulty tier and a fame cap, the least famous fame tier it asks about at any level:
 
-| Tier | Question types (prompt → answer) |
-| --- | --- |
-| 1 | flag → name, name → flag, name → continent |
-| 2 | name → capital, capital → name, flag → continent |
-| 3 | name → currency, capital → continent |
-| 4 | flag → capital, capital → flag, name → official language |
-| 6 | flag → currency |
-| 7 | capital → currency |
-| 8 | flag → official language, capital → official language |
-| 9 | regional language → name |
+| Tier | Question types (prompt → answer) | Fame cap |
+| --- | --- | --- |
+| 1 | flag → name, name → flag, name → continent | 3 |
+| 2 | name → capital, capital → name, flag → continent | 3 |
+| 3 | name → currency, capital → continent | 3 |
+| 4 | flag → capital, capital → flag, name → official language | 3 |
+| 5 | name → calling code, calling code → name | 1 |
+| 6 | flag → currency | 3 |
+| 7 | capital → currency | 3 |
+| 8 | flag → official language, capital → official language | 3 |
+| 9 | regional language → name | 3 |
 
 A run climbs one level every five questions; the server sends the level with every question and the result.
 
@@ -30,13 +31,13 @@ A run climbs one level every five questions; the server sends the level with eve
 | 4 | 16–20 | 2–4 | 2 | the subregion |
 | 5 | 21–25 | 3–5 | 2 | the subregion |
 | 6 | 26–30 | 4–6 | 3 | the subregion |
-| 7 | 31–35 | 4–7 | 3 | the subregion |
+| 7 | 31–35 | 5–7 | 3 | the subregion |
 | 8 | 36–40 | 6–8 | 3 | the subregion |
 | 9 | 41–45 | 7–9 | 3 | the subregion |
 | 10 | 46+ | 7–10 | 3 | the subregion |
 
 - A level asks the tiers from two below its number up to its number, extended one tier down while that window holds fewer than four types.
-- The type is drawn at random from the window, then a target among the unused countries within the level's fame ceiling. When none fits, the ceiling goes, then the window.
+- The type is drawn at random from the window, then a target among the unused countries within the level's fame ceiling and the type's fame cap. When none fits, the ceiling goes, then the window; the fame cap always holds.
 - No question type comes twice in a row. No language or currency is the correct answer twice within eight consecutive questions. Both rules yield only when no other type or target fits.
 - Each country has a fame tier: the 50 most-viewed on German Wikipedia over 12 months are tier 1, ranks 51 to 120 tier 2, the rest tier 3. A curated list adjusts some.
 - No country is the target twice in one quiz.
@@ -58,6 +59,8 @@ A run climbs one level every five questions; the server sends the level with eve
 - A currency option shows the unit name without the country, such as Peso or Dollar.
 - No two options of a currency question share a currency family, such as Rupee and Rupiah.
 - No two options of a language question share a language family, such as Hindi and Urdu.
+- A calling code is the ITU country code, such as +49; the NANP countries share +1.
+- Calling-code questions ask only about fame tier 1 countries. VA, XK, PS and KZ have no calling code in the quiz: a player could argue theirs, so no calling-code question offers them or a code they use.
 
 ## Runs
 

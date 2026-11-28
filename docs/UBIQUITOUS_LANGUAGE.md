@@ -21,6 +21,7 @@
 | Difficulty tier | How hard a question type is, from tier 1 up; a level asks the tiers of its type window. | level |
 | Type window | The tiers a level asks: two below the level up to the level, extended one tier down until it holds four types. | tier range |
 | Fame ceiling | The least famous fame tier a level allows for targets and first-group wrong options. | fame gate |
+| Fame cap | The least famous fame tier a question type allows for its targets at any level. Code: `QuestionType.FameCap`. | fame limit |
 | Candidate group | One set of possible wrong options, such as the famous countries of the target's continent; groups are drawn in order. | proximity level |
 | Giveaway | A name-capital pair sharing a word, such as Guatemala and Guatemala-Stadt; name → capital and capital → name skip its country. | leak |
 | Fame tier | How well known a country is, from its German Wikipedia pageview rank in the quiz pool and adjusted by a curated list. | popularity |
@@ -29,6 +30,9 @@
 | Target | The country a question asks about. | solution |
 | Distractor | A wrong option. | decoy |
 | Lure share | The share of answers that picked a distractor among the answers to questions offering it, per question type and target; `make stats` lists it. | pick rate, trap rate |
+| Calling code | A country's ITU country code, such as +49; German copy says "Landesvorwahl". Code: `Country.CallingCode`, `AttrCallingCode`. | phone code, Vorwahl |
+| Blocked calling code | A code an excluded country uses in practice, such as +39 for Vatican City; it never refers to a country. Code: `Country.BlockedCallingCodes`. | alias code |
+| Value prompt | A prompt that shows an attribute value whose answer is a country, such as a regional language or a calling code; the question stores the shown code. Code: `QuestionType.PromptStored()`. | reverse question |
 | Question space | Every question the generator can produce from the catalogue: each type, target and prompt, one case each. | question pool |
 | True set | The options of a case that answer it correctly: the target, its values, or every country a prompted regional language is spoken in. | correct set |
 | Contested set | The options of a case a player could defend though they are not true, such as another continent of the target or a look-alike's value. | grey zone |
