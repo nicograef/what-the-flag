@@ -77,16 +77,11 @@ func targetCases(cat Catalogue, pool []country.Country, t QuestionType, target *
 	if t.Answer == AttrNeighbour && len(neighbours(pool, target)) < neighboursNeeded(t) {
 		return nil
 	}
-	if t.Not && t.Answer == AttrLanguage && (distinctFamilies(cat, target.Languages) < 3 || slices.Contains(languagesInOfficialUse, target.Code)) {
+	if t.Not && t.Answer == AttrLanguage && (distinctFamilies(cat, target.Languages) < 3 || target.OfficialUseOnly) {
 		return nil
 	}
 	return []Case{{Type: t, Target: target.Code}}
 }
-
-// languagesInOfficialUse holds the countries whose listed languages are only in official use, so a language NOT
-// question about them is arguable: Montenegro's constitution, Art. 13, makes Montenegrin its one official language
-// (https://www.constituteproject.org/constitution/Montenegro_2013).
-var languagesInOfficialUse = []string{"ME"}
 
 // distinctFamilies counts the language families among langs; a language without a family is its own.
 func distinctFamilies(cat Catalogue, langs []string) int {

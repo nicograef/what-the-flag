@@ -21,6 +21,7 @@ type Country struct {
 	Subregion           string   `json:"subregion"`         // mledoze's subregion within Region, such as Western Europe
 	OtherRegions        []string `json:"otherRegions"`      // regions the country is also counted in, never a wrong option for it
 	Languages           []string `json:"languages"`         // official at national level, or the de facto national language
+	OfficialUseOnly     bool     `json:"officialUseOnly"`   // Languages are only in official use beside an official language the catalogue cannot name, so no language NOT asks about it
 	RegionalLanguages   []string `json:"regionalLanguages"` // regional, minority, creole or indigenous languages established here and not official
 	BlockedLanguages    []string `json:"blockedLanguages"`  // languages with a lesser status or a community here, never asked about it nor a wrong option for it
 	Currencies          []string `json:"currencies"`

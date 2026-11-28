@@ -133,6 +133,13 @@ type overrides struct {
 	Currencies       map[string]listOverride     `json:"currencies"`
 	CallingCodes     map[string]callingCode      `json:"callingCodes"`
 	Borders          borderOverrides             `json:"borders"`
+	OfficialUseOnly  map[string]sourced          `json:"officialUseOnly"`
+}
+
+// sourced is a curated fact about one country: its reason and an https source.
+type sourced struct {
+	Reason string `json:"reason"`
+	Source string `json:"source"`
 }
 
 // borderOverrides corrects mledoze borders: Remove drops a pair mledoze lists in error; Blocked names pairs a

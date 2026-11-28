@@ -299,5 +299,8 @@
       {"pair": ["AF", "IN"], "reason": "India claims Gilgit-Baltistan, which borders Afghanistan", "source": "https://en.wikipedia.org/wiki/Gilgit-Baltistan"},
       {"pair": ["AL", "RS"], "reason": "They meet only if Kosovo is part of Serbia", "source": "https://en.wikipedia.org/wiki/Political_status_of_Kosovo"}
     ]
+  },
+  "officialUseOnly": {
+    "ME": {"reason": "Constitution Art. 13 makes Montenegrin the one official language; Serbian, Bosnian, Albanian and Croatian are only in official use", "source": "https://www.constituteproject.org/constitution/Montenegro_2013"}
   }
 }

@@ -85,6 +85,7 @@ func build(src sources) (country.Dataset, []string) {
 	regional, community := b.regionalLanguages(languages)
 	blocked := b.blockedLanguages(languages, regional, community)
 	fame := b.fameTiers()
+	officialUseOnly := b.officialUseOnly()
 	callingCodes, blockedCodes := b.callingCodes()
 	borders, blockedBorders := b.borders()
 
@@ -102,6 +103,7 @@ func build(src sources) (country.Dataset, []string) {
 			Subregion:           b.byCode[code].Subregion,
 			OtherRegions:        append([]string{}, otherRegions[code]...),
 			Languages:           languages[code],
+			OfficialUseOnly:     officialUseOnly[code],
 			RegionalLanguages:   append([]string{}, regional[code]...),
 			BlockedLanguages:    append([]string{}, blocked[code]...),
 			Currencies:          currencies[code],
@@ -474,6 +476,23 @@ func (b *builder) codeLists(section string, ov map[string]listOverride, source f
 		lists[code] = list
 	}
 	return lists
+}
+
+// officialUseOnly validates the countries whose listed languages are only in official use.
+func (b *builder) officialUseOnly() map[string]bool {
+	out := map[string]bool{}
+	ov := b.src.overrides.OfficialUseOnly
+	for _, code := range slices.Sorted(maps.Keys(ov)) {
+		name := "officialUseOnly " + code
+		requireReason(&b.p, name, ov[code].Reason)
+		requireSource(&b.p, name, ov[code].Source)
+		if !b.inPool(code) {
+			b.p.add("%s: not a pool code", name)
+			continue
+		}
+		out[code] = true
+	}
+	return out
 }
 
 // callingCodes returns each pool code's calling code from mledoze idd and, for a country the callingCodes

@@ -16,6 +16,7 @@
       "languages": [
         "ca"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -48,6 +49,7 @@
       "languages": [
         "ar"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [
         "ps"
@@ -83,6 +85,7 @@
         "fa-AF",
         "ps"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [
         "ug"
@@ -123,6 +126,7 @@
       "languages": [
         "en"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -152,6 +156,7 @@
       "languages": [
         "sq"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -190,6 +195,7 @@
       "languages": [
         "hy"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "ku"
       ],
@@ -226,6 +232,7 @@
       "languages": [
         "pt"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "hz",
         "kg",
@@ -267,6 +274,7 @@
       "languages": [
         "es"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "arn",
         "ay",
@@ -309,6 +317,7 @@
       "languages": [
         "de"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -347,6 +356,7 @@
       "languages": [
         "en"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -378,6 +388,7 @@
       "languages": [
         "az"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "av"
       ],
@@ -422,6 +433,7 @@
         "hr",
         "sr"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -455,6 +467,7 @@
       "languages": [
         "en"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -484,6 +497,7 @@
       "languages": [
         "bn"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -518,6 +532,7 @@
         "fr",
         "nl"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "li",
         "pcd",
@@ -558,6 +573,7 @@
         "ff",
         "mos"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "tmh"
       ],
@@ -598,6 +614,7 @@
       "languages": [
         "bg"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "gag"
       ],
@@ -635,6 +652,7 @@
       "languages": [
         "ar"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -668,6 +686,7 @@
         "fr",
         "rn"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [
         "sw"
@@ -703,6 +722,7 @@
       "languages": [
         "fr"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "ee",
         "ff",
@@ -742,6 +762,7 @@
       "languages": [
         "ms"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -777,6 +798,7 @@
         "gn",
         "qu"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -812,6 +834,7 @@
       "languages": [
         "pt"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "gn"
       ],
@@ -855,6 +878,7 @@
       "languages": [
         "en"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "ht"
       ],
@@ -887,6 +911,7 @@
       "languages": [
         "dz"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "ne"
       ],
@@ -922,6 +947,7 @@
       "languages": [
         "en"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "af",
         "hz",
@@ -965,6 +991,7 @@
         "be",
         "ru"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -1000,6 +1027,7 @@
       "languages": [
         "en"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "pdc"
       ],
@@ -1035,6 +1063,7 @@
         "en",
         "fr"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "cr",
         "gd",
@@ -1081,6 +1110,7 @@
       "languages": [
         "fr"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "bem",
         "kg",
@@ -1129,6 +1159,7 @@
         "fr",
         "sg"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "ln"
       ],
@@ -1169,6 +1200,7 @@
       "languages": [
         "fr"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "fan",
         "kg",
@@ -1211,6 +1243,7 @@
         "it",
         "rm"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "frp"
       ],
@@ -1248,6 +1281,7 @@
       "languages": [
         "fr"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "kpe"
       ],
@@ -1287,6 +1321,7 @@
       "languages": [
         "es"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "arn",
         "ay",
@@ -1325,6 +1360,7 @@
         "en",
         "fr"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "ewo",
         "fan",
@@ -1368,6 +1404,7 @@
       "languages": [
         "zh"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "bo",
         "bua",
@@ -1419,6 +1456,7 @@
       "languages": [
         "es"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "guc",
         "qu"
@@ -1457,6 +1495,7 @@
       "languages": [
         "es"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -1489,6 +1528,7 @@
       "languages": [
         "es"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "ht"
       ],
@@ -1522,6 +1562,7 @@
       "languages": [
         "pt"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "kea"
       ],
@@ -1556,6 +1597,7 @@
         "el",
         "tr"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -1587,6 +1629,7 @@
       "languages": [
         "cs"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "szl"
       ],
@@ -1623,6 +1666,7 @@
       "languages": [
         "de"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "frr",
         "hsb",
@@ -1670,6 +1714,7 @@
         "ar",
         "fr"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "aa",
         "so"
@@ -1708,6 +1753,7 @@
       "languages": [
         "da"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "frr",
         "kl",
@@ -1746,6 +1792,7 @@
       "languages": [
         "en"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -1775,6 +1822,7 @@
       "languages": [
         "es"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "ht"
       ],
@@ -1809,6 +1857,7 @@
         "ar",
         "zgh"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "kab",
         "rif",
@@ -1850,6 +1899,7 @@
         "es",
         "qu"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -1882,6 +1932,7 @@
       "languages": [
         "et"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "vro"
       ],
@@ -1918,6 +1969,7 @@
       "languages": [
         "ar"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -1955,6 +2007,7 @@
         "en",
         "ti"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "aa",
         "tig"
@@ -1993,6 +2046,7 @@
       "languages": [
         "es"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "ast",
         "ca",
@@ -2036,6 +2090,7 @@
       "languages": [
         "am"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "aa",
         "nus",
@@ -2079,6 +2134,7 @@
         "fi",
         "sv"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "krl",
         "se"
@@ -2117,6 +2173,7 @@
         "fj",
         "hif"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "gil"
       ],
@@ -2148,6 +2205,7 @@
       "languages": [
         "en"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -2181,6 +2239,7 @@
       "languages": [
         "fr"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "br",
         "ca",
@@ -2233,6 +2292,7 @@
       "languages": [
         "fr"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "fan",
         "kg"
@@ -2269,6 +2329,7 @@
       "languages": [
         "en"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "cy",
         "ga",
@@ -2316,6 +2377,7 @@
       "languages": [
         "en"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -2347,6 +2409,7 @@
       "languages": [
         "ka"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "av",
         "os"
@@ -2386,6 +2449,7 @@
       "languages": [
         "en"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "ee",
         "gaa",
@@ -2425,6 +2489,7 @@
       "languages": [
         "en"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "dyo",
         "ff",
@@ -2464,6 +2529,7 @@
       "languages": [
         "fr"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "ff",
         "kpe",
@@ -2508,6 +2574,7 @@
         "fr",
         "pt"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "fan",
         "ig"
@@ -2543,6 +2610,7 @@
       "languages": [
         "el"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -2577,6 +2645,7 @@
       "languages": [
         "es"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "quc"
       ],
@@ -2613,6 +2682,7 @@
       "languages": [
         "pt"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "dyo",
         "ff",
@@ -2649,6 +2719,7 @@
       "languages": [
         "en"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -2682,6 +2753,7 @@
       "languages": [
         "es"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -2715,6 +2787,7 @@
       "languages": [
         "hr"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -2751,6 +2824,7 @@
         "fr",
         "ht"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -2782,6 +2856,7 @@
       "languages": [
         "hu"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -2821,6 +2896,7 @@
       "languages": [
         "id"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "ban",
         "jv",
@@ -2862,6 +2938,7 @@
         "en",
         "ga"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "sco"
       ],
@@ -2895,6 +2972,7 @@
       "languages": [
         "he"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [
         "ar",
@@ -2935,6 +3013,7 @@
         "en",
         "hi"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "bn",
         "bo",
@@ -2986,6 +3065,7 @@
         "ar",
         "ckb"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "ku"
       ],
@@ -3024,6 +3104,7 @@
       "languages": [
         "fa"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "ku"
       ],
@@ -3068,6 +3149,7 @@
       "languages": [
         "is"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -3097,6 +3179,7 @@
       "languages": [
         "it"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "ca",
         "co",
@@ -3146,6 +3229,7 @@
       "languages": [
         "en"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -3175,6 +3259,7 @@
       "languages": [
         "ar"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -3211,6 +3296,7 @@
       "languages": [
         "ja"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -3243,6 +3329,7 @@
         "en",
         "sw"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "kde",
         "ki",
@@ -3289,6 +3376,7 @@
         "ky",
         "ru"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "ug"
       ],
@@ -3325,6 +3413,7 @@
       "languages": [
         "km"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "lo"
       ],
@@ -3362,6 +3451,7 @@
         "en",
         "gil"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -3393,6 +3483,7 @@
         "fr",
         "swb"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -3422,6 +3513,7 @@
       "languages": [
         "en"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -3451,6 +3543,7 @@
       "languages": [
         "ko"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -3484,6 +3577,7 @@
       "languages": [
         "ko"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -3515,6 +3609,7 @@
       "languages": [
         "ar"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -3550,6 +3645,7 @@
         "kk",
         "ru"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "ug"
       ],
@@ -3592,6 +3688,7 @@
       "languages": [
         "lo"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "hmn"
       ],
@@ -3629,6 +3726,7 @@
       "languages": [
         "ar"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [
         "ku"
@@ -3664,6 +3762,7 @@
       "languages": [
         "en"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -3693,6 +3792,7 @@
       "languages": [
         "de"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -3726,6 +3826,7 @@
         "si",
         "ta"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [
         "en"
@@ -3757,6 +3858,7 @@
       "languages": [
         "en"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "kpe",
         "men",
@@ -3797,6 +3899,7 @@
         "en",
         "st"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "xh"
       ],
@@ -3831,6 +3934,7 @@
       "languages": [
         "lt"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "sgs"
       ],
@@ -3869,6 +3973,7 @@
         "fr",
         "lb"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -3902,6 +4007,7 @@
       "languages": [
         "lv"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "ltg"
       ],
@@ -3938,6 +4044,7 @@
       "languages": [
         "ar"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [
         "tmh"
@@ -3977,6 +4084,7 @@
         "ar",
         "zgh"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "rif",
         "shi"
@@ -4014,6 +4122,7 @@
       "languages": [
         "fr"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "oc"
       ],
@@ -4049,6 +4158,7 @@
       "languages": [
         "ro"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "gag"
       ],
@@ -4086,6 +4196,7 @@
         "sq",
         "sr"
       ],
+      "officialUseOnly": true,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -4123,6 +4234,7 @@
         "fr",
         "mg"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -4153,6 +4265,7 @@
         "en",
         "mh"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -4183,6 +4296,7 @@
         "mk",
         "sq"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -4224,6 +4338,7 @@
         "snk",
         "tmh"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [
         "fr"
@@ -4263,6 +4378,7 @@
       "languages": [
         "my"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "hmn",
         "ne"
@@ -4301,6 +4417,7 @@
       "languages": [
         "mn"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "bua"
       ],
@@ -4337,6 +4454,7 @@
       "languages": [
         "ar"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "ff",
         "snk",
@@ -4378,6 +4496,7 @@
         "en",
         "mt"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -4409,6 +4528,7 @@
         "fr",
         "mfe"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [
         "ta",
@@ -4441,6 +4561,7 @@
       "languages": [
         "dv"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -4470,6 +4591,7 @@
       "languages": [
         "en"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "kde",
         "ny",
@@ -4508,6 +4630,7 @@
       "languages": [
         "es"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "zap"
       ],
@@ -4543,6 +4666,7 @@
       "languages": [
         "ms"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "jv",
         "ta"
@@ -4583,6 +4707,7 @@
       "languages": [
         "pt"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "kde",
         "ny",
@@ -4628,6 +4753,7 @@
       "languages": [
         "en"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "af",
         "hz",
@@ -4670,6 +4796,7 @@
       "languages": [
         "ha"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "ff",
         "tmh"
@@ -4712,6 +4839,7 @@
       "languages": [
         "en"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "ff",
         "fon",
@@ -4753,6 +4881,7 @@
       "languages": [
         "es"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -4789,6 +4918,7 @@
       "languages": [
         "nl"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "fy",
         "li",
@@ -4831,6 +4961,7 @@
         "nn",
         "se"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -4864,6 +4995,7 @@
       "languages": [
         "ne"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "bo",
         "mai"
@@ -4902,6 +5034,7 @@
         "en",
         "na"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -4932,6 +5065,7 @@
         "en",
         "mi"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -4961,6 +5095,7 @@
       "languages": [
         "ar"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -4994,6 +5129,7 @@
       "languages": [
         "es"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -5027,6 +5163,7 @@
       "languages": [
         "es"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "ay",
         "qu"
@@ -5067,6 +5204,7 @@
         "ho",
         "tpi"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -5099,6 +5237,7 @@
         "en",
         "fil"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "ceb"
       ],
@@ -5131,6 +5270,7 @@
         "en",
         "ur"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "ks",
         "pa",
@@ -5170,6 +5310,7 @@
       "languages": [
         "pl"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "csb",
         "szl"
@@ -5210,6 +5351,7 @@
       "languages": [
         "ar"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -5249,6 +5391,7 @@
       "languages": [
         "pt"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "mwl"
       ],
@@ -5285,6 +5428,7 @@
         "en",
         "pau"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -5315,6 +5459,7 @@
         "es",
         "gn"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -5348,6 +5493,7 @@
       "languages": [
         "ar"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -5379,6 +5525,7 @@
       "languages": [
         "ro"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -5416,6 +5563,7 @@
       "languages": [
         "sr"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -5458,6 +5606,7 @@
       "languages": [
         "ru"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "av",
         "ba",
@@ -5521,6 +5670,7 @@
         "rw",
         "sw"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -5555,6 +5705,7 @@
       "languages": [
         "ar"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -5594,6 +5745,7 @@
       "languages": [
         "en"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "gil",
         "pis"
@@ -5628,6 +5780,7 @@
         "en",
         "fr"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -5658,6 +5811,7 @@
         "ar",
         "en"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "din",
         "tig"
@@ -5700,6 +5854,7 @@
       "languages": [
         "sv"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "se"
       ],
@@ -5741,6 +5896,7 @@
         "ta",
         "zh"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [
         "bn",
@@ -5776,6 +5932,7 @@
       "languages": [
         "sl"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -5810,6 +5967,7 @@
       "languages": [
         "sk"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -5845,6 +6003,7 @@
       "languages": [
         "en"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "ff",
         "kri",
@@ -5884,6 +6043,7 @@
       "languages": [
         "it"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -5915,6 +6075,7 @@
       "languages": [
         "fr"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "dyo",
         "ff",
@@ -5958,6 +6119,7 @@
         "ar",
         "so"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "om"
       ],
@@ -5995,6 +6157,7 @@
       "languages": [
         "nl"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "jv",
         "srn"
@@ -6032,6 +6195,7 @@
       "languages": [
         "en"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "din",
         "nus"
@@ -6071,6 +6235,7 @@
       "languages": [
         "pt"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "fan"
       ],
@@ -6102,6 +6267,7 @@
       "languages": [
         "es"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -6137,6 +6303,7 @@
       "languages": [
         "ar"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "ku"
       ],
@@ -6175,6 +6342,7 @@
         "en",
         "ss"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "ts"
       ],
@@ -6211,6 +6379,7 @@
         "ar",
         "fr"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "ha",
         "sg"
@@ -6254,6 +6423,7 @@
       "languages": [
         "fr"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "ee",
         "fon",
@@ -6291,6 +6461,7 @@
       "languages": [
         "th"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "hmn",
         "km",
@@ -6329,6 +6500,7 @@
       "languages": [
         "tg"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "ug"
       ],
@@ -6366,6 +6538,7 @@
         "pt",
         "tet"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -6397,6 +6570,7 @@
       "languages": [
         "tk"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [
         "ku"
@@ -6436,6 +6610,7 @@
       "languages": [
         "ar"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -6469,6 +6644,7 @@
         "en",
         "to"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -6500,6 +6676,7 @@
       "languages": [
         "tr"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "gag",
         "ku",
@@ -6542,6 +6719,7 @@
       "languages": [
         "en"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -6572,6 +6750,7 @@
         "en",
         "tvl"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "gil"
       ],
@@ -6603,6 +6782,7 @@
       "languages": [
         "zh"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -6633,6 +6813,7 @@
         "en",
         "sw"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "bem",
         "kde",
@@ -6680,6 +6861,7 @@
       "languages": [
         "uk"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "gag"
       ],
@@ -6720,6 +6902,7 @@
         "en",
         "sw"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "kln",
         "lg",
@@ -6761,6 +6944,7 @@
       "languages": [
         "en"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "chr",
         "cr",
@@ -6805,6 +6989,7 @@
       "languages": [
         "es"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -6837,6 +7022,7 @@
       "languages": [
         "uz"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "ug"
       ],
@@ -6875,6 +7061,7 @@
         "it",
         "la"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -6908,6 +7095,7 @@
       "languages": [
         "en"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -6937,6 +7125,7 @@
       "languages": [
         "es"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "guc"
       ],
@@ -6973,6 +7162,7 @@
       "languages": [
         "vi"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "hmn",
         "km"
@@ -7011,6 +7201,7 @@
         "en",
         "fr"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "gil"
       ],
@@ -7043,6 +7234,7 @@
         "en",
         "sm"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -7073,6 +7265,7 @@
         "sq",
         "sr"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -7113,6 +7306,7 @@
       "languages": [
         "ar"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [],
       "blockedLanguages": [],
       "currencies": [
@@ -7155,6 +7349,7 @@
         "xh",
         "zu"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "naq",
         "nd"
@@ -7196,6 +7391,7 @@
       "languages": [
         "en"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "bem",
         "loz",
@@ -7247,6 +7443,7 @@
         "ve",
         "xh"
       ],
+      "officialUseOnly": false,
       "regionalLanguages": [
         "tum"
       ],
