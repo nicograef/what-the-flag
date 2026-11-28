@@ -18,8 +18,8 @@ It pairs a prompt attribute with an answer attribute. Each question type has a d
 | 4 | flag → capital, capital → flag, name → official language | 3 |
 | 5 | name → calling code, calling code → name | 1 |
 | 5 | continent → NOT name | 3 |
-| 6 | flag → currency, name → NOT neighbour | 3 |
-| 7 | capital → currency, capital → neighbour | 3 |
+| 6 | flag → currency, name → NOT neighbour, currency → name | 3 |
+| 7 | capital → currency, capital → neighbour, currency → NOT name | 3 |
 | 8 | flag → official language, capital → official language | 3 |
 | 8 | calling code → capital | 1 |
 | 9 | regional language → name | 3 |
@@ -67,6 +67,8 @@ A run climbs one level every five questions; the server sends the level with eve
 - A regional-language question shows a regional language of the target; a target without one gets another type. No wrong option holds the language in any status.
 - A currency option shows the unit name without the country, such as Peso or Dollar.
 - No two options of a currency question share a currency family, such as Rupee and Rupiah.
+- A currency prompt shows a unit name; a country pays with it when every currency it has carries that name. A country that holds such a currency beside another, or one of its family, is never an option.
+- A NOT currency question asks only about a country whose continent has three countries paying with that unit, such as Denmark for the Euro.
 - No two options of a language question share a language family, such as Hindi and Urdu.
 - Neighbours share a land border both states agree on; a border a player could argue either way is never asked.
 - A neighbour question needs one neighbour, a NOT neighbour question three. Its wrong options come first from the neighbours' neighbours, then the subregion, the continent and the rest of the pool, at every level.
