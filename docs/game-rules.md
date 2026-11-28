@@ -79,7 +79,7 @@ A run ends with one of three end reasons:
 | `timeout` | The clock runs out before an answer arrives |
 | `completed` | Every country of the pool was a target, so no question is left |
 
-After a `wrong` or `timeout` end, the result shows the missed question and its correct option. A finished run never changes.
+After a `wrong` or `timeout` end, the result shows one learning card: the correct option beside the pick, one sentence and the target's facts. A completed run has none. A finished run never changes.
 
 ## Quizzes
 

@@ -1,6 +1,19 @@
 import type { Item, QuestionType } from "@/features/play/api";
 import { StatusReply, type FakeApi, type Json } from "@/test/fake-api";
 
+type Label = { de: string; en: string };
+
+/** The target's facts a miss sends, without `chosenCountry`, which the fake derives from the pick. */
+interface FakeFact {
+  name: Label;
+  flag: string;
+  capital: Label;
+  region: Label;
+  languages: Label[];
+  currencies: Label[];
+  spokenIn?: Label[];
+}
+
 interface FakeQuestion {
   /** The level the server reports; by default the server's rule for the position. */
   level?: number;
@@ -8,6 +21,9 @@ interface FakeQuestion {
   prompt: Item;
   options: [Item, Item, Item, Item];
   correctOption: number;
+  fact: FakeFact;
+  /** The one pool country that holds each option, null where none or several do. */
+  countries: [Label | null, Label | null, Label | null, Label | null];
 }
 
 interface FakeRunOptions {
@@ -106,6 +122,12 @@ export function fakeRun(
       };
     }
     const missed = questions[run.score];
+    const chosen = run.ended.chosen;
+    // As the server: no pick, or a too-fast pick of the correct option, names no country.
+    const chosenCountry =
+      chosen === null || !missed || chosen === missed.correctOption
+        ? null
+        : missed.countries[chosen];
     return {
       ...base,
       status: "finished",
@@ -125,6 +147,9 @@ export function fakeRun(
                 correctOption: missed.correctOption,
                 chosenOption: run.ended.chosen,
               },
+        ...(run.ended.reason === "completed" || !missed
+          ? {}
+          : { fact: { ...missed.fact, chosenCountry } }),
         quizRank,
         globalRank,
         best: options.best ?? {
@@ -223,6 +248,13 @@ function flag(flagKey: string): Item {
   return { kind: "flag", flagKey };
 }
 
+function label(de: string, en: string): Label {
+  return { de, en };
+}
+
+const europe = label("Europa", "Europe");
+const euro = label("Euro", "Euro");
+
 /** Three questions at levels 1, 2, 2: a flag prompt, a text prompt, flag options. */
 export const sampleQuestions: FakeQuestion[] = [
   {
@@ -236,6 +268,20 @@ export const sampleQuestions: FakeQuestion[] = [
       text("Spanien", "Spain"),
     ],
     correctOption: 1,
+    fact: {
+      name: label("Deutschland", "Germany"),
+      flag: "0000000001",
+      capital: label("Berlin", "Berlin"),
+      region: europe,
+      languages: [label("Deutsch", "German")],
+      currencies: [euro],
+    },
+    countries: [
+      label("Frankreich", "France"),
+      label("Deutschland", "Germany"),
+      label("Italien", "Italy"),
+      label("Spanien", "Spain"),
+    ],
   },
   {
     level: 2,
@@ -248,6 +294,20 @@ export const sampleQuestions: FakeQuestion[] = [
       text("Seoul", "Seoul"),
     ],
     correctOption: 0,
+    fact: {
+      name: label("Japan", "Japan"),
+      flag: "0000000006",
+      capital: label("Tokio", "Tokyo"),
+      region: label("Asien", "Asia"),
+      languages: [label("Japanisch", "Japanese")],
+      currencies: [label("Yen", "Yen")],
+    },
+    countries: [
+      label("Japan", "Japan"),
+      null,
+      null,
+      label("Südkorea", "South Korea"),
+    ],
   },
   {
     level: 2,
@@ -260,6 +320,20 @@ export const sampleQuestions: FakeQuestion[] = [
       flag("0000000005"),
     ],
     correctOption: 2,
+    fact: {
+      name: label("Frankreich", "France"),
+      flag: "0000000004",
+      capital: label("Paris", "Paris"),
+      region: europe,
+      languages: [label("Französisch", "French")],
+      currencies: [euro],
+    },
+    countries: [
+      label("Belgien", "Belgium"),
+      label("Italien", "Italy"),
+      label("Frankreich", "France"),
+      label("Irland", "Ireland"),
+    ],
   },
 ];
 

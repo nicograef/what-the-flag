@@ -1,4 +1,10 @@
-import { act, fireEvent, screen, waitFor } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   fakeRun,
@@ -203,7 +209,7 @@ it("keeps the pick and retries after a network error", async () => {
   expect(screen.queryByRole("alert")).not.toBeInTheDocument();
 });
 
-it("shows the result head, run strip and missed question after a wrong answer", async () => {
+it("shows the result head and run strip after a wrong answer", async () => {
   const { user } = await startPlaying({ globalRank: 12 });
 
   await answer(user, "Frankreich");
@@ -224,29 +230,81 @@ it("shows the result head, run strip and missed question after a wrong answer", 
   expect(
     screen.getByRole("img", { name: "Dein Lauf: 0 richtig, dann ein Fehler" }),
   ).toBeInTheDocument();
-  expect(screen.getByText("Deutschland").parentElement).toHaveTextContent(
-    "Deutschland, richtige Antwort",
-  );
-  expect(screen.getByText("Frankreich").parentElement).toHaveTextContent(
-    "Frankreich, deine Antwort",
-  );
   expect(
     screen.queryByRole("button", { name: /Wer schafft mehr/ }),
   ).not.toBeInTheDocument();
 });
 
-it("names a correct pick within the minimum answer time as too fast", async () => {
+/** The learning card section, found by its title. */
+async function learningCard(): Promise<HTMLElement> {
+  return screen.findByRole("region", { name: "Merk dir das" }, slow);
+}
+
+it("shows the learning card with the correct option, the pick and the sentence", async () => {
+  const { user } = await startPlaying();
+
+  await answer(user, "Frankreich");
+
+  const card = await learningCard();
+  expect(card).toHaveTextContent(
+    "RichtigDeutschlandDeine WahlFrankreichDiese Flagge gehört zu: Deutschland.",
+  );
+  expect([...card.querySelectorAll("dt")].map((d) => d.textContent)).toEqual([
+    "Hauptstadt",
+    "Kontinent",
+    "Amtssprache",
+    "Währung",
+  ]);
+  expect([...card.querySelectorAll("dd")].map((d) => d.textContent)).toEqual([
+    "Berlin",
+    "Europa",
+    "Deutsch",
+    "Euro",
+  ]);
+  expect(screen.getAllByRole("region", { name: "Merk dir das" })).toHaveLength(
+    1,
+  );
+});
+
+it("shows only the correct option after a too-fast pick", async () => {
   const { user } = await startPlaying({ tooFast: true });
 
   await answer(user, "Deutschland");
 
+  const card = await learningCard();
+  expect(within(card).queryByText("Deine Wahl")).not.toBeInTheDocument();
+  expect(card).toHaveTextContent(
+    "RichtigDeutschlandUnter 0,3 Sekunden zählt eine Antwort als falsch. Diese Flagge gehört zu: Deutschland.",
+  );
+});
+
+it("shows no learning card on a completed run", async () => {
+  const { user } = await startPlaying();
+
+  await answer(user, "Deutschland");
+  await screen.findByRole(
+    "heading",
+    { name: "Was ist die Hauptstadt dieses Landes?" },
+    slow,
+  );
+  await answer(user, "Tokio");
+  await screen.findByRole(
+    "heading",
+    { name: "Welche Flagge hat das Land mit dieser Hauptstadt?" },
+    slow,
+  );
+  await answer(user, "Flagge 3");
+
   expect(
-    await screen.findByText(
-      "Die letzte Antwort kam in weniger als 300 ms und zählt deshalb als falsch.",
-      {},
+    await screen.findByRole(
+      "heading",
+      { name: "Du hast die Welt durchgespielt" },
       slow,
     ),
   ).toBeInTheDocument();
+  expect(
+    screen.queryByRole("region", { name: "Merk dir das" }),
+  ).not.toBeInTheDocument();
 });
 
 it("answers nothing when the time runs out", async () => {

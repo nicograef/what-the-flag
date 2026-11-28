@@ -1,18 +1,17 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Check, Crown, Globe, RotateCcw, Share2, X } from "lucide-react";
+import { Crown, Globe, RotateCcw, Share2 } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router";
 import { cn } from "cn";
 import { Button } from "@/components/ui/button";
 import { useMedia } from "@/components/ui/hold-button";
 import {
-  isTooFast,
   meKey,
   startRun,
   type RunResultData,
   type RunState,
 } from "@/features/play/api";
-import { ItemView } from "@/features/play/item-view";
+import { LearningCard } from "@/features/play/learning-card";
 import { messages, playError } from "@/features/play/messages";
 import {
   selectHead,
@@ -30,85 +29,8 @@ import { useMessages } from "@/lib/i18n/messages";
 /** How long after the result renders its buttons ignore activation. */
 const resultGuardMs = 1000;
 
-type Missed = NonNullable<RunResultData["last"]>;
-
 /** The quiz's creator with the name the challenge rows show. */
 export type Creator = ResultCreator & { name: string };
-
-function MissedQuestion({
-  last,
-  tooFast,
-}: {
-  last: Missed;
-  tooFast: boolean;
-}): ReactNode {
-  const t = useMessages(messages);
-  const titleId = useId();
-  const rows = [
-    { option: last.correctOption, correct: true },
-    ...(last.chosenOption !== null && last.chosenOption !== last.correctOption
-      ? [{ option: last.chosenOption, correct: false }]
-      : []),
-  ];
-
-  return (
-    <section
-      aria-labelledby={titleId}
-      className="flex flex-col gap-3 rounded-card bg-surface p-4 shadow-[inset_0_0_0_2px_var(--color-accent)]"
-    >
-      <h2 id={titleId} className="text-[15px] font-extrabold text-accent">
-        {t.missed}
-      </h2>
-      <div className="flex items-center gap-3">
-        <div className="shrink-0 text-lg font-bold">
-          <ItemView
-            item={last.prompt}
-            alt={t.flag}
-            width={64}
-            height={48}
-            className="h-12 w-16 rounded-md object-cover ring-1 ring-black/40"
-          />
-        </div>
-        <p className="text-base text-foreground-soft">
-          {t.questions[last.type]}
-        </p>
-      </div>
-      <ul className="flex gap-2">
-        {rows.map(({ option, correct }) => {
-          const Icon = correct ? Check : X;
-          return (
-            <li
-              key={option}
-              className={cn(
-                "flex min-h-11 flex-1 items-center gap-1.5 rounded-chip px-3 text-lg font-extrabold",
-                correct
-                  ? "bg-success text-success-ink"
-                  : "bg-danger text-danger-ink",
-              )}
-            >
-              <Icon
-                aria-hidden="true"
-                className="size-[18px] shrink-0"
-                strokeWidth={3.2}
-              />
-              <ItemView
-                item={last.options[option]}
-                alt={t.flagOption(option + 1)}
-                width={40}
-                height={30}
-                className="h-8 w-auto rounded-sm"
-              />
-              <span className="sr-only">
-                , {correct ? t.correctAnswer : t.yourAnswer}
-              </span>
-            </li>
-          );
-        })}
-      </ul>
-      {tooFast && <p className="text-base">{t.tooFastEnd}</p>}
-    </section>
-  );
-}
 
 /** One gold square per country of a completed run. */
 function CompletedSquares({ score }: { score: number }): ReactNode {
@@ -274,10 +196,6 @@ export function RunResult({
   const { best, score } = result;
   const layout = selectHead(result, creator);
   const record = layout.head === "headFirst" || layout.head === "headRecord";
-  const tooFast =
-    result.endReason === "wrong" &&
-    result.last !== null &&
-    isTooFast(result.last);
   const again = useMutation({
     mutationFn: () => startRun(api, { name: run.name }),
     onSuccess: async ({ runId }) => {
@@ -460,11 +378,14 @@ export function RunResult({
             return <RunStrip key={section} cells={cells} label={stripLabel} />;
           case "learningCard":
             return (
-              result.last && (
-                <MissedQuestion
+              result.last &&
+              result.fact &&
+              result.endReason !== "completed" && (
+                <LearningCard
                   key={section}
-                  last={result.last}
-                  tooFast={tooFast}
+                  missed={result.last}
+                  fact={result.fact}
+                  end={result.endReason}
                 />
               )
             );

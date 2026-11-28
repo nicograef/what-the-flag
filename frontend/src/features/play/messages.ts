@@ -4,6 +4,16 @@ import { errorMessage } from "@/lib/i18n/error-messages";
 import { genitive, type Locale } from "@/lib/i18n/locale";
 import { defineMessages } from "@/lib/i18n/messages";
 
+/** The values a learning sentence fills in; see copy.md, Learning sentences. */
+export interface SentenceVars {
+  target: string;
+  chosen: string;
+  correct: string;
+  pick: string;
+  prompt: string;
+  spokenIn: string;
+}
+
 export const messages = defineMessages<{
   headline: string;
   rule1: string;
@@ -74,8 +84,23 @@ export const messages = defineMessages<{
   sending: string;
   correctAnswer: string;
   yourAnswer: string;
-  tooFastEnd: string;
-  missed: string;
+  learnTitle: string;
+  learnCorrect: string;
+  learnPick: string;
+  factCapital: string;
+  factRegion: string;
+  factLanguages: (n: number) => string;
+  factCurrencies: (n: number) => string;
+  learnTimeout: string;
+  learnTooFast: string;
+  /** One learning sentence per type id; `pick` is null where the pick is a country. */
+  sentences: Record<
+    QuestionType,
+    {
+      pick: ((v: SentenceVars) => string) | null;
+      target: (v: SentenceVars) => string;
+    }
+  >;
   headCompleted: string;
   headFirst: string;
   headRecord: string;
@@ -211,9 +236,84 @@ export const messages = defineMessages<{
     sending: "wird gesendet",
     correctAnswer: "richtige Antwort",
     yourAnswer: "deine Antwort",
-    tooFastEnd:
-      "Die letzte Antwort kam in weniger als 300 ms und zählt deshalb als falsch.",
-    missed: "Diese Frage hat dich erwischt:",
+    learnTitle: "Merk dir das",
+    learnCorrect: "Richtig",
+    learnPick: "Deine Wahl",
+    factCapital: "Hauptstadt",
+    factRegion: "Kontinent",
+    factLanguages: (n) => (n === 1 ? "Amtssprache" : "Amtssprachen"),
+    factCurrencies: (n) => (n === 1 ? "Währung" : "Währungen"),
+    learnTimeout: "Zeit abgelaufen.",
+    learnTooFast: "Unter 0,3 Sekunden zählt eine Antwort als falsch.",
+    sentences: {
+      flag_name: {
+        pick: null,
+        target: (v) => `Diese Flagge gehört zu: ${v.target}.`,
+      },
+      name_flag: {
+        pick: (v) => `Deine Flagge gehört zu: ${v.chosen}.`,
+        target: (v) => `Die richtige Flagge gehört zu: ${v.target}.`,
+      },
+      name_region: {
+        pick: null,
+        target: (v) => `${v.target} – Kontinent: ${v.correct}.`,
+      },
+      name_capital: {
+        pick: (v) => `${v.chosen} – Hauptstadt: ${v.pick}.`,
+        target: (v) => `${v.target} – Hauptstadt: ${v.correct}.`,
+      },
+      capital_name: {
+        pick: null,
+        target: (v) => `${v.target} – Hauptstadt: ${v.prompt}.`,
+      },
+      flag_region: {
+        pick: null,
+        target: (v) => `${v.target} – Kontinent: ${v.correct}.`,
+      },
+      name_currency: {
+        pick: (v) => `${v.chosen} – Währung: ${v.pick}.`,
+        target: (v) => `${v.target} – Währung: ${v.correct}.`,
+      },
+      flag_capital: {
+        pick: (v) => `${v.chosen} – Hauptstadt: ${v.pick}.`,
+        target: (v) => `${v.target} – Hauptstadt: ${v.correct}.`,
+      },
+      capital_flag: {
+        pick: (v) => `Deine Flagge gehört zu: ${v.chosen}.`,
+        target: (v) => `${v.target} – Hauptstadt: ${v.prompt}.`,
+      },
+      name_language: {
+        pick: (v) => `${v.chosen} – Amtssprache: ${v.pick}.`,
+        target: (v) => `${v.target} – Amtssprache: ${v.correct}.`,
+      },
+      capital_region: {
+        pick: null,
+        target: (v) =>
+          `${v.target} – Hauptstadt: ${v.prompt}, Kontinent: ${v.correct}.`,
+      },
+      flag_currency: {
+        pick: (v) => `${v.chosen} – Währung: ${v.pick}.`,
+        target: (v) => `${v.target} – Währung: ${v.correct}.`,
+      },
+      flag_language: {
+        pick: (v) => `${v.chosen} – Amtssprache: ${v.pick}.`,
+        target: (v) => `${v.target} – Amtssprache: ${v.correct}.`,
+      },
+      capital_currency: {
+        pick: (v) => `${v.chosen} – Währung: ${v.pick}.`,
+        target: (v) =>
+          `${v.target} – Hauptstadt: ${v.prompt}, Währung: ${v.correct}.`,
+      },
+      capital_language: {
+        pick: (v) => `${v.chosen} – Amtssprache: ${v.pick}.`,
+        target: (v) =>
+          `${v.target} – Hauptstadt: ${v.prompt}, Amtssprache: ${v.correct}.`,
+      },
+      regional_language_name: {
+        pick: null,
+        target: (v) => `${v.prompt} – gesprochen in: ${v.spokenIn}.`,
+      },
+    },
     headCompleted: "Du hast die Welt durchgespielt",
     headFirst: "Dein erster Rekord!",
     headRecord: "Neuer Rekord!",
@@ -355,8 +455,85 @@ export const messages = defineMessages<{
     sending: "sending",
     correctAnswer: "correct answer",
     yourAnswer: "your answer",
-    tooFastEnd: "The last answer came within 300 ms, so it counts as wrong.",
-    missed: "This question got you:",
+    learnTitle: "Remember this",
+    learnCorrect: "Correct",
+    learnPick: "Your pick",
+    factCapital: "Capital",
+    factRegion: "Continent",
+    factLanguages: (n) =>
+      n === 1 ? "Official language" : "Official languages",
+    factCurrencies: (n) => (n === 1 ? "Currency" : "Currencies"),
+    learnTimeout: "Time ran out.",
+    learnTooFast: "An answer under 0.3 seconds counts as wrong.",
+    sentences: {
+      flag_name: {
+        pick: null,
+        target: (v) => `This flag belongs to: ${v.target}.`,
+      },
+      name_flag: {
+        pick: (v) => `Your flag belongs to: ${v.chosen}.`,
+        target: (v) => `The correct flag belongs to: ${v.target}.`,
+      },
+      name_region: {
+        pick: null,
+        target: (v) => `${v.target} – continent: ${v.correct}.`,
+      },
+      name_capital: {
+        pick: (v) => `${v.chosen} – capital: ${v.pick}.`,
+        target: (v) => `${v.target} – capital: ${v.correct}.`,
+      },
+      capital_name: {
+        pick: null,
+        target: (v) => `${v.target} – capital: ${v.prompt}.`,
+      },
+      flag_region: {
+        pick: null,
+        target: (v) => `${v.target} – continent: ${v.correct}.`,
+      },
+      name_currency: {
+        pick: (v) => `${v.chosen} – currency: ${v.pick}.`,
+        target: (v) => `${v.target} – currency: ${v.correct}.`,
+      },
+      flag_capital: {
+        pick: (v) => `${v.chosen} – capital: ${v.pick}.`,
+        target: (v) => `${v.target} – capital: ${v.correct}.`,
+      },
+      capital_flag: {
+        pick: (v) => `Your flag belongs to: ${v.chosen}.`,
+        target: (v) => `${v.target} – capital: ${v.prompt}.`,
+      },
+      name_language: {
+        pick: (v) => `${v.chosen} – official language: ${v.pick}.`,
+        target: (v) => `${v.target} – official language: ${v.correct}.`,
+      },
+      capital_region: {
+        pick: null,
+        target: (v) =>
+          `${v.target} – capital: ${v.prompt}, continent: ${v.correct}.`,
+      },
+      flag_currency: {
+        pick: (v) => `${v.chosen} – currency: ${v.pick}.`,
+        target: (v) => `${v.target} – currency: ${v.correct}.`,
+      },
+      flag_language: {
+        pick: (v) => `${v.chosen} – official language: ${v.pick}.`,
+        target: (v) => `${v.target} – official language: ${v.correct}.`,
+      },
+      capital_currency: {
+        pick: (v) => `${v.chosen} – currency: ${v.pick}.`,
+        target: (v) =>
+          `${v.target} – capital: ${v.prompt}, currency: ${v.correct}.`,
+      },
+      capital_language: {
+        pick: (v) => `${v.chosen} – official language: ${v.pick}.`,
+        target: (v) =>
+          `${v.target} – capital: ${v.prompt}, official language: ${v.correct}.`,
+      },
+      regional_language_name: {
+        pick: null,
+        target: (v) => `${v.prompt} – spoken in: ${v.spokenIn}.`,
+      },
+    },
     headCompleted: "You've played the whole world",
     headFirst: "Your first record!",
     headRecord: "New record!",
