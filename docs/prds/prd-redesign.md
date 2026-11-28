@@ -2,7 +2,7 @@
 
 > Design handoff: [docs/redesign/](../redesign/README.md). Screens and numbered specs: [screens.md](../redesign/screens.md).
 > Follow-ups split out as separately shippable PRDs: [daily quiz](prd-daily-quiz.md), [challenge link preview](prd-challenge-preview.md), [did you know](prd-did-you-know.md).
-> Data and rules come from [plan-anonymous-player.md](../plans/plan-anonymous-player.md) and [plan-quiz-domain-now.md](../plans/plan-quiz-domain-now.md). This PRD owns presentation: screens, hold, tokens, copy and motion.
+> Data and rules come from the server's API, pinned by the contract goldens in `backend/internal/contract/testdata/`. This PRD owns presentation: screens, hold, tokens, copy and motion.
 
 ## Problem Statement
 

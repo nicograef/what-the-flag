@@ -1,7 +1,7 @@
 # PRD: Daily quiz
 
 > Part of the redesign; see [prd-redesign.md](prd-redesign.md). Screens: home (02) and leaderboard (13) in [docs/redesign/screens.md](../redesign/screens.md).
-> It builds on the player key of [plan-anonymous-player.md](../plans/plan-anonymous-player.md).
+> It builds on the player key (decision D14).
 
 ## Problem Statement
 

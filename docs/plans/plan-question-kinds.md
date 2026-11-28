@@ -2,7 +2,7 @@
 
 > Source PRD: docs/prds/prd-question-engine.md (E10–E15) and docs/prds/prd-quiz-knowledge.md (K10, K11)
 >
-> Runs after docs/plans/plan-anonymous-player.md, docs/plans/plan-quiz-domain-now.md and docs/plans/plan-redesign.md have landed. Every phase relies on what they build:
+> Builds on the player identity, the quiz-domain phases and the redesign, all landed. Every phase relies on:
 > - migration `000006`, so this plan's migration is `000007`;
 > - `Cases()`, `Draw()` and `candidates()` with true, contested and false sets;
 > - `TestQuestionSpace`, its checker table of rule-breaking questions, `TestImporterRejects` and `make data-review`;

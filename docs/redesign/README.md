@@ -51,7 +51,7 @@ It needs Playwright with Chromium, and network access to Google Fonts for Baloo 
 
 ## Implementing it
 
-[plan-redesign.md](../plans/plan-redesign.md) implements the PRD. It runs as the `redesign` lane of [programme.md](../plans/programme.md).
+The redesign shipped in v0.5.0. `tools/capture-app.cjs` captures the app at 390×844 to compare it with the screens.
 
 Rules from `AGENTS.md` that the redesign touches most:
 

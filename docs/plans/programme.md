@@ -1,9 +1,7 @@
 # Programme: player identity, quiz domain and redesign
 
 Plans:
-- [plan-anonymous-player.md](plan-anonymous-player.md) (slug `anonymous-player`);
-- [plan-quiz-domain-now.md](plan-quiz-domain-now.md) (slug `quiz-domain-now`);
-- [plan-redesign.md](plan-redesign.md) (slug `redesign`);
+- `anonymous-player`, `quiz-domain-now` and `redesign`: landed, plan files removed;
 - [plan-question-kinds.md](plan-question-kinds.md) (slug `question-kinds`).
 
 Lead: the orchestrating session. Lanes live under `../what-the-flag-wt/w<wave>/<lane>` on branch `lane/<lane>`.
