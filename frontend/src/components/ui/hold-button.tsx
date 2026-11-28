@@ -9,6 +9,7 @@ import {
   type PointerEvent,
   type ReactNode,
 } from "react";
+import { Pointer } from "lucide-react";
 import { cn } from "cn";
 import { buttonClass } from "@/components/ui/button";
 
@@ -258,7 +259,10 @@ export function HoldButton({
       {...props}
     >
       {holding && <HoldFill className="bg-accent-edge/60" />}
-      <span className="relative">{coarse ? holdLabel : label}</span>
+      <span className="relative inline-flex items-center gap-2.5">
+        {coarse && <Pointer aria-hidden="true" className="fill-current" />}
+        {coarse ? holdLabel : label}
+      </span>
     </button>
   );
 }
