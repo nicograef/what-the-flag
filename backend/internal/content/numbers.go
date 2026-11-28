@@ -52,7 +52,7 @@ var numberRes = map[string]*regexp.Regexp{
 }
 
 // NumbersIn returns the numbers a text in lang shows. A whole number's unit is its last non-zero place,
-// so "810.000" is shown to the ten thousand.
+// but at least its second digit: "810.000" is shown to the ten thousand, "1.000" to the hundred, "20" to the one.
 func NumbersIn(lang, text string) []Number {
 	group, decimal := separators(lang)
 	var nums []Number
@@ -64,7 +64,9 @@ func NumbersIn(lang, text string) []Number {
 		}
 		unit := math.Pow(10, -float64(len(frac)))
 		if frac == "" && strings.Trim(whole, "0") != "" {
-			unit = math.Pow(10, float64(len(whole)-len(strings.TrimRight(whole, "0"))))
+			// Trailing zeros round, but never below two significant digits: "20" is shown to the one.
+			zeros := min(len(whole)-len(strings.TrimRight(whole, "0")), max(0, len(whole)-2))
+			unit = math.Pow(10, float64(zeros))
 		}
 		nums = append(nums, Number{Value: v, Unit: unit, Text: m[1]})
 	}
