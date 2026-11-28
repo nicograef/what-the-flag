@@ -38,12 +38,14 @@ type options struct {
 	ids   string
 }
 
-// stages holds a pipeline's output: the dataset, every owned file, the derived files among them, and the judged content.
+// stages holds a pipeline's output: the dataset, every owned file, the derived files among them, the derive
+// stage's warn lines and the judged content.
 type stages struct {
-	ds      country.Dataset
-	all     map[string][]byte
-	derived map[string][]byte
-	res     content.Resolution
+	ds       country.Dataset
+	all      map[string][]byte
+	derived  map[string][]byte
+	warnings []string
+	res      content.Resolution
 }
 
 // pipeline runs build and validate, then derive and judge. The error is a build or derive failure;
@@ -53,7 +55,7 @@ func pipeline(src sources) (stages, error) {
 	if len(problems) > 0 {
 		return stages{}, errors.New(strings.Join(problems, "\n"))
 	}
-	derived, res, err := contentStage(ds, src)
+	derived, warnings, res, err := contentStage(ds, src)
 	if err != nil {
 		return stages{}, err
 	}
@@ -63,7 +65,7 @@ func pipeline(src sources) (stages, error) {
 		return stages{}, err
 	}
 	maps.Copy(all, derived)
-	return stages{ds: ds, all: all, derived: derived, res: res}, nil
+	return stages{ds: ds, all: all, derived: derived, warnings: warnings, res: res}, nil
 }
 
 // run writes nothing on a build or derive failure, only the derived files on a gate failure, and nothing with check.
@@ -121,7 +123,7 @@ func run(rootDir string, o options, stdout, stderr io.Writer) int {
 	if err := write(root, st.all, ownedDirs); err != nil {
 		return fail(err.Error())
 	}
-	warnings := append(cldrGaps(src, st.ds), geographyGaps(src, st.ds)...)
+	warnings := append(cldrGaps(src, st.ds), st.warnings...)
 	var bare []string
 	for _, c := range st.ds.Countries {
 		if len(c.Facts) == 0 {

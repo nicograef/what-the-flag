@@ -29,7 +29,8 @@ var mledozeSource = country.Source{Name: "mledoze/countries", URL: "https://gith
 
 // deriveFacts renders the catalogue-derived facts. It reads only the dataset, the mledoze areas and
 // landlocked flags and the vendored Wikidata geography, so equal inputs give equal facts.
-func deriveFacts(src sources, ds country.Dataset) ([]content.Item, []string) {
+// It returns the warn lines of the geography values it skips, and the problems that fail the derive stage.
+func deriveFacts(src sources, ds country.Dataset) ([]content.Item, []string, []string) {
 	var p problems
 	mledoze := map[string]mledozeCountry{}
 	for _, m := range src.mledoze {
@@ -47,10 +48,10 @@ func deriveFacts(src sources, ds country.Dataset) ([]content.Item, []string) {
 		p.add("DE is not in the pool, so no area compares with it")
 	}
 	if len(p) > 0 {
-		return nil, p
+		return nil, nil, p
 	}
 
-	items, _, _, _ := deriveGeography(src.content.Geography, ds.Countries)
+	items, warnings := deriveGeography(src.content.Geography, ds.Countries)
 	add := func(c country.Country, kind, de, en string, basis map[string]string) {
 		items = append(items, newFact(c, kind, de, en, mledozeSource, basis))
 	}
@@ -133,7 +134,7 @@ func deriveFacts(src sources, ds country.Dataset) ([]content.Item, []string) {
 		}
 	}
 	slices.SortFunc(items, func(a, b content.Item) int { return strings.Compare(a.ID, b.ID) })
-	return items, p
+	return items, warnings, p
 }
 
 // newFact returns a derived fact whose text opens with the country's name before a dash.
@@ -152,10 +153,10 @@ func wikidataSource(qid string) country.Source {
 }
 
 // deriveGeography renders the highest-point, lowest-point and driving-side facts of the pool countries.
-// It skips a property with several values or a point with several elevations, and returns them as several;
-// it skips a lowest point below landFloor, which lies under the sea, and returns it as undersea;
-// it skips a point without a de or en label, and returns it as unlabelled.
-func deriveGeography(rows []content.GeographyRow, countries []country.Country) (items []content.Item, several, undersea, unlabelled []string) {
+// It skips a property with several values or a point with several elevations, a lowest point below landFloor,
+// which lies under the sea, and a point without a de or en label, and returns one warn line per kind of skip.
+func deriveGeography(rows []content.GeographyRow, countries []country.Country) (items []content.Item, warnings []string) {
+	var several, undersea, unlabelled []string
 	byKey := map[[2]string][]content.GeographyRow{}
 	for _, r := range rows {
 		k := [2]string{r.Code, r.Property}
@@ -216,12 +217,6 @@ func deriveGeography(rows []content.GeographyRow, countries []country.Country) (
 				"lowest point: "+r.Label.En+", "+content.FormatNumber("en", -metres, 0)+" m below sea level.", wikidataSource(r.Item), basis))
 		}
 	}
-	return items, several, undersea, unlabelled
-}
-
-// geographyGaps returns the warn lines of the geography values deriveGeography skips.
-func geographyGaps(src sources, ds country.Dataset) []string {
-	_, several, undersea, unlabelled := deriveGeography(src.content.Geography, ds.Countries)
 	var lines []string
 	if len(several) > 0 {
 		lines = append(lines, fmt.Sprintf("%d Wikidata geography values have several rows and give no fact: %s",
@@ -235,7 +230,7 @@ func geographyGaps(src sources, ds country.Dataset) []string {
 		lines = append(lines, fmt.Sprintf("%d Wikidata points lack a de or en label and give no fact: %s",
 			len(unlabelled), strings.Join(unlabelled, ", ")))
 	}
-	return lines
+	return items, lines
 }
 
 // areaRank places a country in an area band: the 1, 5 or 10 largest or smallest of the pool.

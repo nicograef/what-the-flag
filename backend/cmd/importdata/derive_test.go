@@ -72,7 +72,7 @@ func TestDeriveFacts(t *testing.T) {
 		point("CA", content.PropHighestPoint, "Q1", "Mount Logan", "Mount Logan", "5956.0"),
 		point("CA", content.PropHighestPoint, "Q1", "Mount Logan", "Mount Logan", "5959.0"),
 	}
-	items, problems := deriveFacts(src, ds)
+	items, _, problems := deriveFacts(src, ds)
 	if len(problems) > 0 {
 		t.Fatalf("problems %q", problems)
 	}
