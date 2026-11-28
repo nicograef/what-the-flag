@@ -149,7 +149,7 @@ export const messages = defineMessages<{
   de: {
     headline: "Wie weit kommst du?",
     rule1: "15 Sekunden pro Frage",
-    rule2: "Alle 5 Fragen ein Level schwerer, bis Level 10",
+    rule2: "Alle 5 Fragen wird es schwerer",
     rule3: "Ein Fehler und es ist vorbei",
     yourRecord: "Dein Rekord",
     worldRankMeta: (rank) => `Dein bester Platz: ${rank} weltweit`,
@@ -437,7 +437,7 @@ export const messages = defineMessages<{
   en: {
     headline: "How far can you get?",
     rule1: "15 seconds per question",
-    rule2: "One level harder every 5 questions, up to level 10",
+    rule2: "Harder every 5 questions",
     rule3: "One miss and it's over",
     yourRecord: "Your record",
     worldRankMeta: (rank) => `Your best rank: ${rank} worldwide`,

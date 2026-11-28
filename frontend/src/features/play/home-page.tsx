@@ -13,7 +13,10 @@ function FlagCollage(): ReactNode {
   const card =
     "absolute flex overflow-hidden rounded-lg shadow-[0_8px_24px_rgb(0_0_0/0.4)]";
   return (
-    <div aria-hidden="true" className="relative h-[140px] w-[240px]">
+    <div
+      aria-hidden="true"
+      className="relative h-[140px] w-[240px] short:hidden"
+    >
       <div className={`${card} top-6 left-0 h-[84px] w-28 -rotate-12 flex-col`}>
         <div className="flex-1 bg-black" />
         <div className="flex-1 bg-[#DD0000]" />
@@ -40,25 +43,17 @@ function FirstVisit(): ReactNode {
   const rules = [t.rule1, t.rule2, t.rule3];
 
   return (
-    <section className="flex flex-1 flex-col gap-6">
+    <section className="flex flex-1 flex-col gap-6 short:gap-4">
       <div className="flex flex-1 flex-col items-center justify-center gap-[18px] text-center">
         <FlagCollage />
-        <h1 className="max-w-[11ch] text-[44px] leading-none font-extrabold text-balance">
+        <h1 className="max-w-[11ch] text-[44px] leading-none font-extrabold text-balance short:text-[34px]">
           {t.headline}
         </h1>
-        <ol className="flex flex-col gap-1.5 text-left text-[17px] text-foreground-soft">
-          {rules.map((rule, i) => (
-            <li key={i} className="flex items-center gap-2.5">
-              <span
-                aria-hidden="true"
-                className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-surface font-extrabold text-accent"
-              >
-                {i + 1}
-              </span>
-              {rule}
-            </li>
+        <ul className="flex flex-col gap-1 text-[17px] text-foreground-soft">
+          {rules.map((rule) => (
+            <li key={rule}>{rule}</li>
           ))}
-        </ol>
+        </ul>
       </div>
       <NameForm lastName={null} action="start" />
     </section>
@@ -84,7 +79,7 @@ function Returning({ me }: { me: Me }): ReactNode {
           </>
         )}
         {me.worldRank !== null && (
-          <p className="mt-1.5 rounded-full bg-surface px-3.5 py-1 text-[15px] font-bold">
+          <p className="mt-1.5 text-[15px] text-foreground-soft">
             {t.worldRankMeta(me.worldRank)}
           </p>
         )}

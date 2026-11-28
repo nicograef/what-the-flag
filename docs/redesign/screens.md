@@ -25,8 +25,8 @@ Clean: [screens/F-HomeFirst.png](screens/F-HomeFirst.png) · Prototype: [prototy
 
 Route /. Shown while `/api/me` has no `lastName`, and when `/api/me` fails. The only job: get a name and start.
 
-1. One headline. The flag collage is decoration (`aria-hidden`).
-2. Three numbered rules: time limit, a level every 5 questions up to level 10, one miss ends the run.
+1. One headline. The flag collage is decoration (`aria-hidden`). At most 640 px of height the collage hides and the headline shrinks to 34 px, so the start button stays in view.
+2. Three plain rules, not steps: time limit, harder every 5 questions, one miss ends the run.
 3. Name field: label above, 56 px tall, maxlength 20, autocomplete nickname. The hint says the name is public.
 4. HoldButton. On touch, hold 300 ms while the fill runs left to right; releasing early cancels. A click, Enter or Space starts at once.
 5. On touch, one line connects the start hold to answering.
@@ -40,7 +40,7 @@ Clean: [screens/F-Home.png](screens/F-Home.png) · Prototype: [prototypes/F-Home
 Route /. Shown when `/api/me` has a `lastName`. Record first, then the ways in.
 
 1. The image shows an overtaken card, specified in [prd-overtaken-card.md](../prds/prd-overtaken-card.md). It is absent until that PRD ships.
-2. Personal best: `best` from `/api/me` as the hero number. Below it "Dein bester Platz: N weltweit" from `worldRank`, when set. No level is shown.
+2. Personal best: `best` from `/api/me` as the hero number. Below it, as plain soft text, "Dein bester Platz: N weltweit" from `worldRank`, when set. No level is shown.
 3. The image shows the daily quiz card, specified in [prd-daily-quiz.md](../prds/prd-daily-quiz.md). It is absent until that PRD ships.
 4. Primary action, a plain button (a mistaken start costs nothing). 72 px tall, in the thumb zone.
 5. `lastName` is shown, not asked again. "Name ändern" swaps the line for the name field.

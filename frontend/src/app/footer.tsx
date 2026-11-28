@@ -9,10 +9,10 @@ export function Footer(): ReactNode {
   const t = useMessages(messages);
 
   return (
-    <footer className="mx-auto w-full max-w-md px-4 pb-[max(0.5rem,env(safe-area-inset-bottom))] text-center text-[13px] font-semibold text-foreground-muted">
+    <footer className="mx-auto w-full max-w-md px-4 pb-[max(0.5rem,env(safe-area-inset-bottom))] text-center text-[13px] text-foreground-muted">
       <a
         href={noticeUrl}
-        className="inline-flex min-h-11 items-center rounded-chip underline underline-offset-2"
+        className="inline-flex min-h-11 items-center rounded-chip underline decoration-foreground-muted/40 underline-offset-2"
       >
         {t.credits}
       </a>

@@ -25,9 +25,9 @@ async function expectFirstVisit(): Promise<void> {
     await screen.findByRole("heading", { name: "Wie weit kommst du?" }),
   ).toBeInTheDocument();
   expect(screen.getAllByRole("listitem").map((li) => li.textContent)).toEqual([
-    "115 Sekunden pro Frage",
-    "2Alle 5 Fragen ein Level schwerer, bis Level 10",
-    "3Ein Fehler und es ist vorbei",
+    "15 Sekunden pro Frage",
+    "Alle 5 Fragen wird es schwerer",
+    "Ein Fehler und es ist vorbei",
   ]);
   expect(screen.getByLabelText("Dein Name")).toHaveAccessibleDescription(
     "Erscheint öffentlich in der Rangliste.",

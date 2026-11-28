@@ -62,7 +62,7 @@ Rules:
 | Option | 20 px / 1.2 | 700 | Answer options |
 | Body | 16–17 px / 1.35 | 500 | Cards, explanations |
 | Label | 14–15 px | 700 | Level label, card headings |
-| Caption | 13 px | 600 | Hints, sources, credit line |
+| Caption | 13 px | 600; 400 for the credit line | Hints, sources, credit line |
 
 - The prompt word shrinks with its length down to 28 px, then wraps to at most two lines.
 - Long words break with `overflow-wrap: anywhere` and `hyphens: auto` under the right `lang`.

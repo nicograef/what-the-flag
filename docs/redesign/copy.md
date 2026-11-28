@@ -39,7 +39,7 @@ These keys keep their current text. Everything else in these files is replaced b
 | --- | --- | --- |
 | headline | Wie weit kommst du? | How far can you get? |
 | rule1 | 15 Sekunden pro Frage | 15 seconds per question |
-| rule2 | Alle 5 Fragen ein Level schwerer, bis Level 10 | One level harder every 5 questions, up to level 10 |
+| rule2 | Alle 5 Fragen wird es schwerer | Harder every 5 questions |
 | rule3 | Ein Fehler und es ist vorbei | One miss and it's over |
 | yourRecord | Dein Rekord | Your record |
 | worldRankMeta | Dein bester Platz: {rank} weltweit | Your best rank: {rank} worldwide |
