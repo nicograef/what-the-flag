@@ -32,7 +32,7 @@ The server follows the handbook's [deploy guide](https://github.com/nicograef/ha
 | `DOMAIN=what-the-flag.de make prod-deploy` | Backs up, pulls the pinned images, migrates and starts the stack |
 | `make prod-migrate ARGS=version` | Prints the production migration version; without `ARGS` it applies pending migrations |
 | `make prod-stats` | Prints the owner statistics |
-| `make prod-hide RUN=<uuid>` | Hides a run from every leaderboard |
+| `make prod-hide RUN=<run or share id>` | Hides every run of that run's player from every leaderboard and share link |
 
 ## Licence
 
