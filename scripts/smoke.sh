@@ -6,9 +6,10 @@
 #
 # What it does:
 #   1. Reaches E2E_BASE_URL (https://<host>:<port>) on 127.0.0.1, trusting any certificate.
-#   2. Checks health, a new run, its first question, the player cookie through /api/me, the run's quiz, the leaderboard, the SPA route
-#      of the quiz and the CSP header, then the migration version of the stack's database (Compose `postgres` service),
-#      and last that a spoofed X-Forwarded-For cannot escape the leaderboard's rate limit.
+#   2. Checks health, a new run, its first question, a null answer that ends the run by timeout, the result's share id,
+#      the player cookie through /api/me, the leaderboard, the SPA route of the share link and the CSP header, then the
+#      migration version of the stack's database (Compose `postgres` service), and last that a spoofed X-Forwarded-For
+#      cannot escape the leaderboard's rate limit.
 #   3. Prints `ok <check>` per passed check; the first failure exits 1.
 set -euo pipefail
 
@@ -47,28 +48,34 @@ out="$(req -c "$JAR" -w '\n%{http_code}' -X POST -H 'Content-Type: application/j
   --data '{"name":"smoke"}' "$E2E_BASE_URL/api/runs")" || fail run "request failed"
 body="$(sed '$d' <<<"$out")"
 [[ "$(tail -n1 <<<"$out")" == 201 ]] || fail run "status $(tail -n1 <<<"$out"), body $body"
-expect run "$body" '(.runId | type == "string") and (.quizId | type == "string")'
+expect run "$body" 'keys == ["runId"] and (.runId | type == "string")'
 RUN_ID="$(jq -r .runId <<<"$body")"
-QUIZ_ID="$(jq -r .quizId <<<"$body")"
 ok run
 
 body="$(req "$E2E_BASE_URL/api/runs/$RUN_ID")" || fail question "request failed"
 expect question "$body" '.status == "playing" and .question.position == 0'
 ok question
 
-body="$(req -b "$JAR" "$E2E_BASE_URL/api/me")" || fail me "request failed"
-expect me "$body" '.lastName == "smoke" and .lastQuizId == "'"$QUIZ_ID"'"'
-ok me
+# A playing run has no share, so the smoke run ends at once by timeout.
+body="$(req -X POST -H 'Content-Type: application/json' -H "Origin: $E2E_BASE_URL" \
+  --data '{"position":0,"option":null}' "$E2E_BASE_URL/api/runs/$RUN_ID/answers")" || fail timeout "request failed"
+expect timeout "$body" '.finished'
+ok timeout
 
-body="$(req "$E2E_BASE_URL/api/quizzes/$QUIZ_ID")" || fail challenge "request failed"
-expect challenge "$body" '.creator.name == "smoke"'
-ok challenge
+body="$(req "$E2E_BASE_URL/api/runs/$RUN_ID")" || fail result "request failed"
+expect result "$body" '.status == "finished" and (.result.shareId | type == "string")'
+SHARE_ID="$(jq -r .result.shareId <<<"$body")"
+ok result
+
+body="$(req -b "$JAR" "$E2E_BASE_URL/api/me")" || fail me "request failed"
+expect me "$body" '.lastName == "smoke" and (has("lastQuizId") | not)'
+ok me
 
 body="$(req "$E2E_BASE_URL/api/leaderboard")" || fail leaderboard "request failed"
 expect leaderboard "$body" '.top | type == "array"'
 ok leaderboard
 
-body="$(req "$E2E_BASE_URL/q/$QUIZ_ID")" || fail spa "request failed"
+body="$(req "$E2E_BASE_URL/s/$SHARE_ID")" || fail spa "request failed"
 grep -q '<div id="root">' <<<"$body" || fail spa "no <div id=\"root\">"
 grep -q 'og:image' <<<"$body" || fail spa "no og:image"
 ok spa
