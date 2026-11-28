@@ -119,3 +119,26 @@ func latin(s string) bool {
 	}
 	return true
 }
+
+// PhraseSetsFor returns a country's phrase sets among the shipped ones: per official language other than de and en,
+// the set limited to the country, else the unlimited set; sorted by id.
+func PhraseSetsFor(c country.Country, shipped []country.PhraseSet) []country.PhraseSet {
+	byID := map[string]country.PhraseSet{}
+	for _, s := range shipped {
+		byID[s.ID] = s
+	}
+	var out []country.PhraseSet
+	for _, lang := range c.Languages {
+		if UILanguage(lang) {
+			continue
+		}
+		base := KindPhrases + "." + lang
+		if s, ok := byID[base+"."+c.Code]; ok {
+			out = append(out, s)
+		} else if s, ok := byID[base]; ok {
+			out = append(out, s)
+		}
+	}
+	slices.SortFunc(out, func(a, b country.PhraseSet) int { return strings.Compare(a.ID, b.ID) })
+	return out
+}

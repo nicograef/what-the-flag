@@ -1,6 +1,7 @@
 package content
 
 import (
+	"slices"
 	"strings"
 	"testing"
 
@@ -66,6 +67,34 @@ func TestCheckPhraseSet(t *testing.T) {
 				t.Errorf("reasons %q, want none", reasons)
 			case tt.reason != "" && !strings.Contains(strings.Join(reasons, "\n"), tt.reason):
 				t.Errorf("reasons %q lack %q", reasons, tt.reason)
+			}
+		})
+	}
+}
+
+func TestPhraseSetsFor(t *testing.T) {
+	cat := testCatalogue()
+	limited, french := arabic(), uzbek()
+	limited.ID = "phrases.ar.DJ"
+	french.ID, french.Language, french.Lang = "phrases.fr", "fr", "fr"
+	shipped := []country.PhraseSet{arabic(), limited, french, uzbek()}
+	tests := []struct {
+		name string
+		c    country.Country
+		want []string
+	}{
+		{"limited set replaces the unlimited one", pool(cat, "DJ"), []string{"phrases.ar.DJ", "phrases.fr"}},
+		{"another country keeps the unlimited one", country.Country{Code: "MA", Languages: []string{"ar", "fr"}}, []string{"phrases.ar", "phrases.fr"}},
+		{"no set for a UI language or a language without one", pool(cat, "ZA"), nil},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			var got []string
+			for _, s := range PhraseSetsFor(tt.c, shipped) {
+				got = append(got, s.ID)
+			}
+			if !slices.Equal(got, tt.want) {
+				t.Errorf("%s gets %q, want %q", tt.c.Code, got, tt.want)
 			}
 		})
 	}
