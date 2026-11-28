@@ -170,6 +170,7 @@ It stands before a dash or after a colon, as in "Schweiz – Hauptstadt: Bern". 
 | `name_not_language` | — | {target} – Amtssprachen: {languages}. / {target} – official languages: {languages}. |
 
 - "—" marks a country answer: the pick is a country, and the payload holds none of its facts.
+- With flag options the captions name the pick's country, so the card shows no pick sentence there.
 - In a NOT miss the pick holds the relation the question denies. Its pick sentence says so, such as "{pick} – grenzt an: {target}."
 - A new type id ships with its row here.
 
@@ -187,7 +188,7 @@ It stands before a dash or after a colon, as in "Schweiz – Hauptstadt: Bern". 
 | headBehind | Noch {n}, um {name} zu schlagen | {n} more to beat {name} |
 | scoreLine | richtig in Folge · Level {level} | in a row · level {level} |
 | scoreWorldRank | Platz {rank} weltweit | rank {rank} worldwide |
-| scoreBestRank | dein bester Platz: {rank} weltweit | your best rank: {rank} worldwide |
+| scoreBestRank | bester Platz {rank} | best rank {rank} |
 | recordLine | vorher {old} · Level {level} | before {old} · level {level} |
 | recordBadge | Neuer Rekord · vorher {old} | New record · before {old} |
 | recordBadgeFirst | Dein erster Rekord | Your first record |

@@ -99,7 +99,7 @@ The 1.3 s reveal after a wrong answer, before the result screen. It only marks; 
 
 Clean: [screens/F-GameOver.png](screens/F-GameOver.png) · Prototype: [prototypes/F-GameOver.dc.html](prototypes/F-GameOver.dc.html)
 
-Route /play/:runId when the run ended near the personal best. Order: head, score line, learning card, gap bar, then the sticky action bar.
+Route /play/:runId when the run ended near the personal best. Order: head, score line, gap bar, learning card, then the sticky action bar.
 
 1. The head follows the PRD's result table. "So knapp!" needs a gap of at most 3, or at most 15 % of the best. A far miss reads "Vorbei!" or "Zeit abgelaufen".
 2. No run strip on the screen; the share text carries it as emoji.

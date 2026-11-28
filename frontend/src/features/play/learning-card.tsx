@@ -35,9 +35,7 @@ function Choice({
   if (item.kind === "flag") {
     return (
       <div className="flex flex-col items-center gap-1.5">
-        <span className="text-[13px] font-semibold text-foreground-muted">
-          {label}
-        </span>
+        <span className="sr-only">{label}</span>
         <img
           src={`/flags/${item.flagKey}.svg`}
           alt={country}
@@ -68,13 +66,11 @@ function Choice({
     );
   }
   return (
-    <div className="flex min-w-0 flex-1 flex-col gap-1">
-      <span className="text-[13px] font-semibold text-foreground-muted">
-        {label}
-      </span>
+    <div className="flex min-w-0 flex-1 flex-col">
+      <span className="sr-only">{label}</span>
       <span
         className={cn(
-          "flex min-h-11 items-center gap-1.5 rounded-chip px-3 text-lg font-extrabold [overflow-wrap:anywhere]",
+          "flex min-h-11 items-center gap-1.5 rounded-chip px-3 text-base font-extrabold hyphens-auto [overflow-wrap:break-word]",
           correct ? "bg-success text-success-ink" : "bg-danger text-danger-ink",
         )}
       >
@@ -110,6 +106,11 @@ export function LearningCard({
       ? missed.chosenOption
       : null;
   const flags = missed.options[0].kind === "flag";
+  // Flag captions already name the pick's country, which is all a flag pick sentence says.
+  const sentence =
+    flags && end === "wrong" && pick !== null && fact.chosenCountry !== null
+      ? null
+      : learningSentence(locale, missed, fact, end);
   const facts: [string, string][] = [
     [t.factCapital, fact.capital[locale]],
     [t.factRegion, fact.region[locale]],
@@ -135,7 +136,7 @@ export function LearningCard({
   return (
     <section
       aria-labelledby={titleId}
-      className="flex flex-col gap-3 rounded-card bg-surface p-4 shadow-[inset_0_0_0_2px_var(--color-accent)]"
+      className="flex flex-col gap-3 rounded-card bg-surface p-4"
     >
       <h2
         id={titleId}
@@ -160,9 +161,9 @@ export function LearningCard({
           />
         )}
       </div>
-      <p className="text-[17px] leading-snug">
-        {learningSentence(locale, missed, fact, end)}
-      </p>
+      {sentence !== null && (
+        <p className="text-[17px] leading-snug">{sentence}</p>
+      )}
       <div className="flex flex-col gap-1.5 border-t-2 border-surface-2 pt-3">
         <p className="flex items-center gap-2 text-[17px] font-extrabold">
           <img

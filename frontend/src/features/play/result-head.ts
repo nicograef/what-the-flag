@@ -142,7 +142,7 @@ function firstMatch(
       7,
       "headTied",
       "scoreLine",
-      [...learned, "gapBar"],
+      ["gapBar", ...learned],
       "playAgain",
       "shareRun",
     );
@@ -152,7 +152,7 @@ function firstMatch(
       8,
       "headNearMiss",
       "scoreLine",
-      [...learned, "gapBar"],
+      ["gapBar", ...learned],
       "playAgain",
       "shareRun",
     );
