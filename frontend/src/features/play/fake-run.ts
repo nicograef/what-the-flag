@@ -34,16 +34,13 @@ interface FakeRunOptions {
   remainingMs?: number;
   /** The first run's score so far: it starts at this position. */
   score?: number;
-  quizRank?: number;
-  globalRank?: number | null;
+  globalRank?: number;
   /** The result's `best`; by default the run's own score, not new, without a previous best. */
   best?: { score: number; isNew: boolean; previous: number | null };
   /** Every answer arrives within the minimum answer time, so even the correct option is wrong. */
   tooFast?: boolean;
   /** The `GET /api/me` body; an unknown player by default. */
   me?: Json;
-  /** The quiz's creator from `GET /api/quizzes/:quizId`; by default the first run, the player's own. */
-  creator?: Json;
 }
 
 interface RunRecord {
@@ -64,10 +61,9 @@ export const unknownPlayer: { [key: string]: Json } = {
   best: null,
   worldRank: null,
   worldBest: null,
-  lastQuizId: null,
 };
 
-const fakeQuizId = "00000000-0000-4000-8000-0000000000aa";
+const fakeShareId = "00000000-0000-4000-8000-0000000000aa";
 const serverNow = "2026-01-01T12:00:00.000000Z";
 
 function runId(n: number): string {
@@ -76,20 +72,15 @@ function runId(n: number): string {
 
 /**
  * A stateful run server on `FakeApi`: the first run exists at once, and each
- * `POST /api/runs` creates the next one over the same questions. It also answers `GET /api/me`
- * and the quiz's `GET /api/quizzes/:quizId`.
+ * `POST /api/runs` creates the next one over the same questions. It also answers `GET /api/me`.
+ * Every finished run carries the same share id.
  */
 export function fakeRun(
   api: FakeApi,
   questions: FakeQuestion[],
   options: FakeRunOptions = {},
-): { runId: string; quizId: string } {
-  const {
-    remainingMs = 15_000,
-    quizRank = 1,
-    globalRank = 1,
-    tooFast = false,
-  } = options;
+): { runId: string; shareId: string } {
+  const { remainingMs = 15_000, globalRank = 1, tooFast = false } = options;
   const runs: RunRecord[] = [];
   const deadline = new Date(Date.parse(serverNow) + remainingMs).toISOString();
 
@@ -104,7 +95,6 @@ export function fakeRun(
   function state(run: RunRecord): Json {
     const base = {
       id: run.id,
-      quizId: fakeQuizId,
       name: run.name,
       score: run.score,
       serverNow,
@@ -152,13 +142,13 @@ export function fakeRun(
         ...(run.ended.reason === "completed" || !missed
           ? {}
           : { fact: { ...missed.fact, chosenCountry } }),
-        quizRank,
         globalRank,
         best: options.best ?? {
           score: run.score,
           isNew: false,
           previous: null,
         },
+        shareId: fakeShareId,
       },
     };
   }
@@ -221,26 +211,13 @@ export function fakeRun(
 
   api.respond("GET /api/me", options.me ?? unknownPlayer);
   const first = create(options.name ?? "Ada");
-  api.respond(`GET /api/quizzes/${fakeQuizId}`, () => ({
-    id: fakeQuizId,
-    creator: options.creator ?? {
-      name: first.name,
-      score: first.score,
-      ended: first.ended !== null,
-      own: true,
-    },
-    top: [],
-  }));
   first.score = options.score ?? 0;
   api.respond(
     "POST /api/runs",
-    (call) => ({
-      runId: create((call.body as { name: string }).name).id,
-      quizId: fakeQuizId,
-    }),
+    (call) => ({ runId: create((call.body as { name: string }).name).id }),
     201,
   );
-  return { runId: first.id, quizId: fakeQuizId };
+  return { runId: first.id, shareId: fakeShareId };
 }
 
 function text(de: string, en: string): Item {

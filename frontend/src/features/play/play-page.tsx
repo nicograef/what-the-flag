@@ -13,9 +13,8 @@ import { Banner } from "@/components/ui/banner";
 import { Button, buttonClass } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { useCoarsePointer } from "@/components/ui/hold-button";
-import { challengeQuery } from "@/features/challenge/api";
 import { isTooFast, meQuery, type Outcome } from "@/features/play/api";
-import { passedTarget, type GapTarget } from "@/features/play/gap";
+import { passedTarget } from "@/features/play/gap";
 import { Confetti } from "@/features/play/confetti";
 import { GapPill } from "@/features/play/gap-pill";
 import { LevelPips } from "@/features/play/level-pips";
@@ -142,8 +141,8 @@ function Run({ runId }: { runId: string }): ReactNode {
   });
   const best = me.data?.best ?? null;
   const [holding, setHolding] = useState(false);
-  /** The gap pill's target and the question's level as the last render saw them; the reveal delay reads them. */
-  const targetRef = useRef<GapTarget | null>(null);
+  /** The record and the question's level as the last render saw them; the reveal delay reads them. */
+  const bestRef = useRef<number | null>(null);
   const levelRef = useRef<number | null>(null);
   const {
     query,
@@ -161,27 +160,12 @@ function Run({ runId }: { runId: string }): ReactNode {
   } = useRun(runId, (outcome) => {
     if (!outcome.correct) return missRevealMs;
     const toasted =
-      passedTarget(targetRef.current, outcome.score) ||
+      passedTarget(bestRef.current, outcome.score) ||
       levelsUp(levelRef.current, outcome);
     return toasted ? toastRevealMs : revealMs;
   });
-  // Read once the run names its quiz, under the challenge page's key: a challenge run counts to its creator.
-  const quizId = query.data?.state.quizId;
-  const quiz = useQuery({
-    ...challengeQuery(api, quizId ?? ""),
-    enabled: quizId !== undefined,
-    staleTime: Infinity,
-    refetchOnWindowFocus: false,
-  });
-  const creator = quiz.data?.creator ?? null;
-  const rival = creator && !creator.own ? creator : null;
-  const target: GapTarget | null = rival
-    ? { kind: "creator", name: rival.name, score: rival.score }
-    : best === null
-      ? null
-      : { kind: "record", score: best };
   useLayoutEffect(() => {
-    targetRef.current = target;
+    bestRef.current = best;
   });
   const served = query.data?.state.question ?? null;
   useLayoutEffect(() => {
@@ -190,9 +174,7 @@ function Run({ runId }: { runId: string }): ReactNode {
   // The confetti of a live record pass outlives its reveal, so it is keyed to the pass, not the reveal.
   const [celebrated, setCelebrated] = useState<number | null>(null);
   const passing =
-    reveal?.correct &&
-    target?.kind === "record" &&
-    passedTarget(target, reveal.score)
+    reveal?.correct && passedTarget(best, reveal.score)
       ? reveal.position
       : null;
   if (passing !== null && celebrated !== passing) setCelebrated(passing);
@@ -217,24 +199,7 @@ function Run({ runId }: { runId: string }): ReactNode {
   if (!query.data) return failure;
 
   const { state, receivedAt } = query.data;
-  if (state.result) {
-    // The head depends on the creator, so the result waits for the quiz and picks it once.
-    // A failed quiz read leaves the creator unknown: the result then shows the own-run rows.
-    if (quiz.isPending) return <RunLoading />;
-    return (
-      <RunResult
-        run={state}
-        result={state.result}
-        creator={
-          creator && {
-            name: creator.name,
-            score: creator.score,
-            own: creator.own,
-          }
-        }
-      />
-    );
-  }
+  if (state.result) return <RunResult run={state} result={state.result} />;
   const question = state.question;
   if (!question) return null;
 
@@ -250,10 +215,9 @@ function Run({ runId }: { runId: string }): ReactNode {
   let hint = "";
   let toast: string | null = null;
   if (shown?.correct) {
-    // One toast at a time, so two never cover a flag prompt; passing the target outranks a level up.
-    if (target && passedTarget(target, shown.score)) {
-      toast =
-        target.kind === "creator" ? t.toastCreator(target.name) : t.toastRecord;
+    // One toast at a time, so two never cover a flag prompt; passing the record outranks a level up.
+    if (passedTarget(best, shown.score)) {
+      toast = t.toastRecord;
     } else if (shown.level !== undefined && levelsUp(question.level, shown)) {
       toast = t.toastLevel(shown.level, rank(shown.level));
     }
@@ -304,10 +268,10 @@ function Run({ runId }: { runId: string }): ReactNode {
         <div className="flex flex-col items-end gap-0.5">
           <StreakPill
             score={score}
-            passed={target !== null && score > target.score}
+            passed={best !== null && score > best}
             pop={shown?.correct ?? false}
           />
-          {target && <GapPill target={target} score={score} />}
+          {best !== null && <GapPill record={best} score={score} />}
         </div>
       </div>
       <TimerBar

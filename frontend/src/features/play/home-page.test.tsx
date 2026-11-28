@@ -17,7 +17,6 @@ const returning = {
   best: 24,
   worldRank: 38,
   worldBest: 24,
-  lastQuizId: "00000000-0000-4000-8000-0000000000aa",
 };
 
 async function expectFirstVisit(): Promise<void> {
@@ -56,7 +55,6 @@ it("shows the first-visit layout for an unknown player", async () => {
     // The play screen reads the player afresh: the start changed its last name.
     "GET /api/me",
     "GET /api/runs/00000000-0000-4000-8000-000000000002",
-    "GET /api/quizzes/00000000-0000-4000-8000-0000000000aa",
   ]);
   expect(api.calls[1]?.body).toEqual({ name: "Bea" });
 });
@@ -92,9 +90,6 @@ it("shows the record and world rank of a returning player", async () => {
   expect(
     screen.getByText("Ada", { selector: "strong" }).parentElement,
   ).toHaveTextContent("als Ada");
-  expect(
-    screen.getByRole("link", { name: "Dein letztes Quiz" }),
-  ).toHaveAttribute("href", "/q/00000000-0000-4000-8000-0000000000aa");
   expect(screen.queryByLabelText("Dein Name")).not.toBeInTheDocument();
 });
 
@@ -171,21 +166,10 @@ it("shows the not-found page on an unknown path", async () => {
 });
 
 it("shows the credit line on every route but play", async () => {
-  const api = server()
-    .respond("GET /api/leaderboard", { top: [] })
-    .respond("GET /api/quizzes/00000000-0000-4000-8000-0000000000aa", {
-      id: "00000000-0000-4000-8000-0000000000aa",
-      creator: null,
-      top: [],
-    });
+  const api = server().respond("GET /api/leaderboard", { top: [] });
   const { runId } = fakeRun(api, sampleQuestions);
 
-  for (const path of [
-    "/",
-    "/leaderboard",
-    "/q/00000000-0000-4000-8000-0000000000aa",
-    "/nope",
-  ]) {
+  for (const path of ["/", "/leaderboard", "/nope"]) {
     const { unmount } = renderRoute(path, { api });
     expect(screen.getByRole("link", { name: /Länderdaten/ })).toHaveAttribute(
       "href",

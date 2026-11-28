@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import type { z } from "zod/mini";
-import { getChallenge } from "@/features/challenge/api";
 import { getLeaderboard } from "@/features/leaderboard/api";
 import {
   answerQuestion,
@@ -48,8 +47,6 @@ const calls: [string, (api: ApiClient) => Promise<unknown>][] = [
     "outcome-timeout",
     (api) => answerQuestion(api, "id", { position: 0, option: null }),
   ],
-  ["challenge", (api) => getChallenge(api, "id")],
-  ["challenge-hidden", (api) => getChallenge(api, "id")],
   ["leaderboard", (api) => getLeaderboard(api)],
   ["me", (api) => fetchMe(api)],
 ];

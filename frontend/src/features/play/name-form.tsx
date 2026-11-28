@@ -15,7 +15,7 @@ import { HoldButton, useCoarsePointer } from "@/components/ui/hold-button";
 import { meKey, startRun, type Me } from "@/features/play/api";
 import { messages, playError } from "@/features/play/messages";
 import { ApiError, useApiClient } from "@/lib/api";
-import { useLocale, type Locale } from "@/lib/i18n/locale";
+import { useLocale } from "@/lib/i18n/locale";
 import { useMessages } from "@/lib/i18n/messages";
 
 /** "als {name}" with the name set bold, wherever the locale puts it. */
@@ -31,30 +31,20 @@ function PlayingAs({ name }: { name: string }): ReactNode {
   );
 }
 
-/** The start: a hold to start a fresh run, a hold to accept a challenge, or a plain Play button. */
+/** The start: a hold to start a fresh run, a hold labelled as an accept, or a plain Play button. */
 export type StartAction = "start" | "accept" | "play";
 
 /**
- * Starts a run: on a fresh quiz, or with `quizId` on that quiz. `errorText` words a failed start.
- * A known `lastName` stands as "as {name} · Change name"; otherwise, and after Change name, a field asks.
+ * Starts a fresh run. A known `lastName` stands as "as {name} · Change name"; otherwise, and after
+ * Change name, a field asks.
  */
 export function NameForm({
-  quizId,
   lastName,
   action,
-  label,
-  blockedLabel,
-  errorText = playError,
 }: {
-  quizId?: string;
   /** The player's last name from `/api/me`; null asks for one. */
   lastName: string | null;
   action: StartAction;
-  /** The field's label in place of "Dein Name". */
-  label?: string;
-  /** Set while no run can start: the start button reads it, `aria-disabled`. */
-  blockedLabel?: string;
-  errorText?: (err: unknown, locale: Locale) => string;
 }): ReactNode {
   const t = useMessages(messages);
   const { locale } = useLocale();
@@ -72,8 +62,7 @@ export function NameForm({
   const errorId = useId();
   const holdHintId = useId();
   const start = useMutation({
-    mutationFn: (body: { name: string; quizId?: string }) =>
-      startRun(api, body),
+    mutationFn: (body: { name: string }) => startRun(api, body),
     onSuccess: async ({ runId }, { name: started }) => {
       // The cached name stands in until the refetch, so the home page never shows the previous one.
       queryClient.setQueryData<Me>(
@@ -98,13 +87,13 @@ export function NameForm({
 
   function submit(event: FormEvent<HTMLFormElement>): void {
     event.preventDefault();
-    if (start.isPending || blockedLabel !== undefined) return;
-    start.mutate(quizId ? { name, quizId } : { name });
+    if (start.isPending) return;
+    start.mutate({ name });
   }
 
   const error = start.isError && (
     <p id={errorId} role="alert" className="text-[15px] text-danger">
-      {errorText(start.error, locale)}
+      {playError(start.error, locale)}
     </p>
   );
 
@@ -113,7 +102,7 @@ export function NameForm({
       {asking && (
         <>
           <label htmlFor={inputId} className="text-[15px] font-bold">
-            {label ?? t.nameLabel}
+            {t.nameLabel}
           </label>
           <input
             ref={inputRef}
@@ -144,7 +133,7 @@ export function NameForm({
       {action === "play" ? (
         <Button
           type="submit"
-          guarded={start.isPending || blockedLabel !== undefined}
+          guarded={start.isPending}
           className="mt-2 min-h-[72px] w-full text-[26px]"
         >
           <Play aria-hidden="true" className="fill-current" />
@@ -152,19 +141,11 @@ export function NameForm({
         </Button>
       ) : (
         <HoldButton
-          label={blockedLabel ?? (action === "accept" ? t.accept : t.start)}
-          holdLabel={
-            blockedLabel ??
-            (action === "accept" ? t.holdToAccept : t.holdToStart)
-          }
-          guarded={start.isPending || blockedLabel !== undefined}
+          label={action === "accept" ? t.accept : t.start}
+          holdLabel={action === "accept" ? t.holdToAccept : t.holdToStart}
+          guarded={start.isPending}
           aria-describedby={holdHint ? holdHintId : undefined}
-          className={cn(
-            "mt-2 min-h-[72px] w-full",
-            // Waiting is no momentary guard: the button reads as a quiet placeholder.
-            blockedLabel !== undefined &&
-              "bg-surface-2 text-[22px] text-foreground-muted shadow-none aria-disabled:opacity-100",
-          )}
+          className="mt-2 min-h-[72px] w-full"
           onCommit={(button) => button.form?.requestSubmit()}
         />
       )}

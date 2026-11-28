@@ -1,13 +1,8 @@
-import { genitive } from "@/lib/i18n/locale";
 import { defineMessages } from "@/lib/i18n/messages";
 
 export const messages = defineMessages<{
   title: string;
-  tabWorld: string;
-  tabLastQuiz: string;
   subWorld: string;
-  subLastQuiz: (name: string) => string;
-  subOwnQuiz: string;
   rank: (n: number) => string;
   youSuffix: string;
   pinnedYou: string;
@@ -17,11 +12,7 @@ export const messages = defineMessages<{
 }>({
   de: {
     title: "Rangliste",
-    tabWorld: "Weltweit",
-    tabLastQuiz: "Letztes Quiz",
-    subWorld: "Bestes eigenes Spiel je Spieler, aller Zeiten",
-    subLastQuiz: (name) => `${genitive(name)} Quiz`,
-    subOwnQuiz: "Dein Quiz",
+    subWorld: "Bestes Spiel je Spieler, aller Zeiten",
     rank: (n) => `Platz ${n}`,
     youSuffix: "(du)",
     pinnedYou: "Du",
@@ -31,11 +22,7 @@ export const messages = defineMessages<{
   },
   en: {
     title: "Leaderboard",
-    tabWorld: "World",
-    tabLastQuiz: "Latest quiz",
-    subWorld: "Each player's best own game, all time",
-    subLastQuiz: (name) => `${name}'s quiz`,
-    subOwnQuiz: "Your quiz",
+    subWorld: "Each player's best game, all time",
     rank: (n) => `Rank ${n}`,
     youSuffix: "(you)",
     pinnedYou: "You",

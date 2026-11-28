@@ -1,7 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
-import { Link } from "react-router";
 import { meQuery, type Me } from "@/features/play/api";
 import { messages } from "@/features/play/messages";
 import { NameForm } from "@/features/play/name-form";
@@ -84,15 +82,6 @@ function Returning({ me }: { me: Me }): ReactNode {
           </p>
         )}
       </div>
-      {me.lastQuizId !== null && (
-        <Link
-          to={`/q/${me.lastQuizId}`}
-          className="flex min-h-14 items-center justify-between gap-3 rounded-card bg-surface px-4 text-lg font-bold"
-        >
-          {t.lastQuiz}
-          <ChevronRight aria-hidden="true" className="size-6" />
-        </Link>
-      )}
       <NameForm lastName={me.lastName} action="play" />
     </section>
   );

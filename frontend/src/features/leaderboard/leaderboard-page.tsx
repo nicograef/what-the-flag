@@ -1,12 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { CircleAlert, Trophy } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { useNavigate } from "react-router";
 import { cn } from "cn";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
-import { Tabs } from "@/components/ui/tabs";
-import { challengeQuery } from "@/features/challenge/api";
 import { getLeaderboard, type Entry } from "@/features/leaderboard/api";
 import { messages } from "@/features/leaderboard/messages";
 import { RankRow } from "@/features/leaderboard/rank-row";
@@ -16,8 +14,6 @@ import { useApiClient } from "@/lib/api";
 import { errorMessage } from "@/lib/i18n/error-messages";
 import { useLocale } from "@/lib/i18n/locale";
 import { useMessages } from "@/lib/i18n/messages";
-
-type TabId = "world" | "quiz";
 
 /** Short viewports trade podium height for list rows. */
 const podiumHeights = [
@@ -172,76 +168,36 @@ function Loading(): ReactNode {
   );
 }
 
-/**
- * The world board and, once the player has one, the board of their latest quiz. The world tab
- * pins the own rank when the list does not reach it.
- */
+/** The world board, with the own rank pinned when the list does not reach it. */
 export function LeaderboardPage(): ReactNode {
   const t = useMessages(messages);
   const api = useApiClient();
-  const [tab, setTab] = useState<TabId>("world");
   const me = useQuery(meQuery(api));
-  const lastQuizId = me.data?.lastQuizId ?? null;
   const world = useQuery({
     queryKey: ["leaderboard"],
     queryFn: () => getLeaderboard(api),
   });
-  const quiz = useQuery({
-    ...challengeQuery(api, lastQuizId ?? ""),
-    enabled: tab === "quiz" && lastQuizId !== null,
-  });
-  const shown = tab === "quiz" && lastQuizId !== null ? "quiz" : "world";
 
-  let sub: string | null = t.subWorld;
   let body: ReactNode;
   let pinned: ReactNode = null;
-  if (shown === "world") {
-    if (world.isPending) body = <Loading />;
-    else if (world.isError) {
-      body = (
-        <Failure error={world.error} onRetry={() => void world.refetch()} />
-      );
-    } else {
-      body = <Board entries={world.data.top} />;
-      const worldRank = me.data?.worldRank ?? null;
-      if (me.data && worldRank !== null && !world.data.top.some((e) => e.own)) {
-        pinned = <PinnedRow me={{ ...me.data, worldRank }} />;
-      }
-    }
+  if (world.isPending) body = <Loading />;
+  else if (world.isError) {
+    body = <Failure error={world.error} onRetry={() => void world.refetch()} />;
   } else {
-    const creator = quiz.data?.creator ?? null;
-    sub = creator
-      ? creator.own
-        ? t.subOwnQuiz
-        : t.subLastQuiz(creator.name)
-      : null;
-    if (quiz.isPending) body = <Loading />;
-    else if (quiz.isError) {
-      body = <Failure error={quiz.error} onRetry={() => void quiz.refetch()} />;
-    } else body = <Board entries={quiz.data.top} />;
+    body = <Board entries={world.data.top} />;
+    const worldRank = me.data?.worldRank ?? null;
+    if (me.data && worldRank !== null && !world.data.top.some((e) => e.own)) {
+      pinned = <PinnedRow me={{ ...me.data, worldRank }} />;
+    }
   }
 
   return (
     <section className="flex flex-1 flex-col gap-2">
       <h1 className="text-2xl font-extrabold">{t.title}</h1>
-      <Tabs
-        label={t.title}
-        tabs={[
-          { id: "world" as const, label: t.tabWorld },
-          ...(lastQuizId === null
-            ? []
-            : [{ id: "quiz" as const, label: t.tabLastQuiz }]),
-        ]}
-        selected={shown}
-        onSelect={setTab}
-      >
-        {sub !== null && (
-          <p className="mt-0.5 text-center text-sm text-foreground-muted">
-            {sub}
-          </p>
-        )}
-        {body}
-      </Tabs>
+      <p className="mt-0.5 text-center text-sm text-foreground-muted">
+        {t.subWorld}
+      </p>
+      {body}
       {pinned}
     </section>
   );

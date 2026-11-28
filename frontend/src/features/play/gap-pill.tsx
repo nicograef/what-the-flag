@@ -1,30 +1,20 @@
 import type { ReactNode } from "react";
 import { cn } from "cn";
-import { gapCount, type GapTarget } from "@/features/play/gap";
+import { gapCount } from "@/features/play/gap";
 import { messages } from "@/features/play/messages";
 import { useMessages } from "@/lib/i18n/messages";
 
-/** The line under the streak pill: the questions to the target, the tie, then the target beaten. */
+/** The line under the streak pill: the questions to the record, the tie, then the record beaten. */
 export function GapPill({
-  target,
+  record,
   score,
 }: {
-  target: GapTarget;
+  record: number;
   score: number;
 }): ReactNode {
   const t = useMessages(messages);
-  const n = gapCount(target, score);
-  let text: string;
-  if (target.kind === "record") {
-    text = n > 1 ? t.recordIn(n) : n === 1 ? t.recordTied : t.recordNew;
-  } else {
-    text =
-      n > 1
-        ? t.creatorIn(target.name, n)
-        : n === 1
-          ? t.creatorTied(target.name)
-          : t.creatorBeaten(target.name);
-  }
+  const n = gapCount(record, score);
+  const text = n > 1 ? t.recordIn(n) : n === 1 ? t.recordTied : t.recordNew;
 
   return (
     <p

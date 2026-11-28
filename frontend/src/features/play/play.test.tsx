@@ -365,7 +365,6 @@ it("shows the resume banner on a reload mid-question", async () => {
 
 it("shows the record head with the previous best", async () => {
   const { user } = await startPlaying({
-    globalRank: null,
     best: { score: 2, isNew: true, previous: 1 },
   });
 
@@ -386,7 +385,9 @@ it("shows the record head with the previous best", async () => {
   expect(
     await screen.findByRole("heading", { name: "Neuer Rekord!" }, slow),
   ).toHaveFocus();
-  expect(screen.getByText("vorher 1 · Level 2")).toBeInTheDocument();
+  expect(
+    screen.getByText("vorher 1 · Level 2", { exact: false }),
+  ).toHaveTextContent("vorher 1 · Level 2 · Platz 1 weltweit");
   expect(
     screen.getByRole("button", { name: "Rekord teilen" }),
   ).toBeInTheDocument();
@@ -418,7 +419,7 @@ it("shows the gap bar after a near miss", async () => {
   ]);
 });
 
-it("plays again under the same name on a fresh quiz", async () => {
+it("plays again under the same name on a fresh run", async () => {
   const { api, user } = await startPlaying({ name: "Bea" });
   await answer(user, "Frankreich");
 
@@ -445,8 +446,8 @@ async function shareAfterOne(
   await press(user, "Wer schafft mehr als 1?");
 }
 
-const sharedText = (quizId: string): string =>
-  `What The Flag: 1 in Folge, Level 2\n🟩🟥\nGleiche Fragen. Schaffst du mehr?\n${window.location.origin}/q/${quizId}`;
+const sharedText = (shareId: string): string =>
+  `Ada schafft 1 in Folge bei What The Flag. Und du?\n${window.location.origin}/s/${shareId}`;
 
 it("shares the run through the system share sheet", async () => {
   const share = vi.fn<(data: ShareData) => Promise<void>>();
@@ -461,7 +462,7 @@ it("shares the run through the system share sheet", async () => {
 
     await user.click(screen.getByRole("button", { name: "Teilen …" }));
 
-    expect(share).toHaveBeenCalledWith({ text: sharedText(ids.quizId) });
+    expect(share).toHaveBeenCalledWith({ text: sharedText(ids.shareId) });
   } finally {
     Reflect.deleteProperty(navigator, "share");
   }
@@ -474,7 +475,7 @@ it("copies text and link without a system share sheet", async () => {
 
   const sheet = screen.getByRole("dialog", { name: "Fordere jemanden heraus" });
   expect(sheet).toHaveTextContent(
-    "Wer den Link öffnet, spielt genau deine Fragen. Nichts wird verraten.",
+    "Der Link zeigt deinen Namen und dein Ergebnis. Wer ihn öffnet, startet ein eigenes Spiel.",
   );
   expect(
     screen.queryByRole("button", { name: "Teilen …" }),
@@ -483,7 +484,7 @@ it("copies text and link without a system share sheet", async () => {
     screen.getByRole("button", { name: "Text und Link kopieren" }),
   );
 
-  expect(write).toHaveBeenCalledWith(sharedText(ids.quizId));
+  expect(write).toHaveBeenCalledWith(sharedText(ids.shareId));
   expect(await screen.findByText("Kopiert!")).toBeInTheDocument();
 });
 
@@ -882,85 +883,6 @@ it("ignores result buttons for 1000 ms and keeps their labels", async () => {
   await waitFor(() => {
     expect(starts()).toBe(1);
   });
-});
-
-const rival = { name: "Nico", score: 1, ended: true, own: false };
-
-it("counts the gap pill to the creator in a challenge run", async () => {
-  const { user } = await startPlaying({
-    creator: rival,
-    me: { ...unknownPlayer, best: 9 },
-  });
-
-  expect(await screen.findByText("Nico in 2")).toBeInTheDocument();
-  await answer(user, "Deutschland");
-  expect(await screen.findByText("Nico eingeholt")).toBeInTheDocument();
-  await screen.findByRole(
-    "heading",
-    { name: "Was ist die Hauptstadt dieses Landes?" },
-    slow,
-  );
-  await answer(user, "Tokio");
-  expect(await screen.findByText("Nico geschlagen")).toBeInTheDocument();
-  expect(screen.getByText("Du hast Nico überholt!")).toBeInTheDocument();
-});
-
-it("shows head-to-head after a won challenge", async () => {
-  const share = vi.fn<(data: ShareData) => Promise<void>>();
-  share.mockResolvedValue(undefined);
-  Object.defineProperty(navigator, "share", {
-    value: share,
-    configurable: true,
-  });
-  try {
-    const api = new FakeApi();
-    const ids = fakeRun(api, sampleQuestions, {
-      name: "Kim",
-      score: 1,
-      creator: rival,
-      quizRank: 1,
-      globalRank: null,
-    });
-    const { user } = renderRoute(`/play/${ids.runId}`, { api });
-    await answer(user, "Tokio");
-    await screen.findByRole(
-      "heading",
-      { name: "Welche Flagge hat das Land mit dieser Hauptstadt?" },
-      slow,
-    );
-    await answer(user, "Flagge 1");
-
-    expect(
-      await screen.findByRole(
-        "heading",
-        { name: "Du hast Nico geschlagen!" },
-        slow,
-      ),
-    ).toHaveFocus();
-    expect(
-      screen.getByRole("img", { name: "Du: 2, Nico: 1" }),
-    ).toBeInTheDocument();
-    expect(screen.getByText("Platz 1 in Nicos Quiz")).toBeInTheDocument();
-    expect(
-      screen.getByText(
-        "Herausforderungen zählen nur in diesem Quiz. Für die Weltrangliste startest du ein eigenes Spiel.",
-      ),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", {
-        name: "Eigenes Spiel für die Weltrangliste",
-      }),
-    ).toBeInTheDocument();
-
-    await press(user, "Nico Bescheid geben");
-    await user.click(screen.getByRole("button", { name: "Teilen …" }));
-
-    expect(share).toHaveBeenCalledWith({
-      text: `Ich habe 2 in Nicos Quiz geschafft. Holst du es dir zurück?\n${window.location.origin}/q/${ids.quizId}`,
-    });
-  } finally {
-    Reflect.deleteProperty(navigator, "share");
-  }
 });
 
 it("leads home from a run that does not exist", async () => {

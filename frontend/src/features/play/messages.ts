@@ -1,7 +1,7 @@
 import type { QuestionType } from "@/features/play/api";
 import { ApiError } from "@/lib/api";
 import { errorMessage } from "@/lib/i18n/error-messages";
-import { genitive, type Locale } from "@/lib/i18n/locale";
+import type { Locale } from "@/lib/i18n/locale";
 import { defineMessages } from "@/lib/i18n/messages";
 
 /** The values a learning sentence fills in; see copy.md, Learning sentences. */
@@ -25,7 +25,6 @@ export const messages = defineMessages<{
   rule3: string;
   yourRecord: string;
   worldRankMeta: (rank: number) => string;
-  lastQuiz: string;
   play: string;
   nameLabel: string;
   namePublic: string;
@@ -72,15 +71,11 @@ export const messages = defineMessages<{
   recordIn: (n: number) => string;
   recordTied: string;
   recordNew: string;
-  creatorIn: (name: string, n: number) => string;
-  creatorTied: (name: string) => string;
-  creatorBeaten: (name: string) => string;
   holdHint: string;
   holding: string;
   resultSoon: string;
   nextSoon: string;
   toastRecord: string;
-  toastCreator: (name: string) => string;
   resumed: string;
   offline: string;
   offlineRetry: string;
@@ -113,34 +108,23 @@ export const messages = defineMessages<{
   headNearMiss: string;
   headTimeout: string;
   headOver: string;
-  headBehind: (n: number, name: string) => string;
-  wonTitle: (name: string) => string;
-  tiedTitle: (name: string) => string;
   scoreLine: (level: number) => string;
   scoreWorldRank: (rank: number) => string;
   scoreBestRank: (rank: number) => string;
   recordLine: (old: number, level: number) => string;
-  quizRankLine: (rank: number, name: string) => string;
-  recordBadge: (old: number) => string;
-  recordBadgeFirst: string;
   gapToRecord: (n: number) => string;
   runStripCompleted: (n: number) => string;
-  challengeNote: string;
   playAgain: string;
   shareRun: (n: number) => string;
   shareRecord: string;
   shareCompleted: string;
-  tellCreator: (name: string) => string;
-  ownGameWorld: string;
   sheetTitle: string;
   sheetBody: string;
   shareNative: string;
   copy: string;
   copied: string;
   close: string;
-  shareText: (n: number, level: number, strip: string, url: string) => string;
-  shareTextWon: (n: number, creator: string, url: string) => string;
-  headToHead: (a: number, name: string, b: number) => string;
+  shareText: (name: string, n: number, url: string) => string;
   errors: Record<
     "invalid_name" | "run_not_found" | "not_current_question",
     string
@@ -153,7 +137,6 @@ export const messages = defineMessages<{
     rule3: "Ein Fehler und es ist vorbei",
     yourRecord: "Dein Rekord",
     worldRankMeta: (rank) => `Dein bester Platz: ${rank} weltweit`,
-    lastQuiz: "Dein letztes Quiz",
     play: "Spielen",
     nameLabel: "Dein Name",
     namePublic: "Erscheint öffentlich in der Rangliste.",
@@ -236,15 +219,11 @@ export const messages = defineMessages<{
     recordIn: (n) => `Rekord in ${n}`,
     recordTied: "Rekord eingestellt",
     recordNew: "Neuer Rekord",
-    creatorIn: (name, n) => `${name} in ${n}`,
-    creatorTied: (name) => `${name} eingeholt`,
-    creatorBeaten: (name) => `${name} geschlagen`,
     holdHint: "Antwort halten, bis der Balken voll ist",
     holding: "Festhalten …",
     resultSoon: "Gleich siehst du dein Ergebnis …",
     nextSoon: "Nächste Frage kommt …",
     toastRecord: "Neuer Rekord!",
-    toastCreator: (name) => `Du hast ${name} überholt!`,
     resumed: "Willkommen zurück. Die Uhr lief weiter.",
     offline: "Keine Verbindung. Wir senden deine Antwort gleich.",
     offlineRetry: "Jetzt senden",
@@ -395,38 +374,25 @@ export const messages = defineMessages<{
     headNearMiss: "So knapp!",
     headTimeout: "Zeit abgelaufen",
     headOver: "Vorbei!",
-    headBehind: (n, name) => `Noch ${n}, um ${name} zu schlagen`,
-    wonTitle: (name) => `Du hast ${name} geschlagen!`,
-    tiedTitle: (name) => `Gleichstand mit ${name}`,
     scoreLine: (level) => `richtig in Folge · Level ${level}`,
     scoreWorldRank: (rank) => `Platz ${rank} weltweit`,
     scoreBestRank: (rank) => `bester Platz ${rank}`,
     recordLine: (old, level) => `vorher ${old} · Level ${level}`,
-    quizRankLine: (rank, name) => `Platz ${rank} in ${genitive(name)} Quiz`,
-    recordBadge: (old) => `Neuer Rekord · vorher ${old}`,
-    recordBadgeFirst: "Dein erster Rekord",
     gapToRecord: (n) => `Noch ${n} bis zum neuen Rekord`,
     runStripCompleted: (n) => `Dein Lauf: alle ${n} richtig`,
-    challengeNote:
-      "Herausforderungen zählen nur in diesem Quiz. Für die Weltrangliste startest du ein eigenes Spiel.",
     playAgain: "Nochmal",
     shareRun: (n) => `Wer schafft mehr als ${n}?`,
     shareRecord: "Rekord teilen",
     shareCompleted: "Das muss jeder wissen",
-    tellCreator: (name) => `${name} Bescheid geben`,
-    ownGameWorld: "Eigenes Spiel für die Weltrangliste",
     sheetTitle: "Fordere jemanden heraus",
     sheetBody:
-      "Wer den Link öffnet, spielt genau deine Fragen. Nichts wird verraten.",
+      "Der Link zeigt deinen Namen und dein Ergebnis. Wer ihn öffnet, startet ein eigenes Spiel.",
     shareNative: "Teilen …",
     copy: "Text und Link kopieren",
     copied: "Kopiert!",
     close: "Schließen",
-    shareText: (n, level, strip, url) =>
-      `What The Flag: ${n} in Folge, Level ${level}\n${strip}\nGleiche Fragen. Schaffst du mehr?\n${url}`,
-    shareTextWon: (n, creator, url) =>
-      `Ich habe ${n} in ${genitive(creator)} Quiz geschafft. Holst du es dir zurück?\n${url}`,
-    headToHead: (a, name, b) => `Du: ${a}, ${name}: ${b}`,
+    shareText: (name, n, url) =>
+      `${name} schafft ${n} in Folge bei What The Flag. Und du?\n${url}`,
     errors: {
       invalid_name:
         "Erlaubt sind 1 bis 20 Zeichen mit mindestens einem Buchstaben oder einer Ziffer: Buchstaben, Ziffern, Leerzeichen, _, - und Punkt.",
@@ -441,7 +407,6 @@ export const messages = defineMessages<{
     rule3: "One miss and it's over",
     yourRecord: "Your record",
     worldRankMeta: (rank) => `Your best rank: ${rank} worldwide`,
-    lastQuiz: "Your latest quiz",
     play: "Play",
     nameLabel: "Your name",
     namePublic: "Appears publicly on the leaderboard.",
@@ -526,15 +491,11 @@ export const messages = defineMessages<{
     recordIn: (n) => `Record in ${n}`,
     recordTied: "Record tied",
     recordNew: "New record",
-    creatorIn: (name, n) => `${name} in ${n}`,
-    creatorTied: (name) => `Level with ${name}`,
-    creatorBeaten: (name) => `${name} beaten`,
     holdHint: "Hold your answer until the bar fills",
     holding: "Keep holding …",
     resultSoon: "Your result is coming …",
     nextSoon: "Next question …",
     toastRecord: "New record!",
-    toastCreator: (name) => `You passed ${name}!`,
     resumed: "Welcome back. The clock kept running.",
     offline: "No connection. We'll send your answer shortly.",
     offlineRetry: "Send now",
@@ -686,38 +647,25 @@ export const messages = defineMessages<{
     headNearMiss: "So close!",
     headTimeout: "Time's up",
     headOver: "Game over",
-    headBehind: (n, name) => `${n} more to beat ${name}`,
-    wonTitle: (name) => `You beat ${name}!`,
-    tiedTitle: (name) => `Tied with ${name}`,
     scoreLine: (level) => `in a row · level ${level}`,
     scoreWorldRank: (rank) => `rank ${rank} worldwide`,
     scoreBestRank: (rank) => `best rank ${rank}`,
     recordLine: (old, level) => `before ${old} · level ${level}`,
-    quizRankLine: (rank, name) => `Rank ${rank} in ${name}'s quiz`,
-    recordBadge: (old) => `New record · before ${old}`,
-    recordBadgeFirst: "Your first record",
     gapToRecord: (n) => `${n} more for a new record`,
     runStripCompleted: (n) => `Your run: all ${n} correct`,
-    challengeNote:
-      "Challenges count only in this quiz. Start your own game for the world leaderboard.",
     playAgain: "Play again",
     shareRun: (n) => `Who can beat ${n}?`,
     shareRecord: "Share your record",
     shareCompleted: "Everyone needs to see this",
-    tellCreator: (name) => `Tell ${name}`,
-    ownGameWorld: "Own game for the world leaderboard",
     sheetTitle: "Challenge someone",
     sheetBody:
-      "Whoever opens the link plays exactly your questions. Nothing is spoiled.",
+      "The link shows your name and score. Whoever opens it starts a game of their own.",
     shareNative: "Share …",
     copy: "Copy text and link",
     copied: "Copied!",
     close: "Close",
-    shareText: (n, level, strip, url) =>
-      `What The Flag: ${n} in a row, level ${level}\n${strip}\nSame questions. Can you beat it?\n${url}`,
-    shareTextWon: (n, creator, url) =>
-      `I got ${n} in ${creator}'s quiz. Want it back?\n${url}`,
-    headToHead: (a, name, b) => `You: ${a}, ${name}: ${b}`,
+    shareText: (name, n, url) =>
+      `${name} got ${n} in a row on What The Flag. Can you beat that?\n${url}`,
     errors: {
       invalid_name:
         "Use 1 to 20 characters with at least one letter or digit: letters, digits, spaces, _, - and full stops.",

@@ -103,16 +103,16 @@ const resultSchema = z.object({
   last: z.nullable(missedSchema),
   /** Present after a miss only. */
   fact: z.optional(factSchema),
-  quizRank: z.int().check(z.minimum(1)),
-  globalRank: z.nullable(z.int().check(z.minimum(1))),
+  globalRank: z.int().check(z.minimum(1)),
   best: bestSchema,
+  /** The run's public id, which its share link carries. */
+  shareId: z.uuid(),
 });
 
 export type RunResultData = z.infer<typeof resultSchema>;
 
 const runStateSchema = z.object({
   id: z.uuid(),
-  quizId: z.uuid(),
   name: z.string(),
   status: z.enum(["playing", "finished"]),
   score: z.int().check(z.minimum(0)),
@@ -145,13 +145,14 @@ export function isTooFast(answer: {
   return answer.chosenOption === answer.correctOption;
 }
 
-const startedSchema = z.object({ runId: z.uuid(), quizId: z.uuid() });
+const startedSchema = z.object({ runId: z.uuid() });
 
 type Started = z.infer<typeof startedSchema>;
 
+/** `fromShare` marks a run started from a share page. */
 export function startRun(
   api: ApiClient,
-  body: { name: string; quizId?: string },
+  body: { name: string; fromShare?: boolean },
 ): Promise<Started> {
   return api.post("/api/runs", startedSchema, body);
 }
@@ -179,7 +180,6 @@ const meSchema = z.object({
   best: z.nullable(z.int().check(z.minimum(0))),
   worldRank: z.nullable(z.int().check(z.minimum(1))),
   worldBest: z.nullable(z.int().check(z.minimum(0))),
-  lastQuizId: z.nullable(z.uuid()),
 });
 
 export type Me = z.infer<typeof meSchema>;

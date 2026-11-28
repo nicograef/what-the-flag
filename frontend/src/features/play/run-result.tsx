@@ -10,7 +10,6 @@ import {
   type RunResultData,
   type RunState,
 } from "@/features/play/api";
-import { messages as boardMessages } from "@/features/leaderboard/messages";
 import { Confetti } from "@/features/play/confetti";
 import { LearningCard } from "@/features/play/learning-card";
 import { messages, playError } from "@/features/play/messages";
@@ -18,20 +17,15 @@ import {
   selectHead,
   type HeadKey,
   type ResultAction,
-  type ResultCreator,
 } from "@/features/play/result-head";
 import { ShareSheet } from "@/features/play/share-sheet";
 import { buildShareText } from "@/features/play/share-text";
-import { runCells } from "@/features/play/strip";
 import { useApiClient } from "@/lib/api";
 import { useLocale } from "@/lib/i18n/locale";
 import { useMessages } from "@/lib/i18n/messages";
 
 /** How long after the result renders its buttons ignore activation. */
 const resultGuardMs = 1000;
-
-/** The quiz's creator with the name the challenge rows show. */
-export type Creator = ResultCreator & { name: string };
 
 /** One gold square per country of a completed run. */
 function CompletedSquares({ score }: { score: number }): ReactNode {
@@ -89,79 +83,6 @@ function GapBar({
   );
 }
 
-/** A message with the creator's name set gold, wherever the locale puts it. */
-function GoldName({
-  format,
-  name,
-}: {
-  format: (name: string) => string;
-  name: string;
-}): ReactNode {
-  const [before = "", after = ""] = format("\u0000").split("\u0000");
-  return (
-    <>
-      {before}
-      <span className="text-accent">{name}</span>
-      {after}
-    </>
-  );
-}
-
-/** The player's score against the creator's, as two bars; the higher one wears the crown. */
-function HeadToHead({
-  name,
-  score,
-  creator,
-}: {
-  name: string;
-  score: number;
-  creator: Creator;
-}): ReactNode {
-  const t = useMessages(messages);
-  const board = useMessages(boardMessages);
-  const bar =
-    "flex w-full flex-col items-center justify-center rounded-[22px_22px_8px_8px]";
-  return (
-    <div
-      role="img"
-      aria-label={t.headToHead(score, creator.name, creator.score)}
-      className="grid grid-cols-2 items-end gap-2.5"
-    >
-      <div className="flex flex-col items-center gap-1.5">
-        {score > creator.score && (
-          <Crown
-            aria-hidden="true"
-            className="size-[34px] fill-accent text-accent"
-          />
-        )}
-        <div className={cn(bar, "h-[190px] bg-accent text-accent-ink")}>
-          <span className="text-[84px] leading-[0.85] font-extrabold tabular-nums">
-            {score}
-          </span>
-          <span className="flex max-w-full gap-1 px-2 text-lg font-extrabold">
-            <span className="truncate">{name}</span>
-            <span className="shrink-0">{board.youSuffix}</span>
-          </span>
-        </div>
-      </div>
-      <div
-        className={cn(
-          bar,
-          score > creator.score ? "h-[160px]" : "h-[190px]",
-          "bg-surface shadow-[inset_0_0_0_2px_var(--color-border)]",
-        )}
-      >
-        <span className="text-[64px] leading-[0.85] font-extrabold text-foreground-soft tabular-nums">
-          {creator.score}
-        </span>
-        <span className="max-w-full truncate px-2 text-lg font-bold text-foreground-muted">
-          {creator.name}
-        </span>
-      </div>
-    </div>
-  );
-}
-
 /**
  * The end of a run: the head of the result table's first matching row, its sections, and its
  * two actions in a sticky bar that ignores activation for the first second.
@@ -169,11 +90,9 @@ function HeadToHead({
 export function RunResult({
   run,
   result,
-  creator,
 }: {
   run: RunState;
   result: RunResultData;
-  creator: Creator | null;
 }): ReactNode {
   const t = useMessages(messages);
   const { locale } = useLocale();
@@ -182,15 +101,11 @@ export function RunResult({
   const queryClient = useQueryClient();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const [guarded, setGuarded] = useState(true);
-  /** The open share sheet: its message (the run, or the news for a caught or beaten creator) and its opener. */
-  const [sharing, setSharing] = useState<{
-    message: "run" | "won";
-    opener: HTMLElement;
-  } | null>(null);
+  /** The share button that opened the share sheet; null while it is closed. */
+  const [opener, setOpener] = useState<HTMLElement | null>(null);
   const { best, score } = result;
-  const layout = selectHead(result, creator);
+  const layout = selectHead(result);
   const record = layout.head === "headFirst" || layout.head === "headRecord";
-  const headToHead = layout.sections.includes("headToHead");
   const again = useMutation({
     mutationFn: () => startRun(api, { name: run.name }),
     onSuccess: async ({ runId }) => {
@@ -216,12 +131,8 @@ export function RunResult({
     });
   }, [queryClient]);
 
-  const creatorName = creator?.name ?? "";
   const heads: Record<HeadKey, ReactNode> = {
     headCompleted: t.headCompleted,
-    wonTitle: <GoldName format={t.wonTitle} name={creatorName} />,
-    tiedTitle: <GoldName format={t.tiedTitle} name={creatorName} />,
-    headBehind: t.headBehind((creator?.score ?? 0) + 1 - score, creatorName),
     headFirst: t.headFirst,
     headRecord: t.headRecord,
     headTied: t.headTied,
@@ -231,7 +142,7 @@ export function RunResult({
   };
 
   // The separator stays outside the link, so only the rank is underlined.
-  const worldRank = result.globalRank !== null && (
+  const worldRank = (
     <>
       {" · "}
       <Link
@@ -245,9 +156,7 @@ export function RunResult({
     </>
   );
   let subline: ReactNode;
-  if (layout.subline === "quizRankLine") {
-    subline = t.quizRankLine(result.quizRank, creatorName);
-  } else if (layout.subline === "recordLine" && best.previous !== null) {
+  if (layout.subline === "recordLine" && best.previous !== null) {
     subline = (
       <>
         {t.recordLine(best.previous, result.level)}
@@ -268,7 +177,6 @@ export function RunResult({
     const size = primary ? "min-h-[72px] w-full text-[26px]" : "w-full";
     switch (kind) {
       case "playAgain":
-      case "ownGameWorld":
         return (
           <Button
             variant={variant}
@@ -276,31 +184,24 @@ export function RunResult({
             className={size}
             onClick={() => again.mutate()}
           >
-            {kind === "playAgain" && <RotateCcw aria-hidden="true" />}
-            {kind === "playAgain" ? t.playAgain : t.ownGameWorld}
+            <RotateCcw aria-hidden="true" />
+            {t.playAgain}
           </Button>
         );
       case "shareRun":
       case "shareRecord":
-      case "shareCompleted":
-      case "tellCreator": {
+      case "shareCompleted": {
         const labels = {
           shareRun: t.shareRun(score),
           shareRecord: t.shareRecord,
           shareCompleted: t.shareCompleted,
-          tellCreator: t.tellCreator(creatorName),
         };
         return (
           <Button
             variant={variant}
             guarded={guarded}
             className={size}
-            onClick={(event) =>
-              setSharing({
-                message: kind === "tellCreator" ? "won" : "run",
-                opener: event.currentTarget,
-              })
-            }
+            onClick={(event) => setOpener(event.currentTarget)}
           >
             <Share2 aria-hidden="true" />
             {labels[kind]}
@@ -341,36 +242,26 @@ export function RunResult({
             "outline-none",
             record
               ? "text-[26px] font-extrabold text-accent"
-              : layout.head === "headCompleted" || headToHead
+              : layout.head === "headCompleted"
                 ? "mt-1 text-[30px] leading-[1.05] font-extrabold"
                 : "text-xl font-bold text-foreground-muted",
           )}
         >
           {heads[layout.head]}
         </h1>
-        {/* Head-to-head bars carry both scores, so the hero would repeat one. */}
-        {!headToHead && (
-          <p
-            className={cn(
-              "leading-[0.9] font-extrabold tabular-nums",
-              layout.head === "headCompleted"
-                ? "text-[104px] text-accent"
-                : record
-                  ? "text-[96px]"
-                  : "text-[84px]",
-            )}
-          >
-            {score}
-          </p>
-        )}
+        <p
+          className={cn(
+            "leading-[0.9] font-extrabold tabular-nums",
+            layout.head === "headCompleted"
+              ? "text-[104px] text-accent"
+              : record
+                ? "text-[96px]"
+                : "text-[84px]",
+          )}
+        >
+          {score}
+        </p>
         <p className="text-[17px] text-foreground-soft">{subline}</p>
-        {layout.subline === "quizRankLine" && best.isNew && (
-          <p className="mt-2 rounded-full bg-accent px-3.5 py-1 text-[15px] font-extrabold text-accent-ink">
-            {best.previous === null
-              ? t.recordBadgeFirst
-              : t.recordBadge(best.previous)}
-          </p>
-        )}
       </header>
       {layout.sections.map((section) => {
         switch (section) {
@@ -395,26 +286,6 @@ export function RunResult({
                 <GapBar key={section} previous={best.previous} score={score} />
               )
             );
-          case "challengeNote":
-            return (
-              <p
-                key={section}
-                className="text-center text-base text-foreground-soft"
-              >
-                {t.challengeNote}
-              </p>
-            );
-          case "headToHead":
-            return (
-              creator && (
-                <HeadToHead
-                  key={section}
-                  name={run.name}
-                  score={score}
-                  creator={creator}
-                />
-              )
-            );
         }
       })}
       {/* Below 600 px of height a sticky bar would cover too much of the result, so it scrolls with it. */}
@@ -428,15 +299,13 @@ export function RunResult({
         {layout.secondary && action(layout.secondary, false)}
       </div>
       <ShareSheet
-        opener={sharing?.opener ?? null}
+        opener={opener}
         text={buildShareText(locale, {
+          name: run.name,
           score,
-          level: result.level,
-          cells: runCells(result),
-          url: `${window.location.origin}/q/${run.quizId}`,
-          wonOver: sharing?.message === "won" ? creatorName : undefined,
+          shareId: result.shareId,
         })}
-        onClose={() => setSharing(null)}
+        onClose={() => setOpener(null)}
       />
     </section>
   );

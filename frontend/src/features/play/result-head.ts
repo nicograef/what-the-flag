@@ -2,9 +2,6 @@ import type { RunResultData } from "@/features/play/api";
 
 export type HeadKey =
   | "headCompleted"
-  | "wonTitle"
-  | "tiedTitle"
-  | "headBehind"
   | "headFirst"
   | "headRecord"
   | "headTied"
@@ -12,22 +9,12 @@ export type HeadKey =
   | "headTimeout"
   | "headOver";
 
-export type SublineKey = "scoreLine" | "quizRankLine" | "recordLine";
+export type SublineKey = "scoreLine" | "recordLine";
 
-export type Section =
-  | "completedSquares"
-  | "headToHead"
-  | "learningCard"
-  | "challengeNote"
-  | "gapBar";
+export type Section = "completedSquares" | "learningCard" | "gapBar";
 
 export type ResultAction =
-  | "shareCompleted"
-  | "shareRecord"
-  | "shareRun"
-  | "tellCreator"
-  | "playAgain"
-  | "ownGameWorld";
+  "shareCompleted" | "shareRecord" | "shareRun" | "playAgain";
 
 export interface ResultHead {
   /** The row of the PRD's result table. */
@@ -39,17 +26,10 @@ export interface ResultHead {
   secondary: ResultAction | null;
 }
 
-/** The creator of the run's quiz, as the quiz endpoint reports it; null for a hidden one. */
-export interface ResultCreator {
-  score: number;
-  own: boolean;
-}
-
 const shares = new Set<ResultAction>([
   "shareCompleted",
   "shareRecord",
   "shareRun",
-  "tellCreator",
 ]);
 
 /** Whether the run ended near the best before it: a gap of at most 3, or of at most 15 % of that best. */
@@ -71,10 +51,8 @@ function row(
 
 function firstMatch(
   result: Pick<RunResultData, "endReason" | "score" | "best">,
-  creator: ResultCreator | null,
 ): ResultHead {
   const { endReason, score, best } = result;
-  const challenge = creator !== null && !creator.own;
   const learned: Section[] = ["learningCard"];
 
   if (endReason === "completed") {
@@ -87,39 +65,9 @@ function firstMatch(
       "playAgain",
     );
   }
-  if (challenge && score > creator.score) {
-    return row(
-      2,
-      "wonTitle",
-      "quizRankLine",
-      ["headToHead", ...learned, "challengeNote"],
-      "tellCreator",
-      "ownGameWorld",
-    );
-  }
-  if (challenge && score === creator.score) {
-    return row(
-      3,
-      "tiedTitle",
-      "quizRankLine",
-      ["headToHead", ...learned, "challengeNote"],
-      "tellCreator",
-      "ownGameWorld",
-    );
-  }
-  if (challenge) {
-    return row(
-      4,
-      "headBehind",
-      "quizRankLine",
-      [...learned, "challengeNote"],
-      "ownGameWorld",
-      "shareRun",
-    );
-  }
   if (best.isNew && best.previous === null) {
     return row(
-      5,
+      2,
       "headFirst",
       "scoreLine",
       learned,
@@ -129,7 +77,7 @@ function firstMatch(
   }
   if (best.isNew) {
     return row(
-      6,
+      3,
       "headRecord",
       "recordLine",
       learned,
@@ -139,7 +87,7 @@ function firstMatch(
   }
   if (best.previous !== null && score === best.previous) {
     return row(
-      7,
+      4,
       "headTied",
       "scoreLine",
       ["gapBar", ...learned],
@@ -149,7 +97,7 @@ function firstMatch(
   }
   if (best.previous !== null && isNear(best.previous, score)) {
     return row(
-      8,
+      5,
       "headNearMiss",
       "scoreLine",
       ["gapBar", ...learned],
@@ -158,9 +106,9 @@ function firstMatch(
     );
   }
   if (endReason === "timeout") {
-    return row(9, "headTimeout", "scoreLine", learned, "playAgain", "shareRun");
+    return row(6, "headTimeout", "scoreLine", learned, "playAgain", "shareRun");
   }
-  return row(10, "headOver", "scoreLine", learned, "playAgain", "shareRun");
+  return row(7, "headOver", "scoreLine", learned, "playAgain", "shareRun");
 }
 
 /**
@@ -169,9 +117,8 @@ function firstMatch(
  */
 export function selectHead(
   result: Pick<RunResultData, "endReason" | "score" | "best">,
-  creator: ResultCreator | null,
 ): ResultHead {
-  const head = firstMatch(result, creator);
+  const head = firstMatch(result);
   if (result.score > 0) return head;
   const actions = [head.primary, head.secondary].filter(
     (a): a is ResultAction => a !== null && !shares.has(a),
