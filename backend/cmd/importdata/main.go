@@ -121,7 +121,7 @@ func run(rootDir string, o options, stdout, stderr io.Writer) int {
 	if err := write(root, st.all, ownedDirs); err != nil {
 		return fail(err.Error())
 	}
-	warnings := cldrGaps(src, st.ds)
+	warnings := append(cldrGaps(src, st.ds), geographyGaps(src, st.ds)...)
 	var bare []string
 	for _, c := range st.ds.Countries {
 		if len(c.Facts) == 0 {
