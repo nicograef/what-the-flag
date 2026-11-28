@@ -28,7 +28,7 @@ Route /. Shown while `/api/me` has no `lastName`, and when `/api/me` fails. The 
 1. One headline. The flag collage is decoration (`aria-hidden`).
 2. Three numbered rules: time limit, a level every 5 questions up to level 10, one miss ends the run.
 3. Name field: label above, 56 px tall, maxlength 20, autocomplete nickname. The hint says the name is public.
-4. HoldButton. On touch, hold 400 ms while the fill runs left to right; releasing early cancels. A click, Enter or Space starts at once.
+4. HoldButton. On touch, hold 300 ms while the fill runs left to right; releasing early cancels. A click, Enter or Space starts at once.
 5. On touch, one line connects the start hold to answering.
 
 ## 02 · Home, returning player
@@ -62,7 +62,7 @@ Route /play/:runId. The core screen. No site header. Play header: level and stre
 4. Timer bar from the server deadline (existing Countdown logic). Gold, orange at 5 s, red at 3 s, plus the number.
 5. Prompt: question text, then a flag (232×174) or a word (28–46 px, gold, at most two lines). A NOT question adds the NICHT pill.
 6. AnswerOption: full width, at least 64 px, 12 px gap for text; 2×2 grid, at least 124 px for flags.
-   On touch, hold 400 ms to answer; sliding off or releasing early cancels. A click, Enter or Space answers at once.
+   On touch, hold 300 ms to answer; sliding off or releasing early cancels. A click, Enter or Space answers at once.
    Options are `aria-disabled` for the first 400 ms of each question (arming).
 7. On touch, the hint line shows for the first three questions of a first run. While a press is held it reads "Festhalten …".
 
@@ -98,10 +98,10 @@ The 1.3 s reveal after a wrong answer, before the result screen. It only marks; 
 
 Clean: [screens/F-GameOver.png](screens/F-GameOver.png) · Prototype: [prototypes/F-GameOver.dc.html](prototypes/F-GameOver.dc.html)
 
-Route /play/:runId when the run ended near the personal best. Order: head, score line, run strip, learning card, gap bar, then the sticky action bar.
+Route /play/:runId when the run ended near the personal best. Order: head, score line, learning card, gap bar, then the sticky action bar.
 
 1. The head follows the PRD's result table. "So knapp!" needs a gap of at most 3, or at most 15 % of the best. A far miss reads "Vorbei!" or "Zeit abgelaufen".
-2. Run strip: one square per answer in blocks of five. The miss square carries a cross. The same pattern goes into the share text.
+2. No run strip on the screen; the share text carries it as emoji.
 3. Gap bar: the questions to a new record. It shows only on a tie or a near miss.
 4. Learning card, exactly one per run: the correct answer beside the pick, one template sentence and a fact row.
    The image shows a curated hook in place of the sentence. [prd-memory-hooks.md](../prds/prd-memory-hooks.md) adds hooks under the sentence; they are absent until it ships.
@@ -197,7 +197,7 @@ Clean: [screens/F-Won.png](screens/F-Won.png) · Prototype: [prototypes/F-Won.dc
 Result screen of a challenge run that beat the creator. Closes the loop back to the challenger.
 
 1. Shown when the score is above the creator's. Equal: "Gleichstand mit Nico". Below: "Noch N, um Nico zu schlagen". The PRD's result table sets each row's sections.
-2. Head-to-head bars: player against creator. The run strip and the learning card follow; the image lacks both.
+2. Head-to-head bars: player against creator. The learning card follows; the image lacks it.
 3. Explains why the run is not on the global leaderboard and points to an own game.
 4. Share leads: the same challenge link with the new score in the text ("Ich habe 31 in Nicos Quiz geschafft").
 

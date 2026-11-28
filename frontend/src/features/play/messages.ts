@@ -127,8 +127,6 @@ export const messages = defineMessages<{
   recordBadge: (old: number) => string;
   recordBadgeFirst: string;
   gapToRecord: (n: number) => string;
-  runStripWrong: (n: number) => string;
-  runStripTimeout: (n: number) => string;
   runStripCompleted: (n: number) => string;
   challengeNote: string;
   playAgain: string;
@@ -419,8 +417,6 @@ export const messages = defineMessages<{
     recordBadge: (old) => `Neuer Rekord · vorher ${old}`,
     recordBadgeFirst: "Dein erster Rekord",
     gapToRecord: (n) => `Noch ${n} bis zum neuen Rekord`,
-    runStripWrong: (n) => `Dein Lauf: ${n} richtig, dann ein Fehler`,
-    runStripTimeout: (n) => `Dein Lauf: ${n} richtig, dann lief die Zeit ab`,
     runStripCompleted: (n) => `Dein Lauf: alle ${n} richtig`,
     challengeNote:
       "Herausforderungen zählen nur in diesem Quiz. Für die Weltrangliste startest du ein eigenes Spiel.",
@@ -719,8 +715,6 @@ export const messages = defineMessages<{
     recordBadge: (old) => `New record · before ${old}`,
     recordBadgeFirst: "Your first record",
     gapToRecord: (n) => `${n} more for a new record`,
-    runStripWrong: (n) => `Your run: ${n} correct, then a miss`,
-    runStripTimeout: (n) => `Your run: ${n} correct, then time ran out`,
     runStripCompleted: (n) => `Your run: all ${n} correct`,
     challengeNote:
       "Challenges count only in this quiz. Start your own game for the world leaderboard.",

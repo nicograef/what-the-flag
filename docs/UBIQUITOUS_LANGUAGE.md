@@ -59,11 +59,11 @@
 | Level | The difficulty step of a run position, 1 to 10: one per five questions, level 10 from question 46 on. It sets the question types and target fame a question can have; the server sends it with every question and the result. | stage, band, round; tier (a tier is a question type's difficulty) |
 | Rank name | The neutral title of a level shown beside its number, from Neuling (1) to Legende (10). | level name, theme |
 | Personal best | The highest score over a player's ended runs, kept on the server per player key and sent as `best`. | high score; record is fine in UI copy |
-| Hold to answer | Committing an option by holding it 400 ms with a touch or pen; a mouse click or a key commits at once. | long press, confirm |
+| Hold to answer | Committing an option by holding it 300 ms with a touch or pen; a mouse click or a key commits at once. | long press, confirm |
 | Arming | The 400 ms after a question renders in which its options ignore presses. | cooldown, debounce |
 | Result guard | The 1000 ms after a result renders in which its buttons ignore presses. | cooldown, debounce |
 | Learning card | The one card on the result screen after a miss: the correct option beside the pick, one sentence and a row of the target's key facts. | fact card, tip, info box |
-| Run strip | One square per answer of a run in blocks of five, shown on the result and in the share text. | emoji grid, history |
+| Run strip | One square per answer of a run in blocks of five, shown in the share text. | emoji grid, history |
 
 ## Terms of follow-up PRDs
 

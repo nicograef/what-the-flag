@@ -39,7 +39,7 @@ function MarkIcon({
 }
 
 /**
- * One answer. A touch or pen holds it for 400 ms; a click, Enter or Space answers at once.
+ * One answer. A touch or pen holds it for 300 ms; a click, Enter or Space answers at once.
  * While `armed` is false, or once answered, it is `aria-disabled` and ignores activation.
  */
 export function AnswerOption({

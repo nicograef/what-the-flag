@@ -59,6 +59,19 @@ async function startPlaying(
   return { api, ids, ...rendered };
 }
 
+it("says the next question is coming only when it loads slowly", async () => {
+  const { api, ids, user } = await startPlaying();
+  api.delayOnce(`GET /api/runs/${ids.runId}`, 2000);
+
+  await answer(user, "Deutschland");
+  expect(await screen.findByText("Richtig!")).toBeInTheDocument();
+  // The level-up reveal lasts 1100 ms; the hint waits 500 ms more of loading.
+  await advance(1400);
+  expect(screen.queryByText("Nächste Frage kommt …")).not.toBeInTheDocument();
+  await advance(400);
+  expect(screen.getByText("Nächste Frage kommt …")).toBeInTheDocument();
+});
+
 it("reveals a correct answer, then shows the next question", async () => {
   const { api, user } = await startPlaying();
   expect(screen.queryByText(/Willkommen zurück/)).not.toBeInTheDocument();
@@ -211,7 +224,7 @@ it("keeps the pick and retries after a network error", async () => {
   expect(screen.queryByRole("alert")).not.toBeInTheDocument();
 });
 
-it("shows the result head and run strip after a wrong answer", async () => {
+it("shows the result head after a wrong answer", async () => {
   const { user } = await startPlaying({ globalRank: 12 });
 
   await answer(user, "Frankreich");
@@ -229,9 +242,6 @@ it("shows the result head and run strip after a wrong answer", async () => {
   expect(screen.getByText(/^richtig in Folge/)).toHaveTextContent(
     "richtig in Folge · Level 1 · dein bester Platz: 12 weltweit",
   );
-  expect(
-    screen.getByRole("img", { name: "Dein Lauf: 0 richtig, dann ein Fehler" }),
-  ).toBeInTheDocument();
   expect(
     screen.queryByRole("button", { name: /Wer schafft mehr/ }),
   ).not.toBeInTheDocument();
@@ -583,12 +593,12 @@ async function armed(name: string): Promise<HTMLElement> {
 }
 
 describe("hold to answer", () => {
-  it("a 400 ms touch hold answers", async () => {
+  it("a 300 ms touch hold answers", async () => {
     const { api } = await startPlaying();
     const option = await armed("Deutschland");
 
     fireEvent.pointerDown(option, touch);
-    await advance(300);
+    await advance(200);
     expect(answers(api)).toEqual([]);
     await advance(100);
     fireEvent.pointerUp(option, touch);
@@ -599,12 +609,12 @@ describe("hold to answer", () => {
     });
   });
 
-  it("a touch release at 300 ms answers nothing", async () => {
+  it("a touch release at 200 ms answers nothing", async () => {
     const { api } = await startPlaying();
     const option = await armed("Deutschland");
 
     fireEvent.pointerDown(option, touch);
-    await advance(300);
+    await advance(200);
     fireEvent.pointerUp(option, touch);
     fireEvent.click(option);
     await advance(1000);
@@ -649,7 +659,7 @@ describe("hold to answer", () => {
     fireEvent.pointerDown(option, touch);
     await advance(100);
     setNow(15_000);
-    await advance(200);
+    await advance(100);
     expect(screen.getByText("0 s")).toBeInTheDocument();
     expect(answers(api)).toEqual([]);
     await advance(100);

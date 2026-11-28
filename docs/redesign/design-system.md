@@ -26,7 +26,7 @@ One dark theme (D15). The game look is part of the identity.
 | `accent` | `#FFC93C` | Primary buttons, score highlights, focus ring | 11.8:1 on `background` |
 | `accent-ink` | `#2A1B00` | Text on `accent` | 10.9:1 |
 | `accent-edge` | `#C7901A` | 3D bottom edge of primary buttons | — |
-| `success` | `#34D399` | Correct option, run strip | ink `#062B1D`, 8:1 |
+| `success` | `#34D399` | Correct option | ink `#062B1D`, 8:1 |
 | `success-edge` | `#1F9E6E` | 3D edge of a correct option | — |
 | `danger` | `#FF6B7A` | Chosen wrong option, miss square | ink `#3A0009`, 6.5:1 |
 | `danger-edge` | `#C23A4A` | 3D edge of a wrong option | — |
@@ -41,7 +41,6 @@ Rules:
 
 - Correct and wrong are never told apart by colour alone. `success` and `danger` merge under deuteranopia (1.17:1).
   - Options and chips carry a check or a cross icon, plus "richtige Antwort" / "deine Antwort" for screen readers.
-  - The run strip's miss square carries a cross glyph, a timeout square a clock glyph.
   - A missed level pip is drawn as a cross.
 - `negation` is reserved for the NOT pill. No other element uses it.
 
@@ -89,7 +88,7 @@ Each maps to one React component.
 | --- | --- | --- | --- |
 | `Button` (primary) | 68–72 px tall, `accent` fill, `accent-ink` text, 6 px `accent-edge` bottom shadow, 2 px transparent border; presses down 3 px | default, pressed, guarded (dimmed, fades in) | real `<button>`/`<a>`; guarded means `aria-disabled` with activation ignored, same label |
 | `Button` (secondary) | 56 px, 2 px `border-strong` outline, transparent | default, pressed, guarded | same |
-| `HoldButton` | Primary button with a fill layer that grows left→right over 400 ms during a touch or pen hold | idle, holding (fill runs, 3 px `accent` inset ring), committed | mouse click, Enter and Space commit at once; `aria-describedby` points at a static text naming every method |
+| `HoldButton` | Primary button with a fill layer that grows left→right over 300 ms during a touch or pen hold | idle, holding (fill runs, 3 px `accent` inset ring), committed | mouse click, Enter and Space commit at once; `aria-describedby` points at a static text naming every method |
 | `AnswerOption` | Text: full width, `min-height` 64 px, `surface-2`, 5 px dark bottom edge, 2 px transparent border, text left and wrapping. Flag: 2×2 grid cell, `min-height` 124 px, flag 128×96 centred | arming (30 %), ready, holding (fill 32 % `accent`), correct (`success`, check), chosen wrong (`danger`, cross, shake), dimmed (35 %), sending (spinner) | `<button>`; arming uses `aria-disabled`, so options stay in the tab order; flag options labelled "Flagge 1–4"; after reveal the label gains ", richtige Antwort" / ", deine Antwort" |
 | `NotPill` | Pill on the top edge of the prompt card: "NICHT" / "NOT", `negation` fill, `negation-ink` text, 13 px, weight 800 | — | `aria-hidden`: the question sentence carries NICHT/NOT for screen readers |
 | `LevelPips` | "Level N · Rank" in `foreground-muted` 14 px, five 8 px bars | done `accent`; current `accent` 45 %; open: transparent with a 2 px `border-strong` outline; a miss pip is a `danger` cross | the label is the accessible part and adds sr-only "Frage N von 5"; pips `aria-hidden` |
@@ -97,7 +96,6 @@ Each maps to one React component.
 | `GapPill` | 13 px line under the streak pill: "Rekord in N" / "Rekord eingestellt" / "Neuer Rekord", or the creator variants | `foreground-muted` → `accent` | plain text |
 | `TimerBar` | 12 px `surface` track, `accent` fill by remaining time, number right | `accent` > 5 s, `warning` ≤ 5 s, `danger` ≤ 3 s; dimmed while paused | `role=progressbar` with `aria-valuetext` in seconds, as today |
 | `Toast` | Gold pill with star icon, scales in | level-up, record, creator passed | text goes to the persistent `role=status` region |
-| `RunStrip` | 14 px squares, 3 px gap, blocks of five with 10 px gap, two blocks per row; more than 10 answers show "×{k}" then the last two blocks | correct `success`; miss `danger` with a cross glyph; timeout `danger` with a clock glyph | `role=img` with a sentence |
 | `LearningCard` | `surface`, 2 px `accent` inner ring, "Merk dir das" with bulb icon; correct vs pick (flags 112×84 with captions, or 44 px chips); one sentence; a fact row (`<dl>`) of name and flag, capital, continent, languages, currencies | — | `<section aria-labelledby>`; flags as `role=img` with country names |
 | `DidYouKnowCard` | Ships with [prd-did-you-know.md](../prds/prd-did-you-know.md): `info-surface`, globe icon, "Wusstest du?", one fact or a phrase grid, a 44 px source link | fact, phrases (wrapping grid of tiles) | `<aside>`; phrases in a `<dl>` with `lang` and `dir` on each foreign word |
 | `Sheet` | Native `<dialog>` opened with `showModal()`, bottom-aligned, `surface`, 28 px top radius, grab handle; `::backdrop` 60–72 % | open | focus moves in; Escape closes; focus returns to the trigger; the background is inert |
@@ -113,9 +111,9 @@ Focus ring: 3 px with a 2 px offset. It is `accent` on dark surfaces and `foregr
 | Name | Value | Why |
 | --- | --- | --- |
 | Arming | 400 ms after a question renders; options `aria-disabled` at 30 % opacity | A press carried over from the last question does nothing |
-| Hold (touch, pen) | Commits 400 ms after `pointerdown` while the pointer is still on the option | No touch answer can arrive within the server's 300 ms "too fast" window |
+| Hold (touch, pen) | Commits 300 ms after `pointerdown` while the pointer is still on the option | No touch answer can arrive within the server's 300 ms "too fast" window |
 | Mouse, keyboard, assistive tech | A click, Enter or Space commits at once once arming ends | The hold guards thumbs; other inputs don't slip |
-| Hold cancel | Release before 400 ms, a `pointermove` more than 12 px outside the option, or `pointercancel` | Sliding off is the escape hatch; touch pointers are captured, so `pointerleave` never fires |
+| Hold cancel | Release before 300 ms, a `pointermove` more than 12 px outside the option, or `pointercancel` | Sliding off is the escape hatch; touch pointers are captured, so `pointerleave` never fires |
 | Hold at 0 s | A running hold completes and commits; the expiry waits for it | The server's 2 s grace accepts it |
 | Reveal, correct | 650 ms; 1100 ms with a toast | Long enough to see the result, short enough to keep the flow |
 | Reveal, wrong | 1300 ms, then the result screen | Time to see the correct answer |

@@ -17,7 +17,6 @@ export type SublineKey = "scoreLine" | "quizRankLine" | "recordLine";
 export type Section =
   | "completedSquares"
   | "headToHead"
-  | "runStrip"
   | "learningCard"
   | "challengeNote"
   | "gapBar";
@@ -76,7 +75,7 @@ function firstMatch(
 ): ResultHead {
   const { endReason, score, best } = result;
   const challenge = creator !== null && !creator.own;
-  const learned: Section[] = ["runStrip", "learningCard"];
+  const learned: Section[] = ["learningCard"];
 
   if (endReason === "completed") {
     return row(

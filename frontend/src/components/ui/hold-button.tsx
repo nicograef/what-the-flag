@@ -14,7 +14,7 @@ import { cn } from "cn";
 import { buttonClass } from "@/components/ui/button";
 
 /** How long a touch or pen pointer holds before it commits. */
-export const holdMs = 400;
+export const holdMs = 300;
 /** How far, in px, a held pointer may move outside the element before the hold cancels. */
 const slopPx = 12;
 /** A click this long after a touch release still belongs to that touch. */
@@ -76,7 +76,7 @@ interface Hold {
 }
 
 /**
- * Hold to activate. A touch or pen pointer commits 400 ms after `pointerdown` while it stays down
+ * Hold to activate. A touch or pen pointer commits 300 ms after `pointerdown` while it stays down
  * and within 12 px of the element. A click no touch preceded, so mouse, Enter, Space and
  * assistive tech, commits at once.
  */
@@ -217,7 +217,7 @@ export function HoldFill({
 }
 
 /**
- * A primary button that a touch or pen pointer holds for 400 ms; a click, Enter or Space commits
+ * A primary button that a touch or pen pointer holds for 300 ms; a click, Enter or Space commits
  * at once. Its label names the hold where the primary pointer is coarse.
  */
 export function HoldButton({

@@ -132,6 +132,7 @@ function Run({ runId }: { runId: string }): ReactNode {
   const {
     query,
     reveal,
+    slowNext,
     busy,
     sending,
     isRetrying,
@@ -247,7 +248,8 @@ function Run({ runId }: { runId: string }): ReactNode {
         )}
       </>
     );
-    hint = shown.finished ? t.resultSoon : t.nextSoon;
+    // Only a slow network earns the hint; a quick load would flash it.
+    if (slowNext) hint = shown.finished ? t.resultSoon : t.nextSoon;
   } else if (shown) {
     const title = shown.timedOut
       ? t.timedOut

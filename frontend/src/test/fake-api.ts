@@ -19,10 +19,11 @@ export class StatusReply {
   }
 }
 
-/** A one-shot trouble: a lost request or response, or an error envelope. */
+/** A one-shot trouble: a lost request or response, an error envelope, or a slow reply. */
 type Upset =
   | { kind: "lost"; delivered: boolean }
-  | { kind: "error"; status: number; code: string };
+  | { kind: "error"; status: number; code: string }
+  | { kind: "slow"; ms: number };
 
 type Reply = {
   status: number;
@@ -64,6 +65,11 @@ export class FakeApi {
     return this.upset(route, { kind: "error", status, code });
   }
 
+  /** The route's next fetch replies as usual, `ms` later. */
+  delayOnce(route: string, ms: number): this {
+    return this.upset(route, { kind: "slow", ms });
+  }
+
   private upset(route: string, upset: Upset): this {
     this.upsets.set(route, [...(this.upsets.get(route) ?? []), upset]);
     return this;
@@ -85,6 +91,9 @@ export class FakeApi {
     this.calls.push(call);
 
     const upset = this.upsets.get(call.route)?.shift();
+    if (upset?.kind === "slow") {
+      await new Promise((resolve) => setTimeout(resolve, upset.ms));
+    }
     if (upset?.kind === "error") {
       return new Response(
         JSON.stringify({

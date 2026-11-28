@@ -101,7 +101,7 @@ Three weak links:
 
 | Risk | Mitigation |
 | --- | --- |
-| Hold feels slow to fast players | 400 ms is short; mouse and keyboard answer at once; domain phase 8 measures response time per type and level after release |
+| Hold feels slow to fast players | 300 ms is short; mouse and keyboard answer at once; domain phase 8 measures response time per type and level after release |
 | Players don't discover the hold | The home start button teaches it; a hint line shows for the first three questions of a first run; a tap shows "Festhalten …" |
 | Dark-only theme | Contrast checked for every pair; a light theme stays possible through tokens |
 | Wrong facts in "Wusstest du?" | Facts in own words, a source URL per fact and a review step ([prd-did-you-know.md](../prds/prd-did-you-know.md)) |

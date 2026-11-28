@@ -20,7 +20,6 @@ import {
   type ResultAction,
   type ResultCreator,
 } from "@/features/play/result-head";
-import { RunStrip } from "@/features/play/run-strip";
 import { ShareSheet } from "@/features/play/share-sheet";
 import { buildShareText } from "@/features/play/share-text";
 import { runCells } from "@/features/play/strip";
@@ -264,12 +263,6 @@ export function RunResult({
     );
   }
 
-  const cells = runCells(result);
-  const stripLabel =
-    result.endReason === "timeout"
-      ? t.runStripTimeout(score)
-      : t.runStripWrong(score);
-
   function action(kind: ResultAction, primary: boolean): ReactNode {
     const variant = primary ? "primary" : "secondary";
     const size = primary ? "min-h-[72px] w-full text-[26px]" : "w-full";
@@ -383,8 +376,6 @@ export function RunResult({
         switch (section) {
           case "completedSquares":
             return <CompletedSquares key={section} score={score} />;
-          case "runStrip":
-            return <RunStrip key={section} cells={cells} label={stripLabel} />;
           case "learningCard":
             return (
               // Only the miss rows list the card, and only a miss sends `last` and `fact`.
@@ -441,7 +432,7 @@ export function RunResult({
         text={buildShareText(locale, {
           score,
           level: result.level,
-          cells,
+          cells: runCells(result),
           url: `${window.location.origin}/q/${run.quizId}`,
           wonOver: sharing?.message === "won" ? creatorName : undefined,
         })}

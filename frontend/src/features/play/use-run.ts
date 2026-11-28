@@ -27,6 +27,8 @@ interface LoadedRun {
 
 /** How long past the deadline the server still accepts an answer. */
 const graceMs = 2000;
+/** How long the next state may load after a reveal before the screen says it is coming. */
+const slowNextMs = 500;
 /** The waits between retries of an answer lost to the network. */
 const backoffMs = [500, 1000, 2000];
 
@@ -57,6 +59,8 @@ interface UseRun {
   query: UseQueryResult<LoadedRun>;
   /** The outcome of the last answer while it shows; the query is disabled meanwhile. */
   reveal: Outcome | null;
+  /** True once the state after a reveal has loaded for longer than `slowNextMs`. */
+  slowNext: boolean;
   /** True while an answer is in flight or its outcome shows; the question takes no answer meanwhile. */
   busy: boolean;
   /** The option on its way to the server; null when nothing is sent. */
@@ -88,6 +92,7 @@ export function useRun(
   const api = useApiClient();
   const [reveal, setReveal] = useState<Outcome | null>(null);
   const [isRetrying, setRetrying] = useState(false);
+  const [slowNext, setSlowNext] = useState(false);
   const query = useQuery(runQueryOptions(api, runId, reveal === null));
   const { refetch } = query;
   /** The position an answer went out for: a hold, a click, a key and the expiry share it. */
@@ -161,10 +166,19 @@ export function useRun(
   useEffect(() => {
     if (!reveal) return;
     const delay = delayOf.current(reveal);
+    let slow: ReturnType<typeof setTimeout> | undefined;
     const timer = setTimeout(() => {
-      void refetch().finally(() => setReveal(null));
+      slow = setTimeout(() => setSlowNext(true), slowNextMs);
+      void refetch().finally(() => {
+        clearTimeout(slow);
+        setSlowNext(false);
+        setReveal(null);
+      });
     }, delay);
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      clearTimeout(slow);
+    };
   }, [reveal, refetch]);
 
   const question = query.data?.state.question;
@@ -235,6 +249,7 @@ export function useRun(
   return {
     query,
     reveal,
+    slowNext,
     busy,
     sending: mutation.isPending ? (variables?.option ?? null) : null,
     isRetrying,

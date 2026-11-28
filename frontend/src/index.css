@@ -79,8 +79,8 @@
   --animate-fade-in: fade-in 300ms ease-out;
   --animate-shake: shake 320ms ease-in-out;
   --animate-pop: pop 700ms ease-out;
-  --animate-hold-fill: hold-fill 400ms linear forwards;
-  --animate-hold-fill-up: hold-fill-up 400ms linear forwards;
+  --animate-hold-fill: hold-fill 300ms linear forwards;
+  --animate-hold-fill-up: hold-fill-up 300ms linear forwards;
   --animate-toast: toast 1s ease-out forwards;
   --animate-confetti: confetti 1.6s ease-in forwards;
   --animate-rise: rise 300ms ease-out;
