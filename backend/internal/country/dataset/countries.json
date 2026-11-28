@@ -21,6 +21,8 @@
       "currencies": [
         "EUR"
       ],
+      "callingCode": "+376",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "b246d536c6",
       "lookalikes": []
@@ -48,6 +50,8 @@
       "currencies": [
         "AED"
       ],
+      "callingCode": "+971",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "fa70ff26ca",
       "lookalikes": []
@@ -76,6 +80,8 @@
       "currencies": [
         "AFN"
       ],
+      "callingCode": "+93",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "b838aa65e7",
       "lookalikes": []
@@ -101,6 +107,8 @@
       "currencies": [
         "XCD"
       ],
+      "callingCode": "+1",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "b609406c07",
       "lookalikes": []
@@ -126,6 +134,8 @@
       "currencies": [
         "ALL"
       ],
+      "callingCode": "+355",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "213fda8799",
       "lookalikes": []
@@ -155,6 +165,8 @@
       "currencies": [
         "AMD"
       ],
+      "callingCode": "+374",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "a5f08d19cd",
       "lookalikes": []
@@ -187,6 +199,8 @@
       "currencies": [
         "AOA"
       ],
+      "callingCode": "+244",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "d9cc2194a5",
       "lookalikes": []
@@ -219,6 +233,8 @@
       "currencies": [
         "ARS"
       ],
+      "callingCode": "+54",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "fc0451c2f9",
       "lookalikes": []
@@ -244,6 +260,8 @@
       "currencies": [
         "EUR"
       ],
+      "callingCode": "+43",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "ce1cbf6d87",
       "lookalikes": []
@@ -269,6 +287,8 @@
       "currencies": [
         "AUD"
       ],
+      "callingCode": "+61",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "7a162dd4cf",
       "lookalikes": []
@@ -300,6 +320,8 @@
       "currencies": [
         "AZN"
       ],
+      "callingCode": "+994",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "5ac3c0ca12",
       "lookalikes": []
@@ -327,6 +349,8 @@
       "currencies": [
         "BAM"
       ],
+      "callingCode": "+387",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "652954ca73",
       "lookalikes": []
@@ -352,6 +376,8 @@
       "currencies": [
         "BBD"
       ],
+      "callingCode": "+1",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "cfc04ec33d",
       "lookalikes": []
@@ -377,6 +403,8 @@
       "currencies": [
         "BDT"
       ],
+      "callingCode": "+880",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "61a0bb02e5",
       "lookalikes": []
@@ -408,6 +436,8 @@
       "currencies": [
         "EUR"
       ],
+      "callingCode": "+32",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "5964f0a157",
       "lookalikes": []
@@ -439,6 +469,8 @@
       "currencies": [
         "XOF"
       ],
+      "callingCode": "+226",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "c8414d1305",
       "lookalikes": []
@@ -466,6 +498,8 @@
       "currencies": [
         "EUR"
       ],
+      "callingCode": "+359",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "99fcabf15a",
       "lookalikes": []
@@ -491,6 +525,8 @@
       "currencies": [
         "BHD"
       ],
+      "callingCode": "+973",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "3329c08c2b",
       "lookalikes": []
@@ -520,6 +556,8 @@
       "currencies": [
         "BIF"
       ],
+      "callingCode": "+257",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "6ad42561f4",
       "lookalikes": []
@@ -550,6 +588,8 @@
       "currencies": [
         "XOF"
       ],
+      "callingCode": "+229",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "31a0989bd5",
       "lookalikes": []
@@ -576,6 +616,8 @@
         "BND",
         "SGD"
       ],
+      "callingCode": "+673",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "f877fa4307",
       "lookalikes": []
@@ -604,6 +646,8 @@
       "currencies": [
         "BOB"
       ],
+      "callingCode": "+591",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "4c4363b622",
       "lookalikes": []
@@ -631,6 +675,8 @@
       "currencies": [
         "BRL"
       ],
+      "callingCode": "+55",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "e64efd550c",
       "lookalikes": []
@@ -659,6 +705,8 @@
         "BSD",
         "USD"
       ],
+      "callingCode": "+1",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "bd09d85fc3",
       "lookalikes": []
@@ -687,6 +735,8 @@
         "BTN",
         "INR"
       ],
+      "callingCode": "+975",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "ebbaa9874a",
       "lookalikes": []
@@ -720,6 +770,8 @@
       "currencies": [
         "BWP"
       ],
+      "callingCode": "+267",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "8deea6ed8a",
       "lookalikes": []
@@ -746,6 +798,8 @@
       "currencies": [
         "BYN"
       ],
+      "callingCode": "+375",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "585622f44f",
       "lookalikes": []
@@ -773,6 +827,8 @@
       "currencies": [
         "BZD"
       ],
+      "callingCode": "+501",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "08cdc4ceec",
       "lookalikes": []
@@ -812,6 +868,8 @@
       "currencies": [
         "CAD"
       ],
+      "callingCode": "+1",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "a8809b1287",
       "lookalikes": []
@@ -845,6 +903,8 @@
       "currencies": [
         "CDF"
       ],
+      "callingCode": "+243",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "d57799b61c",
       "lookalikes": []
@@ -875,6 +935,8 @@
       "currencies": [
         "XAF"
       ],
+      "callingCode": "+236",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "4cd4ea6471",
       "lookalikes": []
@@ -904,6 +966,8 @@
       "currencies": [
         "XAF"
       ],
+      "callingCode": "+242",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "6c84eaf332",
       "lookalikes": []
@@ -934,6 +998,8 @@
       "currencies": [
         "CHF"
       ],
+      "callingCode": "+41",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "d026041dff",
       "lookalikes": []
@@ -961,6 +1027,8 @@
       "currencies": [
         "XOF"
       ],
+      "callingCode": "+225",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "dad80919fd",
       "lookalikes": []
@@ -990,6 +1058,8 @@
       "currencies": [
         "CLP"
       ],
+      "callingCode": "+56",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "4444e5acae",
       "lookalikes": []
@@ -1023,6 +1093,8 @@
       "currencies": [
         "XAF"
       ],
+      "callingCode": "+237",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "9d5cf6d0dc",
       "lookalikes": []
@@ -1055,6 +1127,8 @@
       "currencies": [
         "CNY"
       ],
+      "callingCode": "+86",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "6b572ba2eb",
       "lookalikes": []
@@ -1083,6 +1157,8 @@
       "currencies": [
         "COP"
       ],
+      "callingCode": "+57",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "8ee02471d2",
       "lookalikes": []
@@ -1108,6 +1184,8 @@
       "currencies": [
         "CRC"
       ],
+      "callingCode": "+506",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "c83647edeb",
       "lookalikes": []
@@ -1135,6 +1213,8 @@
       "currencies": [
         "CUP"
       ],
+      "callingCode": "+53",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "7f63afb41a",
       "lookalikes": []
@@ -1162,6 +1242,8 @@
       "currencies": [
         "CVE"
       ],
+      "callingCode": "+238",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "8e743d1f41",
       "lookalikes": []
@@ -1190,6 +1272,8 @@
       "currencies": [
         "EUR"
       ],
+      "callingCode": "+357",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "1625a52e09",
       "lookalikes": []
@@ -1217,6 +1301,8 @@
       "currencies": [
         "CZK"
       ],
+      "callingCode": "+420",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "e71bf7b6c3",
       "lookalikes": []
@@ -1249,6 +1335,8 @@
       "currencies": [
         "EUR"
       ],
+      "callingCode": "+49",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "b7720d2173",
       "lookalikes": []
@@ -1278,6 +1366,8 @@
       "currencies": [
         "DJF"
       ],
+      "callingCode": "+253",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "15061051f1",
       "lookalikes": []
@@ -1307,6 +1397,8 @@
       "currencies": [
         "DKK"
       ],
+      "callingCode": "+45",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "2b0f2d6b31",
       "lookalikes": []
@@ -1332,6 +1424,8 @@
       "currencies": [
         "XCD"
       ],
+      "callingCode": "+1",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "f3927a419d",
       "lookalikes": []
@@ -1359,6 +1453,8 @@
       "currencies": [
         "DOP"
       ],
+      "callingCode": "+1",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "8a054b4c5f",
       "lookalikes": []
@@ -1389,6 +1485,8 @@
       "currencies": [
         "DZD"
       ],
+      "callingCode": "+213",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "ba1ff49bc4",
       "lookalikes": []
@@ -1415,6 +1513,8 @@
       "currencies": [
         "USD"
       ],
+      "callingCode": "+593",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "45eaadb895",
       "lookalikes": []
@@ -1442,6 +1542,8 @@
       "currencies": [
         "EUR"
       ],
+      "callingCode": "+372",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "30d7ab2b46",
       "lookalikes": []
@@ -1469,6 +1571,8 @@
       "currencies": [
         "EGP"
       ],
+      "callingCode": "+20",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "848a73f1ec",
       "lookalikes": []
@@ -1499,6 +1603,8 @@
       "currencies": [
         "ERN"
       ],
+      "callingCode": "+291",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "b95d85e968",
       "lookalikes": []
@@ -1531,6 +1637,8 @@
       "currencies": [
         "EUR"
       ],
+      "callingCode": "+34",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "cd188a6f0f",
       "lookalikes": []
@@ -1562,6 +1670,8 @@
       "currencies": [
         "ETB"
       ],
+      "callingCode": "+251",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "957d6f9875",
       "lookalikes": []
@@ -1591,6 +1701,8 @@
       "currencies": [
         "EUR"
       ],
+      "callingCode": "+358",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "ba9d5c7bee",
       "lookalikes": []
@@ -1620,6 +1732,8 @@
       "currencies": [
         "FJD"
       ],
+      "callingCode": "+679",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "683900491e",
       "lookalikes": []
@@ -1645,6 +1759,8 @@
       "currencies": [
         "USD"
       ],
+      "callingCode": "+691",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "149403fae1",
       "lookalikes": []
@@ -1679,6 +1795,8 @@
       "currencies": [
         "EUR"
       ],
+      "callingCode": "+33",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "3bcc2e1ca0",
       "lookalikes": []
@@ -1707,6 +1825,8 @@
       "currencies": [
         "XAF"
       ],
+      "callingCode": "+241",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "2e8d9e9745",
       "lookalikes": []
@@ -1744,6 +1864,8 @@
       "currencies": [
         "GBP"
       ],
+      "callingCode": "+44",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "33ee37a7cb",
       "lookalikes": []
@@ -1769,6 +1891,8 @@
       "currencies": [
         "XCD"
       ],
+      "callingCode": "+1",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "4eb4ba4d53",
       "lookalikes": []
@@ -1801,6 +1925,8 @@
       "currencies": [
         "GEL"
       ],
+      "callingCode": "+995",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "c63c0e127a",
       "lookalikes": []
@@ -1832,6 +1958,8 @@
       "currencies": [
         "GHS"
       ],
+      "callingCode": "+233",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "f307b0243b",
       "lookalikes": []
@@ -1865,6 +1993,8 @@
       "currencies": [
         "GMD"
       ],
+      "callingCode": "+220",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "63a53471af",
       "lookalikes": []
@@ -1896,6 +2026,8 @@
       "currencies": [
         "GNF"
       ],
+      "callingCode": "+224",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "1c7d6e24f9",
       "lookalikes": []
@@ -1926,6 +2058,8 @@
       "currencies": [
         "XAF"
       ],
+      "callingCode": "+240",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "ea1eed94a7",
       "lookalikes": []
@@ -1951,6 +2085,8 @@
       "currencies": [
         "EUR"
       ],
+      "callingCode": "+30",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "000c009325",
       "lookalikes": []
@@ -1978,6 +2114,8 @@
       "currencies": [
         "GTQ"
       ],
+      "callingCode": "+502",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "95ff5176b2",
       "lookalikes": []
@@ -2007,6 +2145,8 @@
       "currencies": [
         "XOF"
       ],
+      "callingCode": "+245",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "74ad4ffc6e",
       "lookalikes": []
@@ -2032,6 +2172,8 @@
       "currencies": [
         "GYD"
       ],
+      "callingCode": "+592",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "e3e6584c3f",
       "lookalikes": []
@@ -2057,6 +2199,8 @@
       "currencies": [
         "HNL"
       ],
+      "callingCode": "+504",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "da3f98270c",
       "lookalikes": []
@@ -2082,6 +2226,8 @@
       "currencies": [
         "EUR"
       ],
+      "callingCode": "+385",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "5dc6f174cf",
       "lookalikes": []
@@ -2108,6 +2254,8 @@
       "currencies": [
         "HTG"
       ],
+      "callingCode": "+509",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "5aceb27893",
       "lookalikes": []
@@ -2133,6 +2281,8 @@
       "currencies": [
         "HUF"
       ],
+      "callingCode": "+36",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "a85bdb3771",
       "lookalikes": []
@@ -2165,6 +2315,8 @@
       "currencies": [
         "IDR"
       ],
+      "callingCode": "+62",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "d90da1e7b0",
       "lookalikes": [
@@ -2195,6 +2347,8 @@
       "currencies": [
         "EUR"
       ],
+      "callingCode": "+353",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "2401dbfeeb",
       "lookalikes": []
@@ -2223,6 +2377,8 @@
       "currencies": [
         "ILS"
       ],
+      "callingCode": "+972",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "1928156423",
       "lookalikes": []
@@ -2261,6 +2417,8 @@
       "currencies": [
         "INR"
       ],
+      "callingCode": "+91",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "01b9d82159",
       "lookalikes": []
@@ -2289,6 +2447,8 @@
       "currencies": [
         "IQD"
       ],
+      "callingCode": "+964",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "c33b3fd29d",
       "lookalikes": []
@@ -2318,6 +2478,8 @@
       "currencies": [
         "IRR"
       ],
+      "callingCode": "+98",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "56f1d1d1d2",
       "lookalikes": []
@@ -2343,6 +2505,8 @@
       "currencies": [
         "ISK"
       ],
+      "callingCode": "+354",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "73e5671d4e",
       "lookalikes": []
@@ -2381,6 +2545,8 @@
       "currencies": [
         "EUR"
       ],
+      "callingCode": "+39",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "b92086d16b",
       "lookalikes": []
@@ -2406,6 +2572,8 @@
       "currencies": [
         "JMD"
       ],
+      "callingCode": "+1",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "db74fb38f8",
       "lookalikes": []
@@ -2431,6 +2599,8 @@
       "currencies": [
         "JOD"
       ],
+      "callingCode": "+962",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "26faa1572c",
       "lookalikes": []
@@ -2456,6 +2626,8 @@
       "currencies": [
         "JPY"
       ],
+      "callingCode": "+81",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "5fc96eed81",
       "lookalikes": []
@@ -2492,6 +2664,8 @@
       "currencies": [
         "KES"
       ],
+      "callingCode": "+254",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "1a2f47dded",
       "lookalikes": []
@@ -2520,6 +2694,8 @@
       "currencies": [
         "KGS"
       ],
+      "callingCode": "+996",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "dbd77c24df",
       "lookalikes": []
@@ -2548,6 +2724,8 @@
         "KHR",
         "USD"
       ],
+      "callingCode": "+855",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "4154c9ae1b",
       "lookalikes": []
@@ -2574,6 +2752,8 @@
       "currencies": [
         "AUD"
       ],
+      "callingCode": "+686",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "904407fdbc",
       "lookalikes": []
@@ -2601,6 +2781,8 @@
       "currencies": [
         "KMF"
       ],
+      "callingCode": "+269",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "8ce7441046",
       "lookalikes": []
@@ -2626,6 +2808,8 @@
       "currencies": [
         "XCD"
       ],
+      "callingCode": "+1",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "b6c60c3da0",
       "lookalikes": []
@@ -2651,6 +2835,8 @@
       "currencies": [
         "KPW"
       ],
+      "callingCode": "+850",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "b30ca2d560",
       "lookalikes": []
@@ -2676,6 +2862,8 @@
       "currencies": [
         "KRW"
       ],
+      "callingCode": "+82",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "940b54c4fc",
       "lookalikes": []
@@ -2701,6 +2889,8 @@
       "currencies": [
         "KWD"
       ],
+      "callingCode": "+965",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "5a6c124bff",
       "lookalikes": []
@@ -2731,6 +2921,10 @@
       "currencies": [
         "KZT"
       ],
+      "callingCode": "",
+      "blockedCallingCodes": [
+        "+7"
+      ],
       "fame": 1,
       "flagKey": "d679a3be3d",
       "lookalikes": []
@@ -2758,6 +2952,8 @@
       "currencies": [
         "LAK"
       ],
+      "callingCode": "+856",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "38d2ede108",
       "lookalikes": []
@@ -2785,6 +2981,8 @@
       "currencies": [
         "LBP"
       ],
+      "callingCode": "+961",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "af23f19074",
       "lookalikes": []
@@ -2810,6 +3008,8 @@
       "currencies": [
         "XCD"
       ],
+      "callingCode": "+1",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "b0eff52cf4",
       "lookalikes": []
@@ -2835,6 +3035,8 @@
       "currencies": [
         "CHF"
       ],
+      "callingCode": "+423",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "309097c499",
       "lookalikes": []
@@ -2863,6 +3065,8 @@
       "currencies": [
         "LKR"
       ],
+      "callingCode": "+94",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "ce91f8ad20",
       "lookalikes": []
@@ -2894,6 +3098,8 @@
       "currencies": [
         "LRD"
       ],
+      "callingCode": "+231",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "bb075a48ba",
       "lookalikes": []
@@ -2923,6 +3129,8 @@
         "LSL",
         "ZAR"
       ],
+      "callingCode": "+266",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "48f7c91174",
       "lookalikes": []
@@ -2950,6 +3158,8 @@
       "currencies": [
         "EUR"
       ],
+      "callingCode": "+370",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "0f628ab921",
       "lookalikes": []
@@ -2977,6 +3187,8 @@
       "currencies": [
         "EUR"
       ],
+      "callingCode": "+352",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "ba1599fe67",
       "lookalikes": []
@@ -3004,6 +3216,8 @@
       "currencies": [
         "EUR"
       ],
+      "callingCode": "+371",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "5bdac9582c",
       "lookalikes": []
@@ -3031,6 +3245,8 @@
       "currencies": [
         "LYD"
       ],
+      "callingCode": "+218",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "ce9d0370a6",
       "lookalikes": []
@@ -3060,6 +3276,8 @@
       "currencies": [
         "MAD"
       ],
+      "callingCode": "+212",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "84244c7433",
       "lookalikes": []
@@ -3087,6 +3305,8 @@
       "currencies": [
         "EUR"
       ],
+      "callingCode": "+377",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "c5b988b68f",
       "lookalikes": [
@@ -3116,6 +3336,8 @@
       "currencies": [
         "MDL"
       ],
+      "callingCode": "+373",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "afb2c63e10",
       "lookalikes": []
@@ -3144,6 +3366,8 @@
       "currencies": [
         "EUR"
       ],
+      "callingCode": "+382",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "bf94e7214f",
       "lookalikes": []
@@ -3170,6 +3394,8 @@
       "currencies": [
         "MGA"
       ],
+      "callingCode": "+261",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "94c1a71560",
       "lookalikes": []
@@ -3196,6 +3422,8 @@
       "currencies": [
         "USD"
       ],
+      "callingCode": "+692",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "174891fb9d",
       "lookalikes": []
@@ -3222,6 +3450,8 @@
       "currencies": [
         "MKD"
       ],
+      "callingCode": "+389",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "0dfa50f793",
       "lookalikes": []
@@ -3254,6 +3484,8 @@
       "currencies": [
         "XOF"
       ],
+      "callingCode": "+223",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "e74133adcf",
       "lookalikes": []
@@ -3282,6 +3514,8 @@
       "currencies": [
         "MMK"
       ],
+      "callingCode": "+95",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "4a466ec629",
       "lookalikes": []
@@ -3311,6 +3545,8 @@
       "currencies": [
         "MNT"
       ],
+      "callingCode": "+976",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "84b1295a81",
       "lookalikes": []
@@ -3341,6 +3577,8 @@
       "currencies": [
         "MRU"
       ],
+      "callingCode": "+222",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "3910c218e8",
       "lookalikes": []
@@ -3367,6 +3605,8 @@
       "currencies": [
         "EUR"
       ],
+      "callingCode": "+356",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "e0fa050791",
       "lookalikes": []
@@ -3397,6 +3637,8 @@
       "currencies": [
         "MUR"
       ],
+      "callingCode": "+230",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "a326c8ef24",
       "lookalikes": []
@@ -3422,6 +3664,8 @@
       "currencies": [
         "MVR"
       ],
+      "callingCode": "+960",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "150ceeaeb9",
       "lookalikes": []
@@ -3452,6 +3696,8 @@
       "currencies": [
         "MWK"
       ],
+      "callingCode": "+265",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "9de986562f",
       "lookalikes": []
@@ -3479,6 +3725,8 @@
       "currencies": [
         "MXN"
       ],
+      "callingCode": "+52",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "6ca4587f27",
       "lookalikes": []
@@ -3509,6 +3757,8 @@
       "currencies": [
         "MYR"
       ],
+      "callingCode": "+60",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "5078ec3191",
       "lookalikes": []
@@ -3543,6 +3793,8 @@
       "currencies": [
         "MZN"
       ],
+      "callingCode": "+258",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "24d09e420f",
       "lookalikes": []
@@ -3576,6 +3828,8 @@
         "NAD",
         "ZAR"
       ],
+      "callingCode": "+264",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "23df22b26d",
       "lookalikes": []
@@ -3606,6 +3860,8 @@
       "currencies": [
         "XOF"
       ],
+      "callingCode": "+227",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "1650ed87d1",
       "lookalikes": []
@@ -3638,6 +3894,8 @@
       "currencies": [
         "NGN"
       ],
+      "callingCode": "+234",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "ebfa1af8ec",
       "lookalikes": []
@@ -3663,6 +3921,8 @@
       "currencies": [
         "NIO"
       ],
+      "callingCode": "+505",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "65a323a019",
       "lookalikes": [
@@ -3696,6 +3956,8 @@
       "currencies": [
         "EUR"
       ],
+      "callingCode": "+31",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "6de9af98e1",
       "lookalikes": []
@@ -3723,6 +3985,8 @@
       "currencies": [
         "NOK"
       ],
+      "callingCode": "+47",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "e11df79fc4",
       "lookalikes": []
@@ -3753,6 +4017,8 @@
       "currencies": [
         "NPR"
       ],
+      "callingCode": "+977",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "d2c003092f",
       "lookalikes": []
@@ -3779,6 +4045,8 @@
       "currencies": [
         "AUD"
       ],
+      "callingCode": "+674",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "ca4a71993e",
       "lookalikes": []
@@ -3805,6 +4073,8 @@
       "currencies": [
         "NZD"
       ],
+      "callingCode": "+64",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "d734828731",
       "lookalikes": []
@@ -3830,6 +4100,8 @@
       "currencies": [
         "OMR"
       ],
+      "callingCode": "+968",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "1d5c6cfa3a",
       "lookalikes": []
@@ -3856,6 +4128,8 @@
         "PAB",
         "USD"
       ],
+      "callingCode": "+507",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "f01128263a",
       "lookalikes": []
@@ -3884,6 +4158,8 @@
       "currencies": [
         "PEN"
       ],
+      "callingCode": "+51",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "018c0b1ef0",
       "lookalikes": []
@@ -3911,6 +4187,8 @@
       "currencies": [
         "PGK"
       ],
+      "callingCode": "+675",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "9b6297d132",
       "lookalikes": []
@@ -3939,6 +4217,8 @@
       "currencies": [
         "PHP"
       ],
+      "callingCode": "+63",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "65912bc70c",
       "lookalikes": []
@@ -3970,6 +4250,8 @@
       "currencies": [
         "PKR"
       ],
+      "callingCode": "+92",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "de249a66fb",
       "lookalikes": []
@@ -3998,6 +4280,8 @@
       "currencies": [
         "PLN"
       ],
+      "callingCode": "+48",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "7762d8267e",
       "lookalikes": []
@@ -4024,6 +4308,10 @@
         "EGP",
         "ILS",
         "JOD"
+      ],
+      "callingCode": "",
+      "blockedCallingCodes": [
+        "+972"
       ],
       "fame": 2,
       "flagKey": "794b36031c",
@@ -4054,6 +4342,8 @@
       "currencies": [
         "EUR"
       ],
+      "callingCode": "+351",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "a25b71b737",
       "lookalikes": []
@@ -4080,6 +4370,8 @@
       "currencies": [
         "USD"
       ],
+      "callingCode": "+680",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "b373ae69fb",
       "lookalikes": []
@@ -4106,6 +4398,8 @@
       "currencies": [
         "PYG"
       ],
+      "callingCode": "+595",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "ce6185d3a5",
       "lookalikes": []
@@ -4131,6 +4425,8 @@
       "currencies": [
         "QAR"
       ],
+      "callingCode": "+974",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "66c5cac73c",
       "lookalikes": []
@@ -4156,6 +4452,8 @@
       "currencies": [
         "RON"
       ],
+      "callingCode": "+40",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "70d1368aa0",
       "lookalikes": [
@@ -4183,6 +4481,8 @@
       "currencies": [
         "RSD"
       ],
+      "callingCode": "+381",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "367b0c6061",
       "lookalikes": []
@@ -4221,6 +4521,8 @@
       "currencies": [
         "RUB"
       ],
+      "callingCode": "+7",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "b5764cf4be",
       "lookalikes": []
@@ -4249,6 +4551,8 @@
       "currencies": [
         "RWF"
       ],
+      "callingCode": "+250",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "401551a116",
       "lookalikes": []
@@ -4274,6 +4578,8 @@
       "currencies": [
         "SAR"
       ],
+      "callingCode": "+966",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "711cf7a96b",
       "lookalikes": []
@@ -4302,6 +4608,8 @@
       "currencies": [
         "SBD"
       ],
+      "callingCode": "+677",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "388a756ba5",
       "lookalikes": []
@@ -4329,6 +4637,8 @@
       "currencies": [
         "SCR"
       ],
+      "callingCode": "+248",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "37944d6262",
       "lookalikes": []
@@ -4360,6 +4670,8 @@
       "currencies": [
         "SDG"
       ],
+      "callingCode": "+249",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "135908a602",
       "lookalikes": []
@@ -4389,6 +4701,8 @@
       "currencies": [
         "SEK"
       ],
+      "callingCode": "+46",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "10a710762c",
       "lookalikes": []
@@ -4421,6 +4735,8 @@
       "currencies": [
         "SGD"
       ],
+      "callingCode": "+65",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "4cebaf666d",
       "lookalikes": []
@@ -4446,6 +4762,8 @@
       "currencies": [
         "EUR"
       ],
+      "callingCode": "+386",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "78f0ab53a2",
       "lookalikes": []
@@ -4471,6 +4789,8 @@
       "currencies": [
         "EUR"
       ],
+      "callingCode": "+421",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "c3723f5ef1",
       "lookalikes": []
@@ -4503,6 +4823,8 @@
       "currencies": [
         "SLE"
       ],
+      "callingCode": "+232",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "6eabafe4ad",
       "lookalikes": []
@@ -4528,6 +4850,8 @@
       "currencies": [
         "EUR"
       ],
+      "callingCode": "+378",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "88b548ba1d",
       "lookalikes": []
@@ -4560,6 +4884,8 @@
       "currencies": [
         "XOF"
       ],
+      "callingCode": "+221",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "e4fc97502c",
       "lookalikes": []
@@ -4590,6 +4916,8 @@
       "currencies": [
         "SOS"
       ],
+      "callingCode": "+252",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "d7105a7def",
       "lookalikes": []
@@ -4618,6 +4946,8 @@
       "currencies": [
         "SRD"
       ],
+      "callingCode": "+597",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "6e351931a7",
       "lookalikes": []
@@ -4646,6 +4976,8 @@
       "currencies": [
         "SSP"
       ],
+      "callingCode": "+211",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "f19665ca89",
       "lookalikes": []
@@ -4673,6 +5005,8 @@
       "currencies": [
         "STN"
       ],
+      "callingCode": "+239",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "0e13cfbb52",
       "lookalikes": []
@@ -4699,6 +5033,8 @@
         "SVC",
         "USD"
       ],
+      "callingCode": "+503",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "08a998d445",
       "lookalikes": [
@@ -4728,6 +5064,8 @@
       "currencies": [
         "SYP"
       ],
+      "callingCode": "+963",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "2d7972eb5f",
       "lookalikes": []
@@ -4757,6 +5095,8 @@
         "SZL",
         "ZAR"
       ],
+      "callingCode": "+268",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "58eb1f15f1",
       "lookalikes": []
@@ -4788,6 +5128,8 @@
       "currencies": [
         "XAF"
       ],
+      "callingCode": "+235",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "8ac85ce8ce",
       "lookalikes": [
@@ -4819,6 +5161,8 @@
       "currencies": [
         "XOF"
       ],
+      "callingCode": "+228",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "6d305055f1",
       "lookalikes": []
@@ -4848,6 +5192,8 @@
       "currencies": [
         "THB"
       ],
+      "callingCode": "+66",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "a05e4c7d38",
       "lookalikes": []
@@ -4875,6 +5221,8 @@
       "currencies": [
         "TJS"
       ],
+      "callingCode": "+992",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "0577191c2d",
       "lookalikes": []
@@ -4901,6 +5249,8 @@
       "currencies": [
         "USD"
       ],
+      "callingCode": "+670",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "52133d2643",
       "lookalikes": []
@@ -4928,6 +5278,8 @@
       "currencies": [
         "TMT"
       ],
+      "callingCode": "+993",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "56dd45b038",
       "lookalikes": []
@@ -4953,6 +5305,8 @@
       "currencies": [
         "TND"
       ],
+      "callingCode": "+216",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "12ff3091d2",
       "lookalikes": []
@@ -4979,6 +5333,8 @@
       "currencies": [
         "TOP"
       ],
+      "callingCode": "+676",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "b8b005b552",
       "lookalikes": []
@@ -5010,6 +5366,8 @@
       "currencies": [
         "TRY"
       ],
+      "callingCode": "+90",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "497bd842bf",
       "lookalikes": []
@@ -5035,6 +5393,8 @@
       "currencies": [
         "TTD"
       ],
+      "callingCode": "+1",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "928ea93a0a",
       "lookalikes": []
@@ -5063,6 +5423,8 @@
       "currencies": [
         "AUD"
       ],
+      "callingCode": "+688",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "62c9daac01",
       "lookalikes": []
@@ -5088,6 +5450,8 @@
       "currencies": [
         "TWD"
       ],
+      "callingCode": "+886",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "e7f7e8a895",
       "lookalikes": []
@@ -5123,6 +5487,8 @@
       "currencies": [
         "TZS"
       ],
+      "callingCode": "+255",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "0f6db769b9",
       "lookalikes": []
@@ -5150,6 +5516,8 @@
       "currencies": [
         "UAH"
       ],
+      "callingCode": "+380",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "12d335d348",
       "lookalikes": []
@@ -5180,6 +5548,8 @@
       "currencies": [
         "UGX"
       ],
+      "callingCode": "+256",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "ab32c6e81c",
       "lookalikes": []
@@ -5214,6 +5584,8 @@
       "currencies": [
         "USD"
       ],
+      "callingCode": "+1",
+      "blockedCallingCodes": [],
       "fame": 1,
       "flagKey": "ab56c8dd72",
       "lookalikes": []
@@ -5239,6 +5611,8 @@
       "currencies": [
         "UYU"
       ],
+      "callingCode": "+598",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "a43139cc7f",
       "lookalikes": []
@@ -5266,6 +5640,8 @@
       "currencies": [
         "UZS"
       ],
+      "callingCode": "+998",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "4effb7e678",
       "lookalikes": []
@@ -5292,6 +5668,10 @@
       "currencies": [
         "EUR"
       ],
+      "callingCode": "",
+      "blockedCallingCodes": [
+        "+39"
+      ],
       "fame": 1,
       "flagKey": "5f6c54ec7e",
       "lookalikes": []
@@ -5317,6 +5697,8 @@
       "currencies": [
         "XCD"
       ],
+      "callingCode": "+1",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "f9606c33a4",
       "lookalikes": []
@@ -5344,6 +5726,8 @@
       "currencies": [
         "VES"
       ],
+      "callingCode": "+58",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "dc837cec8c",
       "lookalikes": []
@@ -5372,6 +5756,8 @@
       "currencies": [
         "VND"
       ],
+      "callingCode": "+84",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "8fbd8998c4",
       "lookalikes": []
@@ -5401,6 +5787,8 @@
       "currencies": [
         "VUV"
       ],
+      "callingCode": "+678",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "ee2d5e026e",
       "lookalikes": []
@@ -5427,6 +5815,8 @@
       "currencies": [
         "WST"
       ],
+      "callingCode": "+685",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "9cd36d9e50",
       "lookalikes": []
@@ -5453,6 +5843,12 @@
       "currencies": [
         "EUR"
       ],
+      "callingCode": "",
+      "blockedCallingCodes": [
+        "+377",
+        "+381",
+        "+386"
+      ],
       "fame": 1,
       "flagKey": "4ba3abe046",
       "lookalikes": []
@@ -5478,6 +5874,8 @@
       "currencies": [
         "YER"
       ],
+      "callingCode": "+967",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "9fa6c367e6",
       "lookalikes": []
@@ -5518,6 +5916,8 @@
       "currencies": [
         "ZAR"
       ],
+      "callingCode": "+27",
+      "blockedCallingCodes": [],
       "fame": 2,
       "flagKey": "c080d7bc55",
       "lookalikes": []
@@ -5548,6 +5948,8 @@
       "currencies": [
         "ZMW"
       ],
+      "callingCode": "+260",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "f38f506bf1",
       "lookalikes": []
@@ -5584,6 +5986,8 @@
         "USD",
         "ZWG"
       ],
+      "callingCode": "+263",
+      "blockedCallingCodes": [],
       "fame": 3,
       "flagKey": "9d8e9b25f4",
       "lookalikes": []

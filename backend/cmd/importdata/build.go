@@ -85,6 +85,7 @@ func build(src sources) (country.Dataset, []string) {
 	regional, community := b.regionalLanguages(languages)
 	blocked := b.blockedLanguages(languages, regional, community)
 	fame := b.fameTiers()
+	callingCodes, blockedCodes := b.callingCodes()
 
 	countries := make([]country.Country, 0, len(b.pool))
 	for _, code := range b.pool {
@@ -93,19 +94,21 @@ func build(src sources) (country.Dataset, []string) {
 		}
 		c := capitals[code]
 		countries = append(countries, country.Country{
-			Code:              code,
-			Name:              names[code],
-			Capital:           c.primary,
-			Region:            b.byCode[code].Region,
-			Subregion:         b.byCode[code].Subregion,
-			OtherRegions:      append([]string{}, otherRegions[code]...),
-			Languages:         languages[code],
-			RegionalLanguages: append([]string{}, regional[code]...),
-			BlockedLanguages:  append([]string{}, blocked[code]...),
-			Currencies:        currencies[code],
-			Fame:              fame[code],
-			FlagKey:           country.FlagKey(code),
-			Lookalikes:        append([]string{}, lookalikes[code]...),
+			Code:                code,
+			Name:                names[code],
+			Capital:             c.primary,
+			Region:              b.byCode[code].Region,
+			Subregion:           b.byCode[code].Subregion,
+			OtherRegions:        append([]string{}, otherRegions[code]...),
+			Languages:           languages[code],
+			RegionalLanguages:   append([]string{}, regional[code]...),
+			BlockedLanguages:    append([]string{}, blocked[code]...),
+			Currencies:          currencies[code],
+			CallingCode:         callingCodes[code],
+			BlockedCallingCodes: append([]string{}, blockedCodes[code]...),
+			Fame:                fame[code],
+			FlagKey:             country.FlagKey(code),
+			Lookalikes:          append([]string{}, lookalikes[code]...),
 		})
 	}
 	labels := country.Labels{Languages: map[string]country.LanguageLabel{}, Currencies: map[string]country.CurrencyLabel{}, Regions: map[string]country.Names{}}
@@ -464,15 +467,64 @@ func (b *builder) codeLists(section string, ov map[string]listOverride, source f
 	return lists
 }
 
+// callingCodes returns each pool code's calling code from mledoze idd and, for a country the callingCodes
+// overrides exclude, its blocked codes instead. Root +1 and +7 stand alone, as NANP area codes and Russian
+// zones are never shown; any other root takes its one suffix.
+func (b *builder) callingCodes() (codes map[string]string, blocked map[string][]string) {
+	codes, blocked = map[string]string{}, map[string][]string{}
+	ov := b.src.overrides.CallingCodes
+	for _, code := range b.pool {
+		idd := b.byCode[code].IDD
+		switch {
+		case idd.Root == "+1" || idd.Root == "+7":
+			codes[code] = idd.Root
+		case idd.Root != "" && len(idd.Suffixes) == 1:
+			codes[code] = idd.Root + idd.Suffixes[0]
+		default:
+			if _, ok := ov[code]; !ok {
+				b.p.add("%s: idd %+v gives no calling code, and no callingCodes override covers it", code, idd)
+			}
+		}
+	}
+	for _, code := range slices.Sorted(maps.Keys(ov)) {
+		o, name := ov[code], "callingCodes "+code
+		requireReason(&b.p, name, o.Reason)
+		requireSource(&b.p, name, o.Source)
+		if !b.inPool(code) {
+			b.p.add("%s: not a pool code", name)
+			continue
+		}
+		if _, held := codes[code]; !held && len(o.Blocked) == 0 {
+			b.p.add("%s: removes no code and blocks none", name)
+		}
+		delete(codes, code)
+		for i, c := range o.Blocked {
+			if slices.Contains(o.Blocked[:i], c) {
+				b.p.add("%s: blocks %s twice", name, c)
+				continue
+			}
+			blocked[code] = append(blocked[code], c)
+		}
+		slices.Sort(blocked[code])
+	}
+	// A blocked code no other country holds would block nothing.
+	for _, code := range slices.Sorted(maps.Keys(blocked)) {
+		for _, c := range blocked[code] {
+			if !slices.ContainsFunc(b.pool, func(o string) bool { return o != code && codes[o] == c }) {
+				b.p.add("callingCodes %s: blocked code %s is no other pool country's code", code, c)
+			}
+		}
+	}
+	return codes, blocked
+}
+
 // regionalLanguages validates regional-languages.json and returns, per pool code and sorted, the languages
 // regional there (spokenIn) and those blocked there for a community (blockedIn).
 func (b *builder) regionalLanguages(official map[string][]string) (regional, community map[string][]string) {
 	regional, community = map[string][]string{}, map[string][]string{}
 	for _, lang := range slices.Sorted(maps.Keys(b.src.regional)) {
 		r, name := b.src.regional[lang], regionalPath+" "+lang
-		if u, err := url.Parse(r.Source); err != nil || u.Scheme != "https" || u.Host == "" {
-			b.p.add("%s: source %q is not an https URL", name, r.Source)
-		}
+		requireSource(&b.p, name, r.Source)
 		if len(r.SpokenIn) == 0 {
 			b.p.add("%s: spokenIn names no country", name)
 		}
@@ -667,6 +719,13 @@ func applyLabels(p *problems, name string, names country.Names, ov labelOverride
 	return names
 }
 
+// requireSource reports a source that is not an https URL.
+func requireSource(p *problems, name, source string) {
+	if u, err := url.Parse(source); err != nil || u.Scheme != "https" || u.Host == "" {
+		p.add("%s: source %q is not an https URL", name, source)
+	}
+}
+
 func requireReason(p *problems, name, reason string) {
 	if strings.TrimSpace(reason) == "" {
 		p.add("%s: no reason", name)
@@ -731,6 +790,21 @@ func validate(ds country.Dataset, p *problems) {
 				}
 				status[lang] = l.name
 			}
+		}
+	}
+	// +1 is the only calling code with several holders; a blocked calling code is never the country's own.
+	holders := map[string][]string{}
+	for _, c := range countries {
+		if c.CallingCode != "" {
+			holders[c.CallingCode] = append(holders[c.CallingCode], c.Code)
+		}
+		if slices.Contains(c.BlockedCallingCodes, c.CallingCode) {
+			p.add("%s: blocked calling code %s is its own", c.Code, c.CallingCode)
+		}
+	}
+	for _, code := range slices.Sorted(maps.Keys(holders)) {
+		if h := holders[code]; len(h) > 1 && code != "+1" {
+			p.add("calling code %s has several holders %v; only +1 may", code, h)
 		}
 	}
 	// A language option named like a country reads as that country and gives it away.

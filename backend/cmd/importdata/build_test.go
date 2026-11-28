@@ -53,6 +53,10 @@ func TestImporterRejects(t *testing.T) {
 		{"source is no URL", regional("ca", func(r *regionalLanguage) {
 			r.Source = "a note"
 		}), nil, `source "a note" is not an https URL`},
+		{"second shared calling code", src, func(ds *country.Dataset) {
+			i := slices.IndexFunc(ds.Countries, func(c country.Country) bool { return c.Code == "AT" })
+			ds.Countries[i].CallingCode = "+49"
+		}, "calling code +49 has several holders [AT DE]"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

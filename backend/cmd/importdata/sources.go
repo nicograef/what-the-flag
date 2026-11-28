@@ -79,6 +79,10 @@ type mledozeCountry struct {
 	Subregion  string `json:"subregion"`
 	Languages  keySet `json:"languages"`
 	Currencies keySet `json:"currencies"`
+	IDD        struct {
+		Root     string   `json:"root"`
+		Suffixes []string `json:"suffixes"`
+	} `json:"idd"`
 }
 
 // keySet reads a mledoze object as its sorted keys; mledoze writes an empty one as [].
@@ -124,6 +128,15 @@ type overrides struct {
 	LanguageFamilies map[string]languageList     `json:"languageFamilies"`
 	BlockedLanguages map[string]languageList     `json:"blockedLanguages"`
 	Currencies       map[string]listOverride     `json:"currencies"`
+	CallingCodes     map[string]callingCode      `json:"callingCodes"`
+}
+
+// callingCode excludes a country from calling-code questions: it drops the country's code and names
+// the codes it uses in practice, which then never refer to a country.
+type callingCode struct {
+	Blocked []string `json:"blocked"`
+	Reason  string   `json:"reason"`
+	Source  string   `json:"source"`
 }
 
 // languageList names language codes: a family's members, or a country's blocked languages.

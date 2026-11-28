@@ -17,6 +17,8 @@ const (
 	LabelLanguage LabelKind = "language"
 	LabelCurrency LabelKind = "currency"
 	LabelRegion   LabelKind = "region"
+	// LabelCallingCode labels a calling code by itself, such as +49.
+	LabelCallingCode LabelKind = "calling_code"
 )
 
 // Catalogue holds the country pool and its attribute labels in memory.
@@ -24,6 +26,8 @@ const (
 type Catalogue struct {
 	pool   []Country
 	labels Labels
+	// callingCodes holds every calling code a pool country holds as its own.
+	callingCodes map[string]bool
 }
 
 // Load parses the embedded dataset, which the importer writes sorted by code.
@@ -32,7 +36,13 @@ func Load() (*Catalogue, error) {
 	if err := json.Unmarshal(dataset, &file); err != nil {
 		return nil, fmt.Errorf("parse country dataset: %w", err)
 	}
-	return &Catalogue{pool: file.Countries, labels: file.Labels}, nil
+	codes := map[string]bool{}
+	for _, c := range file.Countries {
+		if c.CallingCode != "" {
+			codes[c.CallingCode] = true
+		}
+	}
+	return &Catalogue{pool: file.Countries, labels: file.Labels, callingCodes: codes}, nil
 }
 
 // Pool returns every pool country sorted by code, in a fresh outer slice.
@@ -41,6 +51,7 @@ func (c *Catalogue) Pool() []Country {
 }
 
 // Label returns the names of an attribute code, such as a country's language, currency or region.
+// A calling code that some pool country holds is its own label in de and en.
 func (c *Catalogue) Label(kind LabelKind, code string) (Names, bool) {
 	switch kind {
 	case LabelLanguage:
@@ -52,6 +63,10 @@ func (c *Catalogue) Label(kind LabelKind, code string) (Names, bool) {
 	case LabelRegion:
 		n, ok := c.labels.Regions[code]
 		return n, ok
+	case LabelCallingCode:
+		if c.callingCodes[code] {
+			return Names{De: code, En: code}, true
+		}
 	}
 	return Names{}, false
 }
@@ -63,7 +78,7 @@ func (c *Catalogue) Family(kind LabelKind, code string) string {
 		return c.labels.Languages[code].Family
 	case LabelCurrency:
 		return c.labels.Currencies[code].Family
-	case LabelRegion:
+	case LabelRegion, LabelCallingCode:
 	}
 	return ""
 }

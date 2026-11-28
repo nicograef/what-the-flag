@@ -253,5 +253,11 @@
     "SV": {"add": ["SVC"], "reason": "The colón remains legal tender beside the US dollar under the 2001 Monetary Integration Law"},
     "TV": {"remove": ["TVD"], "reason": "Tuvaluan dollar has no ISO 4217 code; AUD remains"},
     "ZW": {"remove": ["BWP", "CNY", "EUR", "GBP", "INR", "JPY", "ZAR", "ZWB"], "add": ["ZWG"], "reason": "Zimbabwe Gold (ZWG) is the national currency and the US dollar the one in daily use; mledoze adds the legal-tender basket and bond notes (ZWB)"}
+  },
+  "callingCodes": {
+    "KZ": {"blocked": ["+7"], "reason": "Shares +7 with Russia; a move to +997 is announced", "source": "https://www.itu.int/pub/T-SP-E.164D"},
+    "PS": {"blocked": ["+972"], "reason": "Assigned +970, yet Israeli networks also serve the territories under +972", "source": "https://www.itu.int/pub/T-SP-E.164D"},
+    "VA": {"blocked": ["+39"], "reason": "Dialled through Italy's +39 06 698; +379 is assigned but unused", "source": "https://www.itu.int/pub/T-SP-E.164D"},
+    "XK": {"blocked": ["+377", "+381", "+386"], "reason": "Assigned +383 in 2016; the Serbian landline code and the Monaco and Slovenia mobile codes were in use before", "source": "https://www.itu.int/pub/T-SP-E.164D"}
   }
 }
