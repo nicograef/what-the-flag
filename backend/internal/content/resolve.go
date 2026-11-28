@@ -32,7 +32,7 @@ type Resolution struct {
 
 // Resolve judges every generated item by its curated judgement and checks the shipped ones.
 func Resolve(files Files, cat *country.Catalogue) Resolution {
-	r := &resolver{pool: map[string]country.Country{}, cat: cat, res: Resolution{Facts: map[string][]country.Fact{}}}
+	r := &resolver{pool: map[string]country.Country{}, guard: NewCardValueGuard(cat), res: Resolution{Facts: map[string][]country.Fact{}}}
 	for _, c := range cat.Pool() {
 		r.pool[c.Code] = c
 	}
@@ -70,9 +70,9 @@ func Resolve(files Files, cat *country.Catalogue) Resolution {
 }
 
 type resolver struct {
-	pool map[string]country.Country
-	cat  *country.Catalogue
-	res  Resolution
+	pool  map[string]country.Country
+	guard *CardValueGuard
+	res   Resolution
 }
 
 func (r *resolver) problem(file, id, format string, args ...any) {
@@ -106,7 +106,7 @@ func (r *resolver) checkShipped(text country.Names, c country.Country) []string 
 			reasons = append(reasons, fmt.Sprintf("%s text has %d characters, over %d", t.lang, n, maxTextLen))
 		}
 	}
-	return append(reasons, CardValueGuard(text, c, r.cat)...)
+	return append(reasons, r.guard.Check(text, c)...)
 }
 
 func (r *resolver) ship(c country.Country, id string, text country.Names, source country.Source) {

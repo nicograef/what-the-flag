@@ -50,36 +50,50 @@ func (p padded) has(label string) bool {
 	return l != "" && (strings.Contains(string(p), " "+l+" ") || strings.Contains(string(p), " "+l+"s "))
 }
 
-// CardValueGuard returns each learning-card value of the target that a text names: its capital, continents,
+// callingCodeRe finds a "+"-prefixed code that no digit and no decimal separator before a digit continues,
+// so "+1" is in "+1 und" but not in "+12" or "+1,5".
+var callingCodeRe = regexp.MustCompile(`\+([0-9]+)(?:$|[^0-9.,]|[.,](?:$|[^0-9]))`)
+
+// CardValueGuard checks texts against the learning-card values of a catalogue's countries.
+type CardValueGuard struct {
+	cat   *country.Catalogue
+	names map[string]country.Names // by pool code
+}
+
+// NewCardValueGuard indexes a catalogue's country names once for every check.
+func NewCardValueGuard(cat *country.Catalogue) *CardValueGuard {
+	names := map[string]country.Names{}
+	for _, c := range cat.Pool() {
+		names[c.Code] = c.Name
+	}
+	return &CardValueGuard{cat: cat, names: names}
+}
+
+// Check returns each learning-card value of the target that a text names: its capital, continents,
 // official languages, currencies, calling code and neighbours, by their de and en labels.
 // The target's own names are blanked first, so "Dschibuti – …" does not name the capital Dschibuti.
-func CardValueGuard(text country.Names, target country.Country, cat *country.Catalogue) []string {
+func (g *CardValueGuard) Check(text country.Names, target country.Country) []string {
 	type label struct {
 		what  string
 		names country.Names
 	}
 	labels := []label{{"capital", target.Capital}}
 	for _, r := range append([]string{target.Region}, target.OtherRegions...) {
-		n, _ := cat.Label(country.LabelRegion, r)
+		n, _ := g.cat.Label(country.LabelRegion, r)
 		labels = append(labels, label{"continent", n})
 	}
 	for _, l := range target.Languages {
-		n, _ := cat.Label(country.LabelLanguage, l)
+		n, _ := g.cat.Label(country.LabelLanguage, l)
 		labels = append(labels, label{"official language", n})
 	}
 	for _, c := range target.Currencies {
-		n, _ := cat.Label(country.LabelCurrency, c)
+		n, _ := g.cat.Label(country.LabelCurrency, c)
 		labels = append(labels, label{"currency", n})
 	}
-	names := map[string]country.Names{}
-	for _, c := range cat.Pool() {
-		names[c.Code] = c.Name
-	}
 	for _, b := range target.Borders {
-		labels = append(labels, label{"neighbour", names[b]})
+		labels = append(labels, label{"neighbour", g.names[b]})
 	}
 
-	callingCode := regexp.MustCompile(regexp.QuoteMeta(target.CallingCode) + `(\D|$)`)
 	var hits []string
 	for _, t := range []struct{ lang, text string }{{"de", text.De}, {"en", text.En}} {
 		p := pad(t.text).blank(target.Name.De).blank(target.Name.En)
@@ -92,8 +106,11 @@ func CardValueGuard(text country.Names, target country.Country, cat *country.Cat
 			}
 		}
 		// Normalising drops the "+", and a bare "1" is in every "1.000"; the card shows the code with its "+".
-		if target.CallingCode != "" && callingCode.MatchString(norm.NFKC.String(t.text)) {
-			hits = append(hits, fmt.Sprintf("%s names its calling code %q", t.lang, target.CallingCode))
+		for _, m := range callingCodeRe.FindAllStringSubmatch(norm.NFKC.String(t.text), -1) {
+			if "+"+m[1] == target.CallingCode {
+				hits = append(hits, fmt.Sprintf("%s names its calling code %q", t.lang, target.CallingCode))
+				break
+			}
 		}
 	}
 	return hits

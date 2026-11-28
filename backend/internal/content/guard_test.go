@@ -45,6 +45,7 @@ func pool(cat *country.Catalogue, code string) country.Country {
 
 func TestCardValueGuard(t *testing.T) {
 	cat := testCatalogue()
+	guard := NewCardValueGuard(cat)
 	tests := []struct {
 		name   string
 		target string
@@ -61,12 +62,13 @@ func TestCardValueGuard(t *testing.T) {
 			[]string{`en names its neighbour "Germany"`}},
 		{"calling code", "DE", country.Names{De: "Deutschland – wählt +49.", En: "Germany – 49 times."},
 			[]string{`de names its calling code "+49"`}},
+		{"calling code beside a decimal", "DE", country.Names{De: "Deutschland – +49,5 Grad.", En: "Germany – +491 and +49.5 degrees."}, nil},
 		{"own name holds capital", "DJ", country.Names{De: "Dschibuti – Fläche: eines der 5 kleinsten Länder.", En: "Djibouti – area: one of the 5 smallest."}, nil},
 		{"own name holds continent", "ZA", country.Names{De: "Südafrika – ein Fakt.", En: "South Africa – calling code: shared with no one."}, nil},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			if got := CardValueGuard(tt.text, pool(cat, tt.target), cat); !slices.Equal(got, tt.want) {
+			if got := guard.Check(tt.text, pool(cat, tt.target)); !slices.Equal(got, tt.want) {
 				t.Fatalf("got %q, want %q", got, tt.want)
 			}
 		})
