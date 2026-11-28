@@ -2,21 +2,25 @@
 # fetch-data-sources.sh – vendor the pinned country sources into data/sources/
 #
 # Usage:
-#   scripts/fetch-data-sources.sh [mledoze] [cldr] [wikidata] [wikimedia] [flag-icons]
+#   scripts/fetch-data-sources.sh [mledoze] [cldr] [wikidata] [wikimedia] [wiktionary] [flag-icons]
 #   MLEDOZE_REV=<commit> CLDR_TAG=<tag> FLAG_ICONS_TAG=<tag> PAGEVIEWS_END=<YYYY-MM> scripts/fetch-data-sources.sh
 #
 # What it does:
 #   1. Fetches each named source, or every source when none is named, into a temporary directory:
 #      mledoze/countries at MLEDOZE_REV, cldr-json at CLDR_TAG (sparse: the de territory names,
-#      the de and en language names, the language aliases, the territory languages), flag-icons at
+#      the de and en language names, the language aliases, the territory languages, the likely subtags,
+#      the script metadata), flag-icons at
 #      FLAG_ICONS_TAG, and the Wikidata capitals.csv and geography.csv by POSTing
 #      data/sources/wikidata/capitals.rq and geography.rq to the SPARQL endpoint. The wikimedia
 #      source POSTs data/sources/wikidata/articles.rq for each country's German Wikipedia article,
 #      then sums each article's monthly user pageviews over the 12 full months ending at
-#      PAGEVIEWS_END, one request at a time as the API's access policy asks
+#      PAGEVIEWS_END, one request at a time as the API's access policy asks. The wiktionary source
+#      takes each WIKTIONARY_ENTRIES page's current revision and renders the Translations section under
+#      its English part of speech at that revision
 #   2. Only after every download succeeded, replaces each named data/sources/<source>/ with the
 #      files the importer reads plus the source's LICENSE, writes capitals.csv and geography.csv
-#      as served (CRLF), and writes wikidata/articles.csv and wikimedia/pageviews.csv
+#      as served (CRLF), and writes wikidata/articles.csv and wikimedia/pageviews.csv, and the
+#      wiktionary source's <entry>.html files, manifest.csv and the CC BY-SA 4.0 LICENSE
 #
 # It writes nothing outside DATA_DIR/sources and nothing of an unnamed source.
 # A pin change also updates data/SOURCES.md by hand.
@@ -38,9 +42,20 @@ GEOGRAPHY_QUERY="$SOURCES_DIR/wikidata/geography.rq"
 CLDR_NAMES="cldr-json/cldr-localenames-full"
 CLDR_CORE="cldr-json/cldr-core"
 CLDR_LOCALES=(de en)
-ALL_SOURCES=(mledoze cldr wikidata wikimedia flag-icons)
+ALL_SOURCES=(mledoze cldr wikidata wikimedia wiktionary flag-icons)
 SPARQL_ENDPOINT="https://query.wikidata.org/sparql"
 PAGEVIEWS_API="https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/de.wikipedia.org/all-access/user"
+WIKTIONARY_API="https://en.wiktionary.org/w/api.php"
+# entry|page title|English part of speech whose Translations section the entry vendors.
+# The "no" entry moved its translations to a subpage.
+WIKTIONARY_ENTRIES=(
+  "hello|hello|Interjection"
+  "thank-you|thank you|Interjection"
+  "goodbye|goodbye|Interjection"
+  "yes|yes|Particle"
+  "no|no/translations|Particle"
+)
+CC_BY_SA_LEGALCODE="https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt"
 USER_AGENT="what-the-flag-data-fetch/1.0 (https://what-the-flag.de)"
 
 info()  { printf '[INFO]  %s\n' "$1"; }
@@ -97,7 +112,9 @@ if selected cldr; then
   cp "$WORK_DIR/cldr/$CLDR_NAMES/main/de/territories.json" "$STAGE/cldr/de/"
   mkdir -p "$STAGE/cldr/supplemental"
   cp "$WORK_DIR/cldr/$CLDR_CORE/supplemental/aliases.json" "$WORK_DIR/cldr/$CLDR_CORE/supplemental/territoryInfo.json" \
-    "$STAGE/cldr/supplemental/"
+    "$WORK_DIR/cldr/$CLDR_CORE/supplemental/likelySubtags.json" "$STAGE/cldr/supplemental/"
+  # Cone mode checks out the files beside a sparse directory, so the package root's scriptMetadata.json is there.
+  cp "$WORK_DIR/cldr/$CLDR_CORE/scriptMetadata.json" "$STAGE/cldr/"
   # The packages share one LICENSE, which governs their data files; the repository root's covers the scripts.
   cp "$WORK_DIR/cldr/$CLDR_NAMES/LICENSE" "$STAGE/cldr/"
 fi
@@ -144,9 +161,37 @@ if selected wikimedia; then
   done
 fi
 
+if selected wiktionary; then
+  info "Wiktionary translation sections at each entry's current revision"
+  mkdir -p "$STAGE/wiktionary"
+  echo "entry,title,revision,url" > "$STAGE/wiktionary/manifest.csv"
+  for spec in "${WIKTIONARY_ENTRIES[@]}"; do
+    IFS='|' read -r entry title pos <<< "$spec"
+    curl --silent --show-error --fail --retry 3 --user-agent "$USER_AGENT" --get \
+      --data-urlencode "page=$title" --data 'action=parse&prop=sections|revid&format=json&formatversion=2' \
+      --output "$WORK_DIR/sections.json" "$WIKTIONARY_API"
+    revision="$(jq -e '.parse.revid' "$WORK_DIR/sections.json")" || fatal "No revision of Wiktionary $title"
+    # Section numbers nest: English is n, its part of speech n.m, that part's Translations n.m.k.
+    index="$(jq -er --arg pos "$pos" '.parse.sections as $s
+      | ($s | map(select(.level == "2" and .line == "English"))[0].number) as $en
+      | ($s | map(select(.line == $pos and (.number | startswith($en + "."))))[0].number) as $p
+      | $s | map(select(.line == "Translations" and (.number | startswith($p + "."))))[0].index' \
+      "$WORK_DIR/sections.json")" || fatal "No English $pos Translations section in Wiktionary $title"
+    curl --silent --show-error --fail --retry 3 --user-agent "$USER_AGENT" --get \
+      --data "action=parse&oldid=$revision&section=$index&prop=text&disableeditsection=1&disablelimitreport=1&format=json&formatversion=2" \
+      --output "$WORK_DIR/section.json" "$WIKTIONARY_API"
+    jq -er '.parse.text' "$WORK_DIR/section.json" > "$STAGE/wiktionary/$entry.html" \
+      || fatal "No rendered section $index of Wiktionary $title at $revision"
+    jq -rn --arg e "$entry" --arg t "$title" --arg r "$revision" \
+      '[$e, $t, $r, "https://en.wiktionary.org/wiki/" + ($t | gsub(" "; "_"))] | @csv' >> "$STAGE/wiktionary/manifest.csv"
+  done
+  curl --silent --show-error --fail --retry 3 --user-agent "$USER_AGENT" \
+    --output "$STAGE/wiktionary/LICENSE" "$CC_BY_SA_LEGALCODE"
+fi
+
 # ── Replace ──
 
-for source in mledoze-countries cldr flag-icons; do
+for source in mledoze-countries cldr wiktionary flag-icons; do
   [[ -d "$STAGE/$source" ]] || continue
   rm -rf "${SOURCES_DIR:?}/$source"
   cp -R "$STAGE/$source" "$SOURCES_DIR/$source"
