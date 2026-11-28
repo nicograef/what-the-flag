@@ -58,7 +58,7 @@ Rules from `AGENTS.md` that the redesign touches most:
 - UI strings live only in a feature's `messages.ts` built with `defineMessages`, German and English. `copy.md` lists them.
 - Components reach the server only through feature API functions over `ApiClient`. Feature tests fake the server only via `FakeApi` and `renderRoute()`.
 - Code lives in `features/<name>/`, file names kebab-case.
-- Data comes from the server API, as the PRD's [data sources](../prds/prd-redesign.md#data-sources) list. The browser stores only the locale.
+- Data comes from the server API, as the PRD's [data sources](../prds/prd-redesign.md#data-sources) list. The browser stores only the locale and whether the install row is hidden.
 - The edge CSP allows only same-origin fonts and styles (D12): self-host Baloo 2, never link Google Fonts, and build the sheet on a native `<dialog>`.
 
 Where the new pieces go:

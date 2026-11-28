@@ -42,8 +42,9 @@ Route /. Shown when `/api/me` has a `lastName`. Record first, then the ways in.
 1. Personal best: `best` from `/api/me` as the hero number. Below it, as plain soft text, "Dein bester Platz: N weltweit" from `worldRank`, when set. No level is shown.
 2. Primary action, a plain button (a mistaken start costs nothing). 72 px tall, in the thumb zone.
 3. `lastName` is shown, not asked again. "Name ändern" swaps the line for the name field.
+4. Install row: below the playing-as line, 44 px, a phone icon and a hide button. Absent in the installed app and on a first visit. Not in the image.
 
-[prd-installable-app.md](../prds/prd-installable-app.md) adds an install row below the playing-as line, and an error banner in place of the layout. Neither is in the image.
+[prd-installable-app.md](../prds/prd-installable-app.md) adds an error banner in place of the layout. It is not in the image.
 
 ## 03 · Question (playable)
 

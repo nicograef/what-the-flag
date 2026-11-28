@@ -122,7 +122,7 @@ The PRD adds what those rules leave to the implementation:
 - No response carries a run id other than the requester's own.
 - The API sends every label in both languages as `{"de": "…", "en": "…"}`. The client shows one.
 - The name field says that the name appears publicly on the leaderboards.
-- The server remembers the last name and the personal best per player key. The browser keeps only the locale.
+- The server remembers the last name and the personal best per player key. The browser keeps only the locale and whether the install row is hidden.
 
 ### Sharing
 
