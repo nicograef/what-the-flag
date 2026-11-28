@@ -1,8 +1,56 @@
-/** Registers the offline shell's worker once the page has loaded, where the browser has service workers. */
-export function registerServiceWorker(): void {
+import type { DataRouter } from "react-router";
+
+/** Whether a worker controls the page, and whether a newer one replaced the worker the page loaded with. */
+export type Staleness = { controlled: boolean; stale: boolean };
+
+/** An uncontrolled page's first controller is the first install, not a new build. */
+export function afterControllerChange(s: Staleness): Staleness {
+  return { controlled: true, stale: s.controlled || s.stale };
+}
+
+/** A stale page reloads on a route change, except into a run. */
+export function reloadsOn(stale: boolean, path: string): boolean {
+  return stale && !path.startsWith("/play/");
+}
+
+/**
+ * Registers the offline shell's worker once the page has loaded, where the browser has service workers.
+ * A page a newer worker took over reloads at its next route change outside a run.
+ */
+export function registerServiceWorker(
+  router: Pick<DataRouter, "subscribe" | "state">,
+): void {
   if (!("serviceWorker" in navigator)) return;
+  const container = navigator.serviceWorker;
+
+  let staleness: Staleness = {
+    controlled: container.controller !== null,
+    stale: false,
+  };
+  container.addEventListener("controllerchange", () => {
+    staleness = afterControllerChange(staleness);
+  });
+
+  let lastKey = router.state.location.key;
+  router.subscribe((state) => {
+    if (state.location.key === lastKey) return;
+    lastKey = state.location.key;
+    if (reloadsOn(staleness.stale, state.location.pathname)) {
+      window.location.reload();
+    }
+  });
+
   window.addEventListener("load", () => {
-    // A refused registration, as in a private window, leaves the site running without the offline shell.
-    navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {});
+    container
+      .register("/sw.js", { scope: "/" })
+      .then((registration) => {
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState === "visible") {
+            registration.update().catch(() => {});
+          }
+        });
+      })
+      // A refused registration, as in a private window, leaves the site running without the offline shell.
+      .catch(() => {});
   });
 }

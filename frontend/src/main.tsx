@@ -10,7 +10,7 @@ import { createQueryClient } from "@/lib/query-client";
 import "./index.css";
 
 listenForInstallPrompt();
-if (import.meta.env.PROD) registerServiceWorker();
+if (import.meta.env.PROD) registerServiceWorker(router);
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
