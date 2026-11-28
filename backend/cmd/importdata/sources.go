@@ -274,7 +274,7 @@ func readSources(root *os.Root) (sources, error) {
 	if src.flagLicense, err = root.ReadFile(flagLicensePath); err != nil {
 		return sources{}, err
 	}
-	if src.content, err = content.LoadCurated(root.FS()); err != nil {
+	if src.content, err = content.LoadInputs(root.FS()); err != nil {
 		return sources{}, err
 	}
 	return src, nil

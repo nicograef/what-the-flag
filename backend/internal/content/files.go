@@ -37,7 +37,7 @@ type itemJSON struct {
 // Load reads every content file from a file system rooted at the repository, for readers of the committed state.
 // An absent generated file reads as empty; the curated file must exist.
 func Load(fsys fs.FS) (Files, error) {
-	f, err := LoadCurated(fsys)
+	f, err := LoadInputs(fsys)
 	if err != nil {
 		return Files{}, err
 	}
@@ -47,8 +47,8 @@ func Load(fsys fs.FS) (Files, error) {
 	return f, nil
 }
 
-// LoadCurated reads only the curated files, for the importer, which renders the derived files itself.
-func LoadCurated(fsys fs.FS) (Files, error) {
+// LoadInputs reads every content file but the generated ones, for the importer, which renders those itself.
+func LoadInputs(fsys fs.FS) (Files, error) {
 	var f Files
 	var curated struct {
 		Judgements []Judgement `json:"judgements"`
