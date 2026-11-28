@@ -1,15 +1,21 @@
-// Command datareview prints the review dump: one fixed-seed question per case of the question space, as Markdown.
+// Command datareview prints the review dump as Markdown: one fixed-seed question per case of the question space,
+// then every content item that waits for a judgement.
 //
-// Exit codes: 0 done, 1 the catalogue does not load or the output fails.
+// Exit codes: 0 done, 1 the catalogue or a content file does not load, or the output fails.
 package main
 
 import (
 	"bufio"
+	"flag"
 	"fmt"
 	"io"
+	"maps"
 	"math/rand/v2"
 	"os"
+	"slices"
+	"strings"
 
+	"github.com/nicograef/what-the-flag/internal/content"
 	"github.com/nicograef/what-the-flag/internal/country"
 	"github.com/nicograef/what-the-flag/internal/quiz"
 )
@@ -18,9 +24,15 @@ import (
 const seed = 1
 
 func main() {
+	rootDir := flag.String("root", "..", "repository root, which holds the content files")
+	flag.Parse()
 	cat, err := country.Load()
+	var files content.Files
 	if err == nil {
-		err = dump(os.Stdout, cat)
+		files, err = content.Load(os.DirFS(*rootDir))
+	}
+	if err == nil {
+		err = dump(os.Stdout, cat, files)
 	}
 	if err != nil {
 		_, _ = fmt.Fprintln(os.Stderr, err)
@@ -29,8 +41,8 @@ func main() {
 }
 
 // dump writes a heading `## <typeId> <target> [<prompt>]` per case, then the prompt and options of its question
-// at the level equal to its type's tier, with the correct one ticked.
-func dump(out io.Writer, cat *country.Catalogue) error {
+// at the level equal to its type's tier, with the correct one ticked. A `## Content` section follows.
+func dump(out io.Writer, cat *country.Catalogue, files content.Files) error {
 	pool := cat.Pool()
 	byCode := make(map[string]*country.Country, len(pool))
 	for i := range pool {
@@ -62,7 +74,43 @@ func dump(out io.Writer, cat *country.Catalogue) error {
 		}
 		_, _ = fmt.Fprintln(w)
 	}
+	dumpContent(w, content.Resolve(files, cat))
 	return w.Flush()
+}
+
+// reviewed lists the statuses that wait for the curator, in the order the content section prints them.
+var reviewed = []content.Status{content.StatusGenerated, content.StatusStale, content.StatusInvalid}
+
+// dumpContent writes a `### <status>` block per reviewed status that has items, one line per item:
+// its id, de and en text, source URL, basis and reasons.
+func dumpContent(w io.Writer, res content.Resolution) {
+	_, _ = fmt.Fprint(w, "## Content\n\n")
+	empty := true
+	for _, status := range reviewed {
+		var lines []string
+		for _, rs := range res.Items {
+			if rs.Status != status || rs.Item == nil {
+				continue
+			}
+			var basis []string
+			for _, k := range slices.Sorted(maps.Keys(rs.Item.Basis)) {
+				basis = append(basis, k+"="+rs.Item.Basis[k])
+			}
+			line := fmt.Sprintf("- %s | %s | %s | %s | %s", rs.ID, rs.Item.Text.De, rs.Item.Text.En, rs.Item.Source.URL, strings.Join(basis, " "))
+			if len(rs.Reasons) > 0 {
+				line += " | " + strings.Join(rs.Reasons, "; ")
+			}
+			lines = append(lines, line)
+		}
+		if len(lines) == 0 {
+			continue
+		}
+		empty = false
+		_, _ = fmt.Fprintf(w, "### %s\n\n%s\n\n", status, strings.Join(lines, "\n"))
+	}
+	if empty {
+		_, _ = fmt.Fprint(w, "Every content item is judged.\n")
+	}
 }
 
 // text renders a country code under a country-valued attribute, or an attribute code under a value-valued one.
