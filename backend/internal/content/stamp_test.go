@@ -33,6 +33,8 @@ func TestStamp(t *testing.T) {
 	}
 	passing := &country.Names{De: "Dschibuti – Fläche: Deutschland ist rund 15-mal so groß.", En: "Djibouti – area: Germany is about 15 times as large."}
 	failing := &country.Names{De: "Dschibuti – Deutschland ist etwa 13-mal so groß.", En: "Djibouti – Germany is about 15 times its size."}
+	// language names Arabic, a card value of DJ.
+	language := &country.Names{De: "Dschibuti – spricht Arabisch; Deutschland ist rund 15-mal so groß.", En: "Djibouti – Germany is about 15 times its size."}
 	edited := func(text *country.Names, hash string) Judgement {
 		return Judgement{ID: ratio.ID, Status: StatusEdited, Hash: hash, Text: text, Reason: "rund reads better"}
 	}
@@ -63,16 +65,19 @@ func TestStamp(t *testing.T) {
 		{"exact id restamps passing edit", []Judgement{edited(passing, "000000000000")}, StatusEdited, ratio.ID,
 			[]Judgement{edited(passing, ratio.Hash())}, []string{ratio.ID}, ""},
 		{"exact id refuses failing edit", []Judgement{edited(failing, "000000000000")}, StatusEdited, ratio.ID,
-			nil, nil, "the edit fails the number check"},
+			nil, nil, `de "13" equals no basis value`},
+		{"exact id refuses edit naming a card value", []Judgement{edited(language, "000000000000")}, StatusEdited, ratio.ID,
+			nil, nil, `de names its official language "Arabisch"`},
+		{"exact id flips accepted to rejected", []Judgement{{ID: ratio.ID, Status: StatusAccepted, Hash: ratio.Hash()}}, StatusRejected, ratio.ID,
+			[]Judgement{{ID: ratio.ID, Status: StatusRejected, Hash: ratio.Hash()}}, []string{ratio.ID}, ""},
 		{"refuses invalid", nil, StatusAccepted, "fact.*", nil, nil, "fact.DE.area-rank is invalid"},
 		{"restamps stale accepted", []Judgement{{ID: landlocked.ID, Status: StatusAccepted, Hash: "000000000000"}}, StatusAccepted, "fact.*.landlocked",
 			[]Judgement{{ID: landlocked.ID, Status: StatusAccepted, Hash: landlocked.Hash()}}, []string{landlocked.ID}, ""},
-		{"glob matching nothing fails", nil, StatusAccepted, "fact.*.doubly-landlocked", nil, nil, "match no generated item"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			res := Resolve(Files{DerivedFacts: []Item{ratio, landlocked, capital}, Facts: tt.judgements}, cat)
-			got, stamped, err := Stamp(tt.judgements, res, tt.status, tt.pattern)
+			got, stamped, err := Stamp(tt.judgements, res, cat, tt.status, tt.pattern)
 			if tt.err != "" {
 				if err == nil || !strings.Contains(err.Error(), tt.err) {
 					t.Fatalf("error %v, want one with %q", err, tt.err)

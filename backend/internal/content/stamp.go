@@ -6,6 +6,8 @@ import (
 	"path"
 	"slices"
 	"strings"
+
+	"github.com/nicograef/what-the-flag/internal/country"
 )
 
 // Stamp judges every generated item whose id matches pattern, a path.Match glob, with status and the item's
@@ -13,8 +15,8 @@ import (
 //
 // A glob stamps unjudged items and re-stamps judgements of its own status; it never overrides another
 // judgement and never stamps an edited one. An exact id may turn an accepted item rejected or back, and
-// re-stamps an edited judgement under status edited when its numbers pass the number check.
-func Stamp(judgements []Judgement, res Resolution, status Status, pattern string) ([]Judgement, []string, error) {
+// re-stamps an edited judgement under status edited when its text passes the shipped checks against cat.
+func Stamp(judgements []Judgement, res Resolution, cat *country.Catalogue, status Status, pattern string) ([]Judgement, []string, error) {
 	if status != StatusAccepted && status != StatusRejected && status != StatusEdited {
 		return nil, nil, fmt.Errorf("status %q is not accepted, rejected or edited", status)
 	}
@@ -53,11 +55,9 @@ func Stamp(judgements []Judgement, res Resolution, status Status, pattern string
 				skipped = append(skipped, rs.ID+" is edited")
 				continue
 			}
-			if old.Text != nil && old.Source == nil {
-				if reasons := NumberCheck(*old.Text, rs.Item.Basis); len(reasons) > 0 {
-					refused = append(refused, rs.ID+": the edit fails the number check: "+strings.Join(reasons, "; "))
-					continue
-				}
+			if reasons := checkEdit(old, *rs.Item, cat); len(reasons) > 0 {
+				refused = append(refused, rs.ID+": the edited text cannot ship: "+strings.Join(reasons, "; "))
+				continue
 			}
 			next = old
 			next.Hash = hash
@@ -93,6 +93,27 @@ func Stamp(judgements []Judgement, res Resolution, status Status, pattern string
 	}
 	slices.SortStableFunc(out, func(a, b Judgement) int { return strings.Compare(a.ID, b.ID) })
 	return out, stamped, nil
+}
+
+// checkEdit returns why an edit could not ship: the shipped checks, and the number check when it keeps the item's source.
+func checkEdit(j Judgement, it Item, cat *country.Catalogue) []string {
+	if j.Text == nil {
+		return []string{"an edited judgement needs a text"}
+	}
+	pid, err := ParseID(it.ID)
+	if err != nil {
+		return []string{err.Error()}
+	}
+	pool := cat.Pool()
+	i := slices.IndexFunc(pool, func(c country.Country) bool { return c.Code == pid.Code })
+	if i < 0 {
+		return []string{"unknown pool code " + pid.Code}
+	}
+	reasons := checkShipped(NewCardValueGuard(cat), *j.Text, pool[i])
+	if j.Source == nil {
+		reasons = append(reasons, NumberCheck(*j.Text, it.Basis)...)
+	}
+	return reasons
 }
 
 // MarshalCurated renders a curated file: its judgements sorted by id, two-space indented, with a final newline.

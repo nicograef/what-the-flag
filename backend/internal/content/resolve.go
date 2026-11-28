@@ -99,8 +99,12 @@ func (r *resolver) target(file, id string) (country.Country, error) {
 	return c, nil
 }
 
-// checkShipped returns why a text could not ship for its country: a missing language, its length, the card-value guard.
 func (r *resolver) checkShipped(text country.Names, c country.Country) []string {
+	return checkShipped(r.guard, text, c)
+}
+
+// checkShipped returns why a text could not ship for its country: a missing language, its length, the card-value guard.
+func checkShipped(guard *CardValueGuard, text country.Names, c country.Country) []string {
 	var reasons []string
 	for _, t := range []struct{ lang, text string }{{"de", text.De}, {"en", text.En}} {
 		switch n := utf8.RuneCountInString(t.text); {
@@ -110,7 +114,7 @@ func (r *resolver) checkShipped(text country.Names, c country.Country) []string 
 			reasons = append(reasons, fmt.Sprintf("%s text has %d characters, over %d", t.lang, n, maxTextLen))
 		}
 	}
-	return append(reasons, r.guard.Check(text, c)...)
+	return append(reasons, guard.Check(text, c)...)
 }
 
 func (r *resolver) ship(c country.Country, id string, text country.Names, source country.Source) {

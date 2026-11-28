@@ -94,7 +94,7 @@ func run(rootDir string, o options, stdout, stderr io.Writer) int {
 	}
 
 	if o.judge != "" {
-		return judge(root, src.content.Facts, st.res, o, stdout, fail)
+		return judge(root, src.content.Facts, st, o, stdout, fail)
 	}
 	if o.check {
 		diffs, err := compare(root, st.all)
@@ -135,8 +135,8 @@ func run(rootDir string, o options, stdout, stderr io.Writer) int {
 }
 
 // judge stamps the matched items into the curated file and prints their ids.
-func judge(root *os.Root, judgements []content.Judgement, res content.Resolution, o options, stdout io.Writer, fail func(...string) int) int {
-	stamped, ids, err := content.Stamp(judgements, res, o.judge, o.ids)
+func judge(root *os.Root, judgements []content.Judgement, st stages, o options, stdout io.Writer, fail func(...string) int) int {
+	stamped, ids, err := content.Stamp(judgements, st.res, country.NewCatalogue(st.ds), o.judge, o.ids)
 	if err != nil {
 		return fail(err.Error())
 	}
