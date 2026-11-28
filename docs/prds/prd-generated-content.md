@@ -389,6 +389,7 @@ Card-value guard, over every shipped fact:
 - It matches the de text against the de catalogue labels and the en text against the en ones, as normalised whole words, and allows a trailing German "s".
   So "Afrikas" matches "Afrika", and "Europa" does not match "Euro".
 - Whole-word occurrences of the target's own de and en names are blanked first, so "Dschibuti – …" does not hit the capital Dschibuti.
+- Diacritics fold away on both sides, so "Sao Tome" hits the capital São Tomé.
 - The calling code matches with its "+", as the card shows it, so "1.000" does not hit +1.
 
 Idempotence:

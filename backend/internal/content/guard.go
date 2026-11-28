@@ -11,10 +11,14 @@ import (
 	"github.com/nicograef/what-the-flag/internal/country"
 )
 
-// normalise folds a text for word matching: NFKC, lower case, every non-letter, non-digit as a space, whitespace collapsed.
+// normalise folds a text for word matching: NFKD without diacritics, lower case, every non-letter, non-digit as a space,
+// whitespace collapsed. So "Sao Tome" matches "São Tomé".
 func normalise(s string) string {
-	s = strings.ToLower(norm.NFKC.String(s))
+	s = strings.ToLower(norm.NFKD.String(s))
 	s = strings.Map(func(r rune) rune {
+		if unicode.Is(unicode.Mn, r) {
+			return -1
+		}
 		if unicode.IsLetter(r) || unicode.IsNumber(r) || unicode.IsMark(r) {
 			return r
 		}
