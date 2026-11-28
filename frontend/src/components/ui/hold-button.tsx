@@ -260,8 +260,12 @@ export function HoldButton({
     >
       {holding && <HoldFill className="bg-accent-edge/60" />}
       <span className="relative inline-flex items-center gap-2.5">
-        {coarse && !guarded && (
-          <Pointer aria-hidden="true" className="fill-current" />
+        {/* Guarded, the hand hides but keeps its room, so the label stays put. */}
+        {coarse && (
+          <Pointer
+            aria-hidden="true"
+            className={cn("fill-current", guarded && "invisible")}
+          />
         )}
         {coarse ? holdLabel : label}
       </span>
