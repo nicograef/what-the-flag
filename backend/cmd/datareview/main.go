@@ -74,7 +74,7 @@ func dump(out io.Writer, cat *country.Catalogue, files content.Files) error {
 		}
 		_, _ = fmt.Fprintln(w)
 	}
-	dumpContent(w, content.Resolve(files, cat))
+	dumpContent(w, content.Resolve(files, cat), files.Facts)
 	return w.Flush()
 }
 
@@ -82,21 +82,38 @@ func dump(out io.Writer, cat *country.Catalogue, files content.Files) error {
 var reviewed = []content.Status{content.StatusGenerated, content.StatusStale, content.StatusInvalid}
 
 // dumpContent writes a `### <status>` block per reviewed status that has items, one line per item:
-// its id, de and en text, source URL, basis and reasons.
-func dumpContent(w io.Writer, res content.Resolution) {
+// its id, de and en text, source URL, basis and reasons. An invalid edit or written item shows the curator's text.
+func dumpContent(w io.Writer, res content.Resolution, judgements []content.Judgement) {
+	byID := map[string]content.Judgement{}
+	for _, j := range judgements {
+		byID[j.ID] = j
+	}
 	_, _ = fmt.Fprint(w, "## Content\n\n")
 	empty := true
 	for _, status := range reviewed {
 		var lines []string
 		for _, rs := range res.Items {
-			if rs.Status != status || rs.Item == nil {
+			if rs.Status != status {
 				continue
 			}
+			var text country.Names
+			var source country.Source
 			var basis []string
-			for _, k := range slices.Sorted(maps.Keys(rs.Item.Basis)) {
-				basis = append(basis, k+"="+rs.Item.Basis[k])
+			if rs.Item != nil {
+				text, source = rs.Item.Text, rs.Item.Source
+				for _, k := range slices.Sorted(maps.Keys(rs.Item.Basis)) {
+					basis = append(basis, k+"="+rs.Item.Basis[k])
+				}
 			}
-			line := fmt.Sprintf("- %s | %s | %s | %s | %s", rs.ID, rs.Item.Text.De, rs.Item.Text.En, rs.Item.Source.URL, strings.Join(basis, " "))
+			if j := byID[rs.ID]; status == content.StatusInvalid && j.Text != nil {
+				text = *j.Text
+				if j.Source != nil {
+					source = *j.Source
+				}
+			} else if rs.Item == nil {
+				continue
+			}
+			line := fmt.Sprintf("- %s | %s | %s | %s | %s", rs.ID, text.De, text.En, source.URL, strings.Join(basis, " "))
 			if len(rs.Reasons) > 0 {
 				line += " | " + strings.Join(rs.Reasons, "; ")
 			}
