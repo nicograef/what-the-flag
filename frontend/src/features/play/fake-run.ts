@@ -187,7 +187,7 @@ export function fakeRun(
         chosen: option,
       };
     }
-    const outcome = {
+    const outcome: { [key: string]: Json } = {
       position,
       correct,
       timedOut: option === null,
@@ -196,6 +196,7 @@ export function fakeRun(
       finished: run.ended !== null,
       score: run.score,
     };
+    if (run.ended === null) outcome.level = levelAt(position + 1);
     run.outcomes.set(position, outcome);
     return outcome;
   }

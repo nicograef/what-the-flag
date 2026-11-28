@@ -2,7 +2,6 @@ import { useQuery } from "@tanstack/react-query";
 import { CircleAlert, Timer, WifiOff } from "lucide-react";
 import {
   useCallback,
-  useEffect,
   useLayoutEffect,
   useRef,
   useState,
@@ -14,7 +13,7 @@ import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { useCoarsePointer } from "@/components/ui/hold-button";
 import { challengeQuery } from "@/features/challenge/api";
-import { isTooFast, meQuery } from "@/features/play/api";
+import { isTooFast, meQuery, type Outcome } from "@/features/play/api";
 import { passedTarget, type GapTarget } from "@/features/play/gap";
 import { Confetti } from "@/features/play/confetti";
 import { GapPill } from "@/features/play/gap-pill";
@@ -29,6 +28,13 @@ import { useRun } from "@/features/play/use-run";
 import { useApiClient } from "@/lib/api";
 import { useLocale } from "@/lib/i18n/locale";
 import { useMessages } from "@/lib/i18n/messages";
+
+/** Whether a correct answer leads to a question of a higher level than the answered one's. */
+function levelsUp(current: number | null, outcome: Outcome): boolean {
+  return (
+    current !== null && outcome.level !== undefined && outcome.level > current
+  );
+}
 
 /** How long an outcome shows: a correct answer, one with a toast, a miss. */
 const revealMs = 650;
@@ -120,8 +126,9 @@ function Run({ runId }: { runId: string }): ReactNode {
   });
   const best = me.data?.best ?? null;
   const [holding, setHolding] = useState(false);
-  /** The gap pill's target as the last render saw it; the reveal delay reads it. */
+  /** The gap pill's target and the question's level as the last render saw them; the reveal delay reads them. */
   const targetRef = useRef<GapTarget | null>(null);
+  const levelRef = useRef<number | null>(null);
   const {
     query,
     reveal,
@@ -136,9 +143,10 @@ function Run({ runId }: { runId: string }): ReactNode {
     holdChange,
   } = useRun(runId, (outcome) => {
     if (!outcome.correct) return missRevealMs;
-    return passedTarget(targetRef.current, outcome.score)
-      ? toastRevealMs
-      : revealMs;
+    const toasted =
+      passedTarget(targetRef.current, outcome.score) ||
+      levelsUp(levelRef.current, outcome);
+    return toasted ? toastRevealMs : revealMs;
   });
   // Read once the run names its quiz, under the challenge page's key: a challenge run counts to its creator.
   const quizId = query.data?.state.quizId;
@@ -158,29 +166,19 @@ function Run({ runId }: { runId: string }): ReactNode {
   useLayoutEffect(() => {
     targetRef.current = target;
   });
-  // A question whose level is above the previous one's toasts the new level for a moment.
   const served = query.data?.state.question ?? null;
-  const [levels, setLevels] = useState<{
-    position: number;
-    level: number;
-    up: boolean;
-  } | null>(null);
-  if (served && levels?.position !== served.position) {
-    setLevels({
-      position: served.position,
-      level: served.level,
-      up: levels !== null && served.level > levels.level,
-    });
-  }
-  const [levelToastDone, setLevelToastDone] = useState<number | null>(null);
-  useEffect(() => {
-    if (!levels?.up) return;
-    const at = levels.position;
-    const timer = setTimeout(() => setLevelToastDone(at), toastRevealMs);
-    return () => clearTimeout(timer);
-  }, [levels]);
-  const levelToast =
-    levels?.up && levelToastDone !== levels.position ? levels.level : null;
+  useLayoutEffect(() => {
+    levelRef.current = served?.level ?? null;
+  });
+  // The confetti of a live record pass outlives its reveal, so it is keyed to the pass, not the reveal.
+  const [celebrated, setCelebrated] = useState<number | null>(null);
+  const passing =
+    reveal?.correct &&
+    target?.kind === "record" &&
+    passedTarget(target, reveal.score)
+      ? reveal.position
+      : null;
+  if (passing !== null && celebrated !== passing) setCelebrated(passing);
   const onHoldChange = useCallback(
     (active: boolean) => {
       setHolding(active);
@@ -241,12 +239,12 @@ function Run({ runId }: { runId: string }): ReactNode {
             <Toast title={t.toastCreator(target.name)} />
           ) : (
             best !== null && (
-              <>
-                <Toast title={t.toastRecord} body={t.toastRecordBody(best)} />
-                <Confetti />
-              </>
+              <Toast title={t.toastRecord} body={t.toastRecordBody(best)} />
             )
           ))}
+        {shown.level !== undefined && levelsUp(question.level, shown) && (
+          <Toast title={t.toastLevel(shown.level, rank(shown.level))} />
+        )}
       </>
     );
     hint = shown.finished ? t.resultSoon : t.nextSoon;
@@ -264,9 +262,6 @@ function Run({ runId }: { runId: string }): ReactNode {
     );
     hint = t.resultSoon;
   } else {
-    if (levelToast !== null) {
-      outcome = <Toast title={t.toastLevel(levelToast, rank(levelToast))} />;
-    }
     if (isRetrying) hint = t.offlineClock;
     else if (coarse && firstRun && question.position < 3) {
       hint = holding ? t.holding : t.holdHint;
@@ -275,6 +270,7 @@ function Run({ runId }: { runId: string }): ReactNode {
 
   return (
     <section className="flex min-h-full flex-1 flex-col pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+      {celebrated !== null && <Confetti key={celebrated} />}
       {failure}
       {isRetrying && (
         <div className="mb-3">

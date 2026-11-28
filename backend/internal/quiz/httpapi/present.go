@@ -105,6 +105,7 @@ type missed struct {
 	ChosenOption  *int    `json:"chosenOption"`
 }
 
+// outcome.Level is the level of the next position, present only while the run goes on.
 type outcome struct {
 	Position      int  `json:"position"`
 	Correct       bool `json:"correct"`
@@ -113,6 +114,7 @@ type outcome struct {
 	CorrectOption int  `json:"correctOption"`
 	Finished      bool `json:"finished"`
 	Score         int  `json:"score"`
+	Level         *int `json:"level,omitempty"`
 }
 
 func (p *presenter) state(st quiz.RunState) (runState, error) {
@@ -293,7 +295,7 @@ func textItem(n country.Names) item {
 }
 
 func presentOutcome(o quiz.Outcome) outcome {
-	return outcome{
+	out := outcome{
 		Position:      o.Position,
 		Correct:       o.Correct,
 		TimedOut:      o.TimedOut,
@@ -302,6 +304,10 @@ func presentOutcome(o quiz.Outcome) outcome {
 		Finished:      o.Finished,
 		Score:         o.Score,
 	}
+	if !o.Finished {
+		out.Level = new(quiz.Level(o.Position + 1))
+	}
+	return out
 }
 
 func presentEntries(es []quiz.Entry) []entry {

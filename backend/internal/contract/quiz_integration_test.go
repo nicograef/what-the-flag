@@ -124,6 +124,7 @@ type outcome struct {
 	CorrectOption int  `json:"correctOption"`
 	Finished      bool `json:"finished"`
 	Score         int  `json:"score"`
+	Level         *int `json:"level"`
 }
 
 type answerBody struct {
@@ -270,9 +271,17 @@ func TestRun(t *testing.T) {
 	decodeGolden[runState](t, "run-playing", c.get("/api/runs/"+s.RunID), http.StatusOK, nil)
 
 	for position := range 2 {
-		got := answerCorrectly(t, c, s.RunID, position)
-		if !got.Correct || got.Finished || got.Score != position+1 || got.Position != position {
-			t.Fatalf("correct answer at %d = %+v", position, got)
+		var got outcome
+		if position == 0 {
+			time.Sleep(quiz.MinAnswer + 50*time.Millisecond)
+			got = decodeGolden[outcome](t, "outcome-correct", c.post("/api/runs/"+s.RunID+"/answers",
+				answerBody{0, new(correctOption(t, s.RunID, 0))}), http.StatusOK, nil)
+		} else {
+			got = answerCorrectly(t, c, s.RunID, position)
+		}
+		if !got.Correct || got.Finished || got.Score != position+1 || got.Position != position ||
+			got.Level == nil || *got.Level != quiz.Level(position+1) {
+			t.Fatalf("correct answer at %d = %+v, want the next position's level", position, got)
 		}
 		if next := readState(t, c, s.RunID); next.Question == nil || next.Question.Position != position+1 {
 			t.Fatalf("after answer %d: question = %+v", position, next.Question)
@@ -284,8 +293,8 @@ func TestRun(t *testing.T) {
 	want := outcome{Position: 2, ChosenOption: &wrong, CorrectOption: right, Finished: true, Score: 2}
 	got := decodeGolden[outcome](t, "outcome-wrong",
 		c.post("/api/runs/"+s.RunID+"/answers", answerBody{2, &wrong}), http.StatusOK, nil)
-	if !sameOutcome(got, want) {
-		t.Fatalf("wrong answer = %+v, want %+v", got, want)
+	if !sameOutcome(got, want) || got.Level != nil {
+		t.Fatalf("wrong answer = %+v, want %+v without a level", got, want)
 	}
 	if got := answer(t, c, s.RunID, 2, &right); !sameOutcome(got, want) {
 		t.Fatalf("repeat answer = %+v, want the stored %+v", got, want)

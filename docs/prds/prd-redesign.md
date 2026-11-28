@@ -101,7 +101,7 @@ The redesign reads its data from the approved plans.
 | New record and the best before the run | finished-run `best: { score, isNew, previous }` | anonymous player, phase 3 |
 | Own leaderboard row | the `own` flag the server sets from the player key | anonymous player, phase 2 |
 | Own quiz | challenge response `creator.own`: true when the creator run belongs to the requesting player | anonymous player, phase 2 |
-| Level, 1 to 10 | `level` on every question and on the result | domain, phase 5 |
+| Level, 1 to 10 | `level` on every question, on the result, and on a correct answer's outcome as the next question's level | domain, phase 5; the outcome's level with the redesign |
 | Learning card | finished-run `fact: { name, flag, capital, region, languages, currencies, chosenCountry, spokenIn }` | domain, phase 7 |
 
 - The browser stores no name, record, level, rank or quiz list. Locale storage stays.

@@ -115,6 +115,8 @@ const outcomeSchema = z.object({
   correctOption: optionIndexSchema,
   finished: z.boolean(),
   score: z.int().check(z.minimum(0)),
+  /** The next position's level, sent while the run goes on. */
+  level: z.optional(levelSchema),
 });
 
 export type Outcome = z.infer<typeof outcomeSchema>;

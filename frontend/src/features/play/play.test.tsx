@@ -124,9 +124,11 @@ it("shows the stored outcome after a lost response", async () => {
 
   expect(await screen.findByText("Richtig!")).toBeInTheDocument();
   expect(
-    await screen.findByRole("heading", {
-      name: "Was ist die Hauptstadt dieses Landes?",
-    }),
+    await screen.findByRole(
+      "heading",
+      { name: "Was ist die Hauptstadt dieses Landes?" },
+      slow,
+    ),
   ).toBeInTheDocument();
   expect(screen.queryByRole("alert")).not.toBeInTheDocument();
 });
@@ -499,22 +501,22 @@ it("labels the level with its rank name from the server", async () => {
 it("toasts a level up only when the level rises", async () => {
   const { user } = await startPlaying();
   const toast = "Level 2 erreicht: Tourist:in";
-  expect(screen.queryByText(/erreicht/)).not.toBeInTheDocument();
 
   await answer(user, "Deutschland");
+  // The reveal of the answer before the higher level carries the toast.
+  expect(await screen.findByText(toast)).toBeInTheDocument();
+  expect(
+    screen.getByRole("heading", { name: "Welches Land hat diese Flagge?" }),
+  ).toBeInTheDocument();
   await screen.findByRole(
     "heading",
     { name: "Was ist die Hauptstadt dieses Landes?" },
     slow,
   );
-  expect(screen.getByText(toast)).toBeInTheDocument();
-  await answer(user, "Tokio");
-  await screen.findByRole(
-    "heading",
-    { name: "Welche Flagge hat das Land mit dieser Hauptstadt?" },
-    slow,
-  );
+  expect(screen.queryByText(/erreicht/)).not.toBeInTheDocument();
 
+  await answer(user, "Tokio");
+  expect(await screen.findByText("Richtig!")).toBeInTheDocument();
   expect(screen.queryByText(/erreicht/)).not.toBeInTheDocument();
 });
 
@@ -743,11 +745,17 @@ it("sends the timeout when a hold that outlived the clock is released", async ()
 });
 
 it("holds the reveal 650 ms after a correct answer and 1300 ms after a wrong one", async () => {
-  const { api, ids } = await startPlaying();
+  // Positions 1 and 2 share level 2, so no level toast lengthens the correct reveal.
+  const api = new FakeApi();
+  const ids = fakeRun(api, sampleQuestions, { score: 1 });
+  renderRoute(`/play/${ids.runId}`, { api });
+  await screen.findByRole("heading", {
+    name: "Was ist die Hauptstadt dieses Landes?",
+  });
   const reads = (): number =>
     api.calls.filter((c) => c.route === `GET /api/runs/${ids.runId}`).length;
 
-  fireEvent.click(await armed("Deutschland"));
+  fireEvent.click(await armed("Tokio"));
   await screen.findByText("Richtig!");
   const afterCorrect = reads();
   await advance(500);
@@ -756,9 +764,9 @@ it("holds the reveal 650 ms after a correct answer and 1300 ms after a wrong one
   expect(reads()).toBe(afterCorrect + 1);
 
   await screen.findByRole("heading", {
-    name: "Was ist die Hauptstadt dieses Landes?",
+    name: "Welche Flagge hat das Land mit dieser Hauptstadt?",
   });
-  fireEvent.click(await armed("Kyoto"));
+  fireEvent.click(await armed("Flagge 1"));
   await screen.findByText("Leider falsch");
   const afterWrong = reads();
   await advance(1150);
