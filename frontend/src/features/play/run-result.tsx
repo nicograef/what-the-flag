@@ -212,7 +212,10 @@ export function RunResult({
   };
 
   const worldRank = result.globalRank !== null && (
-    <Link to="/leaderboard" className="font-bold text-accent">
+    <Link
+      to="/leaderboard"
+      className="font-bold text-accent underline underline-offset-2"
+    >
       {best.isNew
         ? t.scoreWorldRank(result.globalRank)
         : t.scoreBestRank(result.globalRank)}
