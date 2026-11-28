@@ -359,11 +359,11 @@ Demo: finish a run, copy the share link, open it in a private window, see the da
 
 ### Acceptance criteria
 
-- [ ] `make POSTGRES_DB="$POSTGRES_DB" be-integration TEST_ARGS='-count=1 -v -run=TestShare' | grep -q -- '--- PASS: TestShare'`
-- [ ] `jq -e 'keys == ["name", "score"]' backend/internal/contract/testdata/share.json && sed -n '/^func TestReadRateLimit/,/^}/p' backend/internal/contract/quiz_integration_test.go | grep -q '/api/shares/'`
-- [ ] `out="$(make POSTGRES_DB="$POSTGRES_DB" hide RUN=00000000-0000-4000-8000-000000000000 2>&1)"; grep -q 'no run or share id 00000000-0000-4000-8000-000000000000' <<<"$out" && ! grep -q ERROR <<<"$out"`
-- [ ] `cd frontend && pnpm exec vitest run src/features/share/share-page.test.tsx --reporter=verbose | grep -c '✓.*share page' | grep -qx 4`
-- [ ] `grep -q '^- D18: ' docs/decisions.md && grep -q '^## Sharing' docs/game-rules.md && grep -q '^| Share page |' docs/UBIQUITOUS_LANGUAGE.md && grep -q 'GET /shares/{id}' docs/prds/prd-rebuild.md && grep -q '^### Share page' docs/prds/prd-redesign.md && grep -q '^## Share page' docs/redesign/copy.md && grep -q '^## 10 · Share link opened' docs/redesign/screens.md`
-- [ ] `grep -q 'Eigenes Spiel, gleiche Regeln. Schaffst du 28?' docs/redesign/prototypes/F-SharePage.dc.html && ! grep -q 'Bisher in diesem Quiz' docs/redesign/prototypes/F-SharePage.dc.html && grep -q '"F-SharePage"' docs/redesign/tools/annotations.json && grep -q '"F-SharePage"' docs/redesign/tools/capture-app.cjs && grep -q '14 final screens' docs/redesign/README.md && test docs/redesign/screens/F-SharePage.png -nt docs/redesign/prototypes/F-SharePage.dc.html && test docs/redesign/screens/annotated/F-SharePage.png -nt docs/redesign/prototypes/F-SharePage.dc.html`
-- [ ] `make e2e | grep -cx -e 'ok share' -e 'ok xff' | grep -qx 2`
-- [ ] Final gate: `make check && make POSTGRES_DB="$POSTGRES_DB" be-integration TEST_ARGS=-count=1`
+- [x] `make POSTGRES_DB="$POSTGRES_DB" be-integration TEST_ARGS='-count=1 -v -run=TestShare' | grep -q -- '--- PASS: TestShare'`
+- [x] `jq -e 'keys == ["name", "score"]' backend/internal/contract/testdata/share.json && sed -n '/^func TestReadRateLimit/,/^}/p' backend/internal/contract/quiz_integration_test.go | grep -q '/api/shares/'`
+- [x] `out="$(make POSTGRES_DB="$POSTGRES_DB" hide RUN=00000000-0000-4000-8000-000000000000 2>&1)"; grep -q 'no run or share id 00000000-0000-4000-8000-000000000000' <<<"$out" && ! grep -q ERROR <<<"$out"`
+- [x] `cd frontend && pnpm exec vitest run src/features/share/share-page.test.tsx --reporter=verbose | grep -c '✓.*share page' | grep -qx 4`
+- [x] `grep -q '^- D18: ' docs/decisions.md && grep -q '^## Sharing' docs/game-rules.md && grep -q '^| Share page |' docs/UBIQUITOUS_LANGUAGE.md && grep -q 'GET /shares/{id}' docs/prds/prd-rebuild.md && grep -q '^### Share page' docs/prds/prd-redesign.md && grep -q '^## Share page' docs/redesign/copy.md && grep -q '^## 10 · Share link opened' docs/redesign/screens.md`
+- [x] `grep -q 'Eigenes Spiel, gleiche Regeln. Schaffst du 28?' docs/redesign/prototypes/F-SharePage.dc.html && ! grep -q 'Bisher in diesem Quiz' docs/redesign/prototypes/F-SharePage.dc.html && grep -q '"F-SharePage"' docs/redesign/tools/annotations.json && grep -q '"F-SharePage"' docs/redesign/tools/capture-app.cjs && grep -q '14 final screens' docs/redesign/README.md && test docs/redesign/screens/F-SharePage.png -nt docs/redesign/prototypes/F-SharePage.dc.html && test docs/redesign/screens/annotated/F-SharePage.png -nt docs/redesign/prototypes/F-SharePage.dc.html`
+- [x] `make e2e | grep -cx -e 'ok share' -e 'ok xff' | grep -qx 2`
+- [x] Final gate: `make check && make POSTGRES_DB="$POSTGRES_DB" be-integration TEST_ARGS=-count=1`
