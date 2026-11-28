@@ -76,7 +76,7 @@ Clean: [screens/F-Correct.png](screens/F-Correct.png) · Prototype: [prototypes/
 The reveal after a correct answer, in the moment the run passes the personal best. Normal correct reveals are the same without the toast and confetti.
 
 1. The streak pill turns gold once the run passes the gap target.
-2. Toast, title only, for two events only: passing the gap target, and a level above the last question's ("Level 6 erreicht: Abenteurer"). Level 10 is the last level toast. The reveal holds 1.1 s instead of 0.65 s when a toast shows.
+2. Toast, title only, for two events only: passing the gap target, and a level above the last question's ("Level 6 erreicht: Abenteurer"). Level 10 is the last level toast. One toast shows at a time; passing the target outranks a level up. The reveal holds 1.1 s instead of 0.65 s when a toast shows. On short screens the question and prompt fade to 15 % under it.
 3. Correct option green with a check icon; others fade to 35 %. Colour is never the only signal.
 4. The timer bar dims while the next question loads.
 

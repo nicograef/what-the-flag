@@ -70,6 +70,7 @@ export function QuestionCard({
   marks,
   sending,
   outcome,
+  toast,
   hint,
   disabled,
   onAnswer,
@@ -81,6 +82,8 @@ export function QuestionCard({
   sending: number | null;
   /** The content of the persistent `role=status` region: the reveal, a toast. */
   outcome: ReactNode;
+  /** A toast shows in the outcome region; on short screens the prompt fades under it. */
+  toast: boolean;
   /** The line under the options: the hold hint or what comes next. */
   hint: string;
   disabled: boolean;
@@ -114,7 +117,10 @@ export function QuestionCard({
         </div>
         <div
           key={position}
-          className="flex flex-col items-center gap-[18px] motion-safe:animate-enter short:gap-2.5"
+          className={cn(
+            "flex flex-col items-center gap-[18px] transition-opacity motion-safe:animate-enter motion-reduce:transition-none short:gap-2.5",
+            toast && "short:opacity-15",
+          )}
         >
           <h2
             ref={headingRef}

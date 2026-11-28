@@ -248,19 +248,19 @@ function Run({ runId }: { runId: string }): ReactNode {
   const rank = (level: number): string => t.ranks[level - 1] ?? "";
   let outcome: ReactNode = null;
   let hint = "";
+  let toast: string | null = null;
   if (shown?.correct) {
+    // One toast at a time, so two never cover a flag prompt; passing the target outranks a level up.
+    if (target && passedTarget(target, shown.score)) {
+      toast =
+        target.kind === "creator" ? t.toastCreator(target.name) : t.toastRecord;
+    } else if (shown.level !== undefined && levelsUp(question.level, shown)) {
+      toast = t.toastLevel(shown.level, rank(shown.level));
+    }
     outcome = (
       <>
         <span className="sr-only">{t.correct}</span>
-        {passedTarget(target, shown.score) &&
-          (target?.kind === "creator" ? (
-            <Toast title={t.toastCreator(target.name)} />
-          ) : (
-            best !== null && <Toast title={t.toastRecord} />
-          ))}
-        {shown.level !== undefined && levelsUp(question.level, shown) && (
-          <Toast title={t.toastLevel(shown.level, rank(shown.level))} />
-        )}
+        {toast !== null && <Toast title={toast} />}
       </>
     );
     // Only a slow network earns the hint; a quick load would flash it.
@@ -349,6 +349,7 @@ function Run({ runId }: { runId: string }): ReactNode {
         }
         sending={isRetrying ? sending : null}
         outcome={outcome}
+        toast={toast !== null}
         hint={hint}
         disabled={busy}
         onAnswer={answer}

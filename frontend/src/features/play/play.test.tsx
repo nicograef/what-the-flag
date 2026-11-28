@@ -619,6 +619,15 @@ it("toasts a new record when the score passes the best", async () => {
   expect(outcome()).toHaveTextContent("Richtig!Neuer Rekord!");
 });
 
+it("shows only the record toast when a level up comes with it", async () => {
+  const { user } = await startPlaying({ me: { ...unknownPlayer, best: 0 } });
+
+  await answer(user, "Deutschland");
+
+  expect(await screen.findByText("Neuer Rekord!")).toBeInTheDocument();
+  expect(screen.queryByText(/erreicht/)).not.toBeInTheDocument();
+});
+
 /** Moves the fake timers by `ms` and lets React render what they set off. */
 async function advance(ms: number): Promise<void> {
   await act(() => vi.advanceTimersByTimeAsync(ms));
