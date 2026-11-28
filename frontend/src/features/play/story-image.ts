@@ -140,6 +140,8 @@ export async function paintStory(
   const n = dareTarget(run.score);
   const target = strings.target(n);
   const family = getComputedStyle(document.body).fontFamily;
+  // Only the first family must load: a fallback face with no local font rejects the whole load.
+  const primary = family.split(",")[0] ?? family;
   // Every string as sample text, so the latin-ext subset loads when a name needs it.
   const sample = [
     strings.brand,
@@ -151,8 +153,8 @@ export async function paintStory(
   ].join(" ");
   try {
     const faces = await Promise.all([
-      document.fonts.load(`700 64px ${family}`, sample),
-      document.fonts.load(`800 64px ${family}`, sample),
+      document.fonts.load(`700 64px ${primary}`, sample),
+      document.fonts.load(`800 64px ${primary}`, sample),
     ]);
     if (faces.some((loaded) => loaded.length === 0)) return null;
   } catch {
