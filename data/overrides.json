@@ -259,5 +259,34 @@
     "PS": {"blocked": ["+972"], "reason": "Assigned +970, yet Israeli networks also serve the territories under +972", "source": "https://www.itu.int/pub/T-SP-E.164D"},
     "VA": {"blocked": ["+39"], "reason": "Dialled through Italy's +39 06 698; +379 is assigned but unused", "source": "https://www.itu.int/pub/T-SP-E.164D"},
     "XK": {"blocked": ["+377", "+381", "+386"], "reason": "Assigned +383 in 2016; the Serbian landline code and the Monaco and Slovenia mobile codes were in use before", "source": "https://www.itu.int/pub/T-SP-E.164D"}
+  },
+  "borders": {
+    "remove": [
+      {"pair": ["IN", "LK"], "reason": "Adam's Bridge is a chain of shoals, not a land border; mledoze lists it for LK only", "source": "https://en.wikipedia.org/wiki/Adam%27s_Bridge"}
+    ],
+    "blocked": [
+      {"pair": ["BR", "FR"], "reason": "French Guiana is an overseas region, so the border is not France's mainland", "source": "https://en.wikipedia.org/wiki/Brazil%E2%80%93France_border"},
+      {"pair": ["FR", "SR"], "reason": "French Guiana is an overseas region, so the border is not France's mainland", "source": "https://en.wikipedia.org/wiki/France%E2%80%93Suriname_border"},
+      {"pair": ["FR", "NL"], "reason": "The two meet only on Saint Martin in the Caribbean", "source": "https://en.wikipedia.org/wiki/Saint_Martin_(island)"},
+      {"pair": ["ES", "GB"], "reason": "Gibraltar is a British overseas territory claimed by Spain", "source": "https://en.wikipedia.org/wiki/Gibraltar%E2%80%93Spain_border"},
+      {"pair": ["CY", "GB"], "reason": "The British sovereign base areas on Cyprus border it", "source": "https://en.wikipedia.org/wiki/Akrotiri_and_Dhekelia"},
+      {"pair": ["ES", "MA"], "reason": "Spain's only land border with Morocco runs round Ceuta and Melilla, which Morocco claims", "source": "https://en.wikipedia.org/wiki/Morocco%E2%80%93Spain_border"},
+      {"pair": ["CU", "US"], "reason": "The US-run Guantánamo Bay base borders Cuba, which contests the lease", "source": "https://en.wikipedia.org/wiki/Guantanamo_Bay_Naval_Base"},
+      {"pair": ["CA", "DK"], "reason": "Hans Island was split between Canada and Greenland in 2022", "source": "https://en.wikipedia.org/wiki/Hans_Island"},
+      {"pair": ["MA", "MR"], "reason": "They meet only through Western Sahara, which Morocco claims", "source": "https://en.wikipedia.org/wiki/Western_Sahara"},
+      {"pair": ["FR", "GB"], "reason": "Linked by the Channel Tunnel, not by a land border", "source": "https://en.wikipedia.org/wiki/Channel_Tunnel"},
+      {"pair": ["DK", "SE"], "reason": "Linked by the Øresund Bridge, not by a land border", "source": "https://en.wikipedia.org/wiki/%C3%98resund_Bridge"},
+      {"pair": ["MY", "SG"], "reason": "Linked by the Johor–Singapore Causeway, not by a land border", "source": "https://en.wikipedia.org/wiki/Johor%E2%80%93Singapore_Causeway"},
+      {"pair": ["BH", "SA"], "reason": "Linked by the King Fahd Causeway, not by a land border", "source": "https://en.wikipedia.org/wiki/King_Fahd_Causeway"},
+      {"pair": ["AZ", "KZ"], "reason": "They share only the Caspian Sea shore", "source": "https://en.wikipedia.org/wiki/Caspian_Sea"},
+      {"pair": ["AZ", "TM"], "reason": "They share only the Caspian Sea shore", "source": "https://en.wikipedia.org/wiki/Caspian_Sea"},
+      {"pair": ["IR", "KZ"], "reason": "They share only the Caspian Sea shore", "source": "https://en.wikipedia.org/wiki/Caspian_Sea"},
+      {"pair": ["IR", "RU"], "reason": "They share only the Caspian Sea shore", "source": "https://en.wikipedia.org/wiki/Caspian_Sea"},
+      {"pair": ["RU", "TM"], "reason": "They share only the Caspian Sea shore", "source": "https://en.wikipedia.org/wiki/Caspian_Sea"},
+      {"pair": ["RU", "US"], "reason": "Only the Bering Strait between the Diomede Islands separates them", "source": "https://en.wikipedia.org/wiki/Diomede_Islands"},
+      {"pair": ["JP", "RU"], "reason": "Only narrow straits separate them, around the disputed Kuril Islands", "source": "https://en.wikipedia.org/wiki/Kuril_Islands_dispute"},
+      {"pair": ["AF", "IN"], "reason": "India claims Gilgit-Baltistan, which borders Afghanistan", "source": "https://en.wikipedia.org/wiki/Gilgit-Baltistan"},
+      {"pair": ["AL", "RS"], "reason": "They meet only if Kosovo is part of Serbia", "source": "https://en.wikipedia.org/wiki/Political_status_of_Kosovo"}
+    ]
   }
 }

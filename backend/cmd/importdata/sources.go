@@ -70,8 +70,9 @@ type regionalLanguage struct {
 }
 
 type mledozeCountry struct {
-	Code string `json:"cca2"`
-	Name struct {
+	Code  string `json:"cca2"`
+	Code3 string `json:"cca3"`
+	Name  struct {
 		Common string `json:"common"`
 	} `json:"name"`
 	UNMember   bool   `json:"unMember"`
@@ -79,7 +80,9 @@ type mledozeCountry struct {
 	Subregion  string `json:"subregion"`
 	Languages  keySet `json:"languages"`
 	Currencies keySet `json:"currencies"`
-	IDD        struct {
+	// Borders holds the alpha-3 codes of the land neighbours.
+	Borders []string `json:"borders"`
+	IDD     struct {
 		Root     string   `json:"root"`
 		Suffixes []string `json:"suffixes"`
 	} `json:"idd"`
@@ -129,6 +132,20 @@ type overrides struct {
 	BlockedLanguages map[string]languageList     `json:"blockedLanguages"`
 	Currencies       map[string]listOverride     `json:"currencies"`
 	CallingCodes     map[string]callingCode      `json:"callingCodes"`
+	Borders          borderOverrides             `json:"borders"`
+}
+
+// borderOverrides corrects mledoze borders: Remove drops a pair mledoze lists in error; Blocked names pairs a
+// player could argue either way, which leave the borders and are never asked in either direction.
+type borderOverrides struct {
+	Remove  []borderPair `json:"remove"`
+	Blocked []borderPair `json:"blocked"`
+}
+
+type borderPair struct {
+	Pair   []string `json:"pair"`
+	Reason string   `json:"reason"`
+	Source string   `json:"source"`
 }
 
 // callingCode excludes a country from calling-code questions: it drops the country's code and names

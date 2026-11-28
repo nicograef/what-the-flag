@@ -86,6 +86,7 @@ func build(src sources) (country.Dataset, []string) {
 	blocked := b.blockedLanguages(languages, regional, community)
 	fame := b.fameTiers()
 	callingCodes, blockedCodes := b.callingCodes()
+	borders, blockedBorders := b.borders()
 
 	countries := make([]country.Country, 0, len(b.pool))
 	for _, code := range b.pool {
@@ -106,6 +107,8 @@ func build(src sources) (country.Dataset, []string) {
 			Currencies:          currencies[code],
 			CallingCode:         callingCodes[code],
 			BlockedCallingCodes: append([]string{}, blockedCodes[code]...),
+			Borders:             append([]string{}, borders[code]...),
+			BlockedBorders:      append([]string{}, blockedBorders[code]...),
 			Fame:                fame[code],
 			FlagKey:             country.FlagKey(code),
 			Lookalikes:          append([]string{}, lookalikes[code]...),
@@ -518,6 +521,95 @@ func (b *builder) callingCodes() (codes map[string]string, blocked map[string][]
 	return codes, blocked
 }
 
+// recognitionBlocked holds the countries whose every land border is blocked: whether the border exists depends on
+// recognising the state, and no attribute's truth may depend on recognition.
+var recognitionBlocked = []string{"PS", "XK"}
+
+// borders returns each pool code's sorted borders and blocked borders: mledoze borders between pool countries,
+// minus the remove overrides, with every border of a recognitionBlocked country and every blocked override moved
+// to the blocked borders. It reports a border only one side lists.
+func (b *builder) borders() (borders, blocked map[string][]string) {
+	alpha2 := make(map[string]string, len(b.src.mledoze))
+	for _, c := range b.src.mledoze {
+		alpha2[c.Code3] = c.Code
+	}
+	edges := map[[2]string]bool{}
+	for _, code := range b.pool {
+		for _, a3 := range b.byCode[code].Borders {
+			other, ok := alpha2[a3]
+			switch {
+			case !ok:
+				b.p.add("%s: border %s is no mledoze code", code, a3)
+			case b.inPool(other):
+				edges[[2]string{code, other}] = true
+			}
+		}
+	}
+	ov := b.src.overrides.Borders
+	pair := func(section string, e borderPair) ([2]string, bool) {
+		name := fmt.Sprintf("borders.%s %v", section, e.Pair)
+		requireReason(&b.p, name, e.Reason)
+		requireSource(&b.p, name, e.Source)
+		switch {
+		case len(e.Pair) != 2 || !b.inPool(e.Pair[0]) || !b.inPool(e.Pair[1]):
+			b.p.add("%s: not two pool codes", name)
+		case e.Pair[0] >= e.Pair[1]:
+			b.p.add("%s: codes must be distinct and ascending", name)
+		default:
+			return [2]string{e.Pair[0], e.Pair[1]}, true
+		}
+		return [2]string{}, false
+	}
+	for _, e := range ov.Remove {
+		p, ok := pair("remove", e)
+		if !ok {
+			continue
+		}
+		if !edges[p] && !edges[[2]string{p[1], p[0]}] {
+			b.p.add("borders.remove %v: mledoze lists no such border", e.Pair)
+		}
+		delete(edges, p)
+		delete(edges, [2]string{p[1], p[0]})
+	}
+	for e := range edges {
+		if !edges[[2]string{e[1], e[0]}] {
+			b.p.add("%s: border %s is not listed back", e[0], e[1])
+		}
+	}
+	blockedPairs := map[[2]string]bool{}
+	for e := range edges {
+		if slices.Contains(recognitionBlocked, e[0]) || slices.Contains(recognitionBlocked, e[1]) {
+			blockedPairs[[2]string{min(e[0], e[1]), max(e[0], e[1])}] = true
+		}
+	}
+	for _, e := range ov.Blocked {
+		p, ok := pair("blocked", e)
+		if !ok {
+			continue
+		}
+		if blockedPairs[p] {
+			b.p.add("borders.blocked %v: already blocked", e.Pair)
+		}
+		blockedPairs[p] = true
+	}
+	borders, blocked = map[string][]string{}, map[string][]string{}
+	for p := range blockedPairs {
+		delete(edges, p)
+		delete(edges, [2]string{p[1], p[0]})
+		blocked[p[0]] = append(blocked[p[0]], p[1])
+		blocked[p[1]] = append(blocked[p[1]], p[0])
+	}
+	for e := range edges {
+		borders[e[0]] = append(borders[e[0]], e[1])
+	}
+	for _, m := range []map[string][]string{borders, blocked} {
+		for _, list := range m {
+			slices.Sort(list)
+		}
+	}
+	return borders, blocked
+}
+
 // regionalLanguages validates regional-languages.json and returns, per pool code and sorted, the languages
 // regional there (spokenIn) and those blocked there for a community (blockedIn).
 func (b *builder) regionalLanguages(official map[string][]string) (regional, community map[string][]string) {
@@ -789,6 +881,31 @@ func validate(ds country.Dataset, p *problems) {
 					p.add("%s: language %s is in both %s and %s", c.Code, lang, prev, l.name)
 				}
 				status[lang] = l.name
+			}
+		}
+	}
+	// Borders are symmetric, and so are blocked borders; no pair is both.
+	for _, c := range countries {
+		for _, l := range []struct {
+			name   string
+			codes  []string
+			listed func(country.Country) []string
+		}{
+			{"border", c.Borders, func(o country.Country) []string { return o.Borders }},
+			{"blocked border", c.BlockedBorders, func(o country.Country) []string { return o.BlockedBorders }},
+		} {
+			if !slices.IsSorted(l.codes) {
+				p.add("%s: %ss %v are not sorted", c.Code, l.name, l.codes)
+			}
+			for _, other := range l.codes {
+				if !slices.Contains(l.listed(byCode[other]), c.Code) {
+					p.add("%s: %s %s does not list it back", c.Code, l.name, other)
+				}
+			}
+		}
+		for _, other := range c.Borders {
+			if slices.Contains(c.BlockedBorders, other) {
+				p.add("%s: %s is both a border and a blocked border", c.Code, other)
 			}
 		}
 	}

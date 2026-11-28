@@ -23,6 +23,11 @@
       ],
       "callingCode": "+376",
       "blockedCallingCodes": [],
+      "borders": [
+        "ES",
+        "FR"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "b246d536c6",
       "lookalikes": []
@@ -52,6 +57,11 @@
       ],
       "callingCode": "+971",
       "blockedCallingCodes": [],
+      "borders": [
+        "OM",
+        "SA"
+      ],
+      "blockedBorders": [],
       "fame": 1,
       "flagKey": "fa70ff26ca",
       "lookalikes": []
@@ -82,6 +92,17 @@
       ],
       "callingCode": "+93",
       "blockedCallingCodes": [],
+      "borders": [
+        "CN",
+        "IR",
+        "PK",
+        "TJ",
+        "TM",
+        "UZ"
+      ],
+      "blockedBorders": [
+        "IN"
+      ],
       "fame": 2,
       "flagKey": "b838aa65e7",
       "lookalikes": []
@@ -109,6 +130,8 @@
       ],
       "callingCode": "+1",
       "blockedCallingCodes": [],
+      "borders": [],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "b609406c07",
       "lookalikes": []
@@ -136,6 +159,15 @@
       ],
       "callingCode": "+355",
       "blockedCallingCodes": [],
+      "borders": [
+        "GR",
+        "ME",
+        "MK"
+      ],
+      "blockedBorders": [
+        "RS",
+        "XK"
+      ],
       "fame": 1,
       "flagKey": "213fda8799",
       "lookalikes": []
@@ -167,6 +199,13 @@
       ],
       "callingCode": "+374",
       "blockedCallingCodes": [],
+      "borders": [
+        "AZ",
+        "GE",
+        "IR",
+        "TR"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "a5f08d19cd",
       "lookalikes": []
@@ -201,6 +240,13 @@
       ],
       "callingCode": "+244",
       "blockedCallingCodes": [],
+      "borders": [
+        "CD",
+        "CG",
+        "NA",
+        "ZM"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "d9cc2194a5",
       "lookalikes": []
@@ -235,6 +281,14 @@
       ],
       "callingCode": "+54",
       "blockedCallingCodes": [],
+      "borders": [
+        "BO",
+        "BR",
+        "CL",
+        "PY",
+        "UY"
+      ],
+      "blockedBorders": [],
       "fame": 1,
       "flagKey": "fc0451c2f9",
       "lookalikes": []
@@ -262,6 +316,17 @@
       ],
       "callingCode": "+43",
       "blockedCallingCodes": [],
+      "borders": [
+        "CH",
+        "CZ",
+        "DE",
+        "HU",
+        "IT",
+        "LI",
+        "SI",
+        "SK"
+      ],
+      "blockedBorders": [],
       "fame": 1,
       "flagKey": "ce1cbf6d87",
       "lookalikes": []
@@ -289,6 +354,8 @@
       ],
       "callingCode": "+61",
       "blockedCallingCodes": [],
+      "borders": [],
+      "blockedBorders": [],
       "fame": 1,
       "flagKey": "7a162dd4cf",
       "lookalikes": []
@@ -322,6 +389,17 @@
       ],
       "callingCode": "+994",
       "blockedCallingCodes": [],
+      "borders": [
+        "AM",
+        "GE",
+        "IR",
+        "RU",
+        "TR"
+      ],
+      "blockedBorders": [
+        "KZ",
+        "TM"
+      ],
       "fame": 2,
       "flagKey": "5ac3c0ca12",
       "lookalikes": []
@@ -351,6 +429,12 @@
       ],
       "callingCode": "+387",
       "blockedCallingCodes": [],
+      "borders": [
+        "HR",
+        "ME",
+        "RS"
+      ],
+      "blockedBorders": [],
       "fame": 1,
       "flagKey": "652954ca73",
       "lookalikes": []
@@ -378,6 +462,8 @@
       ],
       "callingCode": "+1",
       "blockedCallingCodes": [],
+      "borders": [],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "cfc04ec33d",
       "lookalikes": []
@@ -405,6 +491,11 @@
       ],
       "callingCode": "+880",
       "blockedCallingCodes": [],
+      "borders": [
+        "IN",
+        "MM"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "61a0bb02e5",
       "lookalikes": []
@@ -438,6 +529,13 @@
       ],
       "callingCode": "+32",
       "blockedCallingCodes": [],
+      "borders": [
+        "DE",
+        "FR",
+        "LU",
+        "NL"
+      ],
+      "blockedBorders": [],
       "fame": 1,
       "flagKey": "5964f0a157",
       "lookalikes": []
@@ -471,6 +569,15 @@
       ],
       "callingCode": "+226",
       "blockedCallingCodes": [],
+      "borders": [
+        "BJ",
+        "CI",
+        "GH",
+        "ML",
+        "NE",
+        "TG"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "c8414d1305",
       "lookalikes": []
@@ -500,6 +607,14 @@
       ],
       "callingCode": "+359",
       "blockedCallingCodes": [],
+      "borders": [
+        "GR",
+        "MK",
+        "RO",
+        "RS",
+        "TR"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "99fcabf15a",
       "lookalikes": []
@@ -527,6 +642,10 @@
       ],
       "callingCode": "+973",
       "blockedCallingCodes": [],
+      "borders": [],
+      "blockedBorders": [
+        "SA"
+      ],
       "fame": 3,
       "flagKey": "3329c08c2b",
       "lookalikes": []
@@ -558,6 +677,12 @@
       ],
       "callingCode": "+257",
       "blockedCallingCodes": [],
+      "borders": [
+        "CD",
+        "RW",
+        "TZ"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "6ad42561f4",
       "lookalikes": []
@@ -590,6 +715,13 @@
       ],
       "callingCode": "+229",
       "blockedCallingCodes": [],
+      "borders": [
+        "BF",
+        "NE",
+        "NG",
+        "TG"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "31a0989bd5",
       "lookalikes": []
@@ -618,6 +750,10 @@
       ],
       "callingCode": "+673",
       "blockedCallingCodes": [],
+      "borders": [
+        "MY"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "f877fa4307",
       "lookalikes": []
@@ -648,6 +784,14 @@
       ],
       "callingCode": "+591",
       "blockedCallingCodes": [],
+      "borders": [
+        "AR",
+        "BR",
+        "CL",
+        "PE",
+        "PY"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "4c4363b622",
       "lookalikes": []
@@ -677,6 +821,20 @@
       ],
       "callingCode": "+55",
       "blockedCallingCodes": [],
+      "borders": [
+        "AR",
+        "BO",
+        "CO",
+        "GY",
+        "PE",
+        "PY",
+        "SR",
+        "UY",
+        "VE"
+      ],
+      "blockedBorders": [
+        "FR"
+      ],
       "fame": 1,
       "flagKey": "e64efd550c",
       "lookalikes": []
@@ -707,6 +865,8 @@
       ],
       "callingCode": "+1",
       "blockedCallingCodes": [],
+      "borders": [],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "bd09d85fc3",
       "lookalikes": []
@@ -737,6 +897,11 @@
       ],
       "callingCode": "+975",
       "blockedCallingCodes": [],
+      "borders": [
+        "CN",
+        "IN"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "ebbaa9874a",
       "lookalikes": []
@@ -772,6 +937,13 @@
       ],
       "callingCode": "+267",
       "blockedCallingCodes": [],
+      "borders": [
+        "NA",
+        "ZA",
+        "ZM",
+        "ZW"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "8deea6ed8a",
       "lookalikes": []
@@ -800,6 +972,14 @@
       ],
       "callingCode": "+375",
       "blockedCallingCodes": [],
+      "borders": [
+        "LT",
+        "LV",
+        "PL",
+        "RU",
+        "UA"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "585622f44f",
       "lookalikes": []
@@ -829,6 +1009,11 @@
       ],
       "callingCode": "+501",
       "blockedCallingCodes": [],
+      "borders": [
+        "GT",
+        "MX"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "08cdc4ceec",
       "lookalikes": []
@@ -870,6 +1055,12 @@
       ],
       "callingCode": "+1",
       "blockedCallingCodes": [],
+      "borders": [
+        "US"
+      ],
+      "blockedBorders": [
+        "DK"
+      ],
       "fame": 1,
       "flagKey": "a8809b1287",
       "lookalikes": []
@@ -905,6 +1096,18 @@
       ],
       "callingCode": "+243",
       "blockedCallingCodes": [],
+      "borders": [
+        "AO",
+        "BI",
+        "CF",
+        "CG",
+        "RW",
+        "SS",
+        "TZ",
+        "UG",
+        "ZM"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "d57799b61c",
       "lookalikes": []
@@ -937,6 +1140,15 @@
       ],
       "callingCode": "+236",
       "blockedCallingCodes": [],
+      "borders": [
+        "CD",
+        "CG",
+        "CM",
+        "SD",
+        "SS",
+        "TD"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "4cd4ea6471",
       "lookalikes": []
@@ -968,6 +1180,14 @@
       ],
       "callingCode": "+242",
       "blockedCallingCodes": [],
+      "borders": [
+        "AO",
+        "CD",
+        "CF",
+        "CM",
+        "GA"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "6c84eaf332",
       "lookalikes": []
@@ -1000,6 +1220,14 @@
       ],
       "callingCode": "+41",
       "blockedCallingCodes": [],
+      "borders": [
+        "AT",
+        "DE",
+        "FR",
+        "IT",
+        "LI"
+      ],
+      "blockedBorders": [],
       "fame": 1,
       "flagKey": "d026041dff",
       "lookalikes": []
@@ -1029,6 +1257,14 @@
       ],
       "callingCode": "+225",
       "blockedCallingCodes": [],
+      "borders": [
+        "BF",
+        "GH",
+        "GN",
+        "LR",
+        "ML"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "dad80919fd",
       "lookalikes": []
@@ -1060,6 +1296,12 @@
       ],
       "callingCode": "+56",
       "blockedCallingCodes": [],
+      "borders": [
+        "AR",
+        "BO",
+        "PE"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "4444e5acae",
       "lookalikes": []
@@ -1095,6 +1337,15 @@
       ],
       "callingCode": "+237",
       "blockedCallingCodes": [],
+      "borders": [
+        "CF",
+        "CG",
+        "GA",
+        "GQ",
+        "NG",
+        "TD"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "9d5cf6d0dc",
       "lookalikes": []
@@ -1129,6 +1380,23 @@
       ],
       "callingCode": "+86",
       "blockedCallingCodes": [],
+      "borders": [
+        "AF",
+        "BT",
+        "IN",
+        "KG",
+        "KP",
+        "KZ",
+        "LA",
+        "MM",
+        "MN",
+        "NP",
+        "PK",
+        "RU",
+        "TJ",
+        "VN"
+      ],
+      "blockedBorders": [],
       "fame": 1,
       "flagKey": "6b572ba2eb",
       "lookalikes": []
@@ -1159,6 +1427,14 @@
       ],
       "callingCode": "+57",
       "blockedCallingCodes": [],
+      "borders": [
+        "BR",
+        "EC",
+        "PA",
+        "PE",
+        "VE"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "8ee02471d2",
       "lookalikes": []
@@ -1186,6 +1462,11 @@
       ],
       "callingCode": "+506",
       "blockedCallingCodes": [],
+      "borders": [
+        "NI",
+        "PA"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "c83647edeb",
       "lookalikes": []
@@ -1215,6 +1496,10 @@
       ],
       "callingCode": "+53",
       "blockedCallingCodes": [],
+      "borders": [],
+      "blockedBorders": [
+        "US"
+      ],
       "fame": 2,
       "flagKey": "7f63afb41a",
       "lookalikes": []
@@ -1244,6 +1529,8 @@
       ],
       "callingCode": "+238",
       "blockedCallingCodes": [],
+      "borders": [],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "8e743d1f41",
       "lookalikes": []
@@ -1274,6 +1561,10 @@
       ],
       "callingCode": "+357",
       "blockedCallingCodes": [],
+      "borders": [],
+      "blockedBorders": [
+        "GB"
+      ],
       "fame": 1,
       "flagKey": "1625a52e09",
       "lookalikes": []
@@ -1303,6 +1594,13 @@
       ],
       "callingCode": "+420",
       "blockedCallingCodes": [],
+      "borders": [
+        "AT",
+        "DE",
+        "PL",
+        "SK"
+      ],
+      "blockedBorders": [],
       "fame": 1,
       "flagKey": "e71bf7b6c3",
       "lookalikes": []
@@ -1337,6 +1635,18 @@
       ],
       "callingCode": "+49",
       "blockedCallingCodes": [],
+      "borders": [
+        "AT",
+        "BE",
+        "CH",
+        "CZ",
+        "DK",
+        "FR",
+        "LU",
+        "NL",
+        "PL"
+      ],
+      "blockedBorders": [],
       "fame": 1,
       "flagKey": "b7720d2173",
       "lookalikes": []
@@ -1368,6 +1678,12 @@
       ],
       "callingCode": "+253",
       "blockedCallingCodes": [],
+      "borders": [
+        "ER",
+        "ET",
+        "SO"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "15061051f1",
       "lookalikes": []
@@ -1399,6 +1715,13 @@
       ],
       "callingCode": "+45",
       "blockedCallingCodes": [],
+      "borders": [
+        "DE"
+      ],
+      "blockedBorders": [
+        "CA",
+        "SE"
+      ],
       "fame": 1,
       "flagKey": "2b0f2d6b31",
       "lookalikes": []
@@ -1426,6 +1749,8 @@
       ],
       "callingCode": "+1",
       "blockedCallingCodes": [],
+      "borders": [],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "f3927a419d",
       "lookalikes": []
@@ -1455,6 +1780,10 @@
       ],
       "callingCode": "+1",
       "blockedCallingCodes": [],
+      "borders": [
+        "HT"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "8a054b4c5f",
       "lookalikes": []
@@ -1487,6 +1816,15 @@
       ],
       "callingCode": "+213",
       "blockedCallingCodes": [],
+      "borders": [
+        "LY",
+        "MA",
+        "ML",
+        "MR",
+        "NE",
+        "TN"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "ba1ff49bc4",
       "lookalikes": []
@@ -1515,6 +1853,11 @@
       ],
       "callingCode": "+593",
       "blockedCallingCodes": [],
+      "borders": [
+        "CO",
+        "PE"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "45eaadb895",
       "lookalikes": []
@@ -1544,6 +1887,11 @@
       ],
       "callingCode": "+372",
       "blockedCallingCodes": [],
+      "borders": [
+        "LV",
+        "RU"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "30d7ab2b46",
       "lookalikes": []
@@ -1573,6 +1921,14 @@
       ],
       "callingCode": "+20",
       "blockedCallingCodes": [],
+      "borders": [
+        "IL",
+        "LY",
+        "SD"
+      ],
+      "blockedBorders": [
+        "PS"
+      ],
       "fame": 1,
       "flagKey": "848a73f1ec",
       "lookalikes": []
@@ -1605,6 +1961,12 @@
       ],
       "callingCode": "+291",
       "blockedCallingCodes": [],
+      "borders": [
+        "DJ",
+        "ET",
+        "SD"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "b95d85e968",
       "lookalikes": []
@@ -1639,6 +2001,15 @@
       ],
       "callingCode": "+34",
       "blockedCallingCodes": [],
+      "borders": [
+        "AD",
+        "FR",
+        "PT"
+      ],
+      "blockedBorders": [
+        "GB",
+        "MA"
+      ],
       "fame": 1,
       "flagKey": "cd188a6f0f",
       "lookalikes": []
@@ -1672,6 +2043,15 @@
       ],
       "callingCode": "+251",
       "blockedCallingCodes": [],
+      "borders": [
+        "DJ",
+        "ER",
+        "KE",
+        "SD",
+        "SO",
+        "SS"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "957d6f9875",
       "lookalikes": []
@@ -1703,6 +2083,12 @@
       ],
       "callingCode": "+358",
       "blockedCallingCodes": [],
+      "borders": [
+        "NO",
+        "RU",
+        "SE"
+      ],
+      "blockedBorders": [],
       "fame": 1,
       "flagKey": "ba9d5c7bee",
       "lookalikes": []
@@ -1734,6 +2120,8 @@
       ],
       "callingCode": "+679",
       "blockedCallingCodes": [],
+      "borders": [],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "683900491e",
       "lookalikes": []
@@ -1761,6 +2149,8 @@
       ],
       "callingCode": "+691",
       "blockedCallingCodes": [],
+      "borders": [],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "149403fae1",
       "lookalikes": []
@@ -1797,6 +2187,22 @@
       ],
       "callingCode": "+33",
       "blockedCallingCodes": [],
+      "borders": [
+        "AD",
+        "BE",
+        "CH",
+        "DE",
+        "ES",
+        "IT",
+        "LU",
+        "MC"
+      ],
+      "blockedBorders": [
+        "BR",
+        "GB",
+        "NL",
+        "SR"
+      ],
       "fame": 1,
       "flagKey": "3bcc2e1ca0",
       "lookalikes": []
@@ -1827,6 +2233,12 @@
       ],
       "callingCode": "+241",
       "blockedCallingCodes": [],
+      "borders": [
+        "CG",
+        "CM",
+        "GQ"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "2e8d9e9745",
       "lookalikes": []
@@ -1866,6 +2278,14 @@
       ],
       "callingCode": "+44",
       "blockedCallingCodes": [],
+      "borders": [
+        "IE"
+      ],
+      "blockedBorders": [
+        "CY",
+        "ES",
+        "FR"
+      ],
       "fame": 1,
       "flagKey": "33ee37a7cb",
       "lookalikes": []
@@ -1893,6 +2313,8 @@
       ],
       "callingCode": "+1",
       "blockedCallingCodes": [],
+      "borders": [],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "4eb4ba4d53",
       "lookalikes": []
@@ -1927,6 +2349,13 @@
       ],
       "callingCode": "+995",
       "blockedCallingCodes": [],
+      "borders": [
+        "AM",
+        "AZ",
+        "RU",
+        "TR"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "c63c0e127a",
       "lookalikes": []
@@ -1960,6 +2389,12 @@
       ],
       "callingCode": "+233",
       "blockedCallingCodes": [],
+      "borders": [
+        "BF",
+        "CI",
+        "TG"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "f307b0243b",
       "lookalikes": []
@@ -1995,6 +2430,10 @@
       ],
       "callingCode": "+220",
       "blockedCallingCodes": [],
+      "borders": [
+        "SN"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "63a53471af",
       "lookalikes": []
@@ -2028,6 +2467,15 @@
       ],
       "callingCode": "+224",
       "blockedCallingCodes": [],
+      "borders": [
+        "CI",
+        "GW",
+        "LR",
+        "ML",
+        "SL",
+        "SN"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "1c7d6e24f9",
       "lookalikes": []
@@ -2060,6 +2508,11 @@
       ],
       "callingCode": "+240",
       "blockedCallingCodes": [],
+      "borders": [
+        "CM",
+        "GA"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "ea1eed94a7",
       "lookalikes": []
@@ -2087,6 +2540,13 @@
       ],
       "callingCode": "+30",
       "blockedCallingCodes": [],
+      "borders": [
+        "AL",
+        "BG",
+        "MK",
+        "TR"
+      ],
+      "blockedBorders": [],
       "fame": 1,
       "flagKey": "000c009325",
       "lookalikes": []
@@ -2116,6 +2576,13 @@
       ],
       "callingCode": "+502",
       "blockedCallingCodes": [],
+      "borders": [
+        "BZ",
+        "HN",
+        "MX",
+        "SV"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "95ff5176b2",
       "lookalikes": []
@@ -2147,6 +2614,11 @@
       ],
       "callingCode": "+245",
       "blockedCallingCodes": [],
+      "borders": [
+        "GN",
+        "SN"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "74ad4ffc6e",
       "lookalikes": []
@@ -2174,6 +2646,12 @@
       ],
       "callingCode": "+592",
       "blockedCallingCodes": [],
+      "borders": [
+        "BR",
+        "SR",
+        "VE"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "e3e6584c3f",
       "lookalikes": []
@@ -2201,6 +2679,12 @@
       ],
       "callingCode": "+504",
       "blockedCallingCodes": [],
+      "borders": [
+        "GT",
+        "NI",
+        "SV"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "da3f98270c",
       "lookalikes": []
@@ -2228,6 +2712,14 @@
       ],
       "callingCode": "+385",
       "blockedCallingCodes": [],
+      "borders": [
+        "BA",
+        "HU",
+        "ME",
+        "RS",
+        "SI"
+      ],
+      "blockedBorders": [],
       "fame": 1,
       "flagKey": "5dc6f174cf",
       "lookalikes": []
@@ -2256,6 +2748,10 @@
       ],
       "callingCode": "+509",
       "blockedCallingCodes": [],
+      "borders": [
+        "DO"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "5aceb27893",
       "lookalikes": []
@@ -2283,6 +2779,16 @@
       ],
       "callingCode": "+36",
       "blockedCallingCodes": [],
+      "borders": [
+        "AT",
+        "HR",
+        "RO",
+        "RS",
+        "SI",
+        "SK",
+        "UA"
+      ],
+      "blockedBorders": [],
       "fame": 1,
       "flagKey": "a85bdb3771",
       "lookalikes": []
@@ -2317,6 +2823,12 @@
       ],
       "callingCode": "+62",
       "blockedCallingCodes": [],
+      "borders": [
+        "MY",
+        "PG",
+        "TL"
+      ],
+      "blockedBorders": [],
       "fame": 1,
       "flagKey": "d90da1e7b0",
       "lookalikes": [
@@ -2349,6 +2861,10 @@
       ],
       "callingCode": "+353",
       "blockedCallingCodes": [],
+      "borders": [
+        "GB"
+      ],
+      "blockedBorders": [],
       "fame": 1,
       "flagKey": "2401dbfeeb",
       "lookalikes": []
@@ -2379,6 +2895,15 @@
       ],
       "callingCode": "+972",
       "blockedCallingCodes": [],
+      "borders": [
+        "EG",
+        "JO",
+        "LB",
+        "SY"
+      ],
+      "blockedBorders": [
+        "PS"
+      ],
       "fame": 1,
       "flagKey": "1928156423",
       "lookalikes": []
@@ -2419,6 +2944,17 @@
       ],
       "callingCode": "+91",
       "blockedCallingCodes": [],
+      "borders": [
+        "BD",
+        "BT",
+        "CN",
+        "MM",
+        "NP",
+        "PK"
+      ],
+      "blockedBorders": [
+        "AF"
+      ],
       "fame": 1,
       "flagKey": "01b9d82159",
       "lookalikes": []
@@ -2449,6 +2985,15 @@
       ],
       "callingCode": "+964",
       "blockedCallingCodes": [],
+      "borders": [
+        "IR",
+        "JO",
+        "KW",
+        "SA",
+        "SY",
+        "TR"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "c33b3fd29d",
       "lookalikes": []
@@ -2480,6 +3025,19 @@
       ],
       "callingCode": "+98",
       "blockedCallingCodes": [],
+      "borders": [
+        "AF",
+        "AM",
+        "AZ",
+        "IQ",
+        "PK",
+        "TM",
+        "TR"
+      ],
+      "blockedBorders": [
+        "KZ",
+        "RU"
+      ],
       "fame": 1,
       "flagKey": "56f1d1d1d2",
       "lookalikes": []
@@ -2507,6 +3065,8 @@
       ],
       "callingCode": "+354",
       "blockedCallingCodes": [],
+      "borders": [],
+      "blockedBorders": [],
       "fame": 1,
       "flagKey": "73e5671d4e",
       "lookalikes": []
@@ -2547,6 +3107,15 @@
       ],
       "callingCode": "+39",
       "blockedCallingCodes": [],
+      "borders": [
+        "AT",
+        "CH",
+        "FR",
+        "SI",
+        "SM",
+        "VA"
+      ],
+      "blockedBorders": [],
       "fame": 1,
       "flagKey": "b92086d16b",
       "lookalikes": []
@@ -2574,6 +3143,8 @@
       ],
       "callingCode": "+1",
       "blockedCallingCodes": [],
+      "borders": [],
+      "blockedBorders": [],
       "fame": 1,
       "flagKey": "db74fb38f8",
       "lookalikes": []
@@ -2601,6 +3172,15 @@
       ],
       "callingCode": "+962",
       "blockedCallingCodes": [],
+      "borders": [
+        "IL",
+        "IQ",
+        "SA",
+        "SY"
+      ],
+      "blockedBorders": [
+        "PS"
+      ],
       "fame": 2,
       "flagKey": "26faa1572c",
       "lookalikes": []
@@ -2628,6 +3208,10 @@
       ],
       "callingCode": "+81",
       "blockedCallingCodes": [],
+      "borders": [],
+      "blockedBorders": [
+        "RU"
+      ],
       "fame": 1,
       "flagKey": "5fc96eed81",
       "lookalikes": []
@@ -2666,6 +3250,14 @@
       ],
       "callingCode": "+254",
       "blockedCallingCodes": [],
+      "borders": [
+        "ET",
+        "SO",
+        "SS",
+        "TZ",
+        "UG"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "1a2f47dded",
       "lookalikes": []
@@ -2696,6 +3288,13 @@
       ],
       "callingCode": "+996",
       "blockedCallingCodes": [],
+      "borders": [
+        "CN",
+        "KZ",
+        "TJ",
+        "UZ"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "dbd77c24df",
       "lookalikes": []
@@ -2726,6 +3325,12 @@
       ],
       "callingCode": "+855",
       "blockedCallingCodes": [],
+      "borders": [
+        "LA",
+        "TH",
+        "VN"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "4154c9ae1b",
       "lookalikes": []
@@ -2754,6 +3359,8 @@
       ],
       "callingCode": "+686",
       "blockedCallingCodes": [],
+      "borders": [],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "904407fdbc",
       "lookalikes": []
@@ -2783,6 +3390,8 @@
       ],
       "callingCode": "+269",
       "blockedCallingCodes": [],
+      "borders": [],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "8ce7441046",
       "lookalikes": []
@@ -2810,6 +3419,8 @@
       ],
       "callingCode": "+1",
       "blockedCallingCodes": [],
+      "borders": [],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "b6c60c3da0",
       "lookalikes": []
@@ -2837,6 +3448,12 @@
       ],
       "callingCode": "+850",
       "blockedCallingCodes": [],
+      "borders": [
+        "CN",
+        "KR",
+        "RU"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "b30ca2d560",
       "lookalikes": []
@@ -2864,6 +3481,10 @@
       ],
       "callingCode": "+82",
       "blockedCallingCodes": [],
+      "borders": [
+        "KP"
+      ],
+      "blockedBorders": [],
       "fame": 1,
       "flagKey": "940b54c4fc",
       "lookalikes": []
@@ -2891,6 +3512,11 @@
       ],
       "callingCode": "+965",
       "blockedCallingCodes": [],
+      "borders": [
+        "IQ",
+        "SA"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "5a6c124bff",
       "lookalikes": []
@@ -2925,6 +3551,17 @@
       "blockedCallingCodes": [
         "+7"
       ],
+      "borders": [
+        "CN",
+        "KG",
+        "RU",
+        "TM",
+        "UZ"
+      ],
+      "blockedBorders": [
+        "AZ",
+        "IR"
+      ],
       "fame": 1,
       "flagKey": "d679a3be3d",
       "lookalikes": []
@@ -2954,6 +3591,14 @@
       ],
       "callingCode": "+856",
       "blockedCallingCodes": [],
+      "borders": [
+        "CN",
+        "KH",
+        "MM",
+        "TH",
+        "VN"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "38d2ede108",
       "lookalikes": []
@@ -2983,6 +3628,11 @@
       ],
       "callingCode": "+961",
       "blockedCallingCodes": [],
+      "borders": [
+        "IL",
+        "SY"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "af23f19074",
       "lookalikes": []
@@ -3010,6 +3660,8 @@
       ],
       "callingCode": "+1",
       "blockedCallingCodes": [],
+      "borders": [],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "b0eff52cf4",
       "lookalikes": []
@@ -3037,6 +3689,11 @@
       ],
       "callingCode": "+423",
       "blockedCallingCodes": [],
+      "borders": [
+        "AT",
+        "CH"
+      ],
+      "blockedBorders": [],
       "fame": 1,
       "flagKey": "309097c499",
       "lookalikes": []
@@ -3067,6 +3724,8 @@
       ],
       "callingCode": "+94",
       "blockedCallingCodes": [],
+      "borders": [],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "ce91f8ad20",
       "lookalikes": []
@@ -3100,6 +3759,12 @@
       ],
       "callingCode": "+231",
       "blockedCallingCodes": [],
+      "borders": [
+        "CI",
+        "GN",
+        "SL"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "bb075a48ba",
       "lookalikes": []
@@ -3131,6 +3796,10 @@
       ],
       "callingCode": "+266",
       "blockedCallingCodes": [],
+      "borders": [
+        "ZA"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "48f7c91174",
       "lookalikes": []
@@ -3160,6 +3829,13 @@
       ],
       "callingCode": "+370",
       "blockedCallingCodes": [],
+      "borders": [
+        "BY",
+        "LV",
+        "PL",
+        "RU"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "0f628ab921",
       "lookalikes": []
@@ -3189,6 +3865,12 @@
       ],
       "callingCode": "+352",
       "blockedCallingCodes": [],
+      "borders": [
+        "BE",
+        "DE",
+        "FR"
+      ],
+      "blockedBorders": [],
       "fame": 1,
       "flagKey": "ba1599fe67",
       "lookalikes": []
@@ -3218,6 +3900,13 @@
       ],
       "callingCode": "+371",
       "blockedCallingCodes": [],
+      "borders": [
+        "BY",
+        "EE",
+        "LT",
+        "RU"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "5bdac9582c",
       "lookalikes": []
@@ -3247,6 +3936,15 @@
       ],
       "callingCode": "+218",
       "blockedCallingCodes": [],
+      "borders": [
+        "DZ",
+        "EG",
+        "NE",
+        "SD",
+        "TD",
+        "TN"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "ce9d0370a6",
       "lookalikes": []
@@ -3278,6 +3976,13 @@
       ],
       "callingCode": "+212",
       "blockedCallingCodes": [],
+      "borders": [
+        "DZ"
+      ],
+      "blockedBorders": [
+        "ES",
+        "MR"
+      ],
       "fame": 1,
       "flagKey": "84244c7433",
       "lookalikes": []
@@ -3307,6 +4012,10 @@
       ],
       "callingCode": "+377",
       "blockedCallingCodes": [],
+      "borders": [
+        "FR"
+      ],
+      "blockedBorders": [],
       "fame": 1,
       "flagKey": "c5b988b68f",
       "lookalikes": [
@@ -3338,6 +4047,11 @@
       ],
       "callingCode": "+373",
       "blockedCallingCodes": [],
+      "borders": [
+        "RO",
+        "UA"
+      ],
+      "blockedBorders": [],
       "fame": 1,
       "flagKey": "afb2c63e10",
       "lookalikes": []
@@ -3368,6 +4082,15 @@
       ],
       "callingCode": "+382",
       "blockedCallingCodes": [],
+      "borders": [
+        "AL",
+        "BA",
+        "HR",
+        "RS"
+      ],
+      "blockedBorders": [
+        "XK"
+      ],
       "fame": 1,
       "flagKey": "bf94e7214f",
       "lookalikes": []
@@ -3396,6 +4119,8 @@
       ],
       "callingCode": "+261",
       "blockedCallingCodes": [],
+      "borders": [],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "94c1a71560",
       "lookalikes": []
@@ -3424,6 +4149,8 @@
       ],
       "callingCode": "+692",
       "blockedCallingCodes": [],
+      "borders": [],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "174891fb9d",
       "lookalikes": []
@@ -3452,6 +4179,15 @@
       ],
       "callingCode": "+389",
       "blockedCallingCodes": [],
+      "borders": [
+        "AL",
+        "BG",
+        "GR",
+        "RS"
+      ],
+      "blockedBorders": [
+        "XK"
+      ],
       "fame": 2,
       "flagKey": "0dfa50f793",
       "lookalikes": []
@@ -3486,6 +4222,16 @@
       ],
       "callingCode": "+223",
       "blockedCallingCodes": [],
+      "borders": [
+        "BF",
+        "CI",
+        "DZ",
+        "GN",
+        "MR",
+        "NE",
+        "SN"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "e74133adcf",
       "lookalikes": []
@@ -3516,6 +4262,14 @@
       ],
       "callingCode": "+95",
       "blockedCallingCodes": [],
+      "borders": [
+        "BD",
+        "CN",
+        "IN",
+        "LA",
+        "TH"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "4a466ec629",
       "lookalikes": []
@@ -3547,6 +4301,11 @@
       ],
       "callingCode": "+976",
       "blockedCallingCodes": [],
+      "borders": [
+        "CN",
+        "RU"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "84b1295a81",
       "lookalikes": []
@@ -3579,6 +4338,14 @@
       ],
       "callingCode": "+222",
       "blockedCallingCodes": [],
+      "borders": [
+        "DZ",
+        "ML",
+        "SN"
+      ],
+      "blockedBorders": [
+        "MA"
+      ],
       "fame": 2,
       "flagKey": "3910c218e8",
       "lookalikes": []
@@ -3607,6 +4374,8 @@
       ],
       "callingCode": "+356",
       "blockedCallingCodes": [],
+      "borders": [],
+      "blockedBorders": [],
       "fame": 1,
       "flagKey": "e0fa050791",
       "lookalikes": []
@@ -3639,6 +4408,8 @@
       ],
       "callingCode": "+230",
       "blockedCallingCodes": [],
+      "borders": [],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "a326c8ef24",
       "lookalikes": []
@@ -3666,6 +4437,8 @@
       ],
       "callingCode": "+960",
       "blockedCallingCodes": [],
+      "borders": [],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "150ceeaeb9",
       "lookalikes": []
@@ -3698,6 +4471,12 @@
       ],
       "callingCode": "+265",
       "blockedCallingCodes": [],
+      "borders": [
+        "MZ",
+        "TZ",
+        "ZM"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "9de986562f",
       "lookalikes": []
@@ -3727,6 +4506,12 @@
       ],
       "callingCode": "+52",
       "blockedCallingCodes": [],
+      "borders": [
+        "BZ",
+        "GT",
+        "US"
+      ],
+      "blockedBorders": [],
       "fame": 1,
       "flagKey": "6ca4587f27",
       "lookalikes": []
@@ -3759,6 +4544,14 @@
       ],
       "callingCode": "+60",
       "blockedCallingCodes": [],
+      "borders": [
+        "BN",
+        "ID",
+        "TH"
+      ],
+      "blockedBorders": [
+        "SG"
+      ],
       "fame": 2,
       "flagKey": "5078ec3191",
       "lookalikes": []
@@ -3795,6 +4588,15 @@
       ],
       "callingCode": "+258",
       "blockedCallingCodes": [],
+      "borders": [
+        "MW",
+        "SZ",
+        "TZ",
+        "ZA",
+        "ZM",
+        "ZW"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "24d09e420f",
       "lookalikes": []
@@ -3830,6 +4632,13 @@
       ],
       "callingCode": "+264",
       "blockedCallingCodes": [],
+      "borders": [
+        "AO",
+        "BW",
+        "ZA",
+        "ZM"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "23df22b26d",
       "lookalikes": []
@@ -3862,6 +4671,16 @@
       ],
       "callingCode": "+227",
       "blockedCallingCodes": [],
+      "borders": [
+        "BF",
+        "BJ",
+        "DZ",
+        "LY",
+        "ML",
+        "NG",
+        "TD"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "1650ed87d1",
       "lookalikes": []
@@ -3896,6 +4715,13 @@
       ],
       "callingCode": "+234",
       "blockedCallingCodes": [],
+      "borders": [
+        "BJ",
+        "CM",
+        "NE",
+        "TD"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "ebfa1af8ec",
       "lookalikes": []
@@ -3923,6 +4749,11 @@
       ],
       "callingCode": "+505",
       "blockedCallingCodes": [],
+      "borders": [
+        "CR",
+        "HN"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "65a323a019",
       "lookalikes": [
@@ -3958,6 +4789,13 @@
       ],
       "callingCode": "+31",
       "blockedCallingCodes": [],
+      "borders": [
+        "BE",
+        "DE"
+      ],
+      "blockedBorders": [
+        "FR"
+      ],
       "fame": 1,
       "flagKey": "6de9af98e1",
       "lookalikes": []
@@ -3987,6 +4825,12 @@
       ],
       "callingCode": "+47",
       "blockedCallingCodes": [],
+      "borders": [
+        "FI",
+        "RU",
+        "SE"
+      ],
+      "blockedBorders": [],
       "fame": 1,
       "flagKey": "e11df79fc4",
       "lookalikes": []
@@ -4019,6 +4863,11 @@
       ],
       "callingCode": "+977",
       "blockedCallingCodes": [],
+      "borders": [
+        "CN",
+        "IN"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "d2c003092f",
       "lookalikes": []
@@ -4047,6 +4896,8 @@
       ],
       "callingCode": "+674",
       "blockedCallingCodes": [],
+      "borders": [],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "ca4a71993e",
       "lookalikes": []
@@ -4075,6 +4926,8 @@
       ],
       "callingCode": "+64",
       "blockedCallingCodes": [],
+      "borders": [],
+      "blockedBorders": [],
       "fame": 1,
       "flagKey": "d734828731",
       "lookalikes": []
@@ -4102,6 +4955,12 @@
       ],
       "callingCode": "+968",
       "blockedCallingCodes": [],
+      "borders": [
+        "AE",
+        "SA",
+        "YE"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "1d5c6cfa3a",
       "lookalikes": []
@@ -4130,6 +4989,11 @@
       ],
       "callingCode": "+507",
       "blockedCallingCodes": [],
+      "borders": [
+        "CO",
+        "CR"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "f01128263a",
       "lookalikes": []
@@ -4160,6 +5024,14 @@
       ],
       "callingCode": "+51",
       "blockedCallingCodes": [],
+      "borders": [
+        "BO",
+        "BR",
+        "CL",
+        "CO",
+        "EC"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "018c0b1ef0",
       "lookalikes": []
@@ -4189,6 +5061,10 @@
       ],
       "callingCode": "+675",
       "blockedCallingCodes": [],
+      "borders": [
+        "ID"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "9b6297d132",
       "lookalikes": []
@@ -4219,6 +5095,8 @@
       ],
       "callingCode": "+63",
       "blockedCallingCodes": [],
+      "borders": [],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "65912bc70c",
       "lookalikes": []
@@ -4252,6 +5130,13 @@
       ],
       "callingCode": "+92",
       "blockedCallingCodes": [],
+      "borders": [
+        "AF",
+        "CN",
+        "IN",
+        "IR"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "de249a66fb",
       "lookalikes": []
@@ -4282,6 +5167,16 @@
       ],
       "callingCode": "+48",
       "blockedCallingCodes": [],
+      "borders": [
+        "BY",
+        "CZ",
+        "DE",
+        "LT",
+        "RU",
+        "SK",
+        "UA"
+      ],
+      "blockedBorders": [],
       "fame": 1,
       "flagKey": "7762d8267e",
       "lookalikes": []
@@ -4312,6 +5207,12 @@
       "callingCode": "",
       "blockedCallingCodes": [
         "+972"
+      ],
+      "borders": [],
+      "blockedBorders": [
+        "EG",
+        "IL",
+        "JO"
       ],
       "fame": 2,
       "flagKey": "794b36031c",
@@ -4344,6 +5245,10 @@
       ],
       "callingCode": "+351",
       "blockedCallingCodes": [],
+      "borders": [
+        "ES"
+      ],
+      "blockedBorders": [],
       "fame": 1,
       "flagKey": "a25b71b737",
       "lookalikes": []
@@ -4372,6 +5277,8 @@
       ],
       "callingCode": "+680",
       "blockedCallingCodes": [],
+      "borders": [],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "b373ae69fb",
       "lookalikes": []
@@ -4400,6 +5307,12 @@
       ],
       "callingCode": "+595",
       "blockedCallingCodes": [],
+      "borders": [
+        "AR",
+        "BO",
+        "BR"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "ce6185d3a5",
       "lookalikes": []
@@ -4427,6 +5340,10 @@
       ],
       "callingCode": "+974",
       "blockedCallingCodes": [],
+      "borders": [
+        "SA"
+      ],
+      "blockedBorders": [],
       "fame": 1,
       "flagKey": "66c5cac73c",
       "lookalikes": []
@@ -4454,6 +5371,14 @@
       ],
       "callingCode": "+40",
       "blockedCallingCodes": [],
+      "borders": [
+        "BG",
+        "HU",
+        "MD",
+        "RS",
+        "UA"
+      ],
+      "blockedBorders": [],
       "fame": 1,
       "flagKey": "70d1368aa0",
       "lookalikes": [
@@ -4483,6 +5408,19 @@
       ],
       "callingCode": "+381",
       "blockedCallingCodes": [],
+      "borders": [
+        "BA",
+        "BG",
+        "HR",
+        "HU",
+        "ME",
+        "MK",
+        "RO"
+      ],
+      "blockedBorders": [
+        "AL",
+        "XK"
+      ],
       "fame": 2,
       "flagKey": "367b0c6061",
       "lookalikes": []
@@ -4523,6 +5461,28 @@
       ],
       "callingCode": "+7",
       "blockedCallingCodes": [],
+      "borders": [
+        "AZ",
+        "BY",
+        "CN",
+        "EE",
+        "FI",
+        "GE",
+        "KP",
+        "KZ",
+        "LT",
+        "LV",
+        "MN",
+        "NO",
+        "PL",
+        "UA"
+      ],
+      "blockedBorders": [
+        "IR",
+        "JP",
+        "TM",
+        "US"
+      ],
       "fame": 1,
       "flagKey": "b5764cf4be",
       "lookalikes": []
@@ -4553,6 +5513,13 @@
       ],
       "callingCode": "+250",
       "blockedCallingCodes": [],
+      "borders": [
+        "BI",
+        "CD",
+        "TZ",
+        "UG"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "401551a116",
       "lookalikes": []
@@ -4580,6 +5547,18 @@
       ],
       "callingCode": "+966",
       "blockedCallingCodes": [],
+      "borders": [
+        "AE",
+        "IQ",
+        "JO",
+        "KW",
+        "OM",
+        "QA",
+        "YE"
+      ],
+      "blockedBorders": [
+        "BH"
+      ],
       "fame": 2,
       "flagKey": "711cf7a96b",
       "lookalikes": []
@@ -4610,6 +5589,8 @@
       ],
       "callingCode": "+677",
       "blockedCallingCodes": [],
+      "borders": [],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "388a756ba5",
       "lookalikes": []
@@ -4639,6 +5620,8 @@
       ],
       "callingCode": "+248",
       "blockedCallingCodes": [],
+      "borders": [],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "37944d6262",
       "lookalikes": []
@@ -4672,6 +5655,16 @@
       ],
       "callingCode": "+249",
       "blockedCallingCodes": [],
+      "borders": [
+        "CF",
+        "EG",
+        "ER",
+        "ET",
+        "LY",
+        "SS",
+        "TD"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "135908a602",
       "lookalikes": []
@@ -4703,6 +5696,13 @@
       ],
       "callingCode": "+46",
       "blockedCallingCodes": [],
+      "borders": [
+        "FI",
+        "NO"
+      ],
+      "blockedBorders": [
+        "DK"
+      ],
       "fame": 1,
       "flagKey": "10a710762c",
       "lookalikes": []
@@ -4737,6 +5737,10 @@
       ],
       "callingCode": "+65",
       "blockedCallingCodes": [],
+      "borders": [],
+      "blockedBorders": [
+        "MY"
+      ],
       "fame": 1,
       "flagKey": "4cebaf666d",
       "lookalikes": []
@@ -4764,6 +5768,13 @@
       ],
       "callingCode": "+386",
       "blockedCallingCodes": [],
+      "borders": [
+        "AT",
+        "HR",
+        "HU",
+        "IT"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "78f0ab53a2",
       "lookalikes": []
@@ -4791,6 +5802,14 @@
       ],
       "callingCode": "+421",
       "blockedCallingCodes": [],
+      "borders": [
+        "AT",
+        "CZ",
+        "HU",
+        "PL",
+        "UA"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "c3723f5ef1",
       "lookalikes": []
@@ -4825,6 +5844,11 @@
       ],
       "callingCode": "+232",
       "blockedCallingCodes": [],
+      "borders": [
+        "GN",
+        "LR"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "6eabafe4ad",
       "lookalikes": []
@@ -4852,6 +5876,10 @@
       ],
       "callingCode": "+378",
       "blockedCallingCodes": [],
+      "borders": [
+        "IT"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "88b548ba1d",
       "lookalikes": []
@@ -4886,6 +5914,14 @@
       ],
       "callingCode": "+221",
       "blockedCallingCodes": [],
+      "borders": [
+        "GM",
+        "GN",
+        "GW",
+        "ML",
+        "MR"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "e4fc97502c",
       "lookalikes": []
@@ -4918,6 +5954,12 @@
       ],
       "callingCode": "+252",
       "blockedCallingCodes": [],
+      "borders": [
+        "DJ",
+        "ET",
+        "KE"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "d7105a7def",
       "lookalikes": []
@@ -4948,6 +5990,13 @@
       ],
       "callingCode": "+597",
       "blockedCallingCodes": [],
+      "borders": [
+        "BR",
+        "GY"
+      ],
+      "blockedBorders": [
+        "FR"
+      ],
       "fame": 2,
       "flagKey": "6e351931a7",
       "lookalikes": []
@@ -4978,6 +6027,15 @@
       ],
       "callingCode": "+211",
       "blockedCallingCodes": [],
+      "borders": [
+        "CD",
+        "CF",
+        "ET",
+        "KE",
+        "SD",
+        "UG"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "f19665ca89",
       "lookalikes": []
@@ -5007,6 +6065,8 @@
       ],
       "callingCode": "+239",
       "blockedCallingCodes": [],
+      "borders": [],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "0e13cfbb52",
       "lookalikes": []
@@ -5035,6 +6095,11 @@
       ],
       "callingCode": "+503",
       "blockedCallingCodes": [],
+      "borders": [
+        "GT",
+        "HN"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "08a998d445",
       "lookalikes": [
@@ -5066,6 +6131,14 @@
       ],
       "callingCode": "+963",
       "blockedCallingCodes": [],
+      "borders": [
+        "IL",
+        "IQ",
+        "JO",
+        "LB",
+        "TR"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "2d7972eb5f",
       "lookalikes": []
@@ -5097,6 +6170,11 @@
       ],
       "callingCode": "+268",
       "blockedCallingCodes": [],
+      "borders": [
+        "MZ",
+        "ZA"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "58eb1f15f1",
       "lookalikes": []
@@ -5130,6 +6208,15 @@
       ],
       "callingCode": "+235",
       "blockedCallingCodes": [],
+      "borders": [
+        "CF",
+        "CM",
+        "LY",
+        "NE",
+        "NG",
+        "SD"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "8ac85ce8ce",
       "lookalikes": [
@@ -5163,6 +6250,12 @@
       ],
       "callingCode": "+228",
       "blockedCallingCodes": [],
+      "borders": [
+        "BF",
+        "BJ",
+        "GH"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "6d305055f1",
       "lookalikes": []
@@ -5194,6 +6287,13 @@
       ],
       "callingCode": "+66",
       "blockedCallingCodes": [],
+      "borders": [
+        "KH",
+        "LA",
+        "MM",
+        "MY"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "a05e4c7d38",
       "lookalikes": []
@@ -5223,6 +6323,13 @@
       ],
       "callingCode": "+992",
       "blockedCallingCodes": [],
+      "borders": [
+        "AF",
+        "CN",
+        "KG",
+        "UZ"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "0577191c2d",
       "lookalikes": []
@@ -5251,6 +6358,10 @@
       ],
       "callingCode": "+670",
       "blockedCallingCodes": [],
+      "borders": [
+        "ID"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "52133d2643",
       "lookalikes": []
@@ -5280,6 +6391,16 @@
       ],
       "callingCode": "+993",
       "blockedCallingCodes": [],
+      "borders": [
+        "AF",
+        "IR",
+        "KZ",
+        "UZ"
+      ],
+      "blockedBorders": [
+        "AZ",
+        "RU"
+      ],
       "fame": 2,
       "flagKey": "56dd45b038",
       "lookalikes": []
@@ -5307,6 +6428,11 @@
       ],
       "callingCode": "+216",
       "blockedCallingCodes": [],
+      "borders": [
+        "DZ",
+        "LY"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "12ff3091d2",
       "lookalikes": []
@@ -5335,6 +6461,8 @@
       ],
       "callingCode": "+676",
       "blockedCallingCodes": [],
+      "borders": [],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "b8b005b552",
       "lookalikes": []
@@ -5368,6 +6496,17 @@
       ],
       "callingCode": "+90",
       "blockedCallingCodes": [],
+      "borders": [
+        "AM",
+        "AZ",
+        "BG",
+        "GE",
+        "GR",
+        "IQ",
+        "IR",
+        "SY"
+      ],
+      "blockedBorders": [],
       "fame": 1,
       "flagKey": "497bd842bf",
       "lookalikes": []
@@ -5395,6 +6534,8 @@
       ],
       "callingCode": "+1",
       "blockedCallingCodes": [],
+      "borders": [],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "928ea93a0a",
       "lookalikes": []
@@ -5425,6 +6566,8 @@
       ],
       "callingCode": "+688",
       "blockedCallingCodes": [],
+      "borders": [],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "62c9daac01",
       "lookalikes": []
@@ -5452,6 +6595,8 @@
       ],
       "callingCode": "+886",
       "blockedCallingCodes": [],
+      "borders": [],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "e7f7e8a895",
       "lookalikes": []
@@ -5489,6 +6634,17 @@
       ],
       "callingCode": "+255",
       "blockedCallingCodes": [],
+      "borders": [
+        "BI",
+        "CD",
+        "KE",
+        "MW",
+        "MZ",
+        "RW",
+        "UG",
+        "ZM"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "0f6db769b9",
       "lookalikes": []
@@ -5518,6 +6674,16 @@
       ],
       "callingCode": "+380",
       "blockedCallingCodes": [],
+      "borders": [
+        "BY",
+        "HU",
+        "MD",
+        "PL",
+        "RO",
+        "RU",
+        "SK"
+      ],
+      "blockedBorders": [],
       "fame": 1,
       "flagKey": "12d335d348",
       "lookalikes": []
@@ -5550,6 +6716,14 @@
       ],
       "callingCode": "+256",
       "blockedCallingCodes": [],
+      "borders": [
+        "CD",
+        "KE",
+        "RW",
+        "SS",
+        "TZ"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "ab32c6e81c",
       "lookalikes": []
@@ -5586,6 +6760,14 @@
       ],
       "callingCode": "+1",
       "blockedCallingCodes": [],
+      "borders": [
+        "CA",
+        "MX"
+      ],
+      "blockedBorders": [
+        "CU",
+        "RU"
+      ],
       "fame": 1,
       "flagKey": "ab56c8dd72",
       "lookalikes": []
@@ -5613,6 +6795,11 @@
       ],
       "callingCode": "+598",
       "blockedCallingCodes": [],
+      "borders": [
+        "AR",
+        "BR"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "a43139cc7f",
       "lookalikes": []
@@ -5642,6 +6829,14 @@
       ],
       "callingCode": "+998",
       "blockedCallingCodes": [],
+      "borders": [
+        "AF",
+        "KG",
+        "KZ",
+        "TJ",
+        "TM"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "4effb7e678",
       "lookalikes": []
@@ -5672,6 +6867,10 @@
       "blockedCallingCodes": [
         "+39"
       ],
+      "borders": [
+        "IT"
+      ],
+      "blockedBorders": [],
       "fame": 1,
       "flagKey": "5f6c54ec7e",
       "lookalikes": []
@@ -5699,6 +6898,8 @@
       ],
       "callingCode": "+1",
       "blockedCallingCodes": [],
+      "borders": [],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "f9606c33a4",
       "lookalikes": []
@@ -5728,6 +6929,12 @@
       ],
       "callingCode": "+58",
       "blockedCallingCodes": [],
+      "borders": [
+        "BR",
+        "CO",
+        "GY"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "dc837cec8c",
       "lookalikes": []
@@ -5758,6 +6965,12 @@
       ],
       "callingCode": "+84",
       "blockedCallingCodes": [],
+      "borders": [
+        "CN",
+        "KH",
+        "LA"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "8fbd8998c4",
       "lookalikes": []
@@ -5789,6 +7002,8 @@
       ],
       "callingCode": "+678",
       "blockedCallingCodes": [],
+      "borders": [],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "ee2d5e026e",
       "lookalikes": []
@@ -5817,6 +7032,8 @@
       ],
       "callingCode": "+685",
       "blockedCallingCodes": [],
+      "borders": [],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "9cd36d9e50",
       "lookalikes": []
@@ -5849,6 +7066,13 @@
         "+381",
         "+386"
       ],
+      "borders": [],
+      "blockedBorders": [
+        "AL",
+        "ME",
+        "MK",
+        "RS"
+      ],
       "fame": 1,
       "flagKey": "4ba3abe046",
       "lookalikes": []
@@ -5876,6 +7100,11 @@
       ],
       "callingCode": "+967",
       "blockedCallingCodes": [],
+      "borders": [
+        "OM",
+        "SA"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "9fa6c367e6",
       "lookalikes": []
@@ -5918,6 +7147,15 @@
       ],
       "callingCode": "+27",
       "blockedCallingCodes": [],
+      "borders": [
+        "BW",
+        "LS",
+        "MZ",
+        "NA",
+        "SZ",
+        "ZW"
+      ],
+      "blockedBorders": [],
       "fame": 2,
       "flagKey": "c080d7bc55",
       "lookalikes": []
@@ -5950,6 +7188,17 @@
       ],
       "callingCode": "+260",
       "blockedCallingCodes": [],
+      "borders": [
+        "AO",
+        "BW",
+        "CD",
+        "MW",
+        "MZ",
+        "NA",
+        "TZ",
+        "ZW"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "f38f506bf1",
       "lookalikes": []
@@ -5988,6 +7237,13 @@
       ],
       "callingCode": "+263",
       "blockedCallingCodes": [],
+      "borders": [
+        "BW",
+        "MZ",
+        "ZA",
+        "ZM"
+      ],
+      "blockedBorders": [],
       "fame": 3,
       "flagKey": "9d8e9b25f4",
       "lookalikes": []

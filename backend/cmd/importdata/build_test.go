@@ -33,6 +33,14 @@ func TestImporterRejects(t *testing.T) {
 		s.regional[lang] = r
 		return s
 	}
+	// oneSided returns a copy of src where DE no longer lists AT as a border, while AT still lists DE.
+	oneSided := func() sources {
+		s := src
+		s.mledoze = slices.Clone(src.mledoze)
+		i := slices.IndexFunc(s.mledoze, func(c mledozeCountry) bool { return c.Code == "DE" })
+		s.mledoze[i].Borders = slices.DeleteFunc(slices.Clone(s.mledoze[i].Borders), func(b string) bool { return b == "AUT" })
+		return s
+	}
 	tests := []struct {
 		name string
 		src  sources
@@ -57,6 +65,12 @@ func TestImporterRejects(t *testing.T) {
 			i := slices.IndexFunc(ds.Countries, func(c country.Country) bool { return c.Code == "AT" })
 			ds.Countries[i].CallingCode = "+49"
 		}, "calling code +49 has several holders [AT DE]"},
+		{"asymmetric border", oneSided(), nil, "AT: border DE is not listed back"},
+		{"blocked pair also border", src, func(ds *country.Dataset) {
+			i := slices.IndexFunc(ds.Countries, func(c country.Country) bool { return c.Code == "AL" })
+			ds.Countries[i].Borders = append(ds.Countries[i].Borders, "XK")
+			slices.Sort(ds.Countries[i].Borders)
+		}, "AL: XK is both a border and a blocked border"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
