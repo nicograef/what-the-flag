@@ -8,8 +8,9 @@
 #   1. Reaches E2E_BASE_URL (https://<host>:<port>) on 127.0.0.1, trusting any certificate.
 #   2. Checks health, a new run, its first question, a null answer that ends the run by timeout, the result's share id,
 #      the share's name and score, the player cookie through /api/me, the leaderboard, the SPA route of the share link,
-#      the CSP header and the web app manifest's type, then the migration version of the stack's database (Compose
-#      `postgres` service), and last that a spoofed X-Forwarded-For cannot escape the leaderboard's rate limit.
+#      the CSP header, the web app manifest's type, the service worker's type and caching and every asset it precaches,
+#      then the migration version of the stack's database (Compose `postgres` service), and last that a spoofed
+#      X-Forwarded-For cannot escape the leaderboard's rate limit.
 #   3. Prints `ok <check>` per passed check; the first failure exits 1.
 set -euo pipefail
 
@@ -92,6 +93,20 @@ ok csp
 headers="$(req -o /dev/null -D - "$E2E_BASE_URL/manifest.webmanifest")" || fail pwa "request failed"
 grep -qi '^content-type: application/manifest+json' <<<"$headers" || fail pwa "no Content-Type application/manifest+json"
 ok pwa
+
+# The worker must never be cached by the browser, and every asset it precaches must exist, or its install fails.
+out="$(req -D - "$E2E_BASE_URL/sw.js")" || fail sw "request failed"
+headers="$(sed '/^\r\?$/q' <<<"$out")"
+grep -qE '^HTTP/[0-9.]+ 200' <<<"$headers" || fail sw "status $(head -n1 <<<"$headers")"
+grep -qi '^content-type:.*javascript' <<<"$headers" || fail sw "no JavaScript Content-Type"
+grep -qi '^cache-control: no-cache' <<<"$headers" || fail sw "no Cache-Control no-cache"
+assets="$(grep -oE '"/assets/[^"]+"' <<<"$out" | tr -d '"' | sort -u)"
+[[ -n "$assets" ]] || fail sw "no /assets/ path in sw.js"
+for asset in $assets; do
+  code="$(req -o /dev/null -w '%{http_code}' "$E2E_BASE_URL$asset")" || fail sw "$asset failed"
+  [[ "$code" == 200 ]] || fail sw "$asset answered $code"
+done
+ok sw
 
 LATEST="$(find database/migrations -name '*.up.sql' | sed -E 's#.*/0*([0-9]+)_[^/]*$#\1#' | sort -n | tail -n1)"
 got="$(docker compose exec -T postgres psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -tAc 'SELECT version, dirty FROM schema_migrations')" \
