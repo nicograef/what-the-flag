@@ -25,8 +25,8 @@ var areaBands = []int{1, 5, 10}
 
 var mledozeSource = country.Source{Name: "mledoze/countries", URL: "https://github.com/mledoze/countries"}
 
-// deriveFacts renders the catalogue-derived facts. It reads only the dataset and the mledoze areas and
-// landlocked flags, so equal inputs give equal facts.
+// deriveFacts renders the catalogue-derived facts. It reads only the dataset, the mledoze areas and
+// landlocked flags and the vendored Wikidata geography, so equal inputs give equal facts.
 func deriveFacts(src sources, ds country.Dataset) ([]content.Item, []string) {
 	var p problems
 	mledoze := map[string]mledozeCountry{}
@@ -48,14 +48,9 @@ func deriveFacts(src sources, ds country.Dataset) ([]content.Item, []string) {
 		return nil, p
 	}
 
-	var items []content.Item
+	items, _, _ := deriveGeography(src.content.Geography, ds.Countries)
 	add := func(c country.Country, kind, de, en string, basis map[string]string) {
-		items = append(items, content.Item{
-			ID:     "fact." + c.Code + "." + kind,
-			Text:   country.Names{De: c.Name.De + " – " + de, En: c.Name.En + " – " + en},
-			Source: mledozeSource,
-			Basis:  basis,
-		})
+		items = append(items, newFact(c, kind, de, en, mledozeSource, basis))
 	}
 	areaText := func(area float64) string { return strconv.FormatFloat(area, 'f', -1, 64) }
 	ranks := areaRanks(ds.Countries, mledoze)
@@ -137,6 +132,99 @@ func deriveFacts(src sources, ds country.Dataset) ([]content.Item, []string) {
 	}
 	slices.SortFunc(items, func(a, b content.Item) int { return strings.Compare(a.ID, b.ID) })
 	return items, p
+}
+
+// newFact returns a derived fact whose text opens with the country's name before a dash.
+func newFact(c country.Country, kind, de, en string, source country.Source, basis map[string]string) content.Item {
+	return content.Item{
+		ID:     "fact." + c.Code + "." + kind,
+		Text:   country.Names{De: c.Name.De + " – " + de, En: c.Name.En + " – " + en},
+		Source: source,
+		Basis:  basis,
+	}
+}
+
+// wikidataSource cites an item's Wikidata page.
+func wikidataSource(qid string) country.Source {
+	return country.Source{Name: "Wikidata", URL: "https://www.wikidata.org/wiki/" + qid}
+}
+
+// deriveGeography renders the highest-point, lowest-point and driving-side facts of the pool countries.
+// It skips a property with several values or a point with several elevations, and returns them as several;
+// it skips a point without a de or en label, and returns it as unlabelled.
+func deriveGeography(rows []content.GeographyRow, countries []country.Country) (items []content.Item, several, unlabelled []string) {
+	byKey := map[[2]string][]content.GeographyRow{}
+	for _, r := range rows {
+		k := [2]string{r.Code, r.Property}
+		byKey[k] = append(byKey[k], r)
+	}
+	for _, c := range countries {
+		for _, prop := range []string{content.PropHighestPoint, content.PropLowestPoint, content.PropDrivingSide} {
+			rs := byKey[[2]string{c.Code, prop}]
+			if len(rs) == 0 {
+				continue
+			}
+			if len(rs) > 1 {
+				what := c.Code + " " + prop
+				if !slices.ContainsFunc(rs, func(r content.GeographyRow) bool { return r.Item != rs[0].Item }) {
+					what += " elevation"
+				}
+				several = append(several, what)
+				continue
+			}
+			r := rs[0]
+			if prop == content.PropDrivingSide {
+				if r.Item == content.LeftHandTraffic {
+					items = append(items, newFact(c, content.KindDrivingSide, "Straßenverkehr: Hier fährt man links.",
+						"traffic: drives on the left.", wikidataSource(r.Country), map[string]string{"drivingSide": r.Item}))
+				}
+				continue
+			}
+			if r.Elevation == "" {
+				continue
+			}
+			elevation, err := strconv.ParseFloat(r.Elevation, 64)
+			if err != nil {
+				panic(err) // content.ReadGeography parsed it
+			}
+			// Elevations show as whole metres, so a lowest point needs one whole metre below sea level.
+			metres := math.Round(elevation)
+			if prop == content.PropLowestPoint && metres >= 0 {
+				continue
+			}
+			if r.Label.De == "" || r.Label.En == "" {
+				unlabelled = append(unlabelled, c.Code+" "+prop+" "+r.Item)
+				continue
+			}
+			basis := map[string]string{"point": r.Item, "elevation": r.Elevation}
+			if prop == content.PropHighestPoint {
+				items = append(items, newFact(c, content.KindHighestPoint,
+					"höchster Punkt: "+r.Label.De+", "+content.FormatNumber("de", metres, 0)+" m.",
+					"highest point: "+r.Label.En+", "+content.FormatNumber("en", metres, 0)+" m.", wikidataSource(r.Item), basis))
+				continue
+			}
+			basis["belowSeaLevel"] = strconv.FormatFloat(-elevation, 'f', -1, 64)
+			items = append(items, newFact(c, content.KindLowestPoint,
+				"tiefster Punkt: "+r.Label.De+", "+content.FormatNumber("de", -metres, 0)+" m unter dem Meeresspiegel.",
+				"lowest point: "+r.Label.En+", "+content.FormatNumber("en", -metres, 0)+" m below sea level.", wikidataSource(r.Item), basis))
+		}
+	}
+	return items, several, unlabelled
+}
+
+// geographyGaps returns the warn lines of the geography values deriveGeography skips.
+func geographyGaps(src sources, ds country.Dataset) []string {
+	_, several, unlabelled := deriveGeography(src.content.Geography, ds.Countries)
+	var lines []string
+	if len(several) > 0 {
+		lines = append(lines, fmt.Sprintf("%d Wikidata geography values have several rows and give no fact: %s",
+			len(several), strings.Join(several, ", ")))
+	}
+	if len(unlabelled) > 0 {
+		lines = append(lines, fmt.Sprintf("%d Wikidata points lack a de or en label and give no fact: %s",
+			len(unlabelled), strings.Join(unlabelled, ", ")))
+	}
+	return lines
 }
 
 // areaRank places a country in an area band: the 1, 5 or 10 largest or smallest of the pool.

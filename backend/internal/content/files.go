@@ -19,10 +19,11 @@ const (
 	CuratedFactsPath = "data/facts.json"
 )
 
-// Files holds every content file, its entries in file order.
+// Files holds every content file and the vendored sources content derives from, their entries in file order.
 type Files struct {
 	DerivedFacts []Item
 	Facts        []Judgement
+	Geography    []GeographyRow
 }
 
 // itemJSON is an item as its generated file holds it.
@@ -35,7 +36,7 @@ type itemJSON struct {
 }
 
 // Load reads every content file from a file system rooted at the repository, for readers of the committed state.
-// An absent generated file reads as empty; the curated file must exist.
+// An absent generated file reads as empty; the curated files and the vendored sources must exist.
 func Load(fsys fs.FS) (Files, error) {
 	f, err := LoadInputs(fsys)
 	if err != nil {
@@ -47,7 +48,7 @@ func Load(fsys fs.FS) (Files, error) {
 	return f, nil
 }
 
-// LoadInputs reads every content file but the generated ones, for the importer, which renders those itself.
+// LoadInputs reads the curated files and the vendored sources, for the importer, which renders the generated files itself.
 func LoadInputs(fsys fs.FS) (Files, error) {
 	var f Files
 	var curated struct {
@@ -60,6 +61,10 @@ func LoadInputs(fsys fs.FS) (Files, error) {
 		return Files{}, fmt.Errorf("%s: no judgements array", CuratedFactsPath)
 	}
 	f.Facts = curated.Judgements
+	var err error
+	if f.Geography, err = ReadGeography(fsys); err != nil {
+		return Files{}, err
+	}
 	return f, nil
 }
 

@@ -57,6 +57,20 @@ func TestDeriveFacts(t *testing.T) {
 			Code: c.code, Name: names[c.code], Borders: c.borders, Currencies: c.currencies, CallingCode: c.callingCode,
 		})
 	}
+	// AR's two driving sides and CA's two elevations of one point each give no fact.
+	point := func(code, prop, qid, de, en, elevation string) content.GeographyRow {
+		return content.GeographyRow{Code: code, Property: prop, Item: qid, Label: country.Names{De: de, En: en}, Elevation: elevation, Country: "Q1"}
+	}
+	src.content.Geography = []content.GeographyRow{
+		point("DE", content.PropHighestPoint, "Q3375", "Zugspitze", "Zugspitze", "2962.06"),
+		point("DE", content.PropLowestPoint, "Q514001", "Neuendorf-Sachsenbande", "Neuendorf-Sachsenbande", "5.0"),
+		point("KZ", content.PropLowestPoint, "Q5484", "Kaspisches Meer", "Caspian Sea", "-28.0"),
+		point("AU", content.PropDrivingSide, content.LeftHandTraffic, "links", "left", ""),
+		point("AR", content.PropDrivingSide, content.LeftHandTraffic, "links", "left", ""),
+		point("AR", content.PropDrivingSide, "Q14565199", "rechts", "right", ""),
+		point("CA", content.PropHighestPoint, "Q1", "Mount Logan", "Mount Logan", "5956.0"),
+		point("CA", content.PropHighestPoint, "Q1", "Mount Logan", "Mount Logan", "5959.0"),
+	}
 	items, problems := deriveFacts(src, ds)
 	if len(problems) > 0 {
 		t.Fatalf("problems %q", problems)
@@ -105,6 +119,15 @@ func TestDeriveFacts(t *testing.T) {
 			De: "Kasachstan – Landesvorwahl: geteilt mit einem weiteren Land.", En: "Kazakhstan – calling code: shared with one other country."}},
 		{"calling code (n) form", "fact.US.calling-code-shared", &country.Names{
 			De: "Vereinigte Staaten – Landesvorwahl: geteilt mit 3 weiteren Ländern.", En: "United States – calling code: shared with 3 other countries."}},
+		{"highest point in whole metres", "fact.DE.highest-point", &country.Names{
+			De: "Deutschland – höchster Punkt: Zugspitze, 2.962 m.", En: "Germany – highest point: Zugspitze, 2,962 m."}},
+		{"lowest point below sea level", "fact.KZ.lowest-point", &country.Names{
+			De: "Kasachstan – tiefster Punkt: Kaspisches Meer, 28 m unter dem Meeresspiegel.", En: "Kazakhstan – lowest point: Caspian Sea, 28 m below sea level."}},
+		{"lowest point above sea level", "fact.DE.lowest-point", nil},
+		{"left-hand traffic", "fact.AU.driving-side", &country.Names{
+			De: "Australien – Straßenverkehr: Hier fährt man links.", En: "Australia – traffic: drives on the left."}},
+		{"two truthy values", "fact.AR.driving-side", nil},
+		{"two elevations", "fact.CA.highest-point", nil},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
