@@ -1,5 +1,6 @@
 // Command importdata builds the country dataset, the keyed flag files and the derived content from data/,
-// and ships the content items data/facts.json judges. With -judge it only stamps judgements into data/facts.json.
+// and ships the content items data/facts.json and data/phrase-sets.json judge. With -judge it only stamps judgements
+// into the curated file of the kind -ids names.
 //
 // Exit codes: 0 done, 1 an input violates an invariant, a judgement fails the gate, with -check an owned file is stale,
 // or with -judge nothing is stamped.
@@ -26,7 +27,7 @@ func main() {
 	var o options
 	flag.BoolVar(&o.check, "check", false, "compare the owned files with the build instead of writing them")
 	flag.StringVar((*string)(&o.judge), "judge", "", "stamp the items -ids matches with this status (accepted, rejected or edited) instead of building")
-	flag.StringVar(&o.ids, "ids", "", "the ids to judge, an exact id or a path.Match glob such as fact.*.landlocked")
+	flag.StringVar(&o.ids, "ids", "", "the ids to judge, an exact id or a path.Match glob such as fact.*.landlocked; its first segment, fact or phrases, names the kind")
 	flag.Parse()
 	os.Exit(run(*rootDir, o, os.Stdout, os.Stderr))
 }
@@ -99,7 +100,7 @@ func run(rootDir string, o options, stdout, stderr io.Writer) int {
 	}
 
 	if o.judge != "" {
-		return judge(root, src.content.Facts, st, o, stdout, fail)
+		return judge(root, src.content, st, o, stdout, fail)
 	}
 	if o.check {
 		diffs, err := compare(root, st.all)
@@ -155,9 +156,15 @@ func run(rootDir string, o options, stdout, stderr io.Writer) int {
 	return 0
 }
 
-// judge stamps the matched items into the curated file and prints their ids. It stamps only what the review
-// shows, so a committed derived file that differs from the fresh one stamps nothing.
-func judge(root *os.Root, judgements []content.Judgement, st stages, o options, stdout io.Writer, fail func(...string) int) int {
+// judge stamps the matched items into the curated file of the kind the pattern's first segment names, and prints
+// their ids. It stamps only what the review shows, so a committed derived file that differs from the fresh one stamps nothing.
+func judge(root *os.Root, files content.Files, st stages, o options, stdout io.Writer, fail func(...string) int) int {
+	kind, _, _ := strings.Cut(o.ids, ".")
+	judgements, ok := map[string][]content.Judgement{content.KindFact: files.Facts, content.KindPhrases: files.PhraseSets}[kind]
+	if !ok {
+		return fail(fmt.Sprintf("-ids %q must start with %s. or %s., which names the curated file", o.ids, content.KindFact, content.KindPhrases))
+	}
+	curated := content.CuratedPath(kind)
 	for _, name := range slices.Sorted(maps.Keys(st.derived)) {
 		got, err := root.ReadFile(name)
 		if err != nil && !errors.Is(err, fs.ErrNotExist) {
@@ -171,7 +178,15 @@ func judge(root *os.Root, judgements []content.Judgement, st stages, o options, 
 	if err != nil {
 		return fail(err.Error())
 	}
-	if err := root.WriteFile(content.CuratedFactsPath, content.MarshalCurated(stamped), 0o644); err != nil {
+	current, err := root.ReadFile(curated)
+	if err != nil {
+		return fail(err.Error())
+	}
+	raw, err := content.MarshalCurated(current, stamped)
+	if err != nil {
+		return fail(curated + ": " + err.Error())
+	}
+	if err := root.WriteFile(curated, raw, 0o644); err != nil {
 		return fail(err.Error())
 	}
 	for _, id := range ids {
@@ -184,7 +199,7 @@ func judge(root *os.Root, judgements []content.Judgement, st stages, o options, 
 		}
 	}
 	if len(bare) > 0 {
-		_, _ = fmt.Fprintf(stdout, "Give each rejection a reason in %s; make data fails until then: %s\n", content.CuratedFactsPath, strings.Join(bare, " "))
+		_, _ = fmt.Fprintf(stdout, "Give each rejection a reason in %s; make data fails until then: %s\n", curated, strings.Join(bare, " "))
 	}
 	return 0
 }

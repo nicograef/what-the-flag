@@ -96,14 +96,23 @@ func Stamp(judgements []Judgement, res Resolution, cat *country.Catalogue, statu
 	return out, stamped, nil
 }
 
-// checkEdit returns why an edit could not ship: the shipped checks, and the number check when it keeps the item's source.
+// checkEdit returns why an edit could not ship. A fact's edit runs the shipped checks, and the number check when it keeps
+// the item's source; a phrase set's runs CheckPhraseSet on the edited set.
 func checkEdit(j Judgement, it Item, cat *country.Catalogue) []string {
-	if j.Text == nil {
-		return []string{"an edited judgement needs a text"}
-	}
 	pid, err := ParseID(it.ID)
 	if err != nil {
 		return []string{err.Error()}
+	}
+	if pid.Kind == KindPhrases {
+		if j.Words == nil {
+			return []string{"an edited phrase set needs words"}
+		}
+		set := it.phraseSet()
+		set.Words = j.Words
+		return CheckPhraseSet(set, cat)
+	}
+	if j.Text == nil {
+		return []string{"an edited judgement needs a text"}
 	}
 	pool := cat.Pool()
 	i := slices.IndexFunc(pool, func(c country.Country) bool { return c.Code == pid.Code })
@@ -117,21 +126,33 @@ func checkEdit(j Judgement, it Item, cat *country.Catalogue) []string {
 	return reasons
 }
 
-// MarshalCurated renders a curated file: its judgements sorted by id, two-space indented, with a final newline.
-// It keeps &, < and > as typed.
-func MarshalCurated(judgements []Judgement) []byte {
-	file := struct {
-		Judgements []Judgement `json:"judgements"`
-	}{Judgements: slices.SortedStableFunc(slices.Values(judgements), func(a, b Judgement) int { return strings.Compare(a.ID, b.ID) })}
-	if file.Judgements == nil {
-		file.Judgements = []Judgement{}
+// MarshalCurated renders a curated file from its current content: the judgements replaced and sorted by id, every other
+// top-level key written back with its value unchanged, two-space indented, with a final newline. It keeps &, < and > as typed.
+func MarshalCurated(current []byte, judgements []Judgement) ([]byte, error) {
+	var file map[string]json.RawMessage
+	if err := json.Unmarshal(current, &file); err != nil {
+		return nil, fmt.Errorf("the curated file: %w", err)
 	}
+	if file == nil {
+		file = map[string]json.RawMessage{}
+	}
+	sorted := slices.SortedStableFunc(slices.Values(judgements), func(a, b Judgement) int { return strings.Compare(a.ID, b.ID) })
+	if sorted == nil {
+		sorted = []Judgement{}
+	}
+	var list bytes.Buffer
+	enc := json.NewEncoder(&list)
+	enc.SetEscapeHTML(false)
+	if err := enc.Encode(sorted); err != nil {
+		return nil, err
+	}
+	file["judgements"] = list.Bytes()
 	var buf bytes.Buffer
-	enc := json.NewEncoder(&buf)
+	enc = json.NewEncoder(&buf)
 	enc.SetEscapeHTML(false)
 	enc.SetIndent("", "  ")
 	if err := enc.Encode(file); err != nil {
-		panic(err) // judgements hold only strings
+		return nil, err
 	}
-	return buf.Bytes()
+	return buf.Bytes(), nil
 }
