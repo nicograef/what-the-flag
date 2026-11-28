@@ -1,3 +1,15 @@
 {
-  "judgements": []
+  "judgements": [
+    {
+      "id": "fact.DE.highest-point",
+      "status": "accepted",
+      "hash": "3793c7485c39"
+    },
+    {
+      "id": "fact.SY.lowest-point",
+      "status": "rejected",
+      "hash": "22a6fbe088ad",
+      "reason": "The Sea of Galilee lies in Israel or Israel-controlled territory; listing it for Syria takes a side in a border dispute."
+    }
+  ]
 }

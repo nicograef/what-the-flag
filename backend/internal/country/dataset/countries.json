@@ -1739,7 +1739,19 @@
       "fame": 1,
       "flagKey": "b7720d2173",
       "lookalikes": [],
-      "facts": []
+      "facts": [
+        {
+          "id": "fact.DE.highest-point",
+          "text": {
+            "de": "Deutschland – höchster Punkt: Zugspitze, 2.962 m.",
+            "en": "Germany – highest point: Zugspitze, 2,962 m."
+          },
+          "source": {
+            "name": "Wikidata",
+            "url": "https://www.wikidata.org/wiki/Q3375"
+          }
+        }
+      ]
     },
     {
       "code": "DJ",
