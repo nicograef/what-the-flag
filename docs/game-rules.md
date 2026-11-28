@@ -64,7 +64,7 @@ A run climbs one level every five questions; the server sends the level with eve
 - A regional language is a regional, minority, creole or indigenous language of a curated list, established in a country where it is not official.
 - A blocked language has a lesser status or a community in a country, such as Arabic in Israel. A country with a diaspora, such as Argentina for Welsh, blocks the language.
 - No wrong option of a language question is a regional or blocked language of the target.
-- A NOT language question asks about a fame tier 1 country with three official languages of distinct families. Its odd one out is no language the country holds with any status.
+- A NOT language question asks about a fame tier 1 country with three official languages of distinct families. Its odd one out is no language the country holds with any status. Montenegro is never asked: its constitution makes Montenegrin, which the quiz has no German name for, the one official language, and the four it lists are only in official use.
 - A regional-language question shows a regional language of the target; a target without one gets another type. No wrong option holds the language in any status.
 - A currency option shows the unit name without the country, such as Peso or Dollar.
 - No two options of a currency question share a currency family, such as Rupee and Rupiah.

@@ -7838,7 +7838,8 @@
       },
       "nb": {
         "de": "Norwegisch (Bokmål)",
-        "en": "Norwegian Bokmål"
+        "en": "Norwegian Bokmål",
+        "family": "norwegian"
       },
       "nd": {
         "de": "Nord-Ndebele",
@@ -7858,7 +7859,8 @@
       },
       "nn": {
         "de": "Norwegisch (Nynorsk)",
-        "en": "Norwegian Nynorsk"
+        "en": "Norwegian Nynorsk",
+        "family": "norwegian"
       },
       "nr": {
         "de": "Süd-Ndebele",
