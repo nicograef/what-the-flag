@@ -14,6 +14,7 @@ Flows:
 
 - **First run:** 01 → 03 → 04/05 → 06 or 07 → 08
 - **Returning player:** 02 → 03 → …
+- **Friend with a share link:** link → 10 → 03 → result
 - **Edge cases:** 14 (reload), 15 (connection lost), 16 (every country done)
 
 ## 01 · Home, first visit
@@ -144,6 +145,18 @@ Opened from any share button. Shows what friends will receive, then hands off to
 4. `navigator.share` where available (phones), else copy to the clipboard with a "Kopiert!" confirmation.
 
 [prd-story-share-image.md](../prds/prd-story-share-image.md) adds a story image row below the text actions. It is not in the image.
+
+## 10 · Share link opened
+
+![10 · Share link opened](screens/annotated/F-SharePage.png)
+
+Clean: [screens/F-SharePage.png](screens/F-SharePage.png) · Prototype: [prototypes/F-SharePage.dc.html](prototypes/F-SharePage.dc.html)
+
+Route /s/:shareId. Who dares and with what score, then name and hold to accept a fresh run of one's own.
+
+1. Who dares, the name in gold, from `GET /api/shares/{shareId}`. A link that names nobody shows home's headline instead, and the hold reads Starten.
+2. The score in the medallion, then the dare: score + 1, at most 197.
+3. HoldButton. A returning player sees `lastName` instead of the field, as on home. The start never waits for the share lookup.
 
 ## 13 · Leaderboard
 

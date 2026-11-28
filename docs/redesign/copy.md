@@ -205,6 +205,18 @@ It stands before a dash or after a colon, as in "Schweiz – Hauptstadt: Bern". 
 | close (sr) | Schließen | Close |
 | shareText | {name} schafft {n} in Folge bei What The Flag. Und du?\n{url} | {name} got {n} in a row on What The Flag. Can you beat that?\n{url} |
 
+## Share page
+
+| Key | de | en |
+| --- | --- | --- |
+| challengedBy | {name} fordert dich heraus | {name} challenges you |
+| inARow (under the medallion score) | in Folge | in a row |
+| target | Eigenes Spiel, gleiche Regeln. Schaffst du {n}? | Your own game, same rules. Can you get {n}? |
+
+- `target`'s `{n}` is min(score + 1, 197).
+- The page reuses `headline`, `namePublic`, `playingAs`, `changeName`, `holdToAccept`, `accept`, `holdToStart` and `start`.
+- `share_not_found` gets no user text: a link that names nobody shows `headline`.
+
 ## Leaderboard
 
 | Key | de | en |
