@@ -21,7 +21,7 @@ It pairs a prompt attribute with an answer attribute. Each question type has a d
 | 6 | flag → currency, name → NOT neighbour, currency → name | 3 |
 | 7 | capital → currency, capital → neighbour, currency → NOT name | 3 |
 | 8 | flag → official language, capital → official language | 3 |
-| 8 | calling code → capital | 1 |
+| 8 | calling code → capital, name → NOT official language | 1 |
 | 9 | regional language → name | 3 |
 | 9 | capital → NOT neighbour | 2 |
 | 9 | calling code → neighbour | 1 |
@@ -64,6 +64,7 @@ A run climbs one level every five questions; the server sends the level with eve
 - A regional language is a regional, minority, creole or indigenous language of a curated list, established in a country where it is not official.
 - A blocked language has a lesser status or a community in a country, such as Arabic in Israel. A country with a diaspora, such as Argentina for Welsh, blocks the language.
 - No wrong option of a language question is a regional or blocked language of the target.
+- A NOT language question asks about a fame tier 1 country with three official languages of distinct families. Its odd one out is no language the country holds with any status.
 - A regional-language question shows a regional language of the target; a target without one gets another type. No wrong option holds the language in any status.
 - A currency option shows the unit name without the country, such as Peso or Dollar.
 - No two options of a currency question share a currency family, such as Rupee and Rupiah.
