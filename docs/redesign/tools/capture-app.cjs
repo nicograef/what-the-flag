@@ -210,6 +210,11 @@ const screens = {
       await page.waitForTimeout(2000);
     },
   },
+  "F-SharePage": {
+    path: `/s/${shareId}`, me: unknown,
+    share: { name: "Nico", score: 27 },
+    drive: (page) => page.getByText("fordert dich heraus").waitFor(),
+  },
   "F-Leaderboard": {
     path: "/leaderboard", me: { ...nico, worldRank: 412, worldBest: 18 },
     leaderboard: {
@@ -252,6 +257,7 @@ async function mock(page, screen) {
     const key = `${req.method()} ${url.pathname}`;
     if (key === "GET /api/me") return json(route, screen.me);
     if (key === "GET /api/leaderboard") return json(route, screen.leaderboard ?? { top: [] });
+    if (key === `GET /api/shares/${shareId}` && screen.share) return json(route, screen.share);
     if (key === `GET /api/runs/${runId}`) {
       const state = screen.run?.[runReads++];
       return state ? json(route, state) : undefined;

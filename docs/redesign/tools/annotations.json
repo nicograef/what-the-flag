@@ -103,6 +103,16 @@
         { "at": "text:Teilen …", "text": "navigator.share where available (phones), else copy to the clipboard with a 'Kopiert!' confirmation." }
       ]
     },
+    "F-SharePage": {
+      "title": "10 · Share link opened",
+      "w": 390, "h": 844,
+      "summary": "Route /s/:shareId. Who dares and with what score, then name and hold to accept a fresh run of one's own.",
+      "notes": [
+        { "at": "text:fordert dich heraus", "text": "Who dares, the name in gold, from the share lookup. A link that names nobody shows home's headline instead." },
+        { "at": "text:Schaffst du 28?", "text": "The dare: score + 1, at most 197. Own game, same rules." },
+        { "at": "text:Halten zum Annehmen", "text": "HoldButton. A returning player sees the stored name instead of the field, as on home. The start never waits for the lookup." }
+      ]
+    },
     "F-Leaderboard": {
       "title": "13 · Leaderboard",
       "w": 390, "h": 844,

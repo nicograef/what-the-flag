@@ -18,7 +18,7 @@ Start here, then read the PRD.
 
 | Path | Holds |
 | --- | --- |
-| `screens/*.png` | Clean screenshots of the 13 final screens, 2× |
+| `screens/*.png` | Clean screenshots of the 14 final screens, 2× |
 | `screens/annotated/*.png` | The same screens with numbered callouts and notes |
 | `screens/explorations/*.png` | The 14 screens of the three explored variants |
 | `prototypes/*.dc.html` | Source of every final screen; the question screen is interactive, and links between screens work |
@@ -72,6 +72,7 @@ Where the new pieces go:
 | Reveal timings, commit latch, answer retry, resume flag | `frontend/src/features/play/use-run.ts` |
 | Share sheet and share text | `frontend/src/features/play/` (replaces `share-button.tsx`) |
 | `Podium`, `RankRow` | `frontend/src/features/leaderboard/` |
+| Share page: `SharePage`, `Medallion` | `frontend/src/features/share/` |
 | Header per route, credit line, no header while playing | `frontend/src/app/layout.tsx` |
 
 `NotPill` marks NOT questions. Each follow-up's components land with its PRD, such as `DidYouKnowCard` with [prd-did-you-know.md](../prds/prd-did-you-know.md).
