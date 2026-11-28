@@ -648,8 +648,13 @@ func TestRateLimit(t *testing.T) {
 func TestReadRateLimit(t *testing.T) {
 	srv := newServer(t)
 	c := newClient(t, srv)
+	s := playScore(t, c, map[string]any{"name": "reader"}, 0)
+	res := readState(t, c, s.RunID).Result
+	if res == nil {
+		t.Fatal("an ended run has no result")
+	}
 	// Every read route shares one bucket: a burst of 120, then one more read every 500 ms.
-	paths := []string{"/api/leaderboard"}
+	paths := []string{"/api/leaderboard", "/api/shares/" + res.ShareID}
 	for i := 0; ; i++ {
 		resp := c.get(paths[i%len(paths)])
 		if resp.StatusCode == http.StatusOK {

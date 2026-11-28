@@ -21,7 +21,7 @@ type Handler struct {
 	limits  Limits
 }
 
-// Limits rate-limit run starts and leaderboard reads. Each kind has a bucket per client key and per network
+// Limits rate-limit run starts and reads. Each kind has a bucket per client key and per network
 // key; run starts also share a global bucket.
 type Limits struct {
 	Start        *ratelimit.Limiter
@@ -32,7 +32,7 @@ type Limits struct {
 }
 
 // NewLimits returns the limits. Run starts: 60 per client and one more every 5 s, four times that per IPv6 /48,
-// 600 in all and one more every 100 ms. Leaderboard reads: 120 per client and one more every 500 ms,
+// 600 in all and one more every 100 ms. Reads: 120 per client and one more every 500 ms,
 // four times that per IPv6 /48.
 func NewLimits(now func() time.Time) Limits {
 	return Limits{
@@ -69,7 +69,7 @@ func (h *Handler) allowStart(w http.ResponseWriter, r *http.Request) bool {
 // allowRead takes a token from the client's and its network's read bucket, and answers a refusal with 429.
 func (h *Handler) allowRead(w http.ResponseWriter, r *http.Request) bool {
 	ok, wait := ratelimit.AllowAll(clientSteps(r, h.limits.Read, h.limits.ReadNetwork)...)
-	return allowed(w, r, ok, wait, "too many leaderboard reads; retry later")
+	return allowed(w, r, ok, wait, "too many reads; retry later")
 }
 
 // clientSteps returns the client's bucket in perClient and, for an IPv6 client, its network's in perNetwork.
