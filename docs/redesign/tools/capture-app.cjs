@@ -1,8 +1,11 @@
 // Captures the built app in the states of the reference screens, with /api mocked per state.
 // Usage: node docs/redesign/tools/capture-app.cjs --out <dir> [--viewports 390x844,320x568]
-// Needs Playwright with Chromium (NODE_PATH may point at a scratch install), a built frontend/dist,
-// and fonts Chromium can see through fontconfig (FONTCONFIG_FILE on a host without them).
-// At 390x844 it writes <dir>/F-<screen>.png; other viewports add -<w>x<h>. Any horizontal scroll fails.
+// Needs a built frontend/dist and Playwright whose version matches the cached Chromium build
+// (NODE_PATH may point at a scratch install). On a host without Chromium's system libraries, run
+// `playwright install-deps` or point LD_LIBRARY_PATH at them; Chromium also needs fonts through
+// fontconfig (FONTCONFIG_FILE on a host without them).
+// At 390x844 it writes <dir>/F-<screen>.png; other viewports add -<w>x<h>. Any horizontal scroll,
+// of the page or of a scrolling element such as the play main, fails.
 
 const http = require("http");
 const fs = require("fs");
@@ -80,6 +83,12 @@ const questions = {
     options: [text("Washington"), text("Mexiko-Stadt", "Mexico City"), text("Ottawa"), text("Havanna", "Havana")],
     correct: 2,
   },
+  hungary: {
+    type: "name_currency",
+    prompt: text("Ungarn", "Hungary"),
+    options: [text("Forint"), text("Złoty"), text("Krone", "Krone"), text("Lew", "Lev")],
+    correct: 0,
+  },
   bhutan: {
     type: "name_capital",
     prompt: text("Bhutan"),
@@ -94,9 +103,9 @@ const facts = {
     languages: [L("Bambara")], currencies: [L("CFA-Franc BCEAO", "West African CFA franc")],
     chosenCountry: L("Guinea"),
   },
-  poland: {
-    name: L("Polen", "Poland"), flag: flags.PL, capital: L("Warschau", "Warsaw"), region: L("Europa", "Europe"),
-    languages: [L("Polnisch", "Polish")], currencies: [L("Złoty")], chosenCountry: L("Ungarn", "Hungary"),
+  hungary: {
+    name: L("Ungarn", "Hungary"), flag: "a85bdb3771", capital: L("Budapest"), region: L("Europa", "Europe"),
+    languages: [L("Ungarisch", "Hungarian")], currencies: [L("Forint")], chosenCountry: L("Polen", "Poland"),
   },
   bhutan: {
     name: L("Bhutan"), flag: flags.BT, capital: L("Thimphu"), region: L("Asien", "Asia"),
@@ -193,7 +202,7 @@ const screens = {
   },
   "F-GameOverPhrases": {
     path: `/play/${runId}`, me: nico, quiz: ownQuiz,
-    run: [finished({ score: 12, question: questions.poland, chosen: 1, fact: facts.poland, best: { score: 30, isNew: false, previous: 30 } })],
+    run: [finished({ score: 18, question: questions.hungary, chosen: 1, fact: facts.hungary, best: { score: 23, isNew: false, previous: 23 }, globalRank: 412 })],
     drive: (page) => page.waitForTimeout(1300),
   },
   "F-Record": {
@@ -309,9 +318,14 @@ async function mock(page, screen) {
       await page.evaluate(() => document.fonts.ready);
       if (screen.drive) await screen.drive(page);
       await page.waitForTimeout(300);
-      const scrolls = await page.evaluate(
-        () => document.documentElement.scrollWidth > window.innerWidth,
-      );
+      const scrolls = await page.evaluate(() => {
+        if (document.documentElement.scrollWidth > window.innerWidth) return true;
+        // A scrolling element hides its overflow from the page's width, so each is checked on its own.
+        return [...document.querySelectorAll("*")].some((el) => {
+          const { overflowX } = getComputedStyle(el);
+          return (overflowX === "auto" || overflowX === "scroll") && el.scrollWidth > el.clientWidth;
+        });
+      });
       if (scrolls) overflow.push(`${id} at ${width}x${height}`);
       const name = width === 390 && height === 844 ? id : `${id}-${width}x${height}`;
       await page.screenshot({ path: path.join(out, `${name}.png`) });
