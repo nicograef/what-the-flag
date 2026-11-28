@@ -8,6 +8,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"regexp"
+	"strings"
 
 	"github.com/nicograef/what-the-flag/internal/country"
 )
@@ -31,28 +32,35 @@ var derivedFactKinds = []string{
 	KindHighestPoint, KindLowestPoint, KindDrivingSide,
 }
 
-// Item is one generated content item.
+// The content kinds, each the first segment of its items' ids.
+const (
+	KindFact    = "fact"
+	KindPhrases = "phrases"
+)
+
+// Item is one generated content item: a fact with a text, or a phrase set with its language and words.
 type Item struct {
-	ID     string
-	Text   country.Names
-	Source country.Source
+	ID       string
+	Text     country.Names
+	Language string
+	Lang     string
+	Dir      string
+	Words    []country.Word
+	Source   country.Source
 	// Basis holds what the item rests on; a derived item's literal inputs and the numbers its text shows.
 	Basis map[string]string
 }
 
-// Hash returns the first 12 hex characters of the SHA-256 over the item's canonical text and source.
-// Basis stays out, so a changed input that leaves the text alone keeps every judgement.
+// Hash returns the first 12 hex characters of the SHA-256 over the item's canonical text, words and source.
+// Basis, Lang and Dir stay out, so a changed input that leaves the text and words alone keeps every judgement.
 func (it Item) Hash() string {
-	return hashOf(it.Text, it.Source)
-}
-
-func hashOf(text country.Names, source country.Source) string {
 	raw, err := json.Marshal(struct {
-		Text   country.Names  `json:"text"`
+		Text   country.Names  `json:"text,omitzero"`
+		Words  []country.Word `json:"words,omitempty"`
 		Source country.Source `json:"source"`
-	}{text, source})
+	}{it.Text, it.Words, it.Source})
 	if err != nil {
-		panic(err) // two string structs always marshal
+		panic(err) // string structs always marshal
 	}
 	sum := sha256.Sum256(raw)
 	return hex.EncodeToString(sum[:])[:12]
@@ -72,29 +80,50 @@ const (
 )
 
 // Judgement is one curated entry: it accepts, edits or rejects a generated item, or writes one.
+// A fact's edit or write carries a text; a phrase set's carries words, and a written set also its lang and dir.
 type Judgement struct {
 	ID     string          `json:"id"`
 	Status Status          `json:"status"`
 	Hash   string          `json:"hash,omitempty"`
 	Text   *country.Names  `json:"text,omitempty"`
+	Words  []country.Word  `json:"words,omitempty"`
+	Lang   string          `json:"lang,omitempty"`
+	Dir    string          `json:"dir,omitempty"`
 	Source *country.Source `json:"source,omitempty"`
 	Reason string          `json:"reason,omitempty"`
 }
 
 // ID is a parsed content id.
 type ID struct {
-	Kind string // "fact"
-	Code string // the pool code
-	Key  string
+	Kind string // KindFact or KindPhrases
+	// Code is a fact's pool code, or the pool code a phrase set is limited to, empty for an unlimited one.
+	Code string
+	Key  string // a fact's key
+	Lang string // a phrase set's catalogue language code
 }
 
-var factIDRe = regexp.MustCompile(`^fact\.([A-Z]{2})\.([a-z0-9]+(?:-[a-z0-9]+)*|[QP][0-9]+)$`)
+var (
+	factIDRe    = regexp.MustCompile(`^fact\.([A-Z]{2})\.([a-z0-9]+(?:-[a-z0-9]+)*|[QP][0-9]+)$`)
+	phrasesIDRe = regexp.MustCompile(`^phrases\.([a-z]{2,3}(?:-[A-Z]{2})?)(?:\.([A-Z]{2}))?$`)
+)
 
-// ParseID reads a fact id, fact.<CC>.<key>; the key is kebab-case or a Wikidata anchor such as Q42 or P610.
+// ParseID reads a content id, dispatching on its first segment: a fact id, fact.<CC>.<key>, whose key is kebab-case
+// or a Wikidata anchor such as Q42 or P610; or a phrase-set id, phrases.<lang> or phrases.<lang>.<CC>.
 func ParseID(id string) (ID, error) {
-	m := factIDRe.FindStringSubmatch(id)
-	if m == nil {
-		return ID{}, fmt.Errorf("id %q is not fact.<CC>.<key> with a kebab-case or Wikidata key", id)
+	kind, _, _ := strings.Cut(id, ".")
+	switch kind {
+	case KindFact:
+		m := factIDRe.FindStringSubmatch(id)
+		if m == nil {
+			return ID{}, fmt.Errorf("id %q is not fact.<CC>.<key> with a kebab-case or Wikidata key", id)
+		}
+		return ID{Kind: KindFact, Code: m[1], Key: m[2]}, nil
+	case KindPhrases:
+		m := phrasesIDRe.FindStringSubmatch(id)
+		if m == nil {
+			return ID{}, fmt.Errorf("id %q is not phrases.<lang> or phrases.<lang>.<CC>", id)
+		}
+		return ID{Kind: KindPhrases, Lang: m[1], Code: m[2]}, nil
 	}
-	return ID{Kind: "fact", Code: m[1], Key: m[2]}, nil
+	return ID{}, fmt.Errorf("id %q is of no kind: its first segment is neither %s nor %s", id, KindFact, KindPhrases)
 }

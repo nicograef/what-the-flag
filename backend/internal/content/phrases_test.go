@@ -1,0 +1,72 @@
+package content
+
+import (
+	"strings"
+	"testing"
+
+	"github.com/nicograef/what-the-flag/internal/country"
+)
+
+var wiktionary = country.Source{Name: "Wiktionary", URL: "https://en.wiktionary.org/wiki/hello"}
+
+// uzbek is a Latin-script phrase set that passes every check.
+func uzbek() country.PhraseSet {
+	return country.PhraseSet{
+		ID: "phrases.uz", Language: "uz", Lang: "uz", Dir: "ltr", Source: wiktionary,
+		Words: []country.Word{{Key: "hello", Word: "salom"}, {Key: "thanks", Word: "rahmat"}, {Key: "bye", Word: "xayr"}, {Key: "yes", Word: "ha"}},
+	}
+}
+
+// arabic is a phrase set in Arabic script that passes every check.
+func arabic() country.PhraseSet {
+	return country.PhraseSet{
+		ID: "phrases.ar", Language: "ar", Lang: "ar", Dir: "rtl", Source: wiktionary,
+		Words: []country.Word{
+			{Key: "hello", Word: "سلام", Transliteration: "salām"}, {Key: "thanks", Word: "شكرا", Transliteration: "šukran"},
+			{Key: "yes", Word: "نعم", Transliteration: "naʕam"}, {Key: "no", Word: "لا", Transliteration: "lā"},
+		},
+	}
+}
+
+func TestCheckPhraseSet(t *testing.T) {
+	cat := testCatalogue()
+	tests := []struct {
+		name string
+		set  func(s *country.PhraseSet)
+		base func() country.PhraseSet
+		// reason is a substring of the wanted reason, empty for a set that passes.
+		reason string
+	}{
+		{"passes", func(*country.PhraseSet) {}, uzbek, ""},
+		{"passes in another script", func(*country.PhraseSet) {}, arabic, ""},
+		{"limited to a country where it is official", func(s *country.PhraseSet) { s.ID = "phrases.ar.DJ" }, arabic, ""},
+		{"lang with a subtag", func(s *country.PhraseSet) { s.Lang = "uz-Latn" }, uzbek, ""},
+		{"language unknown", func(s *country.PhraseSet) { s.ID, s.Language, s.Lang = "phrases.xx", "xx", "xx" }, uzbek,
+			`language "xx" is no official language of a pool country`},
+		{"limited to a country where it is not official", func(s *country.PhraseSet) { s.ID = "phrases.ar.UZ" }, arabic,
+			"limited to UZ, where ar is not official"},
+		{"de", func(s *country.PhraseSet) { s.ID, s.Language, s.Lang = "phrases.de", "de", "de" }, uzbek, "de is a UI language"},
+		{"en", func(s *country.PhraseSet) { s.ID, s.Language, s.Lang = "phrases.en", "en", "en" }, uzbek, "en is a UI language"},
+		{"under four words", func(s *country.PhraseSet) { s.Words = s.Words[:3] }, uzbek, "3 words, under 4"},
+		{"word key outside the five", func(s *country.PhraseSet) { s.Words[3].Key = "please" }, uzbek, `word key "please" is none of`},
+		{"dir not ltr or rtl", func(s *country.PhraseSet) { s.Dir = "ttb" }, uzbek, `dir "ttb" is not ltr or rtl`},
+		{"lang not the code", func(s *country.PhraseSet) { s.Lang = "uzb" }, uzbek, `lang "uzb" is not uz or uz plus subtags`},
+		{"non-Latin word without a transliteration", func(s *country.PhraseSet) { s.Words[0].Transliteration = "" }, arabic,
+			`hello "سلام" is not in Latin script and has no transliteration`},
+		{"Latin word with a transliteration", func(s *country.PhraseSet) { s.Words[0].Transliteration = "salom" }, uzbek,
+			`hello "salom" is in Latin script and has a transliteration`},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			set := tt.base()
+			tt.set(&set)
+			reasons := CheckPhraseSet(set, cat)
+			switch {
+			case tt.reason == "" && len(reasons) > 0:
+				t.Errorf("reasons %q, want none", reasons)
+			case tt.reason != "" && !strings.Contains(strings.Join(reasons, "\n"), tt.reason):
+				t.Errorf("reasons %q lack %q", reasons, tt.reason)
+			}
+		})
+	}
+}

@@ -42,6 +42,36 @@ type Fact struct {
 	Source Source `json:"source"`
 }
 
+// PhraseSet is a shipped set of everyday words in one official language.
+type PhraseSet struct {
+	// ID is phrases.<lang>, or phrases.<lang>.<CC> for a set limited to one pool country.
+	ID       string `json:"id"`
+	Language string `json:"language"` // the catalogue language code
+	Lang     string `json:"lang"`     // the BCP 47 tag: the language code, or that code plus subtags
+	Dir      string `json:"dir"`      // ltr or rtl
+	Words    []Word `json:"words"`
+	Source   Source `json:"source"`
+}
+
+// The word keys of a phrase set, in card order.
+const (
+	WordHello  = "hello"
+	WordThanks = "thanks"
+	WordBye    = "bye"
+	WordYes    = "yes"
+	WordNo     = "no"
+)
+
+// WordKeys lists every word key in card order.
+var WordKeys = []string{WordHello, WordThanks, WordBye, WordYes, WordNo}
+
+// Word is one word of a phrase set; Transliteration is its Latin form, empty for a word in Latin script.
+type Word struct {
+	Key             string `json:"key"`
+	Word            string `json:"word"`
+	Transliteration string `json:"transliteration,omitempty"`
+}
+
 // Source names what a content card links: a name and an https URL.
 type Source struct {
 	Name string `json:"name"`
