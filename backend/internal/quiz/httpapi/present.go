@@ -37,7 +37,6 @@ type item struct {
 
 type runState struct {
 	ID        uuid.UUID `json:"id"`
-	QuizID    uuid.UUID `json:"quizId"`
 	Name      string    `json:"name"`
 	Status    string    `json:"status"`
 	Score     int       `json:"score"`
@@ -58,14 +57,14 @@ type question struct {
 
 // result.Level is the level of the run's last question. Fact is present after a miss only.
 type result struct {
-	Score      int     `json:"score"`
-	Level      int     `json:"level"`
-	EndReason  string  `json:"endReason"`
-	Last       *missed `json:"last"`
-	Fact       *fact   `json:"fact,omitempty"`
-	QuizRank   int     `json:"quizRank"`
-	GlobalRank *int    `json:"globalRank"`
-	Best       best    `json:"best"`
+	Score      int       `json:"score"`
+	Level      int       `json:"level"`
+	EndReason  string    `json:"endReason"`
+	Last       *missed   `json:"last"`
+	Fact       *fact     `json:"fact,omitempty"`
+	GlobalRank int       `json:"globalRank"`
+	Best       best      `json:"best"`
+	ShareID    uuid.UUID `json:"shareId"`
 }
 
 // fact is what the learning card shows about a missed question's target. Languages are the official ones and
@@ -124,7 +123,6 @@ type outcome struct {
 func (p *presenter) state(st quiz.RunState) (runState, error) {
 	out := runState{
 		ID:        uuid.UUID(st.ID),
-		QuizID:    uuid.UUID(st.QuizID),
 		Name:      st.Name,
 		Status:    "playing",
 		Score:     st.Score,
@@ -156,9 +154,9 @@ func (p *presenter) state(st quiz.RunState) (runState, error) {
 			Score:      st.Result.Score,
 			Level:      quiz.Level(lastPosition),
 			EndReason:  string(st.Result.EndReason),
-			QuizRank:   st.Result.QuizRank,
 			GlobalRank: st.Result.GlobalRank,
 			Best:       best{Score: st.Result.Best.Score, IsNew: st.Result.Best.IsNew, Previous: st.Result.Best.Previous},
+			ShareID:    uuid.UUID(st.Result.ShareID),
 		}
 		if last := st.Result.Last; last != nil {
 			prompt, options, err := p.question(last.Question)

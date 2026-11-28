@@ -2,7 +2,6 @@
   "id": "00000000-0000-4000-8000-000000000001",
   "name": "silent",
   "question": null,
-  "quizId": "00000000-0000-4000-8000-000000000002",
   "result": {
     "best": {
       "isNew": false,
@@ -119,8 +118,8 @@
       "type": "flag_name"
     },
     "level": 1,
-    "quizRank": 1,
-    "score": 0
+    "score": 0,
+    "shareId": "00000000-0000-4000-8000-000000000002"
   },
   "score": 0,
   "serverNow": "2026-01-01T12:00:00.123456Z",

@@ -24,86 +24,40 @@ func (q *Queries) CreatePlayer(ctx context.Context, keyHash []byte) (uuid.UUID, 
 	return id, err
 }
 
-const createQuiz = `-- name: CreateQuiz :one
-INSERT INTO quizzes (created_at) VALUES ($1) RETURNING id
-`
-
-func (q *Queries) CreateQuiz(ctx context.Context, createdAt time.Time) (uuid.UUID, error) {
-	row := q.db.QueryRow(ctx, createQuiz, createdAt)
-	var id uuid.UUID
-	err := row.Scan(&id)
-	return id, err
-}
-
 const createRun = `-- name: CreateRun :exec
-INSERT INTO runs (id, quiz_id, player_id, name, creator, started_at)
+INSERT INTO runs (id, share_id, player_id, name, from_share, started_at)
 VALUES ($1, $2, $3, $4, $5, $6)
 `
 
 type CreateRunParams struct {
 	ID        uuid.UUID
-	QuizID    uuid.UUID
+	ShareID   uuid.UUID
 	PlayerID  uuid.UUID
 	Name      string
-	Creator   bool
+	FromShare bool
 	StartedAt time.Time
 }
 
 func (q *Queries) CreateRun(ctx context.Context, arg CreateRunParams) error {
 	_, err := q.db.Exec(ctx, createRun,
 		arg.ID,
-		arg.QuizID,
+		arg.ShareID,
 		arg.PlayerID,
 		arg.Name,
-		arg.Creator,
+		arg.FromShare,
 		arg.StartedAt,
 	)
 	return err
 }
 
-const creatorRun = `-- name: CreatorRun :one
-SELECT r.player_id, r.name, r.score, r.hidden,
-  (r.finished_at IS NOT NULL OR coalesce(a.served_at + $1::interval < $2::timestamptz, false))::boolean AS ended
-FROM runs r
-LEFT JOIN run_answers a ON a.run_id = r.id AND a.correct IS NULL
-WHERE r.quiz_id = $3 AND r.creator
-`
-
-type CreatorRunParams struct {
-	LateAfter pgtype.Interval
-	Now       time.Time
-	QuizID    uuid.UUID
-}
-
-type CreatorRunRow struct {
-	PlayerID uuid.UUID
-	Name     string
-	Score    int32
-	Hidden   bool
-	Ended    bool
-}
-
-func (q *Queries) CreatorRun(ctx context.Context, arg CreatorRunParams) (CreatorRunRow, error) {
-	row := q.db.QueryRow(ctx, creatorRun, arg.LateAfter, arg.Now, arg.QuizID)
-	var i CreatorRunRow
-	err := row.Scan(
-		&i.PlayerID,
-		&i.Name,
-		&i.Score,
-		&i.Hidden,
-		&i.Ended,
-	)
-	return i, err
-}
-
 const getQuestion = `-- name: GetQuestion :one
 SELECT type, target, prompt, options, correct_index
-FROM quiz_questions
-WHERE quiz_id = $1 AND position = $2
+FROM run_questions
+WHERE run_id = $1 AND position = $2
 `
 
 type GetQuestionParams struct {
-	QuizID   uuid.UUID
+	RunID    uuid.UUID
 	Position int16
 }
 
@@ -116,7 +70,7 @@ type GetQuestionRow struct {
 }
 
 func (q *Queries) GetQuestion(ctx context.Context, arg GetQuestionParams) (GetQuestionRow, error) {
-	row := q.db.QueryRow(ctx, getQuestion, arg.QuizID, arg.Position)
+	row := q.db.QueryRow(ctx, getQuestion, arg.RunID, arg.Position)
 	var i GetQuestionRow
 	err := row.Scan(
 		&i.Type,
@@ -134,7 +88,7 @@ WITH ended AS (
   SELECT r.id, r.player_id, r.name, r.score, coalesce(r.finished_at, a.served_at + $1::interval) AS ended_at
   FROM runs r
   LEFT JOIN run_answers a ON a.run_id = r.id AND a.correct IS NULL
-  WHERE r.creator AND NOT r.hidden
+  WHERE NOT r.hidden
     AND (r.finished_at IS NOT NULL OR a.served_at + $1::interval < $2::timestamptz)
 ), best AS (
   SELECT DISTINCT ON (player_id) id, player_id, name, score, ended_at
@@ -188,13 +142,12 @@ func (q *Queries) GlobalTop(ctx context.Context, arg GlobalTopParams) ([]GlobalT
 }
 
 const insertQuestion = `-- name: InsertQuestion :exec
-INSERT INTO quiz_questions (quiz_id, position, type, target, prompt, options, correct_index)
+INSERT INTO run_questions (run_id, position, type, target, prompt, options, correct_index)
 VALUES ($1, $2, $3, $4, $5, $6, $7)
-ON CONFLICT (quiz_id, position) DO NOTHING
 `
 
 type InsertQuestionParams struct {
-	QuizID       uuid.UUID
+	RunID        uuid.UUID
 	Position     int16
 	Type         string
 	Target       string
@@ -205,7 +158,7 @@ type InsertQuestionParams struct {
 
 func (q *Queries) InsertQuestion(ctx context.Context, arg InsertQuestionParams) error {
 	_, err := q.db.Exec(ctx, insertQuestion,
-		arg.QuizID,
+		arg.RunID,
 		arg.Position,
 		arg.Type,
 		arg.Target,
@@ -218,8 +171,8 @@ func (q *Queries) InsertQuestion(ctx context.Context, arg InsertQuestionParams) 
 
 const listQuestions = `-- name: ListQuestions :many
 SELECT position, type, target, prompt, options, correct_index
-FROM quiz_questions
-WHERE quiz_id = $1
+FROM run_questions
+WHERE run_id = $1
 ORDER BY position
 `
 
@@ -232,8 +185,8 @@ type ListQuestionsRow struct {
 	CorrectIndex int16
 }
 
-func (q *Queries) ListQuestions(ctx context.Context, quizID uuid.UUID) ([]ListQuestionsRow, error) {
-	rows, err := q.db.Query(ctx, listQuestions, quizID)
+func (q *Queries) ListQuestions(ctx context.Context, runID uuid.UUID) ([]ListQuestionsRow, error) {
+	rows, err := q.db.Query(ctx, listQuestions, runID)
 	if err != nil {
 		return nil, err
 	}
@@ -301,7 +254,7 @@ func (q *Queries) ListRunAnswers(ctx context.Context, runID uuid.UUID) ([]ListRu
 }
 
 const lockRun = `-- name: LockRun :one
-SELECT id, quiz_id, player_id, name, creator, started_at, score, finished_at, end_reason
+SELECT id, share_id, player_id, name, from_share, started_at, score, finished_at, end_reason
 FROM runs
 WHERE id = $1
 FOR UPDATE
@@ -309,10 +262,10 @@ FOR UPDATE
 
 type LockRunRow struct {
 	ID         uuid.UUID
-	QuizID     uuid.UUID
+	ShareID    uuid.UUID
 	PlayerID   uuid.UUID
 	Name       string
-	Creator    bool
+	FromShare  bool
 	StartedAt  time.Time
 	Score      int32
 	FinishedAt *time.Time
@@ -324,10 +277,10 @@ func (q *Queries) LockRun(ctx context.Context, id uuid.UUID) (LockRunRow, error)
 	var i LockRunRow
 	err := row.Scan(
 		&i.ID,
-		&i.QuizID,
+		&i.ShareID,
 		&i.PlayerID,
 		&i.Name,
-		&i.Creator,
+		&i.FromShare,
 		&i.StartedAt,
 		&i.Score,
 		&i.FinishedAt,
@@ -349,7 +302,7 @@ func (q *Queries) PlayerByKeyHash(ctx context.Context, keyHash []byte) (uuid.UUI
 
 const playerSummary = `-- name: PlayerSummary :one
 WITH latest AS (
-  SELECT r.name, r.quiz_id FROM runs r WHERE r.player_id = $1 ORDER BY r.started_at DESC, r.id DESC LIMIT 1
+  SELECT r.name FROM runs r WHERE r.player_id = $1 ORDER BY r.started_at DESC, r.id DESC LIMIT 1
 ), ended AS (
   SELECT r.score
   FROM runs r
@@ -357,7 +310,7 @@ WITH latest AS (
   WHERE r.player_id = $1
     AND (r.finished_at IS NOT NULL OR a.served_at + $2::interval < $3::timestamptz)
 )
-SELECT l.name AS last_name, l.quiz_id AS last_quiz_id,
+SELECT l.name AS last_name,
   (SELECT count(*) > 0 FROM ended)::boolean AS has_best,
   (SELECT coalesce(max(score), 0) FROM ended)::integer AS best
 FROM latest l
@@ -370,10 +323,9 @@ type PlayerSummaryParams struct {
 }
 
 type PlayerSummaryRow struct {
-	LastName   string
-	LastQuizID uuid.UUID
-	HasBest    bool
-	Best       int32
+	LastName string
+	HasBest  bool
+	Best     int32
 }
 
 // A player's latest run of any kind, and their best ended run; has_best is false while none has ended.
@@ -381,12 +333,7 @@ type PlayerSummaryRow struct {
 func (q *Queries) PlayerSummary(ctx context.Context, arg PlayerSummaryParams) (PlayerSummaryRow, error) {
 	row := q.db.QueryRow(ctx, playerSummary, arg.PlayerID, arg.LateAfter, arg.Now)
 	var i PlayerSummaryRow
-	err := row.Scan(
-		&i.LastName,
-		&i.LastQuizID,
-		&i.HasBest,
-		&i.Best,
-	)
+	err := row.Scan(&i.LastName, &i.HasBest, &i.Best)
 	return i, err
 }
 
@@ -394,7 +341,7 @@ const playerWorldRun = `-- name: PlayerWorldRun :one
 SELECT r.id, r.score
 FROM runs r
 LEFT JOIN run_answers a ON a.run_id = r.id AND a.correct IS NULL
-WHERE r.player_id = $1 AND r.creator AND NOT r.hidden
+WHERE r.player_id = $1 AND NOT r.hidden
   AND (r.finished_at IS NOT NULL OR a.served_at + $2::interval < $3::timestamptz)
 ORDER BY r.score DESC, coalesce(r.finished_at, a.served_at + $2::interval) ASC, r.id ASC
 LIMIT 1
@@ -411,68 +358,12 @@ type PlayerWorldRunRow struct {
 	Score int32
 }
 
-// A player's best visible ended creator run, the run behind their global rank.
+// A player's best visible ended run, the run behind their global rank.
 func (q *Queries) PlayerWorldRun(ctx context.Context, arg PlayerWorldRunParams) (PlayerWorldRunRow, error) {
 	row := q.db.QueryRow(ctx, playerWorldRun, arg.PlayerID, arg.LateAfter, arg.Now)
 	var i PlayerWorldRunRow
 	err := row.Scan(&i.ID, &i.Score)
 	return i, err
-}
-
-const quizTop = `-- name: QuizTop :many
-WITH ended AS (
-  SELECT r.id, r.player_id, r.name, r.score, coalesce(r.finished_at, a.served_at + $1::interval) AS ended_at
-  FROM runs r
-  LEFT JOIN run_answers a ON a.run_id = r.id AND a.correct IS NULL
-  WHERE r.quiz_id = $2 AND NOT r.hidden
-    AND (r.finished_at IS NOT NULL OR a.served_at + $1::interval < $3::timestamptz)
-), best AS (
-  SELECT DISTINCT ON (player_id) id, player_id, name, score, ended_at
-  FROM ended
-  ORDER BY player_id, score DESC, ended_at ASC, id ASC
-)
-SELECT player_id, name, score, rank() OVER (ORDER BY score DESC) AS rank
-FROM best
-ORDER BY score DESC, ended_at ASC, id ASC
-LIMIT 100
-`
-
-type QuizTopParams struct {
-	LateAfter pgtype.Interval
-	QuizID    uuid.UUID
-	Now       time.Time
-}
-
-type QuizTopRow struct {
-	PlayerID uuid.UUID
-	Name     string
-	Score    int32
-	Rank     int64
-}
-
-func (q *Queries) QuizTop(ctx context.Context, arg QuizTopParams) ([]QuizTopRow, error) {
-	rows, err := q.db.Query(ctx, quizTop, arg.LateAfter, arg.QuizID, arg.Now)
-	if err != nil {
-		return nil, err
-	}
-	defer rows.Close()
-	items := []QuizTopRow{}
-	for rows.Next() {
-		var i QuizTopRow
-		if err := rows.Scan(
-			&i.PlayerID,
-			&i.Name,
-			&i.Score,
-			&i.Rank,
-		); err != nil {
-			return nil, err
-		}
-		items = append(items, i)
-	}
-	if err := rows.Err(); err != nil {
-		return nil, err
-	}
-	return items, nil
 }
 
 const runBest = `-- name: RunBest :one
@@ -517,47 +408,37 @@ func (q *Queries) RunBest(ctx context.Context, arg RunBestParams) (RunBestRow, e
 	return i, err
 }
 
-const runRanks = `-- name: RunRanks :one
+const runGlobalRank = `-- name: RunGlobalRank :one
 WITH ended AS NOT MATERIALIZED (
-  SELECT r.quiz_id, r.player_id, r.creator, r.score
+  SELECT r.player_id, r.score
   FROM runs r
   LEFT JOIN run_answers a ON a.run_id = r.id AND a.correct IS NULL
   WHERE NOT r.hidden
     AND (r.finished_at IS NOT NULL OR a.served_at + $1::interval < $2::timestamptz)
 ), own AS (
-  SELECT r.quiz_id, r.player_id, r.creator,
-    greatest(r.score, (SELECT max(e.score) FROM ended e WHERE e.player_id = r.player_id AND e.quiz_id = r.quiz_id)) AS quiz_best,
-    greatest(r.score, (SELECT max(e.score) FROM ended e WHERE e.player_id = r.player_id AND e.creator)) AS global_best
+  SELECT r.player_id,
+    greatest(r.score, (SELECT max(e.score) FROM ended e WHERE e.player_id = r.player_id)) AS best
   FROM runs r
   WHERE r.id = $3
 )
-SELECT o.creator,
-  1 + (SELECT count(DISTINCT e.player_id) FROM ended e
-       WHERE e.quiz_id = o.quiz_id AND e.player_id <> o.player_id AND e.score > o.quiz_best) AS quiz_rank,
-  1 + (SELECT count(DISTINCT e.player_id) FROM ended e
-       WHERE e.creator AND e.player_id <> o.player_id AND e.score > o.global_best) AS global_rank
+SELECT (1 + (SELECT count(DISTINCT e.player_id) FROM ended e
+       WHERE e.player_id <> o.player_id AND e.score > o.best))::integer AS global_rank
 FROM own o
 `
 
-type RunRanksParams struct {
+type RunGlobalRankParams struct {
 	LateAfter pgtype.Interval
 	Now       time.Time
 	ID        uuid.UUID
 }
 
-type RunRanksRow struct {
-	Creator    bool
-	QuizRank   int32
-	GlobalRank int32
-}
-
-// A run ranks as its player's best on its list: one more than the other players with a better ended, visible run there.
-// NOT MATERIALIZED inlines each count, so the global one reads runs_global_player_score.
-func (q *Queries) RunRanks(ctx context.Context, arg RunRanksParams) (RunRanksRow, error) {
-	row := q.db.QueryRow(ctx, runRanks, arg.LateAfter, arg.Now, arg.ID)
-	var i RunRanksRow
-	err := row.Scan(&i.Creator, &i.QuizRank, &i.GlobalRank)
-	return i, err
+// A run ranks as its player's best on the global list: one more than the other players with a better ended,
+// visible run. NOT MATERIALIZED inlines each read, so the count reads runs_global_player_score.
+func (q *Queries) RunGlobalRank(ctx context.Context, arg RunGlobalRankParams) (int32, error) {
+	row := q.db.QueryRow(ctx, runGlobalRank, arg.LateAfter, arg.Now, arg.ID)
+	var global_rank int32
+	err := row.Scan(&global_rank)
+	return global_rank, err
 }
 
 const updateRun = `-- name: UpdateRun :exec

@@ -26,7 +26,6 @@ func NewService(repo Repository, boards Leaderboards, cat Catalogue, clock Clock
 // RunState is a run as its player sees it: the open question while it plays, the result once it ended.
 type RunState struct {
 	ID       RunID
-	QuizID   QuizID
 	Name     string
 	Score    int
 	Now      time.Time
@@ -42,31 +41,22 @@ type Served struct {
 }
 
 // Result is how a run ended; Last is the missed question, nil for a completed run.
-// GlobalRank is nil for a run from a challenge link.
 type Result struct {
 	Score      int
 	EndReason  EndReason
 	Last       *Missed
-	QuizRank   int
-	GlobalRank *int
+	GlobalRank int
 	Best       Best
+	ShareID    ShareID
 }
 
-// Me is what the server knows of a player: the latest run's name and quiz, the best score of an ended run,
+// Me is what the server knows of a player: the latest run's name, the best score of an ended run,
 // and the rank and score of their best run on the global list. Each is nil without a player or such a run.
 type Me struct {
 	LastName  *string
 	Best      *int
 	WorldRank *int
 	WorldBest *int
-	LastQuiz  *QuizID
-}
-
-// Challenge is a quiz as its challenge page shows it: the creator's run and the quiz's list.
-// Creator is nil when the owner hid the creator's run, so its name is never served.
-type Challenge struct {
-	Creator *CreatorView
-	Top     []Entry
 }
 
 // Missed is the question that ended a run; Chosen is nil for a timeout.
@@ -85,48 +75,28 @@ func (s *Service) now() time.Time {
 type PlayerFunc func(context.Context) (PlayerID, error)
 
 // Start creates a run named name for the player that player returns, which Start calls only once the request
-// is valid. Without a quiz it creates a fresh quiz with this run as its creator; on a quiz it waits for the
-// creator run to end.
-func (s *Service) Start(ctx context.Context, player PlayerFunc, name string, quiz *QuizID) (RunID, QuizID, error) {
+// is valid. fromShare marks a run started from a share page.
+func (s *Service) Start(ctx context.Context, player PlayerFunc, name string, fromShare bool) (RunID, error) {
 	name, err := NormalizeName(name)
 	if err != nil {
-		return RunID{}, QuizID{}, err
-	}
-	now := s.now()
-	if quiz != nil {
-		// A challenge run would generate and reveal positions the creator has not reached yet.
-		// A hidden creator run ranks nowhere, so its quiz stays playable.
-		creator, err := s.boards.Creator(ctx, *quiz, now, nil)
-		if errors.Is(err, ErrQuizNotFound) {
-			return RunID{}, QuizID{}, err
-		}
-		if err != nil {
-			return RunID{}, QuizID{}, fmt.Errorf("find creator run: %w", err)
-		}
-		if creator != nil && !creator.Ended {
-			return RunID{}, QuizID{}, ErrQuizInProgress
-		}
+		return RunID{}, err
 	}
 	id, err := uuid.NewRandom()
 	if err != nil {
-		return RunID{}, QuizID{}, fmt.Errorf("run id: %w", err)
+		return RunID{}, fmt.Errorf("run id: %w", err)
 	}
-	r := Run{ID: RunID(id), Name: name, StartedAt: now}
+	share, err := uuid.NewRandom()
+	if err != nil {
+		return RunID{}, fmt.Errorf("share id: %w", err)
+	}
+	r := Run{ID: RunID(id), ShareID: ShareID(share), Name: name, FromShare: fromShare, StartedAt: s.now()}
 	if r.Player, err = player(ctx); err != nil {
-		return RunID{}, QuizID{}, fmt.Errorf("player: %w", err)
+		return RunID{}, fmt.Errorf("player: %w", err)
 	}
-	if quiz == nil {
-		r.Creator = true
-		if r.QuizID, err = s.repo.CreateQuizWithRun(ctx, r); err != nil {
-			return RunID{}, QuizID{}, fmt.Errorf("create quiz: %w", err)
-		}
-		return r.ID, r.QuizID, nil
-	}
-	r.QuizID = *quiz
 	if err := s.repo.CreateRun(ctx, r); err != nil {
-		return RunID{}, QuizID{}, fmt.Errorf("create run: %w", err)
+		return RunID{}, fmt.Errorf("create run: %w", err)
 	}
-	return r.ID, r.QuizID, nil
+	return r.ID, nil
 }
 
 // State expires a late answer, serves the next question of a playing run without an open one, and returns the run.
@@ -151,12 +121,10 @@ func (s *Service) State(ctx context.Context, id RunID) (RunState, error) {
 	if err != nil || st.Result == nil {
 		return st, err
 	}
-	// Ranks read after the commit, so they see the run's final score.
-	ranks, err := s.boards.Ranks(ctx, id, st.Now)
-	if err != nil {
-		return RunState{}, fmt.Errorf("ranks: %w", err)
+	// The rank reads after the commit, so it sees the run's final score.
+	if st.Result.GlobalRank, err = s.boards.GlobalRank(ctx, id, st.Now); err != nil {
+		return RunState{}, fmt.Errorf("global rank: %w", err)
 	}
-	st.Result.QuizRank, st.Result.GlobalRank = ranks.Quiz, ranks.Global
 	if st.Result.Best, err = s.boards.Best(ctx, id, st.Now); err != nil {
 		return RunState{}, fmt.Errorf("best: %w", err)
 	}
@@ -173,35 +141,16 @@ func (s *Service) Me(ctx context.Context, player *PlayerID) (Me, error) {
 	if err != nil {
 		return Me{}, fmt.Errorf("player summary: %w", err)
 	}
-	me := Me{LastName: sum.LastName, Best: sum.Best, LastQuiz: sum.LastQuiz}
+	me := Me{LastName: sum.LastName, Best: sum.Best}
 	if sum.WorldRun == nil {
 		return me, nil
 	}
-	ranks, err := s.boards.Ranks(ctx, *sum.WorldRun, now)
+	rank, err := s.boards.GlobalRank(ctx, *sum.WorldRun, now)
 	if err != nil {
 		return Me{}, fmt.Errorf("world rank: %w", err)
 	}
-	if ranks.Global != nil {
-		me.WorldRank, me.WorldBest = ranks.Global, sum.WorldBest
-	}
+	me.WorldRank, me.WorldBest = &rank, sum.WorldBest
 	return me, nil
-}
-
-// Challenge returns a quiz's creator run and its list; own is the requester's player, nil for none.
-func (s *Service) Challenge(ctx context.Context, id QuizID, own *PlayerID) (Challenge, error) {
-	now := s.now()
-	creator, err := s.boards.Creator(ctx, id, now, own)
-	if errors.Is(err, ErrQuizNotFound) {
-		return Challenge{}, err
-	}
-	if err != nil {
-		return Challenge{}, fmt.Errorf("find creator run: %w", err)
-	}
-	top, err := s.boards.Quiz(ctx, id, now, own)
-	if err != nil {
-		return Challenge{}, fmt.Errorf("quiz list: %w", err)
-	}
-	return Challenge{Creator: creator, Top: top}, nil
 }
 
 // Global returns the global list; own is the requester's player, nil for none.
@@ -213,42 +162,33 @@ func (s *Service) Global(ctx context.Context, own *PlayerID) ([]Entry, error) {
 	return top, nil
 }
 
-// serveNext serves the stored question at the run's next position, generating and storing it first if needed.
-// A quiz without an unused country completes the run. Another run of the quiz may store the position between
-// the two reads; that question is then served as stored.
+// serveNext serves the question at the run's next position, drawing and storing it first. A run without an
+// unused country completes.
 func (s *Service) serveNext(uow UnitOfWork, r *Run, now time.Time) error {
 	position := r.Score
-	_, ok, err := uow.Question(position)
+	stored, err := uow.Questions()
 	if err != nil {
-		return fmt.Errorf("read question: %w", err)
+		return fmt.Errorf("read questions: %w", err)
 	}
-	if !ok {
-		stored, err := uow.Questions()
-		if err != nil {
-			return fmt.Errorf("read questions: %w", err)
-		}
-		if len(stored) < position {
-			return fmt.Errorf("quiz stores %d questions before position %d", len(stored), position)
-		}
-		if len(stored) == position {
-			q, err := Generate(s.cat, stored, s.rnd)
-			if errors.Is(err, errQuizExhausted) {
-				r.Complete(now)
-				return nil
-			}
-			if err != nil {
-				return err
-			}
-			if err := uow.AddQuestion(position, q); err != nil {
-				return fmt.Errorf("add question: %w", err)
-			}
-		}
+	if len(stored) != position {
+		return fmt.Errorf("run stores %d questions before position %d", len(stored), position)
+	}
+	q, err := Generate(s.cat, stored, s.rnd)
+	if errors.Is(err, errQuizExhausted) {
+		r.Complete(now)
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	if err := uow.AddQuestion(position, q); err != nil {
+		return fmt.Errorf("add question: %w", err)
 	}
 	return r.Serve(position, now)
 }
 
 func (s *Service) state(uow UnitOfWork, r *Run, now time.Time) (RunState, error) {
-	st := RunState{ID: r.ID, QuizID: r.QuizID, Name: r.Name, Score: r.Score, Now: now}
+	st := RunState{ID: r.ID, Name: r.Name, Score: r.Score, Now: now}
 	if a := r.open(); a != nil {
 		q, err := storedQuestion(uow, a.Position)
 		if err != nil {
@@ -260,7 +200,7 @@ func (s *Service) state(uow UnitOfWork, r *Run, now time.Time) (RunState, error)
 	if !r.Finished() {
 		return st, nil
 	}
-	st.Result = &Result{Score: r.Score, EndReason: r.EndReason}
+	st.Result = &Result{Score: r.Score, EndReason: r.EndReason, ShareID: r.ShareID}
 	if a := r.answer(r.Score); a != nil && r.EndReason != EndCompleted {
 		q, err := storedQuestion(uow, a.Position)
 		if err != nil {

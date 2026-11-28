@@ -18,13 +18,13 @@ const (
 	EndCompleted EndReason = "completed"
 )
 
-// Run is one visitor's pass through a quiz.
+// Run is one visitor's pass through freshly drawn questions; FromShare marks a run started from a share page.
 type Run struct {
 	ID         RunID
-	QuizID     QuizID
+	ShareID    ShareID
 	Player     PlayerID
 	Name       string
-	Creator    bool
+	FromShare  bool
 	Score      int
 	StartedAt  time.Time
 	FinishedAt *time.Time

@@ -54,7 +54,6 @@ func (h *Handler) Register(mux *http.ServeMux) {
 	mux.HandleFunc("POST /api/runs", h.start)
 	mux.HandleFunc("GET /api/runs/{id}", h.state)
 	mux.HandleFunc("POST /api/runs/{id}/answers", h.answer)
-	mux.HandleFunc("GET /api/quizzes/{id}", h.challenge)
 	mux.HandleFunc("GET /api/leaderboard", h.leaderboard)
 	mux.HandleFunc("GET /api/me", h.me)
 }
@@ -93,13 +92,12 @@ func allowed(w http.ResponseWriter, r *http.Request, ok bool, wait time.Duration
 }
 
 type startRequest struct {
-	Name   string  `json:"name"`
-	QuizID *string `json:"quizId"`
+	Name      string `json:"name"`
+	FromShare bool   `json:"fromShare"`
 }
 
 type startResponse struct {
-	RunID  uuid.UUID `json:"runId"`
-	QuizID uuid.UUID `json:"quizId"`
+	RunID uuid.UUID `json:"runId"`
 }
 
 func (h *Handler) start(w http.ResponseWriter, r *http.Request) {
@@ -111,21 +109,12 @@ func (h *Handler) start(w http.ResponseWriter, r *http.Request) {
 		httpx.WriteError(w, r, err)
 		return
 	}
-	var quizID *quiz.QuizID
-	if req.QuizID != nil {
-		id, err := uuid.Parse(*req.QuizID)
-		if err != nil {
-			httpx.MapError(w, r, errUnparsableQuiz, errorTable)
-			return
-		}
-		quizID = new(quiz.QuizID(id))
-	}
-	runID, qid, err := h.svc.Start(r.Context(), h.startPlayer(w, r), req.Name, quizID)
+	runID, err := h.svc.Start(r.Context(), h.startPlayer(w, r), req.Name, req.FromShare)
 	if err != nil {
 		httpx.MapError(w, r, err, errorTable)
 		return
 	}
-	httpx.WriteJSON(w, http.StatusCreated, startResponse{RunID: uuid.UUID(runID), QuizID: uuid.UUID(qid)})
+	httpx.WriteJSON(w, http.StatusCreated, startResponse{RunID: uuid.UUID(runID)})
 }
 
 func (h *Handler) state(w http.ResponseWriter, r *http.Request) {
@@ -169,45 +158,6 @@ func (h *Handler) answer(w http.ResponseWriter, r *http.Request) {
 	httpx.WriteJSON(w, http.StatusOK, presentOutcome(out))
 }
 
-type challengeResponse struct {
-	ID      uuid.UUID `json:"id"`
-	Creator *creator  `json:"creator"`
-	Top     []entry   `json:"top"`
-}
-
-type creator struct {
-	Name  string `json:"name"`
-	Score int    `json:"score"`
-	Ended bool   `json:"ended"`
-	Own   bool   `json:"own"`
-}
-
-func (h *Handler) challenge(w http.ResponseWriter, r *http.Request) {
-	if !h.allowRead(w, r) {
-		return
-	}
-	id, err := uuid.Parse(r.PathValue("id"))
-	if err != nil {
-		httpx.MapError(w, r, errUnparsableQuiz, errorTable)
-		return
-	}
-	own, err := h.player(r.Context(), w, r)
-	if err != nil {
-		httpx.WriteError(w, r, err)
-		return
-	}
-	c, err := h.svc.Challenge(r.Context(), quiz.QuizID(id), own)
-	if err != nil {
-		httpx.MapError(w, r, err, errorTable)
-		return
-	}
-	body := challengeResponse{ID: id, Top: presentEntries(c.Top)}
-	if v := c.Creator; v != nil {
-		body.Creator = &creator{Name: v.Name, Score: v.Score, Ended: v.Ended, Own: v.Own}
-	}
-	httpx.WriteJSON(w, http.StatusOK, body)
-}
-
 type leaderboardResponse struct {
 	Top []entry `json:"top"`
 }
@@ -240,11 +190,10 @@ func runID(w http.ResponseWriter, r *http.Request) (quiz.RunID, bool) {
 }
 
 type meResponse struct {
-	LastName   *string    `json:"lastName"`
-	Best       *int       `json:"best"`
-	WorldRank  *int       `json:"worldRank"`
-	WorldBest  *int       `json:"worldBest"`
-	LastQuizID *uuid.UUID `json:"lastQuizId"`
+	LastName  *string `json:"lastName"`
+	Best      *int    `json:"best"`
+	WorldRank *int    `json:"worldRank"`
+	WorldBest *int    `json:"worldBest"`
 }
 
 func (h *Handler) me(w http.ResponseWriter, r *http.Request) {
@@ -258,9 +207,5 @@ func (h *Handler) me(w http.ResponseWriter, r *http.Request) {
 		httpx.WriteError(w, r, err)
 		return
 	}
-	body := meResponse{LastName: me.LastName, Best: me.Best, WorldRank: me.WorldRank, WorldBest: me.WorldBest}
-	if me.LastQuiz != nil {
-		body.LastQuizID = new(uuid.UUID(*me.LastQuiz))
-	}
-	httpx.WriteJSON(w, http.StatusOK, body)
+	httpx.WriteJSON(w, http.StatusOK, meResponse{LastName: me.LastName, Best: me.Best, WorldRank: me.WorldRank, WorldBest: me.WorldBest})
 }

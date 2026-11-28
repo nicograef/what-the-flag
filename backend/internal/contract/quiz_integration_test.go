@@ -21,8 +21,7 @@ import (
 )
 
 type started struct {
-	RunID  string `json:"runId"`
-	QuizID string `json:"quizId"`
+	RunID string `json:"runId"`
 }
 
 type names struct {
@@ -62,9 +61,9 @@ type result struct {
 	Last      *missed `json:"last"`
 	// Fact is pinned by the goldens; the strict decoder only needs to accept it.
 	Fact       json.RawMessage `json:"fact"`
-	QuizRank   int             `json:"quizRank"`
-	GlobalRank *int            `json:"globalRank"`
+	GlobalRank int             `json:"globalRank"`
 	Best       best            `json:"best"`
+	ShareID    string          `json:"shareId"`
 }
 
 type best struct {
@@ -74,11 +73,10 @@ type best struct {
 }
 
 type me struct {
-	LastName   *string `json:"lastName"`
-	Best       *int    `json:"best"`
-	WorldRank  *int    `json:"worldRank"`
-	WorldBest  *int    `json:"worldBest"`
-	LastQuizID *string `json:"lastQuizId"`
+	LastName  *string `json:"lastName"`
+	Best      *int    `json:"best"`
+	WorldRank *int    `json:"worldRank"`
+	WorldBest *int    `json:"worldBest"`
 }
 
 type entry struct {
@@ -88,26 +86,12 @@ type entry struct {
 	Own   bool   `json:"own"`
 }
 
-type creatorView struct {
-	Name  string `json:"name"`
-	Score int    `json:"score"`
-	Ended bool   `json:"ended"`
-	Own   bool   `json:"own"`
-}
-
-type challenge struct {
-	ID      string       `json:"id"`
-	Creator *creatorView `json:"creator"`
-	Top     []entry      `json:"top"`
-}
-
 type leaderboard struct {
 	Top []entry `json:"top"`
 }
 
 type runState struct {
 	ID        string    `json:"id"`
-	QuizID    string    `json:"quizId"`
 	Name      string    `json:"name"`
 	Status    string    `json:"status"`
 	Score     int       `json:"score"`
@@ -206,24 +190,22 @@ func correctOption(t *testing.T, runID string, position int) int {
 	t.Helper()
 	var correct int
 	err := postgres.TestPool(t).QueryRow(context.Background(), `
-		SELECT q.correct_index FROM runs r
-		JOIN quiz_questions q ON q.quiz_id = r.quiz_id
-		WHERE r.id = $1 AND q.position = $2`, runID, position).Scan(&correct)
+		SELECT correct_index FROM run_questions WHERE run_id = $1 AND position = $2`, runID, position).Scan(&correct)
 	if err != nil {
 		t.Fatalf("correct option of %s at %d: %v", runID, position, err)
 	}
 	return correct
 }
 
-// pinQuestion replaces the stored question of runID's quiz at position with a fixed question about DE
+// pinQuestion replaces the stored question of runID at position with a fixed question about DE
 // of type typ, whose correct option is 0, so a golden file holds the same question on every test run.
 // prompt is the stored prompt, empty for a type without one.
 func pinQuestion(t *testing.T, runID string, position int, typ, prompt string) {
 	t.Helper()
 	tag, err := postgres.TestPool(t).Exec(context.Background(), `
-		UPDATE quiz_questions q
+		UPDATE run_questions
 		SET type = $3, target = 'DE', prompt = NULLIF($4, ''), options = '{DE,FR,IT,ES}', correct_index = 0
-		FROM runs r WHERE r.id = $1 AND q.quiz_id = r.quiz_id AND q.position = $2`, runID, position, typ, prompt)
+		WHERE run_id = $1 AND position = $2`, runID, position, typ, prompt)
 	if err != nil || tag.RowsAffected() != 1 {
 		t.Fatalf("pin question %d of %s: %v, %d rows", position, runID, err, tag.RowsAffected())
 	}
@@ -257,7 +239,7 @@ func TestRun(t *testing.T) {
 		http.StatusCreated, nil)
 
 	st := readState(t, c, s.RunID)
-	if st.ID != s.RunID || st.QuizID != s.QuizID || st.Name != "Ada Lovelace" || st.Status != "playing" ||
+	if st.ID != s.RunID || st.Name != "Ada Lovelace" || st.Status != "playing" ||
 		st.Score != 0 || st.Result != nil || st.Question == nil || st.Question.Position != 0 {
 		t.Fatalf("first state = %+v", st)
 	}
@@ -303,7 +285,7 @@ func TestRun(t *testing.T) {
 	end := decodeGolden[runState](t, "run-finished", c.get("/api/runs/"+s.RunID), http.StatusOK, nil)
 	if end.Status != "finished" || end.Question != nil || end.Result == nil ||
 		end.Result.Score != 2 || end.Result.EndReason != "wrong" || end.Result.Last == nil ||
-		end.Result.QuizRank != 1 || end.Result.GlobalRank == nil || *end.Result.GlobalRank < 1 {
+		end.Result.GlobalRank < 1 || end.Result.ShareID == "" {
 		t.Fatalf("final state = %+v", end)
 	}
 	if last := end.Result.Last; last.Position != 2 || last.CorrectOption != right ||
@@ -388,10 +370,6 @@ func TestRunErrors(t *testing.T) {
 	}{
 		{"blank name", func() *http.Response { return c.post("/api/runs", map[string]any{"name": "   "}) },
 			http.StatusBadRequest, "invalid_name", "name"},
-		{"unknown quizId", func() *http.Response { return c.post("/api/runs", map[string]any{"name": "a", "quizId": unknown}) },
-			http.StatusNotFound, "quiz_not_found", ""},
-		{"unparsable quizId", func() *http.Response { return c.post("/api/runs", map[string]any{"name": "a", "quizId": "nope"}) },
-			http.StatusNotFound, "quiz_not_found", ""},
 		{"unknown run", func() *http.Response { return c.get("/api/runs/" + unknown) },
 			http.StatusNotFound, "run_not_found", ""},
 		{"unparsable run", func() *http.Response { return c.get("/api/runs/nope") },
@@ -418,69 +396,25 @@ func answerWrong(t *testing.T, c *client, runID string, position int) outcome {
 	return answer(t, c, runID, position, new((correctOption(t, runID, position)+1)%4))
 }
 
-func TestChallenge(t *testing.T) {
-	srv := newServer(t)
-	first, second := newClient(t, srv), newClient(t, srv)
-	a := startRun(t, first, map[string]any{"name": "creator"})
-	readState(t, first, a.RunID)
-
-	view := decodeQuiz[challenge](t, first.get("/api/quizzes/"+a.QuizID), http.StatusOK)
-	if view.ID != a.QuizID || view.Creator == nil || *view.Creator != (creatorView{Name: "creator", Own: true}) || len(view.Top) != 0 {
-		t.Fatalf("view while the creator plays = %+v", view)
-	}
-	expectError(t, second.post("/api/runs", map[string]any{"name": "scout", "quizId": a.QuizID}),
-		http.StatusConflict, "quiz_in_progress")
-
-	answerCorrectly(t, first, a.RunID, 0)
-	readState(t, first, a.RunID)
-	answerWrong(t, first, a.RunID, 1)
-	view = decodeQuiz[challenge](t, first.get("/api/quizzes/"+a.QuizID), http.StatusOK)
-	if view.Creator == nil || *view.Creator != (creatorView{Name: "creator", Score: 1, Ended: true, Own: true}) ||
-		len(view.Top) != 1 || view.Top[0] != (entry{Rank: 1, Name: "creator", Score: 1, Own: true}) {
-		t.Fatalf("view after the creator ended = %+v", view)
-	}
-
-	b := startRun(t, second, map[string]any{"name": "challenger", "quizId": a.QuizID})
-	readState(t, second, b.RunID)
-	answerWrong(t, second, b.RunID, 0)
-	res := readState(t, second, b.RunID).Result
-	if res == nil || res.QuizRank != 2 || res.GlobalRank != nil {
-		t.Fatalf("challenger result = %+v, want quiz rank 2 and no global rank", res)
-	}
-
-	view = decodeGolden[challenge](t, "challenge", second.get("/api/quizzes/"+a.QuizID), http.StatusOK, nil)
-	want := []entry{{Rank: 1, Name: "creator", Score: 1}, {Rank: 2, Name: "challenger", Own: true}}
-	if len(view.Top) != 2 || view.Top[0] != want[0] || view.Top[1] != want[1] {
-		t.Fatalf("quiz list = %+v, want %+v", view.Top, want)
-	}
-	// The global list holds every run the database holds, so its golden keeps the first row with fixed values.
-	global := decodeGolden[leaderboard](t, "leaderboard", second.get("/api/leaderboard"), http.StatusOK,
-		func(m map[string]any) {
-			top := m["top"].([]any)[:1]
-			first := top[0].(map[string]any)
-			first["name"], first["score"] = "creator", 1
-			m["top"] = top
-		})
-	for _, e := range global.Top {
-		if e.Own {
-			t.Fatalf("global list holds the challenger, who created no quiz: %+v", e)
+func TestStartFromShare(t *testing.T) {
+	c := newClient(t, newServer(t))
+	for _, tt := range []struct {
+		body map[string]any
+		want bool
+	}{
+		{map[string]any{"name": "shared", "fromShare": true}, true},
+		{map[string]any{"name": "plain"}, false},
+	} {
+		s := startRun(t, c, tt.body)
+		var fromShare bool
+		if err := postgres.TestPool(t).QueryRow(context.Background(),
+			`SELECT from_share FROM runs WHERE id = $1`, s.RunID).Scan(&fromShare); err != nil {
+			t.Fatalf("from_share of %s: %v", s.RunID, err)
+		}
+		if fromShare != tt.want {
+			t.Fatalf("start %v stored from_share %t, want %t", tt.body, fromShare, tt.want)
 		}
 	}
-
-	const unknown = "00000000-0000-4000-8000-000000000000"
-	expectError(t, first.get("/api/quizzes/"+unknown), http.StatusNotFound, "quiz_not_found")
-	expectError(t, first.get("/api/quizzes/nope"), http.StatusNotFound, "quiz_not_found")
-
-	// make hide: the creator's name is never served again, and the quiz stays playable.
-	if _, err := postgres.TestPool(t).Exec(context.Background(),
-		`UPDATE runs SET hidden = true WHERE player_id = (SELECT player_id FROM runs WHERE id = $1)`, a.RunID); err != nil {
-		t.Fatalf("hide creator: %v", err)
-	}
-	view = decodeGolden[challenge](t, "challenge-hidden", first.get("/api/quizzes/"+a.QuizID), http.StatusOK, nil)
-	if view.Creator != nil || len(view.Top) != 1 || view.Top[0].Name != "challenger" {
-		t.Fatalf("view after hiding the creator = %+v, want no creator and only the challenger", view)
-	}
-	startRun(t, second, map[string]any{"name": "late", "quizId": a.QuizID})
 }
 
 // runPlayer reads the player a run belongs to from the database.
@@ -557,26 +491,15 @@ func TestPlayerKey(t *testing.T) {
 func TestOwnRowByPlayer(t *testing.T) {
 	srv := newServer(t)
 	me, other := newClient(t, srv), newClient(t, srv)
-	play := func(c *client, body map[string]any) started {
+	play := func(c *client, name string) {
 		t.Helper()
-		s := startRun(t, c, body)
+		s := startRun(t, c, map[string]any{"name": name})
 		readState(t, c, s.RunID)
 		answerWrong(t, c, s.RunID, 0)
-		return s
 	}
-	mine := play(me, map[string]any{"name": "me"})
-	theirs := play(other, map[string]any{"name": "other"})
-	play(me, map[string]any{"name": "me", "quizId": theirs.QuizID})
-
-	view := decodeQuiz[challenge](t, me.get("/api/quizzes/"+mine.QuizID), http.StatusOK)
-	if view.Creator == nil || !view.Creator.Own || len(view.Top) != 1 || !view.Top[0].Own {
-		t.Fatalf("own quiz = %+v, want an own creator and an own row", view)
-	}
-	view = decodeQuiz[challenge](t, me.get("/api/quizzes/"+theirs.QuizID), http.StatusOK)
-	want := []entry{{Rank: 1, Name: "other"}, {Rank: 1, Name: "me", Own: true}}
-	if view.Creator == nil || view.Creator.Own || len(view.Top) != 2 || view.Top[0] != want[0] || view.Top[1] != want[1] {
-		t.Fatalf("other's quiz = %+v, want a foreign creator and rows %+v", view, want)
-	}
+	play(me, "me")
+	play(other, "other")
+	play(me, "me")
 
 	// The global list holds every run the database holds, so the own row may sit below its top 100.
 	resp := me.get("/api/leaderboard")
@@ -596,14 +519,21 @@ func TestOwnRowByPlayer(t *testing.T) {
 	if cookies := resp.Header.Values("Set-Cookie"); len(cookies) != 0 {
 		t.Fatalf("a read without a key set cookies %v", cookies)
 	}
-	for _, e := range decodeQuiz[leaderboard](t, resp, http.StatusOK).Top {
+	// The global list holds every run the database holds, so its golden keeps the first row with fixed values.
+	fresh := decodeGolden[leaderboard](t, "leaderboard", resp, http.StatusOK, func(m map[string]any) {
+		top := m["top"].([]any)[:1]
+		first := top[0].(map[string]any)
+		first["name"], first["rank"], first["score"] = "me", 1, 0
+		m["top"] = top
+	})
+	for _, e := range fresh.Top {
 		if e.Own {
 			t.Fatalf("a request without a key got an own row: %+v", e)
 		}
 	}
 }
 
-// playScore plays a run on body's quiz to score correct answers and a wrong one, and returns it.
+// playScore plays a run started with body to score correct answers and a wrong one, and returns it.
 func playScore(t *testing.T, c *client, body map[string]any, score int) started {
 	t.Helper()
 	s := startRun(t, c, body)
@@ -627,21 +557,18 @@ func TestMe(t *testing.T) {
 		t.Fatalf("/api/me without a key = %+v, want every field null", got)
 	}
 
-	created := playScore(t, c, map[string]any{"name": "me"}, 1)
+	playScore(t, c, map[string]any{"name": "me"}, 1)
 	got := decodeGolden[me](t, "me", c.get("/api/me"), http.StatusOK, nil)
 	if got.LastName == nil || *got.LastName != "me" || got.Best == nil || *got.Best != 1 ||
-		got.WorldRank == nil || *got.WorldRank < 1 || got.WorldBest == nil || *got.WorldBest != 1 ||
-		got.LastQuizID == nil || *got.LastQuizID != created.QuizID {
-		t.Fatalf("/api/me after a creator run = %+v", got)
+		got.WorldRank == nil || *got.WorldRank < 1 || got.WorldBest == nil || *got.WorldBest != 1 {
+		t.Fatalf("/api/me after a run = %+v", got)
 	}
 
-	other := playScore(t, newClient(t, srv), map[string]any{"name": "other"}, 0)
-	playScore(t, c, map[string]any{"name": "guest", "quizId": other.QuizID}, 2)
+	playScore(t, c, map[string]any{"name": "again"}, 2)
 	got = decode[me](t, c.get("/api/me"), http.StatusOK)
-	if got.LastName == nil || *got.LastName != "guest" || got.Best == nil || *got.Best != 2 ||
-		got.WorldRank == nil || got.WorldBest == nil || *got.WorldBest != 1 ||
-		got.LastQuizID == nil || *got.LastQuizID != other.QuizID {
-		t.Fatalf("/api/me after a better challenge run = %+v, want its name, quiz and best 2, and world best 1", got)
+	if got.LastName == nil || *got.LastName != "again" || got.Best == nil || *got.Best != 2 ||
+		got.WorldRank == nil || got.WorldBest == nil || *got.WorldBest != 2 {
+		t.Fatalf("/api/me after a better run = %+v, want its name, best 2 and world best 2", got)
 	}
 }
 
@@ -679,11 +606,10 @@ func TestRateLimit(t *testing.T) {
 func TestReadRateLimit(t *testing.T) {
 	srv := newServer(t)
 	c := newClient(t, srv)
-	a := startRun(t, c, map[string]any{"name": "reader"})
-	// Both routes share one bucket: a burst of 120, then one more read every 500 ms.
-	paths := []string{"/api/leaderboard", "/api/quizzes/" + a.QuizID}
+	// Every read route shares one bucket: a burst of 120, then one more read every 500 ms.
+	paths := []string{"/api/leaderboard"}
 	for i := 0; ; i++ {
-		resp := c.get(paths[i%2])
+		resp := c.get(paths[i%len(paths)])
 		if resp.StatusCode == http.StatusOK {
 			_ = resp.Body.Close()
 			if i >= 240 {

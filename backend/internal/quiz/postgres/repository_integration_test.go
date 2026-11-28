@@ -31,98 +31,25 @@ func newPlayer(t *testing.T, d db.DBTX) quiz.PlayerID {
 	return id
 }
 
-// newRun stores a run of a fresh player on quiz, or on a fresh quiz when quiz is nil.
-func newRun(t *testing.T, repo *Repository, q *quiz.QuizID) quiz.Run {
+// newRun stores a run of a fresh player.
+func newRun(t *testing.T, repo *Repository) quiz.Run {
 	t.Helper()
-	ctx := context.Background()
 	now := time.Now().Truncate(time.Microsecond)
-	r := quiz.Run{ID: quiz.RunID(uuid.New()), Player: newPlayer(t, repo.db), Name: "repo test", StartedAt: now}
-	if q == nil {
-		r.Creator = true
-		id, err := repo.CreateQuizWithRun(ctx, r)
-		if err != nil {
-			t.Fatalf("create quiz: %v", err)
-		}
-		r.QuizID = id
-		return r
+	r := quiz.Run{
+		ID: quiz.RunID(uuid.New()), ShareID: quiz.ShareID(uuid.New()), Player: newPlayer(t, repo.db),
+		Name: "repo test", StartedAt: now,
 	}
-	r.QuizID = *q
-	if err := repo.CreateRun(ctx, r); err != nil {
+	if err := repo.CreateRun(context.Background(), r); err != nil {
 		t.Fatalf("create run: %v", err)
 	}
 	return r
 }
 
-func TestCreateQuizWithRunIsAtomic(t *testing.T) {
-	ctx := context.Background()
-	tx := postgres.TestTx(t)
-	now := time.Now().Truncate(time.Microsecond)
-	// An empty name breaks the runs CHECK, so the run insert fails after the quiz insert.
-	run := quiz.Run{ID: quiz.RunID(uuid.New()), Player: newPlayer(t, tx), Creator: true, StartedAt: now}
-	if _, err := NewRepository(tx).CreateQuizWithRun(ctx, run); err == nil {
-		t.Fatal("CreateQuizWithRun with an empty name succeeded")
-	}
-	var quizzes int
-	if err := tx.QueryRow(ctx, "SELECT count(*) FROM quizzes WHERE created_at = $1", now).Scan(&quizzes); err != nil {
-		t.Fatalf("count quizzes: %v", err)
-	}
-	if quizzes != 0 {
-		t.Fatalf("%d quizzes left behind, want 0", quizzes)
-	}
-}
-
-func TestAddQuestionRace(t *testing.T) {
-	ctx := context.Background()
-	repo := NewRepository(postgres.TestPool(t))
-	first := newRun(t, repo, nil)
-	second := newRun(t, repo, &first.QuizID)
-	q1 := quiz.Question{Type: quiz.Types[0], Target: "DE", Options: [4]string{"DE", "FR", "IT", "ES"}, Correct: 0}
-	q2 := quiz.Question{Type: quiz.Types[1], Target: "JP", Options: [4]string{"CN", "JP", "KR", "VN"}, Correct: 1}
-
-	added := make(chan struct{})
-	var got [2]quiz.Question
-	var errs [2]error
-	var wg sync.WaitGroup
-	wg.Go(func() {
-		errs[0] = repo.InRun(ctx, first.ID, func(u quiz.UnitOfWork) error {
-			err := u.AddQuestion(0, q1)
-			close(added)
-			if err != nil {
-				return err
-			}
-			// Hold the uncommitted insert so the second transaction's insert has to wait for it.
-			time.Sleep(200 * time.Millisecond)
-			got[0], _, err = u.Question(0)
-			return err
-		})
-	})
-	wg.Go(func() {
-		<-added
-		errs[1] = repo.InRun(ctx, second.ID, func(u quiz.UnitOfWork) error {
-			if err := u.AddQuestion(0, q2); err != nil {
-				return err
-			}
-			var err error
-			got[1], _, err = u.Question(0)
-			return err
-		})
-	})
-	wg.Wait()
-	for i, err := range errs {
-		if err != nil {
-			t.Fatalf("transaction %d: %v", i, err)
-		}
-		if got[i] != q1 {
-			t.Fatalf("transaction %d got %+v, want the first stored %+v", i, got[i], q1)
-		}
-	}
-}
-
-// TestEveryTypeFitsTheSchema pins quiz.Types against the quiz_questions type and prompt CHECKs.
+// TestEveryTypeFitsTheSchema pins quiz.Types against the run_questions type and prompt CHECKs.
 func TestEveryTypeFitsTheSchema(t *testing.T) {
 	ctx := context.Background()
 	repo := NewRepository(postgres.TestTx(t))
-	run := newRun(t, repo, nil)
+	run := newRun(t, repo)
 	err := repo.InRun(ctx, run.ID, func(u quiz.UnitOfWork) error {
 		for position, ty := range quiz.Types {
 			q := quiz.Question{Type: ty, Target: "DE", Options: [4]string{"DE", "FR", "IT", "ES"}}
@@ -150,7 +77,7 @@ func TestEveryTypeFitsTheSchema(t *testing.T) {
 func TestQuestionsByPosition(t *testing.T) {
 	ctx := context.Background()
 	repo := NewRepository(postgres.TestTx(t))
-	run := newRun(t, repo, nil)
+	run := newRun(t, repo)
 	question := func(target string) quiz.Question {
 		return quiz.Question{Type: quiz.Types[0], Target: target, Options: [4]string{target, "FR", "IT", "ES"}}
 	}
@@ -191,7 +118,7 @@ func TestInRunConcurrent(t *testing.T) {
 	// A *rand.Rand is not safe for concurrent use; the run's row lock serializes every draw.
 	svc := quiz.NewService(repo, nil, cat, clock{}, rand.New(rand.NewPCG(1, 1))) //nolint:gosec // G404: a seeded test source.
 	player := newPlayer(t, pool)
-	run, _, err := svc.Start(ctx, func(context.Context) (quiz.PlayerID, error) { return player, nil }, "concurrent", nil)
+	run, err := svc.Start(ctx, func(context.Context) (quiz.PlayerID, error) { return player, nil }, "concurrent", false)
 	if err != nil {
 		t.Fatalf("start: %v", err)
 	}

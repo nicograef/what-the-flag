@@ -16,32 +16,17 @@ type Player struct {
 	CreatedAt time.Time
 }
 
-type Quiz struct {
-	ID        uuid.UUID
-	CreatedAt time.Time
-}
-
-type QuizQuestion struct {
-	QuizID       uuid.UUID
-	Position     int16
-	Type         string
-	Target       string
-	Options      []string
-	CorrectIndex int16
-	Prompt       *string
-}
-
 type Run struct {
 	ID         uuid.UUID
-	QuizID     uuid.UUID
 	Name       string
-	Creator    bool
 	StartedAt  time.Time
 	Score      int32
 	FinishedAt *time.Time
 	EndReason  *string
 	Hidden     bool
 	PlayerID   uuid.UUID
+	ShareID    uuid.UUID
+	FromShare  bool
 }
 
 type RunAnswer struct {
@@ -51,4 +36,14 @@ type RunAnswer struct {
 	AnsweredAt  *time.Time
 	OptionIndex *int16
 	Correct     *bool
+}
+
+type RunQuestion struct {
+	RunID        uuid.UUID
+	Position     int16
+	Type         string
+	Target       string
+	Prompt       *string
+	Options      []string
+	CorrectIndex int16
 }

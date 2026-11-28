@@ -71,7 +71,7 @@ type varietyStep struct {
 	skipNot bool
 }
 
-// Generate draws the question at position len(stored) of a quiz whose questions by position are stored.
+// Generate draws the question at position len(stored) of a run whose questions by position are stored.
 // It shuffles the level's window and takes the first type with an unused target within the fame ceiling and the
 // type's fame cap, then that target and one of its cases, each uniformly. When nothing fits it retries without
 // the ceiling, then with every type; the fame cap always holds. Each pass relaxes the variety rules in steps:

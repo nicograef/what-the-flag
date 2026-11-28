@@ -15,9 +15,9 @@ LEFT JOIN runs r ON r.started_at >= d AND r.started_at < d + interval '1 day'
 GROUP BY d
 ORDER BY d;
 
-\echo 'Runs from challenge links, players with more than one run, median score of ended runs'
+\echo 'Runs from share links, players with more than one run, median score of ended runs'
 SELECT
-  round(avg((NOT creator)::int), 3) AS challenge_share,
+  round(avg(from_share::int), 3) AS share_start_share,
   (SELECT round(avg((n > 1)::int), 3) FROM (SELECT count(*) AS n FROM runs GROUP BY player_id) AS players) AS replay_share,
   (SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY score) FROM ended) AS median_score
 FROM runs;
@@ -52,7 +52,7 @@ SELECT q.type, count(*) FILTER (WHERE a.correct IS NOT TRUE) AS missed, count(*)
 FROM run_answers a
 JOIN runs r ON r.id = a.run_id
 LEFT JOIN ended e ON e.id = a.run_id
-JOIN quiz_questions q ON q.quiz_id = r.quiz_id AND q.position = a.position
+JOIN run_questions q ON q.run_id = a.run_id AND q.position = a.position
 WHERE (a.correct IS NOT NULL OR e.id IS NOT NULL) AND NOT r.hidden
 GROUP BY q.type
 ORDER BY miss_share DESC, q.type;
@@ -67,7 +67,7 @@ SELECT q.type, least(10, 1 + a.position / 5) AS level, count(*) AS answers,
 FROM run_answers a
 JOIN runs r ON r.id = a.run_id
 LEFT JOIN ended e ON e.id = a.run_id
-JOIN quiz_questions q ON q.quiz_id = r.quiz_id AND q.position = a.position
+JOIN run_questions q ON q.run_id = a.run_id AND q.position = a.position
 WHERE (a.correct IS NOT NULL OR e.id IS NOT NULL) AND NOT r.hidden
 GROUP BY q.type, level
 ORDER BY q.type, level;
@@ -80,7 +80,7 @@ SELECT q.type, q.target, o.option, count(*) AS n,
 FROM run_answers a
 JOIN runs r ON r.id = a.run_id
 LEFT JOIN ended e ON e.id = a.run_id
-JOIN quiz_questions q ON q.quiz_id = r.quiz_id AND q.position = a.position
+JOIN run_questions q ON q.run_id = a.run_id AND q.position = a.position
 CROSS JOIN LATERAL unnest(q.options) WITH ORDINALITY AS o(option, i)
 WHERE (a.correct IS NOT NULL OR e.id IS NOT NULL) AND NOT r.hidden AND o.i <> q.correct_index + 1
 GROUP BY q.type, q.target, o.option

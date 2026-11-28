@@ -20,7 +20,7 @@ type DB interface {
 	Begin(ctx context.Context) (pgx.Tx, error)
 }
 
-// Repository stores quizzes, their questions and runs.
+// Repository stores runs and their questions.
 type Repository struct {
 	db DB
 }
@@ -32,35 +32,14 @@ func NewRepository(d DB) *Repository {
 	return &Repository{db: d}
 }
 
-// CreateQuizWithRun stores a fresh quiz created at run.StartedAt and run as its creator run, in one transaction.
-func (r *Repository) CreateQuizWithRun(ctx context.Context, run quiz.Run) (quiz.QuizID, error) {
-	err := r.inTx(ctx, func(q *db.Queries) error {
-		id, err := q.CreateQuiz(ctx, run.StartedAt)
-		if err != nil {
-			return fmt.Errorf("create quiz: %w", err)
-		}
-		run.QuizID = quiz.QuizID(id)
-		return createRun(ctx, q, run)
-	})
-	if err != nil {
-		return quiz.QuizID{}, err
-	}
-	return run.QuizID, nil
-}
-
-// CreateRun stores a fresh run on an existing quiz.
+// CreateRun stores a fresh run; a fresh run has no score, answers or end.
 func (r *Repository) CreateRun(ctx context.Context, run quiz.Run) error {
-	return createRun(ctx, db.New(r.db), run)
-}
-
-// createRun stores a fresh run; a fresh run has no score, answers or end.
-func createRun(ctx context.Context, q *db.Queries, run quiz.Run) error {
-	return q.CreateRun(ctx, db.CreateRunParams{
+	return db.New(r.db).CreateRun(ctx, db.CreateRunParams{
 		ID:        uuid.UUID(run.ID),
-		QuizID:    uuid.UUID(run.QuizID),
+		ShareID:   uuid.UUID(run.ShareID),
 		PlayerID:  uuid.UUID(run.Player),
 		Name:      run.Name,
-		Creator:   run.Creator,
+		FromShare: run.FromShare,
 		StartedAt: run.StartedAt,
 	})
 }
@@ -115,10 +94,10 @@ func loadRun(ctx context.Context, q *db.Queries, id quiz.RunID) (*quiz.Run, erro
 	}
 	run := &quiz.Run{
 		ID:         quiz.RunID(row.ID),
-		QuizID:     quiz.QuizID(row.QuizID),
+		ShareID:    quiz.ShareID(row.ShareID),
 		Player:     quiz.PlayerID(row.PlayerID),
 		Name:       row.Name,
-		Creator:    row.Creator,
+		FromShare:  row.FromShare,
 		Score:      int(row.Score),
 		StartedAt:  row.StartedAt,
 		FinishedAt: row.FinishedAt,
@@ -148,7 +127,7 @@ type unit struct {
 func (u *unit) Run() *quiz.Run { return u.run }
 
 func (u *unit) Question(position int) (quiz.Question, bool, error) {
-	row, err := u.q.GetQuestion(u.ctx, db.GetQuestionParams{QuizID: uuid.UUID(u.run.QuizID), Position: int16(position)})
+	row, err := u.q.GetQuestion(u.ctx, db.GetQuestionParams{RunID: uuid.UUID(u.run.ID), Position: int16(position)})
 	if errors.Is(err, pgx.ErrNoRows) {
 		return quiz.Question{}, false, nil
 	}
@@ -159,15 +138,14 @@ func (u *unit) Question(position int) (quiz.Question, bool, error) {
 	return q, err == nil, err
 }
 
-// AddQuestion inserts q unless the position is taken. A concurrent insert of the same
-// position blocks until the other transaction ends, so a later read sees the winner.
+// AddQuestion inserts q; the locked run serialises its positions, so a taken position is an error.
 func (u *unit) AddQuestion(position int, q quiz.Question) error {
 	var prompt *string
 	if q.Prompt != "" {
 		prompt = new(q.Prompt)
 	}
 	err := u.q.InsertQuestion(u.ctx, db.InsertQuestionParams{
-		QuizID:       uuid.UUID(u.run.QuizID),
+		RunID:        uuid.UUID(u.run.ID),
 		Position:     int16(position),
 		Type:         q.Type.ID(),
 		Target:       q.Target,
@@ -182,7 +160,7 @@ func (u *unit) AddQuestion(position int, q quiz.Question) error {
 }
 
 func (u *unit) Questions() ([]quiz.Question, error) {
-	rows, err := u.q.ListQuestions(u.ctx, uuid.UUID(u.run.QuizID))
+	rows, err := u.q.ListQuestions(u.ctx, uuid.UUID(u.run.ID))
 	if err != nil {
 		return nil, err
 	}
