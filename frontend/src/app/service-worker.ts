@@ -2,6 +2,7 @@
 export function registerServiceWorker(): void {
   if (!("serviceWorker" in navigator)) return;
   window.addEventListener("load", () => {
-    void navigator.serviceWorker.register("/sw.js", { scope: "/" });
+    // A refused registration, as in a private window, leaves the site running without the offline shell.
+    navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {});
   });
 }
