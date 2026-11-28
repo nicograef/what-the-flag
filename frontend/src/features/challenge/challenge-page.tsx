@@ -35,7 +35,7 @@ function Board({
     <ol className="mt-4 flex w-full flex-col gap-1.5">
       {top.map((entry, i) => (
         // Names repeat and ranks tie; the position is the row's identity.
-        <RankRow key={i} entry={entry} youSuffix={board.youSuffix} />
+        <RankRow key={i} entry={entry} youSuffix={board.youSuffix} boxed />
       ))}
       {slot && (
         <li className="flex min-h-11 items-center gap-3 rounded-chip border-2 border-dashed border-border px-3.5 text-[17px] text-foreground-muted">

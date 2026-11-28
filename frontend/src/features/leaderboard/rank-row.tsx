@@ -12,17 +12,20 @@ const medals: Record<number, string> = {
 export function RankRow({
   entry,
   youSuffix,
+  boxed = false,
 }: {
   entry: Entry;
   /** "(du)" after the own row's name. */
   youSuffix: string;
+  /** A row on its own surface, as on the challenge page; the leaderboard's rows sit on the page. */
+  boxed?: boolean;
 }): ReactNode {
   return (
     <li
       aria-current={entry.own ? "true" : undefined}
       className={cn(
         "flex min-h-[50px] items-center gap-3 rounded-chip px-3.5 text-[17px]",
-        entry.own ? "bg-surface-2" : "bg-surface",
+        entry.own ? "bg-surface-2" : boxed && "bg-surface",
       )}
     >
       <span
