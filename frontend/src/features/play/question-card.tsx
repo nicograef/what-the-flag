@@ -104,13 +104,13 @@ export function QuestionCard({
 
   return (
     <>
-      <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-3.5 py-4 text-center">
+      <div className="flex flex-1 flex-col items-center justify-center gap-3.5 py-4 text-center">
         <div role="status" className="flex flex-col items-center empty:hidden">
           {outcome}
         </div>
         <div
           key={position}
-          className="flex min-h-0 flex-col items-center gap-[18px] motion-safe:animate-enter"
+          className="flex flex-col items-center gap-[18px] motion-safe:animate-enter"
         >
           <h2
             ref={headingRef}
