@@ -572,9 +572,7 @@ it("toasts a new record when the score passes the best", async () => {
   await answer(user, "Tokio");
 
   expect(await screen.findByText("Neuer Rekord!")).toBeInTheDocument();
-  expect(outcome()).toHaveTextContent(
-    "Richtig!Neuer Rekord!Du hast deine 1 geknackt. Weiter so.",
-  );
+  expect(outcome()).toHaveTextContent("Richtig!Neuer Rekord!");
 });
 
 /** Moves the fake timers by `ms` and lets React render what they set off. */

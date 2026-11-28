@@ -45,7 +45,7 @@ function Prompt({
         alt={t.flag}
         width={232}
         height={174}
-        className="aspect-4/3 h-auto max-h-[174px] w-[232px] max-w-full shrink rounded-xl object-cover shadow-[0_14px_40px_rgb(0_0_0/0.45)] ring-1 ring-black/40"
+        className="aspect-4/3 h-auto max-h-[174px] w-[232px] max-w-full shrink rounded-xl object-cover shadow-[0_14px_40px_rgb(0_0_0/0.45)] ring-1 ring-black/40 short:h-[min(174px,20svh)] short:w-auto"
       />
     );
   }
@@ -104,22 +104,22 @@ export function QuestionCard({
 
   return (
     <>
-      <div className="flex flex-1 flex-col items-center justify-center gap-3.5 py-4 text-center">
-        {/* Empty, it leaves the flow but stays in the accessibility tree, so its next outcome is announced. */}
+      <div className="relative flex flex-1 flex-col items-center justify-center gap-3.5 py-4 text-center short:py-2">
+        {/* It floats at the top of the prompt area, so a reveal moves nothing; it stays mounted, so each outcome is announced. */}
         <div
           role="status"
-          className="flex flex-col items-center empty:absolute"
+          className="pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-col items-center gap-2"
         >
           {outcome}
         </div>
         <div
           key={position}
-          className="flex flex-col items-center gap-[18px] motion-safe:animate-enter"
+          className="flex flex-col items-center gap-[18px] motion-safe:animate-enter short:gap-2.5"
         >
           <h2
             ref={headingRef}
             tabIndex={-1}
-            className="text-[21px] leading-tight font-bold text-balance outline-none"
+            className="text-[21px] leading-tight font-bold text-balance outline-none short:text-lg"
           >
             {t.questions[question.type]}
           </h2>
@@ -138,7 +138,7 @@ export function QuestionCard({
       </p>
       <ol
         className={cn(
-          "grid gap-3",
+          "grid gap-3 short:gap-2",
           flagOptions ? "grid-cols-2" : "grid-cols-1",
         )}
       >

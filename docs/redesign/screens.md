@@ -62,6 +62,7 @@ Route /play/:runId. The core screen. No site header. Play header: level and stre
 4. Timer bar from the server deadline (existing Countdown logic). Gold, orange at 5 s, red at 3 s, plus the number.
 5. Prompt: question text, then a flag (232×174) or a word (28–46 px, gold, at most two lines). A NOT question adds the NICHT pill.
 6. AnswerOption: full width, at least 64 px, 12 px gap for text; 2×2 grid, at least 124 px for flags.
+   At most 640 px of height the flag shrinks to 20 % of the height, text options to 52 px, flag options to 96 px and the gap to 8 px, so all four options fit on a 320×568 screen.
    On touch, hold 300 ms to answer; sliding off or releasing early cancels. A click, Enter or Space answers at once.
    Options are `aria-disabled` for the first 400 ms of each question (arming).
 7. On touch, the hint line shows for the first three questions of a first run. While a press is held it reads "Festhalten …".
@@ -75,7 +76,7 @@ Clean: [screens/F-Correct.png](screens/F-Correct.png) · Prototype: [prototypes/
 The reveal after a correct answer, in the moment the run passes the personal best. Normal correct reveals are the same without the toast and confetti.
 
 1. The streak pill turns gold once the run passes the gap target.
-2. Toast for two events only: passing the gap target, and a level above the last question's ("Level 6 erreicht: Abenteurer"). Level 10 is the last level toast. The reveal holds 1.1 s instead of 0.65 s when a toast shows.
+2. Toast, title only, for two events only: passing the gap target, and a level above the last question's ("Level 6 erreicht: Abenteurer"). Level 10 is the last level toast. The reveal holds 1.1 s instead of 0.65 s when a toast shows.
 3. Correct option green with a check icon; others fade to 35 %. Colour is never the only signal.
 4. The timer bar dims while the next question loads.
 
@@ -87,10 +88,10 @@ Clean: [screens/F-Wrong.png](screens/F-Wrong.png) · Prototype: [prototypes/F-Wr
 
 The 1.3 s reveal after a wrong answer, before the result screen. It only marks; the explanation waits for the result screen.
 
-1. Short status: "Leider falsch", or "Zeit abgelaufen" on a timeout.
+1. Short status in a red pill: "Leider falsch", or "Zeit abgelaufen" on a timeout. Like the toasts, it floats at the top of the prompt area, so the reveal moves nothing.
 2. Correct option green with a check badge.
 3. The player's pick red with a cross badge and a short shake (none with reduced motion).
-4. Tells the player what comes next; the result follows on its own.
+4. The result follows on its own; "Gleich siehst du dein Ergebnis …" shows only while it loads slowly.
 
 ## 06 · Game over, near miss
 

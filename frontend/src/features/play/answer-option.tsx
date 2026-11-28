@@ -81,8 +81,8 @@ export function AnswerOption({
         "[transition:opacity_200ms,transform_100ms,box-shadow_100ms] motion-reduce:transition-none",
         holdSurface,
         flag
-          ? "min-h-[124px] justify-center p-2.5"
-          : "min-h-16 justify-between gap-3 px-[18px] py-3 hyphens-auto [overflow-wrap:anywhere]",
+          ? "min-h-[124px] justify-center p-2.5 short:min-h-24 short:p-2"
+          : "min-h-16 justify-between gap-3 px-[18px] py-3 hyphens-auto [overflow-wrap:anywhere] short:min-h-13 short:py-2",
         mark === "correct"
           ? "bg-success text-success-ink shadow-[0_5px_0_var(--color-success-edge)]"
           : mark === "chosen"
@@ -104,7 +104,7 @@ export function AnswerOption({
           alt={t.flagOption(index + 1)}
           width={128}
           height={96}
-          className="h-24 w-32 rounded-md object-cover ring-1 ring-black/40"
+          className="h-24 w-32 rounded-md object-cover ring-1 ring-black/40 short:h-[72px] short:w-24"
         />
       </span>
       {mark === "correct" && (

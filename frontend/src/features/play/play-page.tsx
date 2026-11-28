@@ -239,9 +239,7 @@ function Run({ runId }: { runId: string }): ReactNode {
           (target?.kind === "creator" ? (
             <Toast title={t.toastCreator(target.name)} />
           ) : (
-            best !== null && (
-              <Toast title={t.toastRecord} body={t.toastRecordBody(best)} />
-            )
+            best !== null && <Toast title={t.toastRecord} />
           ))}
         {shown.level !== undefined && levelsUp(question.level, shown) && (
           <Toast title={t.toastLevel(shown.level, rank(shown.level))} />
@@ -257,12 +255,11 @@ function Run({ runId }: { runId: string }): ReactNode {
         ? t.tooFast
         : t.wrong;
     outcome = (
-      <div className="flex flex-col items-center gap-0.5 rounded-card border-2 border-danger bg-[#2B1F3F] px-5 py-3">
-        <strong className="text-[22px] text-[#FF8A96]">{title}</strong>
-        <span className="text-base text-foreground-soft">{t.revealHint}</span>
-      </div>
+      <strong className="rounded-3xl bg-danger px-6 py-3 text-[22px] leading-tight font-extrabold text-danger-ink shadow-[0_16px_50px_rgb(0_0_0/0.35)]">
+        {title}
+      </strong>
     );
-    hint = t.resultSoon;
+    if (slowNext) hint = t.resultSoon;
   } else {
     if (isRetrying) hint = t.offlineClock;
     else if (coarse && firstRun && question.position < 3) {

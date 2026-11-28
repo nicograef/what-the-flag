@@ -77,11 +77,9 @@ export const messages = defineMessages<{
   creatorBeaten: (name: string) => string;
   holdHint: string;
   holding: string;
-  revealHint: string;
   resultSoon: string;
   nextSoon: string;
   toastRecord: string;
-  toastRecordBody: (n: number) => string;
   toastCreator: (name: string) => string;
   resumed: (s: number) => string;
   offline: string;
@@ -245,11 +243,9 @@ export const messages = defineMessages<{
     creatorBeaten: (name) => `${name} geschlagen`,
     holdHint: "Antwort halten, bis der Balken voll ist",
     holding: "Festhalten …",
-    revealHint: "Die richtige Antwort trägt einen Haken.",
     resultSoon: "Gleich siehst du dein Ergebnis …",
     nextSoon: "Nächste Frage kommt …",
     toastRecord: "Neuer Rekord!",
-    toastRecordBody: (n) => `Du hast deine ${n} geknackt. Weiter so.`,
     toastCreator: (name) => `Du hast ${name} überholt!`,
     resumed: (s) =>
       s === 1
@@ -543,11 +539,9 @@ export const messages = defineMessages<{
     creatorBeaten: (name) => `${name} beaten`,
     holdHint: "Hold your answer until the bar fills",
     holding: "Keep holding …",
-    revealHint: "The correct answer has a check mark.",
     resultSoon: "Your result is coming …",
     nextSoon: "Next question …",
     toastRecord: "New record!",
-    toastRecordBody: (n) => `You beat your ${n}. Keep going.`,
     toastCreator: (name) => `You passed ${name}!`,
     resumed: (s) =>
       s === 1

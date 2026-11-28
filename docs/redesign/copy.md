@@ -82,11 +82,9 @@ One neutral rank per level. The label reads "Level {n} · {rank}".
 | holding | Festhalten … | Keep holding … |
 | wrong | Leider falsch | Not quite |
 | timedOut | Zeit abgelaufen | Time's up |
-| revealHint | Die richtige Antwort trägt einen Haken. | The correct answer has a check mark. |
 | resultSoon | Gleich siehst du dein Ergebnis … | Your result is coming … |
 | nextSoon | Nächste Frage kommt … | Next question … |
 | toastRecord | Neuer Rekord! | New record! |
-| toastRecordBody | Du hast deine {n} geknackt. Weiter so. | You beat your {n}. Keep going. |
 | toastCreator | Du hast {name} überholt! | You passed {name}! |
 | toastLevel | Level {n} erreicht: {rank} | Level {n} reached: {rank} |
 | resumed (1) | Willkommen zurück. Die Uhr lief weiter: noch 1 Sekunde. | Welcome back. The clock kept running: 1 second left. |

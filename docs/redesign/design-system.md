@@ -78,6 +78,7 @@ Rules:
 - Result actions sit in a sticky bottom bar with the bottom inset. The cards scroll above it.
 - The play main scrolls when its content is taller than the viewport.
 - Check every screen at 320×568, 375×667, 667×375 landscape and 200 % zoom.
+- The `short` variant (`max-height: 640px`) tightens the play screen, first-visit home and share sheet so options and main actions stay in view.
 - Headers per route are set in [prd-redesign.md](../prds/prd-redesign.md#layout-and-navigation).
 
 ## Components
@@ -89,7 +90,7 @@ Each maps to one React component.
 | `Button` (primary) | 68–72 px tall, `accent` fill, `accent-ink` text, 6 px `accent-edge` bottom shadow, 2 px transparent border; presses down 3 px | default, pressed, guarded (dimmed, fades in) | real `<button>`/`<a>`; guarded means `aria-disabled` with activation ignored, same label |
 | `Button` (secondary) | 56 px, 2 px `border-strong` outline, transparent | default, pressed, guarded | same |
 | `HoldButton` | Primary button with a fill layer that grows left→right over 300 ms during a touch or pen hold | idle, holding (fill runs, 3 px `accent` inset ring), committed | mouse click, Enter and Space commit at once; `aria-describedby` points at a static text naming every method |
-| `AnswerOption` | Text: full width, `min-height` 64 px, `surface-2`, 5 px dark bottom edge, 2 px transparent border, text left and wrapping. Flag: 2×2 grid cell, `min-height` 124 px, flag 128×96 centred | arming (30 %), ready, holding (fill 32 % `accent`), correct (`success`, check), chosen wrong (`danger`, cross, shake), dimmed (35 %), sending (spinner) | `<button>`; arming uses `aria-disabled`, so options stay in the tab order; flag options labelled "Flagge 1–4"; after reveal the label gains ", richtige Antwort" / ", deine Antwort" |
+| `AnswerOption` | Text: full width, `min-height` 64 px, `surface-2`, 5 px dark bottom edge, 2 px transparent border, text left and wrapping. Flag: 2×2 grid cell, `min-height` 124 px, flag 128×96 centred. `short`: text 52 px, flag 96 px with a 96×72 flag | arming (30 %), ready, holding (fill 32 % `accent`), correct (`success`, check), chosen wrong (`danger`, cross, shake), dimmed (35 %), sending (spinner) | `<button>`; arming uses `aria-disabled`, so options stay in the tab order; flag options labelled "Flagge 1–4"; after reveal the label gains ", richtige Antwort" / ", deine Antwort" |
 | `NotPill` | Pill on the top edge of the prompt card: "NICHT" / "NOT", `negation` fill, `negation-ink` text, 13 px, weight 800 | — | `aria-hidden`: the question sentence carries NICHT/NOT for screen readers |
 | `LevelPips` | "Level N · Rank" in `foreground-muted` 14 px, five 8 px bars | done `accent`; current `accent` 45 %; open: transparent with a 2 px `border-strong` outline; a miss pip is a `danger` cross | the label is the accessible part and adds sr-only "Frage N von 5"; pips `aria-hidden` |
 | `StreakPill` | 40 px pill, flame icon + score 22 px; turns `accent` after passing the gap target | default, passed, "+1" pop | the score is sr-only text ("N richtig"), not an `aria-label` on a span |

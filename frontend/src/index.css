@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Short viewports such as a 320×568 SE: screens tighten so the options and main actions stay in view. */
+@custom-variant short (@media (max-height: 640px));
+
 /* Latin and latin-ext only: the package's index.css would also ship devanagari and vietnamese. */
 @font-face {
   font-family: "Baloo 2 Variable";
