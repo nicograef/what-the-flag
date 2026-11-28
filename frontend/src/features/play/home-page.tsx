@@ -1,10 +1,14 @@
 import { useQuery } from "@tanstack/react-query";
+import { WifiOff } from "lucide-react";
 import { useRef, type ReactNode } from "react";
+import { Banner } from "@/components/ui/banner";
 import { InstallRow } from "@/features/install/install-row";
 import { meQuery, type Me } from "@/features/play/api";
 import { messages } from "@/features/play/messages";
 import { NameForm } from "@/features/play/name-form";
 import { useApiClient } from "@/lib/api";
+import { errorMessage } from "@/lib/i18n/error-messages";
+import { useLocale } from "@/lib/i18n/locale";
 import { useMessages } from "@/lib/i18n/messages";
 
 /** Three tilted flags in CSS stripes; decoration only. */
@@ -91,14 +95,27 @@ function Returning({ me }: { me: Me }): ReactNode {
 }
 
 /**
- * The start page: the first-visit layout while the server knows no name, or `/api/me` fails;
- * the returning layout with the record and a one-press Play otherwise.
+ * The start page: the first-visit layout while the server knows no name, a danger banner while
+ * `/api/me` fails, and the returning layout with the record and a one-press Play otherwise.
  */
 export function HomePage(): ReactNode {
   const api = useApiClient();
   const me = useQuery(meQuery(api));
+  const t = useMessages(messages);
+  const { locale } = useLocale();
 
   if (me.isPending) return null;
-  if (!me.data?.lastName) return <FirstVisit />;
+  if (me.isError) {
+    return (
+      <Banner
+        tone="danger"
+        icon={<WifiOff aria-hidden="true" />}
+        action={{ label: t.retry, onClick: () => void me.refetch() }}
+      >
+        {errorMessage(me.error, locale)}
+      </Banner>
+    );
+  }
+  if (!me.data.lastName) return <FirstVisit />;
   return <Returning me={me.data} />;
 }

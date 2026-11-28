@@ -73,22 +73,25 @@ it("shows the first-visit layout for an unknown player", async () => {
   expect(api.calls[1]?.body).toEqual({ name: "Bea" });
 });
 
-it("shows the first-visit layout when /api/me fails", async () => {
-  const api = new FakeApi();
-  fakeRun(api, sampleQuestions);
-  api.fail("GET /api/me", 503, "database_unavailable");
+it("shows the error banner while /api/me fails", async () => {
+  const api = new FakeApi()
+    .reject("GET /api/me")
+    .reject("GET /api/me")
+    .reject("GET /api/me")
+    .respond("GET /api/me", returning);
   const { user } = renderRoute("/", { api });
 
-  await expectFirstVisit();
+  expect(await screen.findByRole("alert")).toHaveTextContent(
+    "Der Server ist nicht erreichbar. Prüfe deine Verbindung.",
+  );
+  expect(screen.queryByLabelText("Dein Name")).not.toBeInTheDocument();
 
-  await user.type(screen.getByLabelText("Dein Name"), "Bea");
-  await user.click(screen.getByRole("button", { name: "Starten" }));
+  await user.click(screen.getByRole("button", { name: "Erneut versuchen" }));
 
   expect(
-    await screen.findByRole("heading", {
-      name: "Welches Land hat diese Flagge?",
-    }),
+    await screen.findByRole("heading", { name: "Dein Rekord" }),
   ).toBeInTheDocument();
+  expect(screen.queryByRole("alert")).not.toBeInTheDocument();
 });
 
 it("shows the record and world rank of a returning player", async () => {
