@@ -16,6 +16,7 @@ import { useCoarsePointer } from "@/components/ui/hold-button";
 import { challengeQuery } from "@/features/challenge/api";
 import { isTooFast, meQuery } from "@/features/play/api";
 import { passedTarget, type GapTarget } from "@/features/play/gap";
+import { Confetti } from "@/features/play/confetti";
 import { GapPill } from "@/features/play/gap-pill";
 import { LevelPips } from "@/features/play/level-pips";
 import { messages, playError } from "@/features/play/messages";
@@ -240,7 +241,10 @@ function Run({ runId }: { runId: string }): ReactNode {
             <Toast title={t.toastCreator(target.name)} />
           ) : (
             best !== null && (
-              <Toast title={t.toastRecord} body={t.toastRecordBody(best)} />
+              <>
+                <Toast title={t.toastRecord} body={t.toastRecordBody(best)} />
+                <Confetti />
+              </>
             )
           ))}
       </>
