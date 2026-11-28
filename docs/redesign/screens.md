@@ -142,8 +142,8 @@ Clean: [screens/F-Share.png](screens/F-Share.png) · Prototype: [prototypes/F-Sh
 
 Opened from any share button. Shows what friends will receive, then hands off to the system share sheet or the clipboard.
 
-1. Bottom sheet over the result: a native `<dialog>`. Close button 44 px; Escape closes; focus returns to the trigger.
-2. Preview of the message: the static `og.png`, then the share text. The per-quiz image replaces it once its PRD ships.
+1. Bottom sheet over the result: a native `<dialog>`. Close button 44 px; Escape and a backdrop tap close it; focus returns to the trigger.
+2. Preview of the message as a chat bubble: the static `og.png`, then the share text. At most 640 px of height the image shrinks to 22 % of it, so the actions stay in view. The per-quiz image replaces it once its PRD ships.
 3. Share text: score and level, the run strip as emoji, the challenge line and the link.
    🟩 per correct answer, 🟥 for a wrong miss, ⏱️ for a timeout; two blocks of five per line.
    A run of more than 10 answers shows "🟩 ×{k}", then the last two blocks. It spoils no question.

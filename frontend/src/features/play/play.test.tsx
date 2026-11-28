@@ -524,6 +524,17 @@ it("closes the share sheet on Escape and returns focus to its trigger", async ()
   ).toHaveFocus();
 });
 
+it("closes the share sheet on a tap on its backdrop", async () => {
+  const { user } = await startPlaying();
+  await shareAfterOne(user);
+  const sheet = screen.getByRole("dialog", { name: "Fordere jemanden heraus" });
+
+  // jsdom lays nothing out, so the dialog's box is empty and any other point is backdrop.
+  fireEvent.click(sheet, { clientX: 20, clientY: 20 });
+
+  expect(sheet).not.toHaveAttribute("open");
+});
+
 it("labels the level with its rank name from the server", async () => {
   const { user } = await startPlaying();
 

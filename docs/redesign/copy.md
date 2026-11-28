@@ -209,7 +209,6 @@ It stands before a dash or after a colon, as in "Schweiz – Hauptstadt: Bern". 
 | --- | --- | --- |
 | sheetTitle | Fordere jemanden heraus | Challenge someone |
 | sheetBody | Wer den Link öffnet, spielt genau deine Fragen. Nichts wird verraten. | Whoever opens the link plays exactly your questions. Nothing is spoiled. |
-| previewCaption | So sieht es im Chat aus | This is how it looks in the chat |
 | shareNative | Teilen … | Share … |
 | copy | Text und Link kopieren | Copy text and link |
 | copied | Kopiert! | Copied! |

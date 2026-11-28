@@ -3,8 +3,8 @@ import { useEffect, useId, useRef, type ReactNode } from "react";
 
 /**
  * A bottom sheet on a native `<dialog>` opened with `showModal()`, so the page behind is inert.
- * It is open while `opener` is set; Escape and the close button close it, and focus returns to
- * `opener`. Passed in, because Safari does not focus a button on click.
+ * It is open while `opener` is set; Escape, the close button and a tap on the backdrop close it,
+ * and focus returns to `opener`. Passed in, because Safari does not focus a button on click.
  */
 export function Sheet({
   opener,
@@ -43,14 +43,21 @@ export function Sheet({
         event.preventDefault();
         onClose();
       }}
-      className="fixed inset-x-0 top-auto bottom-0 mx-auto mb-0 w-full max-w-md rounded-t-sheet bg-surface px-4 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-foreground backdrop:bg-[rgb(8_9_22/0.68)] open:motion-safe:animate-rise"
+      onClick={(event) => {
+        // A backdrop tap targets the dialog itself, at a point outside its box.
+        if (event.target !== event.currentTarget) return;
+        const box = event.currentTarget.getBoundingClientRect();
+        const inside =
+          event.clientX >= box.left &&
+          event.clientX <= box.right &&
+          event.clientY >= box.top &&
+          event.clientY <= box.bottom;
+        if (!inside) onClose();
+      }}
+      className="fixed inset-x-0 top-auto bottom-0 mx-auto mb-0 w-full max-w-md rounded-t-sheet bg-surface px-4 pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-foreground backdrop:bg-[rgb(8_9_22/0.68)] open:motion-safe:animate-rise"
     >
       {open && (
         <div className="flex flex-col gap-3.5">
-          <div
-            aria-hidden="true"
-            className="h-[5px] w-10 self-center rounded-full bg-border"
-          />
           <div className="flex items-center justify-between gap-3">
             <h2 id={titleId} className="text-[22px] font-extrabold">
               {title}

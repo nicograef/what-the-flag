@@ -63,15 +63,12 @@ export function ShareSheet({
           alt=""
           width={1200}
           height={630}
-          className="aspect-[1200/630] w-full object-cover"
+          className="aspect-[1200/630] w-full object-cover short:max-h-[22svh]"
         />
         <figcaption className="px-3 pt-2.5 pb-2 text-[15px] leading-snug whitespace-pre-line [overflow-wrap:anywhere]">
           {text}
         </figcaption>
       </figure>
-      <p className="-mt-1.5 self-end text-xs text-foreground-muted">
-        {t.previewCaption}
-      </p>
       {native && (
         <Button onClick={() => void share()} className="w-full text-[22px]">
           <Share2 aria-hidden="true" />

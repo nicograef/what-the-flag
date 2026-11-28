@@ -134,7 +134,6 @@ export const messages = defineMessages<{
   ownGameWorld: string;
   sheetTitle: string;
   sheetBody: string;
-  previewCaption: string;
   shareNative: string;
   copy: string;
   copied: string;
@@ -419,7 +418,6 @@ export const messages = defineMessages<{
     sheetTitle: "Fordere jemanden heraus",
     sheetBody:
       "Wer den Link öffnet, spielt genau deine Fragen. Nichts wird verraten.",
-    previewCaption: "So sieht es im Chat aus",
     shareNative: "Teilen …",
     copy: "Text und Link kopieren",
     copied: "Kopiert!",
@@ -711,7 +709,6 @@ export const messages = defineMessages<{
     sheetTitle: "Challenge someone",
     sheetBody:
       "Whoever opens the link plays exactly your questions. Nothing is spoiled.",
-    previewCaption: "This is how it looks in the chat",
     shareNative: "Share …",
     copy: "Copy text and link",
     copied: "Copied!",
