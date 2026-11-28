@@ -321,10 +321,13 @@ export function RunResult({
     <section className="relative flex flex-1 flex-col gap-3.5 pt-2 motion-safe:animate-enter">
       {record && (
         <>
+          {/* The glow is wider than the column; its frame clips it, so the scrolling main gains no width. */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-[-120px] left-1/2 -ml-[260px] size-[520px] rounded-full bg-[radial-gradient(circle,rgb(255_201_60/0.22),rgb(255_201_60/0)_65%)]"
-          />
+            className="pointer-events-none absolute -inset-x-4 top-0 h-[400px] overflow-hidden"
+          >
+            <div className="absolute top-[-120px] left-1/2 -ml-[260px] size-[520px] rounded-full bg-[radial-gradient(circle,rgb(255_201_60/0.22),rgb(255_201_60/0)_65%)]" />
+          </div>
           <Confetti />
         </>
       )}
