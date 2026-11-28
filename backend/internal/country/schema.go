@@ -14,25 +14,26 @@ type Names struct {
 
 // Country is one pool entry of dataset/countries.json, its fields in file order.
 type Country struct {
-	Code                string   `json:"code"`
-	Name                Names    `json:"name"`
-	Capital             Names    `json:"capital"`
-	Region              string   `json:"region"`
-	Subregion           string   `json:"subregion"`         // mledoze's subregion within Region, such as Western Europe
-	OtherRegions        []string `json:"otherRegions"`      // regions the country is also counted in, never a wrong option for it
-	Languages           []string `json:"languages"`         // official at national level, or the de facto national language
-	OfficialUseOnly     bool     `json:"officialUseOnly"`   // Languages are only in official use beside an official language the catalogue cannot name, so no language NOT asks about it
-	RegionalLanguages   []string `json:"regionalLanguages"` // regional, minority, creole or indigenous languages established here and not official
-	BlockedLanguages    []string `json:"blockedLanguages"`  // languages with a lesser status or a community here, never asked about it nor a wrong option for it
-	Currencies          []string `json:"currencies"`
-	CallingCode         string   `json:"callingCode"`         // ITU country code such as +49; empty for a country excluded from calling-code questions
-	BlockedCallingCodes []string `json:"blockedCallingCodes"` // codes an excluded country uses in practice; never a referent, and the country is never an option for them
-	Borders             []string `json:"borders"`             // pool countries sharing a land border both states agree on; sorted, symmetric
-	BlockedBorders      []string `json:"blockedBorders"`      // pool countries whose land border with this one a player could argue either way; sorted, symmetric
-	Fame                int      `json:"fame"`
-	FlagKey             string   `json:"flagKey"`
-	Lookalikes          []string `json:"lookalikes"`
-	Facts               []Fact   `json:"facts"` // shipped did-you-know facts, sorted by id
+	Code                string      `json:"code"`
+	Name                Names       `json:"name"`
+	Capital             Names       `json:"capital"`
+	Region              string      `json:"region"`
+	Subregion           string      `json:"subregion"`         // mledoze's subregion within Region, such as Western Europe
+	OtherRegions        []string    `json:"otherRegions"`      // regions the country is also counted in, never a wrong option for it
+	Languages           []string    `json:"languages"`         // official at national level, or the de facto national language
+	OfficialUseOnly     bool        `json:"officialUseOnly"`   // Languages are only in official use beside an official language the catalogue cannot name, so no language NOT asks about it
+	RegionalLanguages   []string    `json:"regionalLanguages"` // regional, minority, creole or indigenous languages established here and not official
+	BlockedLanguages    []string    `json:"blockedLanguages"`  // languages with a lesser status or a community here, never asked about it nor a wrong option for it
+	Currencies          []string    `json:"currencies"`
+	CallingCode         string      `json:"callingCode"`         // ITU country code such as +49; empty for a country excluded from calling-code questions
+	BlockedCallingCodes []string    `json:"blockedCallingCodes"` // codes an excluded country uses in practice; never a referent, and the country is never an option for them
+	Borders             []string    `json:"borders"`             // pool countries sharing a land border both states agree on; sorted, symmetric
+	BlockedBorders      []string    `json:"blockedBorders"`      // pool countries whose land border with this one a player could argue either way; sorted, symmetric
+	Fame                int         `json:"fame"`
+	FlagKey             string      `json:"flagKey"`
+	Lookalikes          []string    `json:"lookalikes"`
+	Facts               []Fact      `json:"facts"`      // shipped did-you-know facts, sorted by id
+	PhraseSets          []PhraseSet `json:"phraseSets"` // shipped phrase sets, at most one per official language, sorted by id
 }
 
 // Fact is a shipped did-you-know sentence about a country.

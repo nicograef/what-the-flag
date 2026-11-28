@@ -59,7 +59,7 @@ func pipeline(src sources) (stages, error) {
 	if err != nil {
 		return stages{}, err
 	}
-	shipFacts(ds, res)
+	ship(ds, res)
 	all, err := render(ds, src)
 	if err != nil {
 		return stages{}, err
@@ -118,7 +118,8 @@ func run(rootDir string, o options, stdout, stderr io.Writer) int {
 		if err := write(root, st.derived, []string{content.GeneratedDir}); err != nil {
 			return fail(err.Error())
 		}
-		return fail(append(st.res.Problems, "Only "+content.GeneratedDir+" was written; fix the judgements in "+content.CuratedFactsPath+".")...)
+		return fail(append(st.res.Problems, "Only "+content.GeneratedDir+" was written; fix the judgements in "+
+			content.CuratedFactsPath+" and "+content.CuratedPhraseSetsPath+".")...)
 	}
 	if err := write(root, st.all, ownedDirs); err != nil {
 		return fail(err.Error())
@@ -132,6 +133,21 @@ func run(rootDir string, o options, stdout, stderr io.Writer) int {
 	}
 	if len(bare) > 0 {
 		warnings = append(warnings, fmt.Sprintf("%d pool countries ship no fact: %s", len(bare), strings.Join(bare, " ")))
+	}
+	phrased := map[string]bool{}
+	for _, c := range st.ds.Countries {
+		for _, s := range c.PhraseSets {
+			phrased[s.Language] = true
+		}
+	}
+	var unphrased []string
+	for _, lang := range phraseLanguages(st.ds) {
+		if !phrased[lang] {
+			unphrased = append(unphrased, lang)
+		}
+	}
+	if len(unphrased) > 0 {
+		warnings = append(warnings, fmt.Sprintf("%d official languages ship no phrase set: %s", len(unphrased), strings.Join(unphrased, " ")))
 	}
 	for _, w := range warnings {
 		_, _ = fmt.Fprintln(stderr, "warn: "+w)

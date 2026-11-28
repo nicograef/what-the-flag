@@ -1,0 +1,3874 @@
+{
+  "items": [
+    {
+      "id": "phrases.af",
+      "language": "af",
+      "lang": "af",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "hallo"
+        },
+        {
+          "key": "thanks",
+          "word": "dankie"
+        },
+        {
+          "key": "bye",
+          "word": "totsiens"
+        },
+        {
+          "key": "yes",
+          "word": "ja"
+        },
+        {
+          "key": "no",
+          "word": "nee"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "b91685779a22"
+    },
+    {
+      "id": "phrases.am",
+      "language": "am",
+      "lang": "am",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "ሰላም",
+          "transliteration": "sälam"
+        },
+        {
+          "key": "thanks",
+          "word": "ኣመሰገናልሎ",
+          "transliteration": "ʾamäsägnaləlo"
+        },
+        {
+          "key": "bye",
+          "word": "ደኅና ሁን",
+          "transliteration": "däḫna hun"
+        },
+        {
+          "key": "yes",
+          "word": "አዎን",
+          "transliteration": "ʾäwon"
+        },
+        {
+          "key": "no",
+          "word": "የለም",
+          "transliteration": "yäläm"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "cb6eb81690ac"
+    },
+    {
+      "id": "phrases.ar",
+      "language": "ar",
+      "lang": "ar",
+      "dir": "rtl",
+      "words": [
+        {
+          "key": "hello",
+          "word": "السَّلَامُ عَلَيْكُمْ",
+          "transliteration": "as-salāmu ʕalaykum"
+        },
+        {
+          "key": "thanks",
+          "word": "شُكْرًا",
+          "transliteration": "šukran"
+        },
+        {
+          "key": "bye",
+          "word": "مَعَ السَّلَامَة",
+          "transliteration": "maʕa s-salāma"
+        },
+        {
+          "key": "yes",
+          "word": "نَعَم",
+          "transliteration": "naʕam"
+        },
+        {
+          "key": "no",
+          "word": "لَا",
+          "transliteration": "lā"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "bc5baae2b4fb"
+    },
+    {
+      "id": "phrases.ay",
+      "language": "ay",
+      "lang": "ay",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "yes",
+          "word": "jisa"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "20cd0c1c8a08"
+    },
+    {
+      "id": "phrases.az",
+      "language": "az",
+      "lang": "az",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "salam"
+        },
+        {
+          "key": "thanks",
+          "word": "təşəkkür"
+        },
+        {
+          "key": "bye",
+          "word": "xudahafiz"
+        },
+        {
+          "key": "yes",
+          "word": "bəli"
+        },
+        {
+          "key": "no",
+          "word": "yox"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "b64c9138b6bd"
+    },
+    {
+      "id": "phrases.be",
+      "language": "be",
+      "lang": "be",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "віта́ю",
+          "transliteration": "vitáju"
+        },
+        {
+          "key": "thanks",
+          "word": "дзя́куй",
+          "transliteration": "dzjákuj"
+        },
+        {
+          "key": "bye",
+          "word": "да пабачэ́ння",
+          "transliteration": "da pabačénnja"
+        },
+        {
+          "key": "yes",
+          "word": "так",
+          "transliteration": "tak"
+        },
+        {
+          "key": "no",
+          "word": "не",
+          "transliteration": "nje"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "f2d70f428120"
+    },
+    {
+      "id": "phrases.bg",
+      "language": "bg",
+      "lang": "bg",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "здра́сти",
+          "transliteration": "zdrásti"
+        },
+        {
+          "key": "thanks",
+          "word": "благодаря́",
+          "transliteration": "blagodarjá"
+        },
+        {
+          "key": "bye",
+          "word": "дови́ждане",
+          "transliteration": "dovíždane"
+        },
+        {
+          "key": "yes",
+          "word": "да",
+          "transliteration": "da"
+        },
+        {
+          "key": "no",
+          "word": "не",
+          "transliteration": "ne"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "0b88a06ffab7"
+    },
+    {
+      "id": "phrases.bm",
+      "language": "bm",
+      "lang": "bm",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "i ni ce"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "dd7e8257bc3c"
+    },
+    {
+      "id": "phrases.bn",
+      "language": "bn",
+      "lang": "bn",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "আসসালামু আলাইকুম",
+          "transliteration": "assalamu alaikum"
+        },
+        {
+          "key": "thanks",
+          "word": "ধন্যবাদ",
+          "transliteration": "dhonnobad"
+        },
+        {
+          "key": "bye",
+          "word": "বিদায়",
+          "transliteration": "bidaẏ"
+        },
+        {
+          "key": "yes",
+          "word": "হ্যাঁ",
+          "transliteration": "hễ"
+        },
+        {
+          "key": "no",
+          "word": "না",
+          "transliteration": "na"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "e5fef181d35a"
+    },
+    {
+      "id": "phrases.bs",
+      "language": "bs",
+      "lang": "bs",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "zdrȁvo"
+        },
+        {
+          "key": "thanks",
+          "word": "hvála"
+        },
+        {
+          "key": "bye",
+          "word": "do viđenja"
+        },
+        {
+          "key": "yes",
+          "word": "da"
+        },
+        {
+          "key": "no",
+          "word": "ne"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "a715f30285b3"
+    },
+    {
+      "id": "phrases.ca",
+      "language": "ca",
+      "lang": "ca",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "hola"
+        },
+        {
+          "key": "thanks",
+          "word": "gràcies"
+        },
+        {
+          "key": "bye",
+          "word": "adeu"
+        },
+        {
+          "key": "yes",
+          "word": "sí"
+        },
+        {
+          "key": "no",
+          "word": "no"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "8ec4cdecff23"
+    },
+    {
+      "id": "phrases.ckb",
+      "language": "ckb",
+      "lang": "ckb",
+      "dir": "rtl",
+      "words": [
+        {
+          "key": "thanks",
+          "word": "سوپاس",
+          "transliteration": "supas"
+        },
+        {
+          "key": "bye",
+          "word": "خوا حافیز",
+          "transliteration": "xwa ḧafîz"
+        },
+        {
+          "key": "yes",
+          "word": "ئەرێ",
+          "transliteration": "erê"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "780fafd50576"
+    },
+    {
+      "id": "phrases.cs",
+      "language": "cs",
+      "lang": "cs",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "ahoj"
+        },
+        {
+          "key": "thanks",
+          "word": "děkuji"
+        },
+        {
+          "key": "bye",
+          "word": "na shledanou"
+        },
+        {
+          "key": "yes",
+          "word": "ano"
+        },
+        {
+          "key": "no",
+          "word": "ne"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "3e1557db351d"
+    },
+    {
+      "id": "phrases.da",
+      "language": "da",
+      "lang": "da",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "hej"
+        },
+        {
+          "key": "thanks",
+          "word": "tak"
+        },
+        {
+          "key": "bye",
+          "word": "farvel"
+        },
+        {
+          "key": "yes",
+          "word": "ja"
+        },
+        {
+          "key": "no",
+          "word": "nej"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "c0082431fee0"
+    },
+    {
+      "id": "phrases.dv",
+      "language": "dv",
+      "lang": "dv",
+      "dir": "rtl",
+      "words": [
+        {
+          "key": "hello",
+          "word": "އައްސަލާމު ޢަލައިކުމް",
+          "transliteration": "assalāmu ʿalaikum̊"
+        },
+        {
+          "key": "thanks",
+          "word": "ޝުކުރިއްޔާ",
+          "transliteration": "šukuriyyā"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "d521e2f6a1c1"
+    },
+    {
+      "id": "phrases.dz",
+      "language": "dz",
+      "lang": "dz",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "thanks",
+          "word": "བཀའ་དྲིན་ཆེ",
+          "transliteration": "bka' drin che"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "aab7750131c1"
+    },
+    {
+      "id": "phrases.el",
+      "language": "el",
+      "lang": "el",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "γεια",
+          "transliteration": "geia"
+        },
+        {
+          "key": "thanks",
+          "word": "ευχαριστώ",
+          "transliteration": "efcharistó"
+        },
+        {
+          "key": "bye",
+          "word": "αντίο",
+          "transliteration": "antío"
+        },
+        {
+          "key": "yes",
+          "word": "ναι",
+          "transliteration": "nai"
+        },
+        {
+          "key": "no",
+          "word": "όχι",
+          "transliteration": "óchi"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "a562ad22b5f3"
+    },
+    {
+      "id": "phrases.es",
+      "language": "es",
+      "lang": "es",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "hola"
+        },
+        {
+          "key": "thanks",
+          "word": "gracias"
+        },
+        {
+          "key": "bye",
+          "word": "adiós"
+        },
+        {
+          "key": "yes",
+          "word": "sí"
+        },
+        {
+          "key": "no",
+          "word": "no"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "6ef71b06ed9b"
+    },
+    {
+      "id": "phrases.et",
+      "language": "et",
+      "lang": "et",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "tere"
+        },
+        {
+          "key": "thanks",
+          "word": "aitäh"
+        },
+        {
+          "key": "bye",
+          "word": "head aega"
+        },
+        {
+          "key": "yes",
+          "word": "jah"
+        },
+        {
+          "key": "no",
+          "word": "ei"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "ab87b82f78c0"
+    },
+    {
+      "id": "phrases.fa",
+      "language": "fa",
+      "lang": "fa",
+      "dir": "rtl",
+      "words": [
+        {
+          "key": "hello",
+          "word": "سَلَام",
+          "transliteration": "salām"
+        },
+        {
+          "key": "thanks",
+          "word": "مَمْنونَم",
+          "transliteration": "mamnunam"
+        },
+        {
+          "key": "bye",
+          "word": "خُداحافِظ",
+          "transliteration": "xodâhâfez"
+        },
+        {
+          "key": "yes",
+          "word": "آری",
+          "transliteration": "ārē"
+        },
+        {
+          "key": "no",
+          "word": "نی",
+          "transliteration": "nē"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "44d22e7aa56f"
+    },
+    {
+      "id": "phrases.ff",
+      "language": "ff",
+      "lang": "ff",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "mihofnima"
+        },
+        {
+          "key": "thanks",
+          "word": "a jaraama"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "2faa0b2bc992"
+    },
+    {
+      "id": "phrases.fi",
+      "language": "fi",
+      "lang": "fi",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "terve"
+        },
+        {
+          "key": "thanks",
+          "word": "kiitos"
+        },
+        {
+          "key": "bye",
+          "word": "näkemiin"
+        },
+        {
+          "key": "yes",
+          "word": "kyllä"
+        },
+        {
+          "key": "no",
+          "word": "ei"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "704847ad0523"
+    },
+    {
+      "id": "phrases.fil",
+      "language": "fil",
+      "lang": "fil",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "kamusta"
+        },
+        {
+          "key": "thanks",
+          "word": "salamat"
+        },
+        {
+          "key": "bye",
+          "word": "paalam"
+        },
+        {
+          "key": "yes",
+          "word": "oo"
+        },
+        {
+          "key": "no",
+          "word": "hindi"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "40c9612dbacc"
+    },
+    {
+      "id": "phrases.fj",
+      "language": "fj",
+      "lang": "fj",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "bula"
+        },
+        {
+          "key": "thanks",
+          "word": "vinaka"
+        },
+        {
+          "key": "bye",
+          "word": "moce"
+        },
+        {
+          "key": "yes",
+          "word": "io"
+        },
+        {
+          "key": "no",
+          "word": "sega"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "45018bbebf0c"
+    },
+    {
+      "id": "phrases.fr",
+      "language": "fr",
+      "lang": "fr",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "bonjour"
+        },
+        {
+          "key": "thanks",
+          "word": "merci"
+        },
+        {
+          "key": "bye",
+          "word": "bon vent"
+        },
+        {
+          "key": "yes",
+          "word": "oui"
+        },
+        {
+          "key": "no",
+          "word": "non"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "a99eae3bda74"
+    },
+    {
+      "id": "phrases.ga",
+      "language": "ga",
+      "lang": "ga",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "Dia dhuit"
+        },
+        {
+          "key": "thanks",
+          "word": "go raibh maith agat"
+        },
+        {
+          "key": "bye",
+          "word": "slán agat"
+        },
+        {
+          "key": "no",
+          "word": "ní hea"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "2188198ffbab"
+    },
+    {
+      "id": "phrases.gil",
+      "language": "gil",
+      "lang": "gil",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "mauri"
+        },
+        {
+          "key": "thanks",
+          "word": "ko rabwa"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "8d566ab175e0"
+    },
+    {
+      "id": "phrases.ha",
+      "language": "ha",
+      "lang": "ha",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "sannu"
+        },
+        {
+          "key": "thanks",
+          "word": "na gode"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "f3df5d636b3b"
+    },
+    {
+      "id": "phrases.he",
+      "language": "he",
+      "lang": "he",
+      "dir": "rtl",
+      "words": [
+        {
+          "key": "hello",
+          "word": "שָׁלוֹם",
+          "transliteration": "shalóm"
+        },
+        {
+          "key": "bye",
+          "word": "לְהִתְרָאוֹת",
+          "transliteration": "l'hitra'ót"
+        },
+        {
+          "key": "yes",
+          "word": "כֵּן",
+          "transliteration": "ken"
+        },
+        {
+          "key": "no",
+          "word": "לֹא",
+          "transliteration": "lo"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "898fb5d98560"
+    },
+    {
+      "id": "phrases.hi",
+      "language": "hi",
+      "lang": "hi",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "नमस्ते",
+          "transliteration": "namaste"
+        },
+        {
+          "key": "thanks",
+          "word": "धन्यवाद",
+          "transliteration": "dhanyavād"
+        },
+        {
+          "key": "bye",
+          "word": "नमस्ते",
+          "transliteration": "namaste"
+        },
+        {
+          "key": "yes",
+          "word": "हाँ",
+          "transliteration": "hā̃"
+        },
+        {
+          "key": "no",
+          "word": "नहीं",
+          "transliteration": "nahī̃"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "9a614bac3aab"
+    },
+    {
+      "id": "phrases.hr",
+      "language": "hr",
+      "lang": "hr",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "zdrȁvo"
+        },
+        {
+          "key": "thanks",
+          "word": "hvála"
+        },
+        {
+          "key": "bye",
+          "word": "do viđenja"
+        },
+        {
+          "key": "yes",
+          "word": "da"
+        },
+        {
+          "key": "no",
+          "word": "ne"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "a715f30285b3"
+    },
+    {
+      "id": "phrases.ht",
+      "language": "ht",
+      "lang": "ht",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "bonjou"
+        },
+        {
+          "key": "thanks",
+          "word": "mèsi"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "c9b956d4c2ba"
+    },
+    {
+      "id": "phrases.hu",
+      "language": "hu",
+      "lang": "hu",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "szia"
+        },
+        {
+          "key": "thanks",
+          "word": "köszönöm"
+        },
+        {
+          "key": "bye",
+          "word": "viszlát"
+        },
+        {
+          "key": "yes",
+          "word": "igen"
+        },
+        {
+          "key": "no",
+          "word": "nem"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "df036afc248e"
+    },
+    {
+      "id": "phrases.hy",
+      "language": "hy",
+      "lang": "hy",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "բարև",
+          "transliteration": "barew"
+        },
+        {
+          "key": "thanks",
+          "word": "շնորհակալություն",
+          "transliteration": "šnorhakalutʻyun"
+        },
+        {
+          "key": "bye",
+          "word": "ցտեսություն",
+          "transliteration": "cʻtesutʻyun"
+        },
+        {
+          "key": "yes",
+          "word": "այո",
+          "transliteration": "ayo"
+        },
+        {
+          "key": "no",
+          "word": "ոչ",
+          "transliteration": "očʻ"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "1e1d90a043b7"
+    },
+    {
+      "id": "phrases.id",
+      "language": "id",
+      "lang": "id",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "hai"
+        },
+        {
+          "key": "thanks",
+          "word": "terima kasih"
+        },
+        {
+          "key": "bye",
+          "word": "selamat tinggal"
+        },
+        {
+          "key": "yes",
+          "word": "ya"
+        },
+        {
+          "key": "no",
+          "word": "tidak"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "39f25988f5a7"
+    },
+    {
+      "id": "phrases.is",
+      "language": "is",
+      "lang": "is",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "halló"
+        },
+        {
+          "key": "thanks",
+          "word": "takk"
+        },
+        {
+          "key": "bye",
+          "word": "bless"
+        },
+        {
+          "key": "yes",
+          "word": "já"
+        },
+        {
+          "key": "no",
+          "word": "nei"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "e8a5660e6b47"
+    },
+    {
+      "id": "phrases.it",
+      "language": "it",
+      "lang": "it",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "ciao"
+        },
+        {
+          "key": "thanks",
+          "word": "grazie"
+        },
+        {
+          "key": "bye",
+          "word": "arrivederci"
+        },
+        {
+          "key": "yes",
+          "word": "sì"
+        },
+        {
+          "key": "no",
+          "word": "no"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "b36294a5fb0c"
+    },
+    {
+      "id": "phrases.ja",
+      "language": "ja",
+      "lang": "ja",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "おはよう",
+          "transliteration": "ohayō"
+        },
+        {
+          "key": "thanks",
+          "word": "ありがとうございます",
+          "transliteration": "arigatō gozaimasu"
+        },
+        {
+          "key": "bye",
+          "word": "さようなら",
+          "transliteration": "sayōnara"
+        },
+        {
+          "key": "yes",
+          "word": "はい",
+          "transliteration": "hai"
+        },
+        {
+          "key": "no",
+          "word": "いいえ",
+          "transliteration": "iie"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "c424904ecba5"
+    },
+    {
+      "id": "phrases.ka",
+      "language": "ka",
+      "lang": "ka",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "გამარჯობა",
+          "transliteration": "gamarǯoba"
+        },
+        {
+          "key": "thanks",
+          "word": "მადლობა",
+          "transliteration": "madloba"
+        },
+        {
+          "key": "bye",
+          "word": "ნახვამდის",
+          "transliteration": "naxvamdis"
+        },
+        {
+          "key": "yes",
+          "word": "დიახ",
+          "transliteration": "diax"
+        },
+        {
+          "key": "no",
+          "word": "არ",
+          "transliteration": "ar"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "b2716d6f6b59"
+    },
+    {
+      "id": "phrases.kk",
+      "language": "kk",
+      "lang": "kk",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "сәлем",
+          "transliteration": "sälem"
+        },
+        {
+          "key": "thanks",
+          "word": "сізге рахмет",
+          "transliteration": "sizge raxmet"
+        },
+        {
+          "key": "bye",
+          "word": "қош болыңыз",
+          "transliteration": "qoš bolıŋız"
+        },
+        {
+          "key": "yes",
+          "word": "иә",
+          "transliteration": "iyä"
+        },
+        {
+          "key": "no",
+          "word": "жоқ",
+          "transliteration": "joq"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "b8f89e87cb8f"
+    },
+    {
+      "id": "phrases.km",
+      "language": "km",
+      "lang": "km",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "ជម្រាបសួរ",
+          "transliteration": "cumriəp suə"
+        },
+        {
+          "key": "thanks",
+          "word": "អរគុណ",
+          "transliteration": "ʼɑɑ kun"
+        },
+        {
+          "key": "bye",
+          "word": "លាហើយ",
+          "transliteration": "liə haəy"
+        },
+        {
+          "key": "yes",
+          "word": "ច៎ា",
+          "transliteration": "jaa"
+        },
+        {
+          "key": "no",
+          "word": "ទេ",
+          "transliteration": "tei"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "73bd8cda374f"
+    },
+    {
+      "id": "phrases.ko",
+      "language": "ko",
+      "lang": "ko",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "안녕하십니까",
+          "transliteration": "annyeonghasimnikka"
+        },
+        {
+          "key": "thanks",
+          "word": "고맙습니다",
+          "transliteration": "gomapseumnida"
+        },
+        {
+          "key": "bye",
+          "word": "안녕히 가십시오",
+          "transliteration": "annyeonghi gasipsio"
+        },
+        {
+          "key": "yes",
+          "word": "네",
+          "transliteration": "ne"
+        },
+        {
+          "key": "no",
+          "word": "아니요",
+          "transliteration": "aniyo"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "00044e7a79bf"
+    },
+    {
+      "id": "phrases.ky",
+      "language": "ky",
+      "lang": "ky",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "саламатсыздарбы",
+          "transliteration": "salamatsızdarbı"
+        },
+        {
+          "key": "thanks",
+          "word": "рахмат",
+          "transliteration": "rahmat"
+        },
+        {
+          "key": "bye",
+          "word": "кош бол",
+          "transliteration": "koş bol"
+        },
+        {
+          "key": "yes",
+          "word": "ооба",
+          "transliteration": "ooba"
+        },
+        {
+          "key": "no",
+          "word": "жок",
+          "transliteration": "jok"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "0c17a7b3e3a4"
+    },
+    {
+      "id": "phrases.la",
+      "language": "la",
+      "lang": "la",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "salvē"
+        },
+        {
+          "key": "thanks",
+          "word": "gratiās"
+        },
+        {
+          "key": "bye",
+          "word": "valē"
+        },
+        {
+          "key": "yes",
+          "word": "etiam"
+        },
+        {
+          "key": "no",
+          "word": "minime"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "471496d4854c"
+    },
+    {
+      "id": "phrases.lb",
+      "language": "lb",
+      "lang": "lb",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "hallo"
+        },
+        {
+          "key": "thanks",
+          "word": "merci"
+        },
+        {
+          "key": "bye",
+          "word": "äddi"
+        },
+        {
+          "key": "yes",
+          "word": "jo"
+        },
+        {
+          "key": "no",
+          "word": "nee"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "4fe8fb337d26"
+    },
+    {
+      "id": "phrases.lo",
+      "language": "lo",
+      "lang": "lo",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "ສະບາຍດີ",
+          "transliteration": "sa bāi dī"
+        },
+        {
+          "key": "thanks",
+          "word": "ຂອບໃຈ",
+          "transliteration": "khǭp chai"
+        },
+        {
+          "key": "bye",
+          "word": "ລາກ່ອນເດ",
+          "transliteration": "lā kǭn dē"
+        },
+        {
+          "key": "yes",
+          "word": "ແມ່ນ",
+          "transliteration": "mǣn"
+        },
+        {
+          "key": "no",
+          "word": "ບໍ່",
+          "transliteration": "bǭ"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "b97c1d9d7b3a"
+    },
+    {
+      "id": "phrases.lt",
+      "language": "lt",
+      "lang": "lt",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "labas"
+        },
+        {
+          "key": "thanks",
+          "word": "ačiū"
+        },
+        {
+          "key": "bye",
+          "word": "viso gero"
+        },
+        {
+          "key": "yes",
+          "word": "taip"
+        },
+        {
+          "key": "no",
+          "word": "ne"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "5f28d8eb7abe"
+    },
+    {
+      "id": "phrases.lv",
+      "language": "lv",
+      "lang": "lv",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "sveiki"
+        },
+        {
+          "key": "thanks",
+          "word": "paldies"
+        },
+        {
+          "key": "bye",
+          "word": "atā"
+        },
+        {
+          "key": "yes",
+          "word": "jā"
+        },
+        {
+          "key": "no",
+          "word": "nē"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "774a01fb966f"
+    },
+    {
+      "id": "phrases.mfe",
+      "language": "mfe",
+      "lang": "mfe",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "thanks",
+          "word": "mersi"
+        },
+        {
+          "key": "yes",
+          "word": "wi"
+        },
+        {
+          "key": "no",
+          "word": "non"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "85a7137dd9e4"
+    },
+    {
+      "id": "phrases.mg",
+      "language": "mg",
+      "lang": "mg",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "manao ahoana?"
+        },
+        {
+          "key": "thanks",
+          "word": "misaotra"
+        },
+        {
+          "key": "yes",
+          "word": "eny"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "38ed8b9c2022"
+    },
+    {
+      "id": "phrases.mh",
+      "language": "mh",
+      "lang": "mh",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "io̧kwe"
+        },
+        {
+          "key": "thanks",
+          "word": "kom̧m̧ool"
+        },
+        {
+          "key": "yes",
+          "word": "aaet"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "817fa3c82c16"
+    },
+    {
+      "id": "phrases.mi",
+      "language": "mi",
+      "lang": "mi",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "kia ora"
+        },
+        {
+          "key": "thanks",
+          "word": "kia ora"
+        },
+        {
+          "key": "bye",
+          "word": "hei konā"
+        },
+        {
+          "key": "yes",
+          "word": "āe"
+        },
+        {
+          "key": "no",
+          "word": "kāo"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "09bdd8ee3397"
+    },
+    {
+      "id": "phrases.mk",
+      "language": "mk",
+      "lang": "mk",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "здраво",
+          "transliteration": "zdravo"
+        },
+        {
+          "key": "thanks",
+          "word": "благодарам",
+          "transliteration": "blagodaram"
+        },
+        {
+          "key": "bye",
+          "word": "збогум",
+          "transliteration": "zbogum"
+        },
+        {
+          "key": "yes",
+          "word": "да",
+          "transliteration": "da"
+        },
+        {
+          "key": "no",
+          "word": "не",
+          "transliteration": "ne"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "51695147dd56"
+    },
+    {
+      "id": "phrases.mn",
+      "language": "mn",
+      "lang": "mn",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "сайн уу?",
+          "transliteration": "sain uu?"
+        },
+        {
+          "key": "thanks",
+          "word": "баярлалаа",
+          "transliteration": "bajarlalaa"
+        },
+        {
+          "key": "bye",
+          "word": "баяртай",
+          "transliteration": "bajartai"
+        },
+        {
+          "key": "yes",
+          "word": "тийм",
+          "transliteration": "tiim"
+        },
+        {
+          "key": "no",
+          "word": "үгүй",
+          "transliteration": "ügüi"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "a4471f664397"
+    },
+    {
+      "id": "phrases.ms",
+      "language": "ms",
+      "lang": "ms",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "helo"
+        },
+        {
+          "key": "thanks",
+          "word": "terima kasih"
+        },
+        {
+          "key": "bye",
+          "word": "selamat tinggal"
+        },
+        {
+          "key": "yes",
+          "word": "ya"
+        },
+        {
+          "key": "no",
+          "word": "tidak"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "767af7c0d5bf"
+    },
+    {
+      "id": "phrases.mt",
+      "language": "mt",
+      "lang": "mt",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "bonġu"
+        },
+        {
+          "key": "thanks",
+          "word": "grazzi"
+        },
+        {
+          "key": "bye",
+          "word": "ċaw"
+        },
+        {
+          "key": "yes",
+          "word": "iva"
+        },
+        {
+          "key": "no",
+          "word": "le"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "857f9506b5ae"
+    },
+    {
+      "id": "phrases.my",
+      "language": "my",
+      "lang": "my",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "မင်္ဂလာပါ",
+          "transliteration": "mangga.lapa"
+        },
+        {
+          "key": "thanks",
+          "word": "ကျေးဇူးတင်ပါတယ်",
+          "transliteration": "kye:ju:tangpatai"
+        },
+        {
+          "key": "bye",
+          "word": "ဒါပါပဲ",
+          "transliteration": "dapapai:"
+        },
+        {
+          "key": "yes",
+          "word": "ဟုတ်ကဲ့",
+          "transliteration": "hutkai."
+        },
+        {
+          "key": "no",
+          "word": "မဟုတ်ပါဘူး",
+          "transliteration": "ma.hutpabhu:"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "add07d721338"
+    },
+    {
+      "id": "phrases.nb",
+      "language": "nb",
+      "lang": "nb",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "hallo"
+        },
+        {
+          "key": "thanks",
+          "word": "takk"
+        },
+        {
+          "key": "bye",
+          "word": "adjø"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "d091c8a7d64b"
+    },
+    {
+      "id": "phrases.ne",
+      "language": "ne",
+      "lang": "ne",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "नमस्ते",
+          "transliteration": "namaste"
+        },
+        {
+          "key": "thanks",
+          "word": "धन्यवाद",
+          "transliteration": "dhanyavād"
+        },
+        {
+          "key": "bye",
+          "word": "नमस्ते",
+          "transliteration": "namaste"
+        },
+        {
+          "key": "yes",
+          "word": "सही",
+          "transliteration": "sahī"
+        },
+        {
+          "key": "no",
+          "word": "नाई",
+          "transliteration": "nāī"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "58279ec4a240"
+    },
+    {
+      "id": "phrases.nl",
+      "language": "nl",
+      "lang": "nl",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "hallo"
+        },
+        {
+          "key": "thanks",
+          "word": "dank je"
+        },
+        {
+          "key": "bye",
+          "word": "tot ziens"
+        },
+        {
+          "key": "yes",
+          "word": "ja"
+        },
+        {
+          "key": "no",
+          "word": "nee"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "c1ef2d7e3c15"
+    },
+    {
+      "id": "phrases.nn",
+      "language": "nn",
+      "lang": "nn",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "thanks",
+          "word": "takk"
+        },
+        {
+          "key": "no",
+          "word": "nei"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "495e78eeee91"
+    },
+    {
+      "id": "phrases.ny",
+      "language": "ny",
+      "lang": "ny",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "moni"
+        },
+        {
+          "key": "thanks",
+          "word": "zikomo"
+        },
+        {
+          "key": "yes",
+          "word": "inde"
+        },
+        {
+          "key": "no",
+          "word": "iyayi"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "20ecf99005e3"
+    },
+    {
+      "id": "phrases.pau",
+      "language": "pau",
+      "lang": "pau",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "alii"
+        },
+        {
+          "key": "thanks",
+          "word": "sulang"
+        },
+        {
+          "key": "bye",
+          "word": "mechikung"
+        },
+        {
+          "key": "yes",
+          "word": "chochoi"
+        },
+        {
+          "key": "no",
+          "word": "ng diak"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "7a5d7b595348"
+    },
+    {
+      "id": "phrases.pl",
+      "language": "pl",
+      "lang": "pl",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "cześć"
+        },
+        {
+          "key": "thanks",
+          "word": "dziękuję"
+        },
+        {
+          "key": "bye",
+          "word": "żegnaj"
+        },
+        {
+          "key": "yes",
+          "word": "tak"
+        },
+        {
+          "key": "no",
+          "word": "nie"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "72c60bb8b619"
+    },
+    {
+      "id": "phrases.ps",
+      "language": "ps",
+      "lang": "ps",
+      "dir": "rtl",
+      "words": [
+        {
+          "key": "hello",
+          "word": "سلام",
+          "transliteration": "salām"
+        },
+        {
+          "key": "thanks",
+          "word": "تشکر",
+          "transliteration": "tašakór"
+        },
+        {
+          "key": "yes",
+          "word": "هو",
+          "transliteration": "ho"
+        },
+        {
+          "key": "no",
+          "word": "نه",
+          "transliteration": "na"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "2ce14f97d7f0"
+    },
+    {
+      "id": "phrases.pt",
+      "language": "pt",
+      "lang": "pt",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "oi"
+        },
+        {
+          "key": "thanks",
+          "word": "obrigado"
+        },
+        {
+          "key": "bye",
+          "word": "adeus"
+        },
+        {
+          "key": "yes",
+          "word": "sim"
+        },
+        {
+          "key": "no",
+          "word": "não"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "0860bc400601"
+    },
+    {
+      "id": "phrases.qu",
+      "language": "qu",
+      "lang": "qu",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "thanks",
+          "word": "agradiseyki"
+        },
+        {
+          "key": "yes",
+          "word": "arí"
+        },
+        {
+          "key": "no",
+          "word": "mánan"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "7483950fee89"
+    },
+    {
+      "id": "phrases.rm",
+      "language": "rm",
+      "lang": "rm",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "thanks",
+          "word": "engraziel fetg"
+        },
+        {
+          "key": "bye",
+          "word": "a revair"
+        },
+        {
+          "key": "yes",
+          "word": "gea"
+        },
+        {
+          "key": "no",
+          "word": "na"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "67bf7b5f2d96"
+    },
+    {
+      "id": "phrases.ro",
+      "language": "ro",
+      "lang": "ro",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "salut"
+        },
+        {
+          "key": "thanks",
+          "word": "mulțumesc"
+        },
+        {
+          "key": "bye",
+          "word": "la revedere"
+        },
+        {
+          "key": "yes",
+          "word": "da"
+        },
+        {
+          "key": "no",
+          "word": "nu"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "b1df3676b5fa"
+    },
+    {
+      "id": "phrases.ru",
+      "language": "ru",
+      "lang": "ru",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "приве́т",
+          "transliteration": "privét"
+        },
+        {
+          "key": "thanks",
+          "word": "спаси́бо",
+          "transliteration": "spasíbo"
+        },
+        {
+          "key": "bye",
+          "word": "проща́й",
+          "transliteration": "proščáj"
+        },
+        {
+          "key": "yes",
+          "word": "да",
+          "transliteration": "da"
+        },
+        {
+          "key": "no",
+          "word": "нет",
+          "transliteration": "net"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "1c08d5dc2ee3"
+    },
+    {
+      "id": "phrases.rw",
+      "language": "rw",
+      "lang": "rw",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "muraho"
+        },
+        {
+          "key": "thanks",
+          "word": "urakoze"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "b931c7927ade"
+    },
+    {
+      "id": "phrases.se",
+      "language": "se",
+      "lang": "se",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "dearvva"
+        },
+        {
+          "key": "thanks",
+          "word": "giitu"
+        },
+        {
+          "key": "bye",
+          "word": "mana dearvan"
+        },
+        {
+          "key": "yes",
+          "word": "juo"
+        },
+        {
+          "key": "no",
+          "word": "a-a"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "9bca8a8b027f"
+    },
+    {
+      "id": "phrases.si",
+      "language": "si",
+      "lang": "si",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "හලෝ",
+          "transliteration": "halō"
+        },
+        {
+          "key": "thanks",
+          "word": "ඉස්තුති",
+          "transliteration": "istuti"
+        },
+        {
+          "key": "bye",
+          "word": "ආයුබෝවන්",
+          "transliteration": "āyubōwan"
+        },
+        {
+          "key": "yes",
+          "word": "ඔවු",
+          "transliteration": "owu"
+        },
+        {
+          "key": "no",
+          "word": "නැ",
+          "transliteration": "næ"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "b2a8f551d617"
+    },
+    {
+      "id": "phrases.sk",
+      "language": "sk",
+      "lang": "sk",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "ahoj"
+        },
+        {
+          "key": "thanks",
+          "word": "ďakujem"
+        },
+        {
+          "key": "bye",
+          "word": "zbohom"
+        },
+        {
+          "key": "yes",
+          "word": "áno"
+        },
+        {
+          "key": "no",
+          "word": "nie"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "a8f8ea32ac23"
+    },
+    {
+      "id": "phrases.sl",
+      "language": "sl",
+      "lang": "sl",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "žívjo"
+        },
+        {
+          "key": "thanks",
+          "word": "hvála"
+        },
+        {
+          "key": "bye",
+          "word": "adíjo"
+        },
+        {
+          "key": "yes",
+          "word": "dà"
+        },
+        {
+          "key": "no",
+          "word": "nè"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "a458a7fc9266"
+    },
+    {
+      "id": "phrases.sm",
+      "language": "sm",
+      "lang": "sm",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "talofa"
+        },
+        {
+          "key": "thanks",
+          "word": "fa'afetai"
+        },
+        {
+          "key": "bye",
+          "word": "tōfā"
+        },
+        {
+          "key": "yes",
+          "word": "ioe"
+        },
+        {
+          "key": "no",
+          "word": "leai"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "c056985ff8f2"
+    },
+    {
+      "id": "phrases.sn",
+      "language": "sn",
+      "lang": "sn",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "mhoro"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "0f1244e4f03f"
+    },
+    {
+      "id": "phrases.so",
+      "language": "so",
+      "lang": "so",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "ma nabad baa"
+        },
+        {
+          "key": "thanks",
+          "word": "mahadsanid"
+        },
+        {
+          "key": "yes",
+          "word": "haa"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "c5feb2184c41"
+    },
+    {
+      "id": "phrases.sq",
+      "language": "sq",
+      "lang": "sq",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "përshëndetje"
+        },
+        {
+          "key": "thanks",
+          "word": "faleminderit"
+        },
+        {
+          "key": "bye",
+          "word": "mirë u pafshim"
+        },
+        {
+          "key": "yes",
+          "word": "po"
+        },
+        {
+          "key": "no",
+          "word": "jo"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "a368a995afc9"
+    },
+    {
+      "id": "phrases.sr",
+      "language": "sr",
+      "lang": "sr",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "здра̏во"
+        },
+        {
+          "key": "thanks",
+          "word": "хва́ла"
+        },
+        {
+          "key": "bye",
+          "word": "до виђења"
+        },
+        {
+          "key": "yes",
+          "word": "да"
+        },
+        {
+          "key": "no",
+          "word": "не"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "3eba117f666c"
+    },
+    {
+      "id": "phrases.st",
+      "language": "st",
+      "lang": "st",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "lumela"
+        },
+        {
+          "key": "thanks",
+          "word": "kea leboha"
+        },
+        {
+          "key": "bye",
+          "word": "sala hantle"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "74896ab08a03"
+    },
+    {
+      "id": "phrases.sv",
+      "language": "sv",
+      "lang": "sv",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "hallå"
+        },
+        {
+          "key": "thanks",
+          "word": "tack"
+        },
+        {
+          "key": "bye",
+          "word": "adjö"
+        },
+        {
+          "key": "yes",
+          "word": "ja"
+        },
+        {
+          "key": "no",
+          "word": "nej"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "51d8e621fe22"
+    },
+    {
+      "id": "phrases.sw",
+      "language": "sw",
+      "lang": "sw",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "jambo"
+        },
+        {
+          "key": "thanks",
+          "word": "asante"
+        },
+        {
+          "key": "bye",
+          "word": "kwaheri"
+        },
+        {
+          "key": "yes",
+          "word": "ndiyo"
+        },
+        {
+          "key": "no",
+          "word": "hapana"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "b6e4da4b2ded"
+    },
+    {
+      "id": "phrases.ta",
+      "language": "ta",
+      "lang": "ta",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "வணக்கம்",
+          "transliteration": "vaṇakkam"
+        },
+        {
+          "key": "thanks",
+          "word": "நன்றி",
+          "transliteration": "naṉṟi"
+        },
+        {
+          "key": "bye",
+          "word": "போய்வருகிறேன்",
+          "transliteration": "pōyvarukiṟēṉ"
+        },
+        {
+          "key": "yes",
+          "word": "ஆம்",
+          "transliteration": "ām"
+        },
+        {
+          "key": "no",
+          "word": "இல்லை",
+          "transliteration": "illai"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "db273c26482b"
+    },
+    {
+      "id": "phrases.tet",
+      "language": "tet",
+      "lang": "tet",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "elo"
+        },
+        {
+          "key": "bye",
+          "word": "adeus"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "7218cef71923"
+    },
+    {
+      "id": "phrases.tg",
+      "language": "tg",
+      "lang": "tg",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "салом",
+          "transliteration": "salom"
+        },
+        {
+          "key": "thanks",
+          "word": "ташаккур",
+          "transliteration": "tašakkur"
+        },
+        {
+          "key": "bye",
+          "word": "худо ҳофиз",
+          "transliteration": "xudo hofiz"
+        },
+        {
+          "key": "yes",
+          "word": "ҳа",
+          "transliteration": "ha"
+        },
+        {
+          "key": "no",
+          "word": "на",
+          "transliteration": "na"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "26fc5d5cdf44"
+    },
+    {
+      "id": "phrases.th",
+      "language": "th",
+      "lang": "th",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "สวัสดี",
+          "transliteration": "sà-wàt-dii"
+        },
+        {
+          "key": "thanks",
+          "word": "ขอบคุณ",
+          "transliteration": "kɔ̀ɔp-kun"
+        },
+        {
+          "key": "bye",
+          "word": "สวัสดี",
+          "transliteration": "sà-wàt-dii"
+        },
+        {
+          "key": "yes",
+          "word": "ใช่",
+          "transliteration": "châi"
+        },
+        {
+          "key": "no",
+          "word": "ไฮ้",
+          "transliteration": "hái"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "0d5b2e016f98"
+    },
+    {
+      "id": "phrases.ti",
+      "language": "ti",
+      "lang": "ti",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "ሰላም",
+          "transliteration": "sälam"
+        },
+        {
+          "key": "thanks",
+          "word": "የቐንየለይ",
+          "transliteration": "yäx̣änyäläy"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "78fbe7a384e2"
+    },
+    {
+      "id": "phrases.tk",
+      "language": "tk",
+      "lang": "tk",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "salam"
+        },
+        {
+          "key": "thanks",
+          "word": "sag boluň"
+        },
+        {
+          "key": "bye",
+          "word": "hoşlaşma"
+        },
+        {
+          "key": "yes",
+          "word": "hawa"
+        },
+        {
+          "key": "no",
+          "word": "ýok"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "fe12b8e4976c"
+    },
+    {
+      "id": "phrases.tn",
+      "language": "tn",
+      "lang": "tn",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "dumela"
+        },
+        {
+          "key": "thanks",
+          "word": "ke a leboga"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "50c6c6d8187d"
+    },
+    {
+      "id": "phrases.to",
+      "language": "to",
+      "lang": "to",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "mālō e lelei"
+        },
+        {
+          "key": "thanks",
+          "word": "mālō"
+        },
+        {
+          "key": "bye",
+          "word": "nofo"
+        },
+        {
+          "key": "yes",
+          "word": "io"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "2febe92cb971"
+    },
+    {
+      "id": "phrases.tpi",
+      "language": "tpi",
+      "lang": "tpi",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "thanks",
+          "word": "tenkyu"
+        },
+        {
+          "key": "bye",
+          "word": "lukim yu bihain"
+        },
+        {
+          "key": "yes",
+          "word": "ya"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "096a02ad4a6c"
+    },
+    {
+      "id": "phrases.tr",
+      "language": "tr",
+      "lang": "tr",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "merhaba"
+        },
+        {
+          "key": "thanks",
+          "word": "sağ olun"
+        },
+        {
+          "key": "bye",
+          "word": "güle güle"
+        },
+        {
+          "key": "yes",
+          "word": "evet"
+        },
+        {
+          "key": "no",
+          "word": "yok"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "5c090f6840d6"
+    },
+    {
+      "id": "phrases.uk",
+      "language": "uk",
+      "lang": "uk",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "приві́т",
+          "transliteration": "pryvít"
+        },
+        {
+          "key": "thanks",
+          "word": "дя́кую",
+          "transliteration": "djákuju"
+        },
+        {
+          "key": "bye",
+          "word": "до поба́чення",
+          "transliteration": "do pobáčennja"
+        },
+        {
+          "key": "yes",
+          "word": "так",
+          "transliteration": "tak"
+        },
+        {
+          "key": "no",
+          "word": "ні",
+          "transliteration": "ni"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "cc8ef7901d38"
+    },
+    {
+      "id": "phrases.ur",
+      "language": "ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "words": [
+        {
+          "key": "hello",
+          "word": "سَلام عَلَیکُم",
+          "transliteration": "salām 'alaikum"
+        },
+        {
+          "key": "thanks",
+          "word": "شُکْرِیَہ",
+          "transliteration": "śukriya"
+        },
+        {
+          "key": "bye",
+          "word": "خُدا حافِظ",
+          "transliteration": "xudā hāfiz"
+        },
+        {
+          "key": "yes",
+          "word": "ہاں",
+          "transliteration": "hā̃"
+        },
+        {
+          "key": "no",
+          "word": "نہیں",
+          "transliteration": "nahī̃"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "53a71daf767a"
+    },
+    {
+      "id": "phrases.uz",
+      "language": "uz",
+      "lang": "uz",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "salom"
+        },
+        {
+          "key": "thanks",
+          "word": "rahmat"
+        },
+        {
+          "key": "bye",
+          "word": "xayr"
+        },
+        {
+          "key": "yes",
+          "word": "ha"
+        },
+        {
+          "key": "no",
+          "word": "yoʻq"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "45782c2a2f0f"
+    },
+    {
+      "id": "phrases.vi",
+      "language": "vi",
+      "lang": "vi",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "xin chào"
+        },
+        {
+          "key": "thanks",
+          "word": "cám ơn"
+        },
+        {
+          "key": "bye",
+          "word": "tạm biệt"
+        },
+        {
+          "key": "yes",
+          "word": "vâng"
+        },
+        {
+          "key": "no",
+          "word": "không"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "38b78c30ab2b"
+    },
+    {
+      "id": "phrases.xh",
+      "language": "xh",
+      "lang": "xh",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "molo"
+        },
+        {
+          "key": "thanks",
+          "word": "enkosi"
+        },
+        {
+          "key": "bye",
+          "word": "hamba kahle"
+        },
+        {
+          "key": "yes",
+          "word": "ewe"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "45c74b949e9b"
+    },
+    {
+      "id": "phrases.zh",
+      "language": "zh",
+      "lang": "zh",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "你好",
+          "transliteration": "nǐ hǎo"
+        },
+        {
+          "key": "thanks",
+          "word": "謝謝"
+        },
+        {
+          "key": "bye",
+          "word": "再見"
+        },
+        {
+          "key": "yes",
+          "word": "是",
+          "transliteration": "shì"
+        },
+        {
+          "key": "no",
+          "word": "不",
+          "transliteration": "bù"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "964b9058f072"
+    },
+    {
+      "id": "phrases.zu",
+      "language": "zu",
+      "lang": "zu",
+      "dir": "ltr",
+      "words": [
+        {
+          "key": "hello",
+          "word": "sawubona"
+        },
+        {
+          "key": "thanks",
+          "word": "ngiyabonga"
+        },
+        {
+          "key": "bye",
+          "word": "hamba kahle"
+        },
+        {
+          "key": "yes",
+          "word": "yebo"
+        },
+        {
+          "key": "no",
+          "word": "cha"
+        }
+      ],
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "basis": {
+        "goodbye": "95608437",
+        "hello": "95835907",
+        "no": "95376935",
+        "thank-you": "95726075",
+        "yes": "95824417"
+      },
+      "hash": "35cb6222d4e9"
+    }
+  ]
+}
