@@ -46,7 +46,7 @@ func TestJudgeFailureWritesOnlyDerived(t *testing.T) {
 				t.Fatal(err)
 			}
 			derived := filepath.Join(root, "data", "generated", "facts.derived.json")
-			fresh, err := os.ReadFile(derived)
+			fresh, err := fs.ReadFile(os.DirFS(root), "data/generated/facts.derived.json")
 			if err != nil {
 				t.Fatal(err)
 			}
