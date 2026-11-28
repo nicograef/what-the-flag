@@ -38,6 +38,7 @@ linters:
           files:
             - "**/internal/quiz/*.go"
             - "**/internal/country/*.go"
+            - "**/internal/content/*.go"
           deny:
             - pkg: net/http
               desc: a domain core is pure; HTTP belongs in its httpapi adapter
