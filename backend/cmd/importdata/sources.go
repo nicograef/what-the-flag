@@ -13,6 +13,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/nicograef/what-the-flag/internal/content"
 	"github.com/nicograef/what-the-flag/internal/country"
 )
 
@@ -59,6 +60,8 @@ type sources struct {
 	overrides   overrides
 	dataLicense []byte
 	flagLicense []byte
+	// content holds the generated and curated content files as committed.
+	content content.Files
 }
 
 // regionalLanguage is one entry of regional-languages.json: a regional, minority, creole or indigenous language.
@@ -269,6 +272,9 @@ func readSources(root *os.Root) (sources, error) {
 		return sources{}, err
 	}
 	if src.flagLicense, err = root.ReadFile(flagLicensePath); err != nil {
+		return sources{}, err
+	}
+	if src.content, err = content.Load(root.FS()); err != nil {
 		return sources{}, err
 	}
 	return src, nil

@@ -13,6 +13,7 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/nicograef/what-the-flag/internal/content"
 	"github.com/nicograef/what-the-flag/internal/country"
 )
 
@@ -22,7 +23,7 @@ const (
 	flagsDir   = "frontend/public/flags"
 )
 
-var ownedDirs = []string{datasetDir, flagsDir}
+var ownedDirs = []string{datasetDir, flagsDir, content.GeneratedDir}
 
 // render returns every owned file's content, keyed by its repo-relative path.
 func render(ds country.Dataset, src sources) (map[string][]byte, error) {
@@ -67,9 +68,11 @@ func rewriteFlag(code string, svg []byte) ([]byte, error) {
 	return out, nil
 }
 
-// write replaces the owned directories' content with files.
-func write(root *os.Root, files map[string][]byte) error {
-	for _, dir := range ownedDirs {
+// write replaces the content of dirs, owned directories, with the files that lie in them.
+func write(root *os.Root, files map[string][]byte, dirs []string) error {
+	files = maps.Clone(files)
+	maps.DeleteFunc(files, func(name string, _ []byte) bool { return !slices.Contains(dirs, path.Dir(name)) })
+	for _, dir := range dirs {
 		if err := root.MkdirAll(dir, 0o755); err != nil {
 			return err
 		}

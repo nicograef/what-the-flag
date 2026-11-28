@@ -32,6 +32,7 @@ type Country struct {
 	Fame                int      `json:"fame"`
 	FlagKey             string   `json:"flagKey"`
 	Lookalikes          []string `json:"lookalikes"`
+	Facts               []Fact   `json:"facts"` // shipped did-you-know facts, sorted by id
 }
 
 // Fact is a shipped did-you-know sentence about a country.
