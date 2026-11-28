@@ -75,8 +75,9 @@ The lead asks for each one when its wave comes up.
 | generated-content 2 | gc2 | landed | 00ecf8a |
 | installable-app 1 | inst1 | landed | 53b238c |
 | generated-content 3 | gc3 | landed | 2622261 |
-| generated-content 4 | gc4 | waiting | |
-| installable-app 2 | inst2 | waiting | |
+| memory hooks removed | nohooks | landed | 3cdaf23; owner dropped hooks |
+| generated-content 4 | gc4 | running | branch lane/gc4b |
+| installable-app 2 | inst2 | running | |
 | installable-app 3 | inst3 | waiting | wave 6 lands |
 | generated-content 5 | gc5 | waiting | wave 6 lands |
 | generated-content 6 | gc6 | waiting | wave 7 lands |
