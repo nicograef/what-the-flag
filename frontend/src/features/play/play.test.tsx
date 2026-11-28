@@ -530,9 +530,23 @@ it("closes the share sheet on a tap on its backdrop", async () => {
   const sheet = screen.getByRole("dialog", { name: "Fordere jemanden heraus" });
 
   // jsdom lays nothing out, so the dialog's box is empty and any other point is backdrop.
+  fireEvent.pointerDown(sheet, { clientX: 20, clientY: 20 });
   fireEvent.click(sheet, { clientX: 20, clientY: 20 });
 
   expect(sheet).not.toHaveAttribute("open");
+});
+
+it("keeps the share sheet open when a selection ends on its backdrop", async () => {
+  const { user } = await startPlaying();
+  await shareAfterOne(user);
+  const sheet = screen.getByRole("dialog", { name: "Fordere jemanden heraus" });
+
+  fireEvent.pointerDown(
+    screen.getByRole("heading", { name: "Fordere jemanden heraus" }),
+  );
+  fireEvent.click(sheet, { clientX: 20, clientY: 20 });
+
+  expect(sheet).toHaveAttribute("open");
 });
 
 it("labels the level with its rank name from the server", async () => {

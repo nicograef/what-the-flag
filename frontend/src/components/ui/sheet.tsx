@@ -22,6 +22,8 @@ export function Sheet({
   children: ReactNode;
 }): ReactNode {
   const ref = useRef<HTMLDialogElement>(null);
+  /** Whether the last press began on the backdrop; a selection dragged out of the sheet ends there too. */
+  const pressedBackdrop = useRef(false);
   const titleId = useId();
   const open = opener !== null;
 
@@ -43,9 +45,13 @@ export function Sheet({
         event.preventDefault();
         onClose();
       }}
+      onPointerDown={(event) => {
+        pressedBackdrop.current = event.target === event.currentTarget;
+      }}
       onClick={(event) => {
         // A backdrop tap targets the dialog itself, at a point outside its box.
-        if (event.target !== event.currentTarget) return;
+        if (!pressedBackdrop.current || event.target !== event.currentTarget)
+          return;
         const box = event.currentTarget.getBoundingClientRect();
         const inside =
           event.clientX >= box.left &&
