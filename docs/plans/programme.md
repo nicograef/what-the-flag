@@ -77,7 +77,7 @@ The lead asks for each one when its wave comes up.
 | generated-content 1 | gc1 | landed | 9ef07ab |
 | story-share-image 1 | story1 | landed | 4eb031f |
 | generated-content 2 | gc2 | landed | 00ecf8a |
-| installable-app 1 | inst1 | running | |
+| installable-app 1 | inst1 | landed | 53b238c |
 | generated-content 3 | gc3 | running | |
 | generated-content 4 | gc4 | waiting | wave 5 lands |
 | installable-app 2 | inst2 | waiting | wave 6 lands |

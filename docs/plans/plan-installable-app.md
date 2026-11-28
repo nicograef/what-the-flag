@@ -159,12 +159,12 @@ Demo: `make fe` with `make be`; play once, return home in desktop Chrome; "Als A
 
 ### Acceptance criteria
 
-- [ ] `cd frontend && pnpm exec vitest run src/features/install/manifest.test.ts --reporter=verbose | grep -c '✓.*> manifest ' | grep -qx 2`
-- [ ] `cd frontend && pnpm exec vitest run src/features/play/home-page.test.tsx -t 'install' --reporter=verbose | grep -c '✓.*install' | grep -qx 7`
-- [ ] `grep -q 'href="/manifest.webmanifest"' frontend/index.html && grep -q 'href="/apple-touch-icon.png"' frontend/index.html && grep -q 'content="black-translucent"' frontend/index.html && grep -q 'listenForInstallPrompt()' frontend/src/main.tsx && test -f frontend/icons/icon.svg && test -f frontend/icons/icon-maskable.svg && grep -q 'the app icons' reverse-proxy/Caddyfile`
-- [ ] `awk '/^## Terms of follow-up/{exit} /^\| (Installed app|Install row) \|/{n++} END{exit n!=2}' docs/UBIQUITOUS_LANGUAGE.md && ! grep -qE '^\| (Installed app|Install row) \|.*prd-installable-app' docs/UBIQUITOUS_LANGUAGE.md && grep -qE '^[0-9]+\. Install row' docs/redesign/screens.md && grep -q '^| .InstallRow. |' docs/redesign/design-system.md && grep -q 'install row' docs/prds/prd-rebuild.md && grep -q 'install row is hidden' docs/redesign/README.md`
-- [ ] `awk '/^## Home$/{f=1;next} /^## /{f=0} f && /^\| install(Row|Hide|SheetTitle|SheetBody|Step1|Step2|Step3) \|/{n++} END{exit n!=7}' docs/redesign/copy.md && ! grep -qE '^\| \[?Installable app' docs/redesign/copy.md`
-- [ ] `make fe-check && log=$(mktemp) && make e2e >"$log" 2>&1 && grep -qx 'ok pwa' "$log"`
+- [x] `cd frontend && pnpm exec vitest run src/features/install/manifest.test.ts --reporter=verbose | grep -c '✓.*> manifest ' | grep -qx 2`
+- [x] `cd frontend && pnpm exec vitest run src/features/play/home-page.test.tsx -t 'install' --reporter=verbose | grep -c '✓.*install' | grep -qx 7`
+- [x] `grep -q 'href="/manifest.webmanifest"' frontend/index.html && grep -q 'href="/apple-touch-icon.png"' frontend/index.html && grep -q 'content="black-translucent"' frontend/index.html && grep -q 'listenForInstallPrompt()' frontend/src/main.tsx && test -f frontend/icons/icon.svg && test -f frontend/icons/icon-maskable.svg && grep -q 'the app icons' reverse-proxy/Caddyfile`
+- [x] `awk '/^## Terms of follow-up/{exit} /^\| (Installed app|Install row) \|/{n++} END{exit n!=2}' docs/UBIQUITOUS_LANGUAGE.md && ! grep -qE '^\| (Installed app|Install row) \|.*prd-installable-app' docs/UBIQUITOUS_LANGUAGE.md && grep -qE '^[0-9]+\. Install row' docs/redesign/screens.md && grep -q '^| .InstallRow. |' docs/redesign/design-system.md && grep -q 'install row' docs/prds/prd-rebuild.md && grep -q 'install row is hidden' docs/redesign/README.md`
+- [x] `awk '/^## Home$/{f=1;next} /^## /{f=0} f && /^\| install(Row|Hide|SheetTitle|SheetBody|Step1|Step2|Step3) \|/{n++} END{exit n!=7}' docs/redesign/copy.md && ! grep -qE '^\| \[?Installable app' docs/redesign/copy.md`
+- [x] `make fe-check && log=$(mktemp) && make e2e >"$log" 2>&1 && grep -qx 'ok pwa' "$log"`
 
 ## Phase 2: Offline shell
 
