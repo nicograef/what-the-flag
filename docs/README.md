@@ -2,7 +2,7 @@
 
 | Page | Question it answers |
 | --- | --- |
-| [game-rules.md](game-rules.md) | How does the game play: questions, runs and the leaderboard? |
+| [game-rules.md](game-rules.md) | How does the game play: questions, runs, sharing and the leaderboard? |
 | [prds/prd-rebuild.md](prds/prd-rebuild.md) | What does the game do, how is it built, and what comes after the beta? |
 | [prds/prd-quiz-knowledge.md](prds/prd-quiz-knowledge.md) | Which facts does the quiz know, how are they built and protected, and which data comes next? |
 | [prds/prd-question-engine.md](prds/prd-question-engine.md) | How are questions and options chosen, and which question types and rules come next? |
