@@ -82,3 +82,22 @@ it("share page starts a fresh run from the share", async () => {
   const start = api.calls.find((c) => c.route === "POST /api/runs");
   expect(start?.body).toEqual({ name: "Kim", fromShare: true });
 });
+
+it("a start never waits for the share lookup", async () => {
+  const api = new FakeApi()
+    .respond(`GET /api/shares/${shareId}`, { name: "Nico", score: 27 })
+    .delayOnce(`GET /api/shares/${shareId}`, 60_000);
+  fakeRun(api, sampleQuestions);
+  const { user } = renderRoute(`/s/${shareId}`, { api });
+
+  await user.type(await screen.findByLabelText("Dein Name"), "Kim");
+  await user.click(screen.getByRole("button", { name: "Starten" }));
+
+  expect(
+    await screen.findByRole("heading", {
+      name: "Welches Land hat diese Flagge?",
+    }),
+  ).toBeInTheDocument();
+  const start = api.calls.find((c) => c.route === "POST /api/runs");
+  expect(start?.body).toEqual({ name: "Kim", fromShare: true });
+});
