@@ -87,11 +87,9 @@ One neutral rank per level. The label reads "Level {n} · {rank}".
 | toastRecord | Neuer Rekord! | New record! |
 | toastCreator | Du hast {name} überholt! | You passed {name}! |
 | toastLevel | Level {n} erreicht: {rank} | Level {n} reached: {rank} |
-| resumed (1) | Willkommen zurück. Die Uhr lief weiter: noch 1 Sekunde. | Welcome back. The clock kept running: 1 second left. |
-| resumed (n) | Willkommen zurück. Die Uhr lief weiter: noch {s} Sekunden. | Welcome back. The clock kept running: {s} seconds left. |
-| offline | Keine Verbindung. Deine Antwort ist gespeichert, wir senden sie gleich nochmal. | No connection. Your answer is kept; we'll send it again shortly. |
+| resumed | Willkommen zurück. Die Uhr lief weiter. | Welcome back. The clock kept running. |
+| offline | Keine Verbindung. Deine Antwort ist gespeichert. | No connection. Your answer is saved. |
 | offlineRetry | Jetzt senden | Send now |
-| offlineClock | Achtung: Die Uhr auf dem Server läuft weiter. | Note: the clock on the server keeps running. |
 | sending (sr) | wird gesendet | sending |
 
 ## Learning card

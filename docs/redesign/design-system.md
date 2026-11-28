@@ -95,7 +95,7 @@ Each maps to one React component.
 | `LevelPips` | "Level N · Rank" in `foreground-muted` 14 px, five 8 px bars | done `accent`; current `accent` 45 %; open: transparent with a 2 px `border-strong` outline; a miss pip is a `danger` cross | the label is the accessible part and adds sr-only "Frage N von 5"; pips `aria-hidden` |
 | `StreakPill` | 40 px pill, flame icon + score 22 px; turns `accent` after passing the gap target | default, passed, "+1" pop | the score is sr-only text ("N richtig"), not an `aria-label` on a span |
 | `GapPill` | 13 px line under the streak pill: "Rekord in N" / "Rekord eingestellt" / "Neuer Rekord", or the creator variants | `foreground-muted` → `accent` | plain text |
-| `TimerBar` | 12 px `surface` track, `accent` fill by remaining time, number right | `accent` > 5 s, `warning` ≤ 5 s, `danger` ≤ 3 s; dimmed while paused | `role=progressbar` with `aria-valuetext` in seconds, as today |
+| `TimerBar` | 12 px `surface` track, `accent` fill by remaining time, number right | `accent` > 5 s, `warning` ≤ 5 s, `danger` ≤ 3 s; dimmed while paused, but not while a lost answer retries | `role=progressbar` with `aria-valuetext` in seconds, as today |
 | `Toast` | Gold pill with star icon, scales in | level-up, record, creator passed | text goes to the persistent `role=status` region |
 | `LearningCard` | `surface`, 2 px `accent` inner ring, "Merk dir das" with bulb icon; correct vs pick (flags 112×84 with captions, or 44 px chips); one sentence; a fact row (`<dl>`) of name and flag, capital, continent, languages, currencies | — | `<section aria-labelledby>`; flags as `role=img` with country names |
 | `DidYouKnowCard` | Ships with [prd-did-you-know.md](../prds/prd-did-you-know.md): `info-surface`, globe icon, "Wusstest du?", one fact or a phrase grid, a 44 px source link | fact, phrases (wrapping grid of tiles) | `<aside>`; phrases in a `<dl>` with `lang` and `dir` on each foreign word |
@@ -103,7 +103,7 @@ Each maps to one React component.
 | `RankRow` | 50 px row: rank, name (ellipsis), score | default, own (`surface-2`, "(du)"), pinned own row with Play button | `<ol>`; own row `aria-current="true"` |
 | `Podium` | Three columns 2-1-3, heights 92/128/72 px, medal colours with their inks | — | real text, no image |
 | `Tabs` | 44 px segmented control on `surface` | selected: `surface-2` fill, 3 px `accent` underline, weight 800 | `role=tablist` / `tab` / `tabpanel`, `aria-selected`, roving tabindex with arrow keys |
-| `Banner` | Inline alert row with icon and one action | warning (resume), danger (offline) | `role=status` (resume) / `role=alert` (offline) |
+| `Banner` | Inline alert row with icon and one action; on the play screen it sits under the timer, so the header never moves | warning (resume), danger (offline) | `role=status` (resume) / `role=alert` (offline) |
 
 Focus ring: 3 px with a 2 px offset. It is `accent` on dark surfaces and `foreground` around `accent` buttons.
 

@@ -49,10 +49,9 @@ function isNetwork(err: unknown): boolean {
   return err instanceof ApiError && err.code === "network";
 }
 
-/** The question a reload landed on, with its whole seconds left at arrival. */
+/** The question a reload landed on while its clock had already run. */
 interface Resumed {
   position: number;
-  secondsLeft: number;
 }
 
 interface UseRun {
@@ -203,10 +202,7 @@ export function useRun(
     const leftMs =
       Date.parse(served.deadline) - Date.parse(first.state.serverNow);
     if (leftMs < served.limitMs) {
-      resumed = {
-        position: served.position,
-        secondsLeft: Math.max(0, Math.ceil(leftMs / 1000)),
-      };
+      resumed = { position: served.position };
     }
   }
 

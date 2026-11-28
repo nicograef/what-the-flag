@@ -196,7 +196,7 @@ it("keeps the pick and retries after a network error", async () => {
   await answer(user, "Deutschland");
 
   expect(await screen.findByRole("alert")).toHaveTextContent(
-    "Keine Verbindung. Deine Antwort ist gespeichert, wir senden sie gleich nochmal.",
+    "Keine Verbindung. Deine Antwort ist gespeichert.",
   );
   expect(
     screen.getByRole("button", { name: /^Deutschland\s*, wird gesendet$/ }),
@@ -205,9 +205,6 @@ it("keeps the pick and retries after a network error", async () => {
     "aria-disabled",
     "true",
   );
-  expect(
-    screen.getByText("Achtung: Die Uhr auf dem Server läuft weiter."),
-  ).toBeInTheDocument();
   expect(screen.queryByText("Leider falsch")).not.toBeInTheDocument();
 
   // Each press sends at once, before any back-off wait ends.
@@ -320,6 +317,21 @@ it("shows only the correct option after a too-fast pick", async () => {
   );
 });
 
+it("sends no timeout while a lost answer retries past the clock", async () => {
+  const setNow = clock();
+  const { api, ids, user } = await startPlaying();
+  api
+    .reject(`POST /api/runs/${ids.runId}/answers`)
+    .reject(`POST /api/runs/${ids.runId}/answers`);
+
+  await answer(user, "Deutschland");
+  await screen.findByRole("alert");
+  setNow(15_000);
+  await advance(200);
+
+  expect(answers(api)).not.toContainEqual({ position: 0, option: null });
+});
+
 it("answers nothing when the time runs out", async () => {
   const setNow = clock();
   const { api } = await startPlaying();
@@ -340,8 +352,7 @@ it("shows the resume banner on a reload mid-question", async () => {
 
   expect(screen.getByText("5 s")).toBeInTheDocument();
   expect(
-    screen.getByText("Willkommen zurück. Die Uhr lief weiter: noch 5 Sekunden.")
-      .parentElement,
+    screen.getByText("Willkommen zurück. Die Uhr lief weiter.").parentElement,
   ).toHaveAttribute("role", "status");
   expect(
     screen.getByRole("progressbar", { name: "Verbleibende Zeit" }),
@@ -916,4 +927,22 @@ it("shows head-to-head after a won challenge", async () => {
   } finally {
     Reflect.deleteProperty(navigator, "share");
   }
+});
+
+it("leads home from a run that does not exist", async () => {
+  const api = new FakeApi()
+    .respond("GET /api/me", unknownPlayer)
+    .fail("GET /api/runs/missing", 404, "run_not_found");
+  renderRoute("/play/missing", { api });
+
+  expect(await screen.findByRole("alert")).toHaveTextContent(
+    "Dieses Spiel gibt es nicht.",
+  );
+  expect(screen.getByRole("link", { name: "Zur Startseite" })).toHaveAttribute(
+    "href",
+    "/",
+  );
+  expect(
+    screen.queryByRole("button", { name: "Erneut versuchen" }),
+  ).not.toBeInTheDocument();
 });

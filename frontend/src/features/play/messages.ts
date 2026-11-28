@@ -81,10 +81,9 @@ export const messages = defineMessages<{
   nextSoon: string;
   toastRecord: string;
   toastCreator: (name: string) => string;
-  resumed: (s: number) => string;
+  resumed: string;
   offline: string;
   offlineRetry: string;
-  offlineClock: string;
   sending: string;
   correctAnswer: string;
   yourAnswer: string;
@@ -247,14 +246,9 @@ export const messages = defineMessages<{
     nextSoon: "Nächste Frage kommt …",
     toastRecord: "Neuer Rekord!",
     toastCreator: (name) => `Du hast ${name} überholt!`,
-    resumed: (s) =>
-      s === 1
-        ? "Willkommen zurück. Die Uhr lief weiter: noch 1 Sekunde."
-        : `Willkommen zurück. Die Uhr lief weiter: noch ${s} Sekunden.`,
-    offline:
-      "Keine Verbindung. Deine Antwort ist gespeichert, wir senden sie gleich nochmal.",
+    resumed: "Willkommen zurück. Die Uhr lief weiter.",
+    offline: "Keine Verbindung. Deine Antwort ist gespeichert.",
     offlineRetry: "Jetzt senden",
-    offlineClock: "Achtung: Die Uhr auf dem Server läuft weiter.",
     sending: "wird gesendet",
     correctAnswer: "richtige Antwort",
     yourAnswer: "deine Antwort",
@@ -543,13 +537,9 @@ export const messages = defineMessages<{
     nextSoon: "Next question …",
     toastRecord: "New record!",
     toastCreator: (name) => `You passed ${name}!`,
-    resumed: (s) =>
-      s === 1
-        ? "Welcome back. The clock kept running: 1 second left."
-        : `Welcome back. The clock kept running: ${s} seconds left.`,
-    offline: "No connection. Your answer is kept; we'll send it again shortly.",
+    resumed: "Welcome back. The clock kept running.",
+    offline: "No connection. Your answer is saved.",
     offlineRetry: "Send now",
-    offlineClock: "Note: the clock on the server keeps running.",
     sending: "sending",
     correctAnswer: "correct answer",
     yourAnswer: "your answer",

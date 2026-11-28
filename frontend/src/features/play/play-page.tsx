@@ -7,9 +7,10 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { useParams } from "react-router";
+import { Link, useParams } from "react-router";
+import { messages as appMessages } from "@/app/messages";
 import { Banner } from "@/components/ui/banner";
-import { Button } from "@/components/ui/button";
+import { Button, buttonClass } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { useCoarsePointer } from "@/components/ui/hold-button";
 import { challengeQuery } from "@/features/challenge/api";
@@ -25,7 +26,7 @@ import { StreakPill } from "@/features/play/streak-pill";
 import { TimerBar } from "@/features/play/timer-bar";
 import { Toast } from "@/features/play/toast";
 import { useRun } from "@/features/play/use-run";
-import { useApiClient } from "@/lib/api";
+import { ApiError, useApiClient } from "@/lib/api";
 import { useLocale } from "@/lib/i18n/locale";
 import { useMessages } from "@/lib/i18n/messages";
 
@@ -81,29 +82,44 @@ function RunError({
   banner: boolean;
 }): ReactNode {
   const t = useMessages(messages);
+  const app = useMessages(appMessages);
   const { locale } = useLocale();
   const alert = (
-    <p role="alert" className={banner ? "flex-1 text-sm" : "text-danger"}>
+    <p
+      role="alert"
+      className={banner ? "flex-1 text-sm" : "text-xl font-bold text-balance"}
+    >
       {playError(error, locale)}
     </p>
   );
   if (!banner) {
+    // The play route has no navbar, so the page itself leads home; a missing run has no retry.
+    const gone = error instanceof ApiError && error.code === "run_not_found";
     return (
       <EmptyState icon={<CircleAlert />}>
         {alert}
-        <Button
-          variant="secondary"
-          className="w-full"
-          disabled={retrying}
-          onClick={onRetry}
-        >
-          {t.retry}
-        </Button>
+        {gone ? (
+          <Link to="/" className={`${buttonClass()} w-full`}>
+            {app.backHome}
+          </Link>
+        ) : (
+          <>
+            <Button className="w-full" disabled={retrying} onClick={onRetry}>
+              {t.retry}
+            </Button>
+            <Link
+              to="/"
+              className="inline-flex min-h-11 items-center rounded-chip font-bold text-foreground-soft underline underline-offset-2"
+            >
+              {app.backHome}
+            </Link>
+          </>
+        )}
       </EmptyState>
     );
   }
   return (
-    <div className="mb-3 flex items-center gap-3 rounded-xl bg-danger/10 p-3">
+    <div className="flex items-center gap-3 rounded-xl bg-danger/10 p-3">
       <CircleAlert aria-hidden="true" className="shrink-0 text-danger" />
       {alert}
       <Button variant="secondary" disabled={retrying} onClick={onRetry}>
@@ -228,6 +244,7 @@ function Run({ runId }: { runId: string }): ReactNode {
   // A first run is one whose player had no ended run; a failed /api/me counts as one.
   const firstRun = !me.isPending && best === null;
 
+  const resumedHere = resumed?.position === question.position && !shown;
   const rank = (level: number): string => t.ranks[level - 1] ?? "";
   let outcome: ReactNode = null;
   let hint = "";
@@ -261,8 +278,7 @@ function Run({ runId }: { runId: string }): ReactNode {
     );
     if (slowNext) hint = t.resultSoon;
   } else {
-    if (isRetrying) hint = t.offlineClock;
-    else if (coarse && firstRun && question.position < 3) {
+    if (!isRetrying && coarse && firstRun && question.position < 3) {
       hint = holding ? t.holding : t.holdHint;
     }
   }
@@ -270,18 +286,6 @@ function Run({ runId }: { runId: string }): ReactNode {
   return (
     <section className="flex min-h-full flex-1 flex-col pb-[max(1.25rem,env(safe-area-inset-bottom))]">
       {celebrated !== null && <Confetti key={celebrated} />}
-      {failure}
-      {isRetrying && (
-        <div className="mb-3">
-          <Banner
-            tone="danger"
-            icon={<WifiOff aria-hidden="true" />}
-            action={{ label: t.offlineRetry, onClick: retryNow }}
-          >
-            {t.offline}
-          </Banner>
-        </div>
-      )}
       <h1 className="sr-only">{state.name}</h1>
       <div className="flex min-h-12 items-center justify-between gap-3 pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]">
         <div className="flex flex-col gap-1">
@@ -312,14 +316,28 @@ function Run({ runId }: { runId: string }): ReactNode {
         limitMs={question.limitMs}
         serverNow={state.serverNow}
         receivedAt={receivedAt}
-        paused={busy}
+        // The server's clock runs on while a lost answer retries; an expiry then finds the answer latched.
+        paused={busy && !isRetrying}
         onExpire={expire}
       />
-      {resumed?.position === question.position && !shown && (
-        <div className="mt-3.5">
-          <Banner tone="warning" icon={<Timer aria-hidden="true" />}>
-            {t.resumed(resumed.secondsLeft)}
-          </Banner>
+      {/* Notices sit under the timer, so the header never moves. */}
+      {(failure || isRetrying || resumedHere) && (
+        <div className="mt-3.5 flex flex-col gap-2">
+          {failure}
+          {isRetrying && (
+            <Banner
+              tone="danger"
+              icon={<WifiOff aria-hidden="true" />}
+              action={{ label: t.offlineRetry, onClick: retryNow }}
+            >
+              {t.offline}
+            </Banner>
+          )}
+          {resumedHere && (
+            <Banner tone="warning" icon={<Timer aria-hidden="true" />}>
+              {t.resumed}
+            </Banner>
+          )}
         </div>
       )}
       <QuestionCard

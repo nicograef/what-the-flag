@@ -225,7 +225,7 @@ Clean: [screens/F-Resume.png](screens/F-Resume.png) · Prototype: [prototypes/F-
 
 A reload shows the same open question, and its clock keeps running (server rule). The screen says so.
 
-1. Banner when the first data fetched after mount has `deadline − serverNow < limitMs`, with the seconds left. Hidden on normal question loads.
+1. Banner under the timer when the first data fetched after mount has `deadline − serverNow < limitMs`. The timer beside it shows the seconds. Hidden on normal question loads.
 2. The timer starts where the server says it is. An expired open question loads as the timeout result instead.
 
 ## 15 · Connection lost while answering
@@ -236,9 +236,9 @@ Clean: [screens/F-Offline.png](screens/F-Offline.png) · Prototype: [prototypes/
 
 The answer request failed with a network error. The pick is kept and retried; the UI never counts it as wrong before the server answers.
 
-1. Alert banner with an immediate retry button; automatic retries run until the deadline plus the 2 s grace.
+1. Alert banner under the timer with an immediate retry button; automatic retries run until the deadline plus the 2 s grace.
 2. The held pick stays marked (gold outline, spinner) and all options are `aria-disabled`.
-3. Honest about the clock: the server keeps counting; the 2 s grace covers short drops only.
+3. Honest about the clock: the timer keeps running undimmed, as the server keeps counting; the 2 s grace covers short drops only.
 
 ## 16 · All 197 countries done
 
