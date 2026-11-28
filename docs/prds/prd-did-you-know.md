@@ -224,7 +224,7 @@ The draft tool's prompt contract quotes these rules, and the curator applies the
 | --- | --- |
 | `docs/UBIQUITOUS_LANGUAGE.md` | Did-you-know card, Did-you-know fact and Phrase set move from the follow-up table into the main table |
 | `docs/game-rules.md` | The result paragraph adds the did-you-know card after the learning card |
-| `docs/prds/prd-redesign.md` | Result rows 2–10 list the card after the learning card; Out of Scope drops it |
+| `docs/prds/prd-redesign.md` | Result rows 2–7 list the card after the learning card; Out of Scope drops it |
 | `docs/redesign/screens.md` | Screens 06, 06b and 07 describe the card instead of "absent until that PRD ships" |
 | `docs/redesign/design-system.md` | The `info-surface-2` token; the `DidYouKnowCard` row's `<dl>` tiles and transliteration |
 | `docs/redesign/copy.md` | The "Did you know" rows move from Follow-ups into the result section |

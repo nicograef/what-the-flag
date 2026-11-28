@@ -17,7 +17,7 @@ Taps go wrong:
 
 Players have nothing to chase while they play. The score is a pill, and the difficulty steps are invisible.
 The end of a run is flat: a number, stat tiles and a small "new best" pill. A miss teaches little.
-Sharing sends a plain sentence. A friend who beats the challenger has no next step.
+Sharing sends a plain sentence.
 
 ## Solution
 
@@ -34,8 +34,7 @@ Passing the personal best during a run is celebrated on the spot.
 The result screen leads with what matters at that moment: the gap after a near miss, the celebration after a record.
 It then shows one learning card about the missed question.
 
-Sharing opens a sheet that shows exactly what friends will receive. That is the score, the level, a spoiler-free run strip and the link.
-A challenged player who wins sees a head-to-head result and can tell the challenger with one press.
+Sharing opens a sheet that shows exactly what friends will receive: the name, the score, a dare and the link.
 
 ## User Stories
 
@@ -60,19 +59,10 @@ Player:
 - As a player, I want the result buttons to ignore my late taps, so that I don't restart or share by accident.
 - As a player, I want Play again to lead after a near miss and Share after a record, so that the obvious next step is the big one.
 - As a player, I want to see what my friends will receive before I share, so that sharing feels safe.
-- As a player, I want my share message to show my run without spoiling questions, so that friends can't cheat.
+- As a player, I want my share message to show my score without spoiling questions, so that friends can't cheat.
 - As a player who reloads mid-run, I want to be told that the clock kept running, so that a short timer doesn't feel like a bug.
 - As a player whose connection drops while answering, I want my answer kept and retried, so that a hiccup doesn't count as a miss.
 - As a player who answers all 197 countries, I want a celebration worth a screenshot, so that the rarest result feels like it.
-
-Challenged visitor:
-
-- As a challenged visitor, I want to see who challenged me, their score and the number to beat, so that I know my target.
-- As a challenged visitor, I want to see the quiz's leaderboard with a place for me, so that I see who else played.
-- As a challenged visitor arriving while the challenger still plays, I want to wait on a page that explains it, so that I can start once it opens.
-- As a challenged player, I want the play header to count to the challenger's score, so that I chase the promised target.
-- As a challenged visitor who won, I want a head-to-head result and a one-press way to tell the challenger, so that the rivalry continues.
-- As a challenged visitor, I want to know why a challenge run has no world rank, so that I'm not confused by a missing rank.
 
 Everyone:
 
@@ -94,10 +84,9 @@ Everyone:
 
 | Data | Source |
 | --- | --- |
-| Last name, personal best, world rank and score, latest quiz | `GET /api/me` → `{ lastName, best, worldRank, worldBest, lastQuizId }`; all null without a known player |
+| Last name, personal best, world rank and score | `GET /api/me` → `{ lastName, best, worldRank, worldBest }`; all null without a known player |
 | New record and the best before the run | finished-run `best: { score, isNew, previous }` |
 | Own leaderboard row | the `own` flag the server sets from the player key |
-| Own quiz | challenge response `creator.own`: true when the creator run belongs to the requesting player |
 | Level, 1 to 10 | `level` on every question, on the result, and on a correct answer's outcome as the next question's level |
 | Learning card | finished-run `fact`, as Learning card below |
 
@@ -130,7 +119,7 @@ The run hook holds the answer flow below the UI:
   - It loads the latin and latin-ext subsets, so names such as Chișinău and Złoty render in one font.
   - The edge's CSP allows only same-origin fonts (D12), so Google Fonts are never linked.
 - Icons stay Lucide. Flags stay the flag-icons SVGs.
-- A small shared component set: `Button`, `HoldButton`, `Sheet`, `Tabs`, `Banner`. Game components belong to their features.
+- A small shared component set: `Button`, `HoldButton`, `Sheet`, `Banner`. Game components belong to their features.
 - `Sheet` is a native `<dialog>` opened with `showModal()`. Radix Dialog injects a `<style>`, which the CSP's `style-src 'self'` blocks.
 
 ### Layout and navigation
@@ -140,12 +129,12 @@ The run hook holds the answer flow below the UI:
 
   | Route | Header |
   | --- | --- |
-  | `/`, `/q/:quizId`, not found | 56 px: wordmark (links home) left; leaderboard icon and language switch right |
+  | `/`, not found | 56 px: wordmark (links home) left; leaderboard icon and language switch right |
   | `/leaderboard` | The same, without the leaderboard icon |
   | `/play/:runId` | None; the play header (level, streak, gap) respects the top safe-area inset |
 
 - The data credit line closes every route except `/play/:runId`, as the data licence requires. It is a 13 px caption link to NOTICE with a 44 px target.
-- Routes are unchanged: `/`, `/play/:runId`, `/q/:quizId`, `/leaderboard`, not found.
+- Routes: `/`, `/play/:runId`, `/leaderboard`, not found.
 - Where a screen in `docs/redesign/screens/` differs from this PRD, this PRD wins.
 
 ### Hold to answer
@@ -169,8 +158,8 @@ The mechanics:
   The expiry sends no answer while a hold runs.
 - The long-press context menu, image callouts and text selection are suppressed on options.
 - Where the device supports it, a 12 ms vibration confirms the commit.
-- The first-visit start and the challenge accept use the same `HoldButton`. On the returning home, Play is a plain button.
-- `HoldButton` labels name the hold where the primary pointer is coarse. Elsewhere they read "Starten" and "Annehmen".
+- The first-visit start uses `HoldButton`. On the returning home, Play is a plain button.
+- `HoldButton` labels name the hold where the primary pointer is coarse. Elsewhere they read "Starten".
 - On touch, the hold hint shows during the first three questions of a first run.
   A first run is one whose player had no ended run: `best` was null when the play screen loaded.
 - The device matrix checks `HoldButton` before release; its findings change the hold, not the screens.
@@ -189,44 +178,39 @@ The mechanics:
 - The level label reads "Level {n} · {rank name}". Each of the ten levels has a neutral rank name ([copy.md](../redesign/copy.md#rank-names)).
 - Five pips show the position inside the current block of five: done, current, open. At level 10 they keep counting blocks of five.
 - The streak pill shows the score and pops "+1" on a correct answer.
-- The gap pill counts to a target. Its count is always the questions to beat it: target + 1 − score.
+- The gap pill counts to the own record. Its count is always the questions to beat it: record + 1 − score.
 
   | Run | Target | Before the tie | At the tie | Above |
   | --- | --- | --- | --- | --- |
   | Own run, `best` set | `best` from `/api/me`, read at the start | "Rekord in N" | "Rekord eingestellt" | "Neuer Rekord" |
   | Own run, first run | none | no pill | no pill | no pill |
-  | Challenge run | the creator's score | "{name} in N" | "{name} eingeholt" | "{name} geschlagen" |
 
 - Toasts appear for two events only:
-  - the score passes the gap pill's target;
+  - the score passes the record;
   - the question's level is above the previous question's level. Level 10 is the last level toast.
 
 ### Result screens
 
 The result shows the first row whose condition holds.
 `gap` is `best.previous + 1 − score`. "Near" means `gap ≤ 3` or `gap ≤ 0.15 × best.previous`.
-A challenge run is a run on a quiz whose creator is another player, so `creator.own` is false.
 
 | # | Condition | Head | Subline | Sections, in order | Primary | Secondary |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | End reason `completed` | `headCompleted` | `scoreLine` | 197 gold squares | `shareCompleted` | `playAgain` |
-| 2 | Challenge, score above the creator's | `wonTitle` | `quizRankLine` | head-to-head, learning card, `challengeNote` | `tellCreator` | `ownGameWorld` |
-| 3 | Challenge, score equals the creator's | `tiedTitle` | `quizRankLine` | head-to-head, learning card, `challengeNote` | `tellCreator` | `ownGameWorld` |
-| 4 | Challenge, score below the creator's | `headBehind` | `quizRankLine` | learning card, `challengeNote` | `ownGameWorld` | `shareRun` |
-| 5 | `best.isNew` and `best.previous` null | `headFirst` | `scoreLine` | learning card | `shareRecord` | `playAgain` |
-| 6 | `best.isNew` | `headRecord` | `recordLine` | learning card | `shareRecord` | `playAgain` |
-| 7 | Score equals `best.previous` | `headTied` | `scoreLine` | gap bar, learning card | `playAgain` | `shareRun` |
-| 8 | Near | `headNearMiss` | `scoreLine` | gap bar, learning card | `playAgain` | `shareRun` |
-| 9 | End reason `timeout` | `headTimeout` | `scoreLine` | learning card | `playAgain` | `shareRun` |
-| 10 | Otherwise | `headOver` | `scoreLine` | learning card | `playAgain` | `shareRun` |
+| 2 | `best.isNew` and `best.previous` null | `headFirst` | `scoreLine` | learning card | `shareRecord` | `playAgain` |
+| 3 | `best.isNew` | `headRecord` | `recordLine` | learning card | `shareRecord` | `playAgain` |
+| 4 | Score equals `best.previous` | `headTied` | `scoreLine` | gap bar, learning card | `playAgain` | `shareRun` |
+| 5 | Near | `headNearMiss` | `scoreLine` | gap bar, learning card | `playAgain` | `shareRun` |
+| 6 | End reason `timeout` | `headTimeout` | `scoreLine` | learning card | `playAgain` | `shareRun` |
+| 7 | Otherwise | `headOver` | `scoreLine` | learning card | `playAgain` | `shareRun` |
 
-- Rows 2 to 4 add `recordBadge` under the subline when `best.isNew`, or `recordBadgeFirst` on a first run. Neither names a world rank.
-- A world rank shows only when `result.globalRank` is set, which means a creator run.
-- `scoreLine` names "Platz {rank} weltweit" when `best.isNew`. Otherwise it names "dein bester Platz", the rank the server reports.
-- Rows 7 and 8 need `best.previous`. A first run (`best.previous` null) shows no "vorher" line and had no gap pill.
+- The rows cover every run, a run started from a share link included.
+- `scoreLine` and `recordLine` always append the world rank, as every finished run has one.
+- The world rank names "Platz {rank} weltweit" when `best.isNew`. Otherwise it names "dein bester Platz", the rank the server reports.
+- Rows 4 and 5 need `best.previous`. A first run (`best.previous` null) shows no "vorher" line and had no gap pill.
 - A score of 0 shows no share action.
 - The two actions sit in a sticky bottom bar with the safe-area inset. The sections scroll above it.
-- The creator's name and score come from the quiz endpoint.
+- The result renders on the run state alone.
 
 ### Learning card
 
@@ -246,36 +230,15 @@ A challenge run is a run on a quiz whose creator is another player, so `creator.
   - The system share sheet where the browser has one.
   - Else copying text and link to the clipboard, confirmed by "Kopiert!".
 - The preview shows the static `og.png`, the image friends receive.
-- The share text holds the score, the level, the run strip, the challenge line and the quiz link. It never names a question, option or country.
-- The run strip in the share text:
-  - one square per answer: 🟩 correct, 🟥 wrong, ⏱️ timeout;
-  - blocks of five separated by a space, two blocks per line;
-  - a run of more than 10 answers shows "🟩 ×{k}" on line one;
-  - line two then holds the last two blocks.
-- After a won challenge, the text names the creator's quiz and the new score.
-- The link stays `/q/<quizId>`.
-
-### Challenge page
-
-States, from the challenge endpoint:
-
-| State | When | Shows |
-| --- | --- | --- |
-| Waiting | the creator run is open | the waiting page; it polls every 5 s; the name can be entered; the accept button is `aria-disabled` |
-| Playable | the creator run has ended | creator name and score, "Schaffst du {score + 1}?", the quiz leaderboard with an empty "Du" slot, name and hold to accept |
-| Creator hidden | the creator run is hidden | as playable, without the head |
-| Own quiz | `creator.own` | "Dein Quiz" head with the own score, the leaderboard, and Play as a plain button |
-
-- When the waiting page unlocks, a `role=status` region says "Das Quiz ist jetzt offen".
-- A known `lastName` replaces the field with "als {name} · Name ändern", as on home.
+- The share text holds the player's name, the score, a dare and the share link `/s/<shareId>`. It never names a question, option or country.
+- One text serves every share action.
 
 ### Leaderboard
 
-- Tabs: world, and "Letztes Quiz" for `lastQuizId` when it is set.
+- One board, the global top 100, without tabs.
 - Podium for ranks 1–3, then 50 px rows.
 - The own row is highlighted in place inside the top 100.
-- On the world tab, an own row outside the top 100 is pinned to the bottom from `/api/me`: `worldRank`, "Du" and `worldBest`, with a Play button.
-- The quiz tab only highlights in place. Its board stops at 100.
+- An own row outside the top 100 is pinned to the bottom from `/api/me`: `worldRank`, "Du" and `worldBest`, with a Play button.
 
 ### Edge cases
 
@@ -297,7 +260,7 @@ States, from the challenge endpoint:
 - Outcomes go to one persistent `role=status` region, apart from the hint.
 - The streak is sr-only text. The timer keeps `aria-valuetext`, as today. The level label includes "Frage {k} von 5" for screen readers.
 - A new question moves focus to its heading, as today. A result moves focus to its head.
-- The sheet returns focus to its trigger on close. Tabs use roving tabindex with arrow keys and a tabpanel.
+- The sheet returns focus to its trigger on close.
 - Forced-colors mode keeps options, pips, strip squares and the hold fill visible ([design-system.md](../redesign/design-system.md#forced-colors)).
 - Reduced motion removes the pop, shake, toast, sheet and confetti animations. The hold fill stays because it is feedback.
 - Foreign words carry their `lang` once the catalogue names a word's language. It names none today, so labels inherit the page language.
@@ -305,7 +268,6 @@ States, from the challenge endpoint:
 ### Copy and i18n
 
 - All strings are in [copy.md](../redesign/copy.md) in German and English and go into the features' `messages.ts`.
-- German genitives of names follow the apostrophe rule for names ending in s, ß, x or z.
 - Dates use `Intl.DateTimeFormat` with the UI locale.
 
 ## Testing Decisions
@@ -323,17 +285,16 @@ Frontend feature tests with `FakeApi` and `renderRoute()`:
 - During arming, options ignore activation and stay reachable by Tab.
 - Result buttons ignore activation for 1000 ms and keep their labels.
 - The level label and pips follow the server's `level` and the position. No level toast fires after level 10.
-- The gap pill and the record toast follow `/api/me` `best`. A challenge run's pill counts to the creator.
-- Each row of the result table shows its head and its two actions. That covers completed, won, tied, behind, first run, record, tie, near, timeout and far.
+- The gap pill and the record toast follow `/api/me` `best`.
+- Each row of the result table shows its head and its two actions. That covers completed, first run, record, tie, near, timeout and far.
 - The learning card shows the correct option, the pick and the sentence. It shows the correct option only for a too-fast pick. A completed run shows none.
-- The share text holds score, level and strip and no option text. A run of 23 answers uses the "×" line. The clipboard path shows "Kopiert!".
+- The share text holds name, score, dare and share link and no option text. The clipboard path shows "Kopiert!".
 - The first-visit layout shows for a null `lastName` and for a failing `/api/me`.
-- The challenge page's states: waiting to playable, creator hidden, own quiz.
-- The world tab pins the own row from `/api/me` when it is outside the list.
+- The leaderboard pins the own row from `/api/me` when it is outside the list.
 - The resume banner shows on a reload mid-question. An expired open run shows the timeout result.
 - A network error while answering keeps the pick and retries; a later success continues the run. A retry after a lost response shows the stored outcome; a 409 shows the next state without an alert.
 - The sheet closes on Escape and returns focus.
-- The credit line shows on home, challenge and leaderboard, and never on `/play`.
+- The credit line shows on home and leaderboard, and never on `/play`.
 - Every string exists in both languages; the existing message typing covers this.
 
 Unit tests for the share text builder and the result-head selection, which have many cases.

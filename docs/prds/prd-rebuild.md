@@ -14,10 +14,9 @@ It should spread through people sharing their score, without accounts, logins, f
 A visitor enters a name and starts a run at once. Questions follow one after another, from easy to hard.
 A run lasts until the first wrong or late answer. Its score is the number of correct answers.
 
-Every run plays a quiz: a stored sequence of questions with a public link.
-Sharing the result sends that link: "I answered 34 questions about the world. Can you beat it?"
-A friend who opens it plays exactly the same questions and lands on that quiz's leaderboard.
-Runs on fresh quizzes also land on the global all-time leaderboard.
+Every run is its own game with freshly drawn questions, and every run lands on the global all-time leaderboard.
+Sharing the result sends the player's name, the score, a daring line and a link: "Nico schafft 34 in Folge bei What The Flag. Und du?"
+A friend who opens it starts a fresh run of their own.
 
 The server serves one question at a time, starts its clock and checks every answer.
 The interface speaks German and English, looks clean and minimal, and works on a phone first.
@@ -34,9 +33,8 @@ Visitor:
 - As a visitor, I want to resume a run after a reload, so that a lost connection costs nothing.
 - As a visitor, I want my score, my rank and my personal best, so that I know how I did.
 - As a visitor, I want to play again with one tap, so that a new run starts at once.
-- As a visitor, I want to share my score with a link to the same questions, so that friends can try to beat me.
-- As a visitor who got such a link, I want to see who challenged me and with what score, so that I know what to beat.
-- As a visitor, I want a leaderboard for each quiz and a global one, so that I compare myself with friends and with everyone.
+- As a visitor, I want to share my name and score with a daring line, so that friends try to beat me.
+- As a visitor, I want every run on one global leaderboard, so that I compare myself with everyone.
 - As a visitor, I want the interface in German or English, so that I read country names in my language.
 
 Owner:
@@ -54,15 +52,15 @@ Owner:
 
 ### Approach
 
-How a quiz holds its questions was weighed three ways:
+How a run holds its questions was weighed three ways:
 
 | Approach | Effort | Risk | Pick |
 | --- | --- | --- | --- |
-| Generate every question at random when first served and store it | Low | One stored row per question, read by every later run | Yes |
-| Store a seed and recompute questions on demand | Low | A data update changes old quizzes; the seed must never leak | No |
-| Pre-generate a whole quiz at creation | Low | Many stored questions are never served | No |
+| Generate every question at random when first served and store it with the run | Low | One stored row per served question | Yes |
+| Store a seed and recompute questions on demand | Low | A data update changes old runs; the seed must never leak | No |
+| Pre-generate a whole run at its start | Low | Many stored questions are never served | No |
 
-Stored questions keep a shared quiz identical forever and show which questions people miss.
+Stored questions keep a reload on the same question and show which questions people miss.
 
 ### Stack
 
@@ -104,23 +102,23 @@ Stored questions keep a shared quiz identical forever and show which questions p
 | Module | Owns |
 | --- | --- |
 | country | The in-memory catalogue: the quiz pool and its attributes in both languages |
-| quiz | Quizzes, runs, question generation, the clock, answer checking, the leaderboards |
+| quiz | Runs, question generation, the clock, answer checking, the leaderboard |
 
 - `quiz` and `country` are pure domain cores: they import neither HTTP nor database code. A lint rule enforces the boundary.
 - The `quiz` core holds entities, rules and the run state machine. Its ports are a repository, the leaderboards, the catalogue, a clock and a random source.
 - A Postgres adapter implements the repository; an HTTP adapter maps routes to the core.
-- An application service runs each use case's writes in at most one transaction. Leaderboard reads, such as a run's ranks or a quiz's creator, run outside it.
+- An application service runs each use case's writes in at most one transaction. Leaderboard reads, such as a run's global rank, run outside it.
 - The leaderboards are read queries over runs. They have no tables of their own.
 
 ### Game rules
 
-[game-rules.md](../game-rules.md) is the single source for the rules of questions, runs, quizzes and leaderboards.
+[game-rules.md](../game-rules.md) is the single source for the rules of questions, runs and the leaderboard.
 The PRD adds what those rules leave to the implementation:
 
-- A quiz has a public, unguessable id. A run has a private, unguessable id, which is its only credential.
+- A run has a private, unguessable id, which is its only credential, and a public, unguessable share id.
 - An answer names the question's position and an option. The response reveals the correct option.
 - A run whose open question has expired counts as ended everywhere, even before it is written. The next read or answer writes the timeout.
-- Quizzes and runs are kept; nothing is deleted automatically.
+- Runs and their questions are kept; nothing is deleted automatically.
 - No response carries a run id other than the requester's own.
 - The API sends every label in both languages as `{"de": "…", "en": "…"}`. The client shows one.
 - The name field says that the name appears publicly on the leaderboards.
@@ -129,8 +127,7 @@ The PRD adds what those rules leave to the implementation:
 ### Sharing
 
 - The result offers a share button: the system share sheet on phones, else a copy to the clipboard.
-- The text names the score and the quiz link, nothing that spoils a question.
-- The challenge page `/q/<quizId>` shows the creator's name and score, or that the creator still plays. Below it are the quiz's list and the name form.
+- The text names the player's name, the score, a dare and the share link `/s/<shareId>`, nothing that spoils a question.
 - `index.html` carries fixed Open Graph tags and a static image, so a shared link shows a preview.
 
 ### Abuse protection
@@ -140,7 +137,7 @@ The PRD adds what those rules leave to the implementation:
 - IPv6 addresses count per /64 network, and each /48 has four times that limit. A global cap per minute stops floods.
 - Client addresses live only in process memory and are never stored.
 - The owner hides every run of a live run's player with `make prod-hide` and reads anomalies with `make prod-stats`.
-- `make prod-stats` reports runs per day, the replay rate, the share rate, the median score and the fastest runs.
+- `make prod-stats` reports runs per day, the share-start share, the replay rate, the median score and the fastest runs.
 - It also shows where runs end: ended runs by final position, and misses by question type.
 - The PRD accepts that a determined bot with a lookup table can still post a high score.
 
@@ -153,21 +150,19 @@ No route negotiates language. There is no authentication. State-changing request
 | Route | Purpose |
 | --- | --- |
 | `GET /health` | Liveness, used by the image healthcheck |
-| `POST /runs` | Start a run with a name, on a fresh quiz or on a given quiz; rate limited |
-| `GET /runs/{id}` | Run state: the current question without its answer, or the result with ranks |
+| `POST /runs` | Start a run with a name and whether it came from a share page; returns the run id; rate limited |
+| `GET /runs/{id}` | Run state: the current question without its answer, or the result with the global rank and the share id |
 | `POST /runs/{id}/answers` | Answer the current question; returns correctness, the correct option and the score |
-| `GET /quizzes/{id}` | Challenge view: the creator's name and score, and the quiz's top 100 players; rate limited |
 | `GET /leaderboard` | The global top 100 players; rate limited |
-| `GET /me` | The requester's player: the last name, the best score, the world rank with its score and the latest quiz |
+| `GET /me` | The requester's player: the last name, the best score, and the world rank with its score |
 
 ### Frontend
 
 | Route | Content |
 | --- | --- |
-| `/` | Name form that starts a fresh quiz |
-| `/q/:quizId` | Challenge: the creator's score, the quiz's list, a name form for the same quiz |
-| `/play/:runId` | The run, then its result: score, the missed question, ranks, personal best, share, play again |
-| `/leaderboard` | The global list, and the latest quiz's list as a second tab |
+| `/` | Name form that starts a fresh run |
+| `/play/:runId` | The run, then its result: score, the missed question, world rank, personal best, share, play again |
+| `/leaderboard` | The global list |
 
 - The navbar links to the leaderboard and holds the language switch.
 - The language follows the browser, with a switch that is remembered on the device. It refetches nothing.

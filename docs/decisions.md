@@ -10,7 +10,7 @@ Durable architecture decisions the PRD does not state. A replaced line gets `rep
 - D06: Each domain has its own sqlc package inside its internal tree. Go's internal rule stops one module from calling another module's queries.
 - D07: A store that opens transactions takes sqlc's DBTX plus Begin, a read-only store only DBTX, never a pool; integration tests never truncate. Aggregate tests run in a rolled-back transaction, so parallel packages share one database.
 - D08: A method that takes a transaction rejects a nil one. A silent second transaction would break the caller's atomicity.
-- D09: Questions are generated when first served and stored per quiz. A shared quiz stays identical, and stored questions show where people fail.
+- D09: Questions are generated when first served and stored per quiz. A shared quiz stays identical, and stored questions show where people fail. replaced by D17
 - D10: The client key is the last `X-Forwarded-For` hop, IPv6 per /64. Caddy sets that hop from the client connection, and one home or school network holds one /64.
 - D11: The e2e stack runs `docker-compose.prod.yml` with Caddy local certificates, not the dev stack. It tests the real site blocks and the Origin check with a port.
 - D12: The edge's Content-Security-Policy allows only same-origin files plus `data:` images and fonts, without `'unsafe-inline'`. Vite emits no inline script or style, and React `style` props bypass `style-src`.
@@ -18,3 +18,4 @@ Durable architecture decisions the PRD does not state. A replaced line gets `rep
 - D14: A player is identified by a random key in a server-set HttpOnly cookie, stored only as its SHA-256. Safari deletes script-writable storage (localStorage, IndexedDB, `document.cookie`) after 7 days without interaction; cookies the site's own server sets are exempt, which holds while `/api` stays on the page's host.
 - D15: The UI has one dark theme, from CSS variables named by the redesign's tokens. The game look is part of the identity, and one theme halves the contrast checks.
 - D16: The UI font is Baloo 2, self-hosted from `@fontsource-variable/baloo-2` with the latin and latin-ext subsets. D12 allows only same-origin fonts, and latin-ext covers catalogue names such as Chișinău and Złoty.
+- D17: Questions are drawn when first served and stored per run. Stored questions show where people fail.

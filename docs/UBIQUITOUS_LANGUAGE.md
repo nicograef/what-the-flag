@@ -43,18 +43,16 @@
 | Contested set | The options of a case a player could defend though they are not true, such as another continent of the target or a look-alike's value. | grey zone |
 | Defensible set | The true set and the contested set together; no wrong option lies in it. | fair set |
 | Review dump | A Markdown listing of one fixed-seed question per case of the question space, for editorial review: `make data-review`. | sample report |
-| Quiz | A stored sequence of questions with a public id; every run on it gets the same questions. | game, set, challenge |
-| Run | One visitor's pass through a quiz, until the first wrong or late answer; its id is private. | game, round, session, attempt |
-| Creator | The run that created its quiz; only creators count on the global leaderboard. | owner, host |
-| Challenge link | The public link `/q/<quizId>` that lets others play the same quiz. | invite, share URL |
+| Run | One visitor's pass through freshly drawn questions, until the first wrong or late answer; its id is private. | game, round, session, attempt |
+| Share id | A run's public id, which a share link carries instead of the private run id. | public run id, quiz id |
+| Share link | The public link `/s/<shareId>` that a share sends. | challenge link, invite |
 | Player name | The free text a visitor enters to start a run; the leaderboards show it. | username, account, nickname |
 | Player | A visitor recognised by a player key, without signup; runs belong to a player, and a later account would attach to one. | user, account, profile |
 | Player key | The random key in the HttpOnly cookie `wtf_player` that identifies a player; the server stores only its hash. | session, token, user id |
 | Answer | The option a visitor picked for one question of a run, or a timeout. | result, guess |
 | Score | The number of correct answers of a run. | points, high score |
 | End reason | Why a run ended: `wrong`, `timeout` or `completed`. | status, outcome |
-| Global leaderboard | The top 100 players of all time, each with their best visible creator run. | ranking, high-score list |
-| Quiz leaderboard | The top 100 players of one quiz, each with their best visible run on it. | challenge ranking |
+| Global leaderboard | The top 100 players of all time, each with their best visible ended run. | ranking, high-score list |
 | Hidden run | A run the owner removed from every leaderboard. | banned, deleted |
 | Level | The difficulty step of a run position, 1 to 10: one per five questions, level 10 from question 46 on. It sets the question types and target fame a question can have; the server sends it with every question and the result. | stage, band, round; tier (a tier is a question type's difficulty) |
 | Rank name | The neutral title of a level shown beside its number, from Neuling (1) to Legende (10). | level name, theme |
@@ -63,7 +61,6 @@
 | Arming | The 400 ms after a question renders in which its options ignore presses. | cooldown, debounce |
 | Result guard | The 1000 ms after a result renders in which its buttons ignore presses. | cooldown, debounce |
 | Learning card | The one card on the result screen after a miss: the correct option beside the pick, one sentence and a row of the target's key facts. | fact card, tip, info box |
-| Run strip | One square per answer of a run in blocks of five, shown in the share text. | emoji grid, history |
 
 ## Terms of follow-up PRDs
 
@@ -71,12 +68,7 @@ These terms belong to features not yet built. Each row moves into the table abov
 
 | Term | Definition | Avoid | PRD |
 | --- | --- | --- | --- |
-| Daily quiz | The one quiz of a Europe/Berlin calendar day, the same for everyone: an ordinary quiz plus a date, without a creator. | Tagesquiz (in English text), quiz of the day | [daily quiz](prds/prd-daily-quiz.md) |
-| Daily try | The one run a player key may start on the daily quiz during its day, by either start route. | attempt; "daily run" for the try, as a daily run is any run on a daily quiz | [daily quiz](prds/prd-daily-quiz.md) |
-| Daily leaderboard | The quiz leaderboard of today's daily quiz, shown in the "Heute" tab. | today board, daily ranking | [daily quiz](prds/prd-daily-quiz.md) |
-| Challenge preview | The personal Open Graph tags and image of a challenge link, naming the creator and score once the creator run has ended and is visible. | OG card, share card, link card | [challenge preview](prds/prd-challenge-preview.md) |
-| Static preview | The site's fixed Open Graph tags and `og.png`, used by every page and by a challenge link without a challenge preview. | default preview, fallback card | [challenge preview](prds/prd-challenge-preview.md) |
-| Story image | A 1080×1920 PNG of a finished run that the browser draws for stories, showing score, level, run strip and challenge link but no player or question. | story card, share image, screenshot | [story share image](prds/prd-story-share-image.md) |
+| Story image | A 1080×1920 PNG of a finished run that the browser draws for stories, showing who dares, the score, the target and the share link, but no question. | story card, share image, screenshot | [story share image](prds/prd-story-share-image.md) |
 | Did-you-know card | The card under the learning card on a missed run's result, holding one did-you-know fact or one phrase set. | fun fact card, trivia card | [did you know](prds/prd-did-you-know.md) |
 | Did-you-know fact | A shipped, sourced sentence about a country, derived, drafted or written, that names none of its learning-card values. | trivia; bare "fact", which is the learning card's `fact` | [did you know](prds/prd-did-you-know.md) |
 | Phrase set | Up to five basic words (hello, thank you, goodbye, yes, no) in an official language of a country, with their source. | phrasebook, vocabulary | [did you know](prds/prd-did-you-know.md) |
@@ -95,9 +87,6 @@ These terms belong to features not yet built. Each row moves into the table abov
 | Hook guard | The check that a shipped hook names no country or label but its target and the target's values of its attribute. | spoiler check | [generated content](prds/prd-generated-content.md) |
 | Unverified draft | A stored draft whose fact check fails against the current vendored data after a refetch; it ships only as an edit. | blocked fact | [generated content](prds/prd-generated-content.md) |
 | Paid batch | One draft-tool invocation with spend enabled, run after the owner approved its dry run. | job; run, which is a game term | [generated content](prds/prd-generated-content.md) |
-| Shared quiz | A quiz with a visible creator run on which the player has a run and another player has an ended visible run; a daily quiz is never one. | challenge quiz, common quiz | [overtaken card](prds/prd-overtaken-card.md) |
-| Overtake | Another player's best visible ended run on a shared quiz that scores above the player's best there and ended after the player's latest run on it ended. | beaten, passed | [overtaken card](prds/prd-overtaken-card.md) |
-| Overtaken card | The returning home's card that names the newest overtake on the player's three latest shared quizzes and links to that quiz's challenge page. | challenge card, alert, notification | [overtaken card](prds/prd-overtaken-card.md) |
 | Installed app | What The Flag launched from its home-screen icon, in its own window without the browser bar (`display: standalone`). | PWA, native app | [installable app](prds/prd-installable-app.md) |
 | Offline shell | The cached `/` the service worker serves when a navigation's network fetch fails; it shows the error banner. | offline mode, offline game | [installable app](prds/prd-installable-app.md) |
 | Install row | The returning home's last element, a hideable offer to install the app that never shows inside the installed app. | install banner, install button | [installable app](prds/prd-installable-app.md) |

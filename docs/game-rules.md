@@ -47,7 +47,7 @@ A run climbs one level every five questions; the server sends the level with eve
 - No question type comes twice in a row. No language or currency is the correct answer twice within eight consecutive questions.
 - A question and the four before it hold at most the level's NOT maximum of NOT questions, and no NOT question follows another. These rules yield only when no other type or target fits.
 - Each country has a fame tier: the 50 most-viewed on German Wikipedia over 12 months are tier 1, ranks 51 to 120 tier 2, the rest tier 3. A curated list adjusts some.
-- No country is the target twice in one quiz.
+- No country is the target twice in one run.
 - A NOT question draws its three options that hold the relation through the same groups, the more famous countries first within a group.
 - A continent NOT question asks about a continent the target lies in by no count, such as Japan and Africa.
 - Wrong options are drawn group by group. At levels 1 to 3 the groups are the target's continent within the fame ceiling, the rest of the continent, then the rest of the pool. From level 4 they are the target's subregion, such as Western Europe or the Caribbean, the rest of the continent, then the rest of the pool.
@@ -80,11 +80,12 @@ A run climbs one level every five questions; the server sends the level with eve
 
 ## Runs
 
-A run is one player's pass through a quiz. It starts with a name and lasts until the first miss.
+A run is one player's pass through freshly drawn questions. It starts with a name and lasts until the first miss.
 
 - A name has 1 to 20 characters after trimming; inner spaces collapse to one.
 - It holds letters, digits, spaces, `_`, `-` and `.`, with at least one letter or digit. It appears publicly on the leaderboards and need not be unique.
 - The server serves one question at a time and starts its clock when it serves it.
+- A question is drawn when the run first reaches its position, then stored with the run.
 - A question shows 15 seconds. The server accepts an answer for 2 more seconds, the grace for slow networks.
 - An answer within 300 ms of serving counts as wrong: no person reads that fast.
 - A correct answer adds one point to the score. The next question follows.
@@ -100,25 +101,12 @@ A run ends with one of three end reasons:
 
 After a `wrong` or `timeout` end, the result shows one learning card: the correct option beside the pick, one sentence and the target's facts. A completed run has none. A finished run never changes.
 
-## Quizzes
+## Leaderboard
 
-A quiz is a stored sequence of questions with a public id. Every run on it gets the same questions in the same order.
+One global leaderboard holds every visible ended run.
 
-- Starting from the home page creates a fresh quiz. Its first run is the quiz's creator.
-- The challenge link `/q/<quizId>` shows the creator's name and score and the quiz's leaderboard.
-- The challenge link opens for play once the creator's run has ended.
-- A hidden creator run does not hold the challenge link closed.
-- A question is drawn when a run first reaches its position, then stored for every later run.
-
-## Leaderboards
-
-| Leaderboard | Holds |
-| --- | --- |
-| Global | Runs that created their quiz; runs from a challenge link do not count here |
-| Quiz | Every run of one quiz |
-
-- Each leaderboard shows the top 100 players by their best ended run: by score descending, then by earlier end.
+- It shows the top 100 players by their best ended run: by score descending, then by earlier end.
 - Equal scores share a rank: 1, 1, 3.
-- A finished run shows its player's rank on its quiz's leaderboard, and on the global one when it counts there.
-- A player appears once per leaderboard, with their best run; the name shown is that run's.
+- A finished run shows its player's global rank.
+- A player appears once, with their best run; the name shown is that run's.
 - A hidden run appears on no leaderboard. Only the owner hides runs, always every run of one player.
