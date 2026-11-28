@@ -260,7 +260,9 @@ export function HoldButton({
     >
       {holding && <HoldFill className="bg-accent-edge/60" />}
       <span className="relative inline-flex items-center gap-2.5">
-        {coarse && <Pointer aria-hidden="true" className="fill-current" />}
+        {coarse && !guarded && (
+          <Pointer aria-hidden="true" className="fill-current" />
+        )}
         {coarse ? holdLabel : label}
       </span>
     </button>
