@@ -454,12 +454,14 @@ func candidates(cat Catalogue, pool []country.Country, c Case, level int) option
 				}
 			}
 		case AttrRegion:
+			// A country counted in a second continent is contested, so a NOT question never offers it as one
+			// that lies on the prompt continent.
 			for i := range pool {
 				o := &pool[i]
 				switch {
-				case o.Region == c.Prompt:
+				case o.Region == c.Prompt && len(o.OtherRegions) == 0:
 					sets.True = append(sets.True, o.Code)
-				case slices.Contains(o.OtherRegions, c.Prompt):
+				case o.Region == c.Prompt || slices.Contains(o.OtherRegions, c.Prompt):
 					sets.Contested = append(sets.Contested, o.Code)
 				}
 			}

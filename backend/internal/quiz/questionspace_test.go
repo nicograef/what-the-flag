@@ -55,7 +55,7 @@ func (s space) holds(c Case, option string) bool {
 	case prompt == AttrCallingCode:
 		return o != nil && o.CallingCode == c.Prompt
 	case prompt == AttrRegion:
-		return o != nil && o.Region == c.Prompt
+		return o != nil && o.Region == c.Prompt && len(o.OtherRegions) == 0
 	case prompt == AttrCurrency:
 		return o != nil && s.paysWith(o, c.Prompt)
 	}
@@ -455,6 +455,7 @@ func TestQuestionSpace(t *testing.T) {
 		{"not option outside true set", Question{Type: typeOf(t, "region_not_name"), Target: "JP", Prompt: "Africa", Options: [4]string{"JP", "NG", "EG", "FR"}}, "FR of a NOT question does not hold"},
 		{"neighbour sharing name word", Question{Type: typeOf(t, "name_neighbour"), Target: "CD", Options: [4]string{"AO", "CG", "FR", "DE"}}, "CG is defensible"},
 		{"blocked border as option", Question{Type: typeOf(t, "name_neighbour"), Target: "AL", Options: [4]string{"GR", "XK", "FR", "DE"}}, "XK is defensible"},
+		{"transcontinental not option", Question{Type: typeOf(t, "region_not_name"), Target: "JP", Prompt: "Europe", Options: [4]string{"JP", "CY", "FR", "DE"}}, "CY of a NOT question does not hold"},
 		{"nanp holder as option", Question{Type: typeOf(t, "calling_code_name"), Target: "US", Prompt: "+1", Options: [4]string{"US", "CA", "MX", "BR"}}, "CA is defensible"},
 	}
 	for _, b := range broken {
