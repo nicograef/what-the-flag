@@ -33,7 +33,7 @@ A curator judges every item by id and hash. The importer emits the shipped items
   - An item is invalid when shipping its generated form would fail a per-item check: languages, length, a guard, a consumer check. Only an edit ships it.
   - `stamp.go — MarshalCurated() []byte` renders a curated file; the importer writes it through its `os.Root`.
 - **Importer stages** in `backend/cmd/importdata`:
-  - `main.go — pipeline(src sources) (stages, error)` (new) runs build and validate, then `content.go — contentStage(ds, src) (derived map[string][]byte, res content.Resolution, err error)` (new) runs 6a derive and 6b judge.
+  - `main.go — pipeline(src sources) (stages, error)` (new) runs build and validate, then `content.go — contentStage(ds, src) (derived map[string][]byte, warnings []string, res content.Resolution, err error)` (new) runs 6a derive and 6b judge.
   - `stages` holds `all` and `derived` (path to bytes) and the `Resolution`. The error is set only by a build or derive failure; 6b gate problems sit in `Resolution.Problems`.
   - A build or derive failure writes nothing. Gate problems write only `data/generated/`, then fail. `-check` never writes.
 - **`make content-judge` is an importer mode**, not a draft-tool mode: `importdata -judge=<status> -ids=<glob>`. Only the importer holds every item's fresh status.
@@ -232,11 +232,11 @@ The curator reads `make data-review`, then accepts a whole kind with `make conte
 
 ### Acceptance criteria
 
-- [ ] `head -n1 data/sources/wikidata/geography.csv | grep -q '^iso2,property,item,labelEn,labelDe,elevation'`
-- [ ] `cd backend && go test ./cmd/importdata -count=1 -run '^TestDeriveFacts$' -v | grep -cE -- '--- PASS: TestDeriveFacts/(lowest_point_above_sea_level|two_truthy_values) ' | grep -qx 2`
-- [ ] `make data-check && jq -e 'any(.items[]; .id == "fact.DE.highest-point") and any(.items[]; .id == "fact.GB.driving-side")' data/generated/facts.derived.json`
-- [ ] `grep -q 'geography.rq' data/SOURCES.md && grep -q 'geography.rq' NOTICE`
-- [ ] `make check && make POSTGRES_DB="$POSTGRES_DB" be-integration TEST_ARGS=-count=1`
+- [x] `head -n1 data/sources/wikidata/geography.csv | grep -q '^iso2,property,item,labelEn,labelDe,elevation'`
+- [x] `cd backend && go test ./cmd/importdata -count=1 -run '^TestDeriveFacts$' -v | grep -cE -- '--- PASS: TestDeriveFacts/(lowest_point_above_sea_level|two_truthy_values) ' | grep -qx 2`
+- [x] `make data-check && jq -e 'any(.items[]; .id == "fact.DE.highest-point") and any(.items[]; .id == "fact.GB.driving-side")' data/generated/facts.derived.json`
+- [x] `grep -q 'geography.rq' data/SOURCES.md && grep -q 'geography.rq' NOTICE`
+- [x] `make check && make POSTGRES_DB="$POSTGRES_DB" be-integration TEST_ARGS=-count=1`
 
 ## Phase 4: Written memory hooks
 
