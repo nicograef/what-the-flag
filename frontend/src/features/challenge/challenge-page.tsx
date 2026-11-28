@@ -198,7 +198,7 @@ export function ChallengePage(): ReactNode {
       {waiting && (
         <Link
           to="/"
-          className="flex min-h-11 items-center justify-center rounded-chip text-base font-bold text-accent"
+          className="flex min-h-11 items-center justify-center rounded-chip text-base font-bold text-accent underline underline-offset-2"
         >
           {t.waitingOwnGame}
         </Link>
