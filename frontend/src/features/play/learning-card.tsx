@@ -70,7 +70,6 @@ function Choice({
         {label}
       </span>
       <span
-        lang={locale}
         className={cn(
           "flex min-h-11 items-center gap-1.5 rounded-chip px-3 text-lg font-extrabold [overflow-wrap:anywhere]",
           correct ? "bg-success text-success-ink" : "bg-danger text-danger-ink",
@@ -149,7 +148,7 @@ export function LearningCard({
           />
         )}
       </div>
-      <p className="text-[17px] leading-snug" lang={locale}>
+      <p className="text-[17px] leading-snug">
         {learningSentence(locale, missed, fact, end)}
       </p>
       <div className="flex flex-col gap-1.5 border-t-2 border-surface-2 pt-3">

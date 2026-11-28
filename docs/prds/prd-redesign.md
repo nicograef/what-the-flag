@@ -304,7 +304,7 @@ States, from the challenge endpoint:
 - The sheet returns focus to its trigger on close. Tabs use roving tabindex with arrow keys and a tabpanel.
 - Forced-colors mode keeps options, pips, strip squares and the hold fill visible ([design-system.md](../redesign/design-system.md#forced-colors)).
 - Reduced motion removes the pop, shake, toast, sheet and confetti animations. The hold fill stays because it is feedback.
-- Foreign words carry their `lang`.
+- Foreign words carry their `lang` once the catalogue names a word's language. It names none today, so labels inherit the page language.
 
 ### Copy and i18n
 

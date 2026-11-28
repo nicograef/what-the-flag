@@ -5,7 +5,6 @@ import { HoldFill, holdSurface, useHold } from "@/components/ui/hold-button";
 import type { Item } from "@/features/play/api";
 import { ItemView } from "@/features/play/item-view";
 import { messages } from "@/features/play/messages";
-import { useLocale } from "@/lib/i18n/locale";
 import { useMessages } from "@/lib/i18n/messages";
 
 /** How an option shows: revealed, or on its way to the server; null otherwise. */
@@ -63,7 +62,6 @@ export function AnswerOption({
   onHoldChange: (holding: boolean) => void;
 }): ReactNode {
   const t = useMessages(messages);
-  const { locale } = useLocale();
   const ready = armed && answerable;
   const { holding, handlers } = useHold({
     ready,
@@ -76,7 +74,6 @@ export function AnswerOption({
     <button
       type="button"
       data-option=""
-      lang={flag ? undefined : locale}
       aria-disabled={!ready || undefined}
       aria-describedby={describedBy}
       className={cn(

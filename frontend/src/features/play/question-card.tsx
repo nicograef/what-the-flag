@@ -51,7 +51,6 @@ function Prompt({
   const text = prompt.text[locale];
   return (
     <p
-      lang={locale}
       className="leading-[1.05] font-extrabold text-balance text-accent hyphens-auto [overflow-wrap:anywhere]"
       style={{ fontSize: `${promptSize(text)}px` }}
     >
