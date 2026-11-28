@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Trophy } from "lucide-react";
 import { Link, useMatch } from "react-router";
 import { messages } from "@/app/messages";
+import { brandMark } from "@/lib/brand-mark";
 import { useLocale } from "@/lib/i18n/locale";
 import { useMessages } from "@/lib/i18n/messages";
 
@@ -23,8 +24,8 @@ export function Navbar(): ReactNode {
           className="-ml-1 flex h-11 items-center gap-2 rounded-chip px-1 text-xl font-extrabold whitespace-nowrap"
         >
           <svg aria-hidden="true" viewBox="0 0 32 32" className="size-[26px]">
-            <path className="fill-foreground-muted" d="M5 3h2v27H5z" />
-            <path className="fill-accent" d="M8 4h19l-4 6 4 6H8z" />
+            <path className="fill-foreground-muted" d={brandMark.pole} />
+            <path className="fill-accent" d={brandMark.pennant} />
           </svg>
           {t.brand}
         </Link>
