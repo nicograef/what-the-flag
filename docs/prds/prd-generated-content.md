@@ -14,7 +14,7 @@ The owner curates alone, so hand-writing hundreds of sourced items stalls covera
 Yet the vendored sources already hold facts that need no writing:
 
 - mledoze marks 45 countries as landlocked and gives every country's area (fact);
-- Wikidata holds highest points, driving sides and World Heritage sites (not yet fetched);
+- Wikidata holds highest points and driving sides (vendored) and World Heritage sites (not yet fetched);
 - Wiktionary holds the five phrase words for most languages (not yet fetched).
 
 Wikipedia holds the facts worth telling, but its CC BY-SA text must never be copied.
