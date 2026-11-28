@@ -10,6 +10,8 @@
   "flag_capital",
   "capital_flag",
   "name_language",
+  "name_calling_code",
+  "calling_code_name",
   "flag_currency",
   "capital_currency",
   "flag_language",

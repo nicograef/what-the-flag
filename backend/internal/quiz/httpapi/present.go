@@ -69,8 +69,9 @@ type result struct {
 }
 
 // fact is what the learning card shows about a missed question's target. Languages are the official ones and
-// currencies their units. ChosenCountry is the country of the picked option, null where quiz.ChosenCountry finds
-// none. SpokenIn, only for a regional-language prompt, lists the countries where its language is official or regional.
+// currencies their units. CallingCode is null for a country excluded from calling-code questions. ChosenCountry
+// is the country of the picked option, null where quiz.ChosenCountry finds none. SpokenIn, only for a
+// regional-language prompt, lists the countries where its language is official or regional.
 type fact struct {
 	Name          country.Names   `json:"name"`
 	Flag          string          `json:"flag"`
@@ -78,6 +79,7 @@ type fact struct {
 	Region        country.Names   `json:"region"`
 	Languages     []country.Names `json:"languages"`
 	Currencies    []country.Names `json:"currencies"`
+	CallingCode   *string         `json:"callingCode"`
 	ChosenCountry *country.Names  `json:"chosenCountry"`
 	SpokenIn      []country.Names `json:"spokenIn,omitempty"`
 }
@@ -207,6 +209,9 @@ func (p *presenter) fact(last *quiz.Missed) (*fact, error) {
 	if f.Currencies, err = labels(country.LabelCurrency, target.Currencies); err != nil {
 		return nil, err
 	}
+	if target.CallingCode != "" {
+		f.CallingCode = &target.CallingCode
+	}
 	if c := quiz.ChosenCountry(p.pool, q, last.Chosen); c != nil {
 		f.ChosenCountry = &c.Name
 	}
@@ -230,8 +235,8 @@ func (p *presenter) question(q quiz.Question) (item, [4]item, error) {
 	}
 	var prompt item
 	var err error
-	if q.Type.Prompt == quiz.AttrRegionalLanguage {
-		prompt, err = p.label(country.LabelLanguage, q.Prompt)
+	if q.Prompt != "" {
+		prompt, err = p.label(q.Type.Prompt.LabelKind(), q.Prompt)
 	} else {
 		prompt, err = countryItem(target, q.Type.Prompt)
 	}
@@ -246,25 +251,16 @@ func (p *presenter) question(q quiz.Question) (item, [4]item, error) {
 	return prompt, options, nil
 }
 
+// option presents an option: an attribute code by its label, a country by the answer attribute.
 func (p *presenter) option(a quiz.Attr, code string) (item, error) {
-	var kind country.LabelKind
-	switch a {
-	case quiz.AttrName, quiz.AttrFlag, quiz.AttrCapital:
-		c, ok := p.countries[code]
-		if !ok {
-			return item{}, fmt.Errorf("unknown option country %q", code)
-		}
-		return countryItem(c, a)
-	case quiz.AttrRegion:
-		kind = country.LabelRegion
-	case quiz.AttrLanguage:
-		kind = country.LabelLanguage
-	case quiz.AttrCurrency:
-		kind = country.LabelCurrency
-	case quiz.AttrRegionalLanguage:
-		return item{}, fmt.Errorf("attribute %q is no answer", a)
+	if kind := a.LabelKind(); kind != "" {
+		return p.label(kind, code)
 	}
-	return p.label(kind, code)
+	c, ok := p.countries[code]
+	if !ok {
+		return item{}, fmt.Errorf("unknown option country %q", code)
+	}
+	return countryItem(c, a)
 }
 
 // label presents an attribute code by its label.
@@ -285,7 +281,7 @@ func countryItem(c *country.Country, a quiz.Attr) (item, error) {
 		return textItem(c.Name), nil
 	case quiz.AttrCapital:
 		return textItem(c.Capital), nil
-	case quiz.AttrRegion, quiz.AttrLanguage, quiz.AttrCurrency, quiz.AttrRegionalLanguage:
+	case quiz.AttrRegion, quiz.AttrLanguage, quiz.AttrCurrency, quiz.AttrRegionalLanguage, quiz.AttrCallingCode:
 	}
 	return item{}, fmt.Errorf("attribute %q does not identify a country", a)
 }

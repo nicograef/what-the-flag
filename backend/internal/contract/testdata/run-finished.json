@@ -11,6 +11,7 @@
     },
     "endReason": "wrong",
     "fact": {
+      "callingCode": "+49",
       "capital": {
         "de": "Berlin",
         "en": "Berlin"
