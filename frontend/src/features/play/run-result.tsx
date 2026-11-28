@@ -330,14 +330,14 @@ export function RunResult({
   } else if (layout.subline === "recordLine" && best.previous !== null) {
     subline = (
       <>
-        {t.recordLine(best.previous)}
+        {t.recordLine(best.previous, result.level)}
         {worldRank}
       </>
     );
   } else {
     subline = (
       <>
-        {t.scoreLine}
+        {t.scoreLine(result.level)}
         {worldRank}
       </>
     );
@@ -509,6 +509,7 @@ export function RunResult({
         opener={sharing?.opener ?? null}
         text={buildShareText(locale, {
           score,
+          level: result.level,
           cells,
           url: `${window.location.origin}/q/${run.quizId}`,
           wonOver: sharing?.message === "won" ? creatorName : undefined,

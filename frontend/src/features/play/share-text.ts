@@ -25,16 +25,22 @@ export function shareStrip(cells: Cell[]): string {
 }
 
 /**
- * The message a share sends: score, run strip, challenge line and the quiz link. It names no
+ * The message a share sends: score, level, run strip, challenge line and the quiz link. It names no
  * question, option or country. `wonOver` names the creator a challenge run caught or beat.
  */
 export function buildShareText(
   locale: Locale,
-  run: { score: number; cells: Cell[]; url: string; wonOver?: string },
+  run: {
+    score: number;
+    level: number;
+    cells: Cell[];
+    url: string;
+    wonOver?: string;
+  },
 ): string {
   const t = messages[locale];
   if (run.wonOver !== undefined) {
     return t.shareTextWon(run.score, run.wonOver, run.url);
   }
-  return t.shareText(run.score, shareStrip(run.cells), run.url);
+  return t.shareText(run.score, run.level, shareStrip(run.cells), run.url);
 }

@@ -219,7 +219,7 @@ it("shows the result head, run strip and missed question after a wrong answer", 
     await screen.findByRole("heading", { name: "Vorbei!" }, slow),
   ).toHaveFocus();
   expect(screen.getByText(/^richtig in Folge/)).toHaveTextContent(
-    "richtig in Folge · dein bester Platz: 12 weltweit",
+    "richtig in Folge · Level 1 · dein bester Platz: 12 weltweit",
   );
   expect(
     screen.getByRole("img", { name: "Dein Lauf: 0 richtig, dann ein Fehler" }),
@@ -304,7 +304,7 @@ it("shows the record head with the previous best", async () => {
   expect(
     await screen.findByRole("heading", { name: "Neuer Rekord!" }, slow),
   ).toHaveFocus();
-  expect(screen.getByText("vorher 1")).toBeInTheDocument();
+  expect(screen.getByText("vorher 1 · Level 2")).toBeInTheDocument();
   expect(
     screen.getByRole("button", { name: "Rekord teilen" }),
   ).toBeInTheDocument();
@@ -364,7 +364,7 @@ async function shareAfterOne(
 }
 
 const sharedText = (quizId: string): string =>
-  `What The Flag: 1 in Folge\n🟩🟥\nGleiche Fragen. Schaffst du mehr?\n${window.location.origin}/q/${quizId}`;
+  `What The Flag: 1 in Folge, Level 2\n🟩🟥\nGleiche Fragen. Schaffst du mehr?\n${window.location.origin}/q/${quizId}`;
 
 it("shares the run through the system share sheet", async () => {
   const share = vi.fn<(data: ShareData) => Promise<void>>();
@@ -418,6 +418,46 @@ it("closes the share sheet on Escape and returns focus to its trigger", async ()
   expect(
     screen.getByRole("button", { name: "Wer schafft mehr als 1?" }),
   ).toHaveFocus();
+});
+
+it("labels the level with its rank name from the server", async () => {
+  const { user } = await startPlaying();
+
+  expect(screen.getByText(/^Level 1 ·/)).toHaveTextContent(
+    "Level 1 · Neuling, Frage 1 von 5",
+  );
+  await answer(user, "Deutschland");
+  await screen.findByRole(
+    "heading",
+    { name: "Was ist die Hauptstadt dieses Landes?" },
+    slow,
+  );
+
+  expect(screen.getByText(/^Level 2 ·/)).toHaveTextContent(
+    "Level 2 · Tourist:in, Frage 2 von 5",
+  );
+});
+
+it("toasts a level up only when the level rises", async () => {
+  const { user } = await startPlaying();
+  const toast = "Level 2 erreicht: Tourist:in";
+  expect(screen.queryByText(/erreicht/)).not.toBeInTheDocument();
+
+  await answer(user, "Deutschland");
+  await screen.findByRole(
+    "heading",
+    { name: "Was ist die Hauptstadt dieses Landes?" },
+    slow,
+  );
+  expect(screen.getByText(toast)).toBeInTheDocument();
+  await answer(user, "Tokio");
+  await screen.findByRole(
+    "heading",
+    { name: "Welche Flagge hat das Land mit dieser Hauptstadt?" },
+    slow,
+  );
+
+  expect(screen.queryByText(/erreicht/)).not.toBeInTheDocument();
 });
 
 it("counts the gap pill to the record from /api/me", async () => {

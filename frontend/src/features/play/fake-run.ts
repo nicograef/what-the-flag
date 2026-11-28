@@ -2,6 +2,8 @@ import type { Item, QuestionType } from "@/features/play/api";
 import { StatusReply, type FakeApi, type Json } from "@/test/fake-api";
 
 interface FakeQuestion {
+  /** The level the server reports; by default the server's rule for the position. */
+  level?: number;
   type: QuestionType;
   prompt: Item;
   options: [Item, Item, Item, Item];
@@ -73,6 +75,10 @@ export function fakeRun(
   const runs: RunRecord[] = [];
   const deadline = new Date(Date.parse(serverNow) + remainingMs).toISOString();
 
+  function levelAt(position: number): number {
+    return questions[position]?.level ?? fakeLevel(position);
+  }
+
   function wire(q: FakeQuestion): { [key: string]: Json } {
     return { type: q.type, prompt: q.prompt, options: q.options };
   }
@@ -92,7 +98,7 @@ export function fakeRun(
         question: {
           ...wire(questions[run.score]),
           position: run.score,
-          level: fakeLevel(run.score),
+          level: levelAt(run.score),
           deadline,
           limitMs: 15_000,
         },
@@ -106,7 +112,7 @@ export function fakeRun(
       question: null,
       result: {
         score: run.score,
-        level: fakeLevel(
+        level: levelAt(
           run.ended.reason === "completed" ? run.score - 1 : run.score,
         ),
         endReason: run.ended.reason,
@@ -217,9 +223,10 @@ function flag(flagKey: string): Item {
   return { kind: "flag", flagKey };
 }
 
-/** Three questions: a flag prompt, a text prompt, flag options. */
+/** Three questions at levels 1, 2, 2: a flag prompt, a text prompt, flag options. */
 export const sampleQuestions: FakeQuestion[] = [
   {
+    level: 1,
     type: "flag_name",
     prompt: flag("0000000001"),
     options: [
@@ -231,6 +238,7 @@ export const sampleQuestions: FakeQuestion[] = [
     correctOption: 1,
   },
   {
+    level: 2,
     type: "name_capital",
     prompt: text("Japan", "Japan"),
     options: [
@@ -242,6 +250,7 @@ export const sampleQuestions: FakeQuestion[] = [
     correctOption: 0,
   },
   {
+    level: 2,
     type: "capital_flag",
     prompt: text("Paris", "Paris"),
     options: [

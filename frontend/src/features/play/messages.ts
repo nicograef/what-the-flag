@@ -36,6 +36,22 @@ export const messages = defineMessages<{
   wrong: string;
   timedOut: string;
   tooFast: string;
+  /** The rank name of each level, 1 to 10. */
+  ranks: readonly [
+    string,
+    string,
+    string,
+    string,
+    string,
+    string,
+    string,
+    string,
+    string,
+    string,
+  ];
+  level: (n: number, rank: string) => string;
+  levelPosition: (k: number) => string;
+  toastLevel: (n: number, rank: string) => string;
   streak: (n: number) => string;
   recordIn: (n: number) => string;
   recordTied: string;
@@ -70,10 +86,10 @@ export const messages = defineMessages<{
   headBehind: (n: number, name: string) => string;
   wonTitle: (name: string) => string;
   tiedTitle: (name: string) => string;
-  scoreLine: string;
+  scoreLine: (level: number) => string;
   scoreWorldRank: (rank: number) => string;
   scoreBestRank: (rank: number) => string;
-  recordLine: (old: number) => string;
+  recordLine: (old: number, level: number) => string;
   quizRankLine: (rank: number, name: string) => string;
   recordBadge: (old: number) => string;
   recordBadgeFirst: string;
@@ -95,7 +111,7 @@ export const messages = defineMessages<{
   copy: string;
   copied: string;
   close: string;
-  shareText: (n: number, strip: string, url: string) => string;
+  shareText: (n: number, level: number, strip: string, url: string) => string;
   shareTextWon: (n: number, creator: string, url: string) => string;
   headToHead: (a: number, name: string, b: number) => string;
   errors: Record<
@@ -154,6 +170,21 @@ export const messages = defineMessages<{
     wrong: "Leider falsch",
     timedOut: "Zeit abgelaufen",
     tooFast: "Zu schnell geantwortet.",
+    ranks: [
+      "Neuling",
+      "Tourist:in",
+      "Wanderer:in",
+      "Pfadfinder:in",
+      "Entdecker:in",
+      "Abenteurer:in",
+      "Weltenbummler:in",
+      "Navigator:in",
+      "Kartograf:in",
+      "Legende",
+    ],
+    level: (n, rank) => `Level ${n} · ${rank}`,
+    levelPosition: (k) => `Frage ${k} von 5`,
+    toastLevel: (n, rank) => `Level ${n} erreicht: ${rank}`,
     streak: (n) => `${n} richtig`,
     recordIn: (n) => `Rekord in ${n}`,
     recordTied: "Rekord eingestellt",
@@ -193,10 +224,10 @@ export const messages = defineMessages<{
     headBehind: (n, name) => `Noch ${n}, um ${name} zu schlagen`,
     wonTitle: (name) => `Du hast ${name} geschlagen!`,
     tiedTitle: (name) => `Gleichstand mit ${name}`,
-    scoreLine: "richtig in Folge",
+    scoreLine: (level) => `richtig in Folge · Level ${level}`,
     scoreWorldRank: (rank) => ` · Platz ${rank} weltweit`,
     scoreBestRank: (rank) => ` · dein bester Platz: ${rank} weltweit`,
-    recordLine: (old) => `vorher ${old}`,
+    recordLine: (old, level) => `vorher ${old} · Level ${level}`,
     quizRankLine: (rank, name) => `Platz ${rank} in ${genitive(name)} Quiz`,
     recordBadge: (old) => `Neuer Rekord · vorher ${old}`,
     recordBadgeFirst: "Dein erster Rekord",
@@ -220,8 +251,8 @@ export const messages = defineMessages<{
     copy: "Text und Link kopieren",
     copied: "Kopiert!",
     close: "Schließen",
-    shareText: (n, strip, url) =>
-      `What The Flag: ${n} in Folge\n${strip}\nGleiche Fragen. Schaffst du mehr?\n${url}`,
+    shareText: (n, level, strip, url) =>
+      `What The Flag: ${n} in Folge, Level ${level}\n${strip}\nGleiche Fragen. Schaffst du mehr?\n${url}`,
     shareTextWon: (n, creator, url) =>
       `Ich habe ${n} in ${genitive(creator)} Quiz geschafft. Holst du es dir zurück?\n${url}`,
     headToHead: (a, name, b) => `Du: ${a}, ${name}: ${b}`,
@@ -284,6 +315,21 @@ export const messages = defineMessages<{
     wrong: "Not quite",
     timedOut: "Time's up",
     tooFast: "Answered too fast.",
+    ranks: [
+      "Newcomer",
+      "Tourist",
+      "Wanderer",
+      "Pathfinder",
+      "Explorer",
+      "Adventurer",
+      "Globetrotter",
+      "Navigator",
+      "Cartographer",
+      "Legend",
+    ],
+    level: (n, rank) => `Level ${n} · ${rank}`,
+    levelPosition: (k) => `Question ${k} of 5`,
+    toastLevel: (n, rank) => `Level ${n} reached: ${rank}`,
     streak: (n) => `${n} correct`,
     recordIn: (n) => `Record in ${n}`,
     recordTied: "Record tied",
@@ -321,10 +367,10 @@ export const messages = defineMessages<{
     headBehind: (n, name) => `${n} more to beat ${name}`,
     wonTitle: (name) => `You beat ${name}!`,
     tiedTitle: (name) => `Tied with ${name}`,
-    scoreLine: "in a row",
+    scoreLine: (level) => `in a row · level ${level}`,
     scoreWorldRank: (rank) => ` · rank ${rank} worldwide`,
     scoreBestRank: (rank) => ` · your best rank: ${rank} worldwide`,
-    recordLine: (old) => `before ${old}`,
+    recordLine: (old, level) => `before ${old} · level ${level}`,
     quizRankLine: (rank, name) => `Rank ${rank} in ${name}'s quiz`,
     recordBadge: (old) => `New record · before ${old}`,
     recordBadgeFirst: "Your first record",
@@ -348,8 +394,8 @@ export const messages = defineMessages<{
     copy: "Copy text and link",
     copied: "Copied!",
     close: "Close",
-    shareText: (n, strip, url) =>
-      `What The Flag: ${n} in a row\n${strip}\nSame questions. Can you beat it?\n${url}`,
+    shareText: (n, level, strip, url) =>
+      `What The Flag: ${n} in a row, level ${level}\n${strip}\nSame questions. Can you beat it?\n${url}`,
     shareTextWon: (n, creator, url) =>
       `I got ${n} in ${creator}'s quiz. Want it back?\n${url}`,
     headToHead: (a, name, b) => `You: ${a}, ${name}: ${b}`,

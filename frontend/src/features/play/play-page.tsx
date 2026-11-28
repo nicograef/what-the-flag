@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { CircleAlert, Timer, WifiOff } from "lucide-react";
 import {
   useCallback,
+  useEffect,
   useLayoutEffect,
   useRef,
   useState,
@@ -156,6 +157,29 @@ function Run({ runId }: { runId: string }): ReactNode {
   useLayoutEffect(() => {
     targetRef.current = target;
   });
+  // A question whose level is above the previous one's toasts the new level for a moment.
+  const served = query.data?.state.question ?? null;
+  const [levels, setLevels] = useState<{
+    position: number;
+    level: number;
+    up: boolean;
+  } | null>(null);
+  if (served && levels?.position !== served.position) {
+    setLevels({
+      position: served.position,
+      level: served.level,
+      up: levels !== null && served.level > levels.level,
+    });
+  }
+  const [levelToastDone, setLevelToastDone] = useState<number | null>(null);
+  useEffect(() => {
+    if (!levels?.up) return;
+    const at = levels.position;
+    const timer = setTimeout(() => setLevelToastDone(at), toastRevealMs);
+    return () => clearTimeout(timer);
+  }, [levels]);
+  const levelToast =
+    levels?.up && levelToastDone !== levels.position ? levels.level : null;
   const onHoldChange = useCallback(
     (active: boolean) => {
       setHolding(active);
@@ -204,6 +228,7 @@ function Run({ runId }: { runId: string }): ReactNode {
   // A first run is one whose player had no ended run; a failed /api/me counts as one.
   const firstRun = !me.isPending && best === null;
 
+  const rank = (level: number): string => t.ranks[level - 1] ?? "";
   let outcome: ReactNode = null;
   let hint = "";
   if (shown?.correct) {
@@ -234,10 +259,14 @@ function Run({ runId }: { runId: string }): ReactNode {
       </div>
     );
     hint = t.resultSoon;
-  } else if (isRetrying) {
-    hint = t.offlineClock;
-  } else if (coarse && firstRun && question.position < 3) {
-    hint = holding ? t.holding : t.holdHint;
+  } else {
+    if (levelToast !== null) {
+      outcome = <Toast title={t.toastLevel(levelToast, rank(levelToast))} />;
+    }
+    if (isRetrying) hint = t.offlineClock;
+    else if (coarse && firstRun && question.position < 3) {
+      hint = holding ? t.holding : t.holdHint;
+    }
   }
 
   return (
@@ -256,11 +285,19 @@ function Run({ runId }: { runId: string }): ReactNode {
       )}
       <h1 className="sr-only">{state.name}</h1>
       <div className="flex min-h-12 items-center justify-between gap-3 pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]">
-        <LevelPips
-          position={question.position}
-          answered={shown?.correct ?? false}
-          missed={shown !== null && !shown.correct}
-        />
+        <div className="flex flex-col gap-1">
+          <p className="text-sm font-bold text-foreground-muted">
+            {t.level(question.level, rank(question.level))}
+            <span className="sr-only">
+              , {t.levelPosition((question.position % 5) + 1)}
+            </span>
+          </p>
+          <LevelPips
+            position={question.position}
+            answered={shown?.correct ?? false}
+            missed={shown !== null && !shown.correct}
+          />
+        </div>
         <div className="flex flex-col items-end gap-0.5">
           <StreakPill
             score={score}
