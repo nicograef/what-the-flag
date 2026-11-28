@@ -12,7 +12,7 @@ Start here, then read the PRD.
 | 3 | [design-system.md](design-system.md) | Tokens, type, components, timings, motion, accessibility |
 | 4 | [copy.md](copy.md) | Every string in German and English |
 | 5 | [analysis.md](analysis.md) | Why: review of the old UI, UX principles, variants, mechanics review |
-| 6 | Follow-up PRDs | [prd-did-you-know.md](../prds/prd-did-you-know.md), [prd-installable-app.md](../prds/prd-installable-app.md) |
+| 6 | Follow-up PRDs | [prd-did-you-know.md](../prds/prd-did-you-know.md) |
 
 ## What's in the folder
 

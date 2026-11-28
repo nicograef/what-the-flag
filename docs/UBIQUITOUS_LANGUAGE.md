@@ -73,6 +73,7 @@
 | Installed app | What The Flag launched from its home-screen icon, in its own window without the browser bar (`display: standalone`). | PWA, native app |
 | Install row | The returning home's last element, a hideable offer to install the app that never shows inside the installed app. | install banner, install button |
 | Offline shell | The cached `/` the service worker serves when a navigation's network fetch fails; it shows the error banner. | offline mode, offline game |
+| Stale page | A page whose controlling service worker a newer one replaced; it reloads on its next route change outside a run. | outdated client, old version |
 
 ## Terms of follow-up PRDs
 
@@ -89,4 +90,3 @@ These terms belong to features not yet built. Each row moves into the table abov
 | Fact check | The check that a draft's refs exist in the vendored statements and each number in its text equals a cited value. | verification | [generated content](prds/prd-generated-content.md) |
 | Unverified draft | A stored draft whose fact check fails against the current vendored data after a refetch; it ships only as an edit. | blocked fact | [generated content](prds/prd-generated-content.md) |
 | Paid batch | One draft-tool invocation with spend enabled, run after the owner approved its dry run. | job; run, which is a game term | [generated content](prds/prd-generated-content.md) |
-| Stale page | A page whose controlling service worker a newer one replaced; it reloads on its next route change outside a run. | outdated client, old version | [installable app](prds/prd-installable-app.md) |
