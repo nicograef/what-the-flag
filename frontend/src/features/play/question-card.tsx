@@ -115,7 +115,7 @@ export function QuestionCard({
           <h2
             ref={headingRef}
             tabIndex={-1}
-            className="max-w-xs text-[21px] leading-tight font-bold text-balance outline-none"
+            className="text-[21px] leading-tight font-bold text-balance outline-none"
           >
             {t.questions[question.type]}
           </h2>
