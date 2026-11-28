@@ -125,12 +125,7 @@ export function QuestionCard({
           </h2>
           <div className="flex flex-col items-center">
             {question.type.includes("_not_") && (
-              <span
-                className={cn(
-                  "relative z-10",
-                  question.prompt.kind === "flag" ? "-mb-3" : "mb-1",
-                )}
-              >
+              <span className="mb-1">
                 <NotPill />
               </span>
             )}
