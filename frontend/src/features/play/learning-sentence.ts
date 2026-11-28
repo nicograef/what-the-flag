@@ -34,6 +34,7 @@ export function learningSentence(
     region: fact.region[locale],
     spokenIn: list(fact.spokenIn ?? []),
     neighbours: list(fact.neighbours),
+    currencies: list(fact.currencies),
   };
   const row = t.sentences[missed.type];
   const tooFast = end === "wrong" && isTooFast(missed);

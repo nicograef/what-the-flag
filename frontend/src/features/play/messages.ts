@@ -14,6 +14,7 @@ export interface SentenceVars {
   spokenIn: string;
   region: string;
   neighbours: string;
+  currencies: string;
 }
 
 export const messages = defineMessages<{
@@ -207,6 +208,8 @@ export const messages = defineMessages<{
         "Welches Land grenzt an das Land mit dieser Landesvorwahl?",
       calling_code_not_neighbour:
         "Welches Land grenzt NICHT an das Land mit dieser Landesvorwahl?",
+      currency_name: "In welchem Land zahlt man mit dieser Währung?",
+      currency_not_name: "In welchem Land zahlt man NICHT mit dieser Währung?",
     },
     notPill: "NICHT",
     flag: "Flagge",
@@ -383,6 +386,14 @@ export const messages = defineMessages<{
         target: (v) =>
           `${v.target} – Landesvorwahl: ${v.prompt}, grenzt an: ${v.neighbours}.`,
       },
+      currency_name: {
+        pick: null,
+        target: (v) => `${v.target} – Währung: ${v.prompt}.`,
+      },
+      currency_not_name: {
+        pick: (v) => `${v.chosen} – Währung: ${v.prompt}.`,
+        target: (v) => `${v.target} – Währung: ${v.currencies}.`,
+      },
     },
     headCompleted: "Du hast die Welt durchgespielt",
     headFirst: "Dein erster Rekord!",
@@ -490,6 +501,9 @@ export const messages = defineMessages<{
         "Which country borders the country with this country calling code?",
       calling_code_not_neighbour:
         "Which country does NOT border the country with this country calling code?",
+      currency_name: "In which country do people pay with this currency?",
+      currency_not_name:
+        "In which country do people NOT pay with this currency?",
     },
     notPill: "NOT",
     flag: "Flag",
@@ -665,6 +679,14 @@ export const messages = defineMessages<{
         pick: (v) => `${v.chosen} – borders: ${v.target}.`,
         target: (v) =>
           `${v.target} – calling code: ${v.prompt}, borders: ${v.neighbours}.`,
+      },
+      currency_name: {
+        pick: null,
+        target: (v) => `${v.target} – currency: ${v.prompt}.`,
+      },
+      currency_not_name: {
+        pick: (v) => `${v.chosen} – currency: ${v.prompt}.`,
+        target: (v) => `${v.target} – currency: ${v.currencies}.`,
       },
     },
     headCompleted: "You've played the whole world",

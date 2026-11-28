@@ -135,6 +135,7 @@ Parameters:
 | `{spokenIn}` | `fact.spokenIn`, joined with `Intl.ListFormat` |
 | `{region}` | `fact.region` |
 | `{neighbours}` | `fact.neighbours`, joined with `Intl.ListFormat` |
+| `{currencies}` | `fact.currencies`, joined with `Intl.ListFormat` |
 
 Article rule: a country name never follows an article or a preposition.
 It stands before a dash or after a colon, as in "Schweiz – Hauptstadt: Bern". German needs an article for names such as "die Schweiz", and the catalogue has none.
@@ -167,6 +168,8 @@ It stands before a dash or after a colon, as in "Schweiz – Hauptstadt: Bern". 
 | `calling_code_capital` | {chosen} – Hauptstadt: {pick}. / {chosen} – capital: {pick}. | {target} – Landesvorwahl: {prompt}, Hauptstadt: {correct}. / {target} – calling code: {prompt}, capital: {correct}. |
 | `calling_code_neighbour` | — | {target} – Landesvorwahl: {prompt}, grenzt an: {neighbours}. / {target} – calling code: {prompt}, borders: {neighbours}. |
 | `calling_code_not_neighbour` | {chosen} – grenzt an: {target}. / {chosen} – borders: {target}. | {target} – Landesvorwahl: {prompt}, grenzt an: {neighbours}. / {target} – calling code: {prompt}, borders: {neighbours}. |
+| `currency_name` | — | {target} – Währung: {prompt}. / {target} – currency: {prompt}. |
+| `currency_not_name` | {chosen} – Währung: {prompt}. / {chosen} – currency: {prompt}. | {target} – Währung: {currencies}. / {target} – currency: {currencies}. |
 
 - "—" marks a country answer: the pick is a country, and the payload holds none of its facts.
 - In a NOT miss the pick holds the relation the question denies. Its pick sentence says so, such as "{pick} – grenzt an: {target}."
