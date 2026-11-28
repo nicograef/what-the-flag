@@ -1,0 +1,23 @@
+{
+  "judgements": [],
+  "wiktionaryCodes": {
+    "bs": {
+      "code": "sh",
+      "script": "Latn"
+    },
+    "fil": {
+      "code": "tl"
+    },
+    "hr": {
+      "code": "sh",
+      "script": "Latn"
+    },
+    "sr": {
+      "code": "sh",
+      "script": "Cyrl"
+    },
+    "zh": {
+      "code": "cmn"
+    }
+  }
+}

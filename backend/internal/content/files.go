@@ -14,25 +14,50 @@ import (
 
 // Repo-relative paths of the content files.
 const (
-	GeneratedDir     = "data/generated"
-	DerivedFactsPath = GeneratedDir + "/facts.derived.json"
-	CuratedFactsPath = "data/facts.json"
+	GeneratedDir          = "data/generated"
+	DerivedFactsPath      = GeneratedDir + "/facts.derived.json"
+	DerivedPhraseSetsPath = GeneratedDir + "/phrase-sets.derived.json"
+	CuratedFactsPath      = "data/facts.json"
+	CuratedPhraseSetsPath = "data/phrase-sets.json"
 )
+
+// CuratedPath returns the curated file of a content kind, empty for an unknown kind.
+func CuratedPath(kind string) string {
+	return map[string]string{KindFact: CuratedFactsPath, KindPhrases: CuratedPhraseSetsPath}[kind]
+}
 
 // Files holds every content file and the vendored sources content derives from, their entries in file order.
 type Files struct {
-	DerivedFacts []Item
-	Facts        []Judgement
-	Geography    []GeographyRow
+	DerivedFacts      []Item
+	DerivedPhraseSets []Item
+	Facts             []Judgement
+	PhraseSets        []Judgement
+	// WiktionaryCodes maps a catalogue language code to the code, and optionally the script, Wiktionary lists it under.
+	WiktionaryCodes map[string]WiktionaryCode
+	Geography       []GeographyRow
 }
 
-// itemJSON is an item as its generated file holds it.
+// WiktionaryCode is the Wiktionary language code and, where its table lists several, the script a catalogue code takes.
+type WiktionaryCode struct {
+	Code   string `json:"code"`
+	Script string `json:"script,omitempty"`
+}
+
+// itemJSON is an item as its generated file holds it: a fact has a text, a phrase set its language and words.
 type itemJSON struct {
-	ID     string            `json:"id"`
-	Text   country.Names     `json:"text"`
-	Source country.Source    `json:"source"`
-	Basis  map[string]string `json:"basis"`
-	Hash   string            `json:"hash"`
+	ID       string            `json:"id"`
+	Text     country.Names     `json:"text,omitzero"`
+	Language string            `json:"language,omitempty"`
+	Lang     string            `json:"lang,omitempty"`
+	Dir      string            `json:"dir,omitempty"`
+	Words    []country.Word    `json:"words,omitempty"`
+	Source   country.Source    `json:"source"`
+	Basis    map[string]string `json:"basis"`
+	Hash     string            `json:"hash"`
+}
+
+func (it itemJSON) item() Item {
+	return Item{ID: it.ID, Text: it.Text, Language: it.Language, Lang: it.Lang, Dir: it.Dir, Words: it.Words, Source: it.Source, Basis: it.Basis}
 }
 
 // Load reads every content file from a file system rooted at the repository, for readers of the committed state.
@@ -45,27 +70,49 @@ func Load(fsys fs.FS) (Files, error) {
 	if f.DerivedFacts, err = readItems(fsys, DerivedFactsPath); err != nil {
 		return Files{}, err
 	}
+	if f.DerivedPhraseSets, err = readItems(fsys, DerivedPhraseSetsPath); err != nil {
+		return Files{}, err
+	}
 	return f, nil
 }
 
 // LoadInputs reads the curated files and the vendored sources, for the importer, which renders the generated files itself.
 func LoadInputs(fsys fs.FS) (Files, error) {
 	var f Files
-	var curated struct {
+	var facts struct {
 		Judgements []Judgement `json:"judgements"`
 	}
-	if err := readStrict(fsys, CuratedFactsPath, &curated); err != nil {
+	if err := readCurated(fsys, CuratedFactsPath, &facts, &facts.Judgements); err != nil {
 		return Files{}, err
 	}
-	if curated.Judgements == nil {
-		return Files{}, fmt.Errorf("%s: no judgements array", CuratedFactsPath)
+	f.Facts = facts.Judgements
+	var phrases struct {
+		Judgements      []Judgement               `json:"judgements"`
+		WiktionaryCodes map[string]WiktionaryCode `json:"wiktionaryCodes"`
 	}
-	f.Facts = curated.Judgements
+	if err := readCurated(fsys, CuratedPhraseSetsPath, &phrases, &phrases.Judgements); err != nil {
+		return Files{}, err
+	}
+	if phrases.WiktionaryCodes == nil {
+		return Files{}, fmt.Errorf("%s: no wiktionaryCodes object", CuratedPhraseSetsPath)
+	}
+	f.PhraseSets, f.WiktionaryCodes = phrases.Judgements, phrases.WiktionaryCodes
 	var err error
 	if f.Geography, err = ReadGeography(fsys); err != nil {
 		return Files{}, err
 	}
 	return f, nil
+}
+
+// readCurated decodes a curated file into v, whose judgements must hold an array.
+func readCurated(fsys fs.FS, name string, v any, judgements *[]Judgement) error {
+	if err := readStrict(fsys, name, v); err != nil {
+		return err
+	}
+	if *judgements == nil {
+		return fmt.Errorf("%s: no judgements array", name)
+	}
+	return nil
 }
 
 func readItems(fsys fs.FS, name string) ([]Item, error) {
@@ -79,7 +126,7 @@ func readItems(fsys fs.FS, name string) ([]Item, error) {
 	}
 	items := make([]Item, len(file.Items))
 	for i, it := range file.Items {
-		items[i] = Item{ID: it.ID, Text: it.Text, Source: it.Source, Basis: it.Basis}
+		items[i] = it.item()
 		if h := items[i].Hash(); it.Hash != h {
 			return nil, fmt.Errorf("%s: %s: hash %q is not the item's hash %q", name, it.ID, it.Hash, h)
 		}
@@ -111,7 +158,10 @@ func MarshalItems(items []Item) ([]byte, error) {
 		Items []itemJSON `json:"items"`
 	}{Items: make([]itemJSON, len(sorted))}
 	for i, it := range sorted {
-		file.Items[i] = itemJSON{ID: it.ID, Text: it.Text, Source: it.Source, Basis: it.Basis, Hash: it.Hash()}
+		file.Items[i] = itemJSON{
+			ID: it.ID, Text: it.Text, Language: it.Language, Lang: it.Lang, Dir: it.Dir, Words: it.Words,
+			Source: it.Source, Basis: it.Basis, Hash: it.Hash(),
+		}
 	}
 	raw, err := json.MarshalIndent(file, "", "  ")
 	if err != nil {

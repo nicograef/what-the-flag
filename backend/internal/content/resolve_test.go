@@ -30,6 +30,13 @@ func TestResolve(t *testing.T) {
 	files := func(js ...Judgement) Files {
 		return Files{DerivedFacts: []Item{ratio, capital}, Facts: js}
 	}
+	ar := arabic()
+	phrases := Item{ID: ar.ID, Language: ar.Language, Lang: ar.Lang, Dir: ar.Dir, Words: ar.Words, Source: ar.Source,
+		Basis: map[string]string{"hello": "1"}}
+	phraseFiles := func(js ...Judgement) Files {
+		return Files{DerivedPhraseSets: []Item{phrases}, PhraseSets: js}
+	}
+	limited := arabic()
 
 	tests := []struct {
 		name  string
@@ -74,6 +81,22 @@ func TestResolve(t *testing.T) {
 			ratio.ID, StatusInvalid, `de "13" equals no basis value`, ""},
 		{"missing field", files(Judgement{ID: ratio.ID, Status: StatusRejected, Hash: ratio.Hash()}),
 			ratio.ID, StatusInvalid, "a rejected judgement needs a reason", ""},
+
+		{"id of another kind", files(Judgement{ID: phrases.ID, Status: StatusAccepted, Hash: phrases.Hash()}),
+			phrases.ID, "", "data/facts.json: phrases.ar: a phrases id in the fact file; move it to data/phrase-sets.json", ""},
+		{"phrase set accepted", phraseFiles(Judgement{ID: phrases.ID, Status: StatusAccepted, Hash: phrases.Hash()}),
+			phrases.ID, StatusAccepted, "", "سلام"},
+		{"phrase set edited", phraseFiles(Judgement{ID: phrases.ID, Status: StatusEdited, Hash: phrases.Hash(), Reason: "everyday greeting",
+			Words: append([]country.Word{{Key: "hello", Word: "مرحبا", Transliteration: "marḥaban"}}, ar.Words[1:]...)}),
+			phrases.ID, StatusEdited, "", "مرحبا"},
+		{"phrase set edit fails a check", phraseFiles(Judgement{ID: phrases.ID, Status: StatusEdited, Hash: phrases.Hash(), Reason: "shorter",
+			Words: ar.Words[:3]}), phrases.ID, StatusInvalid, "the edited set cannot ship: 3 words, under 4", ""},
+		{"written limited phrase set", phraseFiles(Judgement{ID: "phrases.ar.DJ", Status: StatusWritten, Words: limited.Words,
+			Lang: "ar", Dir: "rtl", Source: &wiktionary}), "phrases.ar.DJ", StatusWritten, "", "سلام"},
+		{"written phrase set limited where not official", phraseFiles(Judgement{ID: "phrases.ar.UZ", Status: StatusWritten, Words: limited.Words,
+			Lang: "ar", Dir: "rtl", Source: &wiktionary}), "phrases.ar.UZ", StatusInvalid, "limited to UZ, where ar is not official", ""},
+		{"written phrase set without dir", phraseFiles(Judgement{ID: "phrases.ar.DJ", Status: StatusWritten, Words: limited.Words,
+			Lang: "ar", Source: &wiktionary}), "phrases.ar.DJ", "", "a written judgement needs a dir", ""},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -93,10 +116,20 @@ func TestResolve(t *testing.T) {
 			case tt.problem != "" && !strings.Contains(strings.Join(res.Problems, "\n"), tt.problem):
 				t.Errorf("problems %q lack %q", res.Problems, tt.problem)
 			}
+			// ships is a fact's de text, or a phrase set's first word, in any country.
 			var ships string
-			for _, f := range res.Facts[tt.id[5:7]] {
-				if f.ID == tt.id {
-					ships = f.Text.De
+			for _, facts := range res.Facts {
+				for _, f := range facts {
+					if f.ID == tt.id {
+						ships = f.Text.De
+					}
+				}
+			}
+			for _, sets := range res.PhraseSets {
+				for _, s := range sets {
+					if s.ID == tt.id {
+						ships = s.Words[0].Word
+					}
 				}
 			}
 			if ships != tt.ships {
