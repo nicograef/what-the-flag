@@ -1,0 +1,4774 @@
+{
+  "items": [
+    {
+      "id": "fact.AD.area-vs-germany",
+      "text": {
+        "de": "Andorra – Fläche: Deutschland ist etwa 760-mal so groß.",
+        "en": "Andorra – area: Germany is about 760 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "468",
+        "germanyArea": "357114",
+        "ratio": "763.0641"
+      },
+      "hash": "92ba8d87c355"
+    },
+    {
+      "id": "fact.AD.currency-shared",
+      "text": {
+        "de": "Andorra – Währung: gilt auch in 26 weiteren Ländern.",
+        "en": "Andorra – currency: also used in 26 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "AT BE BG CY DE EE ES FI FR GR HR IE IT LT LU LV MC ME MT NL PT SI SK SM VA XK",
+        "count": "26",
+        "currency": "EUR"
+      },
+      "hash": "bb2ac80e2216"
+    },
+    {
+      "id": "fact.AD.landlocked",
+      "text": {
+        "de": "Andorra – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Andorra – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "b8296fdbf1ec"
+    },
+    {
+      "id": "fact.AE.area-vs-germany",
+      "text": {
+        "de": "Vereinigte Arabische Emirate – Fläche: Deutschland ist etwa 4,3-mal so groß.",
+        "en": "United Arab Emirates – area: Germany is about 4.3 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "83600",
+        "germanyArea": "357114",
+        "ratio": "4.2717"
+      },
+      "hash": "0f4a69d8f3ab"
+    },
+    {
+      "id": "fact.AF.landlocked",
+      "text": {
+        "de": "Afghanistan – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Afghanistan – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "ddf6dd2fc0f0"
+    },
+    {
+      "id": "fact.AG.area-vs-germany",
+      "text": {
+        "de": "Antigua und Barbuda – Fläche: Deutschland ist etwa 810-mal so groß.",
+        "en": "Antigua and Barbuda – area: Germany is about 810 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "442",
+        "germanyArea": "357114",
+        "ratio": "807.9502"
+      },
+      "hash": "87f25229e108"
+    },
+    {
+      "id": "fact.AG.calling-code-shared",
+      "text": {
+        "de": "Antigua und Barbuda – Landesvorwahl: geteilt mit 12 weiteren Ländern.",
+        "en": "Antigua and Barbuda – calling code: shared with 12 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "callingCode": "+1",
+        "count": "12",
+        "sharedWith": "BB BS CA DM DO GD JM KN LC TT US VC"
+      },
+      "hash": "931a291bfd02"
+    },
+    {
+      "id": "fact.AG.currency-shared",
+      "text": {
+        "de": "Antigua und Barbuda – Währung: gilt auch in 5 weiteren Ländern.",
+        "en": "Antigua and Barbuda – currency: also used in 5 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "DM GD KN LC VC",
+        "count": "5",
+        "currency": "XCD"
+      },
+      "hash": "ee7c43eae42c"
+    },
+    {
+      "id": "fact.AL.area-vs-germany",
+      "text": {
+        "de": "Albanien – Fläche: Deutschland ist etwa 12-mal so groß.",
+        "en": "Albania – area: Germany is about 12 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "28748",
+        "germanyArea": "357114",
+        "ratio": "12.4222"
+      },
+      "hash": "48b9eec9cefc"
+    },
+    {
+      "id": "fact.AM.area-vs-germany",
+      "text": {
+        "de": "Armenien – Fläche: Deutschland ist etwa 12-mal so groß.",
+        "en": "Armenia – area: Germany is about 12 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "29743",
+        "germanyArea": "357114",
+        "ratio": "12.0067"
+      },
+      "hash": "bc77a463842f"
+    },
+    {
+      "id": "fact.AM.landlocked",
+      "text": {
+        "de": "Armenien – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Armenia – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "e8815d7f4e63"
+    },
+    {
+      "id": "fact.AO.area-vs-germany",
+      "text": {
+        "de": "Angola – Fläche: etwa 3,5-mal so groß wie Deutschland.",
+        "en": "Angola – area: about 3.5 times the size of Germany."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "1246700",
+        "germanyArea": "357114",
+        "ratio": "3.4910"
+      },
+      "hash": "70e0749c4547"
+    },
+    {
+      "id": "fact.AR.area-vs-germany",
+      "text": {
+        "de": "Argentinien – Fläche: etwa 7,8-mal so groß wie Deutschland.",
+        "en": "Argentina – area: about 7.8 times the size of Germany."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "2780400",
+        "germanyArea": "357114",
+        "ratio": "7.7857"
+      },
+      "hash": "df14cebb154e"
+    },
+    {
+      "id": "fact.AT.area-vs-germany",
+      "text": {
+        "de": "Österreich – Fläche: Deutschland ist etwa 4,3-mal so groß.",
+        "en": "Austria – area: Germany is about 4.3 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "83871",
+        "germanyArea": "357114",
+        "ratio": "4.2579"
+      },
+      "hash": "64e1d190fe95"
+    },
+    {
+      "id": "fact.AT.currency-shared",
+      "text": {
+        "de": "Österreich – Währung: gilt auch in 26 weiteren Ländern.",
+        "en": "Austria – currency: also used in 26 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "AD BE BG CY DE EE ES FI FR GR HR IE IT LT LU LV MC ME MT NL PT SI SK SM VA XK",
+        "count": "26",
+        "currency": "EUR"
+      },
+      "hash": "02b13f1dcd3b"
+    },
+    {
+      "id": "fact.AT.landlocked",
+      "text": {
+        "de": "Österreich – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Austria – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "5782529021fe"
+    },
+    {
+      "id": "fact.AU.area-vs-germany",
+      "text": {
+        "de": "Australien – Fläche: etwa 22-mal so groß wie Deutschland.",
+        "en": "Australia – area: about 22 times the size of Germany."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "7692024",
+        "germanyArea": "357114",
+        "ratio": "21.5394"
+      },
+      "hash": "2bf13a2417c0"
+    },
+    {
+      "id": "fact.AU.currency-shared",
+      "text": {
+        "de": "Australien – Währung: gilt auch in 3 weiteren Ländern.",
+        "en": "Australia – currency: also used in 3 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "KI NR TV",
+        "count": "3",
+        "currency": "AUD"
+      },
+      "hash": "e175330a365d"
+    },
+    {
+      "id": "fact.AZ.area-vs-germany",
+      "text": {
+        "de": "Aserbaidschan – Fläche: Deutschland ist etwa 4,1-mal so groß.",
+        "en": "Azerbaijan – area: Germany is about 4.1 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "86600",
+        "germanyArea": "357114",
+        "ratio": "4.1237"
+      },
+      "hash": "2b6265ac94ab"
+    },
+    {
+      "id": "fact.AZ.landlocked",
+      "text": {
+        "de": "Aserbaidschan – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Azerbaijan – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "7c6eea29228b"
+    },
+    {
+      "id": "fact.BA.area-vs-germany",
+      "text": {
+        "de": "Bosnien und Herzegowina – Fläche: Deutschland ist etwa 7,0-mal so groß.",
+        "en": "Bosnia and Herzegovina – area: Germany is about 7.0 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "51209",
+        "germanyArea": "357114",
+        "ratio": "6.9737"
+      },
+      "hash": "0b431a0150d8"
+    },
+    {
+      "id": "fact.BB.area-vs-germany",
+      "text": {
+        "de": "Barbados – Fläche: Deutschland ist etwa 830-mal so groß.",
+        "en": "Barbados – area: Germany is about 830 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "430",
+        "germanyArea": "357114",
+        "ratio": "830.4977"
+      },
+      "hash": "e4a178446e6f"
+    },
+    {
+      "id": "fact.BB.calling-code-shared",
+      "text": {
+        "de": "Barbados – Landesvorwahl: geteilt mit 12 weiteren Ländern.",
+        "en": "Barbados – calling code: shared with 12 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "callingCode": "+1",
+        "count": "12",
+        "sharedWith": "AG BS CA DM DO GD JM KN LC TT US VC"
+      },
+      "hash": "ae3e433bca3a"
+    },
+    {
+      "id": "fact.BD.area-vs-germany",
+      "text": {
+        "de": "Bangladesch – Fläche: Deutschland ist etwa 2,4-mal so groß.",
+        "en": "Bangladesh – area: Germany is about 2.4 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "147570",
+        "germanyArea": "357114",
+        "ratio": "2.4200"
+      },
+      "hash": "969dd449722a"
+    },
+    {
+      "id": "fact.BE.area-vs-germany",
+      "text": {
+        "de": "Belgien – Fläche: Deutschland ist etwa 12-mal so groß.",
+        "en": "Belgium – area: Germany is about 12 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "30528",
+        "germanyArea": "357114",
+        "ratio": "11.6979"
+      },
+      "hash": "48d1c292f41a"
+    },
+    {
+      "id": "fact.BE.currency-shared",
+      "text": {
+        "de": "Belgien – Währung: gilt auch in 26 weiteren Ländern.",
+        "en": "Belgium – currency: also used in 26 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "AD AT BG CY DE EE ES FI FR GR HR IE IT LT LU LV MC ME MT NL PT SI SK SM VA XK",
+        "count": "26",
+        "currency": "EUR"
+      },
+      "hash": "33903a913ef5"
+    },
+    {
+      "id": "fact.BF.currency-shared",
+      "text": {
+        "de": "Burkina Faso – Währung: gilt auch in 7 weiteren Ländern.",
+        "en": "Burkina Faso – currency: also used in 7 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "BJ CI GW ML NE SN TG",
+        "count": "7",
+        "currency": "XOF"
+      },
+      "hash": "9c1a03c64f4a"
+    },
+    {
+      "id": "fact.BF.landlocked",
+      "text": {
+        "de": "Burkina Faso – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Burkina Faso – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "6c56ca0afcbc"
+    },
+    {
+      "id": "fact.BG.area-vs-germany",
+      "text": {
+        "de": "Bulgarien – Fläche: Deutschland ist etwa 3,2-mal so groß.",
+        "en": "Bulgaria – area: Germany is about 3.2 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "110879",
+        "germanyArea": "357114",
+        "ratio": "3.2208"
+      },
+      "hash": "7a87195aa799"
+    },
+    {
+      "id": "fact.BG.currency-shared",
+      "text": {
+        "de": "Bulgarien – Währung: gilt auch in 26 weiteren Ländern.",
+        "en": "Bulgaria – currency: also used in 26 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "AD AT BE CY DE EE ES FI FR GR HR IE IT LT LU LV MC ME MT NL PT SI SK SM VA XK",
+        "count": "26",
+        "currency": "EUR"
+      },
+      "hash": "f47620f25858"
+    },
+    {
+      "id": "fact.BH.area-vs-germany",
+      "text": {
+        "de": "Bahrain – Fläche: Deutschland ist etwa 470-mal so groß.",
+        "en": "Bahrain – area: Germany is about 470 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "765",
+        "germanyArea": "357114",
+        "ratio": "466.8157"
+      },
+      "hash": "cca23912d8b4"
+    },
+    {
+      "id": "fact.BI.area-vs-germany",
+      "text": {
+        "de": "Burundi – Fläche: Deutschland ist etwa 13-mal so groß.",
+        "en": "Burundi – area: Germany is about 13 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "27834",
+        "germanyArea": "357114",
+        "ratio": "12.8301"
+      },
+      "hash": "430cc45d5cdb"
+    },
+    {
+      "id": "fact.BI.landlocked",
+      "text": {
+        "de": "Burundi – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Burundi – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "98d4030a8b50"
+    },
+    {
+      "id": "fact.BJ.area-vs-germany",
+      "text": {
+        "de": "Benin – Fläche: Deutschland ist etwa 3,2-mal so groß.",
+        "en": "Benin – area: Germany is about 3.2 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "112622",
+        "germanyArea": "357114",
+        "ratio": "3.1709"
+      },
+      "hash": "7cae8d75ee20"
+    },
+    {
+      "id": "fact.BJ.currency-shared",
+      "text": {
+        "de": "Benin – Währung: gilt auch in 7 weiteren Ländern.",
+        "en": "Benin – currency: also used in 7 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "BF CI GW ML NE SN TG",
+        "count": "7",
+        "currency": "XOF"
+      },
+      "hash": "4c1569297388"
+    },
+    {
+      "id": "fact.BN.area-vs-germany",
+      "text": {
+        "de": "Brunei Darussalam – Fläche: Deutschland ist etwa 62-mal so groß.",
+        "en": "Brunei – area: Germany is about 62 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "5765",
+        "germanyArea": "357114",
+        "ratio": "61.9452"
+      },
+      "hash": "bf6ee4719cd2"
+    },
+    {
+      "id": "fact.BO.area-vs-germany",
+      "text": {
+        "de": "Bolivien – Fläche: etwa 3,1-mal so groß wie Deutschland.",
+        "en": "Bolivia – area: about 3.1 times the size of Germany."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "1098581",
+        "germanyArea": "357114",
+        "ratio": "3.0763"
+      },
+      "hash": "f3dd5cb56f75"
+    },
+    {
+      "id": "fact.BO.landlocked",
+      "text": {
+        "de": "Bolivien – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Bolivia – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "7e1a894881d8"
+    },
+    {
+      "id": "fact.BR.area-rank",
+      "text": {
+        "de": "Brasilien – Fläche: eines der 5 größten Länder der Welt.",
+        "en": "Brazil – area: one of the 5 largest countries in the world."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "8515767",
+        "band": "5",
+        "largestRank": "5"
+      },
+      "hash": "41bdf8e77452"
+    },
+    {
+      "id": "fact.BR.area-vs-germany",
+      "text": {
+        "de": "Brasilien – Fläche: etwa 24-mal so groß wie Deutschland.",
+        "en": "Brazil – area: about 24 times the size of Germany."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "8515767",
+        "germanyArea": "357114",
+        "ratio": "23.8461"
+      },
+      "hash": "ee2bf7e105de"
+    },
+    {
+      "id": "fact.BS.area-vs-germany",
+      "text": {
+        "de": "Bahamas – Fläche: Deutschland ist etwa 26-mal so groß.",
+        "en": "Bahamas – area: Germany is about 26 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "13943",
+        "germanyArea": "357114",
+        "ratio": "25.6124"
+      },
+      "hash": "de7afa3cf7be"
+    },
+    {
+      "id": "fact.BS.calling-code-shared",
+      "text": {
+        "de": "Bahamas – Landesvorwahl: geteilt mit 12 weiteren Ländern.",
+        "en": "Bahamas – calling code: shared with 12 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "callingCode": "+1",
+        "count": "12",
+        "sharedWith": "AG BB CA DM DO GD JM KN LC TT US VC"
+      },
+      "hash": "f90b41b310eb"
+    },
+    {
+      "id": "fact.BT.area-vs-germany",
+      "text": {
+        "de": "Bhutan – Fläche: Deutschland ist etwa 9,3-mal so groß.",
+        "en": "Bhutan – area: Germany is about 9.3 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "38394",
+        "germanyArea": "357114",
+        "ratio": "9.3013"
+      },
+      "hash": "50b28e7f9ed3"
+    },
+    {
+      "id": "fact.BT.landlocked",
+      "text": {
+        "de": "Bhutan – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Bhutan – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "892d962041e0"
+    },
+    {
+      "id": "fact.BW.landlocked",
+      "text": {
+        "de": "Botsuana – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Botswana – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "d1a7e97989f0"
+    },
+    {
+      "id": "fact.BY.landlocked",
+      "text": {
+        "de": "Belarus – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Belarus – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "236b635e3066"
+    },
+    {
+      "id": "fact.BZ.area-vs-germany",
+      "text": {
+        "de": "Belize – Fläche: Deutschland ist etwa 16-mal so groß.",
+        "en": "Belize – area: Germany is about 16 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "22966",
+        "germanyArea": "357114",
+        "ratio": "15.5497"
+      },
+      "hash": "afd6ed88c55b"
+    },
+    {
+      "id": "fact.CA.area-rank",
+      "text": {
+        "de": "Kanada – Fläche: eines der 5 größten Länder der Welt.",
+        "en": "Canada – area: one of the 5 largest countries in the world."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "9984670",
+        "band": "5",
+        "largestRank": "2"
+      },
+      "hash": "cc56a9558774"
+    },
+    {
+      "id": "fact.CA.area-vs-germany",
+      "text": {
+        "de": "Kanada – Fläche: etwa 28-mal so groß wie Deutschland.",
+        "en": "Canada – area: about 28 times the size of Germany."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "9984670",
+        "germanyArea": "357114",
+        "ratio": "27.9593"
+      },
+      "hash": "92413976900b"
+    },
+    {
+      "id": "fact.CA.calling-code-shared",
+      "text": {
+        "de": "Kanada – Landesvorwahl: geteilt mit 12 weiteren Ländern.",
+        "en": "Canada – calling code: shared with 12 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "callingCode": "+1",
+        "count": "12",
+        "sharedWith": "AG BB BS DM DO GD JM KN LC TT US VC"
+      },
+      "hash": "2789ed6b2523"
+    },
+    {
+      "id": "fact.CD.area-vs-germany",
+      "text": {
+        "de": "Kongo-Kinshasa – Fläche: etwa 6,6-mal so groß wie Deutschland.",
+        "en": "DR Congo – area: about 6.6 times the size of Germany."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "2344858",
+        "germanyArea": "357114",
+        "ratio": "6.5661"
+      },
+      "hash": "13efebe58f29"
+    },
+    {
+      "id": "fact.CF.currency-shared",
+      "text": {
+        "de": "Zentralafrikanische Republik – Währung: gilt auch in 5 weiteren Ländern.",
+        "en": "Central African Republic – currency: also used in 5 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "CG CM GA GQ TD",
+        "count": "5",
+        "currency": "XAF"
+      },
+      "hash": "e7cf2588e8bb"
+    },
+    {
+      "id": "fact.CF.landlocked",
+      "text": {
+        "de": "Zentralafrikanische Republik – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Central African Republic – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "786c1fac331b"
+    },
+    {
+      "id": "fact.CG.currency-shared",
+      "text": {
+        "de": "Kongo-Brazzaville – Währung: gilt auch in 5 weiteren Ländern.",
+        "en": "Congo – currency: also used in 5 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "CF CM GA GQ TD",
+        "count": "5",
+        "currency": "XAF"
+      },
+      "hash": "47846bfe139f"
+    },
+    {
+      "id": "fact.CH.area-vs-germany",
+      "text": {
+        "de": "Schweiz – Fläche: Deutschland ist etwa 8,7-mal so groß.",
+        "en": "Switzerland – area: Germany is about 8.7 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "41284",
+        "germanyArea": "357114",
+        "ratio": "8.6502"
+      },
+      "hash": "c3f9fc83f2b8"
+    },
+    {
+      "id": "fact.CH.currency-shared",
+      "text": {
+        "de": "Schweiz – Währung: gilt auch in einem weiteren Land.",
+        "en": "Switzerland – currency: also used in one other country."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "LI",
+        "count": "1",
+        "currency": "CHF"
+      },
+      "hash": "3f0c006268a3"
+    },
+    {
+      "id": "fact.CH.landlocked",
+      "text": {
+        "de": "Schweiz – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Switzerland – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "0ed59055ffb5"
+    },
+    {
+      "id": "fact.CI.currency-shared",
+      "text": {
+        "de": "Côte d’Ivoire – Währung: gilt auch in 7 weiteren Ländern.",
+        "en": "Ivory Coast – currency: also used in 7 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "BF BJ GW ML NE SN TG",
+        "count": "7",
+        "currency": "XOF"
+      },
+      "hash": "835601fbd8c7"
+    },
+    {
+      "id": "fact.CL.area-vs-germany",
+      "text": {
+        "de": "Chile – Fläche: etwa 2,1-mal so groß wie Deutschland.",
+        "en": "Chile – area: about 2.1 times the size of Germany."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "756102",
+        "germanyArea": "357114",
+        "ratio": "2.1173"
+      },
+      "hash": "defb79209593"
+    },
+    {
+      "id": "fact.CM.currency-shared",
+      "text": {
+        "de": "Kamerun – Währung: gilt auch in 5 weiteren Ländern.",
+        "en": "Cameroon – currency: also used in 5 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "CF CG GA GQ TD",
+        "count": "5",
+        "currency": "XAF"
+      },
+      "hash": "3a2033c59ff3"
+    },
+    {
+      "id": "fact.CN.area-rank",
+      "text": {
+        "de": "China – Fläche: eines der 5 größten Länder der Welt.",
+        "en": "China – area: one of the 5 largest countries in the world."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "9706961",
+        "band": "5",
+        "largestRank": "3"
+      },
+      "hash": "69e0b6dcb743"
+    },
+    {
+      "id": "fact.CN.area-vs-germany",
+      "text": {
+        "de": "China – Fläche: etwa 27-mal so groß wie Deutschland.",
+        "en": "China – area: about 27 times the size of Germany."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "9706961",
+        "germanyArea": "357114",
+        "ratio": "27.1817"
+      },
+      "hash": "31b14b80ff86"
+    },
+    {
+      "id": "fact.CO.area-vs-germany",
+      "text": {
+        "de": "Kolumbien – Fläche: etwa 3,2-mal so groß wie Deutschland.",
+        "en": "Colombia – area: about 3.2 times the size of Germany."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "1141748",
+        "germanyArea": "357114",
+        "ratio": "3.1972"
+      },
+      "hash": "874e8c5b47d9"
+    },
+    {
+      "id": "fact.CR.area-vs-germany",
+      "text": {
+        "de": "Costa Rica – Fläche: Deutschland ist etwa 7,0-mal so groß.",
+        "en": "Costa Rica – area: Germany is about 7.0 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "51100",
+        "germanyArea": "357114",
+        "ratio": "6.9885"
+      },
+      "hash": "5c2715ae61d6"
+    },
+    {
+      "id": "fact.CU.area-vs-germany",
+      "text": {
+        "de": "Kuba – Fläche: Deutschland ist etwa 3,2-mal so groß.",
+        "en": "Cuba – area: Germany is about 3.2 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "109884",
+        "germanyArea": "357114",
+        "ratio": "3.2499"
+      },
+      "hash": "fef8a0b22c5d"
+    },
+    {
+      "id": "fact.CV.area-vs-germany",
+      "text": {
+        "de": "Cabo Verde – Fläche: Deutschland ist etwa 89-mal so groß.",
+        "en": "Cape Verde – area: Germany is about 89 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "4033",
+        "germanyArea": "357114",
+        "ratio": "88.5480"
+      },
+      "hash": "b0e8a42baa84"
+    },
+    {
+      "id": "fact.CY.area-vs-germany",
+      "text": {
+        "de": "Zypern – Fläche: Deutschland ist etwa 39-mal so groß.",
+        "en": "Cyprus – area: Germany is about 39 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "9251",
+        "germanyArea": "357114",
+        "ratio": "38.6027"
+      },
+      "hash": "91aadc6ab1b1"
+    },
+    {
+      "id": "fact.CY.currency-shared",
+      "text": {
+        "de": "Zypern – Währung: gilt auch in 26 weiteren Ländern.",
+        "en": "Cyprus – currency: also used in 26 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "AD AT BE BG DE EE ES FI FR GR HR IE IT LT LU LV MC ME MT NL PT SI SK SM VA XK",
+        "count": "26",
+        "currency": "EUR"
+      },
+      "hash": "d78b4f83dca7"
+    },
+    {
+      "id": "fact.CZ.area-vs-germany",
+      "text": {
+        "de": "Tschechien – Fläche: Deutschland ist etwa 4,5-mal so groß.",
+        "en": "Czechia – area: Germany is about 4.5 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "78865",
+        "germanyArea": "357114",
+        "ratio": "4.5282"
+      },
+      "hash": "153c4b9dccb7"
+    },
+    {
+      "id": "fact.CZ.landlocked",
+      "text": {
+        "de": "Tschechien – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Czechia – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "efc63ba81f95"
+    },
+    {
+      "id": "fact.DE.currency-shared",
+      "text": {
+        "de": "Deutschland – Währung: gilt auch in 26 weiteren Ländern.",
+        "en": "Germany – currency: also used in 26 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "AD AT BE BG CY EE ES FI FR GR HR IE IT LT LU LV MC ME MT NL PT SI SK SM VA XK",
+        "count": "26",
+        "currency": "EUR"
+      },
+      "hash": "e53b0ba05b5e"
+    },
+    {
+      "id": "fact.DJ.area-vs-germany",
+      "text": {
+        "de": "Dschibuti – Fläche: Deutschland ist etwa 15-mal so groß.",
+        "en": "Djibouti – area: Germany is about 15 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "23200",
+        "germanyArea": "357114",
+        "ratio": "15.3928"
+      },
+      "hash": "57962dac52e9"
+    },
+    {
+      "id": "fact.DK.area-vs-germany",
+      "text": {
+        "de": "Dänemark – Fläche: Deutschland ist etwa 8,3-mal so groß.",
+        "en": "Denmark – area: Germany is about 8.3 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "43094",
+        "germanyArea": "357114",
+        "ratio": "8.2869"
+      },
+      "hash": "0cbb166022df"
+    },
+    {
+      "id": "fact.DM.area-vs-germany",
+      "text": {
+        "de": "Dominica – Fläche: Deutschland ist etwa 480-mal so groß.",
+        "en": "Dominica – area: Germany is about 480 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "751",
+        "germanyArea": "357114",
+        "ratio": "475.5180"
+      },
+      "hash": "9dbfe928393f"
+    },
+    {
+      "id": "fact.DM.calling-code-shared",
+      "text": {
+        "de": "Dominica – Landesvorwahl: geteilt mit 12 weiteren Ländern.",
+        "en": "Dominica – calling code: shared with 12 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "callingCode": "+1",
+        "count": "12",
+        "sharedWith": "AG BB BS CA DO GD JM KN LC TT US VC"
+      },
+      "hash": "3e4c381ebef9"
+    },
+    {
+      "id": "fact.DM.currency-shared",
+      "text": {
+        "de": "Dominica – Währung: gilt auch in 5 weiteren Ländern.",
+        "en": "Dominica – currency: also used in 5 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "AG GD KN LC VC",
+        "count": "5",
+        "currency": "XCD"
+      },
+      "hash": "c5a8b0244da3"
+    },
+    {
+      "id": "fact.DO.area-vs-germany",
+      "text": {
+        "de": "Dominikanische Republik – Fläche: Deutschland ist etwa 7,3-mal so groß.",
+        "en": "Dominican Republic – area: Germany is about 7.3 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "48671",
+        "germanyArea": "357114",
+        "ratio": "7.3373"
+      },
+      "hash": "6c578204296c"
+    },
+    {
+      "id": "fact.DO.calling-code-shared",
+      "text": {
+        "de": "Dominikanische Republik – Landesvorwahl: geteilt mit 12 weiteren Ländern.",
+        "en": "Dominican Republic – calling code: shared with 12 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "callingCode": "+1",
+        "count": "12",
+        "sharedWith": "AG BB BS CA DM GD JM KN LC TT US VC"
+      },
+      "hash": "f73558d18383"
+    },
+    {
+      "id": "fact.DZ.area-vs-germany",
+      "text": {
+        "de": "Algerien – Fläche: etwa 6,7-mal so groß wie Deutschland.",
+        "en": "Algeria – area: about 6.7 times the size of Germany."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "2381741",
+        "germanyArea": "357114",
+        "ratio": "6.6694"
+      },
+      "hash": "30b2c9cc251a"
+    },
+    {
+      "id": "fact.EC.currency-shared",
+      "text": {
+        "de": "Ecuador – Währung: gilt auch in 12 weiteren Ländern.",
+        "en": "Ecuador – currency: also used in 12 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "BS FM KH LB MH PA PW SV TL US VE ZW",
+        "count": "12",
+        "currency": "USD"
+      },
+      "hash": "609c4add050c"
+    },
+    {
+      "id": "fact.EE.area-vs-germany",
+      "text": {
+        "de": "Estland – Fläche: Deutschland ist etwa 7,9-mal so groß.",
+        "en": "Estonia – area: Germany is about 7.9 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "45227",
+        "germanyArea": "357114",
+        "ratio": "7.8960"
+      },
+      "hash": "636d2332d1b0"
+    },
+    {
+      "id": "fact.EE.currency-shared",
+      "text": {
+        "de": "Estland – Währung: gilt auch in 26 weiteren Ländern.",
+        "en": "Estonia – currency: also used in 26 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "AD AT BE BG CY DE ES FI FR GR HR IE IT LT LU LV MC ME MT NL PT SI SK SM VA XK",
+        "count": "26",
+        "currency": "EUR"
+      },
+      "hash": "b7966f7a0e9d"
+    },
+    {
+      "id": "fact.EG.area-vs-germany",
+      "text": {
+        "de": "Ägypten – Fläche: etwa 2,8-mal so groß wie Deutschland.",
+        "en": "Egypt – area: about 2.8 times the size of Germany."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "1002450",
+        "germanyArea": "357114",
+        "ratio": "2.8071"
+      },
+      "hash": "a065ffe99c0a"
+    },
+    {
+      "id": "fact.EG.currency-shared",
+      "text": {
+        "de": "Ägypten – Währung: gilt auch in einem weiteren Land.",
+        "en": "Egypt – currency: also used in one other country."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "PS",
+        "count": "1",
+        "currency": "EGP"
+      },
+      "hash": "1db1c481c878"
+    },
+    {
+      "id": "fact.ER.area-vs-germany",
+      "text": {
+        "de": "Eritrea – Fläche: Deutschland ist etwa 3,0-mal so groß.",
+        "en": "Eritrea – area: Germany is about 3.0 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "117600",
+        "germanyArea": "357114",
+        "ratio": "3.0367"
+      },
+      "hash": "2f5434c13f6b"
+    },
+    {
+      "id": "fact.ES.currency-shared",
+      "text": {
+        "de": "Spanien – Währung: gilt auch in 26 weiteren Ländern.",
+        "en": "Spain – currency: also used in 26 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "AD AT BE BG CY DE EE FI FR GR HR IE IT LT LU LV MC ME MT NL PT SI SK SM VA XK",
+        "count": "26",
+        "currency": "EUR"
+      },
+      "hash": "68c295286e4d"
+    },
+    {
+      "id": "fact.ET.area-vs-germany",
+      "text": {
+        "de": "Äthiopien – Fläche: etwa 3,1-mal so groß wie Deutschland.",
+        "en": "Ethiopia – area: about 3.1 times the size of Germany."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "1104300",
+        "germanyArea": "357114",
+        "ratio": "3.0923"
+      },
+      "hash": "0fbcba9d9663"
+    },
+    {
+      "id": "fact.ET.landlocked",
+      "text": {
+        "de": "Äthiopien – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Ethiopia – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "8355adc01e4d"
+    },
+    {
+      "id": "fact.FI.currency-shared",
+      "text": {
+        "de": "Finnland – Währung: gilt auch in 26 weiteren Ländern.",
+        "en": "Finland – currency: also used in 26 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "AD AT BE BG CY DE EE ES FR GR HR IE IT LT LU LV MC ME MT NL PT SI SK SM VA XK",
+        "count": "26",
+        "currency": "EUR"
+      },
+      "hash": "60765a4f7620"
+    },
+    {
+      "id": "fact.FJ.area-vs-germany",
+      "text": {
+        "de": "Fidschi – Fläche: Deutschland ist etwa 20-mal so groß.",
+        "en": "Fiji – area: Germany is about 20 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "18272",
+        "germanyArea": "357114",
+        "ratio": "19.5443"
+      },
+      "hash": "a6494888973a"
+    },
+    {
+      "id": "fact.FM.area-vs-germany",
+      "text": {
+        "de": "Mikronesien – Fläche: Deutschland ist etwa 510-mal so groß.",
+        "en": "Micronesia – area: Germany is about 510 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "702",
+        "germanyArea": "357114",
+        "ratio": "508.7094"
+      },
+      "hash": "47789e035998"
+    },
+    {
+      "id": "fact.FM.currency-shared",
+      "text": {
+        "de": "Mikronesien – Währung: gilt auch in 12 weiteren Ländern.",
+        "en": "Micronesia – currency: also used in 12 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "BS EC KH LB MH PA PW SV TL US VE ZW",
+        "count": "12",
+        "currency": "USD"
+      },
+      "hash": "9e2101402d78"
+    },
+    {
+      "id": "fact.FR.currency-shared",
+      "text": {
+        "de": "Frankreich – Währung: gilt auch in 26 weiteren Ländern.",
+        "en": "France – currency: also used in 26 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "AD AT BE BG CY DE EE ES FI GR HR IE IT LT LU LV MC ME MT NL PT SI SK SM VA XK",
+        "count": "26",
+        "currency": "EUR"
+      },
+      "hash": "d06fb20a0231"
+    },
+    {
+      "id": "fact.GA.currency-shared",
+      "text": {
+        "de": "Gabun – Währung: gilt auch in 5 weiteren Ländern.",
+        "en": "Gabon – currency: also used in 5 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "CF CG CM GQ TD",
+        "count": "5",
+        "currency": "XAF"
+      },
+      "hash": "4d286f2ce7c3"
+    },
+    {
+      "id": "fact.GD.area-vs-germany",
+      "text": {
+        "de": "Grenada – Fläche: Deutschland ist etwa 1.000-mal so groß.",
+        "en": "Grenada – area: Germany is about 1,000 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "344",
+        "germanyArea": "357114",
+        "ratio": "1038.1221"
+      },
+      "hash": "79a85f038252"
+    },
+    {
+      "id": "fact.GD.calling-code-shared",
+      "text": {
+        "de": "Grenada – Landesvorwahl: geteilt mit 12 weiteren Ländern.",
+        "en": "Grenada – calling code: shared with 12 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "callingCode": "+1",
+        "count": "12",
+        "sharedWith": "AG BB BS CA DM DO JM KN LC TT US VC"
+      },
+      "hash": "5d24c94eca40"
+    },
+    {
+      "id": "fact.GD.currency-shared",
+      "text": {
+        "de": "Grenada – Währung: gilt auch in 5 weiteren Ländern.",
+        "en": "Grenada – currency: also used in 5 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "AG DM KN LC VC",
+        "count": "5",
+        "currency": "XCD"
+      },
+      "hash": "c3725df27df0"
+    },
+    {
+      "id": "fact.GE.area-vs-germany",
+      "text": {
+        "de": "Georgien – Fläche: Deutschland ist etwa 5,1-mal so groß.",
+        "en": "Georgia – area: Germany is about 5.1 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "69700",
+        "germanyArea": "357114",
+        "ratio": "5.1236"
+      },
+      "hash": "05642d41d12c"
+    },
+    {
+      "id": "fact.GM.area-vs-germany",
+      "text": {
+        "de": "Gambia – Fläche: Deutschland ist etwa 33-mal so groß.",
+        "en": "Gambia – area: Germany is about 33 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "10689",
+        "germanyArea": "357114",
+        "ratio": "33.4095"
+      },
+      "hash": "7a09ba7154bb"
+    },
+    {
+      "id": "fact.GQ.area-vs-germany",
+      "text": {
+        "de": "Äquatorialguinea – Fläche: Deutschland ist etwa 13-mal so groß.",
+        "en": "Equatorial Guinea – area: Germany is about 13 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "28051",
+        "germanyArea": "357114",
+        "ratio": "12.7309"
+      },
+      "hash": "6dc0fc66d67d"
+    },
+    {
+      "id": "fact.GQ.currency-shared",
+      "text": {
+        "de": "Äquatorialguinea – Währung: gilt auch in 5 weiteren Ländern.",
+        "en": "Equatorial Guinea – currency: also used in 5 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "CF CG CM GA TD",
+        "count": "5",
+        "currency": "XAF"
+      },
+      "hash": "a7728c0b6f01"
+    },
+    {
+      "id": "fact.GR.area-vs-germany",
+      "text": {
+        "de": "Griechenland – Fläche: Deutschland ist etwa 2,7-mal so groß.",
+        "en": "Greece – area: Germany is about 2.7 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "131990",
+        "germanyArea": "357114",
+        "ratio": "2.7056"
+      },
+      "hash": "4565d357197f"
+    },
+    {
+      "id": "fact.GR.currency-shared",
+      "text": {
+        "de": "Griechenland – Währung: gilt auch in 26 weiteren Ländern.",
+        "en": "Greece – currency: also used in 26 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "AD AT BE BG CY DE EE ES FI FR HR IE IT LT LU LV MC ME MT NL PT SI SK SM VA XK",
+        "count": "26",
+        "currency": "EUR"
+      },
+      "hash": "6ecbcc22c359"
+    },
+    {
+      "id": "fact.GT.area-vs-germany",
+      "text": {
+        "de": "Guatemala – Fläche: Deutschland ist etwa 3,3-mal so groß.",
+        "en": "Guatemala – area: Germany is about 3.3 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "108889",
+        "germanyArea": "357114",
+        "ratio": "3.2796"
+      },
+      "hash": "0a517696fa2b"
+    },
+    {
+      "id": "fact.GW.area-vs-germany",
+      "text": {
+        "de": "Guinea-Bissau – Fläche: Deutschland ist etwa 9,9-mal so groß.",
+        "en": "Guinea-Bissau – area: Germany is about 9.9 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "36125",
+        "germanyArea": "357114",
+        "ratio": "9.8855"
+      },
+      "hash": "b3ff101db1ea"
+    },
+    {
+      "id": "fact.GW.currency-shared",
+      "text": {
+        "de": "Guinea-Bissau – Währung: gilt auch in 7 weiteren Ländern.",
+        "en": "Guinea-Bissau – currency: also used in 7 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "BF BJ CI ML NE SN TG",
+        "count": "7",
+        "currency": "XOF"
+      },
+      "hash": "e8c6271512d1"
+    },
+    {
+      "id": "fact.HN.area-vs-germany",
+      "text": {
+        "de": "Honduras – Fläche: Deutschland ist etwa 3,2-mal so groß.",
+        "en": "Honduras – area: Germany is about 3.2 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "112492",
+        "germanyArea": "357114",
+        "ratio": "3.1746"
+      },
+      "hash": "2c7f908fba06"
+    },
+    {
+      "id": "fact.HR.area-vs-germany",
+      "text": {
+        "de": "Kroatien – Fläche: Deutschland ist etwa 6,3-mal so groß.",
+        "en": "Croatia – area: Germany is about 6.3 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "56594",
+        "germanyArea": "357114",
+        "ratio": "6.3101"
+      },
+      "hash": "fff1eea6ccf0"
+    },
+    {
+      "id": "fact.HR.currency-shared",
+      "text": {
+        "de": "Kroatien – Währung: gilt auch in 26 weiteren Ländern.",
+        "en": "Croatia – currency: also used in 26 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "AD AT BE BG CY DE EE ES FI FR GR IE IT LT LU LV MC ME MT NL PT SI SK SM VA XK",
+        "count": "26",
+        "currency": "EUR"
+      },
+      "hash": "ed11288343a0"
+    },
+    {
+      "id": "fact.HT.area-vs-germany",
+      "text": {
+        "de": "Haiti – Fläche: Deutschland ist etwa 13-mal so groß.",
+        "en": "Haiti – area: Germany is about 13 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "27750",
+        "germanyArea": "357114",
+        "ratio": "12.8690"
+      },
+      "hash": "87de5ce115fa"
+    },
+    {
+      "id": "fact.HU.area-vs-germany",
+      "text": {
+        "de": "Ungarn – Fläche: Deutschland ist etwa 3,8-mal so groß.",
+        "en": "Hungary – area: Germany is about 3.8 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "93028",
+        "germanyArea": "357114",
+        "ratio": "3.8388"
+      },
+      "hash": "7d529e4dcd89"
+    },
+    {
+      "id": "fact.HU.landlocked",
+      "text": {
+        "de": "Ungarn – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Hungary – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "388a7dc171b3"
+    },
+    {
+      "id": "fact.ID.area-vs-germany",
+      "text": {
+        "de": "Indonesien – Fläche: etwa 5,3-mal so groß wie Deutschland.",
+        "en": "Indonesia – area: about 5.3 times the size of Germany."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "1904569",
+        "germanyArea": "357114",
+        "ratio": "5.3332"
+      },
+      "hash": "3c8f39026a68"
+    },
+    {
+      "id": "fact.IE.area-vs-germany",
+      "text": {
+        "de": "Irland – Fläche: Deutschland ist etwa 5,1-mal so groß.",
+        "en": "Ireland – area: Germany is about 5.1 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "70273",
+        "germanyArea": "357114",
+        "ratio": "5.0818"
+      },
+      "hash": "df529cd1029c"
+    },
+    {
+      "id": "fact.IE.currency-shared",
+      "text": {
+        "de": "Irland – Währung: gilt auch in 26 weiteren Ländern.",
+        "en": "Ireland – currency: also used in 26 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "AD AT BE BG CY DE EE ES FI FR GR HR IT LT LU LV MC ME MT NL PT SI SK SM VA XK",
+        "count": "26",
+        "currency": "EUR"
+      },
+      "hash": "a1c4291c2983"
+    },
+    {
+      "id": "fact.IL.area-vs-germany",
+      "text": {
+        "de": "Israel – Fläche: Deutschland ist etwa 17-mal so groß.",
+        "en": "Israel – area: Germany is about 17 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "20770",
+        "germanyArea": "357114",
+        "ratio": "17.1937"
+      },
+      "hash": "11cd51e1bf12"
+    },
+    {
+      "id": "fact.IL.currency-shared",
+      "text": {
+        "de": "Israel – Währung: gilt auch in einem weiteren Land.",
+        "en": "Israel – currency: also used in one other country."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "PS",
+        "count": "1",
+        "currency": "ILS"
+      },
+      "hash": "b545814021f7"
+    },
+    {
+      "id": "fact.IN.area-vs-germany",
+      "text": {
+        "de": "Indien – Fläche: etwa 9,2-mal so groß wie Deutschland.",
+        "en": "India – area: about 9.2 times the size of Germany."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "3287590",
+        "germanyArea": "357114",
+        "ratio": "9.2060"
+      },
+      "hash": "920f319d1efc"
+    },
+    {
+      "id": "fact.IN.currency-shared",
+      "text": {
+        "de": "Indien – Währung: gilt auch in einem weiteren Land.",
+        "en": "India – currency: also used in one other country."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "BT",
+        "count": "1",
+        "currency": "INR"
+      },
+      "hash": "90a60bb531f2"
+    },
+    {
+      "id": "fact.IR.area-vs-germany",
+      "text": {
+        "de": "Iran – Fläche: etwa 4,6-mal so groß wie Deutschland.",
+        "en": "Iran – area: about 4.6 times the size of Germany."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "1648195",
+        "germanyArea": "357114",
+        "ratio": "4.6153"
+      },
+      "hash": "557e7382c2e0"
+    },
+    {
+      "id": "fact.IS.area-vs-germany",
+      "text": {
+        "de": "Island – Fläche: Deutschland ist etwa 3,5-mal so groß.",
+        "en": "Iceland – area: Germany is about 3.5 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "103000",
+        "germanyArea": "357114",
+        "ratio": "3.4671"
+      },
+      "hash": "6191c67ee533"
+    },
+    {
+      "id": "fact.IT.currency-shared",
+      "text": {
+        "de": "Italien – Währung: gilt auch in 26 weiteren Ländern.",
+        "en": "Italy – currency: also used in 26 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "AD AT BE BG CY DE EE ES FI FR GR HR IE LT LU LV MC ME MT NL PT SI SK SM VA XK",
+        "count": "26",
+        "currency": "EUR"
+      },
+      "hash": "c7c673c09d58"
+    },
+    {
+      "id": "fact.JM.area-vs-germany",
+      "text": {
+        "de": "Jamaika – Fläche: Deutschland ist etwa 32-mal so groß.",
+        "en": "Jamaica – area: Germany is about 32 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "10991",
+        "germanyArea": "357114",
+        "ratio": "32.4915"
+      },
+      "hash": "712c24e5c904"
+    },
+    {
+      "id": "fact.JM.calling-code-shared",
+      "text": {
+        "de": "Jamaika – Landesvorwahl: geteilt mit 12 weiteren Ländern.",
+        "en": "Jamaica – calling code: shared with 12 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "callingCode": "+1",
+        "count": "12",
+        "sharedWith": "AG BB BS CA DM DO GD KN LC TT US VC"
+      },
+      "hash": "90afd37b1f51"
+    },
+    {
+      "id": "fact.JO.area-vs-germany",
+      "text": {
+        "de": "Jordanien – Fläche: Deutschland ist etwa 4,0-mal so groß.",
+        "en": "Jordan – area: Germany is about 4.0 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "89342",
+        "germanyArea": "357114",
+        "ratio": "3.9972"
+      },
+      "hash": "495764f82d84"
+    },
+    {
+      "id": "fact.JO.currency-shared",
+      "text": {
+        "de": "Jordanien – Währung: gilt auch in einem weiteren Land.",
+        "en": "Jordan – currency: also used in one other country."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "PS",
+        "count": "1",
+        "currency": "JOD"
+      },
+      "hash": "567bcc662260"
+    },
+    {
+      "id": "fact.KG.landlocked",
+      "text": {
+        "de": "Kirgisistan – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Kyrgyzstan – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "68df2548c0c0"
+    },
+    {
+      "id": "fact.KI.area-vs-germany",
+      "text": {
+        "de": "Kiribati – Fläche: Deutschland ist etwa 440-mal so groß.",
+        "en": "Kiribati – area: Germany is about 440 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "811",
+        "germanyArea": "357114",
+        "ratio": "440.3379"
+      },
+      "hash": "4e531ee58e77"
+    },
+    {
+      "id": "fact.KI.currency-shared",
+      "text": {
+        "de": "Kiribati – Währung: gilt auch in 3 weiteren Ländern.",
+        "en": "Kiribati – currency: also used in 3 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "AU NR TV",
+        "count": "3",
+        "currency": "AUD"
+      },
+      "hash": "3a5f39e17ba0"
+    },
+    {
+      "id": "fact.KM.area-vs-germany",
+      "text": {
+        "de": "Komoren – Fläche: Deutschland ist etwa 190-mal so groß.",
+        "en": "Comoros – area: Germany is about 190 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "1862",
+        "germanyArea": "357114",
+        "ratio": "191.7905"
+      },
+      "hash": "c0638b77dd93"
+    },
+    {
+      "id": "fact.KN.area-rank",
+      "text": {
+        "de": "St. Kitts und Nevis – Fläche: eines der 10 kleinsten Länder der Welt.",
+        "en": "Saint Kitts and Nevis – area: one of the 10 smallest countries in the world."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "261",
+        "band": "10",
+        "smallestRank": "8"
+      },
+      "hash": "0e77853faabb"
+    },
+    {
+      "id": "fact.KN.area-vs-germany",
+      "text": {
+        "de": "St. Kitts und Nevis – Fläche: Deutschland ist etwa 1.400-mal so groß.",
+        "en": "Saint Kitts and Nevis – area: Germany is about 1,400 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "261",
+        "germanyArea": "357114",
+        "ratio": "1368.2529"
+      },
+      "hash": "4e50c1a3082c"
+    },
+    {
+      "id": "fact.KN.calling-code-shared",
+      "text": {
+        "de": "St. Kitts und Nevis – Landesvorwahl: geteilt mit 12 weiteren Ländern.",
+        "en": "Saint Kitts and Nevis – calling code: shared with 12 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "callingCode": "+1",
+        "count": "12",
+        "sharedWith": "AG BB BS CA DM DO GD JM LC TT US VC"
+      },
+      "hash": "137294fc25e0"
+    },
+    {
+      "id": "fact.KN.currency-shared",
+      "text": {
+        "de": "St. Kitts und Nevis – Währung: gilt auch in 5 weiteren Ländern.",
+        "en": "Saint Kitts and Nevis – currency: also used in 5 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "AG DM GD LC VC",
+        "count": "5",
+        "currency": "XCD"
+      },
+      "hash": "f20d4bd77cf8"
+    },
+    {
+      "id": "fact.KP.area-vs-germany",
+      "text": {
+        "de": "Nordkorea – Fläche: Deutschland ist etwa 3,0-mal so groß.",
+        "en": "North Korea – area: Germany is about 3.0 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "120538",
+        "germanyArea": "357114",
+        "ratio": "2.9627"
+      },
+      "hash": "9975fcb1a476"
+    },
+    {
+      "id": "fact.KR.area-vs-germany",
+      "text": {
+        "de": "Südkorea – Fläche: Deutschland ist etwa 3,6-mal so groß.",
+        "en": "South Korea – area: Germany is about 3.6 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "100210",
+        "germanyArea": "357114",
+        "ratio": "3.5637"
+      },
+      "hash": "6fdfa80e8188"
+    },
+    {
+      "id": "fact.KW.area-vs-germany",
+      "text": {
+        "de": "Kuwait – Fläche: Deutschland ist etwa 20-mal so groß.",
+        "en": "Kuwait – area: Germany is about 20 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "17818",
+        "germanyArea": "357114",
+        "ratio": "20.0423"
+      },
+      "hash": "9b4c841cbc02"
+    },
+    {
+      "id": "fact.KZ.area-vs-germany",
+      "text": {
+        "de": "Kasachstan – Fläche: etwa 7,6-mal so groß wie Deutschland.",
+        "en": "Kazakhstan – area: about 7.6 times the size of Germany."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "2724900",
+        "germanyArea": "357114",
+        "ratio": "7.6303"
+      },
+      "hash": "abafb3fe7678"
+    },
+    {
+      "id": "fact.KZ.landlocked",
+      "text": {
+        "de": "Kasachstan – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Kazakhstan – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "69c65028b545"
+    },
+    {
+      "id": "fact.LA.landlocked",
+      "text": {
+        "de": "Laos – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Laos – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "b489f5f3e0dc"
+    },
+    {
+      "id": "fact.LB.area-vs-germany",
+      "text": {
+        "de": "Libanon – Fläche: Deutschland ist etwa 34-mal so groß.",
+        "en": "Lebanon – area: Germany is about 34 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "10452",
+        "germanyArea": "357114",
+        "ratio": "34.1670"
+      },
+      "hash": "1f028bd7eca5"
+    },
+    {
+      "id": "fact.LC.area-vs-germany",
+      "text": {
+        "de": "St. Lucia – Fläche: Deutschland ist etwa 580-mal so groß.",
+        "en": "Saint Lucia – area: Germany is about 580 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "616",
+        "germanyArea": "357114",
+        "ratio": "579.7305"
+      },
+      "hash": "205aa0ad2986"
+    },
+    {
+      "id": "fact.LC.calling-code-shared",
+      "text": {
+        "de": "St. Lucia – Landesvorwahl: geteilt mit 12 weiteren Ländern.",
+        "en": "Saint Lucia – calling code: shared with 12 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "callingCode": "+1",
+        "count": "12",
+        "sharedWith": "AG BB BS CA DM DO GD JM KN TT US VC"
+      },
+      "hash": "fb8c94389a4a"
+    },
+    {
+      "id": "fact.LC.currency-shared",
+      "text": {
+        "de": "St. Lucia – Währung: gilt auch in 5 weiteren Ländern.",
+        "en": "Saint Lucia – currency: also used in 5 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "AG DM GD KN VC",
+        "count": "5",
+        "currency": "XCD"
+      },
+      "hash": "fd9c54ecf86e"
+    },
+    {
+      "id": "fact.LI.area-rank",
+      "text": {
+        "de": "Liechtenstein – Fläche: eines der 10 kleinsten Länder der Welt.",
+        "en": "Liechtenstein – area: one of the 10 smallest countries in the world."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "160",
+        "band": "10",
+        "smallestRank": "6"
+      },
+      "hash": "d8cd7efa60db"
+    },
+    {
+      "id": "fact.LI.area-vs-germany",
+      "text": {
+        "de": "Liechtenstein – Fläche: Deutschland ist etwa 2.200-mal so groß.",
+        "en": "Liechtenstein – area: Germany is about 2,200 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "160",
+        "germanyArea": "357114",
+        "ratio": "2231.9625"
+      },
+      "hash": "db67a1a39b15"
+    },
+    {
+      "id": "fact.LI.currency-shared",
+      "text": {
+        "de": "Liechtenstein – Währung: gilt auch in einem weiteren Land.",
+        "en": "Liechtenstein – currency: also used in one other country."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "CH",
+        "count": "1",
+        "currency": "CHF"
+      },
+      "hash": "0bd04ba01c30"
+    },
+    {
+      "id": "fact.LI.doubly-landlocked",
+      "text": {
+        "de": "Liechtenstein – doppelter Binnenstaat: Auch alle Nachbarländer haben keinen Zugang zum offenen Meer.",
+        "en": "Liechtenstein – doubly landlocked: every neighbour is landlocked too."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true",
+        "landlockedNeighbours": "AT CH"
+      },
+      "hash": "573c8638454a"
+    },
+    {
+      "id": "fact.LI.landlocked",
+      "text": {
+        "de": "Liechtenstein – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Liechtenstein – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "850cd198013b"
+    },
+    {
+      "id": "fact.LK.area-vs-germany",
+      "text": {
+        "de": "Sri Lanka – Fläche: Deutschland ist etwa 5,4-mal so groß.",
+        "en": "Sri Lanka – area: Germany is about 5.4 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "65610",
+        "germanyArea": "357114",
+        "ratio": "5.4430"
+      },
+      "hash": "04fb6e14ce74"
+    },
+    {
+      "id": "fact.LR.area-vs-germany",
+      "text": {
+        "de": "Liberia – Fläche: Deutschland ist etwa 3,2-mal so groß.",
+        "en": "Liberia – area: Germany is about 3.2 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "111369",
+        "germanyArea": "357114",
+        "ratio": "3.2066"
+      },
+      "hash": "d6be6970d3e3"
+    },
+    {
+      "id": "fact.LS.area-vs-germany",
+      "text": {
+        "de": "Lesotho – Fläche: Deutschland ist etwa 12-mal so groß.",
+        "en": "Lesotho – area: Germany is about 12 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "30355",
+        "germanyArea": "357114",
+        "ratio": "11.7646"
+      },
+      "hash": "7720dee86b5f"
+    },
+    {
+      "id": "fact.LS.landlocked",
+      "text": {
+        "de": "Lesotho – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Lesotho – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "c9e6dfefac36"
+    },
+    {
+      "id": "fact.LT.area-vs-germany",
+      "text": {
+        "de": "Litauen – Fläche: Deutschland ist etwa 5,5-mal so groß.",
+        "en": "Lithuania – area: Germany is about 5.5 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "65300",
+        "germanyArea": "357114",
+        "ratio": "5.4688"
+      },
+      "hash": "4f220f231180"
+    },
+    {
+      "id": "fact.LT.currency-shared",
+      "text": {
+        "de": "Litauen – Währung: gilt auch in 26 weiteren Ländern.",
+        "en": "Lithuania – currency: also used in 26 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "AD AT BE BG CY DE EE ES FI FR GR HR IE IT LU LV MC ME MT NL PT SI SK SM VA XK",
+        "count": "26",
+        "currency": "EUR"
+      },
+      "hash": "c1ab96f15ee0"
+    },
+    {
+      "id": "fact.LU.area-vs-germany",
+      "text": {
+        "de": "Luxemburg – Fläche: Deutschland ist etwa 140-mal so groß.",
+        "en": "Luxembourg – area: Germany is about 140 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "2586",
+        "germanyArea": "357114",
+        "ratio": "138.0951"
+      },
+      "hash": "95286536d3bd"
+    },
+    {
+      "id": "fact.LU.currency-shared",
+      "text": {
+        "de": "Luxemburg – Währung: gilt auch in 26 weiteren Ländern.",
+        "en": "Luxembourg – currency: also used in 26 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "AD AT BE BG CY DE EE ES FI FR GR HR IE IT LT LV MC ME MT NL PT SI SK SM VA XK",
+        "count": "26",
+        "currency": "EUR"
+      },
+      "hash": "119f8bd1fd9f"
+    },
+    {
+      "id": "fact.LU.landlocked",
+      "text": {
+        "de": "Luxemburg – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Luxembourg – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "6a0b40f415ae"
+    },
+    {
+      "id": "fact.LV.area-vs-germany",
+      "text": {
+        "de": "Lettland – Fläche: Deutschland ist etwa 5,5-mal so groß.",
+        "en": "Latvia – area: Germany is about 5.5 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "64559",
+        "germanyArea": "357114",
+        "ratio": "5.5316"
+      },
+      "hash": "6b9d627e9979"
+    },
+    {
+      "id": "fact.LV.currency-shared",
+      "text": {
+        "de": "Lettland – Währung: gilt auch in 26 weiteren Ländern.",
+        "en": "Latvia – currency: also used in 26 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "AD AT BE BG CY DE EE ES FI FR GR HR IE IT LT LU MC ME MT NL PT SI SK SM VA XK",
+        "count": "26",
+        "currency": "EUR"
+      },
+      "hash": "74faadb5e23e"
+    },
+    {
+      "id": "fact.LY.area-vs-germany",
+      "text": {
+        "de": "Libyen – Fläche: etwa 4,9-mal so groß wie Deutschland.",
+        "en": "Libya – area: about 4.9 times the size of Germany."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "1759540",
+        "germanyArea": "357114",
+        "ratio": "4.9271"
+      },
+      "hash": "caf828614213"
+    },
+    {
+      "id": "fact.MC.area-rank",
+      "text": {
+        "de": "Monaco – Fläche: eines der 5 kleinsten Länder der Welt.",
+        "en": "Monaco – area: one of the 5 smallest countries in the world."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "2.02",
+        "band": "5",
+        "smallestRank": "2"
+      },
+      "hash": "cbb9473bdbd3"
+    },
+    {
+      "id": "fact.MC.area-vs-germany",
+      "text": {
+        "de": "Monaco – Fläche: Deutschland ist etwa 180.000-mal so groß.",
+        "en": "Monaco – area: Germany is about 180,000 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "2.02",
+        "germanyArea": "357114",
+        "ratio": "176789.1089"
+      },
+      "hash": "a900cf654931"
+    },
+    {
+      "id": "fact.MC.currency-shared",
+      "text": {
+        "de": "Monaco – Währung: gilt auch in 26 weiteren Ländern.",
+        "en": "Monaco – currency: also used in 26 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "AD AT BE BG CY DE EE ES FI FR GR HR IE IT LT LU LV ME MT NL PT SI SK SM VA XK",
+        "count": "26",
+        "currency": "EUR"
+      },
+      "hash": "18357178d016"
+    },
+    {
+      "id": "fact.MD.area-vs-germany",
+      "text": {
+        "de": "Republik Moldau – Fläche: Deutschland ist etwa 11-mal so groß.",
+        "en": "Moldova – area: Germany is about 11 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "33846",
+        "germanyArea": "357114",
+        "ratio": "10.5511"
+      },
+      "hash": "8942696406f3"
+    },
+    {
+      "id": "fact.MD.landlocked",
+      "text": {
+        "de": "Republik Moldau – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Moldova – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "37ce52397d3c"
+    },
+    {
+      "id": "fact.ME.area-vs-germany",
+      "text": {
+        "de": "Montenegro – Fläche: Deutschland ist etwa 26-mal so groß.",
+        "en": "Montenegro – area: Germany is about 26 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "13812",
+        "germanyArea": "357114",
+        "ratio": "25.8553"
+      },
+      "hash": "ef023cb4a190"
+    },
+    {
+      "id": "fact.ME.currency-shared",
+      "text": {
+        "de": "Montenegro – Währung: gilt auch in 26 weiteren Ländern.",
+        "en": "Montenegro – currency: also used in 26 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "AD AT BE BG CY DE EE ES FI FR GR HR IE IT LT LU LV MC MT NL PT SI SK SM VA XK",
+        "count": "26",
+        "currency": "EUR"
+      },
+      "hash": "b4c00e5dca05"
+    },
+    {
+      "id": "fact.MH.area-rank",
+      "text": {
+        "de": "Marshallinseln – Fläche: eines der 10 kleinsten Länder der Welt.",
+        "en": "Marshall Islands – area: one of the 10 smallest countries in the world."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "181",
+        "band": "10",
+        "smallestRank": "7"
+      },
+      "hash": "2c7eb1d574af"
+    },
+    {
+      "id": "fact.MH.area-vs-germany",
+      "text": {
+        "de": "Marshallinseln – Fläche: Deutschland ist etwa 2.000-mal so groß.",
+        "en": "Marshall Islands – area: Germany is about 2,000 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "181",
+        "germanyArea": "357114",
+        "ratio": "1973.0055"
+      },
+      "hash": "66b01548f817"
+    },
+    {
+      "id": "fact.MH.currency-shared",
+      "text": {
+        "de": "Marshallinseln – Währung: gilt auch in 12 weiteren Ländern.",
+        "en": "Marshall Islands – currency: also used in 12 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "BS EC FM KH LB PA PW SV TL US VE ZW",
+        "count": "12",
+        "currency": "USD"
+      },
+      "hash": "8438f182b57f"
+    },
+    {
+      "id": "fact.MK.area-vs-germany",
+      "text": {
+        "de": "Nordmazedonien – Fläche: Deutschland ist etwa 14-mal so groß.",
+        "en": "North Macedonia – area: Germany is about 14 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "25713",
+        "germanyArea": "357114",
+        "ratio": "13.8885"
+      },
+      "hash": "2382782e1aab"
+    },
+    {
+      "id": "fact.MK.landlocked",
+      "text": {
+        "de": "Nordmazedonien – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "North Macedonia – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "68e9833a93d1"
+    },
+    {
+      "id": "fact.ML.area-vs-germany",
+      "text": {
+        "de": "Mali – Fläche: etwa 3,5-mal so groß wie Deutschland.",
+        "en": "Mali – area: about 3.5 times the size of Germany."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "1240192",
+        "germanyArea": "357114",
+        "ratio": "3.4728"
+      },
+      "hash": "2aeddf105b8a"
+    },
+    {
+      "id": "fact.ML.currency-shared",
+      "text": {
+        "de": "Mali – Währung: gilt auch in 7 weiteren Ländern.",
+        "en": "Mali – currency: also used in 7 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "BF BJ CI GW NE SN TG",
+        "count": "7",
+        "currency": "XOF"
+      },
+      "hash": "ecc7d646bb13"
+    },
+    {
+      "id": "fact.ML.landlocked",
+      "text": {
+        "de": "Mali – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Mali – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "cf8d7fb8e798"
+    },
+    {
+      "id": "fact.MN.area-vs-germany",
+      "text": {
+        "de": "Mongolei – Fläche: etwa 4,4-mal so groß wie Deutschland.",
+        "en": "Mongolia – area: about 4.4 times the size of Germany."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "1564110",
+        "germanyArea": "357114",
+        "ratio": "4.3799"
+      },
+      "hash": "c9832c5b97bf"
+    },
+    {
+      "id": "fact.MN.landlocked",
+      "text": {
+        "de": "Mongolei – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Mongolia – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "6e6675a7fa8c"
+    },
+    {
+      "id": "fact.MR.area-vs-germany",
+      "text": {
+        "de": "Mauretanien – Fläche: etwa 2,9-mal so groß wie Deutschland.",
+        "en": "Mauritania – area: about 2.9 times the size of Germany."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "1030700",
+        "germanyArea": "357114",
+        "ratio": "2.8862"
+      },
+      "hash": "686ea4580c32"
+    },
+    {
+      "id": "fact.MT.area-rank",
+      "text": {
+        "de": "Malta – Fläche: eines der 10 kleinsten Länder der Welt.",
+        "en": "Malta – area: one of the 10 smallest countries in the world."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "316",
+        "band": "10",
+        "smallestRank": "10"
+      },
+      "hash": "5219d76e1b65"
+    },
+    {
+      "id": "fact.MT.area-vs-germany",
+      "text": {
+        "de": "Malta – Fläche: Deutschland ist etwa 1.100-mal so groß.",
+        "en": "Malta – area: Germany is about 1,100 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "316",
+        "germanyArea": "357114",
+        "ratio": "1130.1076"
+      },
+      "hash": "4d32428ba28b"
+    },
+    {
+      "id": "fact.MT.currency-shared",
+      "text": {
+        "de": "Malta – Währung: gilt auch in 26 weiteren Ländern.",
+        "en": "Malta – currency: also used in 26 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "AD AT BE BG CY DE EE ES FI FR GR HR IE IT LT LU LV MC ME NL PT SI SK SM VA XK",
+        "count": "26",
+        "currency": "EUR"
+      },
+      "hash": "2cf8b8125d47"
+    },
+    {
+      "id": "fact.MU.area-vs-germany",
+      "text": {
+        "de": "Mauritius – Fläche: Deutschland ist etwa 180-mal so groß.",
+        "en": "Mauritius – area: Germany is about 180 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "2040",
+        "germanyArea": "357114",
+        "ratio": "175.0559"
+      },
+      "hash": "ec46f1a98ffd"
+    },
+    {
+      "id": "fact.MV.area-rank",
+      "text": {
+        "de": "Malediven – Fläche: eines der 10 kleinsten Länder der Welt.",
+        "en": "Maldives – area: one of the 10 smallest countries in the world."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "300",
+        "band": "10",
+        "smallestRank": "9"
+      },
+      "hash": "f421c15680bf"
+    },
+    {
+      "id": "fact.MV.area-vs-germany",
+      "text": {
+        "de": "Malediven – Fläche: Deutschland ist etwa 1.200-mal so groß.",
+        "en": "Maldives – area: Germany is about 1,200 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "300",
+        "germanyArea": "357114",
+        "ratio": "1190.3800"
+      },
+      "hash": "67d49bad6edf"
+    },
+    {
+      "id": "fact.MW.area-vs-germany",
+      "text": {
+        "de": "Malawi – Fläche: Deutschland ist etwa 3,0-mal so groß.",
+        "en": "Malawi – area: Germany is about 3.0 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "118484",
+        "germanyArea": "357114",
+        "ratio": "3.0140"
+      },
+      "hash": "31da6ff2df59"
+    },
+    {
+      "id": "fact.MW.landlocked",
+      "text": {
+        "de": "Malawi – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Malawi – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "89ed99cc73ff"
+    },
+    {
+      "id": "fact.MX.area-vs-germany",
+      "text": {
+        "de": "Mexiko – Fläche: etwa 5,5-mal so groß wie Deutschland.",
+        "en": "Mexico – area: about 5.5 times the size of Germany."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "1964375",
+        "germanyArea": "357114",
+        "ratio": "5.5007"
+      },
+      "hash": "1962c26b6236"
+    },
+    {
+      "id": "fact.MZ.area-vs-germany",
+      "text": {
+        "de": "Mosambik – Fläche: etwa 2,2-mal so groß wie Deutschland.",
+        "en": "Mozambique – area: about 2.2 times the size of Germany."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "801590",
+        "germanyArea": "357114",
+        "ratio": "2.2446"
+      },
+      "hash": "4dae927e3b0d"
+    },
+    {
+      "id": "fact.NA.area-vs-germany",
+      "text": {
+        "de": "Namibia – Fläche: etwa 2,3-mal so groß wie Deutschland.",
+        "en": "Namibia – area: about 2.3 times the size of Germany."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "825615",
+        "germanyArea": "357114",
+        "ratio": "2.3119"
+      },
+      "hash": "f849106d5e4f"
+    },
+    {
+      "id": "fact.NE.area-vs-germany",
+      "text": {
+        "de": "Niger – Fläche: etwa 3,5-mal so groß wie Deutschland.",
+        "en": "Niger – area: about 3.5 times the size of Germany."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "1267000",
+        "germanyArea": "357114",
+        "ratio": "3.5479"
+      },
+      "hash": "409411a76d76"
+    },
+    {
+      "id": "fact.NE.currency-shared",
+      "text": {
+        "de": "Niger – Währung: gilt auch in 7 weiteren Ländern.",
+        "en": "Niger – currency: also used in 7 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "BF BJ CI GW ML SN TG",
+        "count": "7",
+        "currency": "XOF"
+      },
+      "hash": "fb768ddf29c1"
+    },
+    {
+      "id": "fact.NE.landlocked",
+      "text": {
+        "de": "Niger – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Niger – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "18edc05d89b9"
+    },
+    {
+      "id": "fact.NG.area-vs-germany",
+      "text": {
+        "de": "Nigeria – Fläche: etwa 2,6-mal so groß wie Deutschland.",
+        "en": "Nigeria – area: about 2.6 times the size of Germany."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "923768",
+        "germanyArea": "357114",
+        "ratio": "2.5868"
+      },
+      "hash": "e16f696c7459"
+    },
+    {
+      "id": "fact.NI.area-vs-germany",
+      "text": {
+        "de": "Nicaragua – Fläche: Deutschland ist etwa 2,7-mal so groß.",
+        "en": "Nicaragua – area: Germany is about 2.7 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "130373",
+        "germanyArea": "357114",
+        "ratio": "2.7392"
+      },
+      "hash": "21db1dbffe78"
+    },
+    {
+      "id": "fact.NL.area-vs-germany",
+      "text": {
+        "de": "Niederlande – Fläche: Deutschland ist etwa 8,5-mal so groß.",
+        "en": "Netherlands – area: Germany is about 8.5 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "41850",
+        "germanyArea": "357114",
+        "ratio": "8.5332"
+      },
+      "hash": "9cfa23a78dca"
+    },
+    {
+      "id": "fact.NL.currency-shared",
+      "text": {
+        "de": "Niederlande – Währung: gilt auch in 26 weiteren Ländern.",
+        "en": "Netherlands – currency: also used in 26 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "AD AT BE BG CY DE EE ES FI FR GR HR IE IT LT LU LV MC ME MT PT SI SK SM VA XK",
+        "count": "26",
+        "currency": "EUR"
+      },
+      "hash": "9958a27eb128"
+    },
+    {
+      "id": "fact.NP.area-vs-germany",
+      "text": {
+        "de": "Nepal – Fläche: Deutschland ist etwa 2,4-mal so groß.",
+        "en": "Nepal – area: Germany is about 2.4 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "147181",
+        "germanyArea": "357114",
+        "ratio": "2.4264"
+      },
+      "hash": "03736d75ccc3"
+    },
+    {
+      "id": "fact.NP.landlocked",
+      "text": {
+        "de": "Nepal – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Nepal – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "15b142cde0fc"
+    },
+    {
+      "id": "fact.NR.area-rank",
+      "text": {
+        "de": "Nauru – Fläche: eines der 5 kleinsten Länder der Welt.",
+        "en": "Nauru – area: one of the 5 smallest countries in the world."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "21",
+        "band": "5",
+        "smallestRank": "3"
+      },
+      "hash": "160bf50ba23a"
+    },
+    {
+      "id": "fact.NR.area-vs-germany",
+      "text": {
+        "de": "Nauru – Fläche: Deutschland ist etwa 17.000-mal so groß.",
+        "en": "Nauru – area: Germany is about 17,000 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "21",
+        "germanyArea": "357114",
+        "ratio": "17005.4286"
+      },
+      "hash": "f36154d9c35d"
+    },
+    {
+      "id": "fact.NR.currency-shared",
+      "text": {
+        "de": "Nauru – Währung: gilt auch in 3 weiteren Ländern.",
+        "en": "Nauru – currency: also used in 3 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "AU KI TV",
+        "count": "3",
+        "currency": "AUD"
+      },
+      "hash": "6ec2558b8ad5"
+    },
+    {
+      "id": "fact.PA.area-vs-germany",
+      "text": {
+        "de": "Panama – Fläche: Deutschland ist etwa 4,7-mal so groß.",
+        "en": "Panama – area: Germany is about 4.7 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "75417",
+        "germanyArea": "357114",
+        "ratio": "4.7352"
+      },
+      "hash": "c171d5d11c3b"
+    },
+    {
+      "id": "fact.PE.area-vs-germany",
+      "text": {
+        "de": "Peru – Fläche: etwa 3,6-mal so groß wie Deutschland.",
+        "en": "Peru – area: about 3.6 times the size of Germany."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "1285216",
+        "germanyArea": "357114",
+        "ratio": "3.5989"
+      },
+      "hash": "c25cf924bbcc"
+    },
+    {
+      "id": "fact.PK.area-vs-germany",
+      "text": {
+        "de": "Pakistan – Fläche: etwa 2,5-mal so groß wie Deutschland.",
+        "en": "Pakistan – area: about 2.5 times the size of Germany."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "881912",
+        "germanyArea": "357114",
+        "ratio": "2.4696"
+      },
+      "hash": "a51a82953146"
+    },
+    {
+      "id": "fact.PS.area-vs-germany",
+      "text": {
+        "de": "Palästina – Fläche: Deutschland ist etwa 57-mal so groß.",
+        "en": "Palestine – area: Germany is about 57 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "6220",
+        "germanyArea": "357114",
+        "ratio": "57.4138"
+      },
+      "hash": "c140b7fa8563"
+    },
+    {
+      "id": "fact.PT.area-vs-germany",
+      "text": {
+        "de": "Portugal – Fläche: Deutschland ist etwa 3,9-mal so groß.",
+        "en": "Portugal – area: Germany is about 3.9 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "92090",
+        "germanyArea": "357114",
+        "ratio": "3.8779"
+      },
+      "hash": "56d650159fd7"
+    },
+    {
+      "id": "fact.PT.currency-shared",
+      "text": {
+        "de": "Portugal – Währung: gilt auch in 26 weiteren Ländern.",
+        "en": "Portugal – currency: also used in 26 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "AD AT BE BG CY DE EE ES FI FR GR HR IE IT LT LU LV MC ME MT NL SI SK SM VA XK",
+        "count": "26",
+        "currency": "EUR"
+      },
+      "hash": "f39551ba84bb"
+    },
+    {
+      "id": "fact.PW.area-vs-germany",
+      "text": {
+        "de": "Palau – Fläche: Deutschland ist etwa 780-mal so groß.",
+        "en": "Palau – area: Germany is about 780 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "459",
+        "germanyArea": "357114",
+        "ratio": "778.0261"
+      },
+      "hash": "a6537504fee2"
+    },
+    {
+      "id": "fact.PW.currency-shared",
+      "text": {
+        "de": "Palau – Währung: gilt auch in 12 weiteren Ländern.",
+        "en": "Palau – currency: also used in 12 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "BS EC FM KH LB MH PA SV TL US VE ZW",
+        "count": "12",
+        "currency": "USD"
+      },
+      "hash": "a85b33ef2f04"
+    },
+    {
+      "id": "fact.PY.landlocked",
+      "text": {
+        "de": "Paraguay – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Paraguay – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "a917e2b9bdf1"
+    },
+    {
+      "id": "fact.QA.area-vs-germany",
+      "text": {
+        "de": "Katar – Fläche: Deutschland ist etwa 31-mal so groß.",
+        "en": "Qatar – area: Germany is about 31 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "11586",
+        "germanyArea": "357114",
+        "ratio": "30.8229"
+      },
+      "hash": "44bdce992abf"
+    },
+    {
+      "id": "fact.RS.area-vs-germany",
+      "text": {
+        "de": "Serbien – Fläche: Deutschland ist etwa 4,0-mal so groß.",
+        "en": "Serbia – area: Germany is about 4.0 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "88361",
+        "germanyArea": "357114",
+        "ratio": "4.0415"
+      },
+      "hash": "42d86b9539dc"
+    },
+    {
+      "id": "fact.RS.landlocked",
+      "text": {
+        "de": "Serbien – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Serbia – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "ddd4c544dce0"
+    },
+    {
+      "id": "fact.RU.area-rank",
+      "text": {
+        "de": "Russland – Fläche: größtes Land der Welt.",
+        "en": "Russia – area: the largest country in the world."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "17098242",
+        "band": "1",
+        "largestRank": "1"
+      },
+      "hash": "a02a95dbdc13"
+    },
+    {
+      "id": "fact.RU.area-vs-germany",
+      "text": {
+        "de": "Russland – Fläche: etwa 48-mal so groß wie Deutschland.",
+        "en": "Russia – area: about 48 times the size of Germany."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "17098242",
+        "germanyArea": "357114",
+        "ratio": "47.8789"
+      },
+      "hash": "c1b217415ec6"
+    },
+    {
+      "id": "fact.RW.area-vs-germany",
+      "text": {
+        "de": "Ruanda – Fläche: Deutschland ist etwa 14-mal so groß.",
+        "en": "Rwanda – area: Germany is about 14 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "26338",
+        "germanyArea": "357114",
+        "ratio": "13.5589"
+      },
+      "hash": "0e231ca1cc70"
+    },
+    {
+      "id": "fact.RW.landlocked",
+      "text": {
+        "de": "Ruanda – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Rwanda – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "2817391820fc"
+    },
+    {
+      "id": "fact.SA.area-vs-germany",
+      "text": {
+        "de": "Saudi-Arabien – Fläche: etwa 6,0-mal so groß wie Deutschland.",
+        "en": "Saudi Arabia – area: about 6.0 times the size of Germany."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "2149690",
+        "germanyArea": "357114",
+        "ratio": "6.0196"
+      },
+      "hash": "26a795787c10"
+    },
+    {
+      "id": "fact.SB.area-vs-germany",
+      "text": {
+        "de": "Salomonen – Fläche: Deutschland ist etwa 12-mal so groß.",
+        "en": "Solomon Islands – area: Germany is about 12 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "28896",
+        "germanyArea": "357114",
+        "ratio": "12.3586"
+      },
+      "hash": "624ab0d64aa0"
+    },
+    {
+      "id": "fact.SC.area-vs-germany",
+      "text": {
+        "de": "Seychellen – Fläche: Deutschland ist etwa 790-mal so groß.",
+        "en": "Seychelles – area: Germany is about 790 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "452",
+        "germanyArea": "357114",
+        "ratio": "790.0752"
+      },
+      "hash": "28be265d3eb8"
+    },
+    {
+      "id": "fact.SD.area-vs-germany",
+      "text": {
+        "de": "Sudan – Fläche: etwa 5,3-mal so groß wie Deutschland.",
+        "en": "Sudan – area: about 5.3 times the size of Germany."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "1886068",
+        "germanyArea": "357114",
+        "ratio": "5.2814"
+      },
+      "hash": "2e83ae4eb3c0"
+    },
+    {
+      "id": "fact.SG.area-vs-germany",
+      "text": {
+        "de": "Singapur – Fläche: Deutschland ist etwa 500-mal so groß.",
+        "en": "Singapore – area: Germany is about 500 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "710",
+        "germanyArea": "357114",
+        "ratio": "502.9775"
+      },
+      "hash": "697f2438795b"
+    },
+    {
+      "id": "fact.SG.currency-shared",
+      "text": {
+        "de": "Singapur – Währung: gilt auch in einem weiteren Land.",
+        "en": "Singapore – currency: also used in one other country."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "BN",
+        "count": "1",
+        "currency": "SGD"
+      },
+      "hash": "de95b1dae22a"
+    },
+    {
+      "id": "fact.SI.area-vs-germany",
+      "text": {
+        "de": "Slowenien – Fläche: Deutschland ist etwa 18-mal so groß.",
+        "en": "Slovenia – area: Germany is about 18 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "20273",
+        "germanyArea": "357114",
+        "ratio": "17.6153"
+      },
+      "hash": "0d6950bd531c"
+    },
+    {
+      "id": "fact.SI.currency-shared",
+      "text": {
+        "de": "Slowenien – Währung: gilt auch in 26 weiteren Ländern.",
+        "en": "Slovenia – currency: also used in 26 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "AD AT BE BG CY DE EE ES FI FR GR HR IE IT LT LU LV MC ME MT NL PT SK SM VA XK",
+        "count": "26",
+        "currency": "EUR"
+      },
+      "hash": "8fc0c60170c4"
+    },
+    {
+      "id": "fact.SK.area-vs-germany",
+      "text": {
+        "de": "Slowakei – Fläche: Deutschland ist etwa 7,3-mal so groß.",
+        "en": "Slovakia – area: Germany is about 7.3 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "49037",
+        "germanyArea": "357114",
+        "ratio": "7.2825"
+      },
+      "hash": "b83b7a8e2f70"
+    },
+    {
+      "id": "fact.SK.currency-shared",
+      "text": {
+        "de": "Slowakei – Währung: gilt auch in 26 weiteren Ländern.",
+        "en": "Slovakia – currency: also used in 26 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "AD AT BE BG CY DE EE ES FI FR GR HR IE IT LT LU LV MC ME MT NL PT SI SM VA XK",
+        "count": "26",
+        "currency": "EUR"
+      },
+      "hash": "1e275aa12d37"
+    },
+    {
+      "id": "fact.SK.landlocked",
+      "text": {
+        "de": "Slowakei – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Slovakia – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "3423349dcfea"
+    },
+    {
+      "id": "fact.SL.area-vs-germany",
+      "text": {
+        "de": "Sierra Leone – Fläche: Deutschland ist etwa 5,0-mal so groß.",
+        "en": "Sierra Leone – area: Germany is about 5.0 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "71740",
+        "germanyArea": "357114",
+        "ratio": "4.9779"
+      },
+      "hash": "927451b6f15a"
+    },
+    {
+      "id": "fact.SM.area-rank",
+      "text": {
+        "de": "San Marino – Fläche: eines der 5 kleinsten Länder der Welt.",
+        "en": "San Marino – area: one of the 5 smallest countries in the world."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "61",
+        "band": "5",
+        "smallestRank": "5"
+      },
+      "hash": "f11ec35a2104"
+    },
+    {
+      "id": "fact.SM.area-vs-germany",
+      "text": {
+        "de": "San Marino – Fläche: Deutschland ist etwa 5.900-mal so groß.",
+        "en": "San Marino – area: Germany is about 5,900 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "61",
+        "germanyArea": "357114",
+        "ratio": "5854.3279"
+      },
+      "hash": "91f25ad97315"
+    },
+    {
+      "id": "fact.SM.currency-shared",
+      "text": {
+        "de": "San Marino – Währung: gilt auch in 26 weiteren Ländern.",
+        "en": "San Marino – currency: also used in 26 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "AD AT BE BG CY DE EE ES FI FR GR HR IE IT LT LU LV MC ME MT NL PT SI SK VA XK",
+        "count": "26",
+        "currency": "EUR"
+      },
+      "hash": "b9db56f0045f"
+    },
+    {
+      "id": "fact.SM.landlocked",
+      "text": {
+        "de": "San Marino – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "San Marino – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "d7c3e7affed0"
+    },
+    {
+      "id": "fact.SN.currency-shared",
+      "text": {
+        "de": "Senegal – Währung: gilt auch in 7 weiteren Ländern.",
+        "en": "Senegal – currency: also used in 7 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "BF BJ CI GW ML NE TG",
+        "count": "7",
+        "currency": "XOF"
+      },
+      "hash": "68b13fee651d"
+    },
+    {
+      "id": "fact.SR.area-vs-germany",
+      "text": {
+        "de": "Suriname – Fläche: Deutschland ist etwa 2,2-mal so groß.",
+        "en": "Suriname – area: Germany is about 2.2 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "163820",
+        "germanyArea": "357114",
+        "ratio": "2.1799"
+      },
+      "hash": "3549f8e6abee"
+    },
+    {
+      "id": "fact.SS.landlocked",
+      "text": {
+        "de": "Südsudan – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "South Sudan – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "2bd0d2cc7391"
+    },
+    {
+      "id": "fact.ST.area-vs-germany",
+      "text": {
+        "de": "São Tomé und Príncipe – Fläche: Deutschland ist etwa 370-mal so groß.",
+        "en": "São Tomé and Príncipe – area: Germany is about 370 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "964",
+        "germanyArea": "357114",
+        "ratio": "370.4502"
+      },
+      "hash": "cb7e628bef7b"
+    },
+    {
+      "id": "fact.SV.area-vs-germany",
+      "text": {
+        "de": "El Salvador – Fläche: Deutschland ist etwa 17-mal so groß.",
+        "en": "El Salvador – area: Germany is about 17 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "21041",
+        "germanyArea": "357114",
+        "ratio": "16.9723"
+      },
+      "hash": "8a62daf791e7"
+    },
+    {
+      "id": "fact.SZ.area-vs-germany",
+      "text": {
+        "de": "Eswatini – Fläche: Deutschland ist etwa 21-mal so groß.",
+        "en": "Eswatini – area: Germany is about 21 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "17364",
+        "germanyArea": "357114",
+        "ratio": "20.5663"
+      },
+      "hash": "a3f98926a42a"
+    },
+    {
+      "id": "fact.SZ.landlocked",
+      "text": {
+        "de": "Eswatini – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Eswatini – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "bb7c70721348"
+    },
+    {
+      "id": "fact.TD.area-vs-germany",
+      "text": {
+        "de": "Tschad – Fläche: etwa 3,6-mal so groß wie Deutschland.",
+        "en": "Chad – area: about 3.6 times the size of Germany."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "1284000",
+        "germanyArea": "357114",
+        "ratio": "3.5955"
+      },
+      "hash": "59f81b0fc63e"
+    },
+    {
+      "id": "fact.TD.currency-shared",
+      "text": {
+        "de": "Tschad – Währung: gilt auch in 5 weiteren Ländern.",
+        "en": "Chad – currency: also used in 5 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "CF CG CM GA GQ",
+        "count": "5",
+        "currency": "XAF"
+      },
+      "hash": "5d7eae5ba569"
+    },
+    {
+      "id": "fact.TD.landlocked",
+      "text": {
+        "de": "Tschad – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Chad – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "6b3824f4f7e8"
+    },
+    {
+      "id": "fact.TG.area-vs-germany",
+      "text": {
+        "de": "Togo – Fläche: Deutschland ist etwa 6,3-mal so groß.",
+        "en": "Togo – area: Germany is about 6.3 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "56785",
+        "germanyArea": "357114",
+        "ratio": "6.2889"
+      },
+      "hash": "a43a5399d36e"
+    },
+    {
+      "id": "fact.TG.currency-shared",
+      "text": {
+        "de": "Togo – Währung: gilt auch in 7 weiteren Ländern.",
+        "en": "Togo – currency: also used in 7 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "BF BJ CI GW ML NE SN",
+        "count": "7",
+        "currency": "XOF"
+      },
+      "hash": "9506fe63157a"
+    },
+    {
+      "id": "fact.TJ.area-vs-germany",
+      "text": {
+        "de": "Tadschikistan – Fläche: Deutschland ist etwa 2,5-mal so groß.",
+        "en": "Tajikistan – area: Germany is about 2.5 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "143100",
+        "germanyArea": "357114",
+        "ratio": "2.4956"
+      },
+      "hash": "7f22951f2e7d"
+    },
+    {
+      "id": "fact.TJ.landlocked",
+      "text": {
+        "de": "Tadschikistan – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Tajikistan – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "d235f7f73b1b"
+    },
+    {
+      "id": "fact.TL.area-vs-germany",
+      "text": {
+        "de": "Timor-Leste – Fläche: Deutschland ist etwa 24-mal so groß.",
+        "en": "Timor-Leste – area: Germany is about 24 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "14874",
+        "germanyArea": "357114",
+        "ratio": "24.0093"
+      },
+      "hash": "2a820781f473"
+    },
+    {
+      "id": "fact.TL.currency-shared",
+      "text": {
+        "de": "Timor-Leste – Währung: gilt auch in 12 weiteren Ländern.",
+        "en": "Timor-Leste – currency: also used in 12 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "BS EC FM KH LB MH PA PW SV US VE ZW",
+        "count": "12",
+        "currency": "USD"
+      },
+      "hash": "a732e976dd45"
+    },
+    {
+      "id": "fact.TM.landlocked",
+      "text": {
+        "de": "Turkmenistan – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Turkmenistan – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "1193a7921944"
+    },
+    {
+      "id": "fact.TN.area-vs-germany",
+      "text": {
+        "de": "Tunesien – Fläche: Deutschland ist etwa 2,2-mal so groß.",
+        "en": "Tunisia – area: Germany is about 2.2 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "163610",
+        "germanyArea": "357114",
+        "ratio": "2.1827"
+      },
+      "hash": "c92f95a0381e"
+    },
+    {
+      "id": "fact.TO.area-vs-germany",
+      "text": {
+        "de": "Tonga – Fläche: Deutschland ist etwa 480-mal so groß.",
+        "en": "Tonga – area: Germany is about 480 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "747",
+        "germanyArea": "357114",
+        "ratio": "478.0643"
+      },
+      "hash": "ab0d1ea8a48c"
+    },
+    {
+      "id": "fact.TR.area-vs-germany",
+      "text": {
+        "de": "Türkei – Fläche: etwa 2,2-mal so groß wie Deutschland.",
+        "en": "Türkiye – area: about 2.2 times the size of Germany."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "783562",
+        "germanyArea": "357114",
+        "ratio": "2.1942"
+      },
+      "hash": "65b2e5b0a5f7"
+    },
+    {
+      "id": "fact.TT.area-vs-germany",
+      "text": {
+        "de": "Trinidad und Tobago – Fläche: Deutschland ist etwa 70-mal so groß.",
+        "en": "Trinidad and Tobago – area: Germany is about 70 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "5130",
+        "germanyArea": "357114",
+        "ratio": "69.6129"
+      },
+      "hash": "b2ad2bf8444d"
+    },
+    {
+      "id": "fact.TT.calling-code-shared",
+      "text": {
+        "de": "Trinidad und Tobago – Landesvorwahl: geteilt mit 12 weiteren Ländern.",
+        "en": "Trinidad and Tobago – calling code: shared with 12 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "callingCode": "+1",
+        "count": "12",
+        "sharedWith": "AG BB BS CA DM DO GD JM KN LC US VC"
+      },
+      "hash": "52079c48d79c"
+    },
+    {
+      "id": "fact.TV.area-rank",
+      "text": {
+        "de": "Tuvalu – Fläche: eines der 5 kleinsten Länder der Welt.",
+        "en": "Tuvalu – area: one of the 5 smallest countries in the world."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "26",
+        "band": "5",
+        "smallestRank": "4"
+      },
+      "hash": "39409001c91b"
+    },
+    {
+      "id": "fact.TV.area-vs-germany",
+      "text": {
+        "de": "Tuvalu – Fläche: Deutschland ist etwa 14.000-mal so groß.",
+        "en": "Tuvalu – area: Germany is about 14,000 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "26",
+        "germanyArea": "357114",
+        "ratio": "13735.1538"
+      },
+      "hash": "1bb24332109f"
+    },
+    {
+      "id": "fact.TV.currency-shared",
+      "text": {
+        "de": "Tuvalu – Währung: gilt auch in 3 weiteren Ländern.",
+        "en": "Tuvalu – currency: also used in 3 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "AU KI NR",
+        "count": "3",
+        "currency": "AUD"
+      },
+      "hash": "e2bd5ad985c5"
+    },
+    {
+      "id": "fact.TW.area-vs-germany",
+      "text": {
+        "de": "Taiwan – Fläche: Deutschland ist etwa 9,9-mal so groß.",
+        "en": "Taiwan – area: Germany is about 9.9 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "36193",
+        "germanyArea": "357114",
+        "ratio": "9.8669"
+      },
+      "hash": "4e747fb6a817"
+    },
+    {
+      "id": "fact.TZ.area-vs-germany",
+      "text": {
+        "de": "Tansania – Fläche: etwa 2,6-mal so groß wie Deutschland.",
+        "en": "Tanzania – area: about 2.6 times the size of Germany."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "945087",
+        "germanyArea": "357114",
+        "ratio": "2.6465"
+      },
+      "hash": "deb5a157ecc7"
+    },
+    {
+      "id": "fact.UG.landlocked",
+      "text": {
+        "de": "Uganda – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Uganda – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "b66d50097ba5"
+    },
+    {
+      "id": "fact.US.area-rank",
+      "text": {
+        "de": "Vereinigte Staaten – Fläche: eines der 5 größten Länder der Welt.",
+        "en": "United States – area: one of the 5 largest countries in the world."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "9372610",
+        "band": "5",
+        "largestRank": "4"
+      },
+      "hash": "beafb306930c"
+    },
+    {
+      "id": "fact.US.area-vs-germany",
+      "text": {
+        "de": "Vereinigte Staaten – Fläche: etwa 26-mal so groß wie Deutschland.",
+        "en": "United States – area: about 26 times the size of Germany."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "9372610",
+        "germanyArea": "357114",
+        "ratio": "26.2454"
+      },
+      "hash": "da7058ad0eb4"
+    },
+    {
+      "id": "fact.US.calling-code-shared",
+      "text": {
+        "de": "Vereinigte Staaten – Landesvorwahl: geteilt mit 12 weiteren Ländern.",
+        "en": "United States – calling code: shared with 12 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "callingCode": "+1",
+        "count": "12",
+        "sharedWith": "AG BB BS CA DM DO GD JM KN LC TT VC"
+      },
+      "hash": "e7a9f1e63bb1"
+    },
+    {
+      "id": "fact.US.currency-shared",
+      "text": {
+        "de": "Vereinigte Staaten – Währung: gilt auch in 12 weiteren Ländern.",
+        "en": "United States – currency: also used in 12 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "BS EC FM KH LB MH PA PW SV TL VE ZW",
+        "count": "12",
+        "currency": "USD"
+      },
+      "hash": "c8618ca8bba5"
+    },
+    {
+      "id": "fact.UZ.doubly-landlocked",
+      "text": {
+        "de": "Usbekistan – doppelter Binnenstaat: Auch alle Nachbarländer haben keinen Zugang zum offenen Meer.",
+        "en": "Uzbekistan – doubly landlocked: every neighbour is landlocked too."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true",
+        "landlockedNeighbours": "AF KG KZ TJ TM"
+      },
+      "hash": "73e79e221aea"
+    },
+    {
+      "id": "fact.UZ.landlocked",
+      "text": {
+        "de": "Usbekistan – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Uzbekistan – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "13df2611e910"
+    },
+    {
+      "id": "fact.VA.area-rank",
+      "text": {
+        "de": "Vatikanstadt – Fläche: kleinstes Land der Welt.",
+        "en": "Vatican City – area: the smallest country in the world."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "0.44",
+        "band": "1",
+        "smallestRank": "1"
+      },
+      "hash": "837b19842644"
+    },
+    {
+      "id": "fact.VA.area-vs-germany",
+      "text": {
+        "de": "Vatikanstadt – Fläche: Deutschland ist etwa 810.000-mal so groß.",
+        "en": "Vatican City – area: Germany is about 810,000 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "0.44",
+        "germanyArea": "357114",
+        "ratio": "811622.7273"
+      },
+      "hash": "21af97f4d6e6"
+    },
+    {
+      "id": "fact.VA.currency-shared",
+      "text": {
+        "de": "Vatikanstadt – Währung: gilt auch in 26 weiteren Ländern.",
+        "en": "Vatican City – currency: also used in 26 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "AD AT BE BG CY DE EE ES FI FR GR HR IE IT LT LU LV MC ME MT NL PT SI SK SM XK",
+        "count": "26",
+        "currency": "EUR"
+      },
+      "hash": "b63a2a6cdac2"
+    },
+    {
+      "id": "fact.VA.landlocked",
+      "text": {
+        "de": "Vatikanstadt – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Vatican City – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "9c3d3b4b6bd3"
+    },
+    {
+      "id": "fact.VC.area-vs-germany",
+      "text": {
+        "de": "St. Vincent und die Grenadinen – Fläche: Deutschland ist etwa 920-mal so groß.",
+        "en": "Saint Vincent and the Grenadines – area: Germany is about 920 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "389",
+        "germanyArea": "357114",
+        "ratio": "918.0308"
+      },
+      "hash": "8b133cdbd179"
+    },
+    {
+      "id": "fact.VC.calling-code-shared",
+      "text": {
+        "de": "St. Vincent und die Grenadinen – Landesvorwahl: geteilt mit 12 weiteren Ländern.",
+        "en": "Saint Vincent and the Grenadines – calling code: shared with 12 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "callingCode": "+1",
+        "count": "12",
+        "sharedWith": "AG BB BS CA DM DO GD JM KN LC TT US"
+      },
+      "hash": "a4560c556d34"
+    },
+    {
+      "id": "fact.VC.currency-shared",
+      "text": {
+        "de": "St. Vincent und die Grenadinen – Währung: gilt auch in 5 weiteren Ländern.",
+        "en": "Saint Vincent and the Grenadines – currency: also used in 5 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "AG DM GD KN LC",
+        "count": "5",
+        "currency": "XCD"
+      },
+      "hash": "d0fa26be99c3"
+    },
+    {
+      "id": "fact.VE.area-vs-germany",
+      "text": {
+        "de": "Venezuela – Fläche: etwa 2,6-mal so groß wie Deutschland.",
+        "en": "Venezuela – area: about 2.6 times the size of Germany."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "916445",
+        "germanyArea": "357114",
+        "ratio": "2.5663"
+      },
+      "hash": "107b3c7b6615"
+    },
+    {
+      "id": "fact.VU.area-vs-germany",
+      "text": {
+        "de": "Vanuatu – Fläche: Deutschland ist etwa 29-mal so groß.",
+        "en": "Vanuatu – area: Germany is about 29 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "12189",
+        "germanyArea": "357114",
+        "ratio": "29.2981"
+      },
+      "hash": "80feb9c4755a"
+    },
+    {
+      "id": "fact.WS.area-vs-germany",
+      "text": {
+        "de": "Samoa – Fläche: Deutschland ist etwa 130-mal so groß.",
+        "en": "Samoa – area: Germany is about 130 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "2842",
+        "germanyArea": "357114",
+        "ratio": "125.6559"
+      },
+      "hash": "74000137a990"
+    },
+    {
+      "id": "fact.XK.area-vs-germany",
+      "text": {
+        "de": "Kosovo – Fläche: Deutschland ist etwa 33-mal so groß.",
+        "en": "Kosovo – area: Germany is about 33 times its size."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "10908",
+        "germanyArea": "357114",
+        "ratio": "32.7387"
+      },
+      "hash": "4bc5b626f06e"
+    },
+    {
+      "id": "fact.XK.currency-shared",
+      "text": {
+        "de": "Kosovo – Währung: gilt auch in 26 weiteren Ländern.",
+        "en": "Kosovo – currency: also used in 26 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "AD AT BE BG CY DE EE ES FI FR GR HR IE IT LT LU LV MC ME MT NL PT SI SK SM VA",
+        "count": "26",
+        "currency": "EUR"
+      },
+      "hash": "bba003274720"
+    },
+    {
+      "id": "fact.XK.landlocked",
+      "text": {
+        "de": "Kosovo – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Kosovo – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "2373419fa85d"
+    },
+    {
+      "id": "fact.ZA.area-vs-germany",
+      "text": {
+        "de": "Südafrika – Fläche: etwa 3,4-mal so groß wie Deutschland.",
+        "en": "South Africa – area: about 3.4 times the size of Germany."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "1221037",
+        "germanyArea": "357114",
+        "ratio": "3.4192"
+      },
+      "hash": "6d29ad0ac454"
+    },
+    {
+      "id": "fact.ZA.currency-shared",
+      "text": {
+        "de": "Südafrika – Währung: gilt auch in 3 weiteren Ländern.",
+        "en": "South Africa – currency: also used in 3 other countries."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "alsoIn": "LS NA SZ",
+        "count": "3",
+        "currency": "ZAR"
+      },
+      "hash": "bf0014de2938"
+    },
+    {
+      "id": "fact.ZM.area-vs-germany",
+      "text": {
+        "de": "Sambia – Fläche: etwa 2,1-mal so groß wie Deutschland.",
+        "en": "Zambia – area: about 2.1 times the size of Germany."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "area": "752612",
+        "germanyArea": "357114",
+        "ratio": "2.1075"
+      },
+      "hash": "6e0d6fabe789"
+    },
+    {
+      "id": "fact.ZM.landlocked",
+      "text": {
+        "de": "Sambia – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Zambia – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "3fb74129b53a"
+    },
+    {
+      "id": "fact.ZW.landlocked",
+      "text": {
+        "de": "Simbabwe – Binnenstaat: kein Zugang zum offenen Meer.",
+        "en": "Zimbabwe – landlocked: no access to the open sea."
+      },
+      "source": {
+        "name": "mledoze/countries",
+        "url": "https://github.com/mledoze/countries"
+      },
+      "basis": {
+        "landlocked": "true"
+      },
+      "hash": "27ec2e4da59a"
+    }
+  ]
+}
