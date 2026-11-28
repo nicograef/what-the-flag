@@ -74,15 +74,16 @@ func dump(out io.Writer, cat *country.Catalogue, files content.Files) error {
 		}
 		_, _ = fmt.Fprintln(w)
 	}
-	dumpContent(w, content.Resolve(files, cat), files.Facts)
+	dumpContent(w, content.Resolve(files, cat), slices.Concat(files.Facts, files.PhraseSets))
 	return w.Flush()
 }
 
 // reviewed lists the statuses that wait for the curator, in the order the content section prints them.
 var reviewed = []content.Status{content.StatusGenerated, content.StatusStale, content.StatusInvalid}
 
-// dumpContent writes a `### <status>` block per reviewed status that has items, one line per item:
-// its id, de and en text, source URL, basis and reasons. An invalid edit or written item shows the curator's text.
+// dumpContent writes a `### <status>` block per reviewed status that has items, one line per item: its id, de and
+// en text, source URL, basis and reasons. A phrase set shows its words, then its lang and dir, in place of the texts.
+// An invalid edit or written item shows the curator's text or words.
 func dumpContent(w io.Writer, res content.Resolution, judgements []content.Judgement) {
 	byID := map[string]content.Judgement{}
 	for _, j := range judgements {
@@ -101,12 +102,22 @@ func dumpContent(w io.Writer, res content.Resolution, judgements []content.Judge
 			var basis []string
 			if rs.Item != nil {
 				text, source = rs.Item.Text, rs.Item.Source
+				if rs.Item.Words != nil {
+					text = country.Names{De: words(rs.Item.Words), En: rs.Item.Lang + " " + rs.Item.Dir}
+				}
 				for _, k := range slices.Sorted(maps.Keys(rs.Item.Basis)) {
 					basis = append(basis, k+"="+rs.Item.Basis[k])
 				}
 			}
-			if j := byID[rs.ID]; status == content.StatusInvalid && j.Text != nil {
-				text = *j.Text
+			if j := byID[rs.ID]; status == content.StatusInvalid && (j.Text != nil || j.Words != nil) {
+				switch {
+				case j.Text != nil:
+					text = *j.Text
+				case j.Lang != "":
+					text = country.Names{De: words(j.Words), En: j.Lang + " " + j.Dir}
+				default:
+					text.De = words(j.Words)
+				}
 				if j.Source != nil {
 					source = *j.Source
 				}
@@ -128,6 +139,18 @@ func dumpContent(w io.Writer, res content.Resolution, judgements []content.Judge
 	if empty {
 		_, _ = fmt.Fprint(w, "Every content item is judged.\n")
 	}
+}
+
+// words renders a phrase set's words as key=word, a transliteration in brackets.
+func words(ws []country.Word) string {
+	parts := make([]string, len(ws))
+	for i, w := range ws {
+		parts[i] = w.Key + "=" + w.Word
+		if w.Transliteration != "" {
+			parts[i] += " (" + w.Transliteration + ")"
+		}
+	}
+	return strings.Join(parts, ", ")
 }
 
 // text renders a country code under a country-valued attribute, or an attribute code under a value-valued one.
