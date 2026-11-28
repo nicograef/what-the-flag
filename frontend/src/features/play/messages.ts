@@ -13,6 +13,7 @@ export interface SentenceVars {
   prompt: string;
   spokenIn: string;
   region: string;
+  neighbours: string;
 }
 
 export const messages = defineMessages<{
@@ -95,6 +96,7 @@ export const messages = defineMessages<{
   factLanguages: (n: number) => string;
   factCurrencies: (n: number) => string;
   factCallingCode: string;
+  factNeighbours: (n: number) => string;
   learnTimeout: string;
   learnTooFast: string;
   /** One learning sentence per type id; `pick` is null where the pick is a country. */
@@ -193,6 +195,12 @@ export const messages = defineMessages<{
       calling_code_name:
         "Aus welchem Land kommt ein Anruf mit dieser Landesvorwahl?",
       region_not_name: "Welches Land liegt NICHT auf diesem Kontinent?",
+      name_neighbour: "Welches Land grenzt an dieses Land?",
+      name_not_neighbour: "Welches Land grenzt NICHT an dieses Land?",
+      capital_neighbour:
+        "Welches Land grenzt an das Land mit dieser Hauptstadt?",
+      capital_not_neighbour:
+        "Welches Land grenzt NICHT an das Land mit dieser Hauptstadt?",
     },
     notPill: "NICHT",
     flag: "Flagge",
@@ -253,6 +261,7 @@ export const messages = defineMessages<{
     factLanguages: (n) => (n === 1 ? "Amtssprache" : "Amtssprachen"),
     factCurrencies: (n) => (n === 1 ? "Währung" : "Währungen"),
     factCallingCode: "Landesvorwahl",
+    factNeighbours: (n) => (n === 1 ? "Nachbarland" : "Nachbarländer"),
     learnTimeout: "Zeit abgelaufen.",
     learnTooFast: "Unter 0,3 Sekunden zählt eine Antwort als falsch.",
     sentences: {
@@ -334,6 +343,24 @@ export const messages = defineMessages<{
       region_not_name: {
         pick: (v) => `${v.chosen} – Kontinent: ${v.prompt}.`,
         target: (v) => `${v.target} – Kontinent: ${v.region}.`,
+      },
+      name_neighbour: {
+        pick: null,
+        target: (v) => `${v.target} – grenzt an: ${v.neighbours}.`,
+      },
+      name_not_neighbour: {
+        pick: (v) => `${v.chosen} – grenzt an: ${v.target}.`,
+        target: (v) => `${v.target} – grenzt an: ${v.neighbours}.`,
+      },
+      capital_neighbour: {
+        pick: null,
+        target: (v) =>
+          `${v.target} – Hauptstadt: ${v.prompt}, grenzt an: ${v.neighbours}.`,
+      },
+      capital_not_neighbour: {
+        pick: (v) => `${v.chosen} – grenzt an: ${v.target}.`,
+        target: (v) =>
+          `${v.target} – Hauptstadt: ${v.prompt}, grenzt an: ${v.neighbours}.`,
       },
     },
     headCompleted: "Du hast die Welt durchgespielt",
@@ -431,6 +458,11 @@ export const messages = defineMessages<{
       calling_code_name:
         "Which country does a call with this country calling code come from?",
       region_not_name: "Which country is NOT on this continent?",
+      name_neighbour: "Which country borders this country?",
+      name_not_neighbour: "Which country does NOT border this country?",
+      capital_neighbour: "Which country borders the country with this capital?",
+      capital_not_neighbour:
+        "Which country does NOT border the country with this capital?",
     },
     notPill: "NOT",
     flag: "Flag",
@@ -491,6 +523,7 @@ export const messages = defineMessages<{
       n === 1 ? "Official language" : "Official languages",
     factCurrencies: (n) => (n === 1 ? "Currency" : "Currencies"),
     factCallingCode: "Calling code",
+    factNeighbours: (n) => (n === 1 ? "Neighbour" : "Neighbours"),
     learnTimeout: "Time ran out.",
     learnTooFast: "An answer under 0.3 seconds counts as wrong.",
     sentences: {
@@ -572,6 +605,24 @@ export const messages = defineMessages<{
       region_not_name: {
         pick: (v) => `${v.chosen} – continent: ${v.prompt}.`,
         target: (v) => `${v.target} – continent: ${v.region}.`,
+      },
+      name_neighbour: {
+        pick: null,
+        target: (v) => `${v.target} – borders: ${v.neighbours}.`,
+      },
+      name_not_neighbour: {
+        pick: (v) => `${v.chosen} – borders: ${v.target}.`,
+        target: (v) => `${v.target} – borders: ${v.neighbours}.`,
+      },
+      capital_neighbour: {
+        pick: null,
+        target: (v) =>
+          `${v.target} – capital: ${v.prompt}, borders: ${v.neighbours}.`,
+      },
+      capital_not_neighbour: {
+        pick: (v) => `${v.chosen} – borders: ${v.target}.`,
+        target: (v) =>
+          `${v.target} – capital: ${v.prompt}, borders: ${v.neighbours}.`,
       },
     },
     headCompleted: "You've played the whole world",

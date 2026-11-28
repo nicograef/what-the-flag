@@ -122,6 +122,12 @@ export function LearningCard({
   if (fact.callingCode !== null) {
     facts.push([t.factCallingCode, fact.callingCode]);
   }
+  if (fact.neighbours.length > 0) {
+    facts.push([
+      t.factNeighbours(fact.neighbours.length),
+      fact.neighbours.map((n) => n[locale]).join(", "),
+    ]);
+  }
 
   return (
     <section

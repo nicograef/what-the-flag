@@ -20,6 +20,7 @@ const poland: Fact = {
   languages: [label("Polnisch")],
   currencies: [label("Złoty")],
   callingCode: "+48",
+  neighbours: [label("Deutschland")],
   chosenCountry: label("Ungarn"),
 };
 

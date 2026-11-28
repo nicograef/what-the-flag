@@ -110,6 +110,8 @@ One neutral rank per level. The label reads "Level {n} · {rank}".
 | factCurrencies (1) | Währung | Currency |
 | factCurrencies (n) | Währungen | Currencies |
 | factCallingCode (when the target has one) | Landesvorwahl | Calling code |
+| factNeighbours (1, when the target has any) | Nachbarland | Neighbour |
+| factNeighbours (n) | Nachbarländer | Neighbours |
 | learnTimeout | Zeit abgelaufen. | Time ran out. |
 | learnTooFast | Unter 0,3 Sekunden zählt eine Antwort als falsch. | An answer under 0.3 seconds counts as wrong. |
 
@@ -132,6 +134,7 @@ Parameters:
 | `{prompt}` | the prompt's label |
 | `{spokenIn}` | `fact.spokenIn`, joined with `Intl.ListFormat` |
 | `{region}` | `fact.region` |
+| `{neighbours}` | `fact.neighbours`, joined with `Intl.ListFormat` |
 
 Article rule: a country name never follows an article or a preposition.
 It stands before a dash or after a colon, as in "Schweiz – Hauptstadt: Bern". German needs an article for names such as "die Schweiz", and the catalogue has none.
@@ -157,6 +160,10 @@ It stands before a dash or after a colon, as in "Schweiz – Hauptstadt: Bern". 
 | `name_calling_code` | {chosen} – Landesvorwahl: {pick}. / {chosen} – calling code: {pick}. | {target} – Landesvorwahl: {correct}. / {target} – calling code: {correct}. |
 | `calling_code_name` | — | {target} – Landesvorwahl: {prompt}. / {target} – calling code: {prompt}. |
 | `region_not_name` | {chosen} – Kontinent: {prompt}. / {chosen} – continent: {prompt}. | {target} – Kontinent: {region}. / {target} – continent: {region}. |
+| `name_neighbour` | — | {target} – grenzt an: {neighbours}. / {target} – borders: {neighbours}. |
+| `name_not_neighbour` | {chosen} – grenzt an: {target}. / {chosen} – borders: {target}. | {target} – grenzt an: {neighbours}. / {target} – borders: {neighbours}. |
+| `capital_neighbour` | — | {target} – Hauptstadt: {prompt}, grenzt an: {neighbours}. / {target} – capital: {prompt}, borders: {neighbours}. |
+| `capital_not_neighbour` | {chosen} – grenzt an: {target}. / {chosen} – borders: {target}. | {target} – Hauptstadt: {prompt}, grenzt an: {neighbours}. / {target} – capital: {prompt}, borders: {neighbours}. |
 
 - "—" marks a country answer: the pick is a country, and the payload holds none of its facts.
 - In a NOT miss the pick holds the relation the question denies. Its pick sentence says so, such as "{pick} – grenzt an: {target}."

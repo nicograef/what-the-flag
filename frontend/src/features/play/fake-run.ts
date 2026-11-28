@@ -12,6 +12,7 @@ interface FakeFact {
   languages: Label[];
   currencies: Label[];
   callingCode: string | null;
+  neighbours: Label[];
   spokenIn?: Label[];
 }
 
@@ -278,6 +279,7 @@ export const sampleQuestions: FakeQuestion[] = [
       languages: [label("Deutsch", "German")],
       currencies: [euro],
       callingCode: "+49",
+      neighbours: [label("Österreich", "Austria"), label("Polen", "Poland")],
     },
     countries: [
       label("Frankreich", "France"),
@@ -305,6 +307,7 @@ export const sampleQuestions: FakeQuestion[] = [
       languages: [label("Japanisch", "Japanese")],
       currencies: [label("Yen", "Yen")],
       callingCode: "+81",
+      neighbours: [],
     },
     countries: [
       label("Japan", "Japan"),
@@ -332,6 +335,7 @@ export const sampleQuestions: FakeQuestion[] = [
       languages: [label("Französisch", "French")],
       currencies: [euro],
       callingCode: "+33",
+      neighbours: [label("Belgien", "Belgium"), label("Spanien", "Spain")],
     },
     countries: [
       label("Belgien", "Belgium"),

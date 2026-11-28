@@ -22,6 +22,10 @@ export const questionTypes = [
   "capital_language",
   "regional_language_name",
   "region_not_name",
+  "name_neighbour",
+  "name_not_neighbour",
+  "capital_neighbour",
+  "capital_not_neighbour",
 ] as const;
 
 export type QuestionType = (typeof questionTypes)[number];
@@ -70,7 +74,7 @@ const bestSchema = z.object({
 
 /**
  * The learning card's facts about a missed question's target. `callingCode` is null for a country
- * excluded from calling-code questions. `chosenCountry` is the country of the picked option, null when no
+ * excluded from calling-code questions; `neighbours` are its land neighbours. `chosenCountry` is the country of the picked option, null when no
  * single country holds it; `spokenIn` comes with a regional-language prompt only.
  */
 const factSchema = z.object({
@@ -81,6 +85,7 @@ const factSchema = z.object({
   languages: z.array(labelSchema),
   currencies: z.array(labelSchema),
   callingCode: z.nullable(z.string()),
+  neighbours: z.array(labelSchema),
   chosenCountry: z.nullable(labelSchema),
   spokenIn: z.optional(z.array(labelSchema)),
 });

@@ -11,6 +11,7 @@ import {
   sampleQuestions,
   unknownPlayer,
 } from "@/features/play/fake-run";
+import type { Item } from "@/features/play/api";
 import { FakeApi } from "@/test/fake-api";
 import { answer, press } from "@/test/answer";
 import { renderRoute } from "@/test/render";
@@ -257,6 +258,7 @@ it("shows the learning card with the correct option, the pick and the sentence",
     "Amtssprache",
     "Währung",
     "Landesvorwahl",
+    "Nachbarländer",
   ]);
   expect([...card.querySelectorAll("dd")].map((d) => d.textContent)).toEqual([
     "Berlin",
@@ -264,6 +266,7 @@ it("shows the learning card with the correct option, the pick and the sentence",
     "Deutsch",
     "Euro",
     "+49",
+    "Österreich, Polen",
   ]);
   expect(screen.getAllByRole("region", { name: "Merk dir das" })).toHaveLength(
     1,
@@ -318,6 +321,44 @@ it("shows the NICHT pill on a NOT question", async () => {
     slow,
   );
   expect(screen.queryByText("NICHT")).not.toBeInTheDocument();
+});
+
+it("lists the neighbours on the learning card", async () => {
+  const country = (de: string, en: string) => ({ de, en });
+  const options = [
+    country("Österreich", "Austria"),
+    country("Ukraine", "Ukraine"),
+    country("Polen", "Poland"),
+    country("Frankreich", "France"),
+  ];
+  const api = new FakeApi();
+  const ids = fakeRun(api, [
+    {
+      ...sampleQuestions[0],
+      type: "name_not_neighbour",
+      prompt: { kind: "text", text: country("Deutschland", "Germany") },
+      options: options.map((text) => ({ kind: "text" as const, text })) as [
+        Item,
+        Item,
+        Item,
+        Item,
+      ],
+      correctOption: 1,
+      countries: [options[0], options[1], options[2], options[3]],
+    },
+  ]);
+  const { user } = renderRoute(`/play/${ids.runId}`, { api });
+  await screen.findByRole("heading", {
+    name: "Welches Land grenzt NICHT an dieses Land?",
+  });
+
+  await answer(user, "Österreich");
+
+  const card = await learningCard();
+  expect(card).toHaveTextContent("Österreich – grenzt an: Deutschland.");
+  expect(within(card).getByText("Nachbarländer").nextSibling).toHaveTextContent(
+    "Österreich, Polen",
+  );
 });
 
 it("shows only the correct option after a too-fast pick", async () => {

@@ -21,6 +21,10 @@ export function learningSentence(
     const item = i === null ? undefined : missed.options[i];
     return item?.kind === "text" ? item.text[locale] : "";
   };
+  const list = (labels: { de: string; en: string }[]): string =>
+    new Intl.ListFormat(locale, { type: "conjunction" }).format(
+      labels.map((label) => label[locale]),
+    );
   const vars = {
     target: fact.name[locale],
     chosen: fact.chosenCountry?.[locale] ?? "",
@@ -28,9 +32,8 @@ export function learningSentence(
     pick: label(missed.chosenOption),
     prompt: missed.prompt.kind === "text" ? missed.prompt.text[locale] : "",
     region: fact.region[locale],
-    spokenIn: new Intl.ListFormat(locale, { type: "conjunction" }).format(
-      (fact.spokenIn ?? []).map((country) => country[locale]),
-    ),
+    spokenIn: list(fact.spokenIn ?? []),
+    neighbours: list(fact.neighbours),
   };
   const row = t.sentences[missed.type];
   const tooFast = end === "wrong" && isTooFast(missed);
