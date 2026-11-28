@@ -169,8 +169,8 @@ It stands before a dash or after a colon, as in "Schweiz – Hauptstadt: Bern". 
 | headOver | Vorbei! | Game over |
 | headBehind | Noch {n}, um {name} zu schlagen | {n} more to beat {name} |
 | scoreLine | richtig in Folge · Level {level} | in a row · level {level} |
-| scoreWorldRank | · Platz {rank} weltweit | · rank {rank} worldwide |
-| scoreBestRank | · dein bester Platz: {rank} weltweit | · your best rank: {rank} worldwide |
+| scoreWorldRank | Platz {rank} weltweit | rank {rank} worldwide |
+| scoreBestRank | dein bester Platz: {rank} weltweit | your best rank: {rank} worldwide |
 | recordLine | vorher {old} · Level {level} | before {old} · level {level} |
 | recordBadge | Neuer Rekord · vorher {old} | New record · before {old} |
 | recordBadgeFirst | Dein erster Rekord | Your first record |
@@ -183,7 +183,7 @@ It stands before a dash or after a colon, as in "Schweiz – Hauptstadt: Bern". 
 | shareRecord | Rekord teilen | Share your record |
 | shareCompleted | Das muss jeder wissen | Everyone needs to see this |
 
-`recordLine` and `scoreLine` append `scoreWorldRank` or `scoreBestRank` only on a creator run.
+`recordLine` and `scoreLine` append " · " and `scoreWorldRank` or `scoreBestRank` only on a creator run.
 
 ## Share
 

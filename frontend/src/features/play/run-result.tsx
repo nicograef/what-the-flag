@@ -120,8 +120,9 @@ function HeadToHead({
           <span className="text-[84px] leading-[0.85] font-extrabold tabular-nums">
             {score}
           </span>
-          <span className="max-w-full truncate px-2 text-lg font-extrabold">
-            {name} {board.youSuffix}
+          <span className="flex max-w-full gap-1 px-2 text-lg font-extrabold">
+            <span className="truncate">{name}</span>
+            <span className="shrink-0">{board.youSuffix}</span>
           </span>
         </div>
       </div>
@@ -211,15 +212,19 @@ export function RunResult({
     headOver: t.headOver,
   };
 
+  // The separator stays outside the link, so only the rank is underlined.
   const worldRank = result.globalRank !== null && (
-    <Link
-      to="/leaderboard"
-      className="font-bold text-accent underline underline-offset-2"
-    >
-      {best.isNew
-        ? t.scoreWorldRank(result.globalRank)
-        : t.scoreBestRank(result.globalRank)}
-    </Link>
+    <>
+      {" · "}
+      <Link
+        to="/leaderboard"
+        className="font-bold text-accent underline underline-offset-2"
+      >
+        {best.isNew
+          ? t.scoreWorldRank(result.globalRank)
+          : t.scoreBestRank(result.globalRank)}
+      </Link>
+    </>
   );
   let subline: ReactNode;
   if (layout.subline === "quizRankLine") {
