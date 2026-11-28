@@ -3068,23 +3068,28 @@
       "words": [
         {
           "key": "hello",
-          "word": "здра̏во"
+          "word": "здра̏во",
+          "transliteration": "zdrȁvo"
         },
         {
           "key": "thanks",
-          "word": "хва́ла"
+          "word": "хва́ла",
+          "transliteration": "hvála"
         },
         {
           "key": "bye",
-          "word": "до виђења"
+          "word": "до виђења",
+          "transliteration": "do viđenja"
         },
         {
           "key": "yes",
-          "word": "да"
+          "word": "да",
+          "transliteration": "da"
         },
         {
           "key": "no",
-          "word": "не"
+          "word": "не",
+          "transliteration": "ne"
         }
       ],
       "source": {
@@ -3098,7 +3103,7 @@
         "thank-you": "95726075",
         "yes": "95824417"
       },
-      "hash": "3eba117f666c"
+      "hash": "b58e3fb7cc06"
     },
     {
       "id": "phrases.st",

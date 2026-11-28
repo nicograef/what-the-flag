@@ -40,7 +40,10 @@ func TestExtractPhrases(t *testing.T) {
 		{"first translation", hungarian, nil, "hu", []country.Word{{Key: "hello", Word: "szia"}}, "", ""},
 		{"rendered transliteration", russian, nil, "ru", []country.Word{{Key: "hello", Word: "приве́т", Transliteration: "privét"}}, "", ""},
 		{"missing transliteration", serboCroatian, map[string]content.WiktionaryCode{"sr": {Code: "sh", Script: "Cyrl"}}, "sr",
-			[]country.Word{{Key: "hello", Word: "здра̏во"}}, "", ""},
+			[]country.Word{{Key: "hello", Word: "здра̏во", Transliteration: "zdrȁvo"}}, "", ""},
+		{"unpaired transliteration", `<li>Serbo-Croatian:<dl><dd>Cyrillic: <span class="Cyrl" lang="sh">здра̏во</span>, <span class="Cyrl" lang="sh">ћа̑о</span></dd>` +
+			`<dd>Latin: <span class="Latn" lang="sh">zdrȁvo</span></dd></dl></li>`,
+			map[string]content.WiktionaryCode{"sr": {Code: "sh", Script: "Cyrl"}}, "sr", []country.Word{{Key: "hello", Word: "здра̏во"}}, "", ""},
 		{"mapped code", serboCroatian, map[string]content.WiktionaryCode{"hr": {Code: "sh", Script: "Latn"}}, "hr",
 			[]country.Word{{Key: "hello", Word: "zdrȁvo"}}, "", ""},
 		{"transliteration in another row", `<li>Hungarian: <span class="Latn" lang="hu">szia</span></li><li>Klingon: <span lang="tlh-Latn" class="tr Latn">nuqneH</span></li>`, nil, "hu",

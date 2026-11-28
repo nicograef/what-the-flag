@@ -36,9 +36,11 @@ type wiktionaryPage struct {
 	html                        []byte
 }
 
-// phraseTerm is one listed translation: its rendered word, its script class and its rendered transliteration.
+// phraseTerm is one listed translation: its rendered word, its script class, its rendered transliteration and the
+// number of the table row (<li>) that lists it.
 type phraseTerm struct {
 	word, script, tr string
+	row              int
 }
 
 // phraseTables holds the pinned tables' terms, keyed by Wiktionary language code, then by word key, in table order.
@@ -82,6 +84,7 @@ func readTerms(table *html.Node, key string, tables phraseTables) {
 		i    int
 	}
 	var last *ref
+	row := 0
 	var walk func(n *html.Node)
 	walk = func(n *html.Node) {
 		for c := n.FirstChild; c != nil; c = c.NextSibling {
@@ -90,6 +93,9 @@ func readTerms(table *html.Node, key string, tables phraseTables) {
 			case hasClass(c, "ttbc"):
 				last = nil
 			case c.DataAtom == atom.Li || c.DataAtom == atom.Dd:
+				if c.DataAtom == atom.Li {
+					row++
+				}
 				last = nil
 				walk(c)
 				last = nil
@@ -104,7 +110,7 @@ func readTerms(table *html.Node, key string, tables phraseTables) {
 					tables[code] = map[string][]phraseTerm{}
 				}
 				script, _, _ := strings.Cut(attr(c, "class"), " ")
-				tables[code][key] = append(tables[code][key], phraseTerm{word: text(c), script: script})
+				tables[code][key] = append(tables[code][key], phraseTerm{word: text(c), script: script, row: row})
 				last = &ref{code, len(tables[code][key]) - 1}
 			default:
 				walk(c)
@@ -147,17 +153,47 @@ func wiktionaryCode(codes map[string]content.WiktionaryCode, lang string) conten
 }
 
 // phraseWords returns the first listed term per word key, in card order, of a Wiktionary code in its script, if it names one.
+// A Cyrillic term without a transliteration takes the Latin term its row lists at the same position, as Serbo-Croatian
+// lists both alphabets.
 func phraseWords(tables phraseTables, wc content.WiktionaryCode) []country.Word {
 	var words []country.Word
 	for _, e := range phraseEntries {
-		for _, t := range tables[wc.Code][e.key] {
-			if wc.Script == "" || t.script == wc.Script {
-				words = append(words, country.Word{Key: e.key, Word: t.word, Transliteration: t.tr})
-				break
+		terms := tables[wc.Code][e.key]
+		for i, t := range terms {
+			if wc.Script != "" && t.script != wc.Script {
+				continue
 			}
+			if t.tr == "" && wc.Script == "Cyrl" {
+				t.tr = pairedLatin(terms, i)
+			}
+			words = append(words, country.Word{Key: e.key, Word: t.word, Transliteration: t.tr})
+			break
 		}
 	}
 	return words
+}
+
+// pairedLatin returns the Latin term at term i's position among its row's terms in its script, empty when the row
+// lists a different number of Latin terms.
+func pairedLatin(terms []phraseTerm, i int) string {
+	var same, latin []string
+	pos := 0
+	for j, t := range terms {
+		switch {
+		case t.row != terms[i].row:
+		case t.script == terms[i].script:
+			if j == i {
+				pos = len(same)
+			}
+			same = append(same, t.word)
+		case t.script == "Latn":
+			latin = append(latin, t.word)
+		}
+	}
+	if len(same) != len(latin) {
+		return ""
+	}
+	return latin[pos]
 }
 
 // checkWiktionaryCodes reports a wiktionaryCodes entry that maps a code to itself, or to a code and script no table
