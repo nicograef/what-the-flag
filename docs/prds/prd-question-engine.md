@@ -272,7 +272,7 @@ Examples (inference):
 
 - Per (type, level): answers, miss share, timeout share, and the median response time of correct answers. The level is computed from the stored position, as in Difficulty.
 - Per (type, target, option): the pick share of each distractor, with n.
-- Per (type, target) with n ≥ 10: answers, misses and miss share; the memory-hook worklist reads it ([prd-memory-hooks.md](prd-memory-hooks.md#worklist)).
+- Per (type, target) with n ≥ 10: answers, misses and miss share, so the pairs players miss most show first.
 
 Fame tier is no grouping key. It lives only in the embedded artefact, and plain-psql `stats.sql` has no catalogue table to join (D13).
 

@@ -57,7 +57,7 @@ WHERE (a.correct IS NOT NULL OR e.id IS NOT NULL) AND NOT r.hidden
 GROUP BY q.type
 ORDER BY miss_share DESC, q.type;
 
--- The memory-hook worklist: the (type, target) pairs players miss most, counted as in the query above.
+-- The question-quality view of the (type, target) pairs players miss most, counted as in the query above.
 \echo 'Misses by type and target (n ≥ 10), visible runs only'
 SELECT q.type, q.target, count(*) AS answers, count(*) FILTER (WHERE a.correct IS NOT TRUE) AS missed,
   round(avg((a.correct IS NOT TRUE)::int), 3) AS miss_share
