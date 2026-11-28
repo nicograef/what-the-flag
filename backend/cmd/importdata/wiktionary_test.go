@@ -48,6 +48,11 @@ func TestExtractPhrases(t *testing.T) {
 			[]country.Word{{Key: "hello", Word: "zdrȁvo"}}, "", ""},
 		{"transliteration in another row", `<li>Hungarian: <span class="Latn" lang="hu">szia</span></li><li>Klingon: <span lang="tlh-Latn" class="tr Latn">nuqneH</span></li>`, nil, "hu",
 			[]country.Word{{Key: "hello", Word: "szia"}}, "", ""},
+		{"slash pair", `<li>Chinese:<dl><dd>Mandarin: <span class="Hant" lang="cmn">謝謝</span><span class="Zsym mention">&#160;/ </span>` +
+			`<span class="Hans" lang="cmn">谢谢</span> (<span lang="cmn-Latn" class="tr Latn">xièxie</span>)</dd></dl></li>`,
+			map[string]content.WiktionaryCode{"zh": {Code: "cmn", Script: "Hans"}}, "zh", []country.Word{{Key: "hello", Word: "谢谢", Transliteration: "xièxie"}}, "", ""},
+		{"Hani for Hans", `<li>Chinese:<dl><dd>Mandarin: <span class="Hani" lang="cmn">你好</span> (<span lang="cmn-Latn" class="tr Latn">nǐ hǎo</span>)</dd></dl></li>`,
+			map[string]content.WiktionaryCode{"zh": {Code: "cmn", Script: "Hans"}}, "zh", []country.Word{{Key: "hello", Word: "你好", Transliteration: "nǐ hǎo"}}, "", ""},
 		{"term to be checked", hungarian + unchecked, nil, "fj", nil, "", "1 official languages have no Wiktionary row: fj"},
 		{"wiktionary code maps to itself", hungarian, map[string]content.WiktionaryCode{"hu": {Code: "hu"}}, "hu",
 			[]country.Word{{Key: "hello", Word: "szia"}}, "wiktionaryCodes maps hu to itself", ""},

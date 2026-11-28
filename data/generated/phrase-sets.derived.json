@@ -3805,11 +3805,13 @@
         },
         {
           "key": "thanks",
-          "word": "謝謝"
+          "word": "谢谢",
+          "transliteration": "xièxie"
         },
         {
           "key": "bye",
-          "word": "再見"
+          "word": "再见",
+          "transliteration": "zàijiàn"
         },
         {
           "key": "yes",
@@ -3833,7 +3835,7 @@
         "thank-you": "95726075",
         "yes": "95824417"
       },
-      "hash": "964b9058f072"
+      "hash": "78afd21e554a"
     },
     {
       "id": "phrases.zu",

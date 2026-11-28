@@ -76,14 +76,15 @@ func extractPhrases(pages map[string][]byte) (phraseTables, error) {
 }
 
 // readTerms adds every term of a table under key. A transliteration belongs to the term before it in the same row,
-// and a term marked for checking is skipped.
+// and to that term's variants before it, which a slash joins, such as 謝謝 / 谢谢. A term marked for checking is skipped.
 func readTerms(table *html.Node, key string, tables phraseTables) {
-	// last is the code and index of the term a transliteration would belong to.
+	// last holds the code and index of each term a transliteration would belong to.
 	type ref struct {
 		code string
 		i    int
 	}
-	var last *ref
+	var last []ref
+	variant := false
 	row := 0
 	var walk func(n *html.Node)
 	walk = func(n *html.Node) {
@@ -100,10 +101,14 @@ func readTerms(table *html.Node, key string, tables phraseTables) {
 				walk(c)
 				last = nil
 			case c.DataAtom == atom.Span && hasClass(c, "tr"):
-				if last != nil && tables[last.code][key][last.i].tr == "" {
-					tables[last.code][key][last.i].tr = text(c)
+				for _, r := range last {
+					if t := &tables[r.code][key][r.i]; t.tr == "" {
+						t.tr = text(c)
+					}
 				}
 				last = nil
+			case c.DataAtom == atom.Span && hasClass(c, "Zsym") && strings.Contains(text(c), "/"):
+				variant = len(last) > 0
 			case c.DataAtom == atom.Span && attr(c, "lang") != "":
 				code := attr(c, "lang")
 				if tables[code] == nil {
@@ -111,7 +116,13 @@ func readTerms(table *html.Node, key string, tables phraseTables) {
 				}
 				script, _, _ := strings.Cut(attr(c, "class"), " ")
 				tables[code][key] = append(tables[code][key], phraseTerm{word: text(c), script: script, row: row})
-				last = &ref{code, len(tables[code][key]) - 1}
+				r := ref{code, len(tables[code][key]) - 1}
+				if variant {
+					last = append(last, r)
+				} else {
+					last = []ref{r}
+				}
+				variant = false
 			default:
 				walk(c)
 			}
@@ -160,7 +171,7 @@ func phraseWords(tables phraseTables, wc content.WiktionaryCode) []country.Word 
 	for _, e := range phraseEntries {
 		terms := tables[wc.Code][e.key]
 		for i, t := range terms {
-			if wc.Script != "" && t.script != wc.Script {
+			if !inScript(t.script, wc.Script) {
 				continue
 			}
 			if t.tr == "" && wc.Script == "Cyrl" {
@@ -171,6 +182,12 @@ func phraseWords(tables phraseTables, wc content.WiktionaryCode) []country.Word 
 		}
 	}
 	return words
+}
+
+// inScript reports whether a term's script class is the wanted script, if any. Hani, which Simplified and Traditional
+// Chinese share, counts as either.
+func inScript(script, want string) bool {
+	return want == "" || script == want || script == "Hani" && (want == "Hans" || want == "Hant")
 }
 
 // pairedLatin returns the Latin term at term i's position among its row's terms in its script, empty when the row
