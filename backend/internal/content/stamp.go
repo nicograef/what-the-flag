@@ -1,6 +1,7 @@
 package content
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 	"path"
@@ -117,6 +118,7 @@ func checkEdit(j Judgement, it Item, cat *country.Catalogue) []string {
 }
 
 // MarshalCurated renders a curated file: its judgements sorted by id, two-space indented, with a final newline.
+// It keeps &, < and > as typed.
 func MarshalCurated(judgements []Judgement) []byte {
 	file := struct {
 		Judgements []Judgement `json:"judgements"`
@@ -124,9 +126,12 @@ func MarshalCurated(judgements []Judgement) []byte {
 	if file.Judgements == nil {
 		file.Judgements = []Judgement{}
 	}
-	raw, err := json.MarshalIndent(file, "", "  ")
-	if err != nil {
+	var buf bytes.Buffer
+	enc := json.NewEncoder(&buf)
+	enc.SetEscapeHTML(false)
+	enc.SetIndent("", "  ")
+	if err := enc.Encode(file); err != nil {
 		panic(err) // judgements hold only strings
 	}
-	return append(raw, '\n')
+	return buf.Bytes()
 }
