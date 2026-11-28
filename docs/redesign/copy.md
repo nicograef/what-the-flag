@@ -43,6 +43,13 @@ These keys keep their current text. Everything else in these files is replaced b
 | yourRecord | Dein Rekord | Your record |
 | worldRankMeta | Dein bester Platz: {rank} weltweit | Your best rank: {rank} worldwide |
 | play | Spielen | Play |
+| installRow | Als App installieren | Install as an app |
+| installHide | Ausblenden | Hide |
+| installSheetTitle | Zum Home-Bildschirm | Add to Home Screen |
+| installSheetBody | Dann startet What The Flag wie eine App, ohne Browserleiste. | What The Flag then opens like an app, without the browser bar. |
+| installStep1 | Öffne das Teilen-Menü des Browsers. | Open the browser's share menu. |
+| installStep2 | Wähle „Zum Home-Bildschirm“. | Choose "Add to Home Screen". |
+| installStep3 | Tippe auf „Hinzufügen“. | Tap "Add". |
 
 ## Rank names
 
@@ -248,13 +255,6 @@ These strings ship with their PRD and stay out of `messages.ts` until then.
 | Did you know | phrasesLanguage | Sprache: {language} | Language: {language} |
 | Did you know | source | Quelle: {source} | Source: {source} |
 | [Generated content](../prds/prd-generated-content.md) | credits | Länderdaten: mledoze/countries (ODbL 1.0), Wikidata, Unicode CLDR, Wikimedia Pageviews, Wikipedia, Wiktionary; Flaggen: flag-icons (MIT) | Country data: mledoze/countries (ODbL 1.0), Wikidata, Unicode CLDR, Wikimedia pageviews, Wikipedia, Wiktionary; Flags: flag-icons (MIT) |
-| [Installable app](../prds/prd-installable-app.md) | installRow | Als App installieren | Install as an app |
-| Installable app | installHide | Ausblenden | Hide |
-| Installable app | installSheetTitle | Zum Home-Bildschirm | Add to Home Screen |
-| Installable app | installSheetBody | Dann startet What The Flag wie eine App, ohne Browserleiste. | What The Flag then opens like an app, without the browser bar. |
-| Installable app | installStep1 | Öffne das Teilen-Menü des Browsers. | Open the browser's share menu. |
-| Installable app | installStep2 | Wähle „Zum Home-Bildschirm“. | Choose "Add to Home Screen". |
-| Installable app | installStep3 | Tippe auf „Hinzufügen“. | Tap "Add". |
 
 - `credits` is a kept key. Its new text replaces the current one when the generated-content PRD ships.
 - The [memory hooks](../prds/prd-memory-hooks.md) add no key: hook text comes from the data, in both languages.
