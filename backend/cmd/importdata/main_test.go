@@ -15,12 +15,20 @@ func TestJudgeFailureWritesOnlyDerived(t *testing.T) {
 	// A stale judgement fails the gate.
 	stale := `{"judgements": [{"id": "fact.ML.landlocked", "status": "accepted", "hash": "000000000000"}]}`
 	tests := []struct {
-		name  string
-		check bool
-		want  []string // the files run adds or changes
+		name    string
+		curated string
+		derived string // the committed derived file, empty for none
+		check   bool
+		code    int
+		stderr  string
+		// data lists the files under data/ that run adds or changes; owned, whether it writes the dataset and flags.
+		data  []string
+		owned bool
 	}{
-		{"judge failure", false, []string{"data/generated/facts.derived.json"}},
-		{"check", true, nil},
+		{"judge failure", stale, "", false, 1, "fact.ML.landlocked: stale", []string{"data/generated/facts.derived.json"}, false},
+		{"check", stale, "", true, 1, "fact.ML.landlocked: stale", nil, false},
+		{"hand-edited derived file", `{"judgements": []}`, `{"items": [{"id": "fact.ML.landlocked", "hash": "edited"`, false, 0, "",
+			[]string{"data/generated/facts.derived.json"}, true},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -28,30 +36,42 @@ func TestJudgeFailureWritesOnlyDerived(t *testing.T) {
 			if err := os.CopyFS(filepath.Join(root, "data"), os.DirFS("../../../data")); err != nil {
 				t.Fatal(err)
 			}
-			if err := os.RemoveAll(filepath.Join(root, "data", "generated")); err != nil {
+			derived := filepath.Join(root, "data", "generated", "facts.derived.json")
+			if err := os.Remove(derived); err != nil {
 				t.Fatal(err)
 			}
-			if err := os.WriteFile(filepath.Join(root, "data", "facts.json"), []byte(stale), 0o600); err != nil {
+			if tt.derived != "" {
+				if err := os.WriteFile(derived, []byte(tt.derived), 0o600); err != nil {
+					t.Fatal(err)
+				}
+			}
+			if err := os.WriteFile(filepath.Join(root, "data", "facts.json"), []byte(tt.curated), 0o600); err != nil {
 				t.Fatal(err)
 			}
 			before := snapshot(t, root)
 			var stderr bytes.Buffer
-			if code := run(root, tt.check, &stderr); code != 1 {
-				t.Fatalf("exit %d, want 1; stderr:\n%s", code, stderr.String())
-			}
-			if !strings.Contains(stderr.String(), "fact.ML.landlocked: stale") {
-				t.Errorf("stderr lacks the stale judgement:\n%s", stderr.String())
+			if code := run(root, tt.check, &stderr); code != tt.code || !strings.Contains(stderr.String(), tt.stderr) {
+				t.Fatalf("exit %d, want %d with %q; stderr:\n%s", code, tt.code, tt.stderr, stderr.String())
 			}
 			after := snapshot(t, root)
-			var changed []string
+			var data []string
+			owned := false
 			for name, sum := range after {
-				if before[name] != sum {
-					changed = append(changed, name)
+				switch {
+				case !strings.HasPrefix(name, "data/"):
+					owned = true
+				case before[name] != sum:
+					data = append(data, name)
 				}
 			}
-			slices.Sort(changed)
-			if !slices.Equal(changed, tt.want) || len(after) != len(before)+len(tt.want) {
-				t.Fatalf("run changed %q of %d files, want %q", changed, len(after), tt.want)
+			slices.Sort(data)
+			if !slices.Equal(data, tt.data) || owned != tt.owned {
+				t.Fatalf("run changed %q under data/ and wrote the dataset and flags: %t; want %q and %t", data, owned, tt.data, tt.owned)
+			}
+			for name := range before {
+				if _, ok := after[name]; !ok {
+					t.Errorf("run deleted %s", name)
+				}
 			}
 		})
 	}

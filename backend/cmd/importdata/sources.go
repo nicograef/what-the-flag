@@ -60,7 +60,7 @@ type sources struct {
 	overrides   overrides
 	dataLicense []byte
 	flagLicense []byte
-	// content holds the generated and curated content files as committed.
+	// content holds the curated content files; the derived ones are the importer's own output.
 	content content.Files
 }
 
@@ -274,7 +274,7 @@ func readSources(root *os.Root) (sources, error) {
 	if src.flagLicense, err = root.ReadFile(flagLicensePath); err != nil {
 		return sources{}, err
 	}
-	if src.content, err = content.Load(root.FS()); err != nil {
+	if src.content, err = content.LoadCurated(root.FS()); err != nil {
 		return sources{}, err
 	}
 	return src, nil

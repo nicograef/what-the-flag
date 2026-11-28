@@ -34,14 +34,22 @@ type itemJSON struct {
 	Hash   string            `json:"hash"`
 }
 
-// Load reads the content files from a file system rooted at the repository.
+// Load reads every content file from a file system rooted at the repository, for readers of the committed state.
 // An absent generated file reads as empty; the curated file must exist.
 func Load(fsys fs.FS) (Files, error) {
-	var f Files
-	var err error
+	f, err := LoadCurated(fsys)
+	if err != nil {
+		return Files{}, err
+	}
 	if f.DerivedFacts, err = readItems(fsys, DerivedFactsPath); err != nil {
 		return Files{}, err
 	}
+	return f, nil
+}
+
+// LoadCurated reads only the curated files, for the importer, which renders the derived files itself.
+func LoadCurated(fsys fs.FS) (Files, error) {
+	var f Files
 	var curated struct {
 		Judgements []Judgement `json:"judgements"`
 	}
