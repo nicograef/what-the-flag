@@ -19,7 +19,12 @@ import { useMessages } from "@/lib/i18n/messages";
 
 type TabId = "world" | "quiz";
 
-const podiumHeights = ["h-32", "h-[92px]", "h-[72px]"];
+/** Short viewports trade podium height for list rows. */
+const podiumHeights = [
+  "h-32 short:h-24",
+  "h-[92px] short:h-[72px]",
+  "h-[72px] short:h-14",
+];
 /** The podium shows 2-1-3 from left to right; the list keeps rank order. */
 const podiumOrder = ["order-2", "order-1", "order-3"];
 const medals: Record<number, string> = {
@@ -148,10 +153,10 @@ function Failure({
   const { locale } = useLocale();
   return (
     <EmptyState icon={<CircleAlert />}>
-      <p role="alert" className="text-lg text-danger">
+      <p role="alert" className="text-xl font-bold text-balance">
         {errorMessage(error, locale)}
       </p>
-      <Button variant="secondary" className="w-full" onClick={onRetry}>
+      <Button className="w-full" onClick={onRetry}>
         {t.retry}
       </Button>
     </EmptyState>
