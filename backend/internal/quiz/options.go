@@ -34,7 +34,7 @@ func Cases(cat Catalogue) []Case {
 	var cases []Case
 	for _, t := range Types {
 		for i := range pool {
-			cases = append(cases, targetCases(pool, t, &pool[i])...)
+			cases = append(cases, targetCases(cat, pool, t, &pool[i])...)
 		}
 	}
 	return cases
@@ -42,7 +42,7 @@ func Cases(cat Catalogue) []Case {
 
 // targetCases returns the cases of one type and target: one per prompt for a prompt type, else one,
 // and none for a target the type would give away or that lies beyond its fame cap.
-func targetCases(pool []country.Country, t QuestionType, target *country.Country) []Case {
+func targetCases(cat Catalogue, pool []country.Country, t QuestionType, target *country.Country) []Case {
 	if !eligible(t, target) {
 		return nil
 	}
@@ -70,12 +70,79 @@ func targetCases(pool []country.Country, t QuestionType, target *country.Country
 			}
 		}
 		return cases
-	case AttrName, AttrFlag, AttrCapital, AttrLanguage, AttrCurrency, AttrNeighbour:
+	case AttrCurrency:
+		return currencyCases(cat, pool, t, target)
+	case AttrName, AttrFlag, AttrCapital, AttrLanguage, AttrNeighbour:
 	}
 	if t.Answer == AttrNeighbour && len(neighbours(pool, target)) < neighboursNeeded(t) {
 		return nil
 	}
 	return []Case{{Type: t, Target: target.Code}}
+}
+
+// currencyCases returns a currency prompt's cases. A positive case shows the target's first currency when the
+// target pays with its unit. A NOT case shows the first code of each unit, in sort order, that the target does not
+// arguably pay with and that at least three countries of the target's continent pay with.
+func currencyCases(cat Catalogue, pool []country.Country, t QuestionType, target *country.Country) []Case {
+	if !t.Not {
+		if paysWith(cat, target, target.Currencies[0]) {
+			return []Case{{Type: t, Target: target.Code, Prompt: target.Currencies[0]}}
+		}
+		return nil
+	}
+	var cases []Case
+	for _, code := range unitCodes(cat, pool) {
+		if contestsCurrency(cat, target, code) {
+			continue
+		}
+		n := 0
+		for i := range pool {
+			if pool[i].Region == target.Region && paysWith(cat, &pool[i], code) {
+				n++
+			}
+		}
+		if n >= 3 {
+			cases = append(cases, Case{Type: t, Target: target.Code, Prompt: code})
+		}
+	}
+	return cases
+}
+
+// unitCodes returns the first currency code, in sort order, of each distinct unit label the pool uses.
+func unitCodes(cat Catalogue, pool []country.Country) []string {
+	var codes []string
+	for i := range pool {
+		codes = append(codes, pool[i].Currencies...)
+	}
+	slices.Sort(codes)
+	var out []string
+	var seen []country.Names
+	for _, code := range slices.Compact(codes) {
+		if l, ok := cat.Label(country.LabelCurrency, code); ok && !slices.Contains(seen, l) {
+			seen = append(seen, l)
+			out = append(out, code)
+		}
+	}
+	return out
+}
+
+// paysWith reports whether every currency of c carries the unit label of code, in de and en.
+func paysWith(cat Catalogue, c *country.Country, code string) bool {
+	unit, _ := cat.Label(country.LabelCurrency, code)
+	return len(c.Currencies) > 0 && !slices.ContainsFunc(c.Currencies, func(own string) bool {
+		l, _ := cat.Label(country.LabelCurrency, own)
+		return l != unit
+	})
+}
+
+// contestsCurrency reports whether c holds a currency with the unit label or in the family of code.
+func contestsCurrency(cat Catalogue, c *country.Country, code string) bool {
+	unit, _ := cat.Label(country.LabelCurrency, code)
+	family := cat.Family(country.LabelCurrency, code)
+	return slices.ContainsFunc(c.Currencies, func(own string) bool {
+		l, _ := cat.Label(country.LabelCurrency, own)
+		return l == unit || (family != "" && cat.Family(country.LabelCurrency, own) == family)
+	})
 }
 
 // refers reports whether a calling code names one country: exactly one pool country holds it and none blocks it.
@@ -122,6 +189,8 @@ func eligible(t QuestionType, target *country.Country) bool {
 		return target.CallingCode != ""
 	case t.Answer == AttrNeighbour:
 		return len(target.Borders) >= neighboursNeeded(t)
+	case t.Prompt == AttrCurrency:
+		return len(target.Currencies) > 0
 	case (t.Prompt == AttrName && t.Answer == AttrCapital) || (t.Prompt == AttrCapital && t.Answer == AttrName):
 		return !giveaway(target)
 	}
@@ -358,6 +427,15 @@ func candidates(cat Catalogue, pool []country.Country, c Case, level int) option
 					sets.Contested = append(sets.Contested, o.Code)
 				}
 			}
+		case AttrCurrency:
+			for i := range pool {
+				switch o := &pool[i]; {
+				case paysWith(cat, o, c.Prompt):
+					sets.True = append(sets.True, o.Code)
+				case contestsCurrency(cat, o, c.Prompt):
+					sets.Contested = append(sets.Contested, o.Code)
+				}
+			}
 		case AttrRegion:
 			for i := range pool {
 				o := &pool[i]
@@ -368,7 +446,7 @@ func candidates(cat Catalogue, pool []country.Country, c Case, level int) option
 					sets.Contested = append(sets.Contested, o.Code)
 				}
 			}
-		case AttrName, AttrFlag, AttrCapital, AttrLanguage, AttrCurrency, AttrNeighbour:
+		case AttrName, AttrFlag, AttrCapital, AttrLanguage, AttrNeighbour:
 			sets.True = []string{target.Code}
 		}
 		if flagType(c.Type) {

@@ -56,6 +56,8 @@ func (s space) holds(c Case, option string) bool {
 		return o != nil && o.CallingCode == c.Prompt
 	case prompt == AttrRegion:
 		return o != nil && o.Region == c.Prompt
+	case prompt == AttrCurrency:
+		return o != nil && s.paysWith(o, c.Prompt)
 	}
 	if c.Type.Answer.identifiesCountry() {
 		return option == c.Target
@@ -95,6 +97,17 @@ func (s space) defensibleOf(c Case) map[string]bool {
 	if a.identifiesCountry() {
 		if c.Type.Prompt.identifiesCountry() || a != AttrName {
 			add(target.Code)
+		}
+		if c.Type.Prompt == AttrCurrency {
+			unit := s.text(AttrCurrency, c.Prompt)
+			family := s.cat.Family(country.LabelCurrency, c.Prompt)
+			for _, o := range s.cat.pool {
+				for _, own := range o.Currencies {
+					if s.text(AttrCurrency, own) == unit || s.cat.Family(country.LabelCurrency, own) == family {
+						add(o.Code)
+					}
+				}
+			}
 		}
 		if c.Type.Prompt == AttrRegion {
 			for _, o := range s.cat.pool {
@@ -169,6 +182,17 @@ func (s space) defensibleOf(c Case) map[string]bool {
 		}
 	}
 	return out
+}
+
+// paysWith reports whether every currency of o shows the unit label of code.
+func (s space) paysWith(o *country.Country, code string) bool {
+	unit := s.text(AttrCurrency, code)
+	for _, own := range o.Currencies {
+		if s.text(AttrCurrency, own) != unit {
+			return false
+		}
+	}
+	return len(o.Currencies) > 0
 }
 
 // text is what an option displays, empty when it has no label.
@@ -286,6 +310,25 @@ func TestQuestionSpace(t *testing.T) {
 		name := fmt.Sprintf("%s %s [%s]", c.Type.ID(), c.Target, c.Prompt)
 		if c.Type.Answer == AttrNeighbour && slices.Contains([]string{"XK", "PS", "TW"}, c.Target) {
 			t.Errorf("%s: XK, PS and TW have no undisputed land border", name)
+		}
+		// A NOT currency case shows the first code of its unit and asks about a country that arguably pays with
+		// no currency of that unit, on a continent where at least three countries pay with it.
+		if c.Type.Prompt == AttrCurrency && c.Type.Not {
+			target, unit := s.byCode[c.Target], s.text(AttrCurrency, c.Prompt)
+			onContinent := 0
+			for _, o := range cat.pool {
+				if o.Region == target.Region && s.paysWith(&o, c.Prompt) {
+					onContinent++
+				}
+				for _, own := range o.Currencies {
+					if s.text(AttrCurrency, own) == unit && own < c.Prompt {
+						t.Errorf("%s: %s of %s shows the same unit and sorts first", name, own, o.Code)
+					}
+				}
+			}
+			if s.defensible(c)[c.Target] || onContinent < 3 {
+				t.Errorf("%s: target defensible %t, %d countries of its continent pay with the unit", name, s.defensible(c)[c.Target], onContinent)
+			}
 		}
 		// A referring calling code names one country: exactly one holds it and none blocks it.
 		if c.Type.Prompt == AttrCallingCode && c.Type.Answer != AttrName {

@@ -157,7 +157,7 @@ func Generate(cat Catalogue, stored []Question, rnd Rand) (Question, error) {
 				// A target without a case, or whose case draws no question, leaves the list, and another is picked.
 				for len(targets) > 0 {
 					i := rnd.IntN(len(targets))
-					if cases := targetCases(pool, t, targets[i]); len(cases) > 0 {
+					if cases := targetCases(cat, pool, t, targets[i]); len(cases) > 0 {
 						if q, ok := draw(cat, pool, cases[rnd.IntN(len(cases))], level, step.avoid, rnd); ok {
 							return q, nil
 						}
