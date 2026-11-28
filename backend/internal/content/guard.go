@@ -70,7 +70,8 @@ func NewCardValueGuard(cat *country.Catalogue) *CardValueGuard {
 }
 
 // Check returns each learning-card value of the target that a text names: its capital, continents,
-// official languages, currencies, calling code and neighbours, by their de and en labels.
+// official languages, currencies, calling code and neighbours. The de text matches de labels only and the en text en ones,
+// as an English "sum" is no Uzbek Sum.
 // The target's own names are blanked first, so "Dschibuti – …" does not name the capital Dschibuti.
 func (g *CardValueGuard) Check(text country.Names, target country.Country) []string {
 	type label struct {
@@ -95,14 +96,17 @@ func (g *CardValueGuard) Check(text country.Names, target country.Country) []str
 	}
 
 	var hits []string
-	for _, t := range []struct{ lang, text string }{{"de", text.De}, {"en", text.En}} {
+	for _, t := range []struct {
+		lang, text string
+		label      func(country.Names) string
+	}{
+		{"de", text.De, func(n country.Names) string { return n.De }},
+		{"en", text.En, func(n country.Names) string { return n.En }},
+	} {
 		p := pad(t.text).blank(target.Name.De).blank(target.Name.En)
 		for _, l := range labels {
-			for _, n := range []string{l.names.De, l.names.En} {
-				if p.has(n) {
-					hits = append(hits, fmt.Sprintf("%s names its %s %q", t.lang, l.what, n))
-					break
-				}
+			if n := t.label(l.names); p.has(n) {
+				hits = append(hits, fmt.Sprintf("%s names its %s %q", t.lang, l.what, n))
 			}
 		}
 		// Normalising drops the "+", and a bare "1" is in every "1.000"; the card shows the code with its "+".

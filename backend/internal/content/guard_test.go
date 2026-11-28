@@ -7,7 +7,8 @@ import (
 	"github.com/nicograef/what-the-flag/internal/country"
 )
 
-// testCatalogue holds DE and AT, which border each other, and DJ and ZA, whose names hold a card value.
+// testCatalogue holds DE and AT, which border each other, DJ and ZA, whose names hold a card value,
+// and UZ, whose currency's de label "Sum" is an English word.
 func testCatalogue() *country.Catalogue {
 	return country.NewCatalogue(country.Dataset{
 		Countries: []country.Country{
@@ -19,6 +20,8 @@ func testCatalogue() *country.Catalogue {
 				Region: "Africa", Languages: []string{"ar", "fr"}, Currencies: []string{"DJF"}, CallingCode: "+253"},
 			{Code: "ZA", Name: country.Names{De: "Südafrika", En: "South Africa"}, Capital: country.Names{De: "Pretoria", En: "Pretoria"},
 				Region: "Africa", Languages: []string{"af", "en"}, Currencies: []string{"ZAR"}, CallingCode: "+27"},
+			{Code: "UZ", Name: country.Names{De: "Usbekistan", En: "Uzbekistan"}, Capital: country.Names{De: "Taschkent", En: "Tashkent"},
+				Region: "Asia", Languages: []string{"uz"}, Currencies: []string{"UZS"}, CallingCode: "+998"},
 		},
 		Labels: country.Labels{
 			Languages: map[string]country.LanguageLabel{
@@ -27,13 +30,15 @@ func testCatalogue() *country.Catalogue {
 				"de": {Names: country.Names{De: "Deutsch", En: "German"}},
 				"en": {Names: country.Names{De: "Englisch", En: "English"}},
 				"fr": {Names: country.Names{De: "Französisch", En: "French"}},
+				"uz": {Names: country.Names{De: "Usbekisch", En: "Uzbek"}},
 			},
 			Currencies: map[string]country.CurrencyLabel{
 				"DJF": {Names: country.Names{De: "Franc", En: "Franc"}},
 				"EUR": {Names: country.Names{De: "Euro", En: "Euro"}},
+				"UZS": {Names: country.Names{De: "Sum", En: "Som"}},
 				"ZAR": {Names: country.Names{De: "Rand", En: "Rand"}},
 			},
-			Regions: map[string]country.Names{"Africa": {De: "Afrika", En: "Africa"}, "Europe": {De: "Europa", En: "Europe"}},
+			Regions: map[string]country.Names{"Africa": {De: "Afrika", En: "Africa"}, "Asia": {De: "Asien", En: "Asia"}, "Europe": {De: "Europa", En: "Europe"}},
 		},
 	})
 }
@@ -65,6 +70,7 @@ func TestCardValueGuard(t *testing.T) {
 		{"calling code beside a decimal", "DE", country.Names{De: "Deutschland – +49,5 Grad.", En: "Germany – +491 and +49.5 degrees."}, nil},
 		{"own name holds capital", "DJ", country.Names{De: "Dschibuti – Fläche: eines der 5 kleinsten Länder.", En: "Djibouti – area: one of the 5 smallest."}, nil},
 		{"own name holds continent", "ZA", country.Names{De: "Südafrika – ein Fakt.", En: "South Africa – calling code: shared with no one."}, nil},
+		{"each text matches its own language's labels", "UZ", country.Names{De: "Usbekistan – zahlt in Som.", En: "Uzbekistan – the sum of two rivers."}, nil},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

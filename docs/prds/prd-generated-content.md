@@ -386,7 +386,7 @@ Number check for edits:
 Card-value guard, over every shipped fact:
 
 - The text names none of the target's learning-card values: capital, continent, official languages, currencies, calling code, neighbours.
-- It matches the de and en catalogue labels as normalised whole words, and allows a trailing German "s".
+- It matches the de text against the de catalogue labels and the en text against the en ones, as normalised whole words, and allows a trailing German "s".
   So "Afrikas" matches "Afrika", and "Europa" does not match "Euro".
 - Whole-word occurrences of the target's own de and en names are blanked first, so "Dschibuti – …" does not hit the capital Dschibuti.
 - The calling code matches with its "+", as the card shows it, so "1.000" does not hit +1.
