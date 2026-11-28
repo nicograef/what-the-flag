@@ -152,11 +152,11 @@ The run hook holds the answer flow below the UI:
 
 Who holds:
 
-- Touch and pen pointers must hold. An option commits 400 ms after `pointerdown`, while the pointer is still down on it.
+- Touch and pen pointers must hold. An option commits 300 ms after `pointerdown`, while the pointer is still down on it.
 - A mouse click commits at once. So do Enter and Space on a focused option.
 - A click that no touch or pen `pointerdown` on the same option preceded commits at once. Screen readers and switch access send such clicks.
 
-Cancelling a touch hold before 400 ms:
+Cancelling a touch hold before 300 ms:
 
 - releasing the pointer;
 - leaving the option: a hit test on `pointermove` with 12 px slop, because touch pointers are implicitly captured;
@@ -215,8 +215,8 @@ A challenge run is a run on a quiz whose creator is another player, so `creator.
 | 4 | Challenge, score below the creator's | `headBehind` | `quizRankLine` | learning card, `challengeNote` | `ownGameWorld` | `shareRun` |
 | 5 | `best.isNew` and `best.previous` null | `headFirst` | `scoreLine` | learning card | `shareRecord` | `playAgain` |
 | 6 | `best.isNew` | `headRecord` | `recordLine` | learning card | `shareRecord` | `playAgain` |
-| 7 | Score equals `best.previous` | `headTied` | `scoreLine` | learning card, gap bar | `playAgain` | `shareRun` |
-| 8 | Near | `headNearMiss` | `scoreLine` | learning card, gap bar | `playAgain` | `shareRun` |
+| 7 | Score equals `best.previous` | `headTied` | `scoreLine` | gap bar, learning card | `playAgain` | `shareRun` |
+| 8 | Near | `headNearMiss` | `scoreLine` | gap bar, learning card | `playAgain` | `shareRun` |
 | 9 | End reason `timeout` | `headTimeout` | `scoreLine` | learning card | `playAgain` | `shareRun` |
 | 10 | Otherwise | `headOver` | `scoreLine` | learning card | `playAgain` | `shareRun` |
 
@@ -279,7 +279,7 @@ States, from the challenge endpoint:
 
 ### Edge cases
 
-- Reload during a run: the resume flag of `use-run.ts` shows a banner with the seconds left.
+- Reload during a run: the resume flag of `use-run.ts` shows a banner under the timer, which shows the seconds left.
 - A run whose open question has expired loads as a timeout result, without the banner.
 - An answer that fails with a network error:
   - the pick stays marked with a spinner, and options stay `aria-disabled`;
@@ -316,7 +316,7 @@ Frontend feature tests with `FakeApi` and `renderRoute()`:
 
 - Flow tests answer with a mouse click or Enter once arming ends, through one shared helper.
 - Hold tests use fake timers and touch pointer events:
-  - a 400 ms touch hold answers; a release at 300 ms or a slide off the option does not;
+  - a 300 ms touch hold answers; a release at 200 ms or a slide off the option does not;
   - a touch hold that started at 14.8 s answers when the clock reaches 0;
   - a hold and the expiry together send one answer.
 - A click with no preceding pointer down answers at once.
