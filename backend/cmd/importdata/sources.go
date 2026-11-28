@@ -86,6 +86,8 @@ type mledozeCountry struct {
 		Root     string   `json:"root"`
 		Suffixes []string `json:"suffixes"`
 	} `json:"idd"`
+	Area       float64 `json:"area"` // km²
+	Landlocked bool    `json:"landlocked"`
 }
 
 // keySet reads a mledoze object as its sorted keys; mledoze writes an empty one as [].

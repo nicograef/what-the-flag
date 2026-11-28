@@ -1,0 +1,119 @@
+package main
+
+import (
+	"testing"
+
+	"github.com/nicograef/what-the-flag/internal/content"
+	"github.com/nicograef/what-the-flag/internal/country"
+)
+
+func TestDeriveFacts(t *testing.T) {
+	// The 11 largest and 11 smallest areas of a literal pool, with DE and AT between them.
+	// Edges: RU leads CA, BR leads AU and SM leads LI by far; DZ leads CD by 1.6 %; MT trails GD by 8.9 %.
+	pool := []struct {
+		code        string
+		area        float64
+		landlocked  bool
+		borders     []string
+		currencies  []string
+		callingCode string
+	}{
+		{"RU", 17098242, false, nil, []string{"RUB"}, "+7"},
+		{"CA", 9984670, false, nil, []string{"CAD"}, "+1"},
+		{"CN", 9706961, false, nil, []string{"CNY"}, ""},
+		{"US", 9372610, false, nil, []string{"USD"}, "+1"},
+		{"BR", 8515767, false, nil, []string{"BRL"}, ""},
+		{"AU", 7692024, false, nil, []string{"AUD"}, ""},
+		{"IN", 3287590, false, nil, nil, ""},
+		{"AR", 2780400, false, nil, []string{"ARS", "USD"}, ""},
+		{"KZ", 2724900, true, nil, nil, "+7"},
+		{"DZ", 2381741, false, nil, nil, ""},
+		{"CD", 2344858, false, nil, nil, ""},
+		{"DE", 357114, false, []string{"AT"}, []string{"EUR"}, ""},
+		{"AT", 83871, true, []string{"DE", "LI"}, []string{"EUR"}, ""},
+		{"GD", 344, false, nil, []string{"XCD"}, "+1"},
+		{"MT", 316, false, nil, []string{"EUR"}, ""},
+		{"MV", 300, false, nil, nil, ""},
+		{"KN", 261, false, nil, []string{"XCD"}, "+1"},
+		{"MH", 181, false, nil, []string{"USD"}, ""},
+		{"LI", 160, true, []string{"AT"}, nil, ""},
+		{"SM", 61, false, nil, []string{"EUR"}, ""},
+		{"TV", 26, false, nil, nil, ""},
+		{"NR", 21, false, nil, nil, ""},
+		{"MC", 2.02, false, nil, []string{"EUR"}, ""},
+		{"VA", 0.44, false, nil, []string{"EUR"}, ""},
+	}
+	names := map[string]country.Names{
+		"AR": {De: "Argentinien", En: "Argentina"}, "AT": {De: "Österreich", En: "Austria"}, "AU": {De: "Australien", En: "Australia"},
+		"CA": {De: "Kanada", En: "Canada"}, "DE": {De: "Deutschland", En: "Germany"}, "KN": {De: "St. Kitts und Nevis", En: "Saint Kitts and Nevis"},
+		"KZ": {De: "Kasachstan", En: "Kazakhstan"}, "LI": {De: "Liechtenstein", En: "Liechtenstein"}, "RU": {De: "Russland", En: "Russia"},
+		"US": {De: "Vereinigte Staaten", En: "United States"}, "VA": {De: "Vatikanstadt", En: "Vatican City"},
+	}
+	var src sources
+	var ds country.Dataset
+	for _, c := range pool {
+		src.mledoze = append(src.mledoze, mledozeCountry{Code: c.code, Area: c.area, Landlocked: c.landlocked})
+		ds.Countries = append(ds.Countries, country.Country{
+			Code: c.code, Name: names[c.code], Borders: c.borders, Currencies: c.currencies, CallingCode: c.callingCode,
+		})
+	}
+	items, problems := deriveFacts(src, ds)
+	if len(problems) > 0 {
+		t.Fatalf("problems %q", problems)
+	}
+	got := map[string]content.Item{}
+	for _, it := range items {
+		got[it.ID] = it
+	}
+
+	tests := []struct {
+		name string
+		id   string
+		want *country.Names // nil: no such fact
+	}{
+		{"largest country", "fact.RU.area-rank", &country.Names{
+			De: "Russland – Fläche: größtes Land der Welt.", En: "Russia – area: the largest country in the world."}},
+		{"largest band", "fact.CA.area-rank", &country.Names{
+			De: "Kanada – Fläche: eines der 5 größten Länder der Welt.", En: "Canada – area: one of the 5 largest countries in the world."}},
+		{"edge gap under 5 %", "fact.AU.area-rank", nil},
+		{"smallest band", "fact.LI.area-rank", &country.Names{
+			De: "Liechtenstein – Fläche: eines der 10 kleinsten Länder der Welt.", En: "Liechtenstein – area: one of the 10 smallest countries in the world."}},
+		{"de and en numbers", "fact.VA.area-vs-germany", &country.Names{
+			De: "Vatikanstadt – Fläche: Deutschland ist etwa 810.000-mal so groß.", En: "Vatican City – area: Germany is about 810,000 times its size."}},
+		{"one decimal below 10", "fact.AT.area-vs-germany", &country.Names{
+			De: "Österreich – Fläche: Deutschland ist etwa 4,3-mal so groß.", En: "Austria – area: Germany is about 4.3 times its size."}},
+		{"larger than Germany", "fact.RU.area-vs-germany", &country.Names{
+			De: "Russland – Fläche: etwa 48-mal so groß wie Deutschland.", En: "Russia – area: about 48 times the size of Germany."}},
+		{"Germany itself", "fact.DE.area-vs-germany", nil},
+		{"doubly landlocked", "fact.LI.doubly-landlocked", &country.Names{
+			De: "Liechtenstein – doppelter Binnenstaat: Auch alle Nachbarländer haben keinen Zugang zum offenen Meer.",
+			En: "Liechtenstein – doubly landlocked: every neighbour is landlocked too."}},
+		{"landlocked beside a coastal neighbour", "fact.AT.landlocked", &country.Names{
+			De: "Österreich – Binnenstaat: kein Zugang zum offenen Meer.", En: "Austria – landlocked: no access to the open sea."}},
+		{"not doubly beside a coastal neighbour", "fact.AT.doubly-landlocked", nil},
+		{"currency (1) form", "fact.KN.currency-shared", &country.Names{
+			De: "St. Kitts und Nevis – Währung: gilt auch in einem weiteren Land.", En: "Saint Kitts and Nevis – currency: also used in one other country."}},
+		{"currency (n) form", "fact.DE.currency-shared", &country.Names{
+			De: "Deutschland – Währung: gilt auch in 5 weiteren Ländern.", En: "Germany – currency: also used in 5 other countries."}},
+		{"multi-currency holder counted", "fact.US.currency-shared", &country.Names{
+			De: "Vereinigte Staaten – Währung: gilt auch in 2 weiteren Ländern.", En: "United States – currency: also used in 2 other countries."}},
+		{"two currencies", "fact.AR.currency-shared", nil},
+		{"calling code (1) form", "fact.KZ.calling-code-shared", &country.Names{
+			De: "Kasachstan – Landesvorwahl: geteilt mit einem weiteren Land.", En: "Kazakhstan – calling code: shared with one other country."}},
+		{"calling code (n) form", "fact.US.calling-code-shared", &country.Names{
+			De: "Vereinigte Staaten – Landesvorwahl: geteilt mit 3 weiteren Ländern.", En: "United States – calling code: shared with 3 other countries."}},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			it, ok := got[tt.id]
+			switch {
+			case tt.want == nil && ok:
+				t.Fatalf("got %+v, want no %s", it.Text, tt.id)
+			case tt.want != nil && !ok:
+				t.Fatalf("no %s", tt.id)
+			case tt.want != nil && it.Text != *tt.want:
+				t.Fatalf("got %+v, want %+v", it.Text, *tt.want)
+			}
+		})
+	}
+}
