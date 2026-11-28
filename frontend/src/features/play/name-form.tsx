@@ -31,7 +31,7 @@ function PlayingAs({ name }: { name: string }): ReactNode {
   );
 }
 
-/** The start: a hold to start a fresh run, a hold labelled as an accept, or a plain Play button. */
+/** The start: a hold to start a fresh run, the share page's hold to accept a dare, or a plain Play button. */
 export type StartAction = "start" | "accept" | "play";
 
 /**
@@ -41,10 +41,13 @@ export type StartAction = "start" | "accept" | "play";
 export function NameForm({
   lastName,
   action,
+  fromShare = false,
 }: {
   /** The player's last name from `/api/me`; null asks for one. */
   lastName: string | null;
   action: StartAction;
+  /** Marks the run as started from a share page. */
+  fromShare?: boolean;
 }): ReactNode {
   const t = useMessages(messages);
   const { locale } = useLocale();
@@ -62,7 +65,8 @@ export function NameForm({
   const errorId = useId();
   const holdHintId = useId();
   const start = useMutation({
-    mutationFn: (body: { name: string }) => startRun(api, body),
+    mutationFn: (body: { name: string }) =>
+      startRun(api, fromShare ? { ...body, fromShare } : body),
     onSuccess: async ({ runId }, { name: started }) => {
       // The cached name stands in until the refetch, so the home page never shows the previous one.
       queryClient.setQueryData<Me>(

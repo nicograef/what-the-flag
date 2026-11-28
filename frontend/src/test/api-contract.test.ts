@@ -8,6 +8,7 @@ import {
   questionTypes,
   startRun,
 } from "@/features/play/api";
+import { getShare } from "@/features/share/api";
 import type { ApiClient } from "@/lib/api";
 
 // The backend's contract tests write these from real responses; `-update` regenerates them.
@@ -49,6 +50,7 @@ const calls: [string, (api: ApiClient) => Promise<unknown>][] = [
   ],
   ["leaderboard", (api) => getLeaderboard(api)],
   ["me", (api) => fetchMe(api)],
+  ["share", (api) => getShare(api, "id")],
 ];
 
 describe("backend responses", () => {

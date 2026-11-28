@@ -4,6 +4,7 @@ import { NotFoundPage } from "@/app/not-found-page";
 import { LeaderboardPage } from "@/features/leaderboard/leaderboard-page";
 import { HomePage } from "@/features/play/home-page";
 import { PlayPage } from "@/features/play/play-page";
+import { SharePage } from "@/features/share/share-page";
 
 export const routes: RouteObject[] = [
   {
@@ -12,6 +13,7 @@ export const routes: RouteObject[] = [
       { index: true, element: <HomePage /> },
       { path: "play/:runId", element: <PlayPage /> },
       { path: "leaderboard", element: <LeaderboardPage /> },
+      { path: "s/:shareId", element: <SharePage /> },
       { path: "*", element: <NotFoundPage /> },
     ],
   },
