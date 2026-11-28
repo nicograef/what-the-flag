@@ -88,7 +88,7 @@ export function ShareSheet({
       </Button>
       <p
         role="status"
-        className="text-center text-[15px] font-bold text-success empty:hidden"
+        className="text-center text-[15px] font-bold text-success empty:absolute"
       >
         {copied ? t.copied : ""}
       </p>

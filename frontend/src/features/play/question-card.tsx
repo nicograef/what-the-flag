@@ -105,7 +105,11 @@ export function QuestionCard({
   return (
     <>
       <div className="flex flex-1 flex-col items-center justify-center gap-3.5 py-4 text-center">
-        <div role="status" className="flex flex-col items-center empty:hidden">
+        {/* Empty, it leaves the flow but stays in the accessibility tree, so its next outcome is announced. */}
+        <div
+          role="status"
+          className="flex flex-col items-center empty:absolute"
+        >
           {outcome}
         </div>
         <div
