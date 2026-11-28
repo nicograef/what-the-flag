@@ -89,7 +89,9 @@ it("shows the record and world rank of a returning player", async () => {
   expect(
     screen.getByText("Dein bester Platz: 38 weltweit"),
   ).toBeInTheDocument();
-  expect(screen.getByText("als Ada")).toBeInTheDocument();
+  expect(
+    screen.getByText("Ada", { selector: "strong" }).parentElement,
+  ).toHaveTextContent("als Ada");
   expect(
     screen.getByRole("link", { name: "Dein letztes Quiz" }),
   ).toHaveAttribute("href", "/q/00000000-0000-4000-8000-0000000000aa");

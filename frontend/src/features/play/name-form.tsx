@@ -18,6 +18,19 @@ import { ApiError, useApiClient } from "@/lib/api";
 import { useLocale, type Locale } from "@/lib/i18n/locale";
 import { useMessages } from "@/lib/i18n/messages";
 
+/** "als {name}" with the name set bold, wherever the locale puts it. */
+function PlayingAs({ name }: { name: string }): ReactNode {
+  const t = useMessages(messages);
+  const [before = "", after = ""] = t.playingAs("\u0000").split("\u0000");
+  return (
+    <span>
+      {before}
+      <strong className="font-bold text-foreground">{name}</strong>
+      {after}
+    </span>
+  );
+}
+
 /** The start: a hold to start a fresh run, a hold to accept a challenge, or a plain Play button. */
 export type StartAction = "start" | "accept" | "play";
 
@@ -162,7 +175,7 @@ export function NameForm({
         <>
           {error}
           <p className="flex items-center justify-center gap-1 text-[15px] text-foreground-muted">
-            <span>{t.playingAs(lastName)}</span>
+            <PlayingAs name={lastName} />
             <span aria-hidden="true">·</span>
             <button
               type="button"

@@ -161,7 +161,9 @@ it("shows the own quiz with a plain play button", async () => {
   expect(
     screen.getByText("Du hast 3 geschafft. Gleiche Fragen, neuer Versuch?"),
   ).toBeInTheDocument();
-  expect(await screen.findByText("als Ada")).toBeInTheDocument();
+  expect(
+    (await screen.findByText("Ada", { selector: "strong" })).parentElement,
+  ).toHaveTextContent("als Ada");
   expect(screen.queryByText("Du")).not.toBeInTheDocument();
   await user.click(screen.getByRole("button", { name: "Spielen" }));
 
