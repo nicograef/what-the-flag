@@ -21,4 +21,4 @@ Durable architecture decisions the PRD does not state. A replaced line gets `rep
 - D17: Questions are drawn when first served and stored per run. Stored questions show where people fail.
 - D18: A share link carries a public share id the server resolves, never the run id or the name and score. The server then owns forgery, hiding and any personal preview.
 - D19: Content comes from two committed build-time layers, derived and drafted. A curator judges each item by id and hash, and the judgement wins. Nothing is generated at runtime.
-- D20: The service worker answers navigations network first and caches only the build's `/assets/` files, never `/api` or `public/`. A deploy reaches every client at once, and the player cookie and every answer stay live.
+- D20: The service worker answers navigations network first and caches only the shell `/` and the build's `/assets/` files, never `/api` or `public/`. A deploy reaches every client at once, and the player cookie and every answer stay live.
