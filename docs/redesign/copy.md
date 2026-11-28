@@ -280,6 +280,7 @@ These strings ship with their PRD and stay out of `messages.ts` until then.
 | Did you know | phraseNo | Nein | No |
 | Did you know | phrasesLanguage | Sprache: {language} | Language: {language} |
 | Did you know | source | Quelle: {source} | Source: {source} |
+| [Generated content](../prds/prd-generated-content.md) | credits | Länderdaten: mledoze/countries (ODbL 1.0), Wikidata, Unicode CLDR, Wikimedia Pageviews, Wikipedia, Wiktionary; Flaggen: flag-icons (MIT) | Country data: mledoze/countries (ODbL 1.0), Wikidata, Unicode CLDR, Wikimedia pageviews, Wikipedia, Wiktionary; Flags: flag-icons (MIT) |
 | [Challenge preview](../prds/prd-challenge-preview.md) | ogTitle | {name} schafft {score}. Und du? | none |
 | Challenge preview | ogDescription | Gleiche Fragen. 15 Sekunden pro Frage. Ein Fehler und es ist vorbei. | none |
 | Challenge preview | inARow | in Folge | none |
@@ -301,6 +302,7 @@ These strings ship with their PRD and stay out of `messages.ts` until then.
 
 - The challenge preview's strings live in the backend, which serves only German, so they have no English text.
 - `challengeLine` holds the third line of `shareText`; with the story image, `shareText` builds that line from it.
+- `credits` is a kept key. Its new text replaces the current one when the generated-content PRD ships.
 - The [memory hooks](../prds/prd-memory-hooks.md) add no key: hook text comes from the data, in both languages.
 - The installable app's offline banner uses the generic error messages and `retry`.
 

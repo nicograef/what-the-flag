@@ -23,7 +23,8 @@ Three gates protect it:
 Each (country, language) pair gets exactly one status, held as three disjoint lists.
 Every curated fact carries a URL. CLDR flags likely gaps, and the curator decides on each.
 German Wikipedia pageviews replace area as the fame signal.
-Data is added only when a question or option rule consumes it, in roadmap order.
+Data is added only when a consumer exists, in roadmap order.
+A consumer is a question rule, an option rule or a content kind of [generated content](prd-generated-content.md).
 
 | Owner question | Answered in |
 | --- | --- |
@@ -70,8 +71,8 @@ Vendored but unused. Counts are facts over the pool.
 | Validated secondary capitals | Wikidata, dropped after validation | Seats such as La Paz, kept out of capital traps | Next (K6) |
 | Calling codes: 183 distinct, 181 with one holder; +1 shared by 13 NANP members, +7 by RU and KZ (fact, explorer script) | mledoze `idd` | Calling-code questions and referents | Next (K10) |
 | Land borders: 158 countries have some, 111 have at least 3 (fact); LK→IN is the only asymmetric entry | mledoze `borders` | Neighbour and NOT-neighbour questions, two-hop distractors | Next (K11), with a blocked-pair overlay |
-| Area | mledoze | "Which is largest?" | Later (K7), an S step of its own. Nothing reads it |
-| Landlocked: 45 countries | mledoze | "Welches Land ist ein Binnenstaat?" | Later (K8). Needs a Caspian rule |
+| Area | mledoze | "Which is largest?" | Later (K7), an S step of its own. Derived facts of [generated content](prd-generated-content.md) read it |
+| Landlocked: 45 countries | mledoze | "Welches Land ist ein Binnenstaat?" | Later (K8). Needs a Caspian rule. Derived facts of [generated content](prd-generated-content.md) read it |
 | Organisation flags (EU, UN, ASEAN …) | flag-icons | Membership questions | Later (K8) |
 | `tld`, `cioc`, official names, `latlng`, demonyms (no German) | mledoze | Niche or leaking | Rejected |
 
@@ -83,18 +84,19 @@ Missing data, to curate or fetch:
 | Former country names, about 15 rows | Curated; Wikidata P1448/P1365 as a draft | A value-prompt question type | Next (K6) |
 | More look-alike pairs | Curated from beta pick rates | Fair flag questions | Next, on evidence |
 | Primary currency for the 11 multi-currency countries (BN, BS, BT, KH, LS, NA, PA, PS, SV, SZ, ZW) | Curated | Undisputed correct answers, such as PS and KH | Next, on player reports |
-| Driving side, memberships, population, highest point | Wikidata P1622, P463, P1082, P610 | Predicate questions | Later (K8) |
+| Driving side, memberships, population, highest point | Wikidata P1622, P463, P1082, P610 | Predicate questions | Later (K8). Driving side and highest point are fetched for derived facts of [generated content](prd-generated-content.md) |
 
 ### Sources and licences
 
 | Source | Licence | Status |
 | --- | --- | --- |
 | mledoze/countries | ODbL-1.0 | Vendored; `subregion` read; `idd` (K10) and `borders` (K11) next |
-| Unicode CLDR `cldr-core`, `cldr-localenames-full` | Unicode-3.0 | Vendored, `territoryInfo.json` included |
-| Wikidata SPARQL | CC0-1.0 | Capitals and dewiki sitelinks vendored; batches later |
+| Unicode CLDR `cldr-core`, `cldr-localenames-full` | Unicode-3.0 | Vendored, `territoryInfo.json` included; likely subtags and script metadata for phrase sets ([generated content](prd-generated-content.md)) |
+| Wikidata SPARQL | CC0-1.0 | Capitals and dewiki sitelinks vendored; geography, heritage and de/en sitelink queries for [generated content](prd-generated-content.md) |
 | lipis/flag-icons | MIT | Vendored |
 | Wikimedia pageviews | CC0-1.0 | Vendored |
-| Wikipedia article text | CC BY-SA 4.0 | Never copied. Facts only, in own words, cited by URL. Did-you-know facts follow this rule; their files take the ODbL |
+| Wikipedia article text | CC BY-SA 4.0 | Never copied. Facts only, in own words, cited by URL. Leads are vendored for drafting and never shipped ([generated content](prd-generated-content.md)) |
+| Wiktionary translation tables | CC BY-SA 4.0 | Five entries vendored at pinned revisions. Only single words ship, in derived phrase sets ([generated content](prd-generated-content.md)) |
 
 A new source updates `data/SOURCES.md`, `NOTICE` and the footer credit in one change.
 
@@ -139,6 +141,7 @@ Refactor triggers, so the model grows only when a consumer exists:
 | Committed artefact diff | Unintended fact changes | `git diff` of `countries.json` |
 | Question-space check over every (type, target, prompt) | Unfair, unplayable or unlabelled questions | `make check` (K1) |
 | Review dump | Odd questions no rule describes | `make data-review`, on demand (K1) |
+| Copy guard, fact check, card-value and hook guards, stale judgements | Copied prose, unsupported numbers, card values in content, changed items shipping unread | Importer ([generated content](prd-generated-content.md)) |
 | depguard on the domain cores | HTTP or SQL inside rules | `backend/.golangci.yml` |
 
 ### Schema
@@ -185,6 +188,7 @@ Curated files:
 | `regional-languages.json` | Per language: `spokenIn`, `blockedIn`, `source` | An https `source` |
 | `capital-traps.json` (K6) | Per country: one or two trap cities `{de, en}` | `source`, `reason` |
 | `former-names.json` (K6) | Per entry: former name `{de, en}`, country, last year in use | `source` |
+| `facts.json`, `phrase-sets.json`, `memory-hooks.json` | Judgements and written content items ([generated content](prd-generated-content.md)) | A hash per judgement; a `reason` on edits and rejections; an https `source` on written items |
 
 Rules for `regional-languages.json`:
 
@@ -259,6 +263,8 @@ The pipeline ends at the embedded artefact, not at Postgres. Postgres stores wha
 | 4 | Overlay | Applies the curated files | A reason or source is missing, an override changes nothing, a code is unknown |
 | 5 | Derive | Fame from the pageview rank, subregion, disjoint language lists, labels | A label or a pool country's rank is missing |
 | 6 | Validate | Checks every invariant and reports all violations at once | Any violation |
+| 6a | Derive content | Renders derived facts and phrase sets ([generated content](prd-generated-content.md)) | A rule of that PRD |
+| 6b | Judge | Resolves judgements, runs the content guards ([generated content](prd-generated-content.md)) | A gate rule of that PRD |
 | 7 | Emit | Writes `countries.json`, flags and LICENSE; wipes stray files | `-check` finds a difference |
 | 8 | Report | Prints the CLDR diff; `make data-review` prints the review dump | Never; reports only |
 | 9 | Check | Runs the question-space check in `make check` | A question is unfair or unplayable |

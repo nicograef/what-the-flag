@@ -9,7 +9,8 @@
 | [prds/prd-redesign.md](prds/prd-redesign.md) | How do the UI and UX change in the redesign, and why? |
 | [prds/prd-daily-quiz.md](prds/prd-daily-quiz.md) | How does the daily quiz work? |
 | [prds/prd-challenge-preview.md](prds/prd-challenge-preview.md) | How does a challenge link get its own preview? |
-| [prds/prd-did-you-know.md](prds/prd-did-you-know.md) | Where do the facts and phrases on the result come from? |
+| [prds/prd-did-you-know.md](prds/prd-did-you-know.md) | Which fact or phrases does a missed run's result show, and how? |
+| [prds/prd-generated-content.md](prds/prd-generated-content.md) | Where does generated content come from, and how is it judged? |
 | [prds/prd-memory-hooks.md](prds/prd-memory-hooks.md) | Which tricks help a player remember a missed answer, and where do they come from? |
 | [prds/prd-overtaken-card.md](prds/prd-overtaken-card.md) | How does home tell a player that someone overtook them in a shared quiz? |
 | [prds/prd-story-share-image.md](prds/prd-story-share-image.md) | How does a run become an image for Instagram and WhatsApp stories? |
