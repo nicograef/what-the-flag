@@ -17,7 +17,8 @@ self.addEventListener("install", (event) => {
           new Request("/", { cache: "no-cache" }),
           ...__PRECACHE__,
         ]),
-      ),
+      )
+      .then(() => self.skipWaiting()),
   );
 });
 
@@ -29,6 +30,7 @@ self.addEventListener("activate", (event) => {
         names.filter((n) => n !== cacheName).map((n) => caches.delete(n)),
       );
       await self.registration.navigationPreload?.enable();
+      await self.clients.claim();
     })(),
   );
 });
