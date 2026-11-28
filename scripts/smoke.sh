@@ -7,9 +7,9 @@
 # What it does:
 #   1. Reaches E2E_BASE_URL (https://<host>:<port>) on 127.0.0.1, trusting any certificate.
 #   2. Checks health, a new run, its first question, a null answer that ends the run by timeout, the result's share id,
-#      the share's name and score, the player cookie through /api/me, the leaderboard, the SPA route of the share link
-#      and the CSP header, then the migration version of the stack's database (Compose `postgres` service), and last
-#      that a spoofed X-Forwarded-For cannot escape the leaderboard's rate limit.
+#      the share's name and score, the player cookie through /api/me, the leaderboard, the SPA route of the share link,
+#      the CSP header and the web app manifest's type, then the migration version of the stack's database (Compose
+#      `postgres` service), and last that a spoofed X-Forwarded-For cannot escape the leaderboard's rate limit.
 #   3. Prints `ok <check>` per passed check; the first failure exits 1.
 set -euo pipefail
 
@@ -87,6 +87,11 @@ ok spa
 headers="$(req -o /dev/null -D - "$E2E_BASE_URL/")" || fail csp "request failed"
 grep -qi "^content-security-policy:.*frame-ancestors 'none'" <<<"$headers" || fail csp "no CSP with frame-ancestors 'none'"
 ok csp
+
+# The manifest's type comes from the edge image's MIME table, not the Caddyfile.
+headers="$(req -o /dev/null -D - "$E2E_BASE_URL/manifest.webmanifest")" || fail pwa "request failed"
+grep -qi '^content-type: application/manifest+json' <<<"$headers" || fail pwa "no Content-Type application/manifest+json"
+ok pwa
 
 LATEST="$(find database/migrations -name '*.up.sql' | sed -E 's#.*/0*([0-9]+)_[^/]*$#\1#' | sort -n | tail -n1)"
 got="$(docker compose exec -T postgres psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -tAc 'SELECT version, dirty FROM schema_migrations')" \
