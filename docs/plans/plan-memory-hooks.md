@@ -80,8 +80,8 @@ The owner reads the most-missed (type, target) pairs from `make prod-stats` to s
 
 ### Acceptance criteria
 
-- [ ] `sed -n '/^### Measuring question quality$/,/^### /p' docs/prds/prd-question-engine.md | grep -q 'Per (type, target) with n ≥ 10'`
-- [ ] `make POSTGRES_DB="$POSTGRES_DB" db-migrate && out=$(make POSTGRES_DB="$POSTGRES_DB" stats) && grep -q '^Misses by type and target' <<<"$out" && grep -Eq '^ *type *\| *target *\| *answers *\| *missed *\| *miss_share *$' <<<"$out"`
+- [x] `sed -n '/^### Measuring question quality$/,/^### /p' docs/prds/prd-question-engine.md | grep -q 'Per (type, target) with n ≥ 10'`
+- [x] `make POSTGRES_DB="$POSTGRES_DB" db-migrate && out=$(make POSTGRES_DB="$POSTGRES_DB" stats) && grep -q '^Misses by type and target' <<<"$out" && grep -Eq '^ *type *\| *target *\| *answers *\| *missed *\| *miss_share *$' <<<"$out"`
 
 ## Phase 2: Hook on the learning card
 
