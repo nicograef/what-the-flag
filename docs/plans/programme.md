@@ -86,7 +86,7 @@ None. Wikimedia, Wikidata, CLDR and auswaertiges-amt.de fetches are free.
 | quiz-domain-now 7 | domain-engine | landed | efbed6d |
 | quiz-domain-now 8 | domain-engine | landed | efbed6d |
 | redesign 1–9 | redesign | landed | 37a5313 |
-| redesign 10–12 | redesign | waiting | domain-engine lands |
+| redesign 10–12 | redesign | landed | 721ced7 |
 | question-kinds 1 | kinds | waiting | domain-engine and redesign land |
 | question-kinds 2 | kinds | waiting | domain-engine and redesign land |
 | question-kinds 3 | kinds | waiting | domain-engine and redesign land |

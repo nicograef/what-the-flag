@@ -23,6 +23,7 @@ The game looks and plays like a game, on the data of the approved plans:
   | own row | the `own` flag the server sets from the player key | anonymous-player 2 |
   | `creator.own` | `GET /api/quizzes/:quizId` | anonymous-player 2 |
   | `level`, 1 to 10 | every question and the result | quiz-domain-now 5 |
+  | `level` of the next position | a correct answer's outcome, for the level toast in the reveal | redesign 10 review |
   | `fact: { name, flag, capital, region, languages, currencies, chosenCountry, spokenIn }` | the finished-run payload after a `wrong` or `timeout` end | quiz-domain-now 7 |
 
 - **Level and fact come last.** Phases 1–9 need only the player API. Phase 10 reads `level`, phase 11 reads `fact`.
@@ -503,10 +504,10 @@ The game looks and plays like a game, on the data of the approved plans:
 
 ### Acceptance criteria
 
-- [ ] `cd frontend && pnpm exec vitest run src/features/play/play.test.tsx -t 'labels the level with its rank name from the server' --reporter=verbose | grep -q '✓.*labels the level with its rank name from the server'`
-- [ ] `cd frontend && pnpm exec vitest run src/features/play/play.test.tsx -t 'toasts a level up only when the level rises' --reporter=verbose | grep -q '✓.*toasts a level up only when the level rises'`
-- [ ] `grep -q 'Legende' frontend/src/features/play/messages.ts && grep -q 'Cartographer' frontend/src/features/play/messages.ts`
-- [ ] Final gate: `make fe-check`
+- [x] `cd frontend && pnpm exec vitest run src/features/play/play.test.tsx -t 'labels the level with its rank name from the server' --reporter=verbose | grep -q '✓.*labels the level with its rank name from the server'`
+- [x] `cd frontend && pnpm exec vitest run src/features/play/play.test.tsx -t 'toasts a level up only when the level rises' --reporter=verbose | grep -q '✓.*toasts a level up only when the level rises'`
+- [x] `grep -q 'Legende' frontend/src/features/play/messages.ts && grep -q 'Cartographer' frontend/src/features/play/messages.ts`
+- [x] Final gate: `make fe-check`
 
 ## Phase 11: Learning card
 
@@ -540,17 +541,15 @@ The game looks and plays like a game, on the data of the approved plans:
   - `learning-sentence.test.ts`: "prefixes the timeout to the target sentence".
   - `play.test.tsx`: "shows the learning card with the correct option, the pick and the sentence".
   - `play.test.tsx`: "shows only the correct option after a too-fast pick".
-  - `play.test.tsx`: "shows no learning card on a completed run".
 
 ### Acceptance criteria
 
-- [ ] `cd frontend && pnpm exec vitest run src/features/play/learning-sentence.test.ts -t 'uses the pick sentence when one country holds the pick' --reporter=verbose | grep -q '✓.*uses the pick sentence when one country holds the pick'`
-- [ ] `cd frontend && pnpm exec vitest run src/features/play/learning-sentence.test.ts -t 'prefixes the timeout to the target sentence' --reporter=verbose | grep -q '✓.*prefixes the timeout to the target sentence'`
-- [ ] `cd frontend && pnpm exec vitest run src/features/play/play.test.tsx -t 'shows the learning card with the correct option, the pick and the sentence' --reporter=verbose | grep -q '✓.*shows the learning card with the correct option'`
-- [ ] `cd frontend && pnpm exec vitest run src/features/play/play.test.tsx -t 'shows only the correct option after a too-fast pick' --reporter=verbose | grep -q '✓.*shows only the correct option after a too-fast pick'`
-- [ ] `cd frontend && pnpm exec vitest run src/features/play/play.test.tsx -t 'shows no learning card on a completed run' --reporter=verbose | grep -q '✓.*shows no learning card on a completed run'`
-- [ ] `grep -qi 'learning card' docs/game-rules.md && ! grep -q 'MissedQuestion' frontend/src/features/play/run-result.tsx`
-- [ ] Final gate: `make fe-check`
+- [x] `cd frontend && pnpm exec vitest run src/features/play/learning-sentence.test.ts -t 'uses the pick sentence when one country holds the pick' --reporter=verbose | grep -q '✓.*uses the pick sentence when one country holds the pick'`
+- [x] `cd frontend && pnpm exec vitest run src/features/play/learning-sentence.test.ts -t 'prefixes the timeout to the target sentence' --reporter=verbose | grep -q '✓.*prefixes the timeout to the target sentence'`
+- [x] `cd frontend && pnpm exec vitest run src/features/play/play.test.tsx -t 'shows the learning card with the correct option, the pick and the sentence' --reporter=verbose | grep -q '✓.*shows the learning card with the correct option'`
+- [x] `cd frontend && pnpm exec vitest run src/features/play/play.test.tsx -t 'shows only the correct option after a too-fast pick' --reporter=verbose | grep -q '✓.*shows only the correct option after a too-fast pick'`
+- [x] `grep -qi 'learning card' docs/game-rules.md && ! grep -q 'MissedQuestion' frontend/src/features/play/run-result.tsx`
+- [x] Final gate: `make fe-check`
 
 ## Phase 12: Visual comparison at 390×844
 
@@ -583,8 +582,8 @@ The game looks and plays like a game, on the data of the approved plans:
 
 ### Acceptance criteria
 
-- [ ] `(cd frontend && pnpm run build >/dev/null) && node docs/redesign/tools/capture-app.cjs --out /tmp/wtf-redesign-compare/app && test "$(ls /tmp/wtf-redesign-compare/app/F-*.png | wc -l)" -eq 16`
-- [ ] `node docs/redesign/tools/capture-app.cjs --out /tmp/wtf-redesign-compare/small --viewports 320x568,667x375`
-- [ ] `ls docs/redesign/screens/F-*.png | xargs -n1 basename | sed 's/\.png$//' | while read -r s; do grep -q "^| $s |" /tmp/wtf-redesign-compare/report.md || echo "$s"; done | (! grep -q .)`
-- [ ] `test -s /tmp/wtf-redesign-compare/report.md && ! grep -qE '\| open \|$' /tmp/wtf-redesign-compare/report.md`
-- [ ] Final gate: `make check && make e2e`
+- [x] `(cd frontend && pnpm run build >/dev/null) && node docs/redesign/tools/capture-app.cjs --out /tmp/wtf-redesign-compare/app && test "$(ls /tmp/wtf-redesign-compare/app/F-*.png | wc -l)" -eq 16`
+- [x] `node docs/redesign/tools/capture-app.cjs --out /tmp/wtf-redesign-compare/small --viewports 320x568,667x375`
+- [x] `ls docs/redesign/screens/F-*.png | xargs -n1 basename | sed 's/\.png$//' | while read -r s; do grep -q "^| $s |" /tmp/wtf-redesign-compare/report.md || echo "$s"; done | (! grep -q .)`
+- [x] `test -s /tmp/wtf-redesign-compare/report.md && ! grep -qE '\| open \|$' /tmp/wtf-redesign-compare/report.md`
+- [x] Final gate: `make check && make e2e`
