@@ -14,7 +14,7 @@ The owner curates alone, so hand-writing hundreds of sourced items stalls covera
 Yet the vendored sources already hold facts that need no writing:
 
 - mledoze marks 45 countries as landlocked and gives every country's area (fact);
-- Wikidata holds highest points and driving sides (vendored) and World Heritage sites (not yet fetched);
+- Wikidata holds highest and lowest points and driving sides (vendored) and World Heritage sites (not yet fetched);
 - Wiktionary holds the five phrase words for most languages (not yet fetched).
 
 Wikipedia holds the facts worth telling, but its CC BY-SA text must never be copied.
@@ -237,7 +237,7 @@ The importer fails, and `make data-check` fails, on:
 | Kind | Source and card link | Eligible when | de | en |
 | --- | --- | --- | --- | --- |
 | `highest-point` | Wikidata P610 and the point's P2044; the point's Wikidata page | Both are present | {country} – höchster Punkt: {place}, {m} m. | {country} – highest point: {place}, {m} m. |
-| `lowest-point` | Wikidata P1589 and the point's P2044; the point's Wikidata page | The elevation is below 0 | {country} – tiefster Punkt: {place}, {m} m unter dem Meeresspiegel. | {country} – lowest point: {place}, {m} m below sea level. |
+| `lowest-point` | Wikidata P1589 and the point's P2044; the point's Wikidata page | The elevation rounds to at least 1 m below sea level and lies above −500 m, the floor of dry land | {country} – tiefster Punkt: {place}, {m} m unter dem Meeresspiegel. | {country} – lowest point: {place}, {m} m below sea level. |
 | `landlocked` | mledoze `landlocked`; the mledoze/countries repository | True | {country} – Binnenstaat: kein Zugang zum offenen Meer. | {country} – landlocked: no access to the open sea. |
 | `doubly-landlocked` | mledoze `landlocked` and catalogue `borders`; the mledoze/countries repository | It and all its neighbours are landlocked | {country} – doppelter Binnenstaat: Auch alle Nachbarländer haben keinen Zugang zum offenen Meer. | {country} – doubly landlocked: every neighbour is landlocked too. |
 | `area-rank` | mledoze `area` over the pool; the mledoze/countries repository | In a band below, with a 5 % gap at the band's edge | {country} – Fläche: eines der {n} größten Länder der Welt. | {country} – area: one of the {n} largest countries in the world. |

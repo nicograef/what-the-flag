@@ -84,7 +84,7 @@ Missing data, to curate or fetch:
 | Former country names, about 15 rows | Curated; Wikidata P1448/P1365 as a draft | A value-prompt question type | Next (K6) |
 | More look-alike pairs | Curated from beta pick rates | Fair flag questions | Next, on evidence |
 | Primary currency for the 11 multi-currency countries (BN, BS, BT, KH, LS, NA, PA, PS, SV, SZ, ZW) | Curated | Undisputed correct answers, such as PS and KH | Next, on player reports |
-| Driving side, memberships, population, highest point | Wikidata P1622, P463, P1082, P610 | Predicate questions | Later (K8). Driving side and highest point are fetched for derived facts of [generated content](prd-generated-content.md) |
+| Driving side, memberships, population, highest point | Wikidata P1622, P463, P1082, P610 | Predicate questions | Later (K8). Driving side and highest and lowest points are fetched for derived facts of [generated content](prd-generated-content.md) |
 
 ### Sources and licences
 
@@ -92,7 +92,7 @@ Missing data, to curate or fetch:
 | --- | --- | --- |
 | mledoze/countries | ODbL-1.0 | Vendored; `subregion` read; `idd` (K10) and `borders` (K11) next |
 | Unicode CLDR `cldr-core`, `cldr-localenames-full` | Unicode-3.0 | Vendored, `territoryInfo.json` included; likely subtags and script metadata for phrase sets ([generated content](prd-generated-content.md)) |
-| Wikidata SPARQL | CC0-1.0 | Capitals and dewiki sitelinks vendored; geography, heritage and de/en sitelink queries for [generated content](prd-generated-content.md) |
+| Wikidata SPARQL | CC0-1.0 | Capitals, dewiki sitelinks and geography vendored; heritage and de/en sitelink queries for [generated content](prd-generated-content.md) |
 | lipis/flag-icons | MIT | Vendored |
 | Wikimedia pageviews | CC0-1.0 | Vendored |
 | Wikipedia article text | CC BY-SA 4.0 | Never copied. Facts only, in own words, cited by URL. Leads are vendored for drafting and never shipped ([generated content](prd-generated-content.md)) |
