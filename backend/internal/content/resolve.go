@@ -19,6 +19,10 @@ type Resolved struct {
 	ID      string
 	Status  Status
 	Reasons []string
+	// Item is the generated item, nil for a written judgement.
+	Item *Item
+	// Invalid holds why the generated text cannot ship, so only an edit ships it.
+	Invalid []string
 }
 
 // Resolution is the judged state of every content item.
@@ -117,6 +121,11 @@ func (r *resolver) status(id string, s Status, reasons ...string) {
 	r.res.Items = append(r.res.Items, Resolved{ID: id, Status: s, Reasons: reasons})
 }
 
+// itemStatus records a generated item's status with the item and why its generated text cannot ship.
+func (r *resolver) itemStatus(it Item, invalid []string, s Status, reasons ...string) {
+	r.res.Items = append(r.res.Items, Resolved{ID: it.ID, Status: s, Reasons: reasons, Item: &it, Invalid: invalid})
+}
+
 // fieldRule names the fields a judgement status needs and those it takes.
 var fieldRule = map[Status]struct{ needs, takes []string }{
 	StatusAccepted: {needs: []string{"hash"}},
@@ -163,31 +172,31 @@ func (r *resolver) judge(it Item, j Judgement, judged bool) {
 	invalid := r.checkShipped(it.Text, c)
 	if !judged {
 		if len(invalid) > 0 {
-			r.status(it.ID, StatusInvalid, invalid...)
+			r.itemStatus(it, invalid, StatusInvalid, invalid...)
 		} else {
-			r.status(it.ID, StatusGenerated)
+			r.itemStatus(it, invalid, StatusGenerated)
 		}
 		return
 	}
 	if j.Status == StatusWritten {
 		r.problem(CuratedFactsPath, j.ID, "a written id must be one no generator holds; judge the generated item instead")
-		r.status(it.ID, StatusInvalid, "written over a generated id")
+		r.itemStatus(it, invalid, StatusInvalid, "written over a generated id")
 		return
 	}
 	if !r.checkFields(j) {
-		r.status(it.ID, StatusInvalid, "the judgement breaks its status rule")
+		r.itemStatus(it, invalid, StatusInvalid, "the judgement breaks its status rule")
 		return
 	}
 	if h := it.Hash(); j.Hash != h {
 		r.problem(CuratedFactsPath, j.ID, "stale: judged hash %s, item hash %s; re-judge it", j.Hash, h)
-		r.status(it.ID, StatusStale, "judged hash "+j.Hash+", item hash "+h)
+		r.itemStatus(it, invalid, StatusStale, "judged hash "+j.Hash+", item hash "+h)
 		return
 	}
 	switch j.Status {
 	case StatusAccepted:
 		if len(invalid) > 0 {
 			r.problem(CuratedFactsPath, j.ID, "an invalid item cannot be accepted, only edited: %s", strings.Join(invalid, "; "))
-			r.status(it.ID, StatusInvalid, invalid...)
+			r.itemStatus(it, invalid, StatusInvalid, invalid...)
 			return
 		}
 		r.ship(c, it.ID, it.Text, it.Source)
@@ -202,13 +211,13 @@ func (r *resolver) judge(it Item, j Judgement, judged bool) {
 		}
 		if len(reasons) > 0 {
 			r.problem(CuratedFactsPath, j.ID, "the edited text cannot ship: %s", strings.Join(reasons, "; "))
-			r.status(it.ID, StatusInvalid, reasons...)
+			r.itemStatus(it, invalid, StatusInvalid, reasons...)
 			return
 		}
 		r.ship(c, it.ID, *j.Text, source)
 	case StatusRejected, StatusWritten, StatusGenerated, StatusStale, StatusInvalid:
 	}
-	r.status(it.ID, j.Status)
+	r.itemStatus(it, invalid, j.Status)
 }
 
 // write resolves a judgement whose id no generated file holds: only a written item may have one.
