@@ -54,6 +54,12 @@ func targetCases(pool []country.Country, t QuestionType, target *country.Country
 		}
 		return cases
 	case AttrCallingCode:
+		if !t.valuePrompt() && !refers(pool, target.CallingCode) {
+			return nil
+		}
+		if t.Answer == AttrNeighbour && len(neighbours(pool, target)) < neighboursNeeded(t) {
+			return nil
+		}
 		return []Case{{Type: t, Target: target.Code, Prompt: target.CallingCode}}
 	case AttrRegion:
 		// A continent NOT asks about every continent the target lies in by no count.
@@ -70,6 +76,21 @@ func targetCases(pool []country.Country, t QuestionType, target *country.Country
 		return nil
 	}
 	return []Case{{Type: t, Target: target.Code}}
+}
+
+// refers reports whether a calling code names one country: exactly one pool country holds it and none blocks it.
+// So +1, +7, +39, +377, +381, +386 and +972 never refer.
+func refers(pool []country.Country, code string) bool {
+	holders := 0
+	for i := range pool {
+		if slices.Contains(pool[i].BlockedCallingCodes, code) {
+			return false
+		}
+		if pool[i].CallingCode == code {
+			holders++
+		}
+	}
+	return holders == 1
 }
 
 // neighboursNeeded is the number of true neighbours a neighbour case needs: one, or three for a NOT case.
@@ -312,7 +333,12 @@ func candidates(cat Catalogue, pool []country.Country, c Case, level int) option
 		return neighbourSets(pool, target, c.Type.Not)
 	}
 	if answer.identifiesCountry() {
-		switch c.Type.Prompt {
+		// A subject or referring prompt names the target, the one true answer; a value prompt's answers hold it.
+		prompt := c.Type.Prompt
+		if !c.Type.valuePrompt() {
+			prompt = AttrName
+		}
+		switch prompt {
 		case AttrRegionalLanguage:
 			for i := range pool {
 				if slices.Contains(pool[i].RegionalLanguages, c.Prompt) {

@@ -59,7 +59,7 @@ func (t QuestionType) valuePrompt() bool {
 // true for every prompt attribute but name, flag and capital, which show the target itself.
 func (t QuestionType) PromptStored() bool { return !t.Prompt.identifiesCountry() }
 
-// Types holds every question type; the tiers run from 1 to 9.
+// Types holds every question type; the tiers run from 1 to 10.
 var Types = []QuestionType{
 	{Prompt: AttrFlag, Answer: AttrName, Tier: 1, FameCap: 3},
 	{Prompt: AttrName, Answer: AttrFlag, Tier: 1, FameCap: 3},
@@ -82,8 +82,11 @@ var Types = []QuestionType{
 	{Prompt: AttrCapital, Answer: AttrNeighbour, Tier: 7, FameCap: 3},
 	{Prompt: AttrFlag, Answer: AttrLanguage, Tier: 8, FameCap: 3},
 	{Prompt: AttrCapital, Answer: AttrLanguage, Tier: 8, FameCap: 3},
+	{Prompt: AttrCallingCode, Answer: AttrCapital, Tier: 8, FameCap: 1},
 	{Prompt: AttrRegionalLanguage, Answer: AttrName, Tier: 9, FameCap: 3},
 	{Prompt: AttrCapital, Answer: AttrNeighbour, Not: true, Tier: 9, FameCap: 2},
+	{Prompt: AttrCallingCode, Answer: AttrNeighbour, Tier: 9, FameCap: 1},
+	{Prompt: AttrCallingCode, Answer: AttrNeighbour, Not: true, Tier: 10, FameCap: 1},
 }
 
 // Question asks about Target, an alpha-2 code. Options are alpha-2 codes for a

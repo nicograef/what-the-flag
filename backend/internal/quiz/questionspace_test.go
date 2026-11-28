@@ -46,14 +46,16 @@ func (s space) holds(c Case, option string) bool {
 		target := s.byCode[c.Target]
 		return slices.Contains(target.Borders, option) && !namesShareWord(target, s.byCode[option])
 	}
-	switch o := s.byCode[option]; c.Type.Prompt {
-	case AttrRegionalLanguage:
+	// A value prompt asks for a country that holds it; any other prompt names the target.
+	o := s.byCode[option]
+	switch prompt := c.Type.Prompt; {
+	case c.Type.Answer != AttrName:
+	case prompt == AttrRegionalLanguage:
 		return o != nil && slices.Contains(o.RegionalLanguages, c.Prompt)
-	case AttrCallingCode:
+	case prompt == AttrCallingCode:
 		return o != nil && o.CallingCode == c.Prompt
-	case AttrRegion:
+	case prompt == AttrRegion:
 		return o != nil && o.Region == c.Prompt
-	case AttrName, AttrFlag, AttrCapital, AttrLanguage, AttrCurrency, AttrNeighbour:
 	}
 	if c.Type.Answer.identifiesCountry() {
 		return option == c.Target
@@ -91,7 +93,7 @@ func (s space) defensibleOf(c Case) map[string]bool {
 		return out
 	}
 	if a.identifiesCountry() {
-		if c.Type.Prompt.identifiesCountry() {
+		if c.Type.Prompt.identifiesCountry() || a != AttrName {
 			add(target.Code)
 		}
 		if c.Type.Prompt == AttrRegion {
@@ -101,7 +103,7 @@ func (s space) defensibleOf(c Case) map[string]bool {
 				}
 			}
 		}
-		if c.Type.Prompt == AttrCallingCode {
+		if c.Type.Prompt == AttrCallingCode && a == AttrName {
 			for _, o := range s.cat.pool {
 				if o.CallingCode == c.Prompt || o.CallingCode == "" || slices.Contains(o.BlockedCallingCodes, c.Prompt) {
 					add(o.Code)
@@ -284,6 +286,21 @@ func TestQuestionSpace(t *testing.T) {
 		name := fmt.Sprintf("%s %s [%s]", c.Type.ID(), c.Target, c.Prompt)
 		if c.Type.Answer == AttrNeighbour && slices.Contains([]string{"XK", "PS", "TW"}, c.Target) {
 			t.Errorf("%s: XK, PS and TW have no undisputed land border", name)
+		}
+		// A referring calling code names one country: exactly one holds it and none blocks it.
+		if c.Type.Prompt == AttrCallingCode && c.Type.Answer != AttrName {
+			var holders, blockers []string
+			for _, o := range cat.pool {
+				if o.CallingCode == c.Prompt {
+					holders = append(holders, o.Code)
+				}
+				if slices.Contains(o.BlockedCallingCodes, c.Prompt) {
+					blockers = append(blockers, o.Code)
+				}
+			}
+			if !slices.Equal(holders, []string{c.Target}) || len(blockers) > 0 {
+				t.Errorf("%s: prompt held by %v and blocked by %v, so it names no one country", name, holders, blockers)
+			}
 		}
 		if f := s.byCode[c.Target].Fame; f > c.Type.FameCap {
 			t.Errorf("%s: target fame %d beyond the fame cap %d", name, f, c.Type.FameCap)
