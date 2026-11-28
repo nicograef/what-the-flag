@@ -423,7 +423,8 @@ export function RunResult({
             );
         }
       })}
-      <div className="sticky bottom-0 -mx-4 mt-auto flex flex-col gap-3 bg-background/90 px-4 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] backdrop-blur-md">
+      {/* Below 600 px of height a sticky bar would cover too much of the result, so it scrolls with it. */}
+      <div className="-mx-4 mt-auto flex flex-col gap-3 bg-background/90 px-4 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] backdrop-blur-md [@media(min-height:600px)]:sticky [@media(min-height:600px)]:bottom-0">
         {again.isError && (
           <p role="alert" className="text-[15px] text-danger">
             {playError(again.error, locale)}
