@@ -103,7 +103,7 @@ Each maps to one React component.
 | `RankRow` | 50 px row: rank, name (ellipsis), score | default, own (`surface-2`, "(du)"), pinned own row with Play button | `<ol>`; own row `aria-current="true"` |
 | `Podium` | Three columns 2-1-3, heights 92/128/72 px (`short`: 72/96/56), medal colours with their inks | — | real text, no image |
 | `Tabs` | 44 px segmented control on `surface` | selected: `surface-2` fill, 3 px `accent` underline, weight 800 | `role=tablist` / `tab` / `tabpanel`, `aria-selected`, roving tabindex with arrow keys |
-| `Banner` | Inline alert row with icon and one action; on the play screen it sits under the timer, so the header never moves | warning (resume), danger (offline) | `role=status` (resume) / `role=alert` (offline) |
+| `Banner` | Inline alert row with icon and one action, which wraps to its own line when narrow; on the play screen it sits under the timer, so the header never moves | warning (resume), danger (offline) | `role=status` (resume) / `role=alert` (offline) |
 | `EmptyState` | Centred icon tile over a bold 20–30 px message and a primary action; errors offer retry, the navbar-less play route adds a link home, and a missing run only that link | empty, error, not found | the error message is a `role=alert` |
 
 Focus ring: 3 px with a 2 px offset. It is `accent` on dark surfaces and `foreground` around `accent` buttons.
