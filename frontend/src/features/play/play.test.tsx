@@ -196,7 +196,7 @@ it("keeps the pick and retries after a network error", async () => {
   await answer(user, "Deutschland");
 
   expect(await screen.findByRole("alert")).toHaveTextContent(
-    "Keine Verbindung. Deine Antwort ist gespeichert.",
+    "Keine Verbindung. Wir senden deine Antwort gleich.",
   );
   expect(
     screen.getByRole("button", { name: /^Deutschland\s*, wird gesendet$/ }),

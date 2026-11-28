@@ -88,7 +88,7 @@ One neutral rank per level. The label reads "Level {n} · {rank}".
 | toastCreator | Du hast {name} überholt! | You passed {name}! |
 | toastLevel | Level {n} erreicht: {rank} | Level {n} reached: {rank} |
 | resumed | Willkommen zurück. Die Uhr lief weiter. | Welcome back. The clock kept running. |
-| offline | Keine Verbindung. Deine Antwort ist gespeichert. | No connection. Your answer is saved. |
+| offline | Keine Verbindung. Wir senden deine Antwort gleich. | No connection. We'll send your answer shortly. |
 | offlineRetry | Jetzt senden | Send now |
 | sending (sr) | wird gesendet | sending |
 
