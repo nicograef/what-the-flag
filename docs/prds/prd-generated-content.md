@@ -240,7 +240,7 @@ The importer fails, and `make data-check` fails, on:
 | `landlocked` | mledoze `landlocked`; the mledoze/countries repository | True | {country} – Binnenstaat: kein Zugang zum offenen Meer. | {country} – landlocked: no access to the open sea. |
 | `doubly-landlocked` | mledoze `landlocked` and catalogue `borders`; the mledoze/countries repository | It and all its neighbours are landlocked | {country} – doppelter Binnenstaat: Auch alle Nachbarländer haben keinen Zugang zum offenen Meer. | {country} – doubly landlocked: every neighbour is landlocked too. |
 | `area-rank` | mledoze `area` over the pool; the mledoze/countries repository | In a band below, with a 5 % gap at the band's edge | {country} – Fläche: eines der {n} größten Länder der Welt. | {country} – area: one of the {n} largest countries in the world. |
-| `area-vs-germany` | mledoze `area`; the mledoze/countries repository | Ratio to Germany at least 2 or at most 1/2; not Germany | {country} – Fläche: etwa {r}-mal so groß wie Deutschland. | {country} – area: about {r} times the size of Germany. |
+| `area-vs-germany` | mledoze `area`; the mledoze/countries repository | Ratio to Germany at least 2 or at most 1/2; not Germany or a neighbour of it | {country} – Fläche: etwa {r}-mal so groß wie Deutschland. | {country} – area: about {r} times the size of Germany. |
 | `driving-side` | Wikidata P1622; the country's Wikidata page | Left-hand traffic | {country} – Straßenverkehr: Hier fährt man links. | {country} – traffic: drives on the left. |
 | `currency-shared` | Catalogue `currencies`; the mledoze/countries repository | Exactly one currency, held by at least one other pool country | {country} – Währung: gilt auch in {n} weiteren Ländern. | {country} – currency: also used in {n} other countries. |
 | `calling-code-shared` | Catalogue `callingCode`; the mledoze/countries repository | At least one other pool country holds the code | {country} – Landesvorwahl: geteilt mit {n} weiteren Ländern. | {country} – calling code: shared with {n} other countries. |
@@ -257,7 +257,7 @@ Variants:
   - The five and ten smallest pass: Grenada is 8.9 % larger than Malta, the tenth smallest (fact).
   - Why 5 %: area figures differ between sources by a few percent where inland water or claims count (inference). The China–US order is such a case.
 - `area-vs-germany` below 1/2 reads "Deutschland ist etwa {r}-mal so groß." / "Germany is about {r} times its size."
-  - 146 pool countries qualify today (fact). The band starts at 2, because "1,6-mal so groß" teaches little.
+  - 139 pool countries qualify today (fact). A neighbour is skipped, as its text would name Germany, a card value of it. The band starts at 2, because "1,6-mal so groß" teaches little.
 - `currency-shared`: n is the other pool countries whose `currencies` contain the currency, multi-currency holders included.
 - `currency-shared` and `calling-code-shared` have a (1) form: "in einem weiteren Land" / "in one other country"; "mit einem weiteren Land" / "with one other country".
 - Today only +1 qualifies for `calling-code-shared`, as KZ blocks +7 (knowledge PRD, K10).

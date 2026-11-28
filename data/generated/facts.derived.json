@@ -216,23 +216,6 @@
       "hash": "df14cebb154e"
     },
     {
-      "id": "fact.AT.area-vs-germany",
-      "text": {
-        "de": "Österreich – Fläche: Deutschland ist etwa 4,3-mal so groß.",
-        "en": "Austria – area: Germany is about 4.3 times its size."
-      },
-      "source": {
-        "name": "mledoze/countries",
-        "url": "https://github.com/mledoze/countries"
-      },
-      "basis": {
-        "area": "83871",
-        "germanyArea": "357114",
-        "ratio": "4.2579"
-      },
-      "hash": "64e1d190fe95"
-    },
-    {
       "id": "fact.AT.currency-shared",
       "text": {
         "de": "Österreich – Währung: gilt auch in 26 weiteren Ländern.",
@@ -397,23 +380,6 @@
         "ratio": "2.4200"
       },
       "hash": "969dd449722a"
-    },
-    {
-      "id": "fact.BE.area-vs-germany",
-      "text": {
-        "de": "Belgien – Fläche: Deutschland ist etwa 12-mal so groß.",
-        "en": "Belgium – area: Germany is about 12 times its size."
-      },
-      "source": {
-        "name": "mledoze/countries",
-        "url": "https://github.com/mledoze/countries"
-      },
-      "basis": {
-        "area": "30528",
-        "germanyArea": "357114",
-        "ratio": "11.6979"
-      },
-      "hash": "48d1c292f41a"
     },
     {
       "id": "fact.BE.currency-shared",
@@ -895,23 +861,6 @@
       "hash": "47846bfe139f"
     },
     {
-      "id": "fact.CH.area-vs-germany",
-      "text": {
-        "de": "Schweiz – Fläche: Deutschland ist etwa 8,7-mal so groß.",
-        "en": "Switzerland – area: Germany is about 8.7 times its size."
-      },
-      "source": {
-        "name": "mledoze/countries",
-        "url": "https://github.com/mledoze/countries"
-      },
-      "basis": {
-        "area": "41284",
-        "germanyArea": "357114",
-        "ratio": "8.6502"
-      },
-      "hash": "c3f9fc83f2b8"
-    },
-    {
       "id": "fact.CH.currency-shared",
       "text": {
         "de": "Schweiz – Währung: gilt auch in einem weiteren Land.",
@@ -1131,23 +1080,6 @@
       "hash": "d78b4f83dca7"
     },
     {
-      "id": "fact.CZ.area-vs-germany",
-      "text": {
-        "de": "Tschechien – Fläche: Deutschland ist etwa 4,5-mal so groß.",
-        "en": "Czechia – area: Germany is about 4.5 times its size."
-      },
-      "source": {
-        "name": "mledoze/countries",
-        "url": "https://github.com/mledoze/countries"
-      },
-      "basis": {
-        "area": "78865",
-        "germanyArea": "357114",
-        "ratio": "4.5282"
-      },
-      "hash": "153c4b9dccb7"
-    },
-    {
       "id": "fact.CZ.landlocked",
       "text": {
         "de": "Tschechien – Binnenstaat: kein Zugang zum offenen Meer.",
@@ -1195,23 +1127,6 @@
         "ratio": "15.3928"
       },
       "hash": "57962dac52e9"
-    },
-    {
-      "id": "fact.DK.area-vs-germany",
-      "text": {
-        "de": "Dänemark – Fläche: Deutschland ist etwa 8,3-mal so groß.",
-        "en": "Denmark – area: Germany is about 8.3 times its size."
-      },
-      "source": {
-        "name": "mledoze/countries",
-        "url": "https://github.com/mledoze/countries"
-      },
-      "basis": {
-        "area": "43094",
-        "germanyArea": "357114",
-        "ratio": "8.2869"
-      },
-      "hash": "0cbb166022df"
     },
     {
       "id": "fact.DM.area-vs-germany",
@@ -2593,23 +2508,6 @@
       "hash": "c1ab96f15ee0"
     },
     {
-      "id": "fact.LU.area-vs-germany",
-      "text": {
-        "de": "Luxemburg – Fläche: Deutschland ist etwa 140-mal so groß.",
-        "en": "Luxembourg – area: Germany is about 140 times its size."
-      },
-      "source": {
-        "name": "mledoze/countries",
-        "url": "https://github.com/mledoze/countries"
-      },
-      "basis": {
-        "area": "2586",
-        "germanyArea": "357114",
-        "ratio": "138.0951"
-      },
-      "hash": "95286536d3bd"
-    },
-    {
       "id": "fact.LU.currency-shared",
       "text": {
         "de": "Luxemburg – Währung: gilt auch in 26 weiteren Ländern.",
@@ -3257,23 +3155,6 @@
         "ratio": "2.7392"
       },
       "hash": "21db1dbffe78"
-    },
-    {
-      "id": "fact.NL.area-vs-germany",
-      "text": {
-        "de": "Niederlande – Fläche: Deutschland ist etwa 8,5-mal so groß.",
-        "en": "Netherlands – area: Germany is about 8.5 times its size."
-      },
-      "source": {
-        "name": "mledoze/countries",
-        "url": "https://github.com/mledoze/countries"
-      },
-      "basis": {
-        "area": "41850",
-        "germanyArea": "357114",
-        "ratio": "8.5332"
-      },
-      "hash": "9cfa23a78dca"
     },
     {
       "id": "fact.NL.currency-shared",

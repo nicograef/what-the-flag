@@ -80,8 +80,9 @@ func TestDeriveFacts(t *testing.T) {
 			De: "Liechtenstein – Fläche: eines der 10 kleinsten Länder der Welt.", En: "Liechtenstein – area: one of the 10 smallest countries in the world."}},
 		{"de and en numbers", "fact.VA.area-vs-germany", &country.Names{
 			De: "Vatikanstadt – Fläche: Deutschland ist etwa 810.000-mal so groß.", En: "Vatican City – area: Germany is about 810,000 times its size."}},
-		{"one decimal below 10", "fact.AT.area-vs-germany", &country.Names{
-			De: "Österreich – Fläche: Deutschland ist etwa 4,3-mal so groß.", En: "Austria – area: Germany is about 4.3 times its size."}},
+		{"one decimal below 10", "fact.KZ.area-vs-germany", &country.Names{
+			De: "Kasachstan – Fläche: etwa 7,6-mal so groß wie Deutschland.", En: "Kazakhstan – area: about 7.6 times the size of Germany."}},
+		{"neighbour of Germany", "fact.AT.area-vs-germany", nil},
 		{"larger than Germany", "fact.RU.area-vs-germany", &country.Names{
 			De: "Russland – Fläche: etwa 48-mal so groß wie Deutschland.", En: "Russia – area: about 48 times the size of Germany."}},
 		{"Germany itself", "fact.DE.area-vs-germany", nil},

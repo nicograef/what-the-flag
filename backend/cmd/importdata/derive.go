@@ -88,7 +88,8 @@ func deriveFacts(src sources, ds country.Dataset) ([]content.Item, []string) {
 			}
 		}
 
-		if c.Code != germany.Code {
+		// A neighbour's text names Germany, a learning-card value of it, so the card-value guard would block it.
+		if c.Code != germany.Code && !slices.Contains(c.Borders, germany.Code) {
 			ratio := m.Area / mledoze[germany.Code].Area
 			basis := map[string]string{"area": areaText(m.Area), "germanyArea": areaText(mledoze[germany.Code].Area)}
 			switch {
