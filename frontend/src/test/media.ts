@@ -2,9 +2,14 @@
 interface Media {
   coarse: boolean;
   reducedMotion: boolean;
+  standalone: boolean;
 }
 
-const defaults: Media = { coarse: false, reducedMotion: false };
+const defaults: Media = {
+  coarse: false,
+  reducedMotion: false,
+  standalone: false,
+};
 let media: Media = { ...defaults };
 
 function matches(query: string): boolean {
@@ -13,6 +18,7 @@ function matches(query: string): boolean {
   if (query.includes("prefers-reduced-motion: reduce")) {
     return media.reducedMotion;
   }
+  if (query.includes("display-mode: standalone")) return media.standalone;
   return false;
 }
 

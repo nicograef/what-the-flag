@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import type { ReactNode } from "react";
+import { InstallRow } from "@/features/install/install-row";
 import { meQuery, type Me } from "@/features/play/api";
 import { messages } from "@/features/play/messages";
 import { NameForm } from "@/features/play/name-form";
@@ -83,6 +84,7 @@ function Returning({ me }: { me: Me }): ReactNode {
         )}
       </div>
       <NameForm lastName={me.lastName} action="play" />
+      <InstallRow />
     </section>
   );
 }

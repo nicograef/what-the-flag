@@ -1,12 +1,26 @@
-import { screen } from "@testing-library/react";
-import { expect, it } from "vitest";
+import { act, cleanup, screen, within } from "@testing-library/react";
+import { afterEach, beforeAll, expect, it, vi } from "vitest";
+import {
+  listenForInstallPrompt,
+  resetInstallStore,
+} from "@/features/install/install-offer";
 import {
   fakeRun,
   sampleQuestions,
   unknownPlayer,
 } from "@/features/play/fake-run";
 import { FakeApi } from "@/test/fake-api";
+import { setMedia } from "@/test/media";
 import { renderRoute } from "@/test/render";
+
+beforeAll(() => {
+  listenForInstallPrompt();
+});
+
+afterEach(() => {
+  resetInstallStore();
+  Reflect.deleteProperty(navigator, "standalone");
+});
 
 function server(): FakeApi {
   return new FakeApi().respond("GET /api/me", unknownPlayer);
@@ -200,4 +214,120 @@ it("switches the language without a request", async () => {
   expect(screen.getByLabelText("Your name")).toBeInTheDocument();
   expect(document.documentElement.lang).toBe("en");
   expect(api.calls).toHaveLength(requests);
+});
+
+/** Fires a fake `beforeinstallprompt`, as Chrome does once the app is installable. */
+function offerInstall(): Event & { prompt: () => Promise<void> } {
+  const event = Object.assign(
+    new Event("beforeinstallprompt", { cancelable: true }),
+    { prompt: vi.fn(() => Promise.resolve()) },
+  );
+  act(() => {
+    window.dispatchEvent(event);
+  });
+  return event;
+}
+
+function setIosStandalone(value: boolean): void {
+  Object.defineProperty(navigator, "standalone", { value, configurable: true });
+}
+
+it("offers the install row to a returning player and prompts on press", async () => {
+  const { user } = renderRoute("/", {
+    api: new FakeApi().respond("GET /api/me", returning),
+  });
+  const event = offerInstall();
+
+  await user.click(
+    await screen.findByRole("button", { name: "Als App installieren" }),
+  );
+
+  expect(event.defaultPrevented).toBe(true);
+  expect(event.prompt).toHaveBeenCalledOnce();
+  expect(
+    screen.queryByRole("button", { name: "Als App installieren" }),
+  ).not.toBeInTheDocument();
+});
+
+it("opens the install steps on iOS", async () => {
+  setIosStandalone(false);
+  const { user } = renderRoute("/", {
+    api: new FakeApi().respond("GET /api/me", returning),
+  });
+
+  await user.click(
+    await screen.findByRole("button", { name: "Als App installieren" }),
+  );
+
+  const sheet = screen.getByRole("dialog", { name: "Zum Home-Bildschirm" });
+  expect(
+    within(sheet)
+      .getAllByRole("listitem")
+      .map((li) => li.textContent),
+  ).toEqual([
+    "Öffne das Teilen-Menü des Browsers.",
+    "Wähle „Zum Home-Bildschirm“.",
+    "Tippe auf „Hinzufügen“.",
+  ]);
+});
+
+it("hides the install row for good", async () => {
+  const api = new FakeApi().respond("GET /api/me", returning);
+  const { user } = renderRoute("/", { api });
+  offerInstall();
+
+  await user.click(await screen.findByRole("button", { name: "Ausblenden" }));
+  expect(
+    screen.queryByRole("button", { name: "Als App installieren" }),
+  ).not.toBeInTheDocument();
+
+  cleanup();
+  resetInstallStore();
+  renderRoute("/", { api });
+  offerInstall();
+
+  await screen.findByRole("heading", { name: "Dein Rekord" });
+  expect(
+    screen.queryByRole("button", { name: "Als App installieren" }),
+  ).not.toBeInTheDocument();
+});
+
+it.each([
+  {
+    case: "shown to a returning player in a browser tab",
+    me: returning,
+    standalone: false,
+    event: true,
+    shown: true,
+  },
+  {
+    case: "absent on a first visit",
+    me: unknownPlayer,
+    standalone: false,
+    event: true,
+    shown: false,
+  },
+  {
+    case: "absent in the installed app",
+    me: returning,
+    standalone: true,
+    event: true,
+    shown: false,
+  },
+  {
+    case: "absent without an install event outside iOS",
+    me: returning,
+    standalone: false,
+    event: false,
+    shown: false,
+  },
+])("install row $case", async ({ me, standalone, event, shown }) => {
+  setMedia({ standalone });
+  renderRoute("/", { api: new FakeApi().respond("GET /api/me", me) });
+  if (event) offerInstall();
+
+  await screen.findByRole("button", { name: /^(Spielen|Starten)$/ });
+  expect(
+    screen.queryByRole("button", { name: "Als App installieren" }) !== null,
+  ).toBe(shown);
 });
