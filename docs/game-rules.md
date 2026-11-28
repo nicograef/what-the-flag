@@ -21,8 +21,11 @@ It pairs a prompt attribute with an answer attribute. Each question type has a d
 | 6 | flag → currency, name → NOT neighbour | 3 |
 | 7 | capital → currency, capital → neighbour | 3 |
 | 8 | flag → official language, capital → official language | 3 |
+| 8 | calling code → capital | 1 |
 | 9 | regional language → name | 3 |
 | 9 | capital → NOT neighbour | 2 |
+| 9 | calling code → neighbour | 1 |
+| 10 | calling code → NOT neighbour | 1 |
 
 A run climbs one level every five questions; the server sends the level with every question and the result.
 
@@ -69,6 +72,7 @@ A run climbs one level every five questions; the server sends the level with eve
 - A neighbour question needs one neighbour, a NOT neighbour question three. Its wrong options come first from the neighbours' neighbours, then the subregion, the continent and the rest of the pool, at every level.
 - A neighbour whose name shares a word with the target's, such as Sudan and South Sudan, is never an option.
 - A calling code is the ITU country code, such as +49; the NANP countries share +1.
+- A calling code names a country only when exactly one country holds it and no country uses it in practice. So +1, +7 and the codes the excluded countries use never prompt for a capital or a neighbour.
 - Calling-code questions ask only about fame tier 1 countries. VA, XK, PS and KZ have no calling code in the quiz: a player could argue theirs, so no calling-code question offers them or a code they use.
 
 ## Runs

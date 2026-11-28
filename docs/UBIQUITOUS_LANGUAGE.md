@@ -36,7 +36,8 @@
 | Lure share | The share of answers that picked a distractor among the answers to questions offering it, per question type and target; `make stats` lists it. | pick rate, trap rate |
 | Calling code | A country's ITU country code, such as +49; German copy says "Landesvorwahl". Code: `Country.CallingCode`, `AttrCallingCode`. | phone code, Vorwahl |
 | Blocked calling code | A code an excluded country uses in practice, such as +39 for Vatican City; it never refers to a country. Code: `Country.BlockedCallingCodes`. | alias code |
-| Value prompt | A prompt that shows an attribute value whose answer is a country, such as a regional language or a calling code; the question stores the shown code. Code: `QuestionType.PromptStored()`. | reverse question |
+| Referring prompt | A prompt that names the target by flag, capital or calling code and asks a further fact about it, such as the capital of the country with +49. | chain |
+| Value prompt | A prompt that shows an attribute value whose answer is a country, such as a regional language or a calling code. A question stores the code a value prompt or a calling-code referring prompt shows: `QuestionType.PromptStored()`. | reverse question |
 | Question space | Every question the generator can produce from the catalogue: each type, target and prompt, one case each. | question pool |
 | True set | The options of a case that answer it correctly: the target, its values, or every country a prompted regional language is spoken in. | correct set |
 | Contested set | The options of a case a player could defend though they are not true, such as another continent of the target or a look-alike's value. | grey zone |
