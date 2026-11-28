@@ -71,3 +71,42 @@ it("prefixes the timeout to the target sentence", () => {
     "Zeit abgelaufen. Japan – Hauptstadt: Tokio.",
   );
 });
+
+it("names the calling code and, after a NOT miss, the border the pick holds", () => {
+  const options = [
+    text("Österreich"),
+    text("Ukraine"),
+    text("Polen"),
+    text("Frankreich"),
+  ] as [Item, Item, Item, Item];
+  const germany: Fact = {
+    ...poland,
+    name: label("Deutschland"),
+    callingCode: "+49",
+    neighbours: [label("Polen"), label("Österreich")],
+    chosenCountry: label("Österreich"),
+  };
+  const missed = {
+    position: 30,
+    type: "name_not_neighbour" as const,
+    prompt: text("Deutschland"),
+    options,
+    correctOption: 1,
+    chosenOption: 0,
+  };
+
+  expect(learningSentence("de", missed, germany, "wrong")).toBe(
+    "Österreich – grenzt an: Deutschland.",
+  );
+  expect(learningSentence("de", missed, germany, "timeout")).toBe(
+    "Zeit abgelaufen. Deutschland – grenzt an: Österreich und Polen.",
+  );
+  expect(
+    learningSentence(
+      "de",
+      { ...missed, type: "calling_code_name", prompt: text("+49") },
+      germany,
+      "timeout",
+    ),
+  ).toBe("Zeit abgelaufen. Deutschland – Landesvorwahl: +49.");
+});

@@ -24,8 +24,6 @@ type sharedPool struct {
 
 func (s sharedPool) Pool() []country.Country { return s.pool }
 
-func (s sharedPool) byCode(code string) *country.Country { return countryOf(s.pool, code) }
-
 func TestGenerate(t *testing.T) {
 	s := newSpace(realCatalogue(t))
 	const runs, shards = 200, 8
@@ -41,36 +39,6 @@ func TestGenerate(t *testing.T) {
 		}
 	})
 	t.Run("five-country catalogue", fiveCountries)
-}
-
-// TestFameCapHolds plays seeded runs to exhaustion: a calling-code question never asks about a country beyond fame 1,
-// even once the fallbacks drop the level's ceiling and window.
-func TestFameCapHolds(t *testing.T) {
-	cat := realCatalogue(t)
-	asked := 0
-	for seed := range uint64(20) {
-		rnd := newRand(seed)
-		var stored []Question
-		for {
-			q, err := Generate(cat, stored, rnd)
-			if errors.Is(err, errQuizExhausted) {
-				break
-			}
-			if err != nil {
-				t.Fatalf("seed %d position %d: %v", seed, len(stored), err)
-			}
-			if id := q.Type.ID(); id == "name_calling_code" || id == "calling_code_name" {
-				asked++
-				if f := cat.byCode(q.Target).Fame; f > 1 {
-					t.Fatalf("seed %d position %d: %s asks about %s of fame %d", seed, len(stored), id, q.Target, f)
-				}
-			}
-			stored = append(stored, q)
-		}
-	}
-	if asked == 0 {
-		t.Fatal("no calling-code question was asked")
-	}
 }
 
 // TestNotCap plays seeded runs over the real catalogue. While other types still fit, a NOT question never follows
@@ -122,6 +90,20 @@ func TestLevel(t *testing.T) {
 
 // levelTiers holds, per level from 1, the lowest and highest type tier of its window, extension included.
 var levelTiers = [...][2]int{{1, 1}, {1, 2}, {1, 3}, {2, 4}, {3, 5}, {4, 6}, {5, 7}, {6, 8}, {7, 9}, {8, 10}}
+
+// TestWindow pins levelTiers to window: its lowest and highest tier per level.
+func TestWindow(t *testing.T) {
+	for level := 1; level <= maxLevel; level++ {
+		types := window(level)
+		low, high := types[0].Tier, types[0].Tier
+		for _, ty := range types {
+			low, high = min(low, ty.Tier), max(high, ty.Tier)
+		}
+		if got := [2]int{low, high}; got != levelTiers[level-1] {
+			t.Errorf("level %d: window tiers %v, want %v", level, got, levelTiers[level-1])
+		}
+	}
+}
 
 // checkRun generates one run's questions from position 0 until the pool is exhausted and checks each
 // against the question rules, its type's fame cap, its level's type window and fame ceiling, the variety rules

@@ -279,7 +279,7 @@ export const sampleQuestions: FakeQuestion[] = [
       languages: [label("Deutsch", "German")],
       currencies: [euro],
       callingCode: "+49",
-      neighbours: [label("Österreich", "Austria"), label("Polen", "Poland")],
+      neighbours: [label("Polen", "Poland"), label("Österreich", "Austria")],
     },
     countries: [
       label("Frankreich", "France"),

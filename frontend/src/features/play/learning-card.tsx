@@ -2,7 +2,10 @@ import { Check, Lightbulb, X } from "lucide-react";
 import { useId, type ReactNode } from "react";
 import { cn } from "cn";
 import { isTooFast, type RunResultData } from "@/features/play/api";
-import { learningSentence } from "@/features/play/learning-sentence";
+import {
+  learningSentence,
+  neighbourNames,
+} from "@/features/play/learning-sentence";
 import { messages } from "@/features/play/messages";
 import { useLocale } from "@/lib/i18n/locale";
 import { useMessages } from "@/lib/i18n/messages";
@@ -125,7 +128,7 @@ export function LearningCard({
   if (fact.neighbours.length > 0) {
     facts.push([
       t.factNeighbours(fact.neighbours.length),
-      fact.neighbours.map((n) => n[locale]).join(", "),
+      neighbourNames(fact, locale).join(", "),
     ]);
   }
 

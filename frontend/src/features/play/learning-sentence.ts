@@ -6,6 +6,13 @@ import type { Locale } from "@/lib/i18n/locale";
 type Missed = NonNullable<RunResultData["last"]>;
 type Fact = NonNullable<RunResultData["fact"]>;
 
+/** The target's neighbours in the reader's locale, sorted by name. */
+export function neighbourNames(fact: Fact, locale: Locale): string[] {
+  return fact.neighbours
+    .map((n) => n[locale])
+    .sort(new Intl.Collator(locale).compare);
+}
+
 /**
  * The learning card's one sentence, per copy.md: the pick sentence when the pick is wrong and one
  * country holds it, else the target sentence, which a timeout or a too-fast pick prefixes.
@@ -21,10 +28,10 @@ export function learningSentence(
     const item = i === null ? undefined : missed.options[i];
     return item?.kind === "text" ? item.text[locale] : "";
   };
+  const format = (names: string[]): string =>
+    new Intl.ListFormat(locale, { type: "conjunction" }).format(names);
   const list = (labels: { de: string; en: string }[]): string =>
-    new Intl.ListFormat(locale, { type: "conjunction" }).format(
-      labels.map((label) => label[locale]),
-    );
+    format(labels.map((label) => label[locale]));
   const vars = {
     target: fact.name[locale],
     chosen: fact.chosenCountry?.[locale] ?? "",
@@ -33,7 +40,7 @@ export function learningSentence(
     prompt: missed.prompt.kind === "text" ? missed.prompt.text[locale] : "",
     region: fact.region[locale],
     spokenIn: list(fact.spokenIn ?? []),
-    neighbours: list(fact.neighbours),
+    neighbours: format(neighbourNames(fact, locale)),
     currencies: list(fact.currencies),
     languages: list(fact.languages),
   };
