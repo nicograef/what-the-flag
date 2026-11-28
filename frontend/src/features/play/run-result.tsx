@@ -16,6 +16,7 @@ import { LearningCard } from "@/features/play/learning-card";
 import { messages, playError } from "@/features/play/messages";
 import {
   selectHead,
+  type HeadKey,
   type ResultAction,
   type ResultCreator,
 } from "@/features/play/result-head";
@@ -86,6 +87,24 @@ function GapBar({
         />
       </div>
     </div>
+  );
+}
+
+/** A message with the creator's name set gold, wherever the locale puts it. */
+function GoldName({
+  format,
+  name,
+}: {
+  format: (name: string) => string;
+  name: string;
+}): ReactNode {
+  const [before = "", after = ""] = format("\u0000").split("\u0000");
+  return (
+    <>
+      {before}
+      <span className="text-accent">{name}</span>
+      {after}
+    </>
   );
 }
 
@@ -199,10 +218,10 @@ export function RunResult({
   }, [queryClient]);
 
   const creatorName = creator?.name ?? "";
-  const heads = {
+  const heads: Record<HeadKey, ReactNode> = {
     headCompleted: t.headCompleted,
-    wonTitle: t.wonTitle(creatorName),
-    tiedTitle: t.tiedTitle(creatorName),
+    wonTitle: <GoldName format={t.wonTitle} name={creatorName} />,
+    tiedTitle: <GoldName format={t.tiedTitle} name={creatorName} />,
     headBehind: t.headBehind((creator?.score ?? 0) + 1 - score, creatorName),
     headFirst: t.headFirst,
     headRecord: t.headRecord,
