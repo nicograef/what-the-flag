@@ -54,9 +54,13 @@ function Board({
 
 /** The creator's score in a gold medallion. */
 function Medallion({ score }: { score: number }): ReactNode {
+  const t = useMessages(messages);
   return (
-    <p className="my-3.5 flex size-[148px] items-center justify-center rounded-full bg-accent text-[72px] leading-[0.85] font-extrabold text-accent-ink tabular-nums shadow-[0_0_0_10px_var(--color-surface),0_0_0_12px_var(--color-border)]">
-      {score}
+    <p className="my-3.5 flex size-[148px] flex-col items-center justify-center rounded-full bg-accent text-accent-ink shadow-[0_0_0_10px_var(--color-surface),0_0_0_12px_var(--color-border)]">
+      <span className="text-[72px] leading-[0.85] font-extrabold tabular-nums">
+        {score}
+      </span>
+      <span className="text-[15px] font-bold">{t.inARow}</span>
     </p>
   );
 }

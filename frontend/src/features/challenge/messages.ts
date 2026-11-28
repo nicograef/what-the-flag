@@ -7,6 +7,7 @@ import { defineMessages } from "@/lib/i18n/messages";
 export const messages = defineMessages<{
   challengedBy: (name: string) => string;
   target: (n: number) => string;
+  inARow: string;
   you: string;
   waitingTitle: (name: string) => string;
   waitingBody: (name: string) => string;
@@ -24,6 +25,7 @@ export const messages = defineMessages<{
   de: {
     challengedBy: (name) => `${name} fordert dich heraus`,
     target: (n) => `Genau dieselben Fragen. Schaffst du ${n}?`,
+    inARow: "in Folge",
     you: "Du",
     waitingTitle: (name) => `${name} spielt gerade`,
     waitingBody: (name) =>
@@ -48,6 +50,7 @@ export const messages = defineMessages<{
   en: {
     challengedBy: (name) => `${name} challenges you`,
     target: (n) => `Exactly the same questions. Can you get ${n}?`,
+    inARow: "in a row",
     you: "You",
     waitingTitle: (name) => `${name} is still playing`,
     waitingBody: (name) =>

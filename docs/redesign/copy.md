@@ -205,6 +205,7 @@ It stands before a dash or after a colon, as in "Schweiz – Hauptstadt: Bern". 
 | --- | --- | --- |
 | challengedBy | {name} fordert dich heraus | {name} challenges you |
 | target | Genau dieselben Fragen. Schaffst du {n}? | Exactly the same questions. Can you get {n}? |
+| inARow (under the medallion score) | in Folge | in a row |
 | you | Du | You |
 | waitingTitle | {name} spielt gerade | {name} is still playing |
 | waitingBody | Sobald {name} fertig ist, siehst du das Ergebnis hier und kannst sofort loslegen. Die Seite aktualisiert sich von selbst. | As soon as {name} finishes, you'll see the score here and can start right away. This page updates by itself. |
