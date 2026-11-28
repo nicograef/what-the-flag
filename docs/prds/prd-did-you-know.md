@@ -61,17 +61,15 @@ Where the files land:
 
 | Approach | Effort | Risk | Reversibility | Pick |
 | --- | --- | --- | --- | --- |
-| Into the catalogue artefact: each country carries its facts and its phrase sets, as it carries `Lookalikes` | Low | None beyond the importer's checks | High | **Yes, if the files take the ODbL**: no new port, `Catalogue.Pool()` carries them |
-| A separate embedded artefact keyed by country, read through one new `quiz.Catalogue` lookup | Medium | Every catalogue fake grows a method | High | **Yes, if the files take another licence**: the artefact keeps its own licence note |
+| Into the catalogue artefact: each country carries its facts and its phrase sets, as it carries `Lookalikes` | Low | None beyond the importer's checks | High | **Yes**: the files take the ODbL, so no new port; `Catalogue.Pool()` carries them |
+| A separate embedded artefact keyed by country, read through one new `quiz.Catalogue` lookup | Medium | Every catalogue fake grows a method | High | No: only needed for a separate licence |
 
-- The choice follows the licence decision below.
 - The selection function takes the target's facts and phrase sets as arguments, so the core is the same either way.
 
 ### Licence
 
-- Open: the owner decides it before the first content lands.
-- Recommendation: the ODbL with the other curated files, as no source text is copied.
-- Until then the default holds: facts are written in own words and cited by URL. No Wikipedia or Wiktionary prose is copied.
+- The two files take the ODbL with the other curated files (owner ruling), as no source text is copied.
+- Facts are written in own words and cited by URL. No Wikipedia or Wiktionary prose is copied.
 - Single phrase words are cited by URL as well.
 - Wikipedia, Wikidata and Wiktionary are cited per card, not in the footer credit, because nothing is copied.
 - `NOTICE` and the data sources list name the two files and their licence.

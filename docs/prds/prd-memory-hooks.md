@@ -209,7 +209,7 @@ Where the hook shows:
 - It is planned after the question-kinds plan lands, because `calling_code`, `neighbour` and the NOT types come from it.
 - Its quiz-core function joins the question-engine context; its data joins the knowledge context.
 - `stats.sql` cannot see hooks: the catalogue has no table (D13). The curator compares a hooked target's miss share across releases by hand.
-- The hook paragraph under the sentence, unbolded, changes the A+ look of screen 06. It needs the owner's confirmation.
+- The hook paragraph under the sentence, unbolded, changes the A+ look of screen 06; the owner accepted it.
 - Documents this PRD changes when it lands:
 
 | Document | Change |
