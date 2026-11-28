@@ -64,9 +64,28 @@ func targetCases(pool []country.Country, t QuestionType, target *country.Country
 			}
 		}
 		return cases
-	case AttrName, AttrFlag, AttrCapital, AttrLanguage, AttrCurrency:
+	case AttrName, AttrFlag, AttrCapital, AttrLanguage, AttrCurrency, AttrNeighbour:
+	}
+	if t.Answer == AttrNeighbour && len(neighbours(pool, target)) < neighboursNeeded(t) {
+		return nil
 	}
 	return []Case{{Type: t, Target: target.Code}}
+}
+
+// neighboursNeeded is the number of true neighbours a neighbour case needs: one, or three for a NOT case.
+func neighboursNeeded(t QuestionType) int {
+	if t.Not {
+		return 3
+	}
+	return 1
+}
+
+// neighbours returns the target's true neighbours: its borders but those sharing a name word with it,
+// such as Congo for DR Congo.
+func neighbours(pool []country.Country, target *country.Country) []string {
+	return slices.DeleteFunc(slices.Clone(target.Borders), func(code string) bool {
+		return sharesNameWord(target, countryOf(pool, code))
+	})
 }
 
 // eligible reports whether a type has a case for target: the target lies within the type's fame cap,
@@ -80,6 +99,8 @@ func eligible(t QuestionType, target *country.Country) bool {
 		return len(target.RegionalLanguages) > 0
 	case t.Prompt == AttrCallingCode || t.Answer == AttrCallingCode:
 		return target.CallingCode != ""
+	case t.Answer == AttrNeighbour:
+		return len(target.Borders) >= neighboursNeeded(t)
 	case (t.Prompt == AttrName && t.Answer == AttrCapital) || (t.Prompt == AttrCapital && t.Answer == AttrName):
 		return !giveaway(target)
 	}
@@ -87,16 +108,23 @@ func eligible(t QuestionType, target *country.Country) bool {
 }
 
 // giveaway reports whether a country's name and primary capital share a word in de or en,
-// words split at spaces and hyphens, as Guatemala and Guatemala-Stadt do.
+// as Guatemala and Guatemala-Stadt do.
 func giveaway(c *country.Country) bool {
+	return sharesWord(c.Name.De, c.Capital.De) || sharesWord(c.Name.En, c.Capital.En)
+}
+
+// sharesNameWord reports whether two countries' names share a word in de or en, as Sudan and South Sudan do.
+func sharesNameWord(a, b *country.Country) bool {
+	return sharesWord(a.Name.De, b.Name.De) || sharesWord(a.Name.En, b.Name.En)
+}
+
+// sharesWord reports whether two labels share a word, words split at spaces and hyphens.
+func sharesWord(a, b string) bool {
 	words := func(s string) []string {
 		return strings.FieldsFunc(s, func(r rune) bool { return r == ' ' || r == '-' })
 	}
-	shares := func(a, b string) bool {
-		bw := words(b)
-		return slices.ContainsFunc(words(a), func(w string) bool { return slices.Contains(bw, w) })
-	}
-	return shares(c.Name.De, c.Capital.De) || shares(c.Name.En, c.Capital.En)
+	bw := words(b)
+	return slices.ContainsFunc(words(a), func(w string) bool { return slices.Contains(bw, w) })
 }
 
 // Draw builds one question for c at a run level, or reports false when its options do not fit.
@@ -280,6 +308,9 @@ func candidates(cat Catalogue, pool []country.Country, c Case, level int) option
 	}
 	answer := c.Type.Answer
 	var sets optionSets
+	if answer == AttrNeighbour {
+		return neighbourSets(pool, target, c.Type.Not)
+	}
 	if answer.identifiesCountry() {
 		switch c.Type.Prompt {
 		case AttrRegionalLanguage:
@@ -311,7 +342,7 @@ func candidates(cat Catalogue, pool []country.Country, c Case, level int) option
 					sets.Contested = append(sets.Contested, o.Code)
 				}
 			}
-		case AttrName, AttrFlag, AttrCapital, AttrLanguage, AttrCurrency:
+		case AttrName, AttrFlag, AttrCapital, AttrLanguage, AttrCurrency, AttrNeighbour:
 			sets.True = []string{target.Code}
 		}
 		if flagType(c.Type) {
@@ -343,7 +374,7 @@ func candidates(cat Catalogue, pool []country.Country, c Case, level int) option
 		direct = slices.Clone(target.OtherRegions)
 	case AttrLanguage:
 		direct = slices.Concat(target.RegionalLanguages, target.BlockedLanguages)
-	case AttrName, AttrFlag, AttrCapital, AttrCurrency, AttrRegionalLanguage, AttrCallingCode:
+	case AttrName, AttrFlag, AttrCapital, AttrCurrency, AttrRegionalLanguage, AttrCallingCode, AttrNeighbour:
 	}
 	if c.Type.Prompt == AttrFlag {
 		for _, code := range target.Lookalikes {
@@ -417,6 +448,53 @@ func candidates(cat Catalogue, pool []country.Country, c Case, level int) option
 	return sets
 }
 
+// neighbourSets returns a neighbour case's sets. True holds the target's true neighbours; contested holds its
+// blocked borders, itself and every country sharing a name word with it. The false groups hold, at every level,
+// the two-hop neighbours, the rest of the subregion, the rest of the continent and the rest of the pool; a
+// continent of fewer than minRegion countries falls into the rest.
+func neighbourSets(pool []country.Country, target *country.Country, not bool) optionSets {
+	sets := optionSets{True: neighbours(pool, target), Contested: slices.Clone(target.BlockedBorders)}
+	twoHop := map[string]bool{}
+	for _, code := range target.Borders {
+		for _, far := range countryOf(pool, code).Borders {
+			twoHop[far] = true
+		}
+	}
+	continent := regionSize(pool, target.Region) >= minRegion
+	group := func(o *country.Country) int {
+		switch {
+		case twoHop[o.Code] && !slices.Contains(target.Borders, o.Code):
+			return 0
+		case continent && o.Subregion == target.Subregion:
+			return 1
+		case continent && o.Region == target.Region:
+			return 2
+		}
+		return 3
+	}
+	sets.False = make([][]string, 4)
+	if not {
+		sets.TrueGroups = make([][]string, 3*len(sets.False))
+	}
+	for i := range pool {
+		o := &pool[i]
+		switch g := group(o); {
+		case slices.Contains(sets.True, o.Code):
+			if not {
+				r := 3*g + o.Fame - 1
+				sets.TrueGroups[r] = append(sets.TrueGroups[r], o.Code)
+			}
+		case o.Code == target.Code || sharesNameWord(target, o):
+			if !slices.Contains(sets.Contested, o.Code) {
+				sets.Contested = append(sets.Contested, o.Code)
+			}
+		case !slices.Contains(sets.Contested, o.Code):
+			sets.False[g] = append(sets.False[g], o.Code)
+		}
+	}
+	return sets
+}
+
 // holdsLanguage reports whether any of c's language lists holds lang or a language of its family.
 func holdsLanguage(cat Catalogue, c *country.Country, lang string) bool {
 	family := cat.Family(country.LabelLanguage, lang)
@@ -438,14 +516,14 @@ func valueLists(c *country.Country, a Attr) [][]string {
 		return [][]string{c.Languages, c.RegionalLanguages, c.BlockedLanguages}
 	case AttrCurrency:
 		return [][]string{c.Currencies}
-	case AttrName, AttrFlag, AttrCapital, AttrRegionalLanguage, AttrCallingCode:
+	case AttrName, AttrFlag, AttrCapital, AttrRegionalLanguage, AttrCallingCode, AttrNeighbour:
 	}
 	return nil
 }
 
 // optionText is what an option displays: a country's answer text or an attribute label.
 func optionText(cat Catalogue, pool []country.Country, a Attr, option string) (country.Names, bool) {
-	if a.identifiesCountry() {
+	if a.countryOption() {
 		c := countryOf(pool, option)
 		if c == nil {
 			return country.Names{}, false

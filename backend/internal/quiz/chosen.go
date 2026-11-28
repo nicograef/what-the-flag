@@ -15,7 +15,7 @@ func ChosenCountry(pool []country.Country, q Question, chosen *int) *country.Cou
 		return nil
 	}
 	option := q.Options[*chosen]
-	if q.Type.Answer.identifiesCountry() {
+	if q.Type.Answer.countryOption() {
 		return countryOf(pool, option)
 	}
 	var holder *country.Country

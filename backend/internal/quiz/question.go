@@ -18,12 +18,18 @@ const (
 	AttrRegionalLanguage Attr = "regional_language"
 	// AttrCallingCode is a country's ITU country code, such as +49.
 	AttrCallingCode Attr = "calling_code"
+	// AttrNeighbour answers with a country sharing a land border with the target, shown by its name.
+	AttrNeighbour Attr = "neighbour"
 )
 
 // identifiesCountry reports whether an answer of this attribute is a country, not an attribute code.
 func (a Attr) identifiesCountry() bool {
 	return a == AttrName || a == AttrFlag || a == AttrCapital
 }
+
+// countryOption reports whether an option of this answer attribute is a country code: the target itself
+// or, for a neighbour, another country.
+func (a Attr) countryOption() bool { return a.identifiesCountry() || a == AttrNeighbour }
 
 // QuestionType pairs a prompt attribute with an answer attribute under a polarity; Tier 1 is the easiest.
 // A NOT type asks for the one option that does not hold the relation. FameCap, 1 to 3, is the least famous
@@ -62,6 +68,7 @@ var Types = []QuestionType{
 	{Prompt: AttrCapital, Answer: AttrName, Tier: 2, FameCap: 3},
 	{Prompt: AttrFlag, Answer: AttrRegion, Tier: 2, FameCap: 3},
 	{Prompt: AttrName, Answer: AttrCurrency, Tier: 3, FameCap: 3},
+	{Prompt: AttrName, Answer: AttrNeighbour, Tier: 3, FameCap: 3},
 	{Prompt: AttrCapital, Answer: AttrRegion, Tier: 3, FameCap: 3},
 	{Prompt: AttrFlag, Answer: AttrCapital, Tier: 4, FameCap: 3},
 	{Prompt: AttrCapital, Answer: AttrFlag, Tier: 4, FameCap: 3},
@@ -70,10 +77,13 @@ var Types = []QuestionType{
 	{Prompt: AttrCallingCode, Answer: AttrName, Tier: 5, FameCap: 1},
 	{Prompt: AttrRegion, Answer: AttrName, Not: true, Tier: 5, FameCap: 3},
 	{Prompt: AttrFlag, Answer: AttrCurrency, Tier: 6, FameCap: 3},
+	{Prompt: AttrName, Answer: AttrNeighbour, Not: true, Tier: 6, FameCap: 3},
 	{Prompt: AttrCapital, Answer: AttrCurrency, Tier: 7, FameCap: 3},
+	{Prompt: AttrCapital, Answer: AttrNeighbour, Tier: 7, FameCap: 3},
 	{Prompt: AttrFlag, Answer: AttrLanguage, Tier: 8, FameCap: 3},
 	{Prompt: AttrCapital, Answer: AttrLanguage, Tier: 8, FameCap: 3},
 	{Prompt: AttrRegionalLanguage, Answer: AttrName, Tier: 9, FameCap: 3},
+	{Prompt: AttrCapital, Answer: AttrNeighbour, Not: true, Tier: 9, FameCap: 2},
 }
 
 // Question asks about Target, an alpha-2 code. Options are alpha-2 codes for a
@@ -87,11 +97,11 @@ type Question struct {
 	Correct int
 }
 
-// answerText is what a country option displays; a flag displays its flag key.
+// answerText is what a country option displays; a flag displays its flag key, a neighbour its name.
 // A value-valued attribute has no country text.
 func answerText(c *country.Country, a Attr) country.Names {
 	switch a {
-	case AttrName:
+	case AttrName, AttrNeighbour:
 		return c.Name
 	case AttrCapital:
 		return c.Capital
@@ -117,7 +127,7 @@ func values(c *country.Country, a Attr) []string {
 		if c.CallingCode != "" {
 			return []string{c.CallingCode}
 		}
-	case AttrName, AttrFlag, AttrCapital:
+	case AttrName, AttrFlag, AttrCapital, AttrNeighbour:
 	}
 	return nil
 }
@@ -133,7 +143,7 @@ func (a Attr) LabelKind() country.LabelKind {
 		return country.LabelCurrency
 	case AttrCallingCode:
 		return country.LabelCallingCode
-	case AttrName, AttrFlag, AttrCapital:
+	case AttrName, AttrFlag, AttrCapital, AttrNeighbour:
 	}
 	return ""
 }

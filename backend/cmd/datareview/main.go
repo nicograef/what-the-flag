@@ -72,7 +72,7 @@ func text(cat *country.Catalogue, byCode map[string]*country.Country, a quiz.Att
 	}
 	c := byCode[code]
 	switch a {
-	case quiz.AttrName:
+	case quiz.AttrName, quiz.AttrNeighbour:
 		if c != nil {
 			return names(c.Name)
 		}

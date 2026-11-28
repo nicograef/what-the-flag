@@ -121,7 +121,7 @@ func TestLevel(t *testing.T) {
 }
 
 // levelTiers holds, per level from 1, the lowest and highest type tier of its window, extension included.
-var levelTiers = [...][2]int{{1, 1}, {1, 2}, {1, 3}, {2, 4}, {3, 5}, {4, 6}, {5, 7}, {6, 8}, {7, 9}, {7, 10}}
+var levelTiers = [...][2]int{{1, 1}, {1, 2}, {1, 3}, {2, 4}, {3, 5}, {4, 6}, {5, 7}, {6, 8}, {7, 9}, {8, 10}}
 
 // checkRun generates one run's questions from position 0 until the pool is exhausted and checks each
 // against the question rules, its type's fame cap, its level's type window and fame ceiling, the variety rules

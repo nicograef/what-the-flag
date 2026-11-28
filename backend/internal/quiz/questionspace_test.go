@@ -42,6 +42,10 @@ func newSpace(cat sharedPool) space {
 
 // holds reports whether option holds c's relation: the true answer of a positive case, a wrong option of a NOT case.
 func (s space) holds(c Case, option string) bool {
+	if c.Type.Answer == AttrNeighbour {
+		target := s.byCode[c.Target]
+		return slices.Contains(target.Borders, option) && !namesShareWord(target, s.byCode[option])
+	}
 	switch o := s.byCode[option]; c.Type.Prompt {
 	case AttrRegionalLanguage:
 		return o != nil && slices.Contains(o.RegionalLanguages, c.Prompt)
@@ -49,7 +53,7 @@ func (s space) holds(c Case, option string) bool {
 		return o != nil && o.CallingCode == c.Prompt
 	case AttrRegion:
 		return o != nil && o.Region == c.Prompt
-	case AttrName, AttrFlag, AttrCapital, AttrLanguage, AttrCurrency:
+	case AttrName, AttrFlag, AttrCapital, AttrLanguage, AttrCurrency, AttrNeighbour:
 	}
 	if c.Type.Answer.identifiesCountry() {
 		return option == c.Target
@@ -75,6 +79,17 @@ func (s space) defensibleOf(c Case) map[string]bool {
 		}
 	}
 	flag := c.Type.Prompt == AttrFlag || c.Type.Answer == AttrFlag
+	if a == AttrNeighbour {
+		add(target.Code)
+		add(target.Borders...)
+		add(target.BlockedBorders...)
+		for _, o := range s.cat.pool {
+			if namesShareWord(target, &o) {
+				add(o.Code)
+			}
+		}
+		return out
+	}
 	if a.identifiesCountry() {
 		if c.Type.Prompt.identifiesCountry() {
 			add(target.Code)
@@ -121,7 +136,7 @@ func (s space) defensibleOf(c Case) map[string]bool {
 		add(target.Currencies...)
 	case AttrCallingCode:
 		add(target.CallingCode)
-	case AttrName, AttrFlag, AttrCapital, AttrRegionalLanguage:
+	case AttrName, AttrFlag, AttrCapital, AttrRegionalLanguage, AttrNeighbour:
 	}
 	if c.Type.Prompt == AttrFlag {
 		for _, code := range target.Lookalikes {
@@ -156,7 +171,7 @@ func (s space) defensibleOf(c Case) map[string]bool {
 
 // text is what an option displays, empty when it has no label.
 func (s space) text(a Attr, option string) country.Names {
-	if a.identifiesCountry() {
+	if a.identifiesCountry() || a == AttrNeighbour {
 		if c := s.byCode[option]; c != nil {
 			return answerText(c, a)
 		}
@@ -184,7 +199,7 @@ func (s space) problems(q Question) []string {
 	case q.Type.Not && def[correct]:
 		add("correct option %s of a NOT question is defensible", correct)
 	}
-	if namesCapital(q.Type) && sharesNameWord(s.byCode[q.Target]) {
+	if namesCapital(q.Type) && nameCapitalShareWord(s.byCode[q.Target]) {
 		add("type %s gives %s away: its name and capital share a word", q.Type.ID(), q.Target)
 	}
 	a := q.Type.Answer
@@ -223,8 +238,21 @@ func namesCapital(t QuestionType) bool {
 	return (t.Prompt == AttrName && t.Answer == AttrCapital) || (t.Prompt == AttrCapital && t.Answer == AttrName)
 }
 
-// sharesNameWord reports whether c's name and capital share a word in de or en, words split at spaces and hyphens.
-func sharesNameWord(c *country.Country) bool {
+// namesShareWord reports whether two countries' names share a word in de or en, words split at spaces and hyphens.
+func namesShareWord(a, b *country.Country) bool {
+	for _, n := range [][2]string{{a.Name.De, b.Name.De}, {a.Name.En, b.Name.En}} {
+		other := strings.Fields(strings.ReplaceAll(n[1], "-", " "))
+		for _, w := range strings.Fields(strings.ReplaceAll(n[0], "-", " ")) {
+			if slices.Contains(other, w) {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// nameCapitalShareWord reports whether c's name and capital share a word in de or en, words split at spaces and hyphens.
+func nameCapitalShareWord(c *country.Country) bool {
 	for _, n := range [][2]string{{c.Name.De, c.Capital.De}, {c.Name.En, c.Capital.En}} {
 		capital := strings.Fields(strings.ReplaceAll(n[1], "-", " "))
 		for _, w := range strings.Fields(strings.ReplaceAll(n[0], "-", " ")) {
@@ -254,6 +282,9 @@ func TestQuestionSpace(t *testing.T) {
 	var ineligible []string
 	for _, c := range cases {
 		name := fmt.Sprintf("%s %s [%s]", c.Type.ID(), c.Target, c.Prompt)
+		if c.Type.Answer == AttrNeighbour && slices.Contains([]string{"XK", "PS", "TW"}, c.Target) {
+			t.Errorf("%s: XK, PS and TW have no undisputed land border", name)
+		}
 		if f := s.byCode[c.Target].Fame; f > c.Type.FameCap {
 			t.Errorf("%s: target fame %d beyond the fame cap %d", name, f, c.Type.FameCap)
 		}
@@ -313,7 +344,7 @@ func TestQuestionSpace(t *testing.T) {
 	// The giveaway rule skips exactly the targets whose name and capital share a word, for both name-capital types.
 	var giveaways []string
 	for i := range cat.pool {
-		if sharesNameWord(&cat.pool[i]) {
+		if nameCapitalShareWord(&cat.pool[i]) {
 			giveaways = append(giveaways, cat.pool[i].Code)
 		}
 	}
@@ -362,6 +393,8 @@ func TestQuestionSpace(t *testing.T) {
 		{"giveaway target", Question{Type: typeOf(t, "name_capital"), Target: "SG", Options: [4]string{"SG", "MY", "TH", "VN"}}, "gives SG away"},
 		{"prompt on a prompt-less type", Question{Type: flagName, Target: "DE", Prompt: "li", Options: [4]string{"DE", "FR", "IT", "ES"}}, "does not fit"},
 		{"not option outside true set", Question{Type: typeOf(t, "region_not_name"), Target: "JP", Prompt: "Africa", Options: [4]string{"JP", "NG", "EG", "FR"}}, "FR of a NOT question does not hold"},
+		{"neighbour sharing name word", Question{Type: typeOf(t, "name_neighbour"), Target: "CD", Options: [4]string{"AO", "CG", "FR", "DE"}}, "CG is defensible"},
+		{"blocked border as option", Question{Type: typeOf(t, "name_neighbour"), Target: "AL", Options: [4]string{"GR", "XK", "FR", "DE"}}, "XK is defensible"},
 		{"nanp holder as option", Question{Type: typeOf(t, "calling_code_name"), Target: "US", Prompt: "+1", Options: [4]string{"US", "CA", "MX", "BR"}}, "CA is defensible"},
 	}
 	for _, b := range broken {
