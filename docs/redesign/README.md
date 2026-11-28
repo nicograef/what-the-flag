@@ -26,6 +26,7 @@ Start here, then read the PRD.
 | `tools/preview.html`, `tools/runtime.js` | A small runtime that renders the prototypes in any browser |
 | `tools/annotations.json` | The callouts drawn into the annotated images; `screens.md` and the PRD win where they differ |
 | `tools/render.cjs` | Re-renders all screenshots |
+| `tools/capture-app.cjs` | Captures the built app in each screen's state, with `/api` mocked, for comparison with the screenshots |
 
 The prototypes were authored on a design canvas whose format is HTML plus `{{holes}}`, `<sc-if>`, `<sc-for>` and a `class Component extends DCLogic` script. `tools/runtime.js` implements just enough of it to render them here.
 They are a visual and behavioural reference, not code to copy: rebuild them as React components in the existing app.
