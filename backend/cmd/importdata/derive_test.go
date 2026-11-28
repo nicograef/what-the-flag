@@ -57,9 +57,12 @@ func TestDeriveFacts(t *testing.T) {
 			Code: c.code, Name: names[c.code], Borders: c.borders, Currencies: c.currencies, CallingCode: c.callingCode,
 		})
 	}
-	// AR's two driving sides and CA's two elevations of one point each give no fact.
+	// AR's two driving sides, CA's two elevations of one point and AT's unlabelled point each give no fact.
+	countryItems := map[string]string{"AR": "Q414", "AT": "Q40", "AU": "Q408", "CA": "Q16", "DE": "Q183", "KZ": "Q232", "RU": "Q159"}
 	point := func(code, prop, qid, de, en, elevation string) content.GeographyRow {
-		return content.GeographyRow{Code: code, Property: prop, Item: qid, Label: country.Names{De: de, En: en}, Elevation: elevation, Country: "Q1"}
+		return content.GeographyRow{
+			Code: code, Property: prop, Item: qid, Label: country.Names{De: de, En: en}, Elevation: elevation, Country: countryItems[code],
+		}
 	}
 	src.content.Geography = []content.GeographyRow{
 		point("DE", content.PropHighestPoint, "Q3375", "Zugspitze", "Zugspitze", "2962.06"),
@@ -71,6 +74,7 @@ func TestDeriveFacts(t *testing.T) {
 		point("AR", content.PropDrivingSide, "Q14565199", "rechts", "right", ""),
 		point("CA", content.PropHighestPoint, "Q1", "Mount Logan", "Mount Logan", "5956.0"),
 		point("CA", content.PropHighestPoint, "Q1", "Mount Logan", "Mount Logan", "5959.0"),
+		point("AT", content.PropHighestPoint, "Q4", "", "", "3798.0"),
 	}
 	items, _, problems := deriveFacts(src, ds)
 	if len(problems) > 0 {
@@ -130,6 +134,12 @@ func TestDeriveFacts(t *testing.T) {
 			De: "Australien – Straßenverkehr: Hier fährt man links.", En: "Australia – traffic: drives on the left."}},
 		{"two truthy values", "fact.AR.driving-side", nil},
 		{"two elevations", "fact.CA.highest-point", nil},
+		{"a point without a label", "fact.AT.highest-point", nil},
+	}
+	// A point fact cites the point's Wikidata page, a driving-side fact the country's.
+	wantURLs := map[string]string{
+		"fact.DE.highest-point": "https://www.wikidata.org/wiki/Q3375",
+		"fact.AU.driving-side":  "https://www.wikidata.org/wiki/Q408",
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -141,6 +151,9 @@ func TestDeriveFacts(t *testing.T) {
 				t.Fatalf("no %s", tt.id)
 			case tt.want != nil && it.Text != *tt.want:
 				t.Fatalf("got %+v, want %+v", it.Text, *tt.want)
+			}
+			if url, ok := wantURLs[tt.id]; ok && it.Source.URL != url {
+				t.Fatalf("source %q, want %q", it.Source.URL, url)
 			}
 		})
 	}
