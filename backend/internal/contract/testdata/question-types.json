@@ -6,6 +6,7 @@
   "capital_name",
   "flag_region",
   "name_currency",
+  "name_neighbour",
   "capital_region",
   "flag_capital",
   "capital_flag",
@@ -14,8 +15,11 @@
   "calling_code_name",
   "region_not_name",
   "flag_currency",
+  "name_not_neighbour",
   "capital_currency",
+  "capital_neighbour",
   "flag_language",
   "capital_language",
-  "regional_language_name"
+  "regional_language_name",
+  "capital_not_neighbour"
 ]

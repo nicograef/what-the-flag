@@ -37,6 +37,44 @@
         "de": "Deutschland",
         "en": "Germany"
       },
+      "neighbours": [
+        {
+          "de": "Österreich",
+          "en": "Austria"
+        },
+        {
+          "de": "Belgien",
+          "en": "Belgium"
+        },
+        {
+          "de": "Schweiz",
+          "en": "Switzerland"
+        },
+        {
+          "de": "Tschechien",
+          "en": "Czechia"
+        },
+        {
+          "de": "Dänemark",
+          "en": "Denmark"
+        },
+        {
+          "de": "Frankreich",
+          "en": "France"
+        },
+        {
+          "de": "Luxemburg",
+          "en": "Luxembourg"
+        },
+        {
+          "de": "Niederlande",
+          "en": "Netherlands"
+        },
+        {
+          "de": "Polen",
+          "en": "Poland"
+        }
+      ],
       "region": {
         "de": "Europa",
         "en": "Europe"

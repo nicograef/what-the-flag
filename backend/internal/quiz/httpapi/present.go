@@ -71,7 +71,8 @@ type result struct {
 // fact is what the learning card shows about a missed question's target. Languages are the official ones and
 // currencies their units. CallingCode is null for a country excluded from calling-code questions. ChosenCountry
 // is the country of the picked option, null where quiz.ChosenCountry finds none. SpokenIn, only for a
-// regional-language prompt, lists the countries where its language is official or regional.
+// regional-language prompt, lists the countries where its language is official or regional. Neighbours lists the
+// target's land neighbours in borders order, blocked borders left out.
 type fact struct {
 	Name          country.Names   `json:"name"`
 	Flag          string          `json:"flag"`
@@ -80,6 +81,7 @@ type fact struct {
 	Languages     []country.Names `json:"languages"`
 	Currencies    []country.Names `json:"currencies"`
 	CallingCode   *string         `json:"callingCode"`
+	Neighbours    []country.Names `json:"neighbours"`
 	ChosenCountry *country.Names  `json:"chosenCountry"`
 	SpokenIn      []country.Names `json:"spokenIn,omitempty"`
 }
@@ -212,6 +214,14 @@ func (p *presenter) fact(last *quiz.Missed) (*fact, error) {
 	if target.CallingCode != "" {
 		f.CallingCode = &target.CallingCode
 	}
+	f.Neighbours = make([]country.Names, len(target.Borders))
+	for i, code := range target.Borders {
+		n, ok := p.countries[code]
+		if !ok {
+			return nil, fmt.Errorf("unknown neighbour %q", code)
+		}
+		f.Neighbours[i] = n.Name
+	}
 	if c := quiz.ChosenCountry(p.pool, q, last.Chosen); c != nil {
 		f.ChosenCountry = &c.Name
 	}
@@ -277,7 +287,7 @@ func countryItem(c *country.Country, a quiz.Attr) (item, error) {
 	switch a {
 	case quiz.AttrFlag:
 		return item{Kind: "flag", FlagKey: c.FlagKey}, nil
-	case quiz.AttrName:
+	case quiz.AttrName, quiz.AttrNeighbour:
 		return textItem(c.Name), nil
 	case quiz.AttrCapital:
 		return textItem(c.Capital), nil
