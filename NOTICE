@@ -30,7 +30,8 @@ Unicode CLDR
 Wikidata
   URL:       https://www.wikidata.org
   Pin:       query data/sources/wikidata/capitals.rq, fetched 2026-11-26;
-             query data/sources/wikidata/articles.rq, fetched 2026-11-28
+             query data/sources/wikidata/articles.rq, fetched 2026-11-28;
+             query data/sources/wikidata/geography.rq, fetched 2026-11-28
   Licence:   CC0-1.0
   Copyright: none; CC0 waives it
   Full text: https://creativecommons.org/publicdomain/zero/1.0/legalcode
