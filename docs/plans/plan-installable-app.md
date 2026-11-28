@@ -206,13 +206,13 @@ Demo: `make e2e`'s stack in Chrome; load home, stop the edge container, relaunch
 
 ### Acceptance criteria
 
-- [ ] `cd frontend && pnpm exec vitest run src/sw/rule.test.ts --reporter=verbose | grep -c '✓.*request rule' | grep -qx 11`
-- [ ] `cd frontend && pnpm build >/dev/null && node -e "new Function(require('fs').readFileSync('dist/sw.js','utf8'))" && grep -q '"/assets/index-' dist/sw.js && ! grep -qE '__PRECACHE__|__BUILD_ID__|/flags/' dist/sw.js`
-- [ ] `cd frontend && pnpm exec vitest run src/features/play/home-page.test.tsx -t 'shows the error banner while /api/me fails' --reporter=verbose | grep -q '✓.*shows the error banner while /api/me fails'`
-- [ ] `grep -q 'import.meta.env.PROD' frontend/src/main.tsx && grep -q 'registerServiceWorker(' frontend/src/main.tsx && grep -q '"/sw.js"' frontend/src/app/service-worker.ts`
-- [ ] `grep -qE '^- D[0-9]+: The service worker answers navigations network first' docs/decisions.md && awk '/^## Terms of follow-up/{exit} /^\| Offline shell \|/{n++} END{exit n!=1}' docs/UBIQUITOUS_LANGUAGE.md && grep -qE '^[0-9]+\. Error banner' docs/redesign/screens.md && ! grep -q 'prd-installable-app' docs/redesign/screens.md && ! grep -q 'and when ./api/me. fails' docs/redesign/screens.md`
-- [ ] `grep -q '^| .Banner. |.*/api/me' docs/redesign/design-system.md && ! grep -qi 'installable app' docs/redesign/copy.md && ! grep -q 'A failing ./api/me. also shows it' docs/prds/prd-redesign.md && ! grep -q 'and for a failing' docs/prds/prd-redesign.md && ! grep -q 'prd-installable-app' docs/prds/prd-redesign.md`
-- [ ] `make fe-check && log=$(mktemp) && make e2e >"$log" 2>&1 && grep -qx 'ok sw' "$log"`
+- [x] `cd frontend && pnpm exec vitest run src/sw/rule.test.ts --reporter=verbose | grep -c '✓.*request rule' | grep -qx 11`
+- [x] `cd frontend && pnpm build >/dev/null && node -e "new Function(require('fs').readFileSync('dist/sw.js','utf8'))" && grep -q '"/assets/index-' dist/sw.js && ! grep -qE '__PRECACHE__|__BUILD_ID__|/flags/' dist/sw.js`
+- [x] `cd frontend && pnpm exec vitest run src/features/play/home-page.test.tsx -t 'shows the error banner while /api/me fails' --reporter=verbose | grep -q '✓.*shows the error banner while /api/me fails'`
+- [x] `grep -q 'import.meta.env.PROD' frontend/src/main.tsx && grep -q 'registerServiceWorker(' frontend/src/main.tsx && grep -q '"/sw.js"' frontend/src/app/service-worker.ts`
+- [x] `grep -qE '^- D[0-9]+: The service worker answers navigations network first' docs/decisions.md && awk '/^## Terms of follow-up/{exit} /^\| Offline shell \|/{n++} END{exit n!=1}' docs/UBIQUITOUS_LANGUAGE.md && grep -qE '^[0-9]+\. Error banner' docs/redesign/screens.md && ! grep -q 'prd-installable-app' docs/redesign/screens.md && ! grep -q 'and when ./api/me. fails' docs/redesign/screens.md`
+- [x] `grep -q '^| .Banner. |.*/api/me' docs/redesign/design-system.md && ! grep -qi 'installable app' docs/redesign/copy.md && ! grep -q 'A failing ./api/me. also shows it' docs/prds/prd-redesign.md && ! grep -q 'and for a failing' docs/prds/prd-redesign.md && ! grep -q 'prd-installable-app' docs/prds/prd-redesign.md`
+- [x] `make fe-check && log=$(mktemp) && make e2e >"$log" 2>&1 && grep -qx 'ok sw' "$log"`
 
 ## Phase 3: An open app follows a deploy
 
