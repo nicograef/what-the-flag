@@ -245,8 +245,8 @@ The curator reads `make data-review`, then accepts a whole kind with `make conte
 ### Context
 
 - `scripts/fetch-data-sources.sh` — `ALL_SOURCES`, the `cldr` block, the Replace section.
-- `backend/cmd/importdata/sources.go — readSources()`, `content.go — contentStage()`; new `wiktionary.go`, `wiktionary_test.go`.
-- `backend/internal/content/files.go — Load()`, `item.go — ParseID()`, `resolve.go — Resolve()`; new `phrases.go`, `phrases_test.go`.
+- `backend/cmd/importdata/sources.go — readSources()`, `content.go — contentStage()`, `main.go — judge()`, `main_test.go`; new `wiktionary.go`, `wiktionary_test.go`.
+- `backend/internal/content/files.go — Load()`, `item.go — ParseID()`, `resolve.go — Resolve()`, `stamp.go — Stamp(), checkEdit(), MarshalCurated()`; new `phrases.go`, `phrases_test.go`.
 - `backend/internal/country/schema.go — Country`; `countries.json`; `backend/go.mod`.
 - `frontend/src/app/messages.ts — credits`; `data/SOURCES.md`, `NOTICE`, `docs/prds/prd-quiz-knowledge.md` (CLDR and Wiktionary cells), `docs/prds/prd-generated-content.md` (the lexeme bullets, Further Notes order of work), `docs/prds/prd-did-you-know.md` (Boundaries, Testing Decisions).
 
@@ -285,14 +285,20 @@ The curator reads `make data-review`, then accepts a whole kind with `make conte
   - `TestCheckPhraseSet`, one row per did-you-know check.
   - `TestPhraseSetsFor`: a limited set replaces the unlimited one only for its country.
   - `TestResolve` gains `id of another kind`.
-- **Judging phrase sets**: `make content-judge` routes each id to the curated file of its kind (`phrases.*` → `data/phrase-sets.json`) and keeps that file's other keys, such as `wiktionaryCodes`. `TestStamp` gains `phrase set judged into its own file`.
+- **Judging phrase sets**:
+  - `importdata/main.go — judge()` takes the kind from the `-ids` pattern's first segment, which must be `fact` or `phrases` literally; any other pattern, such as `*`, fails.
+    It passes `Stamp()` only that kind's judgements and writes only that kind's curated file: `data/facts.json` or `data/phrase-sets.json`.
+  - `MarshalCurated()` takes the curated file's other keys and writes them back unchanged, so a phrase-set stamp keeps `wiktionaryCodes`.
+  - `checkEdit()` runs on `words` for a phrase set: `CheckPhraseSet()` on the edited set, with the country check only for a `phrases.<lang>.<CC>` id. The card-value guard and the number check stay fact-only.
+  - `TestJudgeRoutes` (new) in `main_test.go`, over `run()` on a temp root as `TestJudgeFailureWritesOnlyDerived` does, rows: `phrase set judged into its own file` (`data/phrase-sets.json` keeps `wiktionaryCodes`, `data/facts.json` is unchanged) and `pattern without a kind fails` (`IDS='*'` writes nothing).
 
 ### Acceptance criteria
 
 - [ ] `cd backend && go test ./cmd/importdata -count=1 -run '^TestExtractPhrases$' -v | grep -cE -- '--- PASS: TestExtractPhrases/wiktionary_code_(maps_to_itself|without_a_table) ' | grep -qx 2`
 - [ ] `cd backend && go test ./internal/content -count=1 -run '^TestCheckPhraseSet$' -v | grep -q -- '--- PASS: TestCheckPhraseSet '`
 - [ ] `cd backend && go test ./internal/content -count=1 -run '^TestPhraseSetsFor$' -v | grep -q -- '--- PASS: TestPhraseSetsFor '`
-- [ ] `cd backend && go test ./internal/content -count=1 -run '^(TestResolve|TestStamp)$' -v | grep -cE -- '--- PASS: (TestResolve/id_of_another_kind|TestStamp/phrase_set_judged_into_its_own_file) ' | grep -qx 2`
+- [ ] `cd backend && go test ./internal/content -count=1 -run '^TestResolve$' -v | grep -q -- '--- PASS: TestResolve/id_of_another_kind '`
+- [ ] `cd backend && go test ./cmd/importdata -count=1 -run '^TestJudgeRoutes$' -v | grep -cE -- '--- PASS: TestJudgeRoutes/(phrase_set_judged_into_its_own_file|pattern_without_a_kind_fails) ' | grep -qx 2`
 - [ ] `test -s data/sources/wiktionary/manifest.csv && test -s data/sources/wiktionary/LICENSE && jq -e '.supplemental.likelySubtags' data/sources/cldr/supplemental/likelySubtags.json >/dev/null && jq -e '.scriptMetadata' data/sources/cldr/scriptMetadata.json >/dev/null`
 - [ ] `make data-check && jq -e 'any(.items[]; .id == "phrases.hu")' data/generated/phrase-sets.derived.json && jq -e '.countries | all(.[]; (.phraseSets | type) == "array")' backend/internal/country/dataset/countries.json`
 - [ ] `grep -q 'Wikimedia Pageviews, Wiktionary; Flaggen' frontend/src/app/messages.ts && grep -q 'Wiktionary' NOTICE && grep -q '^| .phrase-sets.json. |' data/SOURCES.md && ! grep -qiE 'lexeme coverage query|coverage query over lexemes' docs/prds/prd-generated-content.md`
