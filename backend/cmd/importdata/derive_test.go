@@ -65,6 +65,7 @@ func TestDeriveFacts(t *testing.T) {
 		point("DE", content.PropHighestPoint, "Q3375", "Zugspitze", "Zugspitze", "2962.06"),
 		point("DE", content.PropLowestPoint, "Q514001", "Neuendorf-Sachsenbande", "Neuendorf-Sachsenbande", "5.0"),
 		point("KZ", content.PropLowestPoint, "Q5484", "Kaspisches Meer", "Caspian Sea", "-28.0"),
+		point("RU", content.PropLowestPoint, "Q2", "Tiefsee", "Deep", "-5269.0"),
 		point("AU", content.PropDrivingSide, content.LeftHandTraffic, "links", "left", ""),
 		point("AR", content.PropDrivingSide, content.LeftHandTraffic, "links", "left", ""),
 		point("AR", content.PropDrivingSide, "Q14565199", "rechts", "right", ""),
@@ -124,6 +125,7 @@ func TestDeriveFacts(t *testing.T) {
 		{"lowest point below sea level", "fact.KZ.lowest-point", &country.Names{
 			De: "Kasachstan – tiefster Punkt: Kaspisches Meer, 28 m unter dem Meeresspiegel.", En: "Kazakhstan – lowest point: Caspian Sea, 28 m below sea level."}},
 		{"lowest point above sea level", "fact.DE.lowest-point", nil},
+		{"undersea lowest point", "fact.RU.lowest-point", nil},
 		{"left-hand traffic", "fact.AU.driving-side", &country.Names{
 			De: "Australien – Straßenverkehr: Hier fährt man links.", En: "Australia – traffic: drives on the left."}},
 		{"two truthy values", "fact.AR.driving-side", nil},

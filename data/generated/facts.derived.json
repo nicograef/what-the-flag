@@ -3012,23 +3012,6 @@
       "hash": "1e16e1dd44d8"
     },
     {
-      "id": "fact.GR.lowest-point",
-      "text": {
-        "de": "Griechenland – tiefster Punkt: Calypsotief, 5.269 m unter dem Meeresspiegel.",
-        "en": "Greece – lowest point: Calypso Deep, 5,269 m below sea level."
-      },
-      "source": {
-        "name": "Wikidata",
-        "url": "https://www.wikidata.org/wiki/Q1027846"
-      },
-      "basis": {
-        "belowSeaLevel": "5269",
-        "elevation": "-5269.0",
-        "point": "Q1027846"
-      },
-      "hash": "b16a7a95484a"
-    },
-    {
       "id": "fact.GT.area-vs-germany",
       "text": {
         "de": "Guatemala – Fläche: Deutschland ist etwa 3,3-mal so groß.",

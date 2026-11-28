@@ -18,6 +18,8 @@ const (
 	areaEdgeGap = 1.05
 	// maxDerivedLen is the most characters a derived text holds per language.
 	maxDerivedLen = 140
+	// landFloor is the lowest elevation in metres a lowest point on land can have; the Dead Sea shore lies near −440 m.
+	landFloor = -500.0
 )
 
 // areaBands are the area-rank bands, smallest first; band 1 is the largest or smallest country itself.
@@ -48,7 +50,7 @@ func deriveFacts(src sources, ds country.Dataset) ([]content.Item, []string) {
 		return nil, p
 	}
 
-	items, _, _ := deriveGeography(src.content.Geography, ds.Countries)
+	items, _, _, _ := deriveGeography(src.content.Geography, ds.Countries)
 	add := func(c country.Country, kind, de, en string, basis map[string]string) {
 		items = append(items, newFact(c, kind, de, en, mledozeSource, basis))
 	}
@@ -151,8 +153,9 @@ func wikidataSource(qid string) country.Source {
 
 // deriveGeography renders the highest-point, lowest-point and driving-side facts of the pool countries.
 // It skips a property with several values or a point with several elevations, and returns them as several;
+// it skips a lowest point below landFloor, which lies under the sea, and returns it as undersea;
 // it skips a point without a de or en label, and returns it as unlabelled.
-func deriveGeography(rows []content.GeographyRow, countries []country.Country) (items []content.Item, several, unlabelled []string) {
+func deriveGeography(rows []content.GeographyRow, countries []country.Country) (items []content.Item, several, undersea, unlabelled []string) {
 	byKey := map[[2]string][]content.GeographyRow{}
 	for _, r := range rows {
 		k := [2]string{r.Code, r.Property}
@@ -192,6 +195,10 @@ func deriveGeography(rows []content.GeographyRow, countries []country.Country) (
 			if prop == content.PropLowestPoint && metres >= 0 {
 				continue
 			}
+			if prop == content.PropLowestPoint && elevation < landFloor {
+				undersea = append(undersea, c.Code+" "+prop+" "+r.Item+" ("+r.Elevation+" m)")
+				continue
+			}
 			if r.Label.De == "" || r.Label.En == "" {
 				unlabelled = append(unlabelled, c.Code+" "+prop+" "+r.Item)
 				continue
@@ -209,16 +216,20 @@ func deriveGeography(rows []content.GeographyRow, countries []country.Country) (
 				"lowest point: "+r.Label.En+", "+content.FormatNumber("en", -metres, 0)+" m below sea level.", wikidataSource(r.Item), basis))
 		}
 	}
-	return items, several, unlabelled
+	return items, several, undersea, unlabelled
 }
 
 // geographyGaps returns the warn lines of the geography values deriveGeography skips.
 func geographyGaps(src sources, ds country.Dataset) []string {
-	_, several, unlabelled := deriveGeography(src.content.Geography, ds.Countries)
+	_, several, undersea, unlabelled := deriveGeography(src.content.Geography, ds.Countries)
 	var lines []string
 	if len(several) > 0 {
 		lines = append(lines, fmt.Sprintf("%d Wikidata geography values have several rows and give no fact: %s",
 			len(several), strings.Join(several, ", ")))
+	}
+	if len(undersea) > 0 {
+		lines = append(lines, fmt.Sprintf("%d Wikidata lowest points lie below the %v m floor of dry land and give no fact: %s",
+			len(undersea), landFloor, strings.Join(undersea, ", ")))
 	}
 	if len(unlabelled) > 0 {
 		lines = append(lines, fmt.Sprintf("%d Wikidata points lack a de or en label and give no fact: %s",
