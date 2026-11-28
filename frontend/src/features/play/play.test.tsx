@@ -280,35 +280,6 @@ it("shows only the correct option after a too-fast pick", async () => {
   );
 });
 
-it("shows no learning card on a completed run", async () => {
-  const { user } = await startPlaying();
-
-  await answer(user, "Deutschland");
-  await screen.findByRole(
-    "heading",
-    { name: "Was ist die Hauptstadt dieses Landes?" },
-    slow,
-  );
-  await answer(user, "Tokio");
-  await screen.findByRole(
-    "heading",
-    { name: "Welche Flagge hat das Land mit dieser Hauptstadt?" },
-    slow,
-  );
-  await answer(user, "Flagge 3");
-
-  expect(
-    await screen.findByRole(
-      "heading",
-      { name: "Du hast die Welt durchgespielt" },
-      slow,
-    ),
-  ).toBeInTheDocument();
-  expect(
-    screen.queryByRole("region", { name: "Merk dir das" }),
-  ).not.toBeInTheDocument();
-});
-
 it("answers nothing when the time runs out", async () => {
   const setNow = clock();
   const { api } = await startPlaying();

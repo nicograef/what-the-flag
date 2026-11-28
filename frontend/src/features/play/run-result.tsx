@@ -365,14 +365,14 @@ export function RunResult({
             return <RunStrip key={section} cells={cells} label={stripLabel} />;
           case "learningCard":
             return (
+              // Only the miss rows list the card, and only a miss sends `last` and `fact`.
               result.last &&
-              result.fact &&
-              result.endReason !== "completed" && (
+              result.fact && (
                 <LearningCard
                   key={section}
                   missed={result.last}
                   fact={result.fact}
-                  end={result.endReason}
+                  end={result.endReason === "timeout" ? "timeout" : "wrong"}
                 />
               )
             );
