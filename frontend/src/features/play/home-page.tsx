@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { InstallRow } from "@/features/install/install-row";
 import { meQuery, type Me } from "@/features/play/api";
 import { messages } from "@/features/play/messages";
@@ -61,6 +61,7 @@ function FirstVisit(): ReactNode {
 
 function Returning({ me }: { me: Me }): ReactNode {
   const t = useMessages(messages);
+  const playRef = useRef<HTMLButtonElement>(null);
 
   return (
     <section className="flex flex-1 flex-col gap-3.5">
@@ -83,8 +84,8 @@ function Returning({ me }: { me: Me }): ReactNode {
           </p>
         )}
       </div>
-      <NameForm lastName={me.lastName} action="play" />
-      <InstallRow />
+      <NameForm lastName={me.lastName} action="play" playRef={playRef} />
+      <InstallRow onGone={() => playRef.current?.focus()} />
     </section>
   );
 }

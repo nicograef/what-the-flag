@@ -7,6 +7,7 @@ import {
   useState,
   type FormEvent,
   type ReactNode,
+  type Ref,
 } from "react";
 import { cn } from "cn";
 import { useNavigate } from "react-router";
@@ -42,12 +43,15 @@ export function NameForm({
   lastName,
   action,
   fromShare = false,
+  playRef,
 }: {
   /** The player's last name from `/api/me`; null asks for one. */
   lastName: string | null;
   action: StartAction;
   /** Marks the run as started from a share page. */
   fromShare?: boolean;
+  /** The plain Play button of `action` "play". */
+  playRef?: Ref<HTMLButtonElement>;
 }): ReactNode {
   const t = useMessages(messages);
   const { locale } = useLocale();
@@ -136,6 +140,7 @@ export function NameForm({
       )}
       {action === "play" ? (
         <Button
+          ref={playRef}
           type="submit"
           guarded={start.isPending}
           className="mt-2 min-h-[72px] w-full text-[26px]"

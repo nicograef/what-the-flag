@@ -247,6 +247,7 @@ it("offers the install row to a returning player and prompts on press", async ()
   expect(
     screen.queryByRole("button", { name: "Als App installieren" }),
   ).not.toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Spielen" })).toHaveFocus();
 });
 
 it("opens the install steps on iOS", async () => {
@@ -280,6 +281,7 @@ it("hides the install row for good", async () => {
   expect(
     screen.queryByRole("button", { name: "Als App installieren" }),
   ).not.toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Spielen" })).toHaveFocus();
 
   cleanup();
   resetInstallStore();
