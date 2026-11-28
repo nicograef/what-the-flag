@@ -76,6 +76,7 @@ One neutral rank per level. The label reads "Level {n} · {rank}".
 | creatorIn | {name} in {n} | {name} in {n} |
 | creatorTied | {name} eingeholt | Level with {name} |
 | creatorBeaten | {name} geschlagen | {name} beaten |
+| notPill (NOT questions, hidden from screen readers) | NICHT | NOT |
 | answerHow (sr, `aria-describedby`) | Auf dem Touchscreen halten, sonst klicken oder Enter drücken. | Hold on a touch screen; otherwise click or press Enter. |
 | holdHint (touch, first three questions of the first run) | Antwort halten, bis der Balken voll ist | Hold your answer until the bar fills |
 | holding | Festhalten … | Keep holding … |
@@ -130,6 +131,7 @@ Parameters:
 | `{pick}` | the picked option's label |
 | `{prompt}` | the prompt's label |
 | `{spokenIn}` | `fact.spokenIn`, joined with `Intl.ListFormat` |
+| `{region}` | `fact.region` |
 
 Article rule: a country name never follows an article or a preposition.
 It stands before a dash or after a colon, as in "Schweiz – Hauptstadt: Bern". German needs an article for names such as "die Schweiz", and the catalogue has none.
@@ -154,6 +156,7 @@ It stands before a dash or after a colon, as in "Schweiz – Hauptstadt: Bern". 
 | `regional_language_name` | — | {prompt} – gesprochen in: {spokenIn}. / {prompt} – spoken in: {spokenIn}. |
 | `name_calling_code` | {chosen} – Landesvorwahl: {pick}. / {chosen} – calling code: {pick}. | {target} – Landesvorwahl: {correct}. / {target} – calling code: {correct}. |
 | `calling_code_name` | — | {target} – Landesvorwahl: {prompt}. / {target} – calling code: {prompt}. |
+| `region_not_name` | {chosen} – Kontinent: {prompt}. / {chosen} – continent: {prompt}. | {target} – Kontinent: {region}. / {target} – continent: {region}. |
 
 - "—" marks a country answer: the pick is a country, and the payload holds none of its facts.
 - In a NOT miss the pick holds the relation the question denies. Its pick sentence says so, such as "{pick} – grenzt an: {target}."

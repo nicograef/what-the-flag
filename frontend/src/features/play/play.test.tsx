@@ -294,6 +294,32 @@ it("shows the calling code on the learning card", async () => {
   );
 });
 
+it("shows the NICHT pill on a NOT question", async () => {
+  const api = new FakeApi();
+  const ids = fakeRun(api, [
+    {
+      ...sampleQuestions[0],
+      type: "region_not_name",
+      prompt: { kind: "text", text: { de: "Afrika", en: "Africa" } },
+    },
+    sampleQuestions[1],
+  ]);
+  const { user } = renderRoute(`/play/${ids.runId}`, { api });
+  await screen.findByRole("heading", {
+    name: "Welches Land liegt NICHT auf diesem Kontinent?",
+  });
+
+  expect(screen.getByText("NICHT")).toBeInTheDocument();
+
+  await answer(user, "Deutschland");
+  await screen.findByRole(
+    "heading",
+    { name: "Was ist die Hauptstadt dieses Landes?" },
+    slow,
+  );
+  expect(screen.queryByText("NICHT")).not.toBeInTheDocument();
+});
+
 it("shows only the correct option after a too-fast pick", async () => {
   const { user } = await startPlaying({ tooFast: true });
 

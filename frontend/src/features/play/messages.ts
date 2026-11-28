@@ -12,6 +12,7 @@ export interface SentenceVars {
   pick: string;
   prompt: string;
   spokenIn: string;
+  region: string;
 }
 
 export const messages = defineMessages<{
@@ -37,6 +38,8 @@ export const messages = defineMessages<{
   loading: string;
   retry: string;
   questions: Record<QuestionType, string>;
+  /** The pill a NOT question shows on its prompt. */
+  notPill: string;
   flag: string;
   flagOption: (n: number) => string;
   timeLeft: string;
@@ -189,7 +192,9 @@ export const messages = defineMessages<{
       name_calling_code: "Welche Landesvorwahl hat dieses Land?",
       calling_code_name:
         "Aus welchem Land kommt ein Anruf mit dieser Landesvorwahl?",
+      region_not_name: "Welches Land liegt NICHT auf diesem Kontinent?",
     },
+    notPill: "NICHT",
     flag: "Flagge",
     flagOption: (n) => `Flagge ${n}`,
     timeLeft: "Verbleibende Zeit",
@@ -326,6 +331,10 @@ export const messages = defineMessages<{
         pick: null,
         target: (v) => `${v.target} – Landesvorwahl: ${v.prompt}.`,
       },
+      region_not_name: {
+        pick: (v) => `${v.chosen} – Kontinent: ${v.prompt}.`,
+        target: (v) => `${v.target} – Kontinent: ${v.region}.`,
+      },
     },
     headCompleted: "Du hast die Welt durchgespielt",
     headFirst: "Dein erster Rekord!",
@@ -421,7 +430,9 @@ export const messages = defineMessages<{
       name_calling_code: "Which country calling code does this country have?",
       calling_code_name:
         "Which country does a call with this country calling code come from?",
+      region_not_name: "Which country is NOT on this continent?",
     },
+    notPill: "NOT",
     flag: "Flag",
     flagOption: (n) => `Flag ${n}`,
     timeLeft: "Time left",
@@ -557,6 +568,10 @@ export const messages = defineMessages<{
       calling_code_name: {
         pick: null,
         target: (v) => `${v.target} – calling code: ${v.prompt}.`,
+      },
+      region_not_name: {
+        pick: (v) => `${v.chosen} – continent: ${v.prompt}.`,
+        target: (v) => `${v.target} – continent: ${v.region}.`,
       },
     },
     headCompleted: "You've played the whole world",

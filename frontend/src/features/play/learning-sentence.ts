@@ -27,6 +27,7 @@ export function learningSentence(
     correct: label(missed.correctOption),
     pick: label(missed.chosenOption),
     prompt: missed.prompt.kind === "text" ? missed.prompt.text[locale] : "",
+    region: fact.region[locale],
     spokenIn: new Intl.ListFormat(locale, { type: "conjunction" }).format(
       (fact.spokenIn ?? []).map((country) => country[locale]),
     ),

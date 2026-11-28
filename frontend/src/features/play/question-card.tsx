@@ -4,6 +4,7 @@ import { AnswerOption, type Mark } from "@/features/play/answer-option";
 import type { Question } from "@/features/play/api";
 import { ItemView } from "@/features/play/item-view";
 import { messages } from "@/features/play/messages";
+import { NotPill } from "@/features/play/not-pill";
 import { useLocale } from "@/lib/i18n/locale";
 import { useMessages } from "@/lib/i18n/messages";
 
@@ -122,7 +123,19 @@ export function QuestionCard({
           >
             {t.questions[question.type]}
           </h2>
-          <Prompt question={question} />
+          <div className="flex flex-col items-center">
+            {question.type.includes("_not_") && (
+              <span
+                className={cn(
+                  "relative z-10",
+                  question.prompt.kind === "flag" ? "-mb-3" : "mb-1",
+                )}
+              >
+                <NotPill />
+              </span>
+            )}
+            <Prompt question={question} />
+          </div>
         </div>
       </div>
       <p id={howId} className="sr-only">

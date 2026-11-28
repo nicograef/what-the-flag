@@ -21,6 +21,7 @@ export const questionTypes = [
   "capital_currency",
   "capital_language",
   "regional_language_name",
+  "region_not_name",
 ] as const;
 
 export type QuestionType = (typeof questionTypes)[number];
