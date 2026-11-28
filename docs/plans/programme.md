@@ -76,7 +76,7 @@ The lead asks for each one when its wave comes up.
 | memory-hooks 1 | mh1 | landed | 08f941f |
 | generated-content 1 | gc1 | landed | 9ef07ab |
 | story-share-image 1 | story1 | running | |
-| generated-content 2 | gc2 | running | |
+| generated-content 2 | gc2 | landed | 00ecf8a |
 | installable-app 1 | inst1 | waiting | wave 4 lands |
 | generated-content 3 | gc3 | waiting | wave 4 lands |
 | generated-content 4 | gc4 | waiting | wave 5 lands |

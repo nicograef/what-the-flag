@@ -199,10 +199,10 @@ The curator reads `make data-review`, then accepts a whole kind with `make conte
 
 ### Acceptance criteria
 
-- [ ] `cd backend && go test ./internal/content -count=1 -run '^TestStamp$' -v | grep -cE -- '--- PASS: TestStamp/(glob_stamps_generated|glob_skips_edited|exact_id_restamps_passing_edit|refuses_invalid|restamps_stale_accepted) ' | grep -qx 5`
-- [ ] `make data-review | sed -n '/^## Content$/,$p' | grep -q 'fact\.LI\.doubly-landlocked'`
-- [ ] `make help | grep -q 'content-judge' && grep -q '^data-review:.*content item' Makefile && grep -q '^| .make content-judge. |' AGENTS.md && grep -Eq '^\| Importer \|.*make content-judge' docs/prds/prd-generated-content.md`
-- [ ] `make check && make POSTGRES_DB="$POSTGRES_DB" be-integration TEST_ARGS=-count=1`
+- [x] `cd backend && go test ./internal/content -count=1 -run '^TestStamp$' -v | grep -cE -- '--- PASS: TestStamp/(glob_stamps_generated|glob_skips_edited|exact_id_restamps_passing_edit|refuses_invalid|restamps_stale_accepted) ' | grep -qx 5`
+- [x] `make data-review | sed -n '/^## Content$/,$p' | grep -q 'fact\.LI\.doubly-landlocked'`
+- [x] `make help | grep -q 'content-judge' && grep -q '^data-review:.*content item' Makefile && grep -q '^| .make content-judge. |' AGENTS.md && grep -Eq '^\| Importer \|.*make content-judge' docs/prds/prd-generated-content.md`
+- [x] `make check && make POSTGRES_DB="$POSTGRES_DB" be-integration TEST_ARGS=-count=1`
 
 ## Phase 3: Geography facts from Wikidata
 
