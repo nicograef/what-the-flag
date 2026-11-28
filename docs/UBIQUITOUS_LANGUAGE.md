@@ -54,6 +54,7 @@
 | Share id | A run's public id, which a share link carries instead of the private run id. | public run id, quiz id |
 | Share link | The public link `/s/<shareId>` that a share sends. | challenge link, invite |
 | Share page | The page a share link opens: the sharer's name and score, then a start of a fresh run. | challenge page, lobby |
+| Story image | A 1080×1920 PNG of a finished run that the browser draws for stories: the player's name, the score, the dare and the share link, never a question. | story card, share image, screenshot |
 | Player name | The free text a visitor enters to start a run; the leaderboards show it. | username, account, nickname |
 | Player | A visitor recognised by a player key, without signup; runs belong to a player, and a later account would attach to one. | user, account, profile |
 | Player key | The random key in the HttpOnly cookie `wtf_player` that identifies a player; the server stores only its hash. | session, token, user id |
@@ -76,7 +77,6 @@ These terms belong to features not yet built. Each row moves into the table abov
 
 | Term | Definition | Avoid | PRD |
 | --- | --- | --- | --- |
-| Story image | A 1080×1920 PNG of a finished run that the browser draws for stories, showing who dares, the score, the target and the share link, but no question. | story card, share image, screenshot | [story share image](prds/prd-story-share-image.md) |
 | Did-you-know card | The card under the learning card on a missed run's result, holding one did-you-know fact or one phrase set. | fun fact card, trivia card | [did you know](prds/prd-did-you-know.md) |
 | Did-you-know fact | A shipped, sourced sentence about a country, derived, drafted or written, that names none of its learning-card values. | trivia; bare "fact", which is the learning card's `fact` | [did you know](prds/prd-did-you-know.md) |
 | Phrase set | Up to five basic words (hello, thank you, goodbye, yes, no) in an official language of a country, with their source. | phrasebook, vocabulary | [did you know](prds/prd-did-you-know.md) |
