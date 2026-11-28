@@ -41,7 +41,7 @@ This PRD picks, shows and words the card, and sets the rules a shipped item must
 | Concern | Owner |
 | --- | --- |
 | Production, ids, judgements, the shared gate, sources and licences | [prd-generated-content.md](prd-generated-content.md) |
-| Phrase-set checks and resolution per country | This PRD |
+| Phrase-set checks and resolution per country | This PRD specifies them; [prd-generated-content.md](prd-generated-content.md) implements them |
 | Selection, API, frontend and copy | This PRD |
 | The editorial rules of a did-you-know fact | This PRD |
 
@@ -179,8 +179,8 @@ The draft tool's prompt contract quotes these rules, and the curator applies the
 ## Testing Decisions
 
 - Importer:
-  - this PRD's checks join the table of `TestImporterRejects`, each on a written item;
-  - a table test beside it pins the resolution: a limited phrase set replaces the unlimited one only for its country;
+  - this PRD's checks are rows of `TestCheckPhraseSet` and `TestResolve` in the content package, each on a written item;
+  - `TestPhraseSetsFor` pins the resolution: a limited phrase set replaces the unlimited one only for its country;
   - `make data-check` diffs the generated artefact.
 - The shared gate: none, covered by the generated-content PRD's tests.
 - Quiz core, a table test of the selection like `chosen_test.go`:
