@@ -152,18 +152,18 @@ A curator judges every item by id and hash. The importer emits the shipped items
 
 ### Acceptance criteria
 
-- [ ] `cd backend && go test ./internal/content -count=1 -run '^TestResolve$' -v | grep -cE -- '--- PASS: TestResolve/(stale_hash|unknown_id|duplicate_id|written_id_a_generator_holds|written_key_Q42|over_140_characters|unknown_pool_code) ' | grep -qx 7`
-- [ ] `cd backend && go test ./internal/content -count=1 -run '^TestResolve$' -v | grep -cE -- '--- PASS: TestResolve/status_(generated|accepted|edited|rejected|written|stale|invalid) ' | grep -qx 7`
-- [ ] `cd backend && go test ./internal/content -count=1 -run '^TestCardValueGuard$' -v | grep -cE -- '--- PASS: TestCardValueGuard/own_name_holds_(capital|continent) ' | grep -qx 2`
-- [ ] `cd backend && go test ./internal/content -count=1 -run '^TestNumberCheck$' -v | grep -q -- '--- PASS: TestNumberCheck '`
-- [ ] `cd backend && go test ./cmd/importdata -count=1 -run '^TestDeriveFacts$' -v | grep -q -- '--- PASS: TestDeriveFacts '`
-- [ ] `cd backend && go test ./cmd/importdata -count=1 -run '^TestJudgeFailureWritesOnlyDerived$' -v | grep -cE -- '--- PASS: TestJudgeFailureWritesOnlyDerived/(judge_failure|check) ' | grep -qx 2`
-- [ ] `make data-check && jq -e '[.items[].id] | (index("fact.LI.doubly-landlocked") != null) and (index("fact.UZ.doubly-landlocked") != null) and (index("fact.ML.landlocked") != null)' data/generated/facts.derived.json`
-- [ ] `jq -e '.countries | length == 197 and all(.[]; (.facts | type) == "array")' backend/internal/country/dataset/countries.json && jq -e '(.judgements | type) == "array"' data/facts.json`
-- [ ] `grep -q '"\*\*/internal/content/\*.go"' backend/.golangci.yml && grep -q '^- .internal/content. is pure' AGENTS.md`
-- [ ] `grep -Eq '^- D[0-9]+: Content comes from two committed build-time layers' docs/decisions.md && grep -Eq '^\| Stale judgement \| [^|]+ \| [^|]+ \|$' docs/UBIQUITOUS_LANGUAGE.md && grep -q 'data/facts.json' NOTICE && grep -q '^| .facts.json. |' data/SOURCES.md && ! grep -q 'curates three files' data/SOURCES.md`
-- [ ] `grep -q 'own de and en names are blanked first' docs/prds/prd-generated-content.md && ! grep -q 'Gate rule joins the table of' docs/prds/prd-generated-content.md && grep -Eq '^\| .docs/decisions.md. \| D[0-9]+: content comes' docs/prds/prd-generated-content.md`
-- [ ] `make check && make POSTGRES_DB="$POSTGRES_DB" be-integration TEST_ARGS=-count=1`
+- [x] `cd backend && go test ./internal/content -count=1 -run '^TestResolve$' -v | grep -cE -- '--- PASS: TestResolve/(stale_hash|unknown_id|duplicate_id|written_id_a_generator_holds|written_key_Q42|over_140_characters|unknown_pool_code) ' | grep -qx 7`
+- [x] `cd backend && go test ./internal/content -count=1 -run '^TestResolve$' -v | grep -cE -- '--- PASS: TestResolve/status_(generated|accepted|edited|rejected|written|stale|invalid) ' | grep -qx 7`
+- [x] `cd backend && go test ./internal/content -count=1 -run '^TestCardValueGuard$' -v | grep -cE -- '--- PASS: TestCardValueGuard/own_name_holds_(capital|continent) ' | grep -qx 2`
+- [x] `cd backend && go test ./internal/content -count=1 -run '^TestNumberCheck$' -v | grep -q -- '--- PASS: TestNumberCheck '`
+- [x] `cd backend && go test ./cmd/importdata -count=1 -run '^TestDeriveFacts$' -v | grep -q -- '--- PASS: TestDeriveFacts '`
+- [x] `cd backend && go test ./cmd/importdata -count=1 -run '^TestJudgeFailureWritesOnlyDerived$' -v | grep -cE -- '--- PASS: TestJudgeFailureWritesOnlyDerived/(judge_failure|check) ' | grep -qx 2`
+- [x] `make data-check && jq -e '[.items[].id] | (index("fact.LI.doubly-landlocked") != null) and (index("fact.UZ.doubly-landlocked") != null) and (index("fact.ML.landlocked") != null)' data/generated/facts.derived.json`
+- [x] `jq -e '.countries | length == 197 and all(.[]; (.facts | type) == "array")' backend/internal/country/dataset/countries.json && jq -e '(.judgements | type) == "array"' data/facts.json`
+- [x] `grep -q '"\*\*/internal/content/\*.go"' backend/.golangci.yml && grep -q '^- .internal/content. is pure' AGENTS.md`
+- [x] `grep -Eq '^- D[0-9]+: Content comes from two committed build-time layers' docs/decisions.md && grep -Eq '^\| Stale judgement \| [^|]+ \| [^|]+ \|$' docs/UBIQUITOUS_LANGUAGE.md && grep -q 'data/facts.json' NOTICE && grep -q '^| .facts.json. |' data/SOURCES.md && ! grep -q 'curates three files' data/SOURCES.md`
+- [x] `grep -q 'own de and en names are blanked first' docs/prds/prd-generated-content.md && ! grep -q 'Gate rule joins the table of' docs/prds/prd-generated-content.md && grep -Eq '^\| .docs/decisions.md. \| D[0-9]+: content comes' docs/prds/prd-generated-content.md`
+- [x] `make check && make POSTGRES_DB="$POSTGRES_DB" be-integration TEST_ARGS=-count=1`
 
 ## Phase 2: Judge and review
 

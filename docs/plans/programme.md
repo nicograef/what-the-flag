@@ -74,9 +74,9 @@ The lead asks for each one when its wave comes up.
 | simple-sharing 1 | ss1 | landed | a6cd4bd; migration 000008 |
 | simple-sharing 2 | ss2 | landed | 9f994ce |
 | memory-hooks 1 | mh1 | landed | 08f941f |
-| generated-content 1 | gc1 | running | |
-| story-share-image 1 | story1 | waiting | gc1 lands |
-| generated-content 2 | gc2 | waiting | gc1 lands |
+| generated-content 1 | gc1 | landed | 9ef07ab |
+| story-share-image 1 | story1 | running | |
+| generated-content 2 | gc2 | running | |
 | installable-app 1 | inst1 | waiting | wave 4 lands |
 | generated-content 3 | gc3 | waiting | wave 4 lands |
 | generated-content 4 | gc4 | waiting | wave 5 lands |
