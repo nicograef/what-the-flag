@@ -68,10 +68,10 @@ be-integration: ## Backend: integration tests against the `make db` database (TE
 
 .PHONY: data data-check data-review
 
-data:          ## Regenerate the country dataset and flags from data/
+data:          ## Regenerate the country dataset, flags and derived facts from data/
 	cd $(BACKEND_DIR) && go run ./cmd/importdata
 
-data-check:    ## Fail when the generated dataset differs from the importer's output
+data-check:    ## Fail when a generated file differs from the importer's output or a judgement fails the gate
 	cd $(BACKEND_DIR) && go run ./cmd/importdata -check
 
 data-review:   ## Print one fixed-seed question per case of the question space as Markdown
