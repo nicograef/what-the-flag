@@ -24,6 +24,8 @@ type sharedPool struct {
 
 func (s sharedPool) Pool() []country.Country { return s.pool }
 
+func (s sharedPool) byCode(code string) *country.Country { return countryOf(s.pool, code) }
+
 func TestGenerate(t *testing.T) {
 	s := newSpace(realCatalogue(t))
 	const runs, shards = 200, 8
@@ -41,6 +43,36 @@ func TestGenerate(t *testing.T) {
 	t.Run("five-country catalogue", fiveCountries)
 }
 
+// TestFameCapHolds plays seeded runs to exhaustion: a calling-code question never asks about a country beyond fame 1,
+// even once the fallbacks drop the level's ceiling and window.
+func TestFameCapHolds(t *testing.T) {
+	cat := realCatalogue(t)
+	asked := 0
+	for seed := range uint64(20) {
+		rnd := newRand(seed)
+		var stored []Question
+		for {
+			q, err := Generate(cat, stored, rnd)
+			if errors.Is(err, errQuizExhausted) {
+				break
+			}
+			if err != nil {
+				t.Fatalf("seed %d position %d: %v", seed, len(stored), err)
+			}
+			if id := q.Type.ID(); id == "name_calling_code" || id == "calling_code_name" {
+				asked++
+				if f := cat.byCode(q.Target).Fame; f > 1 {
+					t.Fatalf("seed %d position %d: %s asks about %s of fame %d", seed, len(stored), id, q.Target, f)
+				}
+			}
+			stored = append(stored, q)
+		}
+	}
+	if asked == 0 {
+		t.Fatal("no calling-code question was asked")
+	}
+}
+
 func TestLevel(t *testing.T) {
 	// The play API accepts levels 1 to 10 only.
 	for _, tt := range []struct{ position, want int }{{0, 1}, {4, 1}, {5, 2}, {44, 9}, {45, 10}, {500, 10}} {
@@ -51,11 +83,11 @@ func TestLevel(t *testing.T) {
 }
 
 // levelTiers holds, per level from 1, the lowest and highest type tier of its window, extension included.
-var levelTiers = [...][2]int{{1, 1}, {1, 2}, {1, 3}, {2, 4}, {3, 5}, {4, 6}, {4, 7}, {6, 8}, {7, 9}, {7, 10}}
+var levelTiers = [...][2]int{{1, 1}, {1, 2}, {1, 3}, {2, 4}, {3, 5}, {4, 6}, {5, 7}, {6, 8}, {7, 9}, {7, 10}}
 
 // checkRun generates one run's questions from position 0 until the pool is exhausted and checks each
-// against the question rules, its level's type window and fame ceiling, the variety rules and the order of
-// the candidate groups.
+// against the question rules, its type's fame cap, its level's type window and fame ceiling, the variety rules
+// and the order of the candidate groups.
 func checkRun(t *testing.T, s space, seed uint64) {
 	t.Helper()
 	pool := s.cat.pool
@@ -92,6 +124,9 @@ func checkRun(t *testing.T, s space, seed uint64) {
 		target := s.byCode[q.Target]
 		if used[q.Target] {
 			fail("target repeats")
+		}
+		if target.Fame > q.Type.FameCap {
+			fail("fame %d beyond the fame cap %d", target.Fame, q.Type.FameCap)
 		}
 		if len(pool)-len(used) > 20 {
 			if tiers := levelTiers[level-1]; q.Type.Tier < tiers[0] || q.Type.Tier > tiers[1] {

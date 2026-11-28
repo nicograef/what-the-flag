@@ -14,8 +14,10 @@ const (
 	AttrRegion   Attr = "region"
 	AttrLanguage Attr = "language"
 	AttrCurrency Attr = "currency"
-	// AttrRegionalLanguage prompts with one of the target's regional languages, stored as Question.Prompt.
+	// AttrRegionalLanguage prompts with one of the target's regional languages.
 	AttrRegionalLanguage Attr = "regional_language"
+	// AttrCallingCode is a country's ITU country code, such as +49.
+	AttrCallingCode Attr = "calling_code"
 )
 
 // identifiesCountry reports whether an answer of this attribute is a country, not an attribute code.
@@ -24,9 +26,11 @@ func (a Attr) identifiesCountry() bool {
 }
 
 // QuestionType pairs a prompt attribute with an answer attribute; Tier 1 is the easiest.
+// FameCap, 1 to 3, is the least famous fame tier the type allows for its targets at any level.
 type QuestionType struct {
 	Prompt, Answer Attr
 	Tier           int
+	FameCap        int
 }
 
 // ID is the type's wire name, such as flag_capital.
@@ -34,29 +38,35 @@ func (t QuestionType) ID() string {
 	return string(t.Prompt) + "_" + string(t.Answer)
 }
 
+// PromptStored reports whether a question of the type stores the code its prompt shows:
+// true for every prompt attribute but name, flag and capital, which show the target itself.
+func (t QuestionType) PromptStored() bool { return !t.Prompt.identifiesCountry() }
+
 // Types holds every question type; the tiers run from 1 to 9.
 var Types = []QuestionType{
-	{AttrFlag, AttrName, 1},
-	{AttrName, AttrFlag, 1},
-	{AttrName, AttrRegion, 1},
-	{AttrName, AttrCapital, 2},
-	{AttrCapital, AttrName, 2},
-	{AttrFlag, AttrRegion, 2},
-	{AttrName, AttrCurrency, 3},
-	{AttrCapital, AttrRegion, 3},
-	{AttrFlag, AttrCapital, 4},
-	{AttrCapital, AttrFlag, 4},
-	{AttrName, AttrLanguage, 4},
-	{AttrFlag, AttrCurrency, 6},
-	{AttrCapital, AttrCurrency, 7},
-	{AttrFlag, AttrLanguage, 8},
-	{AttrCapital, AttrLanguage, 8},
-	{AttrRegionalLanguage, AttrName, 9},
+	{Prompt: AttrFlag, Answer: AttrName, Tier: 1, FameCap: 3},
+	{Prompt: AttrName, Answer: AttrFlag, Tier: 1, FameCap: 3},
+	{Prompt: AttrName, Answer: AttrRegion, Tier: 1, FameCap: 3},
+	{Prompt: AttrName, Answer: AttrCapital, Tier: 2, FameCap: 3},
+	{Prompt: AttrCapital, Answer: AttrName, Tier: 2, FameCap: 3},
+	{Prompt: AttrFlag, Answer: AttrRegion, Tier: 2, FameCap: 3},
+	{Prompt: AttrName, Answer: AttrCurrency, Tier: 3, FameCap: 3},
+	{Prompt: AttrCapital, Answer: AttrRegion, Tier: 3, FameCap: 3},
+	{Prompt: AttrFlag, Answer: AttrCapital, Tier: 4, FameCap: 3},
+	{Prompt: AttrCapital, Answer: AttrFlag, Tier: 4, FameCap: 3},
+	{Prompt: AttrName, Answer: AttrLanguage, Tier: 4, FameCap: 3},
+	{Prompt: AttrName, Answer: AttrCallingCode, Tier: 5, FameCap: 1},
+	{Prompt: AttrCallingCode, Answer: AttrName, Tier: 5, FameCap: 1},
+	{Prompt: AttrFlag, Answer: AttrCurrency, Tier: 6, FameCap: 3},
+	{Prompt: AttrCapital, Answer: AttrCurrency, Tier: 7, FameCap: 3},
+	{Prompt: AttrFlag, Answer: AttrLanguage, Tier: 8, FameCap: 3},
+	{Prompt: AttrCapital, Answer: AttrLanguage, Tier: 8, FameCap: 3},
+	{Prompt: AttrRegionalLanguage, Answer: AttrName, Tier: 9, FameCap: 3},
 }
 
 // Question asks about Target, an alpha-2 code. Options are alpha-2 codes for a
 // country-valued answer and attribute codes otherwise; Options[Correct] is the true one.
-// Prompt is the language code a regional-language prompt shows, empty for every other prompt.
+// Prompt is the code a PromptStored type shows, such as a language code or +49, empty for every other type.
 type Question struct {
 	Type    QuestionType
 	Target  string
@@ -75,7 +85,7 @@ func answerText(c *country.Country, a Attr) country.Names {
 		return c.Capital
 	case AttrFlag:
 		return country.Names{De: c.FlagKey, En: c.FlagKey}
-	case AttrRegion, AttrLanguage, AttrCurrency, AttrRegionalLanguage:
+	case AttrRegion, AttrLanguage, AttrCurrency, AttrRegionalLanguage, AttrCallingCode:
 	}
 	return country.Names{}
 }
@@ -91,13 +101,17 @@ func values(c *country.Country, a Attr) []string {
 		return c.Currencies
 	case AttrRegionalLanguage:
 		return c.RegionalLanguages
+	case AttrCallingCode:
+		if c.CallingCode != "" {
+			return []string{c.CallingCode}
+		}
 	case AttrName, AttrFlag, AttrCapital:
 	}
 	return nil
 }
 
-// labelKind is the label kind of a value-valued attribute, empty for a country-valued one.
-func labelKind(a Attr) country.LabelKind {
+// LabelKind is the label kind of a value-valued attribute, empty for a country-valued one.
+func (a Attr) LabelKind() country.LabelKind {
 	switch a {
 	case AttrRegion:
 		return country.LabelRegion
@@ -105,6 +119,8 @@ func labelKind(a Attr) country.LabelKind {
 		return country.LabelLanguage
 	case AttrCurrency:
 		return country.LabelCurrency
+	case AttrCallingCode:
+		return country.LabelCallingCode
 	case AttrName, AttrFlag, AttrCapital:
 	}
 	return ""

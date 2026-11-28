@@ -126,8 +126,8 @@ func TestEveryTypeFitsTheSchema(t *testing.T) {
 	err := repo.InRun(ctx, run.ID, func(u quiz.UnitOfWork) error {
 		for position, ty := range quiz.Types {
 			q := quiz.Question{Type: ty, Target: "DE", Options: [4]string{"DE", "FR", "IT", "ES"}}
-			if ty.Prompt == quiz.AttrRegionalLanguage {
-				q.Prompt = "hsb"
+			if ty.PromptStored() {
+				q.Prompt = string(ty.Prompt)
 			}
 			if err := u.AddQuestion(position, q); err != nil {
 				return fmt.Errorf("type %s: %w", ty.ID(), err)

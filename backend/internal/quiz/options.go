@@ -10,7 +10,7 @@ import (
 // minRegion is the region size, target included, from which distractor countries come from the target's region first.
 const minRegion = 8
 
-// Case is one entry of the question space: a type, a target code and, for a regional-language prompt, the language code.
+// Case is one entry of the question space: a type, a target code and, for a PromptStored type, the shown code.
 type Case struct {
 	Type   QuestionType
 	Target string
@@ -38,27 +38,36 @@ func Cases(cat Catalogue) []Case {
 }
 
 // targetCases returns the cases of one type and target: one per prompt for a prompt type, else one,
-// and none for a target the type would give away.
+// and none for a target the type would give away or that lies beyond its fame cap.
 func targetCases(t QuestionType, target *country.Country) []Case {
 	if !eligible(t, target) {
 		return nil
 	}
-	if t.Prompt != AttrRegionalLanguage {
-		return []Case{{Type: t, Target: target.Code}}
+	switch t.Prompt {
+	case AttrRegionalLanguage:
+		cases := make([]Case, len(target.RegionalLanguages))
+		for i, l := range target.RegionalLanguages {
+			cases[i] = Case{Type: t, Target: target.Code, Prompt: l}
+		}
+		return cases
+	case AttrCallingCode:
+		return []Case{{Type: t, Target: target.Code, Prompt: target.CallingCode}}
+	case AttrName, AttrFlag, AttrCapital, AttrRegion, AttrLanguage, AttrCurrency:
 	}
-	cases := make([]Case, len(target.RegionalLanguages))
-	for i, l := range target.RegionalLanguages {
-		cases[i] = Case{Type: t, Target: target.Code, Prompt: l}
-	}
-	return cases
+	return []Case{{Type: t, Target: target.Code}}
 }
 
-// eligible reports whether a type has a case for target: a regional-language prompt needs one of its
-// regional languages, and a name-capital pair skips a target whose name and capital share a word.
+// eligible reports whether a type has a case for target: the target lies within the type's fame cap,
+// a regional-language prompt needs one of its regional languages, a calling-code type needs its calling code,
+// and a name-capital pair skips a target whose name and capital share a word.
 func eligible(t QuestionType, target *country.Country) bool {
 	switch {
+	case target.Fame > t.FameCap:
+		return false
 	case t.Prompt == AttrRegionalLanguage:
 		return len(target.RegionalLanguages) > 0
+	case t.Prompt == AttrCallingCode || t.Answer == AttrCallingCode:
+		return target.CallingCode != ""
 	case (t.Prompt == AttrName && t.Answer == AttrCapital) || (t.Prompt == AttrCapital && t.Answer == AttrName):
 		return !giveaway(target)
 	}
@@ -102,7 +111,7 @@ func draw(cat Catalogue, pool []country.Country, c Case, level int, avoid map[st
 	}
 
 	answer := c.Type.Answer
-	kind := labelKind(answer)
+	kind := answer.LabelKind()
 	lookalikes := flagType(c.Type) && answer.identifiesCountry()
 	var texts []country.Names
 	families := map[string]bool{}
@@ -186,9 +195,8 @@ func candidates(cat Catalogue, pool []country.Country, c Case, level int) option
 	answer := c.Type.Answer
 	var sets optionSets
 	if answer.identifiesCountry() {
-		sets.True = []string{target.Code}
-		if c.Type.Prompt == AttrRegionalLanguage {
-			sets.True = nil
+		switch c.Type.Prompt {
+		case AttrRegionalLanguage:
 			for i := range pool {
 				if slices.Contains(pool[i].RegionalLanguages, c.Prompt) {
 					sets.True = append(sets.True, pool[i].Code)
@@ -196,6 +204,19 @@ func candidates(cat Catalogue, pool []country.Country, c Case, level int) option
 					sets.Contested = append(sets.Contested, pool[i].Code)
 				}
 			}
+		case AttrCallingCode:
+			// A country without a calling code, or blocking the prompt, could be argued to answer it.
+			for i := range pool {
+				o := &pool[i]
+				switch {
+				case o.CallingCode == c.Prompt:
+					sets.True = append(sets.True, o.Code)
+				case o.CallingCode == "" || slices.Contains(o.BlockedCallingCodes, c.Prompt):
+					sets.Contested = append(sets.Contested, o.Code)
+				}
+			}
+		case AttrName, AttrFlag, AttrCapital, AttrRegion, AttrLanguage, AttrCurrency:
+			sets.True = []string{target.Code}
 		}
 		if flagType(c.Type) {
 			sets.Contested = append(sets.Contested, target.Lookalikes...)
@@ -218,14 +239,14 @@ func candidates(cat Catalogue, pool []country.Country, c Case, level int) option
 		direct = slices.Clone(target.OtherRegions)
 	case AttrLanguage:
 		direct = slices.Concat(target.RegionalLanguages, target.BlockedLanguages)
-	case AttrName, AttrFlag, AttrCapital, AttrCurrency, AttrRegionalLanguage:
+	case AttrName, AttrFlag, AttrCapital, AttrCurrency, AttrRegionalLanguage, AttrCallingCode:
 	}
 	if c.Type.Prompt == AttrFlag {
 		for _, code := range target.Lookalikes {
 			direct = append(direct, values(countryOf(pool, code), answer)...)
 		}
 	}
-	kind := labelKind(answer)
+	kind := answer.LabelKind()
 	families := map[string]bool{}
 	for _, v := range slices.Concat(sets.True, direct) {
 		if f := cat.Family(kind, v); f != "" {
@@ -301,7 +322,7 @@ func valueLists(c *country.Country, a Attr) [][]string {
 		return [][]string{c.Languages, c.RegionalLanguages, c.BlockedLanguages}
 	case AttrCurrency:
 		return [][]string{c.Currencies}
-	case AttrName, AttrFlag, AttrCapital, AttrRegionalLanguage:
+	case AttrName, AttrFlag, AttrCapital, AttrRegionalLanguage, AttrCallingCode:
 	}
 	return nil
 }
@@ -315,7 +336,7 @@ func optionText(cat Catalogue, pool []country.Country, a Attr, option string) (c
 		}
 		return answerText(c, a), true
 	}
-	return cat.Label(labelKind(a), option)
+	return cat.Label(a.LabelKind(), option)
 }
 
 // countryOf returns the pool country with code, or nil.

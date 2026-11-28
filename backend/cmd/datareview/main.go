@@ -49,8 +49,8 @@ func dump(out io.Writer, cat *country.Catalogue) error {
 			continue
 		}
 		prompt := text(cat, byCode, c.Type.Prompt, c.Target)
-		if c.Type.Prompt == quiz.AttrRegionalLanguage {
-			prompt = label(cat, country.LabelLanguage, c.Prompt)
+		if c.Prompt != "" {
+			prompt = label(cat, c.Type.Prompt.LabelKind(), c.Prompt)
 		}
 		_, _ = fmt.Fprintf(w, "Prompt: %s\n\n", prompt)
 		for i, o := range q.Options {
@@ -67,6 +67,9 @@ func dump(out io.Writer, cat *country.Catalogue) error {
 
 // text renders a country code under a country-valued attribute, or an attribute code under a value-valued one.
 func text(cat *country.Catalogue, byCode map[string]*country.Country, a quiz.Attr, code string) string {
+	if kind := a.LabelKind(); kind != "" {
+		return label(cat, kind, code)
+	}
 	c := byCode[code]
 	switch a {
 	case quiz.AttrName:
@@ -81,12 +84,7 @@ func text(cat *country.Catalogue, byCode map[string]*country.Country, a quiz.Att
 		if c != nil {
 			return "flag of " + names(c.Name)
 		}
-	case quiz.AttrRegion:
-		return label(cat, country.LabelRegion, code)
-	case quiz.AttrLanguage, quiz.AttrRegionalLanguage:
-		return label(cat, country.LabelLanguage, code)
-	case quiz.AttrCurrency:
-		return label(cat, country.LabelCurrency, code)
+	case quiz.AttrRegion, quiz.AttrLanguage, quiz.AttrRegionalLanguage, quiz.AttrCurrency, quiz.AttrCallingCode:
 	}
 	return "unknown " + string(a) + " " + code
 }

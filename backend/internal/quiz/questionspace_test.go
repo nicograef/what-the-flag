@@ -42,9 +42,12 @@ func newSpace(cat sharedPool) space {
 
 // holds reports whether option is a true answer of c.
 func (s space) holds(c Case, option string) bool {
-	if c.Type.Prompt == AttrRegionalLanguage {
-		o := s.byCode[option]
+	switch o := s.byCode[option]; c.Type.Prompt {
+	case AttrRegionalLanguage:
 		return o != nil && slices.Contains(o.RegionalLanguages, c.Prompt)
+	case AttrCallingCode:
+		return o != nil && o.CallingCode == c.Prompt
+	case AttrName, AttrFlag, AttrCapital, AttrRegion, AttrLanguage, AttrCurrency:
 	}
 	if c.Type.Answer.identifiesCountry() {
 		return option == c.Target
@@ -72,6 +75,13 @@ func (s space) defensibleOf(c Case) map[string]bool {
 	flag := c.Type.Prompt == AttrFlag || c.Type.Answer == AttrFlag
 	if a.identifiesCountry() {
 		add(target.Code)
+		if c.Type.Prompt == AttrCallingCode {
+			for _, o := range s.cat.pool {
+				if o.CallingCode == c.Prompt || o.CallingCode == "" || slices.Contains(o.BlockedCallingCodes, c.Prompt) {
+					add(o.Code)
+				}
+			}
+		}
 		if c.Type.Prompt == AttrRegionalLanguage {
 			family := s.cat.Family(country.LabelLanguage, c.Prompt)
 			holds := func(l string) bool {
@@ -98,6 +108,8 @@ func (s space) defensibleOf(c Case) map[string]bool {
 		add(target.BlockedLanguages...)
 	case AttrCurrency:
 		add(target.Currencies...)
+	case AttrCallingCode:
+		add(target.CallingCode)
 	case AttrName, AttrFlag, AttrCapital, AttrRegionalLanguage:
 	}
 	if c.Type.Prompt == AttrFlag {
@@ -105,7 +117,7 @@ func (s space) defensibleOf(c Case) map[string]bool {
 			add(values(s.byCode[code], a)...)
 		}
 	}
-	kind := labelKind(a)
+	kind := a.LabelKind()
 	families := map[string]bool{}
 	for v := range out {
 		if f := s.cat.Family(kind, v); f != "" {
@@ -139,7 +151,7 @@ func (s space) text(a Attr, option string) country.Names {
 		}
 		return country.Names{}
 	}
-	l, _ := s.cat.Label(labelKind(a), option)
+	l, _ := s.cat.Label(a.LabelKind(), option)
 	return l
 }
 
@@ -151,7 +163,7 @@ func (s space) problems(q Question) []string {
 	if s.byCode[q.Target] == nil {
 		return []string{fmt.Sprintf("target %q is no pool country", q.Target)}
 	}
-	if (q.Type.Prompt == AttrRegionalLanguage) != (q.Prompt != "") {
+	if q.Type.PromptStored() != (q.Prompt != "") {
 		add("prompt %q does not fit type %s", q.Prompt, q.Type.ID())
 	}
 	if !s.holds(c, q.Options[q.Correct]) {
@@ -162,7 +174,7 @@ func (s space) problems(q Question) []string {
 	}
 	def := s.defensible(c)
 	a := q.Type.Answer
-	kind := labelKind(a)
+	kind := a.LabelKind()
 	flag := a.identifiesCountry() && (q.Type.Prompt == AttrFlag || q.Type.Answer == AttrFlag)
 	for i, o := range q.Options {
 		if i != q.Correct && def[o] {
@@ -224,6 +236,9 @@ func TestQuestionSpace(t *testing.T) {
 	var ineligible []string
 	for _, c := range cases {
 		name := fmt.Sprintf("%s %s [%s]", c.Type.ID(), c.Target, c.Prompt)
+		if f := s.byCode[c.Target].Fame; f > c.Type.FameCap {
+			t.Errorf("%s: target fame %d beyond the fame cap %d", name, f, c.Type.FameCap)
+		}
 		sets := candidates(cat, cat.pool, c, c.Type.Tier)
 		for _, v := range sets.True {
 			if !s.holds(c, v) {
@@ -288,12 +303,17 @@ func TestQuestionSpace(t *testing.T) {
 	for _, c := range cases {
 		present[c.Type.ID()+" "+c.Target] = true
 	}
+	// Every type between subject and plain attribute asks every target but the giveaways.
+	plain := []Attr{AttrName, AttrFlag, AttrCapital, AttrRegion, AttrLanguage, AttrCurrency}
 	for _, ty := range Types {
+		if !ty.Prompt.identifiesCountry() || !slices.Contains(plain, ty.Answer) || ty.FameCap < 3 {
+			continue
+		}
 		for i := range cat.pool {
 			code := cat.pool[i].Code
 			has := present[ty.ID()+" "+code]
 			skipped := namesCapital(ty) && slices.Contains(wantGiveaways, code)
-			if ty.Prompt != AttrRegionalLanguage && has == skipped {
+			if has == skipped {
 				t.Errorf("%s %s: case present %t, giveaway skip %t", ty.ID(), code, has, skipped)
 			}
 		}
@@ -319,11 +339,14 @@ func TestQuestionSpace(t *testing.T) {
 		{"unlabelled option", Question{Type: nameLanguage, Target: "DE", Options: [4]string{"de", "fr", "xx", "ru"}}, "lacks a de or en label"},
 		{"giveaway target", Question{Type: typeOf(t, "name_capital"), Target: "SG", Options: [4]string{"SG", "MY", "TH", "VN"}}, "gives SG away"},
 		{"prompt on a prompt-less type", Question{Type: flagName, Target: "DE", Prompt: "li", Options: [4]string{"DE", "FR", "IT", "ES"}}, "does not fit"},
+		{"nanp holder as option", Question{Type: typeOf(t, "calling_code_name"), Target: "US", Prompt: "+1", Options: [4]string{"US", "CA", "MX", "BR"}}, "CA is defensible"},
 	}
 	for _, b := range broken {
-		got := s.problems(b.q)
-		if !slices.ContainsFunc(got, func(p string) bool { return strings.Contains(p, b.want) }) {
-			t.Errorf("%s: problems %q lack %q", b.name, got, b.want)
-		}
+		t.Run(b.name, func(t *testing.T) {
+			got := s.problems(b.q)
+			if !slices.ContainsFunc(got, func(p string) bool { return strings.Contains(p, b.want) }) {
+				t.Errorf("problems %q lack %q", got, b.want)
+			}
+		})
 	}
 }
