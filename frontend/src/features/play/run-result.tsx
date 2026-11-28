@@ -10,6 +10,7 @@ import {
   type RunResultData,
   type RunState,
 } from "@/features/play/api";
+import { messages as boardMessages } from "@/features/leaderboard/messages";
 import { Confetti } from "@/features/play/confetti";
 import { LearningCard } from "@/features/play/learning-card";
 import { messages, playError } from "@/features/play/messages";
@@ -99,6 +100,7 @@ function HeadToHead({
   creator: Creator;
 }): ReactNode {
   const t = useMessages(messages);
+  const board = useMessages(boardMessages);
   const bar =
     "flex w-full flex-col items-center justify-center rounded-[22px_22px_8px_8px]";
   return (
@@ -119,7 +121,7 @@ function HeadToHead({
             {score}
           </span>
           <span className="max-w-full truncate px-2 text-lg font-extrabold">
-            {name}
+            {name} {board.youSuffix}
           </span>
         </div>
       </div>
@@ -169,6 +171,7 @@ export function RunResult({
   const { best, score } = result;
   const layout = selectHead(result, creator);
   const record = layout.head === "headFirst" || layout.head === "headRecord";
+  const headToHead = layout.sections.includes("headToHead");
   const again = useMutation({
     mutationFn: () => startRun(api, { name: run.name }),
     onSuccess: async ({ runId }) => {
@@ -315,25 +318,28 @@ export function RunResult({
             "outline-none",
             record
               ? "text-[26px] font-extrabold text-accent"
-              : layout.head === "headCompleted"
+              : layout.head === "headCompleted" || headToHead
                 ? "mt-1 text-[30px] leading-[1.05] font-extrabold"
                 : "text-xl font-bold text-foreground-muted",
           )}
         >
           {heads[layout.head]}
         </h1>
-        <p
-          className={cn(
-            "leading-[0.9] font-extrabold tabular-nums",
-            layout.head === "headCompleted"
-              ? "text-[104px] text-accent"
-              : record
-                ? "text-[96px]"
-                : "text-[84px]",
-          )}
-        >
-          {score}
-        </p>
+        {/* Head-to-head bars carry both scores, so the hero would repeat one. */}
+        {!headToHead && (
+          <p
+            className={cn(
+              "leading-[0.9] font-extrabold tabular-nums",
+              layout.head === "headCompleted"
+                ? "text-[104px] text-accent"
+                : record
+                  ? "text-[96px]"
+                  : "text-[84px]",
+            )}
+          >
+            {score}
+          </p>
+        )}
         <p className="text-[17px] text-foreground-soft">{subline}</p>
         {layout.subline === "quizRankLine" && best.isNew && (
           <p className="mt-2 rounded-full bg-accent px-3.5 py-1 text-[15px] font-extrabold text-accent-ink">
