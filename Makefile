@@ -68,7 +68,7 @@ be-integration: ## Backend: integration tests against the `make db` database (TE
 
 .PHONY: data data-check data-review content-judge
 
-data:          ## Regenerate the country dataset, flags and derived facts from data/
+data:          ## Regenerate the country dataset, flags, derived facts and phrase sets from data/
 	cd $(BACKEND_DIR) && go run ./cmd/importdata
 
 data-check:    ## Fail when a generated file differs from the importer's output or a judgement fails the gate
