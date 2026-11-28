@@ -166,10 +166,12 @@ it("shows the not-found page on an unknown path", async () => {
 });
 
 it("shows the credit line on every route but play", async () => {
-  const api = server().respond("GET /api/leaderboard", { top: [] });
+  const api = server()
+    .respond("GET /api/leaderboard", { top: [] })
+    .fail("GET /api/shares/x", 404, "share_not_found");
   const { runId } = fakeRun(api, sampleQuestions);
 
-  for (const path of ["/", "/leaderboard", "/nope"]) {
+  for (const path of ["/", "/s/x", "/leaderboard", "/nope"]) {
     const { unmount } = renderRoute(path, { api });
     expect(screen.getByRole("link", { name: /Länderdaten/ })).toHaveAttribute(
       "href",
