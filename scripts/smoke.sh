@@ -7,9 +7,9 @@
 # What it does:
 #   1. Reaches E2E_BASE_URL (https://<host>:<port>) on 127.0.0.1, trusting any certificate.
 #   2. Checks health, a new run, its first question, a null answer that ends the run by timeout, the result's share id,
-#      the player cookie through /api/me, the leaderboard, the SPA route of the share link and the CSP header, then the
-#      migration version of the stack's database (Compose `postgres` service), and last that a spoofed X-Forwarded-For
-#      cannot escape the leaderboard's rate limit.
+#      the share's name and score, the player cookie through /api/me, the leaderboard, the SPA route of the share link
+#      and the CSP header, then the migration version of the stack's database (Compose `postgres` service), and last
+#      that a spoofed X-Forwarded-For cannot escape the leaderboard's rate limit.
 #   3. Prints `ok <check>` per passed check; the first failure exits 1.
 set -euo pipefail
 
@@ -66,6 +66,10 @@ body="$(req "$E2E_BASE_URL/api/runs/$RUN_ID")" || fail result "request failed"
 expect result "$body" '.status == "finished" and (.result.shareId | type == "string")'
 SHARE_ID="$(jq -r .result.shareId <<<"$body")"
 ok result
+
+body="$(req "$E2E_BASE_URL/api/shares/$SHARE_ID")" || fail share "request failed"
+expect share "$body" '. == {"name": "smoke", "score": 0}'
+ok share
 
 body="$(req -b "$JAR" "$E2E_BASE_URL/api/me")" || fail me "request failed"
 expect me "$body" '.lastName == "smoke" and (has("lastQuizId") | not)'
