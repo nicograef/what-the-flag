@@ -57,6 +57,19 @@ WHERE (a.correct IS NOT NULL OR e.id IS NOT NULL) AND NOT r.hidden
 GROUP BY q.type
 ORDER BY miss_share DESC, q.type;
 
+-- The memory-hook worklist: the (type, target) pairs players miss most, counted as in the query above.
+\echo 'Misses by type and target (n ≥ 10), visible runs only'
+SELECT q.type, q.target, count(*) AS answers, count(*) FILTER (WHERE a.correct IS NOT TRUE) AS missed,
+  round(avg((a.correct IS NOT TRUE)::int), 3) AS miss_share
+FROM run_answers a
+JOIN runs r ON r.id = a.run_id
+LEFT JOIN ended e ON e.id = a.run_id
+JOIN run_questions q ON q.run_id = a.run_id AND q.position = a.position
+WHERE (a.correct IS NOT NULL OR e.id IS NOT NULL) AND NOT r.hidden
+GROUP BY q.type, q.target
+HAVING count(*) >= 10
+ORDER BY miss_share DESC, answers DESC, q.type, q.target;
+
 -- The level is quiz.Level of the 0-based position. A timeout is a null answer or the late open answer of an ended run.
 \echo 'Miss share by type and level'
 SELECT q.type, least(10, 1 + a.position / 5) AS level, count(*) AS answers,
