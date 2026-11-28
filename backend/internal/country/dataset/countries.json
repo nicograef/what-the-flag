@@ -3634,7 +3634,8 @@
         "ku"
       ],
       "currencies": [
-        "LBP"
+        "LBP",
+        "USD"
       ],
       "callingCode": "+961",
       "blockedCallingCodes": [],
@@ -6941,6 +6942,7 @@
       ],
       "blockedLanguages": [],
       "currencies": [
+        "USD",
         "VES"
       ],
       "callingCode": "+58",

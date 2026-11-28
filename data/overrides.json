@@ -258,9 +258,11 @@
     "CU": {"remove": ["CUC"], "reason": "Cuba abolished the convertible peso in 2021; the peso (CUP) remains"},
     "FM": {"add": ["USD"], "reason": "mledoze lists no currency; Micronesia uses the US dollar"},
     "KI": {"remove": ["KID"], "reason": "Kiribati dollar has no ISO 4217 code; AUD remains"},
+    "LB": {"add": ["USD"], "reason": "Since the 2019 crisis the US dollar prices and settles most trade beside the pound", "source": "https://en.wikipedia.org/wiki/Lebanese_pound"},
     "SL": {"remove": ["SLL"], "add": ["SLE"], "reason": "The new leone (SLE) replaced SLL in 2022"},
     "SV": {"add": ["SVC"], "reason": "The colón remains legal tender beside the US dollar under the 2001 Monetary Integration Law"},
     "TV": {"remove": ["TVD"], "reason": "Tuvaluan dollar has no ISO 4217 code; AUD remains"},
+    "VE": {"add": ["USD"], "reason": "Since 2019 most transactions use the US dollar beside the bolívar", "source": "https://en.wikipedia.org/wiki/Economy_of_Venezuela"},
     "ZW": {"remove": ["BWP", "CNY", "EUR", "GBP", "INR", "JPY", "ZAR", "ZWB"], "add": ["ZWG"], "reason": "Zimbabwe Gold (ZWG) is the national currency and the US dollar the one in daily use; mledoze adds the legal-tender basket and bond notes (ZWB)"}
   },
   "callingCodes": {
