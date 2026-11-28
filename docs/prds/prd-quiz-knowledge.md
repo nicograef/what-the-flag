@@ -91,7 +91,7 @@ Missing data, to curate or fetch:
 | Source | Licence | Status |
 | --- | --- | --- |
 | mledoze/countries | ODbL-1.0 | Vendored; `subregion` read; `idd` (K10) and `borders` (K11) next |
-| Unicode CLDR `cldr-core`, `cldr-localenames-full` | Unicode-3.0 | Vendored, `territoryInfo.json` included; likely subtags and script metadata for phrase sets ([generated content](prd-generated-content.md)) |
+| Unicode CLDR `cldr-core`, `cldr-localenames-full` | Unicode-3.0 | Vendored, `territoryInfo.json` included; likely subtags and script metadata vendored for phrase sets ([generated content](prd-generated-content.md)) |
 | Wikidata SPARQL | CC0-1.0 | Capitals, dewiki sitelinks and geography vendored; heritage and de/en sitelink queries for [generated content](prd-generated-content.md) |
 | lipis/flag-icons | MIT | Vendored |
 | Wikimedia pageviews | CC0-1.0 | Vendored |

@@ -14,7 +14,7 @@ Yet the vendored sources already hold facts that need no writing:
 
 - mledoze marks 45 countries as landlocked and gives every country's area (fact);
 - Wikidata holds highest and lowest points and driving sides (vendored) and World Heritage sites (not yet fetched);
-- Wiktionary holds the five phrase words for most languages (not yet fetched).
+- Wiktionary holds the five phrase words for most languages (vendored).
 
 Wikipedia holds the facts worth telling, but its CC BY-SA text must never be copied.
 Without one pipeline, each content kind would invent its own drafting, review, ids and licence handling.
@@ -109,10 +109,8 @@ How phrase sets are produced:
 | Drafted by the model from the same tables | Medium | Spend for a lookup; an invented word passes unnoticed | High | No |
 | Hand-written only | High (content work) | Coverage stalls | High | No |
 
-- Wikidata lexemes are CC0, but their coverage of these five senses is unchecked.
-- A coverage query over lexemes runs before the extractor is built.
-  Lexemes replace Wiktionary as the input if they give at least as many languages four or more words.
-  The Wiktionary licence rows then drop.
+- Wiktionary is the input, not the CC0 Wikidata lexemes.
+  The did-you-know checks need a Latin transliteration for every non-Latin word, and lexemes carry none systematically (inference).
 
 Where the draft tool lives:
 
@@ -505,7 +503,7 @@ The catalogue carries shipped items only. Status, basis and hash never reach it.
 
 - Order of work:
   1. The content package, the judgement files and the derived facts. No spend.
-  2. The lexeme coverage query, then the derived phrase sets.
+  2. The derived phrase sets from Wiktionary.
   3. The draft tool, first as a dry run, then paid batches the owner approves.
 - Documents and files this PRD changes when it lands:
 

@@ -7,6 +7,7 @@ Data: ODbL-1.0, full text in data/LICENSE. These paths are ODbL-1.0:
   data/currency-units.json
   data/regional-languages.json
   data/facts.json
+  data/phrase-sets.json
   data/generated/
   backend/internal/country/dataset/
 
@@ -42,6 +43,15 @@ Wikimedia pageviews (Analytics API)
   Licence:   CC0-1.0
   Copyright: none; CC0 waives it
   Full text: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+Wiktionary
+  URL:       https://en.wiktionary.org
+  Pin:       the Translations section of each entry at the revision data/sources/wiktionary/manifest.csv
+             records: hello 95835907, thank you 95726075, goodbye 95608437, yes 95824417,
+             no/translations 95376935; fetched 2026-11-29
+  Licence:   CC BY-SA 4.0
+  Copyright: the Wiktionary contributors, listed in each page's history
+  Full text: data/sources/wiktionary/LICENSE
 
 lipis/flag-icons
   URL:       https://github.com/lipis/flag-icons
