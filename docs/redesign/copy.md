@@ -12,7 +12,6 @@ These keys keep their current text. Everything else in these files is replaced b
 | --- | --- |
 | `src/app/messages.ts` | `brand`, `leaderboard`, `switchLocale`, `switchLocaleShort`, `credits`, `notFound`, `backHome` |
 | `src/features/play/messages.ts` | `nameLabel`, `questions` (one sentence per type id), `flag`, `flagOption`, `timeLeft`, `seconds`, `secondsShort`, `correct`, `tooFast`, `correctAnswer`, `yourAnswer`, `loading`, `retry`, `errors` |
-| `src/features/challenge/messages.ts` | `loading`, `retry`, `home`, `errors` |
 | `src/features/leaderboard/messages.ts` | `empty`, `loading`, `retry` |
 | `src/lib/i18n/error-messages.ts` | every key |
 
@@ -43,7 +42,6 @@ These keys keep their current text. Everything else in these files is replaced b
 | rule3 | Ein Fehler und es ist vorbei | One miss and it's over |
 | yourRecord | Dein Rekord | Your record |
 | worldRankMeta | Dein bester Platz: {rank} weltweit | Your best rank: {rank} worldwide |
-| lastQuiz | Dein letztes Quiz | Your latest quiz |
 | play | Spielen | Play |
 
 ## Rank names
@@ -73,9 +71,6 @@ One neutral rank per level. The label reads "Level {n} · {rank}".
 | recordIn | Rekord in {n} | Record in {n} |
 | recordTied | Rekord eingestellt | Record tied |
 | recordNew | Neuer Rekord | New record |
-| creatorIn | {name} in {n} | {name} in {n} |
-| creatorTied | {name} eingeholt | Level with {name} |
-| creatorBeaten | {name} geschlagen | {name} beaten |
 | notPill (NOT questions, hidden from screen readers) | NICHT | NOT |
 | answerHow (sr, `aria-describedby`) | Auf dem Touchscreen halten, sonst klicken oder Enter drücken. | Hold on a touch screen; otherwise click or press Enter. |
 | holdHint (touch, first three questions of the first run) | Antwort halten, bis der Balken voll ist | Hold your answer until the bar fills |
@@ -85,7 +80,6 @@ One neutral rank per level. The label reads "Level {n} · {rank}".
 | resultSoon | Gleich siehst du dein Ergebnis … | Your result is coming … |
 | nextSoon (only after 500 ms of loading) | Nächste Frage kommt … | Next question … |
 | toastRecord | Neuer Rekord! | New record! |
-| toastCreator | Du hast {name} überholt! | You passed {name}! |
 | toastLevel | Level {n} erreicht: {rank} | Level {n} reached: {rank} |
 | resumed | Willkommen zurück. Die Uhr lief weiter. | Welcome back. The clock kept running. |
 | offline | Keine Verbindung. Wir senden deine Antwort gleich. | No connection. We'll send your answer shortly. |
@@ -186,13 +180,10 @@ It stands before a dash or after a colon, as in "Schweiz – Hauptstadt: Bern". 
 | headNearMiss | So knapp! | So close! |
 | headTimeout | Zeit abgelaufen | Time's up |
 | headOver | Vorbei! | Game over |
-| headBehind | Noch {n}, um {name} zu schlagen | {n} more to beat {name} |
 | scoreLine | richtig in Folge · Level {level} | in a row · level {level} |
 | scoreWorldRank | Platz {rank} weltweit | rank {rank} worldwide |
 | scoreBestRank | bester Platz {rank} | best rank {rank} |
 | recordLine | vorher {old} · Level {level} | before {old} · level {level} |
-| recordBadge | Neuer Rekord · vorher {old} | New record · before {old} |
-| recordBadgeFirst | Dein erster Rekord | Your first record |
 | gapToRecord | Noch {n} bis zum neuen Rekord | {n} more for a new record |
 | runStripCompleted (sr) | Dein Lauf: alle {n} richtig | Your run: all {n} correct |
 | playAgain | Nochmal | Play again |
@@ -200,55 +191,26 @@ It stands before a dash or after a colon, as in "Schweiz – Hauptstadt: Bern". 
 | shareRecord | Rekord teilen | Share your record |
 | shareCompleted | Das muss jeder wissen | Everyone needs to see this |
 
-`recordLine` and `scoreLine` append " · " and `scoreWorldRank` or `scoreBestRank` only on a creator run.
+`recordLine` and `scoreLine` always append " · " and `scoreWorldRank` or `scoreBestRank`.
 
 ## Share
 
 | Key | de | en |
 | --- | --- | --- |
 | sheetTitle | Fordere jemanden heraus | Challenge someone |
-| sheetBody | Wer den Link öffnet, spielt genau deine Fragen. Nichts wird verraten. | Whoever opens the link plays exactly your questions. Nothing is spoiled. |
+| sheetBody | Der Link zeigt deinen Namen und dein Ergebnis. Wer ihn öffnet, startet ein eigenes Spiel. | The link shows your name and score. Whoever opens it starts a game of their own. |
 | shareNative | Teilen … | Share … |
 | copy | Text und Link kopieren | Copy text and link |
 | copied | Kopiert! | Copied! |
 | close (sr) | Schließen | Close |
-| shareText | What The Flag: {n} in Folge, Level {level}\n{strip}\nGleiche Fragen. Schaffst du mehr?\n{url} | What The Flag: {n} in a row, level {level}\n{strip}\nSame questions. Can you beat it?\n{url} |
-| shareTextWon | Ich habe {n} in {creator}s Quiz geschafft. Holst du es dir zurück?\n{url} | I got {n} in {creator}'s quiz. Want it back?\n{url} |
-
-## Challenge
-
-| Key | de | en |
-| --- | --- | --- |
-| challengedBy | {name} fordert dich heraus | {name} challenges you |
-| target | Genau dieselben Fragen. Schaffst du {n}? | Exactly the same questions. Can you get {n}? |
-| inARow (under the medallion score) | in Folge | in a row |
-| you | Du | You |
-| waitingTitle | {name} spielt gerade | {name} is still playing |
-| waitingBody | Sobald {name} fertig ist, siehst du das Ergebnis hier und kannst sofort loslegen. Die Seite aktualisiert sich von selbst. | As soon as {name} finishes, you'll see the score here and can start right away. This page updates by itself. |
-| waitingName | Trag schon mal deinen Namen ein | Enter your name while you wait |
-| waitingButton | Warte auf {name} … | Waiting for {name} … |
-| waitingOwnGame | Solange ein eigenes Spiel starten | Start your own game meanwhile |
-| unlocked (sr, `role=status`) | Das Quiz ist jetzt offen. | The quiz is open now. |
-| ownQuizTitle | Dein Quiz | Your quiz |
-| ownQuizBody | Du hast {n} geschafft. Gleiche Fragen, neuer Versuch? | You got {n}. Same questions, another go? |
-| wonTitle | Du hast {name} geschlagen! | You beat {name}! |
-| tiedTitle | Gleichstand mit {name} | Tied with {name} |
-| headToHead (sr) | Du: {a}, {name}: {b} | You: {a}, {name}: {b} |
-| quizRankLine | Platz {rank} in {name}s Quiz | Rank {rank} in {name}'s quiz |
-| challengeNote | Herausforderungen zählen nur in diesem Quiz. Für die Weltrangliste startest du ein eigenes Spiel. | Challenges count only in this quiz. Start your own game for the world leaderboard. |
-| tellCreator | {name} Bescheid geben | Tell {name} |
-| ownGameWorld | Eigenes Spiel für die Weltrangliste | Own game for the world leaderboard |
+| shareText | {name} schafft {n} in Folge bei What The Flag. Und du?\n{url} | {name} got {n} in a row on What The Flag. Can you beat that?\n{url} |
 
 ## Leaderboard
 
 | Key | de | en |
 | --- | --- | --- |
 | title | Rangliste | Leaderboard |
-| tabWorld | Weltweit | World |
-| tabLastQuiz | Letztes Quiz | Latest quiz |
-| subWorld | Bestes eigenes Spiel je Spieler, aller Zeiten | Each player's best own game, all time |
-| subLastQuiz | {name}s Quiz | {name}'s quiz |
-| subOwnQuiz | Dein Quiz | Your quiz |
+| subWorld | Bestes Spiel je Spieler, aller Zeiten | Each player's best game, all time |
 | rank | Platz {n} | Rank {n} |
 | youSuffix | (du) | (you) |
 | pinnedYou | Du | You |
@@ -269,8 +231,6 @@ These strings ship with their PRD and stay out of `messages.ts` until then.
 | Did you know | phrasesLanguage | Sprache: {language} | Language: {language} |
 | Did you know | source | Quelle: {source} | Source: {source} |
 | [Generated content](../prds/prd-generated-content.md) | credits | Länderdaten: mledoze/countries (ODbL 1.0), Wikidata, Unicode CLDR, Wikimedia Pageviews, Wikipedia, Wiktionary; Flaggen: flag-icons (MIT) | Country data: mledoze/countries (ODbL 1.0), Wikidata, Unicode CLDR, Wikimedia pageviews, Wikipedia, Wiktionary; Flags: flag-icons (MIT) |
-| [Share preview](../prds/prd-share-preview.md) | ogTitle | {name} schafft {score}. Und du? | none |
-| Share preview | ogDescription | Eigenes Spiel, gleiche Regeln: 15 Sekunden pro Frage, ein Fehler und es ist vorbei. | none |
 | [Story share image](../prds/prd-story-share-image.md) | storyShare | Als Story teilen | Share to your story |
 | Story share image | storySave | Story-Bild speichern | Save story image |
 | Story share image | storyAlt | Story-Bild: {name} mit {n} in Folge | Story image: {name} with {n} in a row |
@@ -282,7 +242,6 @@ These strings ship with their PRD and stay out of `messages.ts` until then.
 | Installable app | installStep2 | Wähle „Zum Home-Bildschirm“. | Choose "Add to Home Screen". |
 | Installable app | installStep3 | Tippe auf „Hinzufügen“. | Tap "Add". |
 
-- The share preview's strings live in the backend, which serves only German, so they have no English text.
 - The story image reads `challengedBy`, `inARow` and `target` from the share page's keys.
 - `credits` is a kept key. Its new text replaces the current one when the generated-content PRD ships.
 - The [memory hooks](../prds/prd-memory-hooks.md) add no key: hook text comes from the data, in both languages.
@@ -290,7 +249,6 @@ These strings ship with their PRD and stay out of `messages.ts` until then.
 
 ## Formats
 
-- German genitives of names: names ending in s, ß, x or z take an apostrophe (`Jonas' Quiz`), others a plain s (`Nicos Quiz`). The message function handles it.
 - Plurals: a key marked (1) and (n) has a singular and a plural form, chosen by the message function.
 - Dates: `Intl.DateTimeFormat(locale, { day: "numeric", month: "short", timeZone: "UTC" })` over the plain date. That gives "28. Nov." and "Nov 28".
 - Lists: `Intl.ListFormat(locale, { type: "conjunction" })`.

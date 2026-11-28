@@ -15,11 +15,9 @@
     "F-Home": {
       "title": "02 · Home, returning player",
       "w": 390, "h": 844,
-      "summary": "Route /. Shown when a name is stored. Record first, then the three ways in: overtaken challenge, daily quiz, endless play.",
+      "summary": "Route /. Shown when a name is stored. Record first, then one press to play.",
       "notes": [
-        { "at": "text:Jonas hat dich überholt", "text": "Overtaken card: only when a quiz this browser played has a run above the player's own run that ended after the player's last visit. Links to that challenge. Hidden otherwise." },
         { "at": "text:Dein Rekord", "text": "Personal best (stored in the browser) as the hero number, with the highest level reached and the last known world rank." },
-        { "at": "text:Tagesquiz", "text": "Daily quiz entry (separate PRD). One quiz per day for everyone, one try per browser. Hidden until that feature ships." },
         { "at": "text:Spielen", "text": "Primary action, plain tap (a mistaken start costs nothing). 72 px tall, in the thumb zone." },
         { "at": "text:Name ändern", "text": "The stored name is shown, not asked again. 'Name ändern' swaps the line for the name field." }
       ]
@@ -63,10 +61,10 @@
     "F-GameOver": {
       "title": "06 · Game over, near miss",
       "w": 390, "h": 844,
-      "summary": "Route /play/:runId when the run is finished below the record. Order: score, run strip, gap to record, learning card, did-you-know fact, Play again.",
+      "summary": "Route /play/:runId when the run is finished below the record. Order: score, gap to record, learning card, did-you-know fact, Play again.",
       "notes": [
         { "at": "text:So knapp!", "text": "Headline by context: 'So knapp!' near the record, 'Zeit abgelaufen' for a timeout." },
-        { "at": "sel:[role=img][aria-label^='Dein Lauf']", "text": "Run strip: one square per answer in blocks of five (levels). The same pattern goes into the share text." },
+        { "at": "sel:[role=img][aria-label^='Dein Lauf']", "text": "The image shows a run strip, which the app does not build." },
         { "at": "text:bis zum neuen Rekord", "text": "Near miss: the gap to a new record, with a bar. The strongest pull to play again." },
         { "at": "text:Merk dir das", "text": "Learning card, exactly one per run, about the missed question: the correct answer next to the player's pick, plus one sentence." },
         { "at": "text:Wusstest du?", "text": "Did-you-know fact (separate PRD): about the context of the missed question (its country, capital or language), never its answer. Shows its source." },
@@ -91,7 +89,7 @@
         { "at": "text:Neuer Rekord!", "text": "Crown, gold headline and a soft glow. The old record and the new world rank sit on one line." },
         { "at": "text:Merk dir das", "text": "The same learning card as on the near-miss screen." },
         { "at": "text:Wusstest du?", "text": "A fact about the context (here Thimphu), not the answer itself." },
-        { "at": "text:Rekord teilen", "text": "Share leads at a peak (record, challenge won, all done); Play again leads after a near miss." }
+        { "at": "text:Rekord teilen", "text": "Share leads at a peak (record, all done); Play again leads after a near miss." }
       ]
     },
     "F-Share": {
@@ -100,60 +98,16 @@
       "summary": "Opened from any share button. Shows what friends will receive, then hands off to the system share sheet or the clipboard.",
       "notes": [
         { "at": "text:Fordere jemanden heraus", "text": "Bottom sheet over the result; close button 44 px." },
-        { "at": "text:So sieht es im Chat aus", "text": "Preview of the message: per-quiz link preview image, then the share text." },
-        { "at": "text:What The Flag: 27 in Folge", "text": "Share text: score and level, the run strip as emoji (🟩 per correct, 🟥 for the miss, blocks of five), the challenge line and the link. Spoils no question." },
+        { "at": "text:So sieht es im Chat aus", "text": "Preview of the message: the static og.png, then the share text." },
+        { "at": "text:schafft 27 in Folge", "text": "Share text: the name, the score, a dare and the share link what-the-flag.de/s/…. Spoils no question." },
         { "at": "text:Teilen …", "text": "navigator.share where available (phones), else copy to the clipboard with a 'Kopiert!' confirmation." }
       ]
     },
-    "F-LinkPreview": {
-      "title": "09 · Link preview image",
-      "w": 1200, "h": 630,
-      "summary": "The Open Graph image for /q/<quizId> (separate PRD). Rendered per quiz once the creator run has ended; the static og.png stays the fallback.",
-      "notes": [
-        { "at": "text:Nico schafft", "text": "Creator name and score, the call to beat it. Name is escaped and cut at 20 characters (the name limit)." },
-        { "at": "text:Gleiche Fragen", "text": "The rules in one line." },
-        { "at": "text:in Folge", "text": "Score medallion; the flags are decoration and must not be flags of this quiz." }
-      ]
-    },
-    "F-Challenge": {
-      "title": "10 · Challenge link opened",
-      "w": 390, "h": 844,
-      "summary": "Route /q/:quizId once the creator run has ended. Target first, then the quiz leaderboard with an empty 'Du' slot, then name and hold to accept.",
-      "notes": [
-        { "at": "text:Nico fordert dich heraus", "text": "Who challenges and with what score (existing challenge endpoint)." },
-        { "at": "text:Schaffst du 28?", "text": "The concrete target: creator score + 1." },
-        { "at": "text:Du", "text": "Empty slot in the quiz leaderboard: social proof plus a place to land." },
-        { "at": "text:Halten zum Annehmen", "text": "HoldButton. A returning player sees the stored name instead of the field, as on home." }
-      ]
-    },
-    "F-Waiting": {
-      "title": "11 · Challenger still playing",
-      "w": 390, "h": 844,
-      "summary": "Route /q/:quizId while the creator run is open (the server refuses runs then). Polls every 5 s as today.",
-      "notes": [
-        { "at": "text:Nico spielt gerade", "text": "Plain explanation instead of an error; the three dots pulse (static with reduced motion)." },
-        { "at": "sel:#wname", "text": "The name can be entered while waiting, so the start is instant." },
-        { "at": "text:Warte auf Nico", "text": "Disabled until the creator run ends; then it turns into 'Halten zum Annehmen'." },
-        { "at": "text:Solange ein eigenes Spiel starten", "text": "A way out that keeps the visitor playing." }
-      ]
-    },
-    "F-Won": {
-      "title": "12 · Challenge won",
-      "w": 390, "h": 844,
-      "summary": "Result screen of a challenge run that beat the creator. Closes the loop back to the challenger.",
-      "notes": [
-        { "at": "text:geschlagen", "text": "Shown when the run's score is above the creator's. Equal: 'Gleichstand mit Nico'. Below: the normal result screen with 'Noch N bis Nico'." },
-        { "at": "sel:[role=img][aria-label^='Kim']", "text": "Head-to-head bars: player against creator." },
-        { "at": "text:Herausforderungen zählen nur", "text": "Explains why the run is not on the global leaderboard and points to an own game." },
-        { "at": "text:Nico Bescheid geben", "text": "Share leads: the same challenge link with the new score in the text ('Kim schafft 31 in Nicos Quiz')." }
-      ]
-    },
     "F-Leaderboard": {
-      "title": "13 · Leaderboards",
+      "title": "13 · Leaderboard",
       "w": 390, "h": 844,
-      "summary": "Route /leaderboard. Tabs: world (creator runs), today (daily quiz, once shipped), the last quiz played. Tabs work in the prototype.",
+      "summary": "Route /leaderboard. One board: the global top 100, each player with their best visible ended run.",
       "notes": [
-        { "at": "sel:[role=tablist]", "text": "Tabs, 44 px, role=tablist. The third tab names the last quiz the browser played." },
         { "at": "text:Platz 1", "text": "Podium for the top three (2-1-3 order) with fixed medal colours that work in both themes." },
         { "at": "sel:ol li", "text": "Rows 50 px; ties share a rank (existing rule)." },
         { "at": "text:(du)", "text": "Own row pinned to the bottom with a Play button when it is not visible in the list; highlighted in place when it is." }

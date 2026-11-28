@@ -44,19 +44,10 @@ const flags = {
   GN: "1c7d6e24f9", SN: "e4fc97502c", CM: "9d5cf6d0dc", PL: "7762d8267e", BT: "ebbaa9874a",
 };
 const runId = "00000000-0000-4000-8000-000000000001";
-const quizId = "00000000-0000-4000-8000-0000000000aa";
+const shareId = "00000000-0000-4000-8000-0000000000aa";
 const serverNow = "2026-11-28T12:00:00.000Z";
-const unknown = { lastName: null, best: null, worldRank: null, worldBest: null, lastQuizId: null };
-const nico = { lastName: "Nico", best: 24, worldRank: 38, worldBest: 24, lastQuizId: quizId };
-const ownQuiz = { id: quizId, creator: { name: "Nico", score: 0, ended: false, own: true }, top: [] };
-const rivalQuiz = {
-  id: quizId,
-  creator: { name: "Nico", score: 27, ended: true, own: false },
-  top: [
-    { rank: 1, name: "Nico", score: 27 },
-    { rank: 2, name: "Lena", score: 19 },
-  ],
-};
+const unknown = { lastName: null, best: null, worldRank: null, worldBest: null };
+const nico = { lastName: "Nico", best: 24, worldRank: 38, worldBest: 24 };
 
 const questions = {
   belgium: {
@@ -120,7 +111,7 @@ function level(position) {
 
 function playing({ name = "Nico", position, question, remainingMs = 14000 }) {
   return {
-    id: runId, quizId, name, status: "playing", score: position, serverNow,
+    id: runId, name, status: "playing", score: position, serverNow,
     question: {
       position, level: level(position), type: question.type, prompt: question.prompt, options: question.options,
       deadline: new Date(Date.parse(serverNow) + remainingMs).toISOString(), limitMs: 15000,
@@ -129,16 +120,16 @@ function playing({ name = "Nico", position, question, remainingMs = 14000 }) {
   };
 }
 
-function finished({ name = "Nico", score, endReason = "wrong", question, chosen, fact, best, globalRank = null, quizRank = 1 }) {
+function finished({ name = "Nico", score, endReason = "wrong", question, chosen, fact, best, globalRank = 1 }) {
   const result = {
     score, level: level(endReason === "completed" ? score - 1 : score), endReason,
     last: question
       ? { position: score, type: question.type, prompt: question.prompt, options: question.options, correctOption: question.correct, chosenOption: chosen }
       : null,
-    quizRank, globalRank, best,
+    globalRank, best, shareId,
   };
   if (fact) result.fact = fact;
-  return { id: runId, quizId, name, status: "finished", score, serverNow, question: null, result };
+  return { id: runId, name, status: "finished", score, serverNow, question: null, result };
 }
 
 function outcome(state, option) {
@@ -170,13 +161,13 @@ const screens = {
   "F-HomeFirst": { path: "/", me: unknown },
   "F-Home": { path: "/", me: nico },
   "F-Question": {
-    path: `/play/${runId}`, me: { ...nico, best: 22 }, quiz: ownQuiz,
+    path: `/play/${runId}`, me: { ...nico, best: 22 },
     // A fresh question arrives with its whole limit left; less would read as a reload.
     run: [playing({ position: 21, question: questions.belgium, remainingMs: 15000 })],
     drive: (page) => page.waitForSelector("button[data-option]:not([aria-disabled])"),
   },
   "F-Correct": {
-    path: `/play/${runId}`, me: { ...nico, best: 23 }, quiz: ownQuiz,
+    path: `/play/${runId}`, me: { ...nico, best: 23 },
     run: [playing({ position: 23, question: questions.poland, remainingMs: 10000 })],
     answer: true,
     drive: async (page) => {
@@ -186,7 +177,7 @@ const screens = {
     },
   },
   "F-Wrong": {
-    path: `/play/${runId}`, me: { ...nico, best: 22 }, quiz: ownQuiz,
+    path: `/play/${runId}`, me: { ...nico, best: 22 },
     run: [playing({ position: 18, question: questions.mali, remainingMs: 7000 })],
     answer: true,
     drive: async (page) => {
@@ -196,39 +187,28 @@ const screens = {
     },
   },
   "F-GameOver": {
-    path: `/play/${runId}`, me: nico, quiz: ownQuiz,
+    path: `/play/${runId}`, me: nico,
     run: [finished({ score: 21, question: questions.mali, chosen: 2, fact: facts.mali, best: { score: 23, isNew: false, previous: 23 }, globalRank: 412 })],
     drive: (page) => page.waitForTimeout(1300),
   },
   "F-GameOverPhrases": {
-    path: `/play/${runId}`, me: nico, quiz: ownQuiz,
+    path: `/play/${runId}`, me: nico,
     run: [finished({ score: 18, question: questions.hungary, chosen: 1, fact: facts.hungary, best: { score: 23, isNew: false, previous: 23 }, globalRank: 412 })],
     drive: (page) => page.waitForTimeout(1300),
   },
   "F-Record": {
-    path: `/play/${runId}`, me: nico, quiz: ownQuiz,
+    path: `/play/${runId}`, me: nico,
     run: [finished({ score: 27, question: questions.bhutan, chosen: 1, fact: facts.bhutan, best: { score: 27, isNew: true, previous: 23 }, globalRank: 96 })],
     drive: (page) => page.waitForTimeout(2000),
   },
   "F-Share": {
-    path: `/play/${runId}`, me: nico, quiz: ownQuiz,
+    path: `/play/${runId}`, me: nico,
     run: [finished({ score: 27, question: questions.bhutan, chosen: 1, fact: facts.bhutan, best: { score: 27, isNew: true, previous: 23 }, globalRank: 96 })],
     drive: async (page) => {
       await press(page, "Rekord teilen");
       await page.getByRole("dialog").waitFor();
       await page.waitForTimeout(2000);
     },
-  },
-  "F-Challenge": { path: `/q/${quizId}`, me: unknown, quiz: rivalQuiz },
-  "F-Waiting": {
-    path: `/q/${quizId}`, me: unknown,
-    quiz: { id: quizId, creator: { name: "Nico", score: 12, ended: false, own: false }, top: [] },
-    drive: (page) => page.getByLabel("Trag schon mal deinen Namen ein").fill("Kim"),
-  },
-  "F-Won": {
-    path: `/play/${runId}`, me: { ...unknown, lastName: "Kim" }, quiz: rivalQuiz,
-    run: [finished({ name: "Kim", score: 31, question: questions.bhutan, chosen: 1, fact: facts.bhutan, best: { score: 35, isNew: false, previous: 35 } })],
-    drive: (page) => page.waitForTimeout(1300),
   },
   "F-Leaderboard": {
     path: "/leaderboard", me: { ...nico, worldRank: 412, worldBest: 18 },
@@ -239,12 +219,12 @@ const screens = {
     },
   },
   "F-Resume": {
-    path: `/play/${runId}`, me: { ...nico, best: 15 }, quiz: ownQuiz,
+    path: `/play/${runId}`, me: { ...nico, best: 15 },
     run: [playing({ position: 11, question: questions.canada, remainingMs: 4000 })],
     drive: (page) => page.waitForSelector("button[data-option]:not([aria-disabled])"),
   },
   "F-Offline": {
-    path: `/play/${runId}`, me: { ...nico, best: 15 }, quiz: ownQuiz,
+    path: `/play/${runId}`, me: { ...nico, best: 15 },
     run: [playing({ position: 11, question: questions.canada, remainingMs: 15000 })],
     abortAnswers: true,
     drive: async (page) => {
@@ -253,7 +233,7 @@ const screens = {
     },
   },
   "F-Completed": {
-    path: `/play/${runId}`, me: nico, quiz: ownQuiz,
+    path: `/play/${runId}`, me: nico,
     run: [finished({ score: 197, endReason: "completed", best: { score: 197, isNew: true, previous: 64 }, globalRank: 1 })],
     drive: (page) => page.waitForTimeout(2000),
   },
@@ -271,7 +251,6 @@ async function mock(page, screen) {
     const url = new URL(req.url());
     const key = `${req.method()} ${url.pathname}`;
     if (key === "GET /api/me") return json(route, screen.me);
-    if (key === `GET /api/quizzes/${quizId}`) return json(route, screen.quiz ?? ownQuiz);
     if (key === "GET /api/leaderboard") return json(route, screen.leaderboard ?? { top: [] });
     if (key === `GET /api/runs/${runId}`) {
       const state = screen.run?.[runReads++];

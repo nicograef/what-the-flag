@@ -94,15 +94,14 @@ Each maps to one React component.
 | `NotPill` | Pill on the top edge of the prompt card: "NICHT" / "NOT", `negation` fill, `negation-ink` text, 13 px, weight 800 | — | `aria-hidden`: the question sentence carries NICHT/NOT for screen readers |
 | `LevelPips` | "Level N · Rank" in `foreground-muted` 14 px, five 8 px bars | done `accent`; current `accent` 45 %; open: transparent with a 2 px `border-strong` outline; a miss pip is a `danger` cross | the label is the accessible part and adds sr-only "Frage N von 5"; pips `aria-hidden` |
 | `StreakPill` | 40 px pill, flame icon + score 22 px; turns `accent` after passing the gap target | default, passed, "+1" pop | the score is sr-only text ("N richtig"), not an `aria-label` on a span |
-| `GapPill` | 13 px line under the streak pill: "Rekord in N" / "Rekord eingestellt" / "Neuer Rekord", or the creator variants | `foreground-muted` → `accent` | plain text |
+| `GapPill` | 13 px line under the streak pill: "Rekord in N" / "Rekord eingestellt" / "Neuer Rekord" | `foreground-muted` → `accent` | plain text |
 | `TimerBar` | 12 px `surface` track, `accent` fill by remaining time, number right | `accent` > 5 s, `warning` ≤ 5 s, `danger` ≤ 3 s; dimmed while paused, but not while a lost answer retries | `role=progressbar` with `aria-valuetext` in seconds, as today |
-| `Toast` | Gold pill with star icon, scales in | level-up, record, creator passed | text goes to the persistent `role=status` region |
+| `Toast` | Gold pill with star icon, scales in | level-up, record | text goes to the persistent `role=status` region |
 | `LearningCard` | `surface`, "Merk dir das" with gold bulb icon; correct vs pick (flags 112×84 with captions, or 44 px chips that sit side by side and stack only when their names do not fit, labelled by colour and icon, their words sr-only); one sentence, none for a flag pick the captions already name; a fact row (`<dl>`) of name and flag, capital, continent, languages, currencies | — | `<section aria-labelledby>`; flags as `role=img` with country names |
 | `DidYouKnowCard` | Ships with [prd-did-you-know.md](../prds/prd-did-you-know.md): `info-surface`, globe icon, "Wusstest du?", one fact or a phrase grid, a 44 px source link | fact, phrases (wrapping grid of tiles) | `<aside>`; phrases in a `<dl>` with `lang` and `dir` on each foreign word |
 | `Sheet` | Native `<dialog>` opened with `showModal()`, bottom-aligned, `surface`, 28 px top radius; `::backdrop` 60–72 % | open | focus moves in; Escape, the close button and a backdrop tap close it; focus returns to the trigger; the background is inert |
 | `RankRow` | 50 px row: rank, name (ellipsis), score | default, own (`surface-2`, "(du)"), pinned own row with Play button | `<ol>`; own row `aria-current="true"` |
 | `Podium` | Three columns 2-1-3, heights 92/128/72 px (`short`: 72/96/56), medal colours with their inks | — | real text, no image |
-| `Tabs` | 44 px segmented control on `surface` | selected: `surface-2` fill, 3 px `accent` underline, weight 800 | `role=tablist` / `tab` / `tabpanel`, `aria-selected`, roving tabindex with arrow keys |
 | `Banner` | Inline alert row with icon and one action, which wraps to its own line when narrow; on the play screen it sits under the timer, so the header never moves | warning (resume), danger (offline) | `role=status` (resume) / `role=alert` (offline) |
 | `EmptyState` | Centred icon tile over a bold 20–30 px message and a primary action; errors offer retry, the navbar-less play route adds a link home, and a missing run only that link | empty, error, not found | the error message is a `role=alert` |
 
@@ -137,8 +136,8 @@ Options suppress the touch callout, text selection, image dragging and the conte
 In `@media (forced-colors: active)` backgrounds and shadows drop, so:
 
 - options and buttons show their 2 px transparent border, which becomes visible;
-- pips and run-strip squares get a 1 px `CanvasText` border;
-- the hold fill and the selected tab use `Highlight`.
+- pips and the completed run's squares get a 1 px `CanvasText` border;
+- the hold fill uses `Highlight`.
 
 ## Iconography
 

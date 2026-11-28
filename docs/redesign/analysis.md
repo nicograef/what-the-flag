@@ -43,8 +43,8 @@ These come from established UX and behavioural-science literature; no new studie
 | Peak–end rule | Kahneman et al. 1993 | The record moment gets its own celebration during the run; the result ends on learning and one clear next step |
 | Competence need | Deci & Ryan, self-determination theory | Every miss teaches one thing; ten rank names mark the player's progress |
 | Testing effect | Roediger & Karpicke 2006 | The learning card shows the correct answer right after the failed recall, which is when it sticks best |
-| Social comparison | Festinger 1954 | Challenge links show the exact score to beat and an empty slot for the player |
-| Reciprocity | Cialdini | After beating a challenger, the next action is to tell them |
+| Social comparison | Festinger 1954 | A share names the sharer and the exact score to beat |
+| Reciprocity | Cialdini | A friend who beats the score shares their own back from the result |
 
 Ethical line: the game should be hard to put down because it is fair and quick, not because it manipulates.
 No lives, no paid continues, no guilt streaks, no notifications, no fake scarcity.
@@ -80,21 +80,20 @@ Mouse and keyboard answers skip the hold, because they don't suffer thumb slips.
 | Visible progress | Score only | Levels with pips, streak flame, live gap to the record |
 | Peak moments | New-best pill after the run | Live record toast and confetti; level-up toast |
 | Misses | Missed question as two rows | One learning card; a did-you-know fact as a follow-up ([prd-did-you-know.md](../prds/prd-did-you-know.md)) |
-| Reason to return tomorrow | None | Daily quiz ([prd-daily-quiz.md](../prds/prd-daily-quiz.md)) |
 
 ### Virality
 
-The challenge link (the same quiz for everyone) is the growth engine. Its loop: play → share → a friend plays the same quiz → the friend beats you → you play again.
+The share link is the growth engine. Its loop: play → share name and score → a friend starts a fresh run from the link → the friend beats you → the friend shares back.
 Three weak links:
 
-1. **The preview is static.** Every shared link shows the same image, so it reads like an ad, not a challenge. Fix: a link preview image per quiz with the creator's name and score ([prd-challenge-preview.md](../prds/prd-challenge-preview.md)).
-2. **The loop stops at the winner.** A friend who beats you has no next step. Fix: "Nico Bescheid geben" shares the same quiz link with the new score.
-3. **Challenge runs go nowhere globally.** Challengers don't count on the global leaderboard. Fix: say so and offer "Eigenes Spiel für die Weltrangliste", which starts a new quiz and so a new share.
+1. **The preview is static.** Every shared link shows the same image, so it reads like an ad, not a challenge. Fix: the share text carries the name, the score and a dare, so the chat shows them beside the static image.
+2. **The loop stops at the winner.** A friend who beats you has no next step. Fix: every result offers a share, so the friend sends their own score back.
+3. **A friend's run goes nowhere globally.** Fix: every run is its own game and counts on the global leaderboard ([prd-simple-sharing.md](../prds/prd-simple-sharing.md)).
 
 ### Shareability
 
-- Share text gets a spoiler-free emoji run strip (🟩 per correct answer in blocks of five, 🟥 for the miss). It reads well in group chats and shows level progress at a glance.
-- Share leads at peaks (record, challenge won, all done); Play again leads after a near miss.
+- The share text names the player, the score and a dare, and spoils no question. It reads well in group chats.
+- Share leads at peaks (record, all done); Play again leads after a near miss.
 - A share sheet previews exactly what friends get, so sharing feels safe.
 
 ## 5. Risks
