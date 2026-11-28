@@ -1,0 +1,31 @@
+{
+  "id": "/",
+  "name": "What The Flag",
+  "short_name": "What The Flag",
+  "description": "Flags, countries and capitals: how many questions can you answer in a row?",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#12142B",
+  "background_color": "#12142B",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
