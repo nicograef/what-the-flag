@@ -101,7 +101,7 @@ How the home card starts the try:
 
 ### Schema
 
-- Migration 000008, after the question-kinds lane's 000007. It is forward-only and wrapped in a transaction.
+- Migration 000008, after the question kinds' 000007. It is forward-only and wrapped in a transaction.
 - Table `daily_quizzes`: `day date PRIMARY KEY`, `quiz_id uuid NOT NULL UNIQUE REFERENCES quizzes`.
 - Column `runs.daily_try boolean NOT NULL DEFAULT false`: true for a run started on a daily quiz on its day.
 - `CHECK (NOT (creator AND daily_try))` on `runs`.

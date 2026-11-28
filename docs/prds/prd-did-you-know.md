@@ -174,7 +174,7 @@ Where the files land:
 - Drafts may come from tooling: a script over Wikidata, or an LLM summarising a cited Wikipedia section in own words.
 - A person checks every entry against its source before it is merged.
 - A fact names none of the values the learning card lists for its country: the flag's look, capital, continent, languages, currencies.
-  The question-kinds plan adds the calling code and the neighbours to that list.
+  It includes the calling code and the neighbours.
   It may speak of "Bhutans Hauptstadt" without naming Thimphu.
 - Facts follow the [knowledge PRD's editorial rules](prd-quiz-knowledge.md#editorial-rules).
   They also avoid politics, conflicts and rankings that change yearly, such as "the largest population".
@@ -214,7 +214,6 @@ Where the files land:
 
 ## Further Notes
 
-- It reads no question attribute ids, so it does not wait for the question-kinds plan.
 - The facts on the design screens (Djenné, Thimphu, the Hungarian words) are examples and still need checking against their sources.
 - The Thimphu fact of screen 07 drops the capital's name under the editorial rule.
 - Documents this PRD changes when it lands:

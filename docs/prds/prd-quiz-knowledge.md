@@ -53,7 +53,7 @@ Curator (the owner):
 
 ### Current state
 
-- K1 to K4 and K9 have shipped. The question-kinds plan carries K10 and K11.
+- K1 to K4, K9, K10 and K11 have shipped.
 - The only entity is Country, with 197 in the pool. Schema lists its fields; its Change column marks what later phases add.
 - The importer builds the embedded artefact from vendored mledoze, CLDR, Wikidata, Wikimedia and flag-icons data plus three curated files.
 - The three language lists are disjoint, and every regional-language entry cites an https source.

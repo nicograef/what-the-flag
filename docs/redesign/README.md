@@ -75,7 +75,7 @@ Where the new pieces go:
 | `Podium`, `RankRow`, leaderboard tabs | `frontend/src/features/leaderboard/` |
 | Header per route, credit line, no header while playing | `frontend/src/app/layout.tsx` |
 
-`NotPill` lands with the question-kinds plan. Each follow-up's components land with its PRD, such as `DidYouKnowCard` with [prd-did-you-know.md](../prds/prd-did-you-know.md).
+`NotPill` marks NOT questions. Each follow-up's components land with its PRD, such as `DidYouKnowCard` with [prd-did-you-know.md](../prds/prd-did-you-know.md).
 
 ## Status
 
