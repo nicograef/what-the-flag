@@ -103,7 +103,7 @@ Each maps to one React component.
 | `InstallRow` | 44 px row: a full-width button with a `Smartphone` icon and a `foreground-soft` 15 px label, then a 44 px hide icon button | shown, hidden | the row is a `<button>`; the icon `aria-hidden`; the hide button labelled "Ausblenden" |
 | `RankRow` | 50 px row: rank, name (ellipsis), score | default, own (`surface-2`, "(du)"), pinned own row with Play button | `<ol>`; own row `aria-current="true"` |
 | `Podium` | Three columns 2-1-3, heights 92/128/72 px (`short`: 72/96/56), medal colours with their inks | — | real text, no image |
-| `Banner` | Inline alert row with icon and one action, which wraps to its own line when narrow; on the play screen it sits under the timer, so the header never moves | warning (resume), danger (offline) | `role=status` (resume) / `role=alert` (offline) |
+| `Banner` | Inline alert row with icon and one action, which wraps to its own line when narrow; on the play screen it sits under the timer, so the header never moves | warning (resume), danger (the play screen's lost connection, home's failing `/api/me`) | `role=status` (warning) / `role=alert` (danger) |
 | `EmptyState` | Centred icon tile over a bold 20–30 px message and a primary action; errors offer retry, the navbar-less play route adds a link home, and a missing run only that link | empty, error, not found | the error message is a `role=alert` |
 
 Focus ring: 3 px with a 2 px offset. It is `accent` on dark surfaces and `foreground` around `accent` buttons.

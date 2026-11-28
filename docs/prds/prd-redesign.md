@@ -98,7 +98,7 @@ Everyone:
 | Learning card | finished-run `fact`, as Learning card below |
 | Sharer's name and score | `GET /api/shares/{shareId}` → `{ name, score }`; 404 `share_not_found` for a link that names nobody |
 
-- The first-visit layout shows while `lastName` is null. A failing `/api/me` also shows it.
+- The first-visit layout shows while `lastName` is null. A failing `/api/me` shows only a danger banner with a retry.
 - The client never computes the level.
 
 ### Run hook
@@ -313,7 +313,7 @@ Frontend feature tests with `FakeApi` and `renderRoute()`:
 - Each row of the result table shows its head and its two actions. That covers completed, first run, record, tie, near, timeout and far.
 - The learning card shows the correct option, the pick and the sentence. It shows the correct option only for a too-fast pick. A completed run shows none.
 - The share text holds name, score, dare and share link and no option text. The clipboard path shows "Kopiert!".
-- The first-visit layout shows for a null `lastName` and for a failing `/api/me`.
+- The first-visit layout shows for a null `lastName`; a failing `/api/me` shows the danger banner.
 - The share page names the sharer and dares one more; a share of 197 dares 197; a 404 shows the headline and a start; the start posts `fromShare: true` and opens the play route.
 - The leaderboard pins the own row from `/api/me` when it is outside the list.
 - The resume banner shows on a reload mid-question. An expired open run shows the timeout result.
@@ -339,9 +339,7 @@ Visual changes have no snapshot tests. The screens in `docs/redesign/screens/` a
 ## Out of Scope
 
 - Rule changes. A+ renders [game-rules.md](../game-rules.md).
-- The follow-ups, each absent until its own PRD ships:
-  - did-you-know facts and phrases: [prd-did-you-know.md](prd-did-you-know.md);
-  - the installable app with its offline home: [prd-installable-app.md](prd-installable-app.md).
+- Did-you-know facts and phrases, absent until their own PRD ships: [prd-did-you-know.md](prd-did-you-know.md).
 - A light theme, sound effects, music and custom haptic patterns.
 - Accounts, friends lists, push or e-mail notifications.
 
