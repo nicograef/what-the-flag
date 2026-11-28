@@ -101,16 +101,16 @@ const facts = {
   mali: {
     name: L("Mali"), flag: flags.ML, capital: L("Bamako"), region: L("Afrika", "Africa"),
     languages: [L("Bambara")], currencies: [L("CFA-Franc BCEAO", "West African CFA franc")],
-    chosenCountry: L("Guinea"),
+    chosenCountry: L("Guinea"), callingCode: "+223", neighbours: [L("Algerien", "Algeria"), L("Niger"), L("Senegal")],
   },
   hungary: {
     name: L("Ungarn", "Hungary"), flag: "a85bdb3771", capital: L("Budapest"), region: L("Europa", "Europe"),
-    languages: [L("Ungarisch", "Hungarian")], currencies: [L("Forint")], chosenCountry: L("Polen", "Poland"),
+    languages: [L("Ungarisch", "Hungarian")], currencies: [L("Forint")], chosenCountry: L("Polen", "Poland"), callingCode: "+36", neighbours: [L("Österreich", "Austria"), L("Slowakei", "Slovakia")],
   },
   bhutan: {
     name: L("Bhutan"), flag: flags.BT, capital: L("Thimphu"), region: L("Asien", "Asia"),
     languages: [L("Dzongkha")], currencies: [L("Ngultrum"), L("Indische Rupie", "Indian rupee")],
-    chosenCountry: L("Nepal"),
+    chosenCountry: L("Nepal"), callingCode: "+975", neighbours: [L("China"), L("Indien", "India")],
   },
 };
 
