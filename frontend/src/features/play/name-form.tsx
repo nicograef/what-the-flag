@@ -159,7 +159,12 @@ export function NameForm({
           }
           guarded={start.isPending || blockedLabel !== undefined}
           aria-describedby={holdHint ? holdHintId : undefined}
-          className="mt-2 min-h-[72px] w-full"
+          className={cn(
+            "mt-2 min-h-[72px] w-full",
+            // Waiting is no momentary guard: the button reads as a quiet placeholder.
+            blockedLabel !== undefined &&
+              "bg-surface-2 text-[22px] text-foreground-muted shadow-none aria-disabled:opacity-100",
+          )}
           onCommit={(button) => button.form?.requestSubmit()}
         />
       )}
