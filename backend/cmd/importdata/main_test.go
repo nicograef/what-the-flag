@@ -12,13 +12,16 @@ import (
 	"testing"
 )
 
+// committed stands for the derived file the fresh pipeline renders.
+const committed = "committed"
+
 func TestJudgeFailureWritesOnlyDerived(t *testing.T) {
 	// A stale judgement fails the gate.
 	stale := `{"judgements": [{"id": "fact.ML.landlocked", "status": "accepted", "hash": "000000000000"}]}`
 	tests := []struct {
 		name    string
 		curated string
-		derived string // the committed derived file, empty for none
+		derived string // the committed derived file, empty for none, committed for the fresh one
 		opts    options
 		code    int
 		stderr  string
@@ -31,9 +34,10 @@ func TestJudgeFailureWritesOnlyDerived(t *testing.T) {
 		{"hand-edited derived file", `{"judgements": []}`, `{"items": [{"id": "fact.ML.landlocked", "hash": "edited"`, options{}, 0, "",
 			[]string{"data/generated/facts.derived.json"}, true},
 		// -judge stamps from the resolution even while the gate fails, and writes only the curated file.
-		{"judge restamps despite gate failure", stale, "", options{judge: "accepted", ids: "fact.ML.landlocked"}, 0, "",
+		{"judge restamps despite gate failure", stale, committed, options{judge: "accepted", ids: "fact.ML.landlocked"}, 0, "",
 			[]string{"data/facts.json"}, false},
-		{"judge glob matching nothing", stale, "", options{judge: "accepted", ids: "fact.*.no-such-kind"}, 1, "match no generated item", nil, false},
+		{"judge glob matching nothing", stale, committed, options{judge: "accepted", ids: "fact.*.no-such-kind"}, 1, "match no generated item", nil, false},
+		{"judge over a stale derived file", stale, "", options{judge: "accepted", ids: "fact.ML.landlocked"}, 1, "run `make data` first", nil, false},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -42,8 +46,15 @@ func TestJudgeFailureWritesOnlyDerived(t *testing.T) {
 				t.Fatal(err)
 			}
 			derived := filepath.Join(root, "data", "generated", "facts.derived.json")
+			fresh, err := os.ReadFile(derived)
+			if err != nil {
+				t.Fatal(err)
+			}
 			if err := os.Remove(derived); err != nil {
 				t.Fatal(err)
+			}
+			if tt.derived == committed {
+				tt.derived = string(fresh)
 			}
 			if tt.derived != "" {
 				if err := os.WriteFile(derived, []byte(tt.derived), 0o600); err != nil {

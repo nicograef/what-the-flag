@@ -6,12 +6,15 @@
 package main
 
 import (
+	"bytes"
 	"errors"
 	"flag"
 	"fmt"
 	"io"
+	"io/fs"
 	"maps"
 	"os"
+	"slices"
 	"strings"
 
 	"github.com/nicograef/what-the-flag/internal/content"
@@ -134,8 +137,18 @@ func run(rootDir string, o options, stdout, stderr io.Writer) int {
 	return 0
 }
 
-// judge stamps the matched items into the curated file and prints their ids.
+// judge stamps the matched items into the curated file and prints their ids. It stamps only what the review
+// shows, so a committed derived file that differs from the fresh one stamps nothing.
 func judge(root *os.Root, judgements []content.Judgement, st stages, o options, stdout io.Writer, fail func(...string) int) int {
+	for _, name := range slices.Sorted(maps.Keys(st.derived)) {
+		got, err := root.ReadFile(name)
+		if err != nil && !errors.Is(err, fs.ErrNotExist) {
+			return fail(err.Error())
+		}
+		if !bytes.Equal(got, st.derived[name]) {
+			return fail(name + " differs from the derived items; run `make data` first, then review them")
+		}
+	}
 	stamped, ids, err := content.Stamp(judgements, st.res, country.NewCatalogue(st.ds), o.judge, o.ids)
 	if err != nil {
 		return fail(err.Error())
