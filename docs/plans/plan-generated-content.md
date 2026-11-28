@@ -25,7 +25,7 @@ A curator judges every item by id and hash. The importer emits the shipped items
 - **Item JSON**: `{id, text {de, en}, source {name, url}, basis, hash}`; a phrase set has `language, lang, dir, words [{key, word, transliteration?}]` instead of `text`.
   A draft adds `refs`, `lead`, `model` and `contract`. Files are sorted by id and written with two-space `json.MarshalIndent` and a final newline.
 - **Hash**: the first 12 hex characters of SHA-256 over the canonical JSON of `text`, `words`, `source` and `refs`. `basis`, `lang`, `dir`, `lead`, `model` and `contract` stay out.
-- **Judgement JSON**: `{id, status, hash?, text?, words?, source?, reason?}`; status is `accepted`, `edited`, `rejected` or `written`.
+- **Judgement JSON**: `{id, status, hash?, text?, words?, lang?, dir?, source?, reason?}`; a written phrase set carries its own `lang` and `dir`; status is `accepted`, `edited`, `rejected` or `written`.
 - **Content package** `backend/internal/content/` (new): pure, reads only through an `fs.FS` rooted at the repository, writes nothing, imports `country` and joins depguard's `domain-core` file list.
   - `files.go — Files, Load()`: the generated, drafted and curated files, and later the vendored geography, statements and leads.
   - `item.go — Item, Judgement, Status, Item.Hash(), ParseID()`.
@@ -294,16 +294,16 @@ The curator reads `make data-review`, then accepts a whole kind with `make conte
 
 ### Acceptance criteria
 
-- [ ] `cd backend && go test ./cmd/importdata -count=1 -run '^TestExtractPhrases$' -v | grep -cE -- '--- PASS: TestExtractPhrases/wiktionary_code_(maps_to_itself|without_a_table) ' | grep -qx 2`
-- [ ] `cd backend && go test ./internal/content -count=1 -run '^TestCheckPhraseSet$' -v | grep -q -- '--- PASS: TestCheckPhraseSet '`
-- [ ] `cd backend && go test ./internal/content -count=1 -run '^TestPhraseSetsFor$' -v | grep -q -- '--- PASS: TestPhraseSetsFor '`
-- [ ] `cd backend && go test ./internal/content -count=1 -run '^TestResolve$' -v | grep -q -- '--- PASS: TestResolve/id_of_another_kind '`
-- [ ] `cd backend && go test ./cmd/importdata -count=1 -run '^TestJudgeRoutes$' -v | grep -cE -- '--- PASS: TestJudgeRoutes/(phrase_set_judged_into_its_own_file|pattern_without_a_kind_fails) ' | grep -qx 2`
-- [ ] `test -s data/sources/wiktionary/manifest.csv && test -s data/sources/wiktionary/LICENSE && jq -e '.supplemental.likelySubtags' data/sources/cldr/supplemental/likelySubtags.json >/dev/null && jq -e '.scriptMetadata' data/sources/cldr/scriptMetadata.json >/dev/null`
-- [ ] `make data-check && jq -e 'any(.items[]; .id == "phrases.hu")' data/generated/phrase-sets.derived.json && jq -e '.countries | all(.[]; (.phraseSets | type) == "array")' backend/internal/country/dataset/countries.json`
-- [ ] `grep -q 'Wikimedia Pageviews, Wiktionary; Flaggen' frontend/src/app/messages.ts && grep -q 'Wiktionary' NOTICE && grep -q '^| .phrase-sets.json. |' data/SOURCES.md && ! grep -qiE 'lexeme coverage query|coverage query over lexemes' docs/prds/prd-generated-content.md`
-- [ ] `! grep -q 'TestImporterRejects' docs/prds/prd-did-you-know.md && grep -q 'TestPhraseSetsFor' docs/prds/prd-did-you-know.md && grep -q 'This PRD specifies them' docs/prds/prd-did-you-know.md`
-- [ ] `make check && make POSTGRES_DB="$POSTGRES_DB" be-integration TEST_ARGS=-count=1`
+- [x] `cd backend && go test ./cmd/importdata -count=1 -run '^TestExtractPhrases$' -v | grep -cE -- '--- PASS: TestExtractPhrases/wiktionary_code_(maps_to_itself|without_a_table) ' | grep -qx 2`
+- [x] `cd backend && go test ./internal/content -count=1 -run '^TestCheckPhraseSet$' -v | grep -q -- '--- PASS: TestCheckPhraseSet '`
+- [x] `cd backend && go test ./internal/content -count=1 -run '^TestPhraseSetsFor$' -v | grep -q -- '--- PASS: TestPhraseSetsFor '`
+- [x] `cd backend && go test ./internal/content -count=1 -run '^TestResolve$' -v | grep -q -- '--- PASS: TestResolve/id_of_another_kind '`
+- [x] `cd backend && go test ./cmd/importdata -count=1 -run '^TestJudgeRoutes$' -v | grep -cE -- '--- PASS: TestJudgeRoutes/(phrase_set_judged_into_its_own_file|pattern_without_a_kind_fails) ' | grep -qx 2`
+- [x] `test -s data/sources/wiktionary/manifest.csv && test -s data/sources/wiktionary/LICENSE && jq -e '.supplemental.likelySubtags' data/sources/cldr/supplemental/likelySubtags.json >/dev/null && jq -e '.scriptMetadata' data/sources/cldr/scriptMetadata.json >/dev/null`
+- [x] `make data-check && jq -e 'any(.items[]; .id == "phrases.hu")' data/generated/phrase-sets.derived.json && jq -e '.countries | all(.[]; (.phraseSets | type) == "array")' backend/internal/country/dataset/countries.json`
+- [x] `grep -q 'Wikimedia Pageviews, Wiktionary; Flaggen' frontend/src/app/messages.ts && grep -q 'Wiktionary' NOTICE && grep -q '^| .phrase-sets.json. |' data/SOURCES.md && ! grep -qiE 'lexeme coverage query|coverage query over lexemes' docs/prds/prd-generated-content.md`
+- [x] `! grep -q 'TestImporterRejects' docs/prds/prd-did-you-know.md && grep -q 'TestPhraseSetsFor' docs/prds/prd-did-you-know.md && grep -q 'This PRD specifies them' docs/prds/prd-did-you-know.md`
+- [x] `make check && make POSTGRES_DB="$POSTGRES_DB" be-integration TEST_ARGS=-count=1`
 
 ## Phase 5: Draft tool dry run for facts
 

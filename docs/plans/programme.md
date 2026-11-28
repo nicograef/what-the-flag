@@ -76,10 +76,10 @@ The lead asks for each one when its wave comes up.
 | installable-app 1 | inst1 | landed | 53b238c |
 | generated-content 3 | gc3 | landed | 2622261 |
 | memory hooks removed | nohooks | landed | 3cdaf23; owner dropped hooks |
-| generated-content 4 | gc4 | running | branch lane/gc4b |
+| generated-content 4 | gc4 | landed | d0a8186; branch lane/gc4b |
 | installable-app 2 | inst2 | landed | ce00b68 |
 | installable-app 3 | inst3 | landed | 455207a; plan fully ticked |
-| generated-content 5 | gc5 | waiting | wave 6 lands |
+| generated-content 5 | gc5 | running | |
 | generated-content 6 | gc6 | waiting | wave 7 lands |
 | did-you-know 1 | dyk1 | waiting | wave 8 lands |
 | did-you-know 2 | dyk2 | waiting | wave 9 lands; owner gate |
