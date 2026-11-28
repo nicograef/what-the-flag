@@ -86,7 +86,7 @@ These rules apply to every question:
   - A value prompt shows a value whose answer is a country: a regional language, calling code, continent, currency or former name.
   - A referring prompt names the target by flag, capital or calling code and asks a further fact, such as flag → currency. It has one referent and one relation, never more.
 - **Case:** `Case{Type, Target, Prompt}`.
-  - The target is the country the question is about. The learning card shows it, and it is a target once per quiz.
+  - The target is the country the question is about. The learning card shows it, and it is a target once per run.
   - The prompt is the shown code ("+49", "EUR", "Africa", a language code) for value prompts and calling-code referents. Otherwise it is empty.
 - `candidates(cat, case, level)` returns the split into true, contested and false sets. Only the order of the false groups depends on the level.
 - `Draw(cat, case, level, rnd)` builds the question:
@@ -192,7 +192,7 @@ Examples (inference):
 - No language or currency is the correct answer twice within 8 positions. This removes the Euro streak (fact: EUR is correct for 27 pool countries).
 - The NOT cap: at most the level's NOT maximum among a position and the four before it, and never two NOT questions in a row.
 - All rules are soft: they skip a type only when another type fits.
-- `Generate` receives the quiz's stored questions instead of the set of used targets.
+- `Generate` receives the stored questions so far instead of the set of used targets.
 
 ### Difficulty
 
@@ -326,7 +326,7 @@ Time budget:
 | 13 | Borders-both: "Welches Land grenzt an Frankreich UND an Österreich?" | 7 | High | S plus a two-country prompt | E12 | Later (E9) |
 | 14 | EU membership, driving side | — | Medium | M | K8 | Later (E9) |
 | 15 | Flag property; flag odd-one-out by continent | — | Medium | M–L | Flag features, E11 | Later (E9) |
-| 16 | Themed quiz, such as one continent | Mode | Medium | M | — | Later (E9) |
+| 16 | Themed run, such as one continent | Mode | Medium | M | — | Later (E9) |
 
 Copy for the new types (de / en):
 
@@ -412,7 +412,7 @@ Capital trap rules (E5):
 | Value prompts generalise at `calling_code_name`, the second value-prompt type; no typed prompt reference | A typed reference with a kind | The prompt attribute already names the kind |
 | A uniform correct value for multi-valued answers | Weights from CLDR speaker shares; a primary subset | Shares are noisy. A primary subset waits for player reports (knowledge PRD) |
 | Owner-requested forms (E10–E15) start after the "now" programme, with no wait for E4. E8 and E9 wait four weeks for E4 statistics | Wait for run-length data first | Owner decision. E4 then tunes the step size of 5 and the caps |
-| A themed quiz counts only on its quiz leaderboard | A global board per theme | A small player base stays on one board; revisited at E9 |
+| How a themed run ranks is decided at E9 | Its own board per theme; the global board; no board | Themed runs ship at E9, and the player base then sets the choice |
 
 ### Roadmap
 
@@ -456,7 +456,7 @@ Each phase ships alone. E1 to E4 need no new question type.
 
 - A difficulty model, calibration from answers, generate-and-rank selection, and a fame rank finer than three tiers.
 - Weighted similarity sampling and a language-family proximity map.
-- Practice mode, either-or, estimate, map tap, speed run. The daily quiz has its own PRD, [prd-daily-quiz.md](prd-daily-quiz.md).
+- Practice mode, either-or, estimate, map tap, speed run.
 - Breather questions and type weights.
 - A generic eponymy or stem detector.
 - A question report button. It is a scope change, revisited before the public launch.
@@ -474,7 +474,7 @@ Doc changes this PRD owes:
   - "A calling code is the ITU country code, such as +49; the NANP countries share +1" (E10).
   - "A NOT question shows three options that hold the relation; the correct option is the one that does not" (E11).
   - "Neighbours share a land border both states agree on; a border a player could argue either way is never asked" (E12).
-- `docs/prds/prd-rebuild.md`: a themed quiz (E9) adds a mode to the game.
+- `docs/prds/prd-rebuild.md`: a themed run (E9) adds a mode to the game.
 - `docs/UBIQUITOUS_LANGUAGE.md` gains the terms below.
 
 New and changed terms for `docs/UBIQUITOUS_LANGUAGE.md`:

@@ -210,15 +210,15 @@ A challenge run is a run on a quiz whose creator is another player, so `creator.
 | # | Condition | Head | Subline | Sections, in order | Primary | Secondary |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | End reason `completed` | `headCompleted` | `scoreLine` | 197 gold squares | `shareCompleted` | `playAgain` |
-| 2 | Challenge, score above the creator's | `wonTitle` | `quizRankLine` | head-to-head, run strip, learning card, `challengeNote` | `tellCreator` | `ownGameWorld` |
-| 3 | Challenge, score equals the creator's | `tiedTitle` | `quizRankLine` | head-to-head, run strip, learning card, `challengeNote` | `tellCreator` | `ownGameWorld` |
-| 4 | Challenge, score below the creator's | `headBehind` | `quizRankLine` | run strip, learning card, `challengeNote` | `ownGameWorld` | `shareRun` |
-| 5 | `best.isNew` and `best.previous` null | `headFirst` | `scoreLine` | run strip, learning card | `shareRecord` | `playAgain` |
-| 6 | `best.isNew` | `headRecord` | `recordLine` | run strip, learning card | `shareRecord` | `playAgain` |
-| 7 | Score equals `best.previous` | `headTied` | `scoreLine` | run strip, learning card, gap bar | `playAgain` | `shareRun` |
-| 8 | Near | `headNearMiss` | `scoreLine` | run strip, learning card, gap bar | `playAgain` | `shareRun` |
-| 9 | End reason `timeout` | `headTimeout` | `scoreLine` | run strip, learning card | `playAgain` | `shareRun` |
-| 10 | Otherwise | `headOver` | `scoreLine` | run strip, learning card | `playAgain` | `shareRun` |
+| 2 | Challenge, score above the creator's | `wonTitle` | `quizRankLine` | head-to-head, learning card, `challengeNote` | `tellCreator` | `ownGameWorld` |
+| 3 | Challenge, score equals the creator's | `tiedTitle` | `quizRankLine` | head-to-head, learning card, `challengeNote` | `tellCreator` | `ownGameWorld` |
+| 4 | Challenge, score below the creator's | `headBehind` | `quizRankLine` | learning card, `challengeNote` | `ownGameWorld` | `shareRun` |
+| 5 | `best.isNew` and `best.previous` null | `headFirst` | `scoreLine` | learning card | `shareRecord` | `playAgain` |
+| 6 | `best.isNew` | `headRecord` | `recordLine` | learning card | `shareRecord` | `playAgain` |
+| 7 | Score equals `best.previous` | `headTied` | `scoreLine` | learning card, gap bar | `playAgain` | `shareRun` |
+| 8 | Near | `headNearMiss` | `scoreLine` | learning card, gap bar | `playAgain` | `shareRun` |
+| 9 | End reason `timeout` | `headTimeout` | `scoreLine` | learning card | `playAgain` | `shareRun` |
+| 10 | Otherwise | `headOver` | `scoreLine` | learning card | `playAgain` | `shareRun` |
 
 - Rows 2 to 4 add `recordBadge` under the subline when `best.isNew`, or `recordBadgeFirst` on a first run. Neither names a world rank.
 - A world rank shows only when `result.globalRank` is set, which means a creator run.
@@ -245,7 +245,7 @@ A challenge run is a run on a quiz whose creator is another player, so `creator.
 - Share buttons open a sheet with a preview of the message and two actions.
   - The system share sheet where the browser has one.
   - Else copying text and link to the clipboard, confirmed by "Kopiert!".
-- The preview shows the static `og.png` until [prd-challenge-preview.md](prd-challenge-preview.md) ships.
+- The preview shows the static `og.png`, the image friends receive.
 - The share text holds the score, the level, the run strip, the challenge line and the quiz link. It never names a question, option or country.
 - The run strip in the share text:
   - one square per answer: 🟩 correct, 🟥 wrong, ⏱️ timeout;
@@ -354,10 +354,7 @@ Visual changes have no snapshot tests. The screens in `docs/redesign/screens/` a
 
 - Rule changes. A+ renders [game-rules.md](../game-rules.md).
 - The follow-ups, each absent until its own PRD ships:
-  - the daily quiz: [prd-daily-quiz.md](prd-daily-quiz.md);
-  - per-quiz link preview images: [prd-challenge-preview.md](prd-challenge-preview.md);
   - did-you-know facts and phrases: [prd-did-you-know.md](prd-did-you-know.md);
-  - the overtaken card on home: [prd-overtaken-card.md](prd-overtaken-card.md);
   - a story image in the share sheet: [prd-story-share-image.md](prd-story-share-image.md);
   - curated memory hooks on the learning card: [prd-memory-hooks.md](prd-memory-hooks.md);
   - the installable app with its offline home: [prd-installable-app.md](prd-installable-app.md).
@@ -368,7 +365,7 @@ Visual changes have no snapshot tests. The screens in `docs/redesign/screens/` a
 
 - If the device matrix shows that assistive tech cannot answer on touch, a "one tap" setting follows. It answers on tap after arming.
 - What to watch in `make prod-stats` after release:
-  - the replay share and the challenge share, which should rise;
+  - the replay share and the share of runs started from a share link, which should rise;
   - the median score, which should not drop;
   - the share of runs ending within the first five questions;
   - misses by question type.

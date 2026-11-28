@@ -78,7 +78,7 @@ How a page learns that it is stale:
 | Approach | Effort | Risk | Reversibility | Pick |
 | --- | --- | --- | --- | --- |
 | The page watches `controllerchange`: a new worker taking over a page that already had one marks it stale | Low | A page loaded during a deploy reloads once more | High | **Yes** |
-| The worker posts its build id; the page compares it with a build id meta tag in the shell | Medium | A meta tag, a message and a comparison; the challenge-preview template must keep the tag | High | No |
+| The worker posts its build id; the page compares it with a build id meta tag in the shell | Medium | A meta tag, a message and a comparison | High | No |
 
 Every deploy changes the worker's bytes, so every deploy installs a new worker that takes over open pages.
 The page needs no version of its own.
@@ -144,8 +144,6 @@ The edge serves `/manifest.webmanifest`:
 - an `apple-touch-icon` link;
 - `apple-mobile-web-app-status-bar-style` set to `black-translucent`.
   The installed iOS app then draws under the status bar. The layout already pads by `safe-area-inset-top`.
-
-The three new tags sit outside the marked Open Graph block, so the challenge-preview template `q.html` keeps them.
 
 ### Service worker
 
@@ -223,7 +221,7 @@ A new `install` feature owns the browser's install event, the install row and th
 - The client maps a failed connection and a 502, 503 or 504 to one code. The text therefore names the server, not the player's connection.
 - Its action refetches `/api/me`. The query's own retries run first, as today.
 - The banner matters because the app can now open offline. Without the worker, the browser shows its error page.
-- The leaderboard and challenge pages keep their existing error states with retry.
+- The leaderboard keeps its existing error state with retry. The share page renders a failed lookup as an unknown share, so a start still works.
 
 ### Edge
 
@@ -260,7 +258,7 @@ Tests check what a player sees and what the edge serves.
 
 - The worker's request rule, as a pure function, in one table:
   - `GET /api/me`, `POST /api/runs` and a navigation to `/api/health`: bypass;
-  - navigations to `/`, `/q/<id>` and `/play/<id>`: network first;
+  - navigations to `/`, `/s/<id>` and `/play/<id>`: network first;
   - `GET /assets/<file>`: cache first;
   - `GET /flags/<key>.svg`, `GET /og.png`, a cross-origin request and a `POST` outside `/api`: bypass.
 - The staleness tracker and reload rule, as pure functions in one table:

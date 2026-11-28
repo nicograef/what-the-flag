@@ -130,7 +130,7 @@ The importer writes shipped items only into `Country.Facts` and `Country.PhraseS
 
 - `DidYouKnowCard` as in [design-system.md](../redesign/design-system.md): an `<aside>` on `info-surface`, heading and icon in `info`.
 - A globe icon marks a fact, a speech bubble a phrase set, as in prototypes 06 and 06b.
-- The result's sections list it right after the learning card, in every row that lists the learning card. Gap bar and challenge note follow it.
+- The result's sections list it right after the learning card, in every row that lists the learning card. The gap bar follows it.
 - The source is a link with a 44 px target, like the footer's. Back returns to the same result, because the pick is stable.
 - Phrases form a `<dl>`:
   - each tile is a `<div>` holding a `<dt>` meaning, then a `<dd>` word;

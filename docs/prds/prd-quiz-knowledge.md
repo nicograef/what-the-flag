@@ -108,7 +108,7 @@ There are three contexts, and each rule lives in exactly one of them.
 | --- | --- | --- | --- |
 | Knowledge | `data/`, `cmd/importdata`, `internal/country` | Facts, labels, curated judgements, source interpretation | Question rules |
 | Question engine | `internal/quiz` `question.go`, `options.go`, `generate.go` | Types, tiers, levels, true and contested sets, candidates, option rules | Timing, storage |
-| Game | `internal/quiz` run, service, leaderboards | Runs, clock, quizzes, scores | Facts, option rules |
+| Game | `internal/quiz` run, service, leaderboards | Runs, clock, scores | Facts, option rules |
 
 Adapters (Postgres, HTTP presenter, frontend) only map. Each known duplication gets a decision:
 
@@ -253,7 +253,7 @@ Blocked pairs, a draft for the curator:
 
 ### Ingestion pipeline
 
-The pipeline ends at the embedded artefact, not at Postgres. Postgres stores what play produces: quizzes, questions, runs and answers (D13).
+The pipeline ends at the embedded artefact, not at Postgres. Postgres stores what play produces: runs, the questions they were served and their answers (D13).
 
 | # | Stage | Does | Fails when |
 | --- | --- | --- | --- |

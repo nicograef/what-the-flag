@@ -83,7 +83,7 @@ One neutral rank per level. The label reads "Level {n} · {rank}".
 | wrong | Leider falsch | Not quite |
 | timedOut | Zeit abgelaufen | Time's up |
 | resultSoon | Gleich siehst du dein Ergebnis … | Your result is coming … |
-| nextSoon | Nächste Frage kommt … | Next question … |
+| nextSoon (only after 500 ms of loading) | Nächste Frage kommt … | Next question … |
 | toastRecord | Neuer Rekord! | New record! |
 | toastCreator | Du hast {name} überholt! | You passed {name}! |
 | toastLevel | Level {n} erreicht: {rank} | Level {n} reached: {rank} |
@@ -194,8 +194,6 @@ It stands before a dash or after a colon, as in "Schweiz – Hauptstadt: Bern". 
 | recordBadge | Neuer Rekord · vorher {old} | New record · before {old} |
 | recordBadgeFirst | Dein erster Rekord | Your first record |
 | gapToRecord | Noch {n} bis zum neuen Rekord | {n} more for a new record |
-| runStripWrong (sr) | Dein Lauf: {n} richtig, dann ein Fehler | Your run: {n} correct, then a miss |
-| runStripTimeout (sr) | Dein Lauf: {n} richtig, dann lief die Zeit ab | Your run: {n} correct, then time ran out |
 | runStripCompleted (sr) | Dein Lauf: alle {n} richtig | Your run: all {n} correct |
 | playAgain | Nochmal | Play again |
 | shareRun | Wer schafft mehr als {n}? | Who can beat {n}? |
@@ -261,13 +259,6 @@ These strings ship with their PRD and stay out of `messages.ts` until then.
 
 | PRD | Key | de | en |
 | --- | --- | --- | --- |
-| [Daily quiz](../prds/prd-daily-quiz.md) | dailyTitle | Tagesquiz | Daily quiz |
-| Daily quiz | dailyBody | Gleiche Fragen für alle. Ein Versuch. | Same questions for everyone. One try. |
-| Daily quiz | dailyPlayed | Heute: Platz {rank} mit {n} | Today: rank {rank} with {n} |
-| Daily quiz | dailyHead | Tagesquiz vom {date} | Daily quiz of {date} |
-| Daily quiz | tabToday | Heute | Today |
-| Daily quiz | shareDaily | Tagesquiz {date}: {n} in Folge\n{strip}\n{url} | Daily quiz {date}: {n} in a row\n{strip}\n{url} |
-| Daily quiz | errors.daily_played | Du hast das heutige Tagesquiz schon gespielt. | You've already played today's daily quiz. |
 | [Did you know](../prds/prd-did-you-know.md) | dykTitle | Wusstest du? | Did you know? |
 | Did you know | phrasesTitle | Wusstest du? So spricht man in: {country} | Did you know? This is how they talk in: {country} |
 | Did you know | phraseHello | Hallo | Hello |
@@ -278,17 +269,11 @@ These strings ship with their PRD and stay out of `messages.ts` until then.
 | Did you know | phrasesLanguage | Sprache: {language} | Language: {language} |
 | Did you know | source | Quelle: {source} | Source: {source} |
 | [Generated content](../prds/prd-generated-content.md) | credits | Länderdaten: mledoze/countries (ODbL 1.0), Wikidata, Unicode CLDR, Wikimedia Pageviews, Wikipedia, Wiktionary; Flaggen: flag-icons (MIT) | Country data: mledoze/countries (ODbL 1.0), Wikidata, Unicode CLDR, Wikimedia pageviews, Wikipedia, Wiktionary; Flags: flag-icons (MIT) |
-| [Challenge preview](../prds/prd-challenge-preview.md) | ogTitle | {name} schafft {score}. Und du? | none |
-| Challenge preview | ogDescription | Gleiche Fragen. 15 Sekunden pro Frage. Ein Fehler und es ist vorbei. | none |
-| Challenge preview | inARow | in Folge | none |
-| [Overtaken card](../prds/prd-overtaken-card.md) | overtakenTitle | {name} hat dich überholt | {name} overtook you |
-| Overtaken card | overtakenBody | In {creator}s Quiz: {theirs} gegen deine {yours} | In {creator}'s quiz: {theirs} to your {yours} |
-| Overtaken card | overtakenBodyOwn | In deinem Quiz: {theirs} gegen deine {yours} | In your quiz: {theirs} to your {yours} |
-| Overtaken card | overtakenAction | Zurückholen | Win it back |
+| [Share preview](../prds/prd-share-preview.md) | ogTitle | {name} schafft {score}. Und du? | none |
+| Share preview | ogDescription | Eigenes Spiel, gleiche Regeln: 15 Sekunden pro Frage, ein Fehler und es ist vorbei. | none |
 | [Story share image](../prds/prd-story-share-image.md) | storyShare | Als Story teilen | Share to your story |
 | Story share image | storySave | Story-Bild speichern | Save story image |
-| Story share image | challengeLine | Gleiche Fragen. Schaffst du mehr? | Same questions. Can you beat it? |
-| Story share image | storyAlt | Story-Bild: {n} in Folge, Level {level} | Story image: {n} in a row, level {level} |
+| Story share image | storyAlt | Story-Bild: {name} mit {n} in Folge | Story image: {name} with {n} in a row |
 | [Installable app](../prds/prd-installable-app.md) | installRow | Als App installieren | Install as an app |
 | Installable app | installHide | Ausblenden | Hide |
 | Installable app | installSheetTitle | Zum Home-Bildschirm | Add to Home Screen |
@@ -297,8 +282,8 @@ These strings ship with their PRD and stay out of `messages.ts` until then.
 | Installable app | installStep2 | Wähle „Zum Home-Bildschirm“. | Choose "Add to Home Screen". |
 | Installable app | installStep3 | Tippe auf „Hinzufügen“. | Tap "Add". |
 
-- The challenge preview's strings live in the backend, which serves only German, so they have no English text.
-- `challengeLine` holds the third line of `shareText`; with the story image, `shareText` builds that line from it.
+- The share preview's strings live in the backend, which serves only German, so they have no English text.
+- The story image reads `challengedBy`, `inARow` and `target` from the share page's keys.
 - `credits` is a kept key. Its new text replaces the current one when the generated-content PRD ships.
 - The [memory hooks](../prds/prd-memory-hooks.md) add no key: hook text comes from the data, in both languages.
 - The installable app's offline banner uses the generic error messages and `retry`.

@@ -525,7 +525,7 @@ The catalogue carries shipped items only. Status, basis and hash never reach it.
 
 | Document | Change |
 | --- | --- |
-| `docs/decisions.md` | D17: content comes from two committed build-time layers, derived and drafted. A curator judges each item by id and hash, and the judgement wins. Nothing is generated at runtime |
+| `docs/decisions.md` | The next free D number: content comes from two committed build-time layers, derived and drafted. A curator judges each item by id and hash, and the judgement wins. Nothing is generated at runtime |
 | `docs/UBIQUITOUS_LANGUAGE.md` | The pipeline's follow-up rows move into the main table |
 | `AGENTS.md` | The `content-draft` and `content-judge` targets; the spend rule quoted above; the data row names generated content |
 | `data/SOURCES.md` | Rows for the leads, the Wiktionary entries and the new Wikidata queries; CLDR names likely subtags and script metadata; mledoze names `landlocked` and `area`; the three curated files; the generated folder |
