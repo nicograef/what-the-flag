@@ -316,6 +316,8 @@ A curator writes `hook.DE.flag` into `data/memory-hooks.json`, and `make data` s
   - `TestCheckPhraseSet`, one row per did-you-know check.
   - `TestPhraseSetsFor`: a limited set replaces the unlimited one only for its country.
 
+- **Judging phrase sets**: `make content-judge` routes each id to the curated file of its kind (`phrase.*` → `data/phrase-sets.json`) and keeps that file's other keys, such as `wiktionaryCodes`. `TestStamp` gains `phrase set judged into its own file`.
+
 ### Acceptance criteria
 
 - [ ] `cd backend && go test ./cmd/importdata -count=1 -run '^TestExtractPhrases$' -v | grep -cE -- '--- PASS: TestExtractPhrases/wiktionary_code_(maps_to_itself|without_a_table) ' | grep -qx 2`
@@ -454,6 +456,8 @@ With the owner's approval, `make content-draft SCOPE='ML' SPEND=1` drafts up to 
   - `TestFactCheck` gains `hook number not a catalogue value`.
   - `TestPlanCalls` gains `judged hook not requested`.
   - `TestDraftBatch` gains `hook draft recorded` over a recorded hook reply.
+
+- **Judging drafted hooks**: `make content-judge` routes `hook.*` ids to `data/memory-hooks.json`, keeping its written items. `TestStamp` gains `hook judged into its own file`.
 
 ### Acceptance criteria
 
