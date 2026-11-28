@@ -1,0 +1,233 @@
+package main
+
+import (
+	"bytes"
+	"fmt"
+	"maps"
+	"slices"
+	"strings"
+
+	"golang.org/x/net/html"
+	"golang.org/x/net/html/atom"
+
+	"github.com/nicograef/what-the-flag/internal/content"
+	"github.com/nicograef/what-the-flag/internal/country"
+)
+
+// phraseEntry pins a vendored Wiktionary entry: the word key its translations give and the gloss of the table that holds them.
+type phraseEntry struct {
+	entry, key, gloss string
+}
+
+// phraseEntries lists the five entries in card order. A gloss Wiktionary renames fails the derive stage.
+var phraseEntries = []phraseEntry{
+	{"hello", country.WordHello, "greeting"},
+	{"thank-you", country.WordThanks, "an expression of gratitude"},
+	{"goodbye", country.WordBye, "farewell"},
+	{"yes", country.WordYes, "word used to indicate agreement or acceptance"},
+	{"no", country.WordNo, "used to show disagreement or negation"},
+}
+
+const wiktionarySourceName = "Wiktionary"
+
+// wiktionaryPage is one vendored entry: its manifest row and its rendered translations section.
+type wiktionaryPage struct {
+	entry, title, revision, url string
+	html                        []byte
+}
+
+// phraseTerm is one listed translation: its rendered word, its script class and its rendered transliteration.
+type phraseTerm struct {
+	word, script, tr string
+}
+
+// phraseTables holds the pinned tables' terms, keyed by Wiktionary language code, then by word key, in table order.
+type phraseTables map[string]map[string][]phraseTerm
+
+// extractPhrases reads the table with the pinned gloss from each page, keyed by entry. A page without exactly one
+// such table fails, so a layout change upstream stops the derive stage.
+func extractPhrases(pages map[string][]byte) (phraseTables, error) {
+	tables := phraseTables{}
+	for _, entry := range slices.Sorted(maps.Keys(pages)) {
+		i := slices.IndexFunc(phraseEntries, func(e phraseEntry) bool { return e.entry == entry })
+		if i < 0 {
+			return nil, fmt.Errorf("wiktionary %s: no pinned entry", entry)
+		}
+		pin := phraseEntries[i]
+		doc, err := html.Parse(bytes.NewReader(pages[entry]))
+		if err != nil {
+			return nil, fmt.Errorf("wiktionary %s: %w", entry, err)
+		}
+		var found []*html.Node
+		for n := range doc.Descendants() {
+			if n.DataAtom == atom.Table && hasClass(n, "translations") && attr(n, "data-gloss") == pin.gloss {
+				found = append(found, n)
+			}
+		}
+		if len(found) != 1 {
+			return nil, fmt.Errorf("wiktionary %s: %d translation tables with the gloss %q, want 1; the page or its pinned gloss changed",
+				entry, len(found), pin.gloss)
+		}
+		readTerms(found[0], pin.key, tables)
+	}
+	return tables, nil
+}
+
+// readTerms adds every term of a table under key. A transliteration belongs to the term before it, and a term marked
+// for checking is skipped.
+func readTerms(table *html.Node, key string, tables phraseTables) {
+	var last *phraseTerm
+	var walk func(n *html.Node)
+	walk = func(n *html.Node) {
+		for c := n.FirstChild; c != nil; c = c.NextSibling {
+			switch {
+			case c.Type != html.ElementNode:
+			case hasClass(c, "ttbc"):
+				last = nil
+			case c.DataAtom == atom.Span && hasClass(c, "tr"):
+				if last != nil && last.tr == "" {
+					last.tr = text(c)
+				}
+			case c.DataAtom == atom.Span && attr(c, "lang") != "":
+				code := attr(c, "lang")
+				if tables[code] == nil {
+					tables[code] = map[string][]phraseTerm{}
+				}
+				script, _, _ := strings.Cut(attr(c, "class"), " ")
+				tables[code][key] = append(tables[code][key], phraseTerm{word: text(c), script: script})
+				last = &tables[code][key][len(tables[code][key])-1]
+			default:
+				walk(c)
+			}
+		}
+	}
+	walk(table)
+}
+
+func attr(n *html.Node, name string) string {
+	for _, a := range n.Attr {
+		if a.Key == name {
+			return a.Val
+		}
+	}
+	return ""
+}
+
+func hasClass(n *html.Node, class string) bool {
+	return slices.Contains(strings.Fields(attr(n, "class")), class)
+}
+
+// text returns a node's text content with its whitespace collapsed.
+func text(n *html.Node) string {
+	var b strings.Builder
+	for d := range n.Descendants() {
+		if d.Type == html.TextNode {
+			b.WriteString(d.Data)
+		}
+	}
+	return strings.Join(strings.Fields(b.String()), " ")
+}
+
+// wiktionaryCode returns the code and script Wiktionary lists a catalogue language under.
+func wiktionaryCode(codes map[string]content.WiktionaryCode, lang string) content.WiktionaryCode {
+	if wc, ok := codes[lang]; ok {
+		return wc
+	}
+	return content.WiktionaryCode{Code: lang}
+}
+
+// phraseWords returns the first listed term per word key, in card order, of a Wiktionary code in its script, if it names one.
+func phraseWords(tables phraseTables, wc content.WiktionaryCode) []country.Word {
+	var words []country.Word
+	for _, e := range phraseEntries {
+		for _, t := range tables[wc.Code][e.key] {
+			if wc.Script == "" || t.script == wc.Script {
+				words = append(words, country.Word{Key: e.key, Word: t.word, Transliteration: t.tr})
+				break
+			}
+		}
+	}
+	return words
+}
+
+// checkWiktionaryCodes reports a wiktionaryCodes entry that maps a code to itself, or to a code and script no table
+// holds, as problems, and the official languages without a table row as one warn line.
+func checkWiktionaryCodes(codes map[string]content.WiktionaryCode, tables phraseTables, languages []string) (warnings, problems []string) {
+	for _, lang := range slices.Sorted(maps.Keys(codes)) {
+		wc := codes[lang]
+		switch {
+		case wc.Code == lang:
+			problems = append(problems, fmt.Sprintf("%s: wiktionaryCodes maps %s to itself; drop the entry", content.CuratedPhraseSetsPath, lang))
+		case len(phraseWords(tables, wc)) == 0:
+			target := wc.Code
+			if wc.Script != "" {
+				target += " in " + wc.Script
+			}
+			problems = append(problems, fmt.Sprintf("%s: wiktionaryCodes maps %s to %s, which no Wiktionary table holds",
+				content.CuratedPhraseSetsPath, lang, target))
+		}
+	}
+	var missing []string
+	for _, lang := range languages {
+		if len(phraseWords(tables, wiktionaryCode(codes, lang))) == 0 {
+			missing = append(missing, lang)
+		}
+	}
+	if len(missing) > 0 {
+		warnings = append(warnings, fmt.Sprintf("%d official languages have no Wiktionary row: %s", len(missing), strings.Join(missing, " ")))
+	}
+	return warnings, problems
+}
+
+// derivePhraseSets renders one phrase set per language with at least one word. Its dir follows the mapped script, else the
+// language's likely script; a script without metadata is a problem.
+func derivePhraseSets(src sources, tables phraseTables, languages []string) ([]content.Item, []string) {
+	var p problems
+	basis := map[string]string{}
+	var hello string
+	for _, page := range src.wiktionary {
+		basis[page.entry] = page.revision
+		if page.entry == phraseEntries[0].entry {
+			hello = page.url
+		}
+	}
+	var items []content.Item
+	for _, lang := range languages {
+		wc := wiktionaryCode(src.content.WiktionaryCodes, lang)
+		words := phraseWords(tables, wc)
+		if len(words) == 0 {
+			continue
+		}
+		script := wc.Script
+		if script == "" {
+			script = src.likelyScripts[lang]
+		}
+		if script == "" {
+			base, _, _ := strings.Cut(lang, "-")
+			script = src.likelyScripts[base]
+		}
+		dir, ok := src.scriptDirs[script]
+		if !ok {
+			p.add("phrases.%s: script %q has no CLDR script metadata", lang, script)
+			continue
+		}
+		items = append(items, content.Item{
+			ID: content.KindPhrases + "." + lang, Language: lang, Lang: lang, Dir: dir, Words: words,
+			Source: country.Source{Name: wiktionarySourceName, URL: hello}, Basis: maps.Clone(basis),
+		})
+	}
+	return items, p
+}
+
+// phraseLanguages returns the pool's official languages other than de and en, sorted.
+func phraseLanguages(ds country.Dataset) []string {
+	set := map[string]bool{}
+	for _, c := range ds.Countries {
+		for _, l := range c.Languages {
+			if !content.UILanguage(l) {
+				set[l] = true
+			}
+		}
+	}
+	return slices.Sorted(maps.Keys(set))
+}

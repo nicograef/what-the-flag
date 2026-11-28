@@ -23,6 +23,10 @@ const (
 	cldrDir           = "data/sources/cldr"
 	cldrAliasesPath   = "data/sources/cldr/supplemental/aliases.json"
 	territoryInfoPath = "data/sources/cldr/supplemental/territoryInfo.json"
+	likelySubtagsPath = "data/sources/cldr/supplemental/likelySubtags.json"
+	scriptMetaPath    = "data/sources/cldr/scriptMetadata.json"
+	wiktionaryDir     = "data/sources/wiktionary"
+	wiktionaryHeader  = "entry,title,revision,url"
 	capitalsPath      = "data/sources/wikidata/capitals.csv"
 	flagSourceDir     = "data/sources/flag-icons/4x3"
 	flagLicensePath   = "data/sources/flag-icons/LICENSE"
@@ -60,6 +64,11 @@ type sources struct {
 	overrides   overrides
 	dataLicense []byte
 	flagLicense []byte
+	// likelyScripts maps a CLDR language tag to its likely script; scriptDirs maps a script to ltr or rtl.
+	likelyScripts map[string]string
+	scriptDirs    map[string]string
+	// wiktionary holds the vendored Wiktionary entries in manifest order.
+	wiktionary []wiktionaryPage
 	// content holds the curated content files; the derived ones are the importer's own output.
 	content content.Files
 }
@@ -250,6 +259,12 @@ func readSources(root *os.Root) (sources, error) {
 	if err := readCLDR(root, &src); err != nil {
 		return sources{}, err
 	}
+	if err := readScripts(root, &src); err != nil {
+		return sources{}, err
+	}
+	if src.wiktionary, err = readWiktionary(root); err != nil {
+		return sources{}, err
+	}
 	if src.capitals, err = readCapitals(root); err != nil {
 		return sources{}, err
 	}
@@ -399,6 +414,85 @@ func readCLDR(root *os.Root, src *sources) error {
 		src.territoryLanguages[territory] = langs
 	}
 	return nil
+}
+
+// readScripts fills the likely script of each language tag and the direction of each script.
+func readScripts(root *os.Root, src *sources) error {
+	raw, err := root.ReadFile(likelySubtagsPath)
+	if err != nil {
+		return err
+	}
+	var likely struct {
+		Supplemental struct {
+			LikelySubtags map[string]string `json:"likelySubtags"`
+		} `json:"supplemental"`
+	}
+	if err := json.Unmarshal(raw, &likely); err != nil {
+		return fmt.Errorf("%s: %w", likelySubtagsPath, err)
+	}
+	src.likelyScripts = map[string]string{}
+	for tag, full := range likely.Supplemental.LikelySubtags {
+		// A full tag is language-Script-Region, such as hu-Latn-HU.
+		if parts := strings.Split(full, "-"); len(parts) == 3 {
+			src.likelyScripts[tag] = parts[1]
+		}
+	}
+	if raw, err = root.ReadFile(scriptMetaPath); err != nil {
+		return err
+	}
+	var meta struct {
+		ScriptMetadata map[string]struct {
+			RTL string `json:"rtl"`
+		} `json:"scriptMetadata"`
+	}
+	if err := json.Unmarshal(raw, &meta); err != nil {
+		return fmt.Errorf("%s: %w", scriptMetaPath, err)
+	}
+	src.scriptDirs = map[string]string{}
+	for script, m := range meta.ScriptMetadata {
+		switch m.RTL {
+		case "YES":
+			src.scriptDirs[script] = content.DirRTL
+		case "NO":
+			src.scriptDirs[script] = content.DirLTR
+		case "UNKNOWN":
+			// A script CLDR gives no direction, such as Braille, takes none; a phrase set in it fails the derive stage.
+		default:
+			return fmt.Errorf("%s: %s: rtl %q is none of YES, NO and UNKNOWN", scriptMetaPath, script, m.RTL)
+		}
+	}
+	return nil
+}
+
+// readWiktionary reads the manifest, which must list each pinned entry once, and each entry's page.
+func readWiktionary(root *os.Root) ([]wiktionaryPage, error) {
+	manifest := path.Join(wiktionaryDir, "manifest.csv")
+	records, err := readCSV(root, manifest, wiktionaryHeader)
+	if err != nil {
+		return nil, err
+	}
+	var pages []wiktionaryPage
+	for _, rec := range records {
+		page := wiktionaryPage{entry: rec[0], title: rec[1], revision: rec[2], url: rec[3]}
+		switch {
+		case !slices.ContainsFunc(phraseEntries, func(e phraseEntry) bool { return e.entry == page.entry }):
+			return nil, fmt.Errorf("%s: entry %q is not pinned", manifest, page.entry)
+		case slices.ContainsFunc(pages, func(p wiktionaryPage) bool { return p.entry == page.entry }):
+			return nil, fmt.Errorf("%s: entry %q occurs twice", manifest, page.entry)
+		case strings.Trim(page.revision, "0123456789") != "" || page.revision == "":
+			return nil, fmt.Errorf("%s: %s: revision %q is no number", manifest, page.entry, page.revision)
+		case !strings.HasPrefix(page.url, "https://en.wiktionary.org/wiki/"):
+			return nil, fmt.Errorf("%s: %s: url %q is no English Wiktionary page", manifest, page.entry, page.url)
+		}
+		if page.html, err = root.ReadFile(path.Join(wiktionaryDir, page.entry+".html")); err != nil {
+			return nil, err
+		}
+		pages = append(pages, page)
+	}
+	if len(pages) != len(phraseEntries) {
+		return nil, fmt.Errorf("%s: %d entries, want the %d pinned ones", manifest, len(pages), len(phraseEntries))
+	}
+	return pages, nil
 }
 
 func setLabel(labels map[string]country.Names, code, lang, name string) {
