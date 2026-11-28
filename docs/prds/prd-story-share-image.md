@@ -87,15 +87,15 @@ The owner approves the look on the device check.
   - the dare at 64 px, weight 800, `foreground`, the name in `accent`;
   - the medallion, the in-app medallion scaled by 480/148:
     - an `accent` disc of 480 px, a 32 px `surface` ring and a 6 px `border` ring outside it, 556 px in all;
-    - the score at 233 px, line height 0.85, weight 800, tabular digits, `accent-ink`;
+    - the score at 233 px, line height 0.85, weight 800, `accent-ink`;
     - `inARow` below it at 48 px, weight 700, `accent-ink`;
   - the target at 56 px, weight 700, `foreground-soft`;
   - the link at 32 px, weight 700, `accent`, on one line.
 - The dare and the target each wrap at spaces into at most two lines. The dare then shrinks to fit 960 px, down to 40 px.
 - A 20-rune name, the maximum, fits 960 px at 40 px without a space (estimate).
-- The link shrinks to fit 960 px, down to 24 px. Still too wide, it breaks after `/s/` into two centred lines.
+- The link shrinks to fit 960 px, with no line break and no floor.
 - The link has 55 characters in production. At about 0.55 em per glyph it fits at about 31 px. This is an estimate, not a measurement.
-- The longest content sets the vertical budget: 77 + 154 (two dare lines) + 556 + 134 (two target lines) + 58 (two link lines at 24 px) + 4 × 40 = 1139 px ≤ 1420 px.
+- The longest content sets the vertical budget: 77 + 154 (two dare lines) + 556 + 134 (two target lines) + 38 + 4 × 40 = 1119 px ≤ 1420 px.
 - Colours come from the CSS variables on the root element, so the tokens of D15 stay the one source.
 - The mark is drawn from the navbar's two SVG paths.
 - The font is the app's `Baloo 2 Variable` family. Painting waits until the weights 700 and 800 have loaded.
@@ -164,8 +164,8 @@ The full link wins because a viewer can copy it from a screenshot with Live Text
 ## Testing Decisions
 
 - A pure test of the layout, beside the share text test. Every box stays inside 1080×1920 and between y 250 and 1670:
-  - a score of 7 with one-line dare and target;
-  - two dare lines, two target lines and two link lines together still fit the band;
+  - a score of 7 with a one-line dare and a two-line target;
+  - two dare lines and two target lines together still fit the band;
   - a completed run of 197 dares 197.
 - Copy: none, covered by the message typing that requires both locales.
 - Painter and share branch: none in CI.
