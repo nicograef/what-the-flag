@@ -1,0 +1,603 @@
+iso2,property,item,labelEn,labelDe,elevation,country
+AD,P1589,http://www.wikidata.org/entity/Q24853,Gran Valira,Valira,,http://www.wikidata.org/entity/Q228
+AD,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q228
+AD,P610,http://www.wikidata.org/entity/Q62467,Coma Pedrosa,Comapedrosa,2942.0,http://www.wikidata.org/entity/Q228
+AE,P1589,http://www.wikidata.org/entity/Q34675,Persian Gulf,Persischer Golf,,http://www.wikidata.org/entity/Q878
+AE,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q878
+AE,P610,http://www.wikidata.org/entity/Q3492099,Jebel Jais,Dschabal Jais,1911.0,http://www.wikidata.org/entity/Q878
+AF,P1589,http://www.wikidata.org/entity/Q8493,Amu Darya,Amudarja,29.0,http://www.wikidata.org/entity/Q889
+AF,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q889
+AF,P610,http://www.wikidata.org/entity/Q271700,Noshaq,Noshak,7492.0,http://www.wikidata.org/entity/Q889
+AG,P1589,http://www.wikidata.org/entity/Q1247,Caribbean Sea,Karibisches Meer,0.0,http://www.wikidata.org/entity/Q781
+AG,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q781
+AG,P610,http://www.wikidata.org/entity/Q1718336,Mount Obama,Mount Obama,402.0,http://www.wikidata.org/entity/Q781
+AL,P1589,http://www.wikidata.org/entity/Q13924,Adriatic Sea,Adriatisches Meer,0.0,http://www.wikidata.org/entity/Q222
+AL,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q222
+AL,P610,http://www.wikidata.org/entity/Q912579,Korab,Korab,2764.0,http://www.wikidata.org/entity/Q222
+AM,P1589,http://www.wikidata.org/entity/Q1140988,Debed,Debed,,http://www.wikidata.org/entity/Q399
+AM,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q399
+AM,P610,http://www.wikidata.org/entity/Q203568,Mount Aragats,Aragaz,4090.0,http://www.wikidata.org/entity/Q399
+AO,P1589,http://www.wikidata.org/entity/Q97,Atlantic Ocean,Atlantischer Ozean,0.0,http://www.wikidata.org/entity/Q916
+AO,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q916
+AO,P610,http://www.wikidata.org/entity/Q1348116,Mount Moco,Môco,2619.0,http://www.wikidata.org/entity/Q916
+AR,P1589,http://www.wikidata.org/entity/Q1780252,Laguna del Carbón,Laguna del Carbón,-105.0,http://www.wikidata.org/entity/Q414
+AR,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q414
+AR,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q414
+AR,P610,http://www.wikidata.org/entity/Q39739,Aconcagua,Aconcagua,6962.0,http://www.wikidata.org/entity/Q414
+AT,P1589,http://www.wikidata.org/entity/Q6396,Neusiedl Lake,Neusiedler See,115.45,http://www.wikidata.org/entity/Q40
+AT,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q40
+AT,P610,http://www.wikidata.org/entity/Q3388,Grossglockner,Großglockner,3798.0,http://www.wikidata.org/entity/Q40
+AU,P1589,http://www.wikidata.org/entity/Q179970,Kati Thanda–Lake Eyre,Kati Thanda–Lake Eyre,-15.0,http://www.wikidata.org/entity/Q408
+AU,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q408
+AU,P610,http://www.wikidata.org/entity/Q2114101,Mawson Peak,Mawson Peak,2745.0,http://www.wikidata.org/entity/Q408
+AZ,P1589,http://www.wikidata.org/entity/Q5484,Caspian Sea,Kaspisches Meer,-28.0,http://www.wikidata.org/entity/Q227
+AZ,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q227
+AZ,P610,http://www.wikidata.org/entity/Q725591,Mount Bazardüzü,Bazardüzü,2706.0,http://www.wikidata.org/entity/Q227
+AZ,P610,http://www.wikidata.org/entity/Q725591,Mount Bazardüzü,Bazardüzü,4466.0,http://www.wikidata.org/entity/Q227
+BA,P1589,http://www.wikidata.org/entity/Q13924,Adriatic Sea,Adriatisches Meer,0.0,http://www.wikidata.org/entity/Q225
+BA,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q225
+BA,P610,http://www.wikidata.org/entity/Q837723,Maglić,Maglić,2386.0,http://www.wikidata.org/entity/Q225
+BB,P1589,http://www.wikidata.org/entity/Q97,Atlantic Ocean,Atlantischer Ozean,0.0,http://www.wikidata.org/entity/Q244
+BB,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q244
+BB,P610,http://www.wikidata.org/entity/Q1854502,Mount Hillaby,Mount Hillaby,340.0,http://www.wikidata.org/entity/Q244
+BD,P1589,http://www.wikidata.org/entity/Q38684,Bay of Bengal,Golf von Bengalen,,http://www.wikidata.org/entity/Q902
+BD,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q902
+BD,P610,http://www.wikidata.org/entity/Q2696459,Mowdok tiang,Mowdok Mual,1054.0,http://www.wikidata.org/entity/Q902
+BE,P1589,http://www.wikidata.org/entity/Q2417076,De Moeren,De Moeren,,http://www.wikidata.org/entity/Q31
+BE,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q31
+BE,P610,http://www.wikidata.org/entity/Q322824,Signal de Botrange,Botrange,694.24,http://www.wikidata.org/entity/Q31
+BF,P1589,http://www.wikidata.org/entity/Q1256528,Black Volta,Schwarzer Volta,75.0,http://www.wikidata.org/entity/Q965
+BF,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q965
+BF,P610,http://www.wikidata.org/entity/Q116675,Mount Tenakourou,Tena Kourou,749.0,http://www.wikidata.org/entity/Q965
+BG,P1589,http://www.wikidata.org/entity/Q166,Black Sea,Schwarzes Meer,,http://www.wikidata.org/entity/Q219
+BG,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q219
+BG,P610,http://www.wikidata.org/entity/Q209341,Musala,Musala,2925.4,http://www.wikidata.org/entity/Q219
+BH,P1589,http://www.wikidata.org/entity/Q34675,Persian Gulf,Persischer Golf,,http://www.wikidata.org/entity/Q398
+BH,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q398
+BH,P610,http://www.wikidata.org/entity/Q1032812,Mountain of Smoke,Dschabal ad-Duchan,134.0,http://www.wikidata.org/entity/Q398
+BI,P1589,http://www.wikidata.org/entity/Q5511,Lake Tanganyika,Tanganjikasee,773.0,http://www.wikidata.org/entity/Q967
+BI,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q967
+BI,P610,http://www.wikidata.org/entity/Q1649074,Mount Heha,Mont Heha,2684.0,http://www.wikidata.org/entity/Q967
+BJ,P1589,http://www.wikidata.org/entity/Q47530,Bight of Benin,Bucht von Benin,0.0,http://www.wikidata.org/entity/Q962
+BJ,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q962
+BJ,P610,http://www.wikidata.org/entity/Q923330,Mont Sokbaro,Mont Sokbaro,658.0,http://www.wikidata.org/entity/Q962
+BN,P1589,http://www.wikidata.org/entity/Q37660,South China Sea,Südchinesisches Meer,,http://www.wikidata.org/entity/Q921
+BN,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q921
+BN,P610,http://www.wikidata.org/entity/Q1003282,Bukit Pagon,Bukit Pagon,1850.0,http://www.wikidata.org/entity/Q921
+BO,P1589,http://www.wikidata.org/entity/Q179396,Paraguay River,Río Paraguay,300.0,http://www.wikidata.org/entity/Q750
+BO,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q750
+BO,P610,http://www.wikidata.org/entity/Q272593,Nevado Sajama,Sajama,6542.0,http://www.wikidata.org/entity/Q750
+BR,P1589,http://www.wikidata.org/entity/Q97,Atlantic Ocean,Atlantischer Ozean,0.0,http://www.wikidata.org/entity/Q155
+BR,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q155
+BR,P610,http://www.wikidata.org/entity/Q739484,Pico da Neblina,Pico da Neblina,2994.0,http://www.wikidata.org/entity/Q155
+BS,P1589,http://www.wikidata.org/entity/Q97,Atlantic Ocean,Atlantischer Ozean,0.0,http://www.wikidata.org/entity/Q778
+BS,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q778
+BS,P610,http://www.wikidata.org/entity/Q746274,Mount Alvernia,Mount Alvernia,63.0,http://www.wikidata.org/entity/Q778
+BT,P1589,http://www.wikidata.org/entity/Q5305803,Drangme Chhu,Drangme Chhu,,http://www.wikidata.org/entity/Q917
+BT,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q917
+BT,P610,http://www.wikidata.org/entity/Q219986,Gangkhar Puensum,Gangkhar Puensum,7570.0,http://www.wikidata.org/entity/Q917
+BW,P1589,http://www.wikidata.org/entity/Q173017,Limpopo River,Limpopo,513.0,http://www.wikidata.org/entity/Q963
+BW,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q963
+BW,P610,http://www.wikidata.org/entity/Q3491942,Otse Hill,Otse Hill,1491.0,http://www.wikidata.org/entity/Q963
+BY,P1589,http://www.wikidata.org/entity/Q5622,Neman,Memel,,http://www.wikidata.org/entity/Q184
+BY,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q184
+BY,P610,http://www.wikidata.org/entity/Q921447,Dziaržynkaja hara,Dsjarschynskaja Hara,345.0,http://www.wikidata.org/entity/Q184
+BZ,P1589,http://www.wikidata.org/entity/Q1247,Caribbean Sea,Karibisches Meer,0.0,http://www.wikidata.org/entity/Q242
+BZ,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q242
+BZ,P610,http://www.wikidata.org/entity/Q47490,Doyle's Delight,Doyle’s Delight,1124.0,http://www.wikidata.org/entity/Q242
+CA,P1589,http://www.wikidata.org/entity/Q788,Arctic Ocean,Arktischer Ozean,0.0,http://www.wikidata.org/entity/Q16
+CA,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q16
+CA,P610,http://www.wikidata.org/entity/Q120306,Mount Logan,Mount Logan,5959.0,http://www.wikidata.org/entity/Q16
+CD,P1589,http://www.wikidata.org/entity/Q97,Atlantic Ocean,Atlantischer Ozean,0.0,http://www.wikidata.org/entity/Q974
+CD,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q974
+CD,P610,http://www.wikidata.org/entity/Q221666,Mount Stanley,Mount Stanley,5109.0,http://www.wikidata.org/entity/Q974
+CF,P1589,http://www.wikidata.org/entity/Q171649,Ubangi River,Ubangi,335.0,http://www.wikidata.org/entity/Q929
+CF,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q929
+CF,P610,http://www.wikidata.org/entity/Q2422162,Mont Ngaoui,Ngaoui,1410.0,http://www.wikidata.org/entity/Q929
+CG,P1589,http://www.wikidata.org/entity/Q97,Atlantic Ocean,Atlantischer Ozean,0.0,http://www.wikidata.org/entity/Q971
+CG,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q971
+CG,P610,http://www.wikidata.org/entity/Q3113296,Mont Nabemba,Mont Nabebe,1020.0,http://www.wikidata.org/entity/Q971
+CH,P1589,http://www.wikidata.org/entity/Q14379,Lake Maggiore,Lago Maggiore,193.0,http://www.wikidata.org/entity/Q39
+CH,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q39
+CH,P610,http://www.wikidata.org/entity/Q3403,Dufourspitze,Dufourspitze,4634.0,http://www.wikidata.org/entity/Q39
+CI,P1589,http://www.wikidata.org/entity/Q41430,Gulf of Guinea,Golf von Guinea,0.0,http://www.wikidata.org/entity/Q1008
+CI,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q1008
+CI,P610,http://www.wikidata.org/entity/Q849129,Mount Richard-Molard,Mont Nimba,1752.0,http://www.wikidata.org/entity/Q1008
+CL,P1589,http://www.wikidata.org/entity/Q98,Pacific Ocean,Pazifischer Ozean,0.0,http://www.wikidata.org/entity/Q298
+CL,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q298
+CL,P610,http://www.wikidata.org/entity/Q233836,Ojos del Salado,Nevado Ojos del Salado,6893.0,http://www.wikidata.org/entity/Q298
+CM,P1589,http://www.wikidata.org/entity/Q999031,Bight of Biafra,Bucht von Bonny,0.0,http://www.wikidata.org/entity/Q1009
+CM,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q1009
+CM,P610,http://www.wikidata.org/entity/Q190562,Mount Cameroon,Kamerunberg,4095.0,http://www.wikidata.org/entity/Q1009
+CN,P1589,http://www.wikidata.org/entity/Q792880,Ayding Lake,Aydingköl,-154.0,http://www.wikidata.org/entity/Q148
+CN,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q148
+CN,P610,http://www.wikidata.org/entity/Q513,Mount Everest,Mount Everest,8848.86,http://www.wikidata.org/entity/Q148
+CO,P1589,http://www.wikidata.org/entity/Q98,Pacific Ocean,Pazifischer Ozean,0.0,http://www.wikidata.org/entity/Q739
+CO,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q739
+CO,P610,http://www.wikidata.org/entity/Q338790,Pico Simón Bolívar,Pico Simón Bolívar,5775.0,http://www.wikidata.org/entity/Q739
+CO,P610,http://www.wikidata.org/entity/Q578862,Pico Cristóbal Colón,Pico Cristóbal Colón,5775.0,http://www.wikidata.org/entity/Q739
+CR,P1589,http://www.wikidata.org/entity/Q1247,Caribbean Sea,Karibisches Meer,0.0,http://www.wikidata.org/entity/Q800
+CR,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q800
+CR,P610,http://www.wikidata.org/entity/Q252362,Cerro Chirripó,Cerro Chirripó,3820.0,http://www.wikidata.org/entity/Q800
+CU,P1589,http://www.wikidata.org/entity/Q1247,Caribbean Sea,Karibisches Meer,0.0,http://www.wikidata.org/entity/Q241
+CU,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q241
+CU,P610,http://www.wikidata.org/entity/Q1145743,Pico Turquino,Pico Turquino,1974.0,http://www.wikidata.org/entity/Q241
+CV,P1589,http://www.wikidata.org/entity/Q65688954,Pedra de Lume salt ponds,Pedra de Lume salt ponds,-30.0,http://www.wikidata.org/entity/Q1011
+CV,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q1011
+CV,P610,http://www.wikidata.org/entity/Q499108,Pico do Fogo,Pico do Fogo,2829.0,http://www.wikidata.org/entity/Q1011
+CY,P1589,http://www.wikidata.org/entity/Q4918,Mediterranean Sea,Mittelmeer,0.0,http://www.wikidata.org/entity/Q229
+CY,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q229
+CY,P610,http://www.wikidata.org/entity/Q819979,Mount Olympus,Olympos,1952.0,http://www.wikidata.org/entity/Q229
+CZ,P1589,http://www.wikidata.org/entity/Q1644,Elbe,Elbe,,http://www.wikidata.org/entity/Q213
+CZ,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q213
+CZ,P610,http://www.wikidata.org/entity/Q617511,Sněžka,Schneekoppe,1603.3,http://www.wikidata.org/entity/Q213
+DE,P1589,http://www.wikidata.org/entity/Q514001,Neuendorf-Sachsenbande,Neuendorf-Sachsenbande,5.0,http://www.wikidata.org/entity/Q183
+DE,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q183
+DE,P610,http://www.wikidata.org/entity/Q3375,Zugspitze,Zugspitze,2962.06,http://www.wikidata.org/entity/Q183
+DJ,P1589,http://www.wikidata.org/entity/Q81239,Lake Assal,Assalsee,-153.0,http://www.wikidata.org/entity/Q977
+DJ,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q977
+DJ,P610,http://www.wikidata.org/entity/Q1951029,Mousa Ali,Mousa Alli,2028.0,http://www.wikidata.org/entity/Q977
+DK,P1589,http://www.wikidata.org/entity/Q1801605,Lammefjord,Lammefjord,,http://www.wikidata.org/entity/Q35
+DK,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q35
+DK,P610,http://www.wikidata.org/entity/Q689106,Møllehøj,Møllehøj,170.86,http://www.wikidata.org/entity/Q35
+DM,P1589,http://www.wikidata.org/entity/Q1247,Caribbean Sea,Karibisches Meer,0.0,http://www.wikidata.org/entity/Q784
+DM,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q784
+DM,P610,http://www.wikidata.org/entity/Q1638549,Morne Diablotins,Morne Diablotins,1447.0,http://www.wikidata.org/entity/Q784
+DO,P1589,http://www.wikidata.org/entity/Q1464758,Lake Enriquillo,Lago Enriquillo,-46.0,http://www.wikidata.org/entity/Q786
+DO,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q786
+DO,P610,http://www.wikidata.org/entity/Q783742,Pico Duarte,Pico Duarte,3101.0,http://www.wikidata.org/entity/Q786
+DZ,P1589,http://www.wikidata.org/entity/Q584255,Chott Melrhir,Schott Melghir,-35.0,http://www.wikidata.org/entity/Q262
+DZ,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q262
+DZ,P610,http://www.wikidata.org/entity/Q822326,Mount Tahat,Tahat,2908.0,http://www.wikidata.org/entity/Q262
+DZ,P610,http://www.wikidata.org/entity/Q822326,Mount Tahat,Tahat,2918.0,http://www.wikidata.org/entity/Q262
+EC,P1589,http://www.wikidata.org/entity/Q98,Pacific Ocean,Pazifischer Ozean,0.0,http://www.wikidata.org/entity/Q736
+EC,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q736
+EC,P610,http://www.wikidata.org/entity/Q14081,Chimborazo,Chimborazo,6263.47,http://www.wikidata.org/entity/Q736
+EE,P1589,http://www.wikidata.org/entity/Q545,Baltic Sea,Ostsee,0.0,http://www.wikidata.org/entity/Q191
+EE,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q191
+EE,P610,http://www.wikidata.org/entity/Q504991,Suur Munamägi,Suur Munamägi,317.4,http://www.wikidata.org/entity/Q191
+EG,P1589,http://www.wikidata.org/entity/Q841050,Qattara Depression,Qattara-Senke,-134.0,http://www.wikidata.org/entity/Q79
+EG,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q79
+EG,P610,http://www.wikidata.org/entity/Q1140642,Mount Catherine,Dschabal Katrin,2629.0,http://www.wikidata.org/entity/Q79
+EG,P610,http://www.wikidata.org/entity/Q1140642,Mount Catherine,Dschabal Katrin,2637.0,http://www.wikidata.org/entity/Q79
+ER,P1589,http://www.wikidata.org/entity/Q612647,Lake Kulul,Kulul,-75.0,http://www.wikidata.org/entity/Q986
+ER,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q986
+ER,P610,http://www.wikidata.org/entity/Q1753730,Emba Soira,Soira,3013.0,http://www.wikidata.org/entity/Q986
+ER,P610,http://www.wikidata.org/entity/Q1753730,Emba Soira,Soira,3018.0,http://www.wikidata.org/entity/Q986
+ES,P1589,http://www.wikidata.org/entity/Q5775782,Mina de Las Cruces,Mina de Las Cruces,,http://www.wikidata.org/entity/Q29
+ES,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q29
+ES,P610,http://www.wikidata.org/entity/Q38954,Teide,Teide,3715.0,http://www.wikidata.org/entity/Q29
+ET,P1589,http://www.wikidata.org/entity/Q14213070,Danakil Depression,Danakil-Senke,-125.0,http://www.wikidata.org/entity/Q115
+ET,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q115
+ET,P610,http://www.wikidata.org/entity/Q275435,Ras Dashen,Ras Daschän,4533.0,http://www.wikidata.org/entity/Q115
+FI,P1589,http://www.wikidata.org/entity/Q545,Baltic Sea,Ostsee,0.0,http://www.wikidata.org/entity/Q33
+FI,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q33
+FI,P610,http://www.wikidata.org/entity/Q216035,Halti,Haltitunturi,1361.4,http://www.wikidata.org/entity/Q33
+FJ,P1589,http://www.wikidata.org/entity/Q98,Pacific Ocean,Pazifischer Ozean,0.0,http://www.wikidata.org/entity/Q712
+FJ,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q712
+FJ,P610,http://www.wikidata.org/entity/Q1513944,Mount Tomanivi,Tomanivi,1324.0,http://www.wikidata.org/entity/Q712
+FM,P1589,http://www.wikidata.org/entity/Q98,Pacific Ocean,Pazifischer Ozean,0.0,http://www.wikidata.org/entity/Q702
+FM,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q702
+FM,P610,http://www.wikidata.org/entity/Q1236265,Dolohmwar,Dolohmwar,791.0,http://www.wikidata.org/entity/Q702
+FR,P1589,http://www.wikidata.org/entity/Q3591700,Étang de Lavalduc,Étang de Lavalduc,-10.0,http://www.wikidata.org/entity/Q142
+FR,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q142
+FR,P610,http://www.wikidata.org/entity/Q583,Mont Blanc,Mont Blanc,4805.59,http://www.wikidata.org/entity/Q142
+GA,P1589,http://www.wikidata.org/entity/Q97,Atlantic Ocean,Atlantischer Ozean,0.0,http://www.wikidata.org/entity/Q1000
+GA,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q1000
+GA,P610,http://www.wikidata.org/entity/Q3210770,Mont Bengoué,Mont Bengoué,1070.0,http://www.wikidata.org/entity/Q1000
+GB,P1589,http://www.wikidata.org/entity/Q1404827,The Fens,Fens,,http://www.wikidata.org/entity/Q145
+GB,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q145
+GB,P610,http://www.wikidata.org/entity/Q104674,Ben Nevis,Ben Nevis,1344.527,http://www.wikidata.org/entity/Q145
+GD,P1589,http://www.wikidata.org/entity/Q1247,Caribbean Sea,Karibisches Meer,0.0,http://www.wikidata.org/entity/Q769
+GD,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q769
+GD,P610,http://www.wikidata.org/entity/Q525281,Mount Saint Catherine,Mount Saint Catherine,840.0,http://www.wikidata.org/entity/Q769
+GE,P1589,http://www.wikidata.org/entity/Q166,Black Sea,Schwarzes Meer,,http://www.wikidata.org/entity/Q230
+GE,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q230
+GE,P610,http://www.wikidata.org/entity/Q217457,Shkhara,Schchara,5193.2,http://www.wikidata.org/entity/Q230
+GH,P1589,http://www.wikidata.org/entity/Q41430,Gulf of Guinea,Golf von Guinea,0.0,http://www.wikidata.org/entity/Q117
+GH,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q117
+GH,P610,http://www.wikidata.org/entity/Q635179,Mount Afadja,Afadjato,885.0,http://www.wikidata.org/entity/Q117
+GH,P610,http://www.wikidata.org/entity/Q635179,Mount Afadja,Afadjato,885.1409424,http://www.wikidata.org/entity/Q117
+GI,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q1410
+GM,P1589,http://www.wikidata.org/entity/Q97,Atlantic Ocean,Atlantischer Ozean,0.0,http://www.wikidata.org/entity/Q1005
+GM,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q1005
+GN,P1589,http://www.wikidata.org/entity/Q97,Atlantic Ocean,Atlantischer Ozean,0.0,http://www.wikidata.org/entity/Q1006
+GN,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q1006
+GN,P610,http://www.wikidata.org/entity/Q849129,Mount Richard-Molard,Mont Nimba,1752.0,http://www.wikidata.org/entity/Q1006
+GQ,P1589,http://www.wikidata.org/entity/Q97,Atlantic Ocean,Atlantischer Ozean,0.0,http://www.wikidata.org/entity/Q983
+GQ,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q983
+GQ,P610,http://www.wikidata.org/entity/Q1518286,Pico Basilé,Pico Basilé,3011.0,http://www.wikidata.org/entity/Q983
+GR,P1589,http://www.wikidata.org/entity/Q1027846,Calypso Deep,Calypsotief,-5269.0,http://www.wikidata.org/entity/Q41
+GR,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q41
+GR,P610,http://www.wikidata.org/entity/Q80344,Mount Olympus,Berg Olymp,2917.727,http://www.wikidata.org/entity/Q41
+GT,P1589,http://www.wikidata.org/entity/Q1247,Caribbean Sea,Karibisches Meer,0.0,http://www.wikidata.org/entity/Q774
+GT,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q774
+GT,P610,http://www.wikidata.org/entity/Q818467,Volcán Tajumulco,Tajumulco,4203.0,http://www.wikidata.org/entity/Q774
+GW,P1589,http://www.wikidata.org/entity/Q97,Atlantic Ocean,Atlantischer Ozean,0.0,http://www.wikidata.org/entity/Q1007
+GW,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q1007
+GW,P610,http://www.wikidata.org/entity/Q109837809,Monte Torin,Monte Torin,262.0,http://www.wikidata.org/entity/Q1007
+GY,P1589,http://www.wikidata.org/entity/Q97,Atlantic Ocean,Atlantischer Ozean,0.0,http://www.wikidata.org/entity/Q734
+GY,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q734
+GY,P610,http://www.wikidata.org/entity/Q4777,Mount Roraima,Roraima-Tepui,2810.0,http://www.wikidata.org/entity/Q734
+HN,P1589,http://www.wikidata.org/entity/Q1247,Caribbean Sea,Karibisches Meer,0.0,http://www.wikidata.org/entity/Q783
+HN,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q783
+HN,P610,http://www.wikidata.org/entity/Q1055875,Cerro Las Minas,Cerro Las Minas,2849.0,http://www.wikidata.org/entity/Q783
+HR,P1589,http://www.wikidata.org/entity/Q13924,Adriatic Sea,Adriatisches Meer,0.0,http://www.wikidata.org/entity/Q224
+HR,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q224
+HR,P610,http://www.wikidata.org/entity/Q3183447,Dinara,Dinara,1831.0,http://www.wikidata.org/entity/Q224
+HT,P1589,http://www.wikidata.org/entity/Q1247,Caribbean Sea,Karibisches Meer,0.0,http://www.wikidata.org/entity/Q790
+HT,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q790
+HT,P610,http://www.wikidata.org/entity/Q1971319,Pic la Selle,Pic la Selle,2674.0,http://www.wikidata.org/entity/Q790
+HU,P1589,http://www.wikidata.org/entity/Q718914,Gyálarét,Gyálarét,75.8,http://www.wikidata.org/entity/Q28
+HU,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q28
+HU,P610,http://www.wikidata.org/entity/Q747618,Kékes,Kékes,1014.0,http://www.wikidata.org/entity/Q28
+ID,P1589,http://www.wikidata.org/entity/Q1239,Indian Ocean,Indischer Ozean,0.0,http://www.wikidata.org/entity/Q252
+ID,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q252
+ID,P610,http://www.wikidata.org/entity/Q1045888,Puncak Jaya,Carstensz-Pyramide,4884.0,http://www.wikidata.org/entity/Q252
+IE,P1589,http://www.wikidata.org/entity/Q7056767,North Slob,North Slob,,http://www.wikidata.org/entity/Q27
+IE,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q27
+IE,P610,http://www.wikidata.org/entity/Q503368,Carrauntoohil,Carrantuohill,1038.6,http://www.wikidata.org/entity/Q27
+IL,P1589,http://www.wikidata.org/entity/Q23883,Dead Sea,Totes Meer,-441.53,http://www.wikidata.org/entity/Q801
+IL,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q801
+IL,P610,http://www.wikidata.org/entity/Q540520,Meron,Har Meron,1208.0,http://www.wikidata.org/entity/Q801
+IN,P1589,http://www.wikidata.org/entity/Q1435109,Kuttanad,Kuttanad,-2.2,http://www.wikidata.org/entity/Q668
+IN,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q668
+IN,P610,http://www.wikidata.org/entity/Q82019,Kanchenjunga,Kangchendzönga,8586.0,http://www.wikidata.org/entity/Q668
+IQ,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q796
+IQ,P610,http://www.wikidata.org/entity/Q1068860,Cheekha Dar,Cheekha Dar,3611.0,http://www.wikidata.org/entity/Q796
+IR,P1589,http://www.wikidata.org/entity/Q5484,Caspian Sea,Kaspisches Meer,-28.0,http://www.wikidata.org/entity/Q794
+IR,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q794
+IR,P610,http://www.wikidata.org/entity/Q40758,Damavand,Damavand,5610.0,http://www.wikidata.org/entity/Q794
+IR,P610,http://www.wikidata.org/entity/Q40758,Damavand,Damavand,5628.0,http://www.wikidata.org/entity/Q794
+IS,P1589,http://www.wikidata.org/entity/Q97,Atlantic Ocean,Atlantischer Ozean,0.0,http://www.wikidata.org/entity/Q189
+IS,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q189
+IS,P610,http://www.wikidata.org/entity/Q140084,Hvannadalshnúkur,Hvannadalshnúkur,2110.0,http://www.wikidata.org/entity/Q189
+IT,P1589,http://www.wikidata.org/entity/Q3687778,Contane,Contane,-3.44,http://www.wikidata.org/entity/Q38
+IT,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q38
+IT,P610,http://www.wikidata.org/entity/Q583,Mont Blanc,Mont Blanc,4805.59,http://www.wikidata.org/entity/Q38
+JM,P1589,http://www.wikidata.org/entity/Q1247,Caribbean Sea,Karibisches Meer,0.0,http://www.wikidata.org/entity/Q766
+JM,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q766
+JM,P610,http://www.wikidata.org/entity/Q885798,Blue Mountain Peak,Blue Mountain Peak,2256.0,http://www.wikidata.org/entity/Q766
+JO,P1589,http://www.wikidata.org/entity/Q23883,Dead Sea,Totes Meer,-441.53,http://www.wikidata.org/entity/Q810
+JO,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q810
+JO,P610,http://www.wikidata.org/entity/Q1261902,Jabal Umm ad Dami,Dschabal Umm ad-Dami,1854.0,http://www.wikidata.org/entity/Q810
+JP,P1589,http://www.wikidata.org/entity/Q1364781,Hachirōgata,Hachirōgata,-15.0,http://www.wikidata.org/entity/Q17
+JP,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q17
+JP,P610,http://www.wikidata.org/entity/Q39231,Mount Fuji,Fuji,3777.24,http://www.wikidata.org/entity/Q17
+KE,P1589,http://www.wikidata.org/entity/Q1239,Indian Ocean,Indischer Ozean,0.0,http://www.wikidata.org/entity/Q114
+KE,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q114
+KE,P610,http://www.wikidata.org/entity/Q172070,Mount Kenya,Mount-Kenya-Massiv,5199.0,http://www.wikidata.org/entity/Q114
+KG,P1589,http://www.wikidata.org/entity/Q155298,Kara Darya,Qoradaryo,,http://www.wikidata.org/entity/Q813
+KG,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q813
+KG,P610,http://www.wikidata.org/entity/Q332762,Jengish Chokusu,Pik Pobedy,7439.0,http://www.wikidata.org/entity/Q813
+KH,P1589,http://www.wikidata.org/entity/Q131217,Gulf of Thailand,Golf von Thailand,,http://www.wikidata.org/entity/Q424
+KH,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q424
+KH,P610,http://www.wikidata.org/entity/Q539772,Phnom Aural,Phnom Aural,1813.0,http://www.wikidata.org/entity/Q424
+KI,P1589,http://www.wikidata.org/entity/Q98,Pacific Ocean,Pazifischer Ozean,0.0,http://www.wikidata.org/entity/Q710
+KI,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q710
+KI,P610,http://www.wikidata.org/entity/Q271901,Banaba Island,Banaba,81.0,http://www.wikidata.org/entity/Q710
+KM,P1589,http://www.wikidata.org/entity/Q1239,Indian Ocean,Indischer Ozean,0.0,http://www.wikidata.org/entity/Q970
+KM,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q970
+KM,P610,http://www.wikidata.org/entity/Q527548,Mount Karthala,Karthala,2361.0,http://www.wikidata.org/entity/Q970
+KN,P1589,http://www.wikidata.org/entity/Q1247,Caribbean Sea,Karibisches Meer,0.0,http://www.wikidata.org/entity/Q763
+KN,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q763
+KN,P610,http://www.wikidata.org/entity/Q1269774,Mount Liamuiga,Mount Liamuiga,1156.0,http://www.wikidata.org/entity/Q763
+KP,P1589,http://www.wikidata.org/entity/Q27092,Sea of Japan,Japanisches Meer,,http://www.wikidata.org/entity/Q423
+KP,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q423
+KP,P610,http://www.wikidata.org/entity/Q107635,Baekdu Mountain,Paektusan,2744.0,http://www.wikidata.org/entity/Q423
+KR,P1589,http://www.wikidata.org/entity/Q27092,Sea of Japan,Japanisches Meer,,http://www.wikidata.org/entity/Q884
+KR,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q884
+KR,P610,http://www.wikidata.org/entity/Q494645,Hallasan,Hallasan,1947.06,http://www.wikidata.org/entity/Q884
+KW,P1589,http://www.wikidata.org/entity/Q34675,Persian Gulf,Persischer Golf,,http://www.wikidata.org/entity/Q817
+KW,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q817
+KW,P610,http://www.wikidata.org/entity/Q4116111,Mutla Ridge,Mutla Ridge,140.0,http://www.wikidata.org/entity/Q817
+KZ,P1589,http://www.wikidata.org/entity/Q378582,Karagiye,Karagije-Senke,,http://www.wikidata.org/entity/Q232
+KZ,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q232
+KZ,P610,http://www.wikidata.org/entity/Q211529,Khan Tengri,Khan Tengri,7010.0,http://www.wikidata.org/entity/Q232
+LA,P1589,http://www.wikidata.org/entity/Q41179,Mekong River,Mekong,1.0,http://www.wikidata.org/entity/Q819
+LA,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q819
+LA,P610,http://www.wikidata.org/entity/Q239485,Phou Bia,Phu Bia,2819.0,http://www.wikidata.org/entity/Q819
+LB,P1589,http://www.wikidata.org/entity/Q4918,Mediterranean Sea,Mittelmeer,0.0,http://www.wikidata.org/entity/Q822
+LB,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q822
+LB,P610,http://www.wikidata.org/entity/Q311330,Qurnat as Sawda',Al-Qurnat as-Sauda,3088.0,http://www.wikidata.org/entity/Q822
+LC,P1589,http://www.wikidata.org/entity/Q1247,Caribbean Sea,Karibisches Meer,0.0,http://www.wikidata.org/entity/Q760
+LC,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q760
+LC,P610,http://www.wikidata.org/entity/Q1811114,Mount Gimie,Mount Gimie,952.4,http://www.wikidata.org/entity/Q760
+LI,P1589,http://www.wikidata.org/entity/Q584,Rhine,Rhein,,http://www.wikidata.org/entity/Q347
+LI,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q347
+LI,P610,http://www.wikidata.org/entity/Q665000,Grauspitz,Grauspitz,2599.0,http://www.wikidata.org/entity/Q347
+LK,P1589,http://www.wikidata.org/entity/Q1239,Indian Ocean,Indischer Ozean,0.0,http://www.wikidata.org/entity/Q854
+LK,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q854
+LK,P610,http://www.wikidata.org/entity/Q1146327,Pidurutalagala,Pidurutalagala,2524.0,http://www.wikidata.org/entity/Q854
+LR,P1589,http://www.wikidata.org/entity/Q97,Atlantic Ocean,Atlantischer Ozean,0.0,http://www.wikidata.org/entity/Q1014
+LR,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q1014
+LR,P610,http://www.wikidata.org/entity/Q1950836,Mount Wuteve,Mount Wuteve,1440.0,http://www.wikidata.org/entity/Q1014
+LS,P1589,http://www.wikidata.org/entity/Q181475,Orange River,Oranje,1400.0,http://www.wikidata.org/entity/Q1013
+LS,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q1013
+LS,P610,http://www.wikidata.org/entity/Q733132,Thabana Ntlenyana,Thabana Ntlenyana,3482.0,http://www.wikidata.org/entity/Q1013
+LT,P1589,http://www.wikidata.org/entity/Q3488554,Nemunas Delta,Memeldelta,,http://www.wikidata.org/entity/Q37
+LT,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q37
+LT,P610,http://www.wikidata.org/entity/Q771431,Aukštojas Hill,Aukštojas,293.84,http://www.wikidata.org/entity/Q37
+LU,P1589,http://www.wikidata.org/entity/Q1667,Moselle,Mosel,65.0,http://www.wikidata.org/entity/Q32
+LU,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q32
+LU,P610,http://www.wikidata.org/entity/Q24457,Kneiff,Kneiff,560.0,http://www.wikidata.org/entity/Q32
+LV,P1589,http://www.wikidata.org/entity/Q545,Baltic Sea,Ostsee,0.0,http://www.wikidata.org/entity/Q211
+LV,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q211
+LV,P610,http://www.wikidata.org/entity/Q1122342,Gaiziņkalns,Gaiziņkalns,311.94,http://www.wikidata.org/entity/Q211
+LY,P1589,http://www.wikidata.org/entity/Q48212,Sabkhat Ghuzayyil,Sabkhat Ghuzayyil,-47.0,http://www.wikidata.org/entity/Q1016
+LY,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q1016
+LY,P610,http://www.wikidata.org/entity/Q860146,Bikku Bitti,Bikku Bitti,2267.0,http://www.wikidata.org/entity/Q1016
+MA,P1589,http://www.wikidata.org/entity/Q3476951,Sebkha Tah,Sabcha Tah,-55.0,http://www.wikidata.org/entity/Q1028
+MA,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q1028
+MA,P610,http://www.wikidata.org/entity/Q503433,Jbel Toubkal,Tubqal,4167.0,http://www.wikidata.org/entity/Q1028
+MC,P1589,http://www.wikidata.org/entity/Q4918,Mediterranean Sea,Mittelmeer,0.0,http://www.wikidata.org/entity/Q235
+MC,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q235
+MC,P610,http://www.wikidata.org/entity/Q1069352,Chemin des Révoires,Chemin des Révoires,162.0,http://www.wikidata.org/entity/Q235
+MD,P1589,http://www.wikidata.org/entity/Q131210,Dniester,Dnister,,http://www.wikidata.org/entity/Q217
+MD,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q217
+MD,P610,http://www.wikidata.org/entity/Q47940,Bălănești Hill,Dealul Bălănești,430.0,http://www.wikidata.org/entity/Q217
+ME,P1589,http://www.wikidata.org/entity/Q13924,Adriatic Sea,Adriatisches Meer,0.0,http://www.wikidata.org/entity/Q236
+ME,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q236
+ME,P610,http://www.wikidata.org/entity/Q2720697,Zla Kolata,Zla Kolata,2534.0,http://www.wikidata.org/entity/Q236
+MG,P1589,http://www.wikidata.org/entity/Q1239,Indian Ocean,Indischer Ozean,0.0,http://www.wikidata.org/entity/Q1019
+MG,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q1019
+MG,P610,http://www.wikidata.org/entity/Q1147144,Maromokotro,Maromokotro,2876.0,http://www.wikidata.org/entity/Q1019
+MH,P1589,http://www.wikidata.org/entity/Q98,Pacific Ocean,Pazifischer Ozean,0.0,http://www.wikidata.org/entity/Q709
+MH,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q709
+MH,P610,http://www.wikidata.org/entity/Q518353,Likiep Atoll,Likiep,10.0,http://www.wikidata.org/entity/Q709
+MK,P1589,http://www.wikidata.org/entity/Q189596,Vardar,Vardar,,http://www.wikidata.org/entity/Q221
+MK,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q221
+MK,P610,http://www.wikidata.org/entity/Q912579,Korab,Korab,2764.0,http://www.wikidata.org/entity/Q221
+ML,P1589,http://www.wikidata.org/entity/Q3569,Senegal River,Senegal-Strom,0.0,http://www.wikidata.org/entity/Q912
+ML,P1589,http://www.wikidata.org/entity/Q3569,Senegal River,Senegal-Strom,92.0,http://www.wikidata.org/entity/Q912
+ML,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q912
+ML,P610,http://www.wikidata.org/entity/Q1454300,Mount Hombori,Hombori Tondo,1153.0,http://www.wikidata.org/entity/Q912
+MM,P1589,http://www.wikidata.org/entity/Q1239,Indian Ocean,Indischer Ozean,0.0,http://www.wikidata.org/entity/Q836
+MM,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q836
+MM,P610,http://www.wikidata.org/entity/Q870063,Hkakabo Razi,Hkakabo Razi,5881.0,http://www.wikidata.org/entity/Q836
+MN,P1589,http://www.wikidata.org/entity/Q20160756,Hoh Nuur,Hoh Nuur,560.0,http://www.wikidata.org/entity/Q711
+MN,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q711
+MN,P610,http://www.wikidata.org/entity/Q1091113,Hüiten Peak,Chüiten-Gipfel,4374.0,http://www.wikidata.org/entity/Q711
+MR,P1589,http://www.wikidata.org/entity/Q7442787,Sebkha de Ndrhamcha,Sebkha de Ndrhamcha,-5.0,http://www.wikidata.org/entity/Q1025
+MR,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q1025
+MR,P610,http://www.wikidata.org/entity/Q2595789,Kediet ej Jill,Kediet Ijill,915.0,http://www.wikidata.org/entity/Q1025
+MT,P1589,http://www.wikidata.org/entity/Q4918,Mediterranean Sea,Mittelmeer,0.0,http://www.wikidata.org/entity/Q233
+MT,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q233
+MT,P610,http://www.wikidata.org/entity/Q1850604,Ta' Dmejrek,Ta’ Dmejrek,253.0,http://www.wikidata.org/entity/Q233
+MU,P1589,http://www.wikidata.org/entity/Q1239,Indian Ocean,Indischer Ozean,0.0,http://www.wikidata.org/entity/Q1027
+MU,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q1027
+MU,P610,http://www.wikidata.org/entity/Q1760978,Piton de la Petite Rivière Noire,Piton de la Petite Rivière Noire,828.0,http://www.wikidata.org/entity/Q1027
+MV,P1589,http://www.wikidata.org/entity/Q1239,Indian Ocean,Indischer Ozean,0.0,http://www.wikidata.org/entity/Q826
+MV,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q826
+MV,P610,http://www.wikidata.org/entity/Q176749,Villingili,Villingili,5.1,http://www.wikidata.org/entity/Q826
+MV,P610,http://www.wikidata.org/entity/Q4681407,Addu City,Addu City,2.4,http://www.wikidata.org/entity/Q826
+MW,P1589,http://www.wikidata.org/entity/Q2279579,Shire River,Shire,37.0,http://www.wikidata.org/entity/Q1020
+MW,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q1020
+MW,P610,http://www.wikidata.org/entity/Q1510436,Mulanje Massif,Mulanje Massiv,3002.0,http://www.wikidata.org/entity/Q1020
+MX,P1589,http://www.wikidata.org/entity/Q2004295,Laguna Salada,Laguna Salada,-10.0,http://www.wikidata.org/entity/Q96
+MX,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q96
+MX,P610,http://www.wikidata.org/entity/Q238147,Citlaltepetl,Citlaltépetl,5636.0,http://www.wikidata.org/entity/Q96
+MY,P1589,http://www.wikidata.org/entity/Q1239,Indian Ocean,Indischer Ozean,0.0,http://www.wikidata.org/entity/Q833
+MY,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q833
+MY,P610,http://www.wikidata.org/entity/Q60967,Mount Kinabalu,Kinabalu,4095.0,http://www.wikidata.org/entity/Q833
+MZ,P1589,http://www.wikidata.org/entity/Q165100,Mozambique Channel,Straße von Mosambik,0.0,http://www.wikidata.org/entity/Q1029
+MZ,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q1029
+MZ,P610,http://www.wikidata.org/entity/Q1353678,Monte Binga,Monte Binga,2436.0,http://www.wikidata.org/entity/Q1029
+NA,P1589,http://www.wikidata.org/entity/Q97,Atlantic Ocean,Atlantischer Ozean,0.0,http://www.wikidata.org/entity/Q1030
+NA,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q1030
+NA,P610,http://www.wikidata.org/entity/Q897834,Brandberg,Brandbergmassiv,2573.0,http://www.wikidata.org/entity/Q1030
+NE,P1589,http://www.wikidata.org/entity/Q3542,Niger River,Niger,200.0,http://www.wikidata.org/entity/Q1032
+NE,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q1032
+NE,P610,http://www.wikidata.org/entity/Q3042286,Mont Idoukal-n-Taghès,Idoukal-n-Taghès,2022.0,http://www.wikidata.org/entity/Q1032
+NG,P1589,http://www.wikidata.org/entity/Q97,Atlantic Ocean,Atlantischer Ozean,0.0,http://www.wikidata.org/entity/Q1033
+NG,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q1033
+NG,P610,http://www.wikidata.org/entity/Q976055,Chappal Waddi,Chappal Waddi,2419.0,http://www.wikidata.org/entity/Q1033
+NI,P1589,http://www.wikidata.org/entity/Q1247,Caribbean Sea,Karibisches Meer,0.0,http://www.wikidata.org/entity/Q811
+NI,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q811
+NI,P610,http://www.wikidata.org/entity/Q2092378,Cerro Mogotón,Cerro Mogotón,2107.0,http://www.wikidata.org/entity/Q811
+NL,P1589,http://www.wikidata.org/entity/Q2077313,Zuidplaspolder,Zuidplaspolder,,http://www.wikidata.org/entity/Q29999
+NL,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q29999
+NL,P610,http://www.wikidata.org/entity/Q1301834,Mount Scenery,Mount Scenery,870.0,http://www.wikidata.org/entity/Q29999
+NO,P1589,http://www.wikidata.org/entity/Q47545,Norwegian Sea,Europäisches Nordmeer,,http://www.wikidata.org/entity/Q20
+NO,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q20
+NO,P610,http://www.wikidata.org/entity/Q203942,Galdhøpiggen,Galdhøpiggen,2468.854,http://www.wikidata.org/entity/Q20
+NP,P1589,http://www.wikidata.org/entity/Q48839297,Kechana Kawal,Kechana Kawal,64.0,http://www.wikidata.org/entity/Q837
+NP,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q837
+NP,P610,http://www.wikidata.org/entity/Q513,Mount Everest,Mount Everest,8848.86,http://www.wikidata.org/entity/Q837
+NR,P1589,http://www.wikidata.org/entity/Q98,Pacific Ocean,Pazifischer Ozean,0.0,http://www.wikidata.org/entity/Q697
+NR,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q697
+NR,P610,http://www.wikidata.org/entity/Q2667931,Command Ridge,Command Ridge,71.0,http://www.wikidata.org/entity/Q697
+NZ,P1589,http://www.wikidata.org/entity/Q2388459,Taieri Plain,Taieri Plains,,http://www.wikidata.org/entity/Q664
+NZ,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q664
+NZ,P610,http://www.wikidata.org/entity/Q5059,Aoraki / Mount Cook,Mount Cook,3724.0,http://www.wikidata.org/entity/Q664
+OM,P1589,http://www.wikidata.org/entity/Q957114,Majlis al Jinn,Madschlis al-Dschinn,,http://www.wikidata.org/entity/Q842
+OM,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q842
+OM,P610,http://www.wikidata.org/entity/Q1261915,Jebel Shams,Dschabal Schams,3018.0,http://www.wikidata.org/entity/Q842
+PA,P1589,http://www.wikidata.org/entity/Q1247,Caribbean Sea,Karibisches Meer,0.0,http://www.wikidata.org/entity/Q804
+PA,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q804
+PA,P610,http://www.wikidata.org/entity/Q594726,Volcan Baru,Volcán Barú,3475.0,http://www.wikidata.org/entity/Q804
+PE,P1589,http://www.wikidata.org/entity/Q5803287,Depresión de Sechura,Depresión de Sechura,,http://www.wikidata.org/entity/Q419
+PE,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q419
+PE,P610,http://www.wikidata.org/entity/Q200935,Huascarán,Huascarán,6768.0,http://www.wikidata.org/entity/Q419
+PG,P1589,http://www.wikidata.org/entity/Q98,Pacific Ocean,Pazifischer Ozean,0.0,http://www.wikidata.org/entity/Q691
+PG,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q691
+PG,P610,http://www.wikidata.org/entity/Q277441,Mount Wilhelm,Mount Wilhelm,4509.0,http://www.wikidata.org/entity/Q691
+PH,P1589,http://www.wikidata.org/entity/Q159183,Philippine Sea,Philippinensee,,http://www.wikidata.org/entity/Q928
+PH,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q928
+PH,P610,http://www.wikidata.org/entity/Q455963,Mount Apo,Apo,2954.0,http://www.wikidata.org/entity/Q928
+PK,P1589,http://www.wikidata.org/entity/Q58705,Arabian Sea,Arabisches Meer,,http://www.wikidata.org/entity/Q843
+PK,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q843
+PK,P610,http://www.wikidata.org/entity/Q43512,K2,K2,8611.0,http://www.wikidata.org/entity/Q843
+PL,P1589,http://www.wikidata.org/entity/Q2501207,Raczki Elbląskie,Raczki Elbląskie,-1.8,http://www.wikidata.org/entity/Q36
+PL,P1589,http://www.wikidata.org/entity/Q3736104,Żuławy Wiślane,Żuławy,,http://www.wikidata.org/entity/Q36
+PL,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q36
+PL,P610,http://www.wikidata.org/entity/Q672936,Rysy,Rysy,2501.0,http://www.wikidata.org/entity/Q36
+PS,P1589,http://www.wikidata.org/entity/Q23883,Dead Sea,Totes Meer,-441.53,http://www.wikidata.org/entity/Q219060
+PS,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q219060
+PS,P610,http://www.wikidata.org/entity/Q6922335,Mount Nabi Yunis,Nabi Yunis,1026.0,http://www.wikidata.org/entity/Q219060
+PT,P1589,http://www.wikidata.org/entity/Q97,Atlantic Ocean,Atlantischer Ozean,0.0,http://www.wikidata.org/entity/Q45
+PT,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q45
+PT,P610,http://www.wikidata.org/entity/Q928681,Mount Pico,Ponta do Pico,2351.0,http://www.wikidata.org/entity/Q45
+PW,P1589,http://www.wikidata.org/entity/Q98,Pacific Ocean,Pazifischer Ozean,0.0,http://www.wikidata.org/entity/Q695
+PW,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q695
+PW,P610,http://www.wikidata.org/entity/Q1191219,Mount Ngerchelchuus,Mount Ngerchelchuus,242.0,http://www.wikidata.org/entity/Q695
+PY,P1589,http://www.wikidata.org/entity/Q179396,Paraguay River,Río Paraguay,300.0,http://www.wikidata.org/entity/Q733
+PY,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q733
+PY,P610,http://www.wikidata.org/entity/Q1055965,Cerro Tres Kandú,Cerro Tres Kandú,842.0,http://www.wikidata.org/entity/Q733
+QA,P1589,http://www.wikidata.org/entity/Q34675,Persian Gulf,Persischer Golf,,http://www.wikidata.org/entity/Q846
+QA,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q846
+QA,P610,http://www.wikidata.org/entity/Q1633034,Qurayn Abu al Bawl,Qurain Abu l-Baul,103.0,http://www.wikidata.org/entity/Q846
+RO,P1589,http://www.wikidata.org/entity/Q166,Black Sea,Schwarzes Meer,,http://www.wikidata.org/entity/Q218
+RO,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q218
+RO,P610,http://www.wikidata.org/entity/Q746524,Moldoveanu Peak,Moldoveanu,2544.0,http://www.wikidata.org/entity/Q218
+RS,P1589,http://www.wikidata.org/entity/Q753919,Timok,Timok,,http://www.wikidata.org/entity/Q403
+RS,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q403
+RS,P610,http://www.wikidata.org/entity/Q20568528,Velika Rudoka,Rudoka,2658.0,http://www.wikidata.org/entity/Q403
+RU,P1589,http://www.wikidata.org/entity/Q5484,Caspian Sea,Kaspisches Meer,-28.0,http://www.wikidata.org/entity/Q159
+RU,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q159
+RU,P610,http://www.wikidata.org/entity/Q43105,Mount Elbrus,Elbrus,5642.0,http://www.wikidata.org/entity/Q159
+RW,P1589,http://www.wikidata.org/entity/Q748195,Ruzizi River,Ruzizi,950.0,http://www.wikidata.org/entity/Q1037
+RW,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q1037
+RW,P610,http://www.wikidata.org/entity/Q737859,Mount Karisimbi,Karisimbi,4507.0,http://www.wikidata.org/entity/Q1037
+SA,P1589,http://www.wikidata.org/entity/Q23406,Red Sea,Rotes Meer,0.0,http://www.wikidata.org/entity/Q851
+SA,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q851
+SA,P610,http://www.wikidata.org/entity/Q1261892,Jabal Sawda,Dschabal Sauda,3207.0,http://www.wikidata.org/entity/Q851
+SB,P1589,http://www.wikidata.org/entity/Q98,Pacific Ocean,Pazifischer Ozean,0.0,http://www.wikidata.org/entity/Q685
+SB,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q685
+SB,P610,http://www.wikidata.org/entity/Q760819,Mount Popomanaseu,Mount Popomanaseu,2335.0,http://www.wikidata.org/entity/Q685
+SC,P1589,http://www.wikidata.org/entity/Q1239,Indian Ocean,Indischer Ozean,0.0,http://www.wikidata.org/entity/Q1042
+SC,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q1042
+SC,P610,http://www.wikidata.org/entity/Q1579060,Morne Seychellois,Morne Seychellois,905.0,http://www.wikidata.org/entity/Q1042
+SD,P1589,http://www.wikidata.org/entity/Q23406,Red Sea,Rotes Meer,0.0,http://www.wikidata.org/entity/Q1049
+SD,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q1049
+SD,P610,http://www.wikidata.org/entity/Q2520348,Deriba Caldera,Deriba Caldera,3042.0,http://www.wikidata.org/entity/Q1049
+SE,P1589,http://www.wikidata.org/entity/Q26937,Kristianstad,Kristianstad,,http://www.wikidata.org/entity/Q34
+SE,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q34
+SE,P610,http://www.wikidata.org/entity/Q214011,Kebnekaise,Kebnekaise,2096.8,http://www.wikidata.org/entity/Q34
+SG,P1589,http://www.wikidata.org/entity/Q205655,Singapore Strait,Straße von Singapur,,http://www.wikidata.org/entity/Q334
+SG,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q334
+SG,P610,http://www.wikidata.org/entity/Q720209,Bukit Timah,Bukit Timah,163.63,http://www.wikidata.org/entity/Q334
+SI,P1589,http://www.wikidata.org/entity/Q13924,Adriatic Sea,Adriatisches Meer,0.0,http://www.wikidata.org/entity/Q215
+SI,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q215
+SI,P610,http://www.wikidata.org/entity/Q1024,Triglav,Triglav,2864.0,http://www.wikidata.org/entity/Q215
+SK,P1589,http://www.wikidata.org/entity/Q828570,Bodrog,Bodrog,95.0,http://www.wikidata.org/entity/Q214
+SK,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q214
+SK,P610,http://www.wikidata.org/entity/Q81213,Gerlachovský štít,Gerlsdorfer Spitze,2654.4,http://www.wikidata.org/entity/Q214
+SK,P610,http://www.wikidata.org/entity/Q81213,Gerlachovský štít,Gerlsdorfer Spitze,2655.0,http://www.wikidata.org/entity/Q214
+SL,P1589,http://www.wikidata.org/entity/Q97,Atlantic Ocean,Atlantischer Ozean,0.0,http://www.wikidata.org/entity/Q1044
+SL,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q1044
+SL,P610,http://www.wikidata.org/entity/Q769525,Mount Bintumani,Bintumani,1945.0,http://www.wikidata.org/entity/Q1044
+SM,P1589,http://www.wikidata.org/entity/Q2589967,Ausa River,Ausa,,http://www.wikidata.org/entity/Q238
+SM,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q238
+SM,P610,http://www.wikidata.org/entity/Q158526,Monte Titano,Titano,739.0,http://www.wikidata.org/entity/Q238
+SM,P610,http://www.wikidata.org/entity/Q158526,Monte Titano,Titano,756.0,http://www.wikidata.org/entity/Q238
+SN,P1589,http://www.wikidata.org/entity/Q97,Atlantic Ocean,Atlantischer Ozean,0.0,http://www.wikidata.org/entity/Q1041
+SN,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q1041
+SN,P610,http://www.wikidata.org/entity/Q98596662,Népin Cliff,Népin Cliff,531.0,http://www.wikidata.org/entity/Q1041
+SO,P1589,http://www.wikidata.org/entity/Q1239,Indian Ocean,Indischer Ozean,0.0,http://www.wikidata.org/entity/Q1045
+SO,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q1045
+SO,P610,http://www.wikidata.org/entity/Q649162,Shimbiris,Shimbiris,2460.0,http://www.wikidata.org/entity/Q1045
+SR,P1589,http://www.wikidata.org/entity/Q97,Atlantic Ocean,Atlantischer Ozean,0.0,http://www.wikidata.org/entity/Q730
+SR,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q730
+SR,P610,http://www.wikidata.org/entity/Q1549215,Julianatop,Julianatop,1280.0,http://www.wikidata.org/entity/Q730
+SS,P1589,http://www.wikidata.org/entity/Q4814791,White Nile,Weißer Nil,350.0,http://www.wikidata.org/entity/Q958
+SS,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q958
+SS,P610,http://www.wikidata.org/entity/Q948298,Kinyeti,Kinyeti,3187.0,http://www.wikidata.org/entity/Q958
+ST,P1589,http://www.wikidata.org/entity/Q97,Atlantic Ocean,Atlantischer Ozean,0.0,http://www.wikidata.org/entity/Q1039
+ST,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q1039
+ST,P610,http://www.wikidata.org/entity/Q1471391,Pico de São Tomé,Pico de São Tomé,2024.0,http://www.wikidata.org/entity/Q1039
+SV,P1589,http://www.wikidata.org/entity/Q98,Pacific Ocean,Pazifischer Ozean,0.0,http://www.wikidata.org/entity/Q792
+SV,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q792
+SV,P610,http://www.wikidata.org/entity/Q74214,Cerro El Pital,El Pital,2730.0,http://www.wikidata.org/entity/Q792
+SY,P1589,http://www.wikidata.org/entity/Q126982,Sea of Galilee,See Genezareth,-213.725,http://www.wikidata.org/entity/Q858
+SY,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q858
+SY,P610,http://www.wikidata.org/entity/Q215471,Mount Hermon,Hermon,2813.95,http://www.wikidata.org/entity/Q858
+SZ,P1589,http://www.wikidata.org/entity/Q2452912,Maputo River,Maputo,21.0,http://www.wikidata.org/entity/Q1050
+SZ,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q1050
+SZ,P610,http://www.wikidata.org/entity/Q1337951,Emlembe,Emlembe,1862.0,http://www.wikidata.org/entity/Q1050
+TD,P1589,http://www.wikidata.org/entity/Q619802,Bodélé Depression,Bodélé-Senke,155.0,http://www.wikidata.org/entity/Q657
+TD,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q657
+TD,P610,http://www.wikidata.org/entity/Q257441,Emi Koussi,Emi Koussi,3445.0,http://www.wikidata.org/entity/Q657
+TG,P1589,http://www.wikidata.org/entity/Q47530,Bight of Benin,Bucht von Benin,0.0,http://www.wikidata.org/entity/Q945
+TG,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q945
+TG,P610,http://www.wikidata.org/entity/Q1753509,Mount Agou,Mont Agou,986.0,http://www.wikidata.org/entity/Q945
+TH,P1589,http://www.wikidata.org/entity/Q47632,Andaman Sea,Andamanensee,,http://www.wikidata.org/entity/Q869
+TH,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q869
+TH,P610,http://www.wikidata.org/entity/Q1140075,Doi Inthanon,Doi Inthanon,2565.0,http://www.wikidata.org/entity/Q869
+TJ,P1589,http://www.wikidata.org/entity/Q483159,Syr Darya,Syrdarja,,http://www.wikidata.org/entity/Q863
+TJ,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q863
+TJ,P610,http://www.wikidata.org/entity/Q41413,Ismoil Somoni Peak,Pik Kommunisma,7495.0,http://www.wikidata.org/entity/Q863
+TL,P1589,http://www.wikidata.org/entity/Q131418,Timor Sea,Timorsee,,http://www.wikidata.org/entity/Q574
+TL,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q574
+TL,P610,http://www.wikidata.org/entity/Q1539961,Tatamailau,Tatamailau,2963.0,http://www.wikidata.org/entity/Q574
+TM,P1589,http://www.wikidata.org/entity/Q575516,Turan Depression,Tiefland von Turan,,http://www.wikidata.org/entity/Q874
+TM,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q874
+TM,P610,http://www.wikidata.org/entity/Q794684,Aýrybaba,Airibaba,3139.0,http://www.wikidata.org/entity/Q874
+TN,P1589,http://www.wikidata.org/entity/Q590855,Shatt al Gharsah,Chott el Gharsa,-17.0,http://www.wikidata.org/entity/Q948
+TN,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q948
+TN,P610,http://www.wikidata.org/entity/Q1232136,Jebel ech Chambi,Djebel Chambi,1544.0,http://www.wikidata.org/entity/Q948
+TO,P1589,http://www.wikidata.org/entity/Q98,Pacific Ocean,Pazifischer Ozean,0.0,http://www.wikidata.org/entity/Q678
+TO,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q678
+TO,P610,http://www.wikidata.org/entity/Q1520405,Kao,Kao,1030.0,http://www.wikidata.org/entity/Q678
+TR,P1589,http://www.wikidata.org/entity/Q166,Black Sea,Schwarzes Meer,,http://www.wikidata.org/entity/Q43
+TR,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q43
+TR,P610,http://www.wikidata.org/entity/Q72303,Mount Ararat,Ararat,5137.0,http://www.wikidata.org/entity/Q43
+TT,P1589,http://www.wikidata.org/entity/Q1247,Caribbean Sea,Karibisches Meer,0.0,http://www.wikidata.org/entity/Q754
+TT,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q754
+TT,P610,http://www.wikidata.org/entity/Q1056103,El Cerro del Aripo,Cerro del Aripo,940.0,http://www.wikidata.org/entity/Q754
+TV,P1589,http://www.wikidata.org/entity/Q98,Pacific Ocean,Pazifischer Ozean,0.0,http://www.wikidata.org/entity/Q672
+TV,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q672
+TV,P610,http://www.wikidata.org/entity/Q632489,Niulakita,Niulakita,4.6,http://www.wikidata.org/entity/Q672
+TW,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q865
+TW,P610,http://www.wikidata.org/entity/Q500275,Yushan Main Peak,Yu Shan,3952.0,http://www.wikidata.org/entity/Q865
+TZ,P1589,http://www.wikidata.org/entity/Q1239,Indian Ocean,Indischer Ozean,0.0,http://www.wikidata.org/entity/Q924
+TZ,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q924
+TZ,P610,http://www.wikidata.org/entity/Q1394606,Mount Kibo,Kibo,5895.0,http://www.wikidata.org/entity/Q924
+UA,P1589,http://www.wikidata.org/entity/Q1978774,Kuialnyk Liman,Kuialnyk Liman,,http://www.wikidata.org/entity/Q212
+UA,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q212
+UA,P610,http://www.wikidata.org/entity/Q627508,Hoverla,Howerla,2061.0,http://www.wikidata.org/entity/Q212
+UG,P1589,http://www.wikidata.org/entity/Q125888,Lake Albert,Albertsee,619.0,http://www.wikidata.org/entity/Q1036
+UG,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q1036
+UG,P610,http://www.wikidata.org/entity/Q221666,Mount Stanley,Mount Stanley,5109.0,http://www.wikidata.org/entity/Q1036
+US,P1589,http://www.wikidata.org/entity/Q799720,Badwater Basin,Badwater,-86.0,http://www.wikidata.org/entity/Q30
+US,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q30
+US,P610,http://www.wikidata.org/entity/Q130018,Denali,Denali,6190.0,http://www.wikidata.org/entity/Q30
+UY,P1589,http://www.wikidata.org/entity/Q97,Atlantic Ocean,Atlantischer Ozean,0.0,http://www.wikidata.org/entity/Q77
+UY,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q77
+UY,P610,http://www.wikidata.org/entity/Q1055837,Cerro Catedral,Cerro Catedral,513.7,http://www.wikidata.org/entity/Q77
+UZ,P1589,http://www.wikidata.org/entity/Q257416,Sarygamysh Lake,Sarykamyschsee,5.0,http://www.wikidata.org/entity/Q265
+UZ,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q265
+UZ,P610,http://www.wikidata.org/entity/Q519822,Khazret Sultan,Hasrat Sulton,4643.0,http://www.wikidata.org/entity/Q265
+VA,P1589,http://www.wikidata.org/entity/Q83425,Saint Peter's Square,Petersplatz,,http://www.wikidata.org/entity/Q237
+VA,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q237
+VA,P610,http://www.wikidata.org/entity/Q1053000,Vatican Hill,Vatikanischer Hügel,75.0,http://www.wikidata.org/entity/Q237
+VC,P1589,http://www.wikidata.org/entity/Q1247,Caribbean Sea,Karibisches Meer,0.0,http://www.wikidata.org/entity/Q757
+VC,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q757
+VC,P610,http://www.wikidata.org/entity/Q26544,La Soufrière,Soufrière,1220.0,http://www.wikidata.org/entity/Q757
+VE,P1589,http://www.wikidata.org/entity/Q9020046,Lagunillas,Lagunillas,,http://www.wikidata.org/entity/Q717
+VE,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q717
+VE,P610,http://www.wikidata.org/entity/Q213704,Pico Bolívar,Pico Bolívar,4978.0,http://www.wikidata.org/entity/Q717
+VN,P1589,http://www.wikidata.org/entity/Q37660,South China Sea,Südchinesisches Meer,,http://www.wikidata.org/entity/Q881
+VN,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q881
+VN,P610,http://www.wikidata.org/entity/Q123782,Fansipan,Fansipan,3143.0,http://www.wikidata.org/entity/Q881
+VN,P610,http://www.wikidata.org/entity/Q123782,Fansipan,Fansipan,3147.3,http://www.wikidata.org/entity/Q881
+VU,P1589,http://www.wikidata.org/entity/Q98,Pacific Ocean,Pazifischer Ozean,0.0,http://www.wikidata.org/entity/Q686
+VU,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q686
+VU,P610,http://www.wikidata.org/entity/Q1542459,Mount Tabwemasana,Tabwemasana,1879.0,http://www.wikidata.org/entity/Q686
+WS,P1589,http://www.wikidata.org/entity/Q98,Pacific Ocean,Pazifischer Ozean,0.0,http://www.wikidata.org/entity/Q683
+WS,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q683
+WS,P610,http://www.wikidata.org/entity/Q1147814,Silisili,Silisili,1858.0,http://www.wikidata.org/entity/Q683
+XK,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q1246
+XK,P610,http://www.wikidata.org/entity/Q341983,Gjeravica,Gjeravica,2656.0,http://www.wikidata.org/entity/Q1246
+YE,P1589,http://www.wikidata.org/entity/Q58705,Arabian Sea,Arabisches Meer,,http://www.wikidata.org/entity/Q805
+YE,P1622,http://www.wikidata.org/entity/Q14565199,right,rechts,,http://www.wikidata.org/entity/Q805
+YE,P610,http://www.wikidata.org/entity/Q1261935,Jabal an Nabi Shu'ayb,Dschabal an-Nabi Schuʿaib,3666.0,http://www.wikidata.org/entity/Q805
+ZA,P1589,http://www.wikidata.org/entity/Q1239,Indian Ocean,Indischer Ozean,0.0,http://www.wikidata.org/entity/Q258
+ZA,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q258
+ZA,P610,http://www.wikidata.org/entity/Q1883683,Mafadi,Mafadi,3450.0,http://www.wikidata.org/entity/Q258
+ZM,P1589,http://www.wikidata.org/entity/Q43106,Zambezi River,Sambesi,329.0,http://www.wikidata.org/entity/Q953
+ZM,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q953
+ZM,P610,http://www.wikidata.org/entity/Q18351462,Mafinga Central,Mafinga Central,2339.0,http://www.wikidata.org/entity/Q953
+ZW,P1589,http://www.wikidata.org/entity/Q270986,Runde River,Lundi River,162.0,http://www.wikidata.org/entity/Q954
+ZW,P1622,http://www.wikidata.org/entity/Q11920728,left,links,,http://www.wikidata.org/entity/Q954
+ZW,P610,http://www.wikidata.org/entity/Q152294,Mount Nyangani,Inyangani,2592.0,http://www.wikidata.org/entity/Q954

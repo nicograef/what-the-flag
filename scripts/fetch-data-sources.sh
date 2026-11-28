@@ -9,13 +9,14 @@
 #   1. Fetches each named source, or every source when none is named, into a temporary directory:
 #      mledoze/countries at MLEDOZE_REV, cldr-json at CLDR_TAG (sparse: the de territory names,
 #      the de and en language names, the language aliases, the territory languages), flag-icons at
-#      FLAG_ICONS_TAG, and the Wikidata capitals.csv by POSTing data/sources/wikidata/capitals.rq
-#      to the SPARQL endpoint. The wikimedia source POSTs data/sources/wikidata/articles.rq for each
-#      country's German Wikipedia article, then sums each article's monthly user pageviews over the
-#      12 full months ending at PAGEVIEWS_END, one request at a time as the API's access policy asks
+#      FLAG_ICONS_TAG, and the Wikidata capitals.csv and geography.csv by POSTing
+#      data/sources/wikidata/capitals.rq and geography.rq to the SPARQL endpoint. The wikimedia
+#      source POSTs data/sources/wikidata/articles.rq for each country's German Wikipedia article,
+#      then sums each article's monthly user pageviews over the 12 full months ending at
+#      PAGEVIEWS_END, one request at a time as the API's access policy asks
 #   2. Only after every download succeeded, replaces each named data/sources/<source>/ with the
-#      files the importer reads plus the source's LICENSE, writes capitals.csv as served (CRLF),
-#      and writes wikidata/articles.csv and wikimedia/pageviews.csv
+#      files the importer reads plus the source's LICENSE, writes capitals.csv and geography.csv
+#      as served (CRLF), and writes wikidata/articles.csv and wikimedia/pageviews.csv
 #
 # It writes nothing outside DATA_DIR/sources and nothing of an unnamed source.
 # A pin change also updates data/SOURCES.md by hand.
@@ -33,6 +34,7 @@ DATA_DIR="${DATA_DIR:-$PROJECT_ROOT/data}"
 SOURCES_DIR="$DATA_DIR/sources"
 QUERY_FILE="$SOURCES_DIR/wikidata/capitals.rq"
 ARTICLES_QUERY="$SOURCES_DIR/wikidata/articles.rq"
+GEOGRAPHY_QUERY="$SOURCES_DIR/wikidata/geography.rq"
 CLDR_NAMES="cldr-json/cldr-localenames-full"
 CLDR_CORE="cldr-json/cldr-core"
 CLDR_LOCALES=(de en)
@@ -111,12 +113,14 @@ fi
 
 if selected wikidata; then
   # Wikidata rate-limits to 1 request per minute during outages, hence the 65-second retry delay.
-  info "Wikidata capitals"
+  info "Wikidata capitals and geography"
   mkdir -p "$STAGE/wikidata"
-  curl --silent --show-error --fail --retry 3 --retry-delay 65 \
-    --header 'Accept: text/csv' --user-agent "$USER_AGENT" \
-    --data-urlencode "query@$QUERY_FILE" --output "$STAGE/wikidata/capitals.csv" \
-    "$SPARQL_ENDPOINT"
+  for query in "$QUERY_FILE" "$GEOGRAPHY_QUERY"; do
+    curl --silent --show-error --fail --retry 3 --retry-delay 65 \
+      --header 'Accept: text/csv' --user-agent "$USER_AGENT" \
+      --data-urlencode "query@$query" --output "$STAGE/wikidata/$(basename "$query" .rq).csv" \
+      "$SPARQL_ENDPOINT"
+  done
 fi
 
 if selected wikimedia; then
@@ -147,8 +151,8 @@ for source in mledoze-countries cldr flag-icons; do
   rm -rf "${SOURCES_DIR:?}/$source"
   cp -R "$STAGE/$source" "$SOURCES_DIR/$source"
 done
-if [[ -f "$STAGE/wikidata/capitals.csv" ]]; then
-  cp "$STAGE/wikidata/capitals.csv" "$SOURCES_DIR/wikidata/capitals.csv"
+if [[ -d "$STAGE/wikidata" ]]; then
+  cp "$STAGE/wikidata/capitals.csv" "$STAGE/wikidata/geography.csv" "$SOURCES_DIR/wikidata/"
 fi
 if [[ -d "$STAGE/wikimedia" ]]; then
   cp "$STAGE/wikimedia/articles.csv" "$SOURCES_DIR/wikidata/articles.csv"
