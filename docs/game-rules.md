@@ -7,6 +7,7 @@ Terms are defined in [UBIQUITOUS_LANGUAGE.md](UBIQUITOUS_LANGUAGE.md).
 ## Questions
 
 A question asks about one target country and shows four options; exactly one is correct.
+A NOT question shows three options that hold the relation; the correct option is the one that does not. Its sentence and a NICHT/NOT pill on the prompt mark it.
 It pairs a prompt attribute with an answer attribute. Each question type has a difficulty tier and a fame cap, the least famous fame tier it asks about at any level:
 
 | Tier | Question types (prompt → answer) | Fame cap |
@@ -16,6 +17,7 @@ It pairs a prompt attribute with an answer attribute. Each question type has a d
 | 3 | name → currency, capital → continent | 3 |
 | 4 | flag → capital, capital → flag, name → official language | 3 |
 | 5 | name → calling code, calling code → name | 1 |
+| 5 | continent → NOT name | 3 |
 | 6 | flag → currency | 3 |
 | 7 | capital → currency | 3 |
 | 8 | flag → official language, capital → official language | 3 |
@@ -23,24 +25,27 @@ It pairs a prompt attribute with an answer attribute. Each question type has a d
 
 A run climbs one level every five questions; the server sends the level with every question and the result.
 
-| Level | Questions | Type tiers | Fame ceiling | Wrong options first from |
-| --- | --- | --- | --- | --- |
-| 1 | 1–5 | 1 | 1 | famous countries of the continent |
-| 2 | 6–10 | 1–2 | 1 | famous countries of the continent |
-| 3 | 11–15 | 1–3 | 2 | famous countries of the continent |
-| 4 | 16–20 | 2–4 | 2 | the subregion |
-| 5 | 21–25 | 3–5 | 2 | the subregion |
-| 6 | 26–30 | 4–6 | 3 | the subregion |
-| 7 | 31–35 | 5–7 | 3 | the subregion |
-| 8 | 36–40 | 6–8 | 3 | the subregion |
-| 9 | 41–45 | 7–9 | 3 | the subregion |
-| 10 | 46+ | 7–10 | 3 | the subregion |
+| Level | Questions | Type tiers | Fame ceiling | Wrong options first from | NOT maximum in five |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 1–5 | 1 | 1 | famous countries of the continent | 0 |
+| 2 | 6–10 | 1–2 | 1 | famous countries of the continent | 0 |
+| 3 | 11–15 | 1–3 | 2 | famous countries of the continent | 0 |
+| 4 | 16–20 | 2–4 | 2 | the subregion | 0 |
+| 5 | 21–25 | 3–5 | 2 | the subregion | 1 |
+| 6 | 26–30 | 4–6 | 3 | the subregion | 1 |
+| 7 | 31–35 | 5–7 | 3 | the subregion | 1 |
+| 8 | 36–40 | 6–8 | 3 | the subregion | 1 |
+| 9 | 41–45 | 7–9 | 3 | the subregion | 1 |
+| 10 | 46+ | 7–10 | 3 | the subregion | 2 |
 
 - A level asks the tiers from two below its number up to its number, extended one tier down while that window holds fewer than four types.
 - The type is drawn at random from the window, then a target among the unused countries within the level's fame ceiling and the type's fame cap. When none fits, the ceiling goes, then the window; the fame cap always holds.
-- No question type comes twice in a row. No language or currency is the correct answer twice within eight consecutive questions. Both rules yield only when no other type or target fits.
+- No question type comes twice in a row. No language or currency is the correct answer twice within eight consecutive questions.
+- A question and the four before it hold at most the level's NOT maximum of NOT questions, and no NOT question follows another. These rules yield only when no other type or target fits.
 - Each country has a fame tier: the 50 most-viewed on German Wikipedia over 12 months are tier 1, ranks 51 to 120 tier 2, the rest tier 3. A curated list adjusts some.
 - No country is the target twice in one quiz.
+- A NOT question draws its three options that hold the relation through the same groups, the more famous countries first within a group.
+- A continent NOT question asks about a continent the target lies in by no count, such as Japan and Africa.
 - Wrong options are drawn group by group. At levels 1 to 3 the groups are the target's continent within the fame ceiling, the rest of the continent, then the rest of the pool. From level 4 they are the target's subregion, such as Western Europe or the Caribbean, the rest of the continent, then the rest of the pool.
 - A continent of fewer than eight countries counts as the rest of the pool. A continent, language or currency option belongs to the best group of any country holding it.
 - No wrong option is one a player could defend as correct, such as a second continent of the target or a language it holds with any status.

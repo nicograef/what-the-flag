@@ -17,7 +17,8 @@
 | Primary capital | The one capital a question about a country uses. | main city |
 | Flag key | The opaque file name of a flag, which hides the country code. | flag id, flag code |
 | Look-alike pair | Two flags a player cannot tell apart; they never share a flag question. | similar flags, twin flags |
-| Question type | A prompt attribute paired with an answer attribute, e.g. flag to capital. | mode, quiz mode |
+| Question type | A prompt attribute, an answer attribute, a polarity (positive or NOT), a difficulty tier and a fame cap, e.g. flag to capital. | mode, quiz mode |
+| NOT question | A question whose correct option is the one that does not hold the relation; its type id contains `_not_`. | negative question, inverse question |
 | Difficulty tier | How hard a question type is, from tier 1 up; a level asks the tiers of its type window. | level |
 | Type window | The tiers a level asks: two below the level up to the level, extended one tier down until it holds four types. | tier range |
 | Fame ceiling | The least famous fame tier a level allows for targets and first-group wrong options. | fame gate |
