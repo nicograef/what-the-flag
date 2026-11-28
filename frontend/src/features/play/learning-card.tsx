@@ -66,7 +66,7 @@ function Choice({
     );
   }
   return (
-    <div className="flex min-w-0 flex-1 basis-36 flex-col">
+    <div className="flex min-w-0 flex-auto flex-col">
       <span className="sr-only">{label}</span>
       <span
         className={cn(
@@ -145,7 +145,7 @@ export function LearningCard({
         <Lightbulb aria-hidden="true" className="size-5" />
         {t.learnTitle}
       </h2>
-      {/* Chips narrower than 9rem stack, so a name wraps whole instead of splitting. */}
+      {/* Chips take their content width and stack only when both names do not fit side by side. */}
       <div className={cn("flex flex-wrap gap-2.5", flags && "justify-around")}>
         <Choice
           missed={missed}
