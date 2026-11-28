@@ -38,7 +38,7 @@ A save link works in every browser; a story share button joins it where the brow
 - `frontend/src/features/play/api.ts — RunResultData` — `score` and `shareId`.
 - `frontend/src/features/play/messages.ts — messages` — gains the three story keys.
 - `frontend/src/features/share/messages.ts — messages` — `challengedBy`, `inARow`, `target`, shared by the share page and the image.
-- `frontend/src/features/share/share-page.tsx — dareTarget()` — the capped target n, shared by the share page and the image.
+- `frontend/src/features/share/dare.ts — dareTarget()` — the capped target n, shared by the share page and the image.
 - `frontend/src/app/navbar.tsx — Navbar()`; `frontend/src/app/messages.ts — messages` (`brand`) — the wordmark.
 - `frontend/src/components/ui/button.tsx — Button()`, `buttonClass()` — the share button and the save link's look.
 - `frontend/src/index.css — :root` and the `Baloo 2 Variable` faces — the colour tokens of D15 and the font of D16.
@@ -65,7 +65,7 @@ A save link works in every browser; a story share button joins it where the brow
 
 - `frontend/src/features/play/share-sheet.tsx — ShareSheet()`; `frontend/src/components/ui/sheet.tsx — Sheet()`.
 - `frontend/src/features/play/run-result.tsx — RunResult()`; `frontend/src/features/play/share-text.ts — shareUrl()`; `frontend/src/features/play/api.ts — RunResultData`.
-- `frontend/src/features/play/messages.ts — messages`; `frontend/src/features/share/messages.ts — messages`; `frontend/src/features/share/share-page.tsx — dareTarget()`; `frontend/src/app/messages.ts — messages`.
+- `frontend/src/features/play/messages.ts — messages`; `frontend/src/features/share/messages.ts — messages`; `frontend/src/features/share/dare.ts — dareTarget()`; `frontend/src/app/messages.ts — messages`.
 - `frontend/src/app/navbar.tsx — Navbar()`; `frontend/src/components/ui/button.tsx — Button()`, `buttonClass()`; `frontend/src/index.css — :root`.
 - `frontend/src/features/play/play.test.tsx` — must stay unchanged and green.
 - `frontend/src/main.tsx` — renders under `StrictMode`, so effects mount twice in development.
