@@ -20,11 +20,15 @@ const (
 	KindAreaVsGermany     = "area-vs-germany"
 	KindCurrencyShared    = "currency-shared"
 	KindCallingCodeShared = "calling-code-shared"
+	KindHighestPoint      = "highest-point"
+	KindLowestPoint       = "lowest-point"
+	KindDrivingSide       = "driving-side"
 )
 
 // derivedFactKinds holds every key a derive generator takes, so no written fact may take one.
 var derivedFactKinds = []string{
 	KindLandlocked, KindDoublyLandlocked, KindAreaRank, KindAreaVsGermany, KindCurrencyShared, KindCallingCodeShared,
+	KindHighestPoint, KindLowestPoint, KindDrivingSide,
 }
 
 // Item is one generated content item.
