@@ -110,7 +110,7 @@ func deriveFacts(src sources, ds country.Dataset) ([]content.Item, []string) {
 			cur := c.Currencies[0]
 			others := otherHolders(ds.Countries, c.Code, func(o country.Country) bool { return slices.Contains(o.Currencies, cur) })
 			if n := len(others); n > 0 {
-				de, en := shared(n, "gilt auch in einem weiteren Land.", "gilt auch in %s weiteren Ländern.",
+				de, en := shared(n, "wird auch in einem weiteren Land verwendet.", "wird auch in %s weiteren Ländern verwendet.",
 					"also used in one other country.", "also used in %s other countries.")
 				add(c, content.KindCurrencyShared, "Währung: "+de, "currency: "+en,
 					map[string]string{"currency": cur, "alsoIn": strings.Join(others, " "), "count": strconv.Itoa(n)})

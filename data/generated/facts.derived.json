@@ -20,7 +20,7 @@
     {
       "id": "fact.AD.currency-shared",
       "text": {
-        "de": "Andorra – Währung: gilt auch in 26 weiteren Ländern.",
+        "de": "Andorra – Währung: wird auch in 26 weiteren Ländern verwendet.",
         "en": "Andorra – currency: also used in 26 other countries."
       },
       "source": {
@@ -32,7 +32,7 @@
         "count": "26",
         "currency": "EUR"
       },
-      "hash": "bb2ac80e2216"
+      "hash": "b2f600938138"
     },
     {
       "id": "fact.AD.landlocked",
@@ -118,7 +118,7 @@
     {
       "id": "fact.AG.currency-shared",
       "text": {
-        "de": "Antigua und Barbuda – Währung: gilt auch in 5 weiteren Ländern.",
+        "de": "Antigua und Barbuda – Währung: wird auch in 5 weiteren Ländern verwendet.",
         "en": "Antigua and Barbuda – currency: also used in 5 other countries."
       },
       "source": {
@@ -130,7 +130,7 @@
         "count": "5",
         "currency": "XCD"
       },
-      "hash": "ee7c43eae42c"
+      "hash": "2c2acb5fb5db"
     },
     {
       "id": "fact.AL.area-vs-germany",
@@ -218,7 +218,7 @@
     {
       "id": "fact.AT.currency-shared",
       "text": {
-        "de": "Österreich – Währung: gilt auch in 26 weiteren Ländern.",
+        "de": "Österreich – Währung: wird auch in 26 weiteren Ländern verwendet.",
         "en": "Austria – currency: also used in 26 other countries."
       },
       "source": {
@@ -230,7 +230,7 @@
         "count": "26",
         "currency": "EUR"
       },
-      "hash": "02b13f1dcd3b"
+      "hash": "ca2c7f2eca59"
     },
     {
       "id": "fact.AT.landlocked",
@@ -267,7 +267,7 @@
     {
       "id": "fact.AU.currency-shared",
       "text": {
-        "de": "Australien – Währung: gilt auch in 3 weiteren Ländern.",
+        "de": "Australien – Währung: wird auch in 3 weiteren Ländern verwendet.",
         "en": "Australia – currency: also used in 3 other countries."
       },
       "source": {
@@ -279,7 +279,7 @@
         "count": "3",
         "currency": "AUD"
       },
-      "hash": "e175330a365d"
+      "hash": "db566fe1cea0"
     },
     {
       "id": "fact.AZ.area-vs-germany",
@@ -384,7 +384,7 @@
     {
       "id": "fact.BE.currency-shared",
       "text": {
-        "de": "Belgien – Währung: gilt auch in 26 weiteren Ländern.",
+        "de": "Belgien – Währung: wird auch in 26 weiteren Ländern verwendet.",
         "en": "Belgium – currency: also used in 26 other countries."
       },
       "source": {
@@ -396,12 +396,12 @@
         "count": "26",
         "currency": "EUR"
       },
-      "hash": "33903a913ef5"
+      "hash": "8d9dd5082db5"
     },
     {
       "id": "fact.BF.currency-shared",
       "text": {
-        "de": "Burkina Faso – Währung: gilt auch in 7 weiteren Ländern.",
+        "de": "Burkina Faso – Währung: wird auch in 7 weiteren Ländern verwendet.",
         "en": "Burkina Faso – currency: also used in 7 other countries."
       },
       "source": {
@@ -413,7 +413,7 @@
         "count": "7",
         "currency": "XOF"
       },
-      "hash": "9c1a03c64f4a"
+      "hash": "c1135fcdbc74"
     },
     {
       "id": "fact.BF.landlocked",
@@ -450,7 +450,7 @@
     {
       "id": "fact.BG.currency-shared",
       "text": {
-        "de": "Bulgarien – Währung: gilt auch in 26 weiteren Ländern.",
+        "de": "Bulgarien – Währung: wird auch in 26 weiteren Ländern verwendet.",
         "en": "Bulgaria – currency: also used in 26 other countries."
       },
       "source": {
@@ -462,7 +462,7 @@
         "count": "26",
         "currency": "EUR"
       },
-      "hash": "f47620f25858"
+      "hash": "5b569d141f22"
     },
     {
       "id": "fact.BH.area-vs-germany",
@@ -533,7 +533,7 @@
     {
       "id": "fact.BJ.currency-shared",
       "text": {
-        "de": "Benin – Währung: gilt auch in 7 weiteren Ländern.",
+        "de": "Benin – Währung: wird auch in 7 weiteren Ländern verwendet.",
         "en": "Benin – currency: also used in 7 other countries."
       },
       "source": {
@@ -545,7 +545,7 @@
         "count": "7",
         "currency": "XOF"
       },
-      "hash": "4c1569297388"
+      "hash": "13f41a5bea57"
     },
     {
       "id": "fact.BN.area-vs-germany",
@@ -814,7 +814,7 @@
     {
       "id": "fact.CF.currency-shared",
       "text": {
-        "de": "Zentralafrikanische Republik – Währung: gilt auch in 5 weiteren Ländern.",
+        "de": "Zentralafrikanische Republik – Währung: wird auch in 5 weiteren Ländern verwendet.",
         "en": "Central African Republic – currency: also used in 5 other countries."
       },
       "source": {
@@ -826,7 +826,7 @@
         "count": "5",
         "currency": "XAF"
       },
-      "hash": "e7cf2588e8bb"
+      "hash": "02268c26391e"
     },
     {
       "id": "fact.CF.landlocked",
@@ -846,7 +846,7 @@
     {
       "id": "fact.CG.currency-shared",
       "text": {
-        "de": "Kongo-Brazzaville – Währung: gilt auch in 5 weiteren Ländern.",
+        "de": "Kongo-Brazzaville – Währung: wird auch in 5 weiteren Ländern verwendet.",
         "en": "Congo – currency: also used in 5 other countries."
       },
       "source": {
@@ -858,12 +858,12 @@
         "count": "5",
         "currency": "XAF"
       },
-      "hash": "47846bfe139f"
+      "hash": "24248dd53b28"
     },
     {
       "id": "fact.CH.currency-shared",
       "text": {
-        "de": "Schweiz – Währung: gilt auch in einem weiteren Land.",
+        "de": "Schweiz – Währung: wird auch in einem weiteren Land verwendet.",
         "en": "Switzerland – currency: also used in one other country."
       },
       "source": {
@@ -875,7 +875,7 @@
         "count": "1",
         "currency": "CHF"
       },
-      "hash": "3f0c006268a3"
+      "hash": "913a818caa6f"
     },
     {
       "id": "fact.CH.landlocked",
@@ -895,7 +895,7 @@
     {
       "id": "fact.CI.currency-shared",
       "text": {
-        "de": "Côte d’Ivoire – Währung: gilt auch in 7 weiteren Ländern.",
+        "de": "Côte d’Ivoire – Währung: wird auch in 7 weiteren Ländern verwendet.",
         "en": "Ivory Coast – currency: also used in 7 other countries."
       },
       "source": {
@@ -907,7 +907,7 @@
         "count": "7",
         "currency": "XOF"
       },
-      "hash": "835601fbd8c7"
+      "hash": "7aed88f2d6a9"
     },
     {
       "id": "fact.CL.area-vs-germany",
@@ -929,7 +929,7 @@
     {
       "id": "fact.CM.currency-shared",
       "text": {
-        "de": "Kamerun – Währung: gilt auch in 5 weiteren Ländern.",
+        "de": "Kamerun – Währung: wird auch in 5 weiteren Ländern verwendet.",
         "en": "Cameroon – currency: also used in 5 other countries."
       },
       "source": {
@@ -941,7 +941,7 @@
         "count": "5",
         "currency": "XAF"
       },
-      "hash": "3a2033c59ff3"
+      "hash": "27483678128b"
     },
     {
       "id": "fact.CN.area-rank",
@@ -1065,7 +1065,7 @@
     {
       "id": "fact.CY.currency-shared",
       "text": {
-        "de": "Zypern – Währung: gilt auch in 26 weiteren Ländern.",
+        "de": "Zypern – Währung: wird auch in 26 weiteren Ländern verwendet.",
         "en": "Cyprus – currency: also used in 26 other countries."
       },
       "source": {
@@ -1077,7 +1077,7 @@
         "count": "26",
         "currency": "EUR"
       },
-      "hash": "d78b4f83dca7"
+      "hash": "495c07a3fe1c"
     },
     {
       "id": "fact.CZ.landlocked",
@@ -1097,7 +1097,7 @@
     {
       "id": "fact.DE.currency-shared",
       "text": {
-        "de": "Deutschland – Währung: gilt auch in 26 weiteren Ländern.",
+        "de": "Deutschland – Währung: wird auch in 26 weiteren Ländern verwendet.",
         "en": "Germany – currency: also used in 26 other countries."
       },
       "source": {
@@ -1109,7 +1109,7 @@
         "count": "26",
         "currency": "EUR"
       },
-      "hash": "e53b0ba05b5e"
+      "hash": "344072cec662"
     },
     {
       "id": "fact.DJ.area-vs-germany",
@@ -1165,7 +1165,7 @@
     {
       "id": "fact.DM.currency-shared",
       "text": {
-        "de": "Dominica – Währung: gilt auch in 5 weiteren Ländern.",
+        "de": "Dominica – Währung: wird auch in 5 weiteren Ländern verwendet.",
         "en": "Dominica – currency: also used in 5 other countries."
       },
       "source": {
@@ -1177,7 +1177,7 @@
         "count": "5",
         "currency": "XCD"
       },
-      "hash": "c5a8b0244da3"
+      "hash": "b974269aa399"
     },
     {
       "id": "fact.DO.area-vs-germany",
@@ -1233,7 +1233,7 @@
     {
       "id": "fact.EC.currency-shared",
       "text": {
-        "de": "Ecuador – Währung: gilt auch in 12 weiteren Ländern.",
+        "de": "Ecuador – Währung: wird auch in 12 weiteren Ländern verwendet.",
         "en": "Ecuador – currency: also used in 12 other countries."
       },
       "source": {
@@ -1245,7 +1245,7 @@
         "count": "12",
         "currency": "USD"
       },
-      "hash": "609c4add050c"
+      "hash": "f6e50915827d"
     },
     {
       "id": "fact.EE.area-vs-germany",
@@ -1267,7 +1267,7 @@
     {
       "id": "fact.EE.currency-shared",
       "text": {
-        "de": "Estland – Währung: gilt auch in 26 weiteren Ländern.",
+        "de": "Estland – Währung: wird auch in 26 weiteren Ländern verwendet.",
         "en": "Estonia – currency: also used in 26 other countries."
       },
       "source": {
@@ -1279,7 +1279,7 @@
         "count": "26",
         "currency": "EUR"
       },
-      "hash": "b7966f7a0e9d"
+      "hash": "626fe1b51da9"
     },
     {
       "id": "fact.EG.area-vs-germany",
@@ -1301,7 +1301,7 @@
     {
       "id": "fact.EG.currency-shared",
       "text": {
-        "de": "Ägypten – Währung: gilt auch in einem weiteren Land.",
+        "de": "Ägypten – Währung: wird auch in einem weiteren Land verwendet.",
         "en": "Egypt – currency: also used in one other country."
       },
       "source": {
@@ -1313,7 +1313,7 @@
         "count": "1",
         "currency": "EGP"
       },
-      "hash": "1db1c481c878"
+      "hash": "8eae1a158d73"
     },
     {
       "id": "fact.ER.area-vs-germany",
@@ -1335,7 +1335,7 @@
     {
       "id": "fact.ES.currency-shared",
       "text": {
-        "de": "Spanien – Währung: gilt auch in 26 weiteren Ländern.",
+        "de": "Spanien – Währung: wird auch in 26 weiteren Ländern verwendet.",
         "en": "Spain – currency: also used in 26 other countries."
       },
       "source": {
@@ -1347,7 +1347,7 @@
         "count": "26",
         "currency": "EUR"
       },
-      "hash": "68c295286e4d"
+      "hash": "0750ff653fa2"
     },
     {
       "id": "fact.ET.area-vs-germany",
@@ -1384,7 +1384,7 @@
     {
       "id": "fact.FI.currency-shared",
       "text": {
-        "de": "Finnland – Währung: gilt auch in 26 weiteren Ländern.",
+        "de": "Finnland – Währung: wird auch in 26 weiteren Ländern verwendet.",
         "en": "Finland – currency: also used in 26 other countries."
       },
       "source": {
@@ -1396,7 +1396,7 @@
         "count": "26",
         "currency": "EUR"
       },
-      "hash": "60765a4f7620"
+      "hash": "dd8fec1e1627"
     },
     {
       "id": "fact.FJ.area-vs-germany",
@@ -1435,7 +1435,7 @@
     {
       "id": "fact.FM.currency-shared",
       "text": {
-        "de": "Mikronesien – Währung: gilt auch in 12 weiteren Ländern.",
+        "de": "Mikronesien – Währung: wird auch in 12 weiteren Ländern verwendet.",
         "en": "Micronesia – currency: also used in 12 other countries."
       },
       "source": {
@@ -1447,12 +1447,12 @@
         "count": "12",
         "currency": "USD"
       },
-      "hash": "9e2101402d78"
+      "hash": "4e198bc974bb"
     },
     {
       "id": "fact.FR.currency-shared",
       "text": {
-        "de": "Frankreich – Währung: gilt auch in 26 weiteren Ländern.",
+        "de": "Frankreich – Währung: wird auch in 26 weiteren Ländern verwendet.",
         "en": "France – currency: also used in 26 other countries."
       },
       "source": {
@@ -1464,12 +1464,12 @@
         "count": "26",
         "currency": "EUR"
       },
-      "hash": "d06fb20a0231"
+      "hash": "862a5e6f83d4"
     },
     {
       "id": "fact.GA.currency-shared",
       "text": {
-        "de": "Gabun – Währung: gilt auch in 5 weiteren Ländern.",
+        "de": "Gabun – Währung: wird auch in 5 weiteren Ländern verwendet.",
         "en": "Gabon – currency: also used in 5 other countries."
       },
       "source": {
@@ -1481,7 +1481,7 @@
         "count": "5",
         "currency": "XAF"
       },
-      "hash": "4d286f2ce7c3"
+      "hash": "13333bc00e21"
     },
     {
       "id": "fact.GD.area-vs-germany",
@@ -1520,7 +1520,7 @@
     {
       "id": "fact.GD.currency-shared",
       "text": {
-        "de": "Grenada – Währung: gilt auch in 5 weiteren Ländern.",
+        "de": "Grenada – Währung: wird auch in 5 weiteren Ländern verwendet.",
         "en": "Grenada – currency: also used in 5 other countries."
       },
       "source": {
@@ -1532,7 +1532,7 @@
         "count": "5",
         "currency": "XCD"
       },
-      "hash": "c3725df27df0"
+      "hash": "0398fb6df291"
     },
     {
       "id": "fact.GE.area-vs-germany",
@@ -1588,7 +1588,7 @@
     {
       "id": "fact.GQ.currency-shared",
       "text": {
-        "de": "Äquatorialguinea – Währung: gilt auch in 5 weiteren Ländern.",
+        "de": "Äquatorialguinea – Währung: wird auch in 5 weiteren Ländern verwendet.",
         "en": "Equatorial Guinea – currency: also used in 5 other countries."
       },
       "source": {
@@ -1600,7 +1600,7 @@
         "count": "5",
         "currency": "XAF"
       },
-      "hash": "a7728c0b6f01"
+      "hash": "2d5933437d15"
     },
     {
       "id": "fact.GR.area-vs-germany",
@@ -1622,7 +1622,7 @@
     {
       "id": "fact.GR.currency-shared",
       "text": {
-        "de": "Griechenland – Währung: gilt auch in 26 weiteren Ländern.",
+        "de": "Griechenland – Währung: wird auch in 26 weiteren Ländern verwendet.",
         "en": "Greece – currency: also used in 26 other countries."
       },
       "source": {
@@ -1634,7 +1634,7 @@
         "count": "26",
         "currency": "EUR"
       },
-      "hash": "6ecbcc22c359"
+      "hash": "cca81ca21db1"
     },
     {
       "id": "fact.GT.area-vs-germany",
@@ -1673,7 +1673,7 @@
     {
       "id": "fact.GW.currency-shared",
       "text": {
-        "de": "Guinea-Bissau – Währung: gilt auch in 7 weiteren Ländern.",
+        "de": "Guinea-Bissau – Währung: wird auch in 7 weiteren Ländern verwendet.",
         "en": "Guinea-Bissau – currency: also used in 7 other countries."
       },
       "source": {
@@ -1685,7 +1685,7 @@
         "count": "7",
         "currency": "XOF"
       },
-      "hash": "e8c6271512d1"
+      "hash": "b53df3800602"
     },
     {
       "id": "fact.HN.area-vs-germany",
@@ -1724,7 +1724,7 @@
     {
       "id": "fact.HR.currency-shared",
       "text": {
-        "de": "Kroatien – Währung: gilt auch in 26 weiteren Ländern.",
+        "de": "Kroatien – Währung: wird auch in 26 weiteren Ländern verwendet.",
         "en": "Croatia – currency: also used in 26 other countries."
       },
       "source": {
@@ -1736,7 +1736,7 @@
         "count": "26",
         "currency": "EUR"
       },
-      "hash": "ed11288343a0"
+      "hash": "25e02d216c11"
     },
     {
       "id": "fact.HT.area-vs-germany",
@@ -1824,7 +1824,7 @@
     {
       "id": "fact.IE.currency-shared",
       "text": {
-        "de": "Irland – Währung: gilt auch in 26 weiteren Ländern.",
+        "de": "Irland – Währung: wird auch in 26 weiteren Ländern verwendet.",
         "en": "Ireland – currency: also used in 26 other countries."
       },
       "source": {
@@ -1836,7 +1836,7 @@
         "count": "26",
         "currency": "EUR"
       },
-      "hash": "a1c4291c2983"
+      "hash": "1a5e81fb1a5a"
     },
     {
       "id": "fact.IL.area-vs-germany",
@@ -1858,7 +1858,7 @@
     {
       "id": "fact.IL.currency-shared",
       "text": {
-        "de": "Israel – Währung: gilt auch in einem weiteren Land.",
+        "de": "Israel – Währung: wird auch in einem weiteren Land verwendet.",
         "en": "Israel – currency: also used in one other country."
       },
       "source": {
@@ -1870,7 +1870,7 @@
         "count": "1",
         "currency": "ILS"
       },
-      "hash": "b545814021f7"
+      "hash": "6bd4fc349579"
     },
     {
       "id": "fact.IN.area-vs-germany",
@@ -1892,7 +1892,7 @@
     {
       "id": "fact.IN.currency-shared",
       "text": {
-        "de": "Indien – Währung: gilt auch in einem weiteren Land.",
+        "de": "Indien – Währung: wird auch in einem weiteren Land verwendet.",
         "en": "India – currency: also used in one other country."
       },
       "source": {
@@ -1904,7 +1904,7 @@
         "count": "1",
         "currency": "INR"
       },
-      "hash": "90a60bb531f2"
+      "hash": "df2636f0c0b6"
     },
     {
       "id": "fact.IR.area-vs-germany",
@@ -1943,7 +1943,7 @@
     {
       "id": "fact.IT.currency-shared",
       "text": {
-        "de": "Italien – Währung: gilt auch in 26 weiteren Ländern.",
+        "de": "Italien – Währung: wird auch in 26 weiteren Ländern verwendet.",
         "en": "Italy – currency: also used in 26 other countries."
       },
       "source": {
@@ -1955,7 +1955,7 @@
         "count": "26",
         "currency": "EUR"
       },
-      "hash": "c7c673c09d58"
+      "hash": "0096408b8c6c"
     },
     {
       "id": "fact.JM.area-vs-germany",
@@ -2011,7 +2011,7 @@
     {
       "id": "fact.JO.currency-shared",
       "text": {
-        "de": "Jordanien – Währung: gilt auch in einem weiteren Land.",
+        "de": "Jordanien – Währung: wird auch in einem weiteren Land verwendet.",
         "en": "Jordan – currency: also used in one other country."
       },
       "source": {
@@ -2023,7 +2023,7 @@
         "count": "1",
         "currency": "JOD"
       },
-      "hash": "567bcc662260"
+      "hash": "e90402ef22f0"
     },
     {
       "id": "fact.KG.landlocked",
@@ -2060,7 +2060,7 @@
     {
       "id": "fact.KI.currency-shared",
       "text": {
-        "de": "Kiribati – Währung: gilt auch in 3 weiteren Ländern.",
+        "de": "Kiribati – Währung: wird auch in 3 weiteren Ländern verwendet.",
         "en": "Kiribati – currency: also used in 3 other countries."
       },
       "source": {
@@ -2072,7 +2072,7 @@
         "count": "3",
         "currency": "AUD"
       },
-      "hash": "3a5f39e17ba0"
+      "hash": "eff017d25c22"
     },
     {
       "id": "fact.KM.area-vs-germany",
@@ -2145,7 +2145,7 @@
     {
       "id": "fact.KN.currency-shared",
       "text": {
-        "de": "St. Kitts und Nevis – Währung: gilt auch in 5 weiteren Ländern.",
+        "de": "St. Kitts und Nevis – Währung: wird auch in 5 weiteren Ländern verwendet.",
         "en": "Saint Kitts and Nevis – currency: also used in 5 other countries."
       },
       "source": {
@@ -2157,7 +2157,7 @@
         "count": "5",
         "currency": "XCD"
       },
-      "hash": "f20d4bd77cf8"
+      "hash": "ff1f9cc92a32"
     },
     {
       "id": "fact.KP.area-vs-germany",
@@ -2311,7 +2311,7 @@
     {
       "id": "fact.LC.currency-shared",
       "text": {
-        "de": "St. Lucia – Währung: gilt auch in 5 weiteren Ländern.",
+        "de": "St. Lucia – Währung: wird auch in 5 weiteren Ländern verwendet.",
         "en": "Saint Lucia – currency: also used in 5 other countries."
       },
       "source": {
@@ -2323,7 +2323,7 @@
         "count": "5",
         "currency": "XCD"
       },
-      "hash": "fd9c54ecf86e"
+      "hash": "27cba8ab2f8d"
     },
     {
       "id": "fact.LI.area-rank",
@@ -2362,7 +2362,7 @@
     {
       "id": "fact.LI.currency-shared",
       "text": {
-        "de": "Liechtenstein – Währung: gilt auch in einem weiteren Land.",
+        "de": "Liechtenstein – Währung: wird auch in einem weiteren Land verwendet.",
         "en": "Liechtenstein – currency: also used in one other country."
       },
       "source": {
@@ -2374,7 +2374,7 @@
         "count": "1",
         "currency": "CHF"
       },
-      "hash": "0bd04ba01c30"
+      "hash": "320ea8ec2454"
     },
     {
       "id": "fact.LI.doubly-landlocked",
@@ -2493,7 +2493,7 @@
     {
       "id": "fact.LT.currency-shared",
       "text": {
-        "de": "Litauen – Währung: gilt auch in 26 weiteren Ländern.",
+        "de": "Litauen – Währung: wird auch in 26 weiteren Ländern verwendet.",
         "en": "Lithuania – currency: also used in 26 other countries."
       },
       "source": {
@@ -2505,12 +2505,12 @@
         "count": "26",
         "currency": "EUR"
       },
-      "hash": "c1ab96f15ee0"
+      "hash": "b59b4a208b1c"
     },
     {
       "id": "fact.LU.currency-shared",
       "text": {
-        "de": "Luxemburg – Währung: gilt auch in 26 weiteren Ländern.",
+        "de": "Luxemburg – Währung: wird auch in 26 weiteren Ländern verwendet.",
         "en": "Luxembourg – currency: also used in 26 other countries."
       },
       "source": {
@@ -2522,7 +2522,7 @@
         "count": "26",
         "currency": "EUR"
       },
-      "hash": "119f8bd1fd9f"
+      "hash": "7eb0e6ced3b9"
     },
     {
       "id": "fact.LU.landlocked",
@@ -2559,7 +2559,7 @@
     {
       "id": "fact.LV.currency-shared",
       "text": {
-        "de": "Lettland – Währung: gilt auch in 26 weiteren Ländern.",
+        "de": "Lettland – Währung: wird auch in 26 weiteren Ländern verwendet.",
         "en": "Latvia – currency: also used in 26 other countries."
       },
       "source": {
@@ -2571,7 +2571,7 @@
         "count": "26",
         "currency": "EUR"
       },
-      "hash": "74faadb5e23e"
+      "hash": "f75acd7f0d22"
     },
     {
       "id": "fact.LY.area-vs-germany",
@@ -2627,7 +2627,7 @@
     {
       "id": "fact.MC.currency-shared",
       "text": {
-        "de": "Monaco – Währung: gilt auch in 26 weiteren Ländern.",
+        "de": "Monaco – Währung: wird auch in 26 weiteren Ländern verwendet.",
         "en": "Monaco – currency: also used in 26 other countries."
       },
       "source": {
@@ -2639,7 +2639,7 @@
         "count": "26",
         "currency": "EUR"
       },
-      "hash": "18357178d016"
+      "hash": "fe5b15ff6669"
     },
     {
       "id": "fact.MD.area-vs-germany",
@@ -2693,7 +2693,7 @@
     {
       "id": "fact.ME.currency-shared",
       "text": {
-        "de": "Montenegro – Währung: gilt auch in 26 weiteren Ländern.",
+        "de": "Montenegro – Währung: wird auch in 26 weiteren Ländern verwendet.",
         "en": "Montenegro – currency: also used in 26 other countries."
       },
       "source": {
@@ -2705,7 +2705,7 @@
         "count": "26",
         "currency": "EUR"
       },
-      "hash": "b4c00e5dca05"
+      "hash": "d98ac6a57c6a"
     },
     {
       "id": "fact.MH.area-rank",
@@ -2744,7 +2744,7 @@
     {
       "id": "fact.MH.currency-shared",
       "text": {
-        "de": "Marshallinseln – Währung: gilt auch in 12 weiteren Ländern.",
+        "de": "Marshallinseln – Währung: wird auch in 12 weiteren Ländern verwendet.",
         "en": "Marshall Islands – currency: also used in 12 other countries."
       },
       "source": {
@@ -2756,7 +2756,7 @@
         "count": "12",
         "currency": "USD"
       },
-      "hash": "8438f182b57f"
+      "hash": "468069f0b403"
     },
     {
       "id": "fact.MK.area-vs-germany",
@@ -2810,7 +2810,7 @@
     {
       "id": "fact.ML.currency-shared",
       "text": {
-        "de": "Mali – Währung: gilt auch in 7 weiteren Ländern.",
+        "de": "Mali – Währung: wird auch in 7 weiteren Ländern verwendet.",
         "en": "Mali – currency: also used in 7 other countries."
       },
       "source": {
@@ -2822,7 +2822,7 @@
         "count": "7",
         "currency": "XOF"
       },
-      "hash": "ecc7d646bb13"
+      "hash": "3eccde0b7106"
     },
     {
       "id": "fact.ML.landlocked",
@@ -2925,7 +2925,7 @@
     {
       "id": "fact.MT.currency-shared",
       "text": {
-        "de": "Malta – Währung: gilt auch in 26 weiteren Ländern.",
+        "de": "Malta – Währung: wird auch in 26 weiteren Ländern verwendet.",
         "en": "Malta – currency: also used in 26 other countries."
       },
       "source": {
@@ -2937,7 +2937,7 @@
         "count": "26",
         "currency": "EUR"
       },
-      "hash": "2cf8b8125d47"
+      "hash": "104a0205dfe3"
     },
     {
       "id": "fact.MU.area-vs-germany",
@@ -3093,7 +3093,7 @@
     {
       "id": "fact.NE.currency-shared",
       "text": {
-        "de": "Niger – Währung: gilt auch in 7 weiteren Ländern.",
+        "de": "Niger – Währung: wird auch in 7 weiteren Ländern verwendet.",
         "en": "Niger – currency: also used in 7 other countries."
       },
       "source": {
@@ -3105,7 +3105,7 @@
         "count": "7",
         "currency": "XOF"
       },
-      "hash": "fb768ddf29c1"
+      "hash": "077dd51d702e"
     },
     {
       "id": "fact.NE.landlocked",
@@ -3159,7 +3159,7 @@
     {
       "id": "fact.NL.currency-shared",
       "text": {
-        "de": "Niederlande – Währung: gilt auch in 26 weiteren Ländern.",
+        "de": "Niederlande – Währung: wird auch in 26 weiteren Ländern verwendet.",
         "en": "Netherlands – currency: also used in 26 other countries."
       },
       "source": {
@@ -3171,7 +3171,7 @@
         "count": "26",
         "currency": "EUR"
       },
-      "hash": "9958a27eb128"
+      "hash": "fc177dee932a"
     },
     {
       "id": "fact.NP.area-vs-germany",
@@ -3242,7 +3242,7 @@
     {
       "id": "fact.NR.currency-shared",
       "text": {
-        "de": "Nauru – Währung: gilt auch in 3 weiteren Ländern.",
+        "de": "Nauru – Währung: wird auch in 3 weiteren Ländern verwendet.",
         "en": "Nauru – currency: also used in 3 other countries."
       },
       "source": {
@@ -3254,7 +3254,7 @@
         "count": "3",
         "currency": "AUD"
       },
-      "hash": "6ec2558b8ad5"
+      "hash": "ec794612ec51"
     },
     {
       "id": "fact.PA.area-vs-germany",
@@ -3344,7 +3344,7 @@
     {
       "id": "fact.PT.currency-shared",
       "text": {
-        "de": "Portugal – Währung: gilt auch in 26 weiteren Ländern.",
+        "de": "Portugal – Währung: wird auch in 26 weiteren Ländern verwendet.",
         "en": "Portugal – currency: also used in 26 other countries."
       },
       "source": {
@@ -3356,7 +3356,7 @@
         "count": "26",
         "currency": "EUR"
       },
-      "hash": "f39551ba84bb"
+      "hash": "6516f5a544c2"
     },
     {
       "id": "fact.PW.area-vs-germany",
@@ -3378,7 +3378,7 @@
     {
       "id": "fact.PW.currency-shared",
       "text": {
-        "de": "Palau – Währung: gilt auch in 12 weiteren Ländern.",
+        "de": "Palau – Währung: wird auch in 12 weiteren Ländern verwendet.",
         "en": "Palau – currency: also used in 12 other countries."
       },
       "source": {
@@ -3390,7 +3390,7 @@
         "count": "12",
         "currency": "USD"
       },
-      "hash": "a85b33ef2f04"
+      "hash": "8124d6f1e9d9"
     },
     {
       "id": "fact.PY.landlocked",
@@ -3610,7 +3610,7 @@
     {
       "id": "fact.SG.currency-shared",
       "text": {
-        "de": "Singapur – Währung: gilt auch in einem weiteren Land.",
+        "de": "Singapur – Währung: wird auch in einem weiteren Land verwendet.",
         "en": "Singapore – currency: also used in one other country."
       },
       "source": {
@@ -3622,7 +3622,7 @@
         "count": "1",
         "currency": "SGD"
       },
-      "hash": "de95b1dae22a"
+      "hash": "fd098dc33d32"
     },
     {
       "id": "fact.SI.area-vs-germany",
@@ -3644,7 +3644,7 @@
     {
       "id": "fact.SI.currency-shared",
       "text": {
-        "de": "Slowenien – Währung: gilt auch in 26 weiteren Ländern.",
+        "de": "Slowenien – Währung: wird auch in 26 weiteren Ländern verwendet.",
         "en": "Slovenia – currency: also used in 26 other countries."
       },
       "source": {
@@ -3656,7 +3656,7 @@
         "count": "26",
         "currency": "EUR"
       },
-      "hash": "8fc0c60170c4"
+      "hash": "7f877251bd03"
     },
     {
       "id": "fact.SK.area-vs-germany",
@@ -3678,7 +3678,7 @@
     {
       "id": "fact.SK.currency-shared",
       "text": {
-        "de": "Slowakei – Währung: gilt auch in 26 weiteren Ländern.",
+        "de": "Slowakei – Währung: wird auch in 26 weiteren Ländern verwendet.",
         "en": "Slovakia – currency: also used in 26 other countries."
       },
       "source": {
@@ -3690,7 +3690,7 @@
         "count": "26",
         "currency": "EUR"
       },
-      "hash": "1e275aa12d37"
+      "hash": "3cf3066cb001"
     },
     {
       "id": "fact.SK.landlocked",
@@ -3761,7 +3761,7 @@
     {
       "id": "fact.SM.currency-shared",
       "text": {
-        "de": "San Marino – Währung: gilt auch in 26 weiteren Ländern.",
+        "de": "San Marino – Währung: wird auch in 26 weiteren Ländern verwendet.",
         "en": "San Marino – currency: also used in 26 other countries."
       },
       "source": {
@@ -3773,7 +3773,7 @@
         "count": "26",
         "currency": "EUR"
       },
-      "hash": "b9db56f0045f"
+      "hash": "ea8d583790dd"
     },
     {
       "id": "fact.SM.landlocked",
@@ -3793,7 +3793,7 @@
     {
       "id": "fact.SN.currency-shared",
       "text": {
-        "de": "Senegal – Währung: gilt auch in 7 weiteren Ländern.",
+        "de": "Senegal – Währung: wird auch in 7 weiteren Ländern verwendet.",
         "en": "Senegal – currency: also used in 7 other countries."
       },
       "source": {
@@ -3805,7 +3805,7 @@
         "count": "7",
         "currency": "XOF"
       },
-      "hash": "68b13fee651d"
+      "hash": "88671610d698"
     },
     {
       "id": "fact.SR.area-vs-germany",
@@ -3925,7 +3925,7 @@
     {
       "id": "fact.TD.currency-shared",
       "text": {
-        "de": "Tschad – Währung: gilt auch in 5 weiteren Ländern.",
+        "de": "Tschad – Währung: wird auch in 5 weiteren Ländern verwendet.",
         "en": "Chad – currency: also used in 5 other countries."
       },
       "source": {
@@ -3937,7 +3937,7 @@
         "count": "5",
         "currency": "XAF"
       },
-      "hash": "5d7eae5ba569"
+      "hash": "c15e25ca0b0c"
     },
     {
       "id": "fact.TD.landlocked",
@@ -3974,7 +3974,7 @@
     {
       "id": "fact.TG.currency-shared",
       "text": {
-        "de": "Togo – Währung: gilt auch in 7 weiteren Ländern.",
+        "de": "Togo – Währung: wird auch in 7 weiteren Ländern verwendet.",
         "en": "Togo – currency: also used in 7 other countries."
       },
       "source": {
@@ -3986,7 +3986,7 @@
         "count": "7",
         "currency": "XOF"
       },
-      "hash": "9506fe63157a"
+      "hash": "3f221af183bd"
     },
     {
       "id": "fact.TJ.area-vs-germany",
@@ -4040,7 +4040,7 @@
     {
       "id": "fact.TL.currency-shared",
       "text": {
-        "de": "Timor-Leste – Währung: gilt auch in 12 weiteren Ländern.",
+        "de": "Timor-Leste – Währung: wird auch in 12 weiteren Ländern verwendet.",
         "en": "Timor-Leste – currency: also used in 12 other countries."
       },
       "source": {
@@ -4052,7 +4052,7 @@
         "count": "12",
         "currency": "USD"
       },
-      "hash": "a732e976dd45"
+      "hash": "e9d7ee419be4"
     },
     {
       "id": "fact.TM.landlocked",
@@ -4191,7 +4191,7 @@
     {
       "id": "fact.TV.currency-shared",
       "text": {
-        "de": "Tuvalu – Währung: gilt auch in 3 weiteren Ländern.",
+        "de": "Tuvalu – Währung: wird auch in 3 weiteren Ländern verwendet.",
         "en": "Tuvalu – currency: also used in 3 other countries."
       },
       "source": {
@@ -4203,7 +4203,7 @@
         "count": "3",
         "currency": "AUD"
       },
-      "hash": "e2bd5ad985c5"
+      "hash": "ee69fe7c674c"
     },
     {
       "id": "fact.TW.area-vs-germany",
@@ -4308,7 +4308,7 @@
     {
       "id": "fact.US.currency-shared",
       "text": {
-        "de": "Vereinigte Staaten – Währung: gilt auch in 12 weiteren Ländern.",
+        "de": "Vereinigte Staaten – Währung: wird auch in 12 weiteren Ländern verwendet.",
         "en": "United States – currency: also used in 12 other countries."
       },
       "source": {
@@ -4320,7 +4320,7 @@
         "count": "12",
         "currency": "USD"
       },
-      "hash": "c8618ca8bba5"
+      "hash": "e6b15d290750"
     },
     {
       "id": "fact.UZ.doubly-landlocked",
@@ -4390,7 +4390,7 @@
     {
       "id": "fact.VA.currency-shared",
       "text": {
-        "de": "Vatikanstadt – Währung: gilt auch in 26 weiteren Ländern.",
+        "de": "Vatikanstadt – Währung: wird auch in 26 weiteren Ländern verwendet.",
         "en": "Vatican City – currency: also used in 26 other countries."
       },
       "source": {
@@ -4402,7 +4402,7 @@
         "count": "26",
         "currency": "EUR"
       },
-      "hash": "b63a2a6cdac2"
+      "hash": "c4968fbc39a2"
     },
     {
       "id": "fact.VA.landlocked",
@@ -4456,7 +4456,7 @@
     {
       "id": "fact.VC.currency-shared",
       "text": {
-        "de": "St. Vincent und die Grenadinen – Währung: gilt auch in 5 weiteren Ländern.",
+        "de": "St. Vincent und die Grenadinen – Währung: wird auch in 5 weiteren Ländern verwendet.",
         "en": "Saint Vincent and the Grenadines – currency: also used in 5 other countries."
       },
       "source": {
@@ -4468,7 +4468,7 @@
         "count": "5",
         "currency": "XCD"
       },
-      "hash": "d0fa26be99c3"
+      "hash": "dc3f3da9bc7e"
     },
     {
       "id": "fact.VE.area-vs-germany",
@@ -4541,7 +4541,7 @@
     {
       "id": "fact.XK.currency-shared",
       "text": {
-        "de": "Kosovo – Währung: gilt auch in 26 weiteren Ländern.",
+        "de": "Kosovo – Währung: wird auch in 26 weiteren Ländern verwendet.",
         "en": "Kosovo – currency: also used in 26 other countries."
       },
       "source": {
@@ -4553,7 +4553,7 @@
         "count": "26",
         "currency": "EUR"
       },
-      "hash": "bba003274720"
+      "hash": "a8a9c1a9623e"
     },
     {
       "id": "fact.XK.landlocked",
@@ -4590,7 +4590,7 @@
     {
       "id": "fact.ZA.currency-shared",
       "text": {
-        "de": "Südafrika – Währung: gilt auch in 3 weiteren Ländern.",
+        "de": "Südafrika – Währung: wird auch in 3 weiteren Ländern verwendet.",
         "en": "South Africa – currency: also used in 3 other countries."
       },
       "source": {
@@ -4602,7 +4602,7 @@
         "count": "3",
         "currency": "ZAR"
       },
-      "hash": "bf0014de2938"
+      "hash": "c8cd017385ba"
     },
     {
       "id": "fact.ZM.area-vs-germany",

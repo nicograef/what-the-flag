@@ -93,11 +93,11 @@ func TestDeriveFacts(t *testing.T) {
 			De: "Österreich – Binnenstaat: kein Zugang zum offenen Meer.", En: "Austria – landlocked: no access to the open sea."}},
 		{"not doubly beside a coastal neighbour", "fact.AT.doubly-landlocked", nil},
 		{"currency (1) form", "fact.KN.currency-shared", &country.Names{
-			De: "St. Kitts und Nevis – Währung: gilt auch in einem weiteren Land.", En: "Saint Kitts and Nevis – currency: also used in one other country."}},
+			De: "St. Kitts und Nevis – Währung: wird auch in einem weiteren Land verwendet.", En: "Saint Kitts and Nevis – currency: also used in one other country."}},
 		{"currency (n) form", "fact.DE.currency-shared", &country.Names{
-			De: "Deutschland – Währung: gilt auch in 5 weiteren Ländern.", En: "Germany – currency: also used in 5 other countries."}},
+			De: "Deutschland – Währung: wird auch in 5 weiteren Ländern verwendet.", En: "Germany – currency: also used in 5 other countries."}},
 		{"multi-currency holder counted", "fact.US.currency-shared", &country.Names{
-			De: "Vereinigte Staaten – Währung: gilt auch in 2 weiteren Ländern.", En: "United States – currency: also used in 2 other countries."}},
+			De: "Vereinigte Staaten – Währung: wird auch in 2 weiteren Ländern verwendet.", En: "United States – currency: also used in 2 other countries."}},
 		{"two currencies", "fact.AR.currency-shared", nil},
 		{"calling code (1) form", "fact.KZ.calling-code-shared", &country.Names{
 			De: "Kasachstan – Landesvorwahl: geteilt mit einem weiteren Land.", En: "Kazakhstan – calling code: shared with one other country."}},

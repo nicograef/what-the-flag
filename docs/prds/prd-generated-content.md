@@ -242,7 +242,7 @@ The importer fails, and `make data-check` fails, on:
 | `area-rank` | mledoze `area` over the pool; the mledoze/countries repository | In a band below, with a 5 % gap at the band's edge | {country} – Fläche: eines der {n} größten Länder der Welt. | {country} – area: one of the {n} largest countries in the world. |
 | `area-vs-germany` | mledoze `area`; the mledoze/countries repository | Ratio to Germany at least 2 or at most 1/2; not Germany or a neighbour of it | {country} – Fläche: etwa {r}-mal so groß wie Deutschland. | {country} – area: about {r} times the size of Germany. |
 | `driving-side` | Wikidata P1622; the country's Wikidata page | Left-hand traffic | {country} – Straßenverkehr: Hier fährt man links. | {country} – traffic: drives on the left. |
-| `currency-shared` | Catalogue `currencies`; the mledoze/countries repository | Exactly one currency, held by at least one other pool country | {country} – Währung: gilt auch in {n} weiteren Ländern. | {country} – currency: also used in {n} other countries. |
+| `currency-shared` | Catalogue `currencies`; the mledoze/countries repository | Exactly one currency, held by at least one other pool country | {country} – Währung: wird auch in {n} weiteren Ländern verwendet. | {country} – currency: also used in {n} other countries. |
 | `calling-code-shared` | Catalogue `callingCode`; the mledoze/countries repository | At least one other pool country holds the code | {country} – Landesvorwahl: geteilt mit {n} weiteren Ländern. | {country} – calling code: shared with {n} other countries. |
 
 - A source name is "Wikidata" or "mledoze/countries". Its URL is the entity page or the repository, always https.
