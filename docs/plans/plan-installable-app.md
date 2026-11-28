@@ -241,7 +241,7 @@ Demo: open the `make e2e` stack in Chrome on the leaderboard; rebuild and restar
 
 ### Acceptance criteria
 
-- [ ] `cd frontend && pnpm exec vitest run src/app/service-worker.test.ts --reporter=verbose | grep -c '✓.*staleness' | grep -qx 6`
-- [ ] `grep -q 'skipWaiting()' frontend/src/sw/worker.ts && grep -q 'clients.claim()' frontend/src/sw/worker.ts && grep -q 'controllerchange' frontend/src/app/service-worker.ts && grep -q 'visibilitychange' frontend/src/app/service-worker.ts && grep -q 'router.subscribe' frontend/src/app/service-worker.ts && grep -q 'registerServiceWorker(router)' frontend/src/main.tsx`
-- [ ] `awk '/^## Terms of follow-up/{exit} /^\| Stale page \|/{n++} END{exit n!=1}' docs/UBIQUITOUS_LANGUAGE.md && ! grep -q 'prd-installable-app' docs/UBIQUITOUS_LANGUAGE.md docs/redesign/README.md`
-- [ ] `make fe-check`
+- [x] `cd frontend && pnpm exec vitest run src/app/service-worker.test.ts --reporter=verbose | grep -c '✓.*staleness' | grep -qx 6`
+- [x] `grep -q 'skipWaiting()' frontend/src/sw/worker.ts && grep -q 'clients.claim()' frontend/src/sw/worker.ts && grep -q 'controllerchange' frontend/src/app/service-worker.ts && grep -q 'visibilitychange' frontend/src/app/service-worker.ts && grep -q 'router.subscribe' frontend/src/app/service-worker.ts && grep -q 'registerServiceWorker(router)' frontend/src/main.tsx`
+- [x] `awk '/^## Terms of follow-up/{exit} /^\| Stale page \|/{n++} END{exit n!=1}' docs/UBIQUITOUS_LANGUAGE.md && ! grep -q 'prd-installable-app' docs/UBIQUITOUS_LANGUAGE.md docs/redesign/README.md`
+- [x] `make fe-check`
