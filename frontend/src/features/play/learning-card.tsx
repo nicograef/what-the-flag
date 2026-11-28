@@ -106,11 +106,7 @@ export function LearningCard({
       ? missed.chosenOption
       : null;
   const flags = missed.options[0].kind === "flag";
-  // Flag captions already name the pick's country, which is all a flag pick sentence says.
-  const sentence =
-    flags && end === "wrong" && pick !== null && fact.chosenCountry !== null
-      ? null
-      : learningSentence(locale, missed, fact, end);
+  const sentence = learningSentence(locale, missed, fact, end);
   const facts: [string, string][] = [
     [t.factCapital, fact.capital[locale]],
     [t.factRegion, fact.region[locale]],

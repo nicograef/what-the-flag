@@ -16,13 +16,14 @@ export function neighbourNames(fact: Fact, locale: Locale): string[] {
 /**
  * The learning card's one sentence, per copy.md: the pick sentence when the pick is wrong and one
  * country holds it, else the target sentence, which a timeout or a too-fast pick prefixes.
+ * A flag pick gets none, as the flag captions already name its country.
  */
 export function learningSentence(
   locale: Locale,
   missed: Missed,
   fact: Fact,
   end: "wrong" | "timeout",
-): string {
+): string | null {
   const t = messages[locale];
   const label = (i: number | null): string => {
     const item = i === null ? undefined : missed.options[i];
@@ -46,13 +47,9 @@ export function learningSentence(
   };
   const row = t.sentences[missed.type];
   const tooFast = end === "wrong" && isTooFast(missed);
-  if (
-    end === "wrong" &&
-    !tooFast &&
-    row.pick !== null &&
-    fact.chosenCountry !== null
-  ) {
-    return row.pick(vars);
+  if (end === "wrong" && !tooFast && fact.chosenCountry !== null) {
+    if (missed.options[0].kind === "flag") return null;
+    if (row.pick !== null) return row.pick(vars);
   }
   const target = row.target(vars);
   if (end === "timeout") return `${t.learnTimeout} ${target}`;

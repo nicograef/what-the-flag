@@ -110,3 +110,22 @@ it("names the calling code and, after a NOT miss, the border the pick holds", ()
     ),
   ).toBe("Zeit abgelaufen. Deutschland – Landesvorwahl: +49.");
 });
+
+it("leaves a flag pick to the flag captions", () => {
+  const flag = (flagKey: string): Item => ({ kind: "flag", flagKey });
+  const missed = {
+    position: 6,
+    type: "capital_flag" as const,
+    prompt: text("Warschau"),
+    options: [flag("a"), flag("b"), flag("c"), flag("d")] as [
+      Item,
+      Item,
+      Item,
+      Item,
+    ],
+    correctOption: 0,
+    chosenOption: 1,
+  };
+
+  expect(learningSentence("de", missed, poland, "wrong")).toBeNull();
+});

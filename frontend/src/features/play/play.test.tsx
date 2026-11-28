@@ -279,28 +279,6 @@ it("shows the learning card with the correct option, the pick and the sentence",
   );
 });
 
-it("leaves out the pick sentence its flag captions already say", async () => {
-  const { user } = await startPlaying();
-  await answer(user, "Deutschland");
-  await screen.findByRole(
-    "heading",
-    { name: "Was ist die Hauptstadt dieses Landes?" },
-    slow,
-  );
-  await answer(user, "Tokio");
-  await screen.findByRole(
-    "heading",
-    { name: "Welche Flagge hat das Land mit dieser Hauptstadt?" },
-    slow,
-  );
-
-  await answer(user, "Flagge 1");
-
-  expect(await learningCard()).toHaveTextContent(
-    "RichtigFrankreichDeine WahlBelgienFrankreichHauptstadt",
-  );
-});
-
 it("shows the NICHT pill on a NOT question", async () => {
   const api = new FakeApi();
   const ids = fakeRun(api, [

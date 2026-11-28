@@ -98,7 +98,7 @@ export const messages = defineMessages<{
   factNeighbours: (n: number) => string;
   learnTimeout: string;
   learnTooFast: string;
-  /** One learning sentence per type id; `pick` is null where the pick is a country. */
+  /** One learning sentence per type id; `pick` is null where the pick is a country or a flag. */
   sentences: Record<
     QuestionType,
     {
@@ -268,7 +268,7 @@ export const messages = defineMessages<{
         target: (v) => `Diese Flagge gehört zu: ${v.target}.`,
       },
       name_flag: {
-        pick: (v) => `Deine Flagge gehört zu: ${v.chosen}.`,
+        pick: null,
         target: (v) => `Die richtige Flagge gehört zu: ${v.target}.`,
       },
       name_region: {
@@ -296,7 +296,7 @@ export const messages = defineMessages<{
         target: (v) => `${v.target} – Hauptstadt: ${v.correct}.`,
       },
       capital_flag: {
-        pick: (v) => `Deine Flagge gehört zu: ${v.chosen}.`,
+        pick: null,
         target: (v) => `${v.target} – Hauptstadt: ${v.prompt}.`,
       },
       name_language: {
@@ -559,7 +559,7 @@ export const messages = defineMessages<{
         target: (v) => `This flag belongs to: ${v.target}.`,
       },
       name_flag: {
-        pick: (v) => `Your flag belongs to: ${v.chosen}.`,
+        pick: null,
         target: (v) => `The correct flag belongs to: ${v.target}.`,
       },
       name_region: {
@@ -587,7 +587,7 @@ export const messages = defineMessages<{
         target: (v) => `${v.target} – capital: ${v.correct}.`,
       },
       capital_flag: {
-        pick: (v) => `Your flag belongs to: ${v.chosen}.`,
+        pick: null,
         target: (v) => `${v.target} – capital: ${v.prompt}.`,
       },
       name_language: {

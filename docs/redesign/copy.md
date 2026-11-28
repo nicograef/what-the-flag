@@ -116,6 +116,7 @@ One neutral rank per level. The label reads "Level {n} · {rank}".
 The card shows one sentence, picked by type id.
 
 - The "pick" sentence applies when the pick is wrong and `fact.chosenCountry` is set.
+- A wrong flag pick gets no sentence: the flag captions already name its country.
 - Otherwise the "target" sentence applies.
 - A timeout puts `learnTimeout` before the target sentence. A too-fast pick puts `learnTooFast` before it.
 
@@ -140,14 +141,14 @@ It stands before a dash or after a colon, as in "Schweiz – Hauptstadt: Bern". 
 | Type id | Pick sentence (de / en) | Target sentence (de / en) |
 | --- | --- | --- |
 | `flag_name` | — | Diese Flagge gehört zu: {target}. / This flag belongs to: {target}. |
-| `name_flag` | Deine Flagge gehört zu: {chosen}. / Your flag belongs to: {chosen}. | Die richtige Flagge gehört zu: {target}. / The correct flag belongs to: {target}. |
+| `name_flag` | — | Die richtige Flagge gehört zu: {target}. / The correct flag belongs to: {target}. |
 | `name_region` | — | {target} – Kontinent: {correct}. / {target} – continent: {correct}. |
 | `name_capital` | {chosen} – Hauptstadt: {pick}. / {chosen} – capital: {pick}. | {target} – Hauptstadt: {correct}. / {target} – capital: {correct}. |
 | `capital_name` | — | {target} – Hauptstadt: {prompt}. / {target} – capital: {prompt}. |
 | `flag_region` | — | {target} – Kontinent: {correct}. / {target} – continent: {correct}. |
 | `name_currency` | {chosen} – Währung: {pick}. / {chosen} – currency: {pick}. | {target} – Währung: {correct}. / {target} – currency: {correct}. |
 | `flag_capital` | {chosen} – Hauptstadt: {pick}. / {chosen} – capital: {pick}. | {target} – Hauptstadt: {correct}. / {target} – capital: {correct}. |
-| `capital_flag` | Deine Flagge gehört zu: {chosen}. / Your flag belongs to: {chosen}. | {target} – Hauptstadt: {prompt}. / {target} – capital: {prompt}. |
+| `capital_flag` | — | {target} – Hauptstadt: {prompt}. / {target} – capital: {prompt}. |
 | `name_language` | {chosen} – Amtssprache: {pick}. / {chosen} – official language: {pick}. | {target} – Amtssprache: {correct}. / {target} – official language: {correct}. |
 | `capital_region` | — | {target} – Hauptstadt: {prompt}, Kontinent: {correct}. / {target} – capital: {prompt}, continent: {correct}. |
 | `flag_currency` | {chosen} – Währung: {pick}. / {chosen} – currency: {pick}. | {target} – Währung: {correct}. / {target} – currency: {correct}. |
