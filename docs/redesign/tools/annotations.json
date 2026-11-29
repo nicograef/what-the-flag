@@ -61,13 +61,13 @@
     "F-GameOver": {
       "title": "06 · Game over, near miss",
       "w": 390, "h": 844,
-      "summary": "Route /play/:runId when the run is finished below the record. Order: score, gap to record, learning card, did-you-know fact, Play again.",
+      "summary": "Route /play/:runId when the run is finished below the record. Order: score, gap to record, learning card, did-you-know card, Play again.",
       "notes": [
         { "at": "text:So knapp!", "text": "Headline by context: 'So knapp!' near the record, 'Zeit abgelaufen' for a timeout." },
         { "at": "sel:[role=img][aria-label^='Dein Lauf']", "text": "The image shows a run strip, which the app does not build." },
         { "at": "text:bis zum neuen Rekord", "text": "Near miss: the gap to a new record, with a bar. The strongest pull to play again." },
         { "at": "text:Merk dir das", "text": "Learning card, exactly one per run, about the missed question: the correct answer next to the player's pick, plus one sentence." },
-        { "at": "text:Wusstest du?", "text": "Did-you-know fact (separate PRD): about the context of the missed question (its country, capital or language), never its answer. Shows its source." },
+        { "at": "text:Wusstest du?", "text": "Did-you-know card: one shipped fact about the missed question's country that names none of the learning card's values. Shows its source." },
         { "at": "text:Nochmal", "text": "After a near miss, Play again leads and Share follows. Both arm 1 s after the screen appears, so a late tap from the last question does nothing." }
       ]
     },
@@ -88,7 +88,7 @@
       "notes": [
         { "at": "text:Neuer Rekord!", "text": "Crown, gold headline and a soft glow. The old record and the new world rank sit on one line." },
         { "at": "text:Merk dir das", "text": "The same learning card as on the near-miss screen." },
-        { "at": "text:Wusstest du?", "text": "A fact about the context (here Thimphu), not the answer itself." },
+        { "at": "text:Wusstest du?", "text": "The did-you-know card: a fact about the missed question's country that names none of the learning card's values." },
         { "at": "text:Rekord teilen", "text": "Share leads at a peak (record, all done); Play again leads after a near miss." }
       ]
     },

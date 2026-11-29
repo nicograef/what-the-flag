@@ -105,6 +105,20 @@ const facts = {
   },
 };
 
+// Example did-you-know cards; real facts ship only as judged items.
+const didYouKnow = {
+  mali: {
+    kind: "fact",
+    text: L("In Mali steht die Große Moschee von Djenné, das größte Lehmgebäude der Welt.", "Mali is home to the Great Mosque of Djenné, the largest mud-brick building in the world."),
+    source: { name: "Wikipedia", url: "https://de.wikipedia.org/wiki/Gro%C3%9Fe_Moschee_von_Djenn%C3%A9" },
+  },
+  bhutan: {
+    kind: "fact",
+    text: L("In Bhutans Hauptstadt gibt es keine Ampel. Den Verkehr an der Hauptkreuzung regelt ein Polizist von Hand.", "Bhutan's capital has no traffic lights. A police officer directs the traffic at its main junction by hand."),
+    source: { name: "Wikipedia", url: "https://de.wikipedia.org/wiki/Thimphu" },
+  },
+};
+
 function level(position) {
   return Math.min(10, 1 + Math.floor(position / 5));
 }
@@ -120,7 +134,7 @@ function playing({ name = "Nico", position, question, remainingMs = 14000 }) {
   };
 }
 
-function finished({ name = "Nico", score, endReason = "wrong", question, chosen, fact, best, globalRank = 1 }) {
+function finished({ name = "Nico", score, endReason = "wrong", question, chosen, fact, card, best, globalRank = 1 }) {
   const result = {
     score, level: level(endReason === "completed" ? score - 1 : score), endReason,
     last: question
@@ -129,6 +143,7 @@ function finished({ name = "Nico", score, endReason = "wrong", question, chosen,
     globalRank, best, shareId,
   };
   if (fact) result.fact = fact;
+  if (card) result.didYouKnow = card;
   return { id: runId, name, status: "finished", score, serverNow, question: null, result };
 }
 
@@ -188,7 +203,7 @@ const screens = {
   },
   "F-GameOver": {
     path: `/play/${runId}`, me: nico,
-    run: [finished({ score: 21, question: questions.mali, chosen: 2, fact: facts.mali, best: { score: 23, isNew: false, previous: 23 }, globalRank: 412 })],
+    run: [finished({ score: 21, question: questions.mali, chosen: 2, fact: facts.mali, card: didYouKnow.mali, best: { score: 23, isNew: false, previous: 23 }, globalRank: 412 })],
     drive: (page) => page.waitForTimeout(1300),
   },
   "F-GameOverPhrases": {
@@ -198,12 +213,12 @@ const screens = {
   },
   "F-Record": {
     path: `/play/${runId}`, me: nico,
-    run: [finished({ score: 27, question: questions.bhutan, chosen: 1, fact: facts.bhutan, best: { score: 27, isNew: true, previous: 23 }, globalRank: 96 })],
+    run: [finished({ score: 27, question: questions.bhutan, chosen: 1, fact: facts.bhutan, card: didYouKnow.bhutan, best: { score: 27, isNew: true, previous: 23 }, globalRank: 96 })],
     drive: (page) => page.waitForTimeout(2000),
   },
   "F-Share": {
     path: `/play/${runId}`, me: nico,
-    run: [finished({ score: 27, question: questions.bhutan, chosen: 1, fact: facts.bhutan, best: { score: 27, isNew: true, previous: 23 }, globalRank: 96 })],
+    run: [finished({ score: 27, question: questions.bhutan, chosen: 1, fact: facts.bhutan, card: didYouKnow.bhutan, best: { score: 27, isNew: true, previous: 23 }, globalRank: 96 })],
     drive: async (page) => {
       await press(page, "Rekord teilen");
       await page.getByRole("dialog").waitFor();
