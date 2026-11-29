@@ -1,0 +1,141 @@
+// Screenshots every harness screen in both themes at two phone sizes.
+// Usage: node scripts/shoot-screens.cjs <out-dir> [ids…]; writes /tmp/wtf-ui/<out-dir>/<id>-<theme>-<w>x<h>.png.
+// Playwright comes through NODE_PATH, which only CommonJS honours.
+const fs = require("node:fs");
+const path = require("node:path");
+const { chromium } = require("playwright");
+
+const sizes = [
+  { width: 375, height: 667 },
+  { width: 390, height: 844 },
+];
+const themes = ["dark", "light"];
+
+/** Hold off until the options leave their 400 ms arming. */
+async function armed(page, name) {
+  await page.getByRole("button", { name, exact: true }).waitFor();
+  await page.waitForTimeout(700);
+}
+
+async function pick(page, name) {
+  await armed(page, name);
+  await page.getByRole("button", { name, exact: true }).click();
+}
+
+async function result(page, wrong) {
+  await pick(page, wrong);
+  await page.getByRole("button", { name: "Nochmal" }).waitFor({
+    timeout: 10_000,
+  });
+  // Past the 1000 ms result guard and the confetti.
+  await page.waitForTimeout(1800);
+}
+
+/** Each screen's steps before the shot; strings every phase keeps: option labels, playAgain, timedOut, shareRecord. */
+const steps = {
+  legend: async () => {},
+  "home-first": async () => {},
+  "home-returning": async () => {},
+  share: async () => {},
+  "not-found": async () => {},
+  "play-flag": (page) => armed(page, "Frankreich"),
+  "play-capital": (page) => armed(page, "Euro"),
+  "play-flags": (page) => page.waitForTimeout(900),
+  "play-not": (page) => armed(page, "USA"),
+  "play-reveal": async (page) => {
+    await pick(page, "Frankreich");
+    await page.waitForTimeout(300);
+  },
+  "play-timeout": async (page) => {
+    await page
+      .getByText("Zeit abgelaufen")
+      .first()
+      .waitFor({ state: "attached", timeout: 5000 });
+    await page.waitForTimeout(200);
+  },
+  "play-toofast": async (page) => {
+    await pick(page, "Deutschland");
+    await page.waitForTimeout(300);
+  },
+  "result-miss": (page) => result(page, "Frankreich"),
+  "result-phrases": (page) => result(page, "Belarus"),
+  "result-record": (page) => result(page, "Frankreich"),
+  "share-sheet": async (page) => {
+    await result(page, "Frankreich");
+    await page.getByRole("button", { name: "Rekord teilen" }).click();
+    await page.waitForTimeout(600);
+  },
+  leaderboard: async () => {},
+  credits: async () => {},
+};
+
+async function main() {
+  const [outName, ...only] = process.argv.slice(2);
+  if (!outName) throw new Error("usage: shoot-screens.cjs <out-dir> [ids…]");
+  const unknown = only.filter((id) => !(id in steps));
+  if (unknown.length > 0) throw new Error(`unknown ids: ${unknown.join(" ")}`);
+  const ids = only.length > 0 ? only : Object.keys(steps);
+  const outDir = path.join("/tmp/wtf-ui", outName);
+  fs.mkdirSync(outDir, { recursive: true });
+
+  const root = path.resolve(__dirname, "..");
+  const { createServer } = await import("vite");
+  const server = await createServer({
+    root,
+    configFile: path.join(root, "vite.config.ts"),
+    logLevel: "error",
+    server: { port: 5199, strictPort: false },
+  });
+  await server.listen();
+  const base = server.resolvedUrls.local[0];
+  const browser = await chromium.launch();
+  const failures = [];
+  const written = [];
+  try {
+    for (const id of ids) {
+      for (const theme of themes) {
+        for (const size of sizes) {
+          const file = path.join(
+            outDir,
+            `${id}-${theme}-${size.width}x${size.height}.png`,
+          );
+          const page = await browser.newPage({ viewport: size });
+          const errors = [];
+          page.on("pageerror", (error) => errors.push(error.message));
+          try {
+            await page.emulateMedia({ colorScheme: theme });
+            await page.goto(`${base}scripts/screens.html?screen=${id}`);
+            await page
+              .locator("#root > *")
+              .first()
+              .waitFor({ timeout: 10_000 });
+            await steps[id](page);
+            await page.evaluate(() => document.fonts.ready);
+            await page.waitForTimeout(150);
+            if (errors.length > 0) throw new Error(errors.join("; "));
+            await page.screenshot({ path: file, fullPage: true });
+            if (!fs.existsSync(file)) throw new Error("no PNG written");
+            written.push(file);
+          } catch (error) {
+            failures.push(`${path.basename(file)}: ${error.message}`);
+          } finally {
+            await page.close();
+          }
+        }
+      }
+    }
+  } finally {
+    await browser.close();
+    await server.close();
+  }
+  console.log(`${written.length} PNGs in ${outDir}`);
+  if (failures.length > 0) {
+    console.error(failures.join("\n"));
+    process.exit(1);
+  }
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});
