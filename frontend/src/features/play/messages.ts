@@ -6,20 +6,6 @@ import { errorMessage } from "@/lib/i18n/error-messages";
 import type { Locale } from "@/lib/i18n/locale";
 import { defineMessages } from "@/lib/i18n/messages";
 
-/** The values a learning sentence fills in; see copy.md, Learning sentences. */
-interface SentenceVars {
-  target: string;
-  chosen: string;
-  correct: string;
-  pick: string;
-  prompt: string;
-  spokenIn: string;
-  region: string;
-  neighbours: string;
-  currencies: string;
-  languages: string;
-}
-
 export const messages = defineMessages<{
   headline: string;
   rule1: string;
@@ -66,45 +52,24 @@ export const messages = defineMessages<{
   sending: string;
   correctAnswer: string;
   yourAnswer: string;
-  learnTitle: string;
   learnCorrect: string;
   learnPick: string;
-  factCapital: string;
-  factRegion: string;
-  factLanguages: (n: number) => string;
-  factCurrencies: (n: number) => string;
-  factCallingCode: string;
-  factNeighbours: (n: number) => string;
-  learnTimeout: string;
-  learnTooFast: string;
-  /** One learning sentence per type id; `pick` is null where the pick is a country or a flag. */
-  sentences: Record<
-    QuestionType,
-    {
-      pick: ((v: SentenceVars) => string) | null;
-      target: (v: SentenceVars) => string;
-    }
-  >;
-  headFirst: string;
   headRecord: string;
-  headTied: string;
-  headNearMiss: string;
-  headTimeout: string;
-  headOver: string;
-  scoreLine: string;
-  scoreWorldRank: (rank: number) => string;
-  scoreBestRank: (rank: number) => string;
-  recordLine: (old: number) => string;
-  gapToRecord: (n: number) => string;
+  /** The big score's accessible name. */
+  scoreSpoken: (n: number) => string;
+  before: string;
+  rank: string;
+  /** The learning card's accessible name. */
+  missedLabel: string;
   dykTitle: string;
   source: (source: string) => string;
-  phrasesTitle: (country: string) => string;
   phraseHello: string;
   phraseThanks: string;
   phraseBye: string;
   phraseYes: string;
   phraseNo: string;
-  phrasesLanguage: (language: string) => string;
+  /** The phrases heading's accessible name. */
+  phrasesLabel: (language: string) => string;
   playAgain: string;
   shareRun: (n: number) => string;
   shareRecord: string;
@@ -229,163 +194,21 @@ export const messages = defineMessages<{
     sending: "wird gesendet",
     correctAnswer: "richtige Antwort",
     yourAnswer: "deine Antwort",
-    learnTitle: "Merk dir das",
     learnCorrect: "Richtig",
     learnPick: "Deine Wahl",
-    factCapital: "Hauptstadt",
-    factRegion: "Kontinent",
-    factLanguages: (n) => (n === 1 ? "Amtssprache" : "Amtssprachen"),
-    factCurrencies: (n) => (n === 1 ? "Währung" : "Währungen"),
-    factCallingCode: "Landesvorwahl",
-    factNeighbours: (n) => (n === 1 ? "Nachbarland" : "Nachbarländer"),
-    learnTimeout: "Zeit abgelaufen.",
-    learnTooFast: "Unter 0,3 Sekunden zählt eine Antwort als falsch.",
-    sentences: {
-      flag_name: {
-        pick: null,
-        target: (v) => `Diese Flagge gehört zu: ${v.target}.`,
-      },
-      name_flag: {
-        pick: null,
-        target: (v) => `Die richtige Flagge gehört zu: ${v.target}.`,
-      },
-      name_region: {
-        pick: null,
-        target: (v) => `${v.target} – Kontinent: ${v.correct}.`,
-      },
-      name_capital: {
-        pick: (v) => `${v.chosen} – Hauptstadt: ${v.pick}.`,
-        target: (v) => `${v.target} – Hauptstadt: ${v.correct}.`,
-      },
-      capital_name: {
-        pick: null,
-        target: (v) => `${v.target} – Hauptstadt: ${v.prompt}.`,
-      },
-      flag_region: {
-        pick: null,
-        target: (v) => `${v.target} – Kontinent: ${v.correct}.`,
-      },
-      name_currency: {
-        pick: (v) => `${v.chosen} – Währung: ${v.pick}.`,
-        target: (v) => `${v.target} – Währung: ${v.correct}.`,
-      },
-      flag_capital: {
-        pick: (v) => `${v.chosen} – Hauptstadt: ${v.pick}.`,
-        target: (v) => `${v.target} – Hauptstadt: ${v.correct}.`,
-      },
-      capital_flag: {
-        pick: null,
-        target: (v) => `${v.target} – Hauptstadt: ${v.prompt}.`,
-      },
-      name_language: {
-        pick: (v) => `${v.chosen} – Amtssprache: ${v.pick}.`,
-        target: (v) => `${v.target} – Amtssprache: ${v.correct}.`,
-      },
-      capital_region: {
-        pick: null,
-        target: (v) =>
-          `${v.target} – Hauptstadt: ${v.prompt}, Kontinent: ${v.correct}.`,
-      },
-      flag_currency: {
-        pick: (v) => `${v.chosen} – Währung: ${v.pick}.`,
-        target: (v) => `${v.target} – Währung: ${v.correct}.`,
-      },
-      flag_language: {
-        pick: (v) => `${v.chosen} – Amtssprache: ${v.pick}.`,
-        target: (v) => `${v.target} – Amtssprache: ${v.correct}.`,
-      },
-      capital_currency: {
-        pick: (v) => `${v.chosen} – Währung: ${v.pick}.`,
-        target: (v) =>
-          `${v.target} – Hauptstadt: ${v.prompt}, Währung: ${v.correct}.`,
-      },
-      capital_language: {
-        pick: (v) => `${v.chosen} – Amtssprache: ${v.pick}.`,
-        target: (v) =>
-          `${v.target} – Hauptstadt: ${v.prompt}, Amtssprache: ${v.correct}.`,
-      },
-      regional_language_name: {
-        pick: null,
-        target: (v) => `${v.prompt} – gesprochen in: ${v.spokenIn}.`,
-      },
-      name_calling_code: {
-        pick: (v) => `${v.chosen} – Landesvorwahl: ${v.pick}.`,
-        target: (v) => `${v.target} – Landesvorwahl: ${v.correct}.`,
-      },
-      calling_code_name: {
-        pick: null,
-        target: (v) => `${v.target} – Landesvorwahl: ${v.prompt}.`,
-      },
-      region_not_name: {
-        pick: (v) => `${v.chosen} – Kontinent: ${v.prompt}.`,
-        target: (v) => `${v.target} – Kontinent: ${v.region}.`,
-      },
-      name_neighbour: {
-        pick: null,
-        target: (v) => `${v.target} – grenzt an: ${v.neighbours}.`,
-      },
-      name_not_neighbour: {
-        pick: (v) => `${v.chosen} – grenzt an: ${v.target}.`,
-        target: (v) => `${v.target} – grenzt an: ${v.neighbours}.`,
-      },
-      capital_neighbour: {
-        pick: null,
-        target: (v) =>
-          `${v.target} – Hauptstadt: ${v.prompt}, grenzt an: ${v.neighbours}.`,
-      },
-      capital_not_neighbour: {
-        pick: (v) => `${v.chosen} – grenzt an: ${v.target}.`,
-        target: (v) =>
-          `${v.target} – Hauptstadt: ${v.prompt}, grenzt an: ${v.neighbours}.`,
-      },
-      calling_code_capital: {
-        pick: (v) => `${v.chosen} – Hauptstadt: ${v.pick}.`,
-        target: (v) =>
-          `${v.target} – Landesvorwahl: ${v.prompt}, Hauptstadt: ${v.correct}.`,
-      },
-      calling_code_neighbour: {
-        pick: null,
-        target: (v) =>
-          `${v.target} – Landesvorwahl: ${v.prompt}, grenzt an: ${v.neighbours}.`,
-      },
-      calling_code_not_neighbour: {
-        pick: (v) => `${v.chosen} – grenzt an: ${v.target}.`,
-        target: (v) =>
-          `${v.target} – Landesvorwahl: ${v.prompt}, grenzt an: ${v.neighbours}.`,
-      },
-      currency_name: {
-        pick: null,
-        target: (v) => `${v.target} – Währung: ${v.prompt}.`,
-      },
-      currency_not_name: {
-        pick: (v) => `${v.chosen} – Währung: ${v.prompt}.`,
-        target: (v) => `${v.target} – Währung: ${v.currencies}.`,
-      },
-      name_not_language: {
-        pick: null,
-        target: (v) => `${v.target} – Amtssprachen: ${v.languages}.`,
-      },
-    },
-    headFirst: "Dein erster Rekord!",
-    headRecord: "Neuer Rekord!",
-    headTied: "Rekord eingestellt!",
-    headNearMiss: "So knapp!",
-    headTimeout: "Zeit abgelaufen",
-    headOver: "Vorbei!",
-    scoreLine: "richtig in Folge",
-    scoreWorldRank: (rank) => `Platz ${rank} weltweit`,
-    scoreBestRank: (rank) => `bester Platz ${rank}`,
-    recordLine: (old) => `vorher ${old}`,
-    gapToRecord: (n) => `Noch ${n} bis zum neuen Rekord`,
+    headRecord: "Neuer Rekord",
+    scoreSpoken: (n) => `${n} richtig in Folge`,
+    before: "Vorher",
+    rank: "Platz",
+    missedLabel: "Die verpasste Frage",
     dykTitle: "Wusstest du?",
     source: (source) => `Quelle: ${source}`,
-    phrasesTitle: (country) => `Wusstest du? So spricht man in: ${country}`,
     phraseHello: "Hallo",
     phraseThanks: "Danke",
     phraseBye: "Tschüss",
     phraseYes: "Ja",
     phraseNo: "Nein",
-    phrasesLanguage: (language) => `Sprache: ${language}`,
+    phrasesLabel: (language) => `Wörter auf ${language}`,
     playAgain: "Nochmal",
     shareRun: (n) => `Wer schafft mehr als ${n}?`,
     shareRecord: "Rekord teilen",
@@ -519,165 +342,21 @@ export const messages = defineMessages<{
     sending: "sending",
     correctAnswer: "correct answer",
     yourAnswer: "your answer",
-    learnTitle: "Remember this",
     learnCorrect: "Correct",
     learnPick: "Your pick",
-    factCapital: "Capital",
-    factRegion: "Continent",
-    factLanguages: (n) =>
-      n === 1 ? "Official language" : "Official languages",
-    factCurrencies: (n) => (n === 1 ? "Currency" : "Currencies"),
-    factCallingCode: "Calling code",
-    factNeighbours: (n) => (n === 1 ? "Neighbour" : "Neighbours"),
-    learnTimeout: "Time ran out.",
-    learnTooFast: "An answer under 0.3 seconds counts as wrong.",
-    sentences: {
-      flag_name: {
-        pick: null,
-        target: (v) => `This flag belongs to: ${v.target}.`,
-      },
-      name_flag: {
-        pick: null,
-        target: (v) => `The correct flag belongs to: ${v.target}.`,
-      },
-      name_region: {
-        pick: null,
-        target: (v) => `${v.target} – continent: ${v.correct}.`,
-      },
-      name_capital: {
-        pick: (v) => `${v.chosen} – capital: ${v.pick}.`,
-        target: (v) => `${v.target} – capital: ${v.correct}.`,
-      },
-      capital_name: {
-        pick: null,
-        target: (v) => `${v.target} – capital: ${v.prompt}.`,
-      },
-      flag_region: {
-        pick: null,
-        target: (v) => `${v.target} – continent: ${v.correct}.`,
-      },
-      name_currency: {
-        pick: (v) => `${v.chosen} – currency: ${v.pick}.`,
-        target: (v) => `${v.target} – currency: ${v.correct}.`,
-      },
-      flag_capital: {
-        pick: (v) => `${v.chosen} – capital: ${v.pick}.`,
-        target: (v) => `${v.target} – capital: ${v.correct}.`,
-      },
-      capital_flag: {
-        pick: null,
-        target: (v) => `${v.target} – capital: ${v.prompt}.`,
-      },
-      name_language: {
-        pick: (v) => `${v.chosen} – official language: ${v.pick}.`,
-        target: (v) => `${v.target} – official language: ${v.correct}.`,
-      },
-      capital_region: {
-        pick: null,
-        target: (v) =>
-          `${v.target} – capital: ${v.prompt}, continent: ${v.correct}.`,
-      },
-      flag_currency: {
-        pick: (v) => `${v.chosen} – currency: ${v.pick}.`,
-        target: (v) => `${v.target} – currency: ${v.correct}.`,
-      },
-      flag_language: {
-        pick: (v) => `${v.chosen} – official language: ${v.pick}.`,
-        target: (v) => `${v.target} – official language: ${v.correct}.`,
-      },
-      capital_currency: {
-        pick: (v) => `${v.chosen} – currency: ${v.pick}.`,
-        target: (v) =>
-          `${v.target} – capital: ${v.prompt}, currency: ${v.correct}.`,
-      },
-      capital_language: {
-        pick: (v) => `${v.chosen} – official language: ${v.pick}.`,
-        target: (v) =>
-          `${v.target} – capital: ${v.prompt}, official language: ${v.correct}.`,
-      },
-      regional_language_name: {
-        pick: null,
-        target: (v) => `${v.prompt} – spoken in: ${v.spokenIn}.`,
-      },
-      name_calling_code: {
-        pick: (v) => `${v.chosen} – calling code: ${v.pick}.`,
-        target: (v) => `${v.target} – calling code: ${v.correct}.`,
-      },
-      calling_code_name: {
-        pick: null,
-        target: (v) => `${v.target} – calling code: ${v.prompt}.`,
-      },
-      region_not_name: {
-        pick: (v) => `${v.chosen} – continent: ${v.prompt}.`,
-        target: (v) => `${v.target} – continent: ${v.region}.`,
-      },
-      name_neighbour: {
-        pick: null,
-        target: (v) => `${v.target} – borders: ${v.neighbours}.`,
-      },
-      name_not_neighbour: {
-        pick: (v) => `${v.chosen} – borders: ${v.target}.`,
-        target: (v) => `${v.target} – borders: ${v.neighbours}.`,
-      },
-      capital_neighbour: {
-        pick: null,
-        target: (v) =>
-          `${v.target} – capital: ${v.prompt}, borders: ${v.neighbours}.`,
-      },
-      capital_not_neighbour: {
-        pick: (v) => `${v.chosen} – borders: ${v.target}.`,
-        target: (v) =>
-          `${v.target} – capital: ${v.prompt}, borders: ${v.neighbours}.`,
-      },
-      calling_code_capital: {
-        pick: (v) => `${v.chosen} – capital: ${v.pick}.`,
-        target: (v) =>
-          `${v.target} – calling code: ${v.prompt}, capital: ${v.correct}.`,
-      },
-      calling_code_neighbour: {
-        pick: null,
-        target: (v) =>
-          `${v.target} – calling code: ${v.prompt}, borders: ${v.neighbours}.`,
-      },
-      calling_code_not_neighbour: {
-        pick: (v) => `${v.chosen} – borders: ${v.target}.`,
-        target: (v) =>
-          `${v.target} – calling code: ${v.prompt}, borders: ${v.neighbours}.`,
-      },
-      currency_name: {
-        pick: null,
-        target: (v) => `${v.target} – currency: ${v.prompt}.`,
-      },
-      currency_not_name: {
-        pick: (v) => `${v.chosen} – currency: ${v.prompt}.`,
-        target: (v) => `${v.target} – currency: ${v.currencies}.`,
-      },
-      name_not_language: {
-        pick: null,
-        target: (v) => `${v.target} – official languages: ${v.languages}.`,
-      },
-    },
-    headFirst: "Your first record!",
-    headRecord: "New record!",
-    headTied: "Record tied!",
-    headNearMiss: "So close!",
-    headTimeout: "Time's up",
-    headOver: "Game over",
-    scoreLine: "in a row",
-    scoreWorldRank: (rank) => `rank ${rank} worldwide`,
-    scoreBestRank: (rank) => `best rank ${rank}`,
-    recordLine: (old) => `before ${old}`,
-    gapToRecord: (n) => `${n} more for a new record`,
+    headRecord: "New record",
+    scoreSpoken: (n) => `${n} correct in a row`,
+    before: "Before",
+    rank: "Rank",
+    missedLabel: "The missed question",
     dykTitle: "Did you know?",
     source: (source) => `Source: ${source}`,
-    phrasesTitle: (country) =>
-      `Did you know? This is how they talk in: ${country}`,
     phraseHello: "Hello",
     phraseThanks: "Thank you",
     phraseBye: "Goodbye",
     phraseYes: "Yes",
     phraseNo: "No",
-    phrasesLanguage: (language) => `Language: ${language}`,
+    phrasesLabel: (language) => `Words in ${language}`,
     playAgain: "Play again",
     shareRun: (n) => `Who can beat ${n}?`,
     shareRecord: "Share your record",

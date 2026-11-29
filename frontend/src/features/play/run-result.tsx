@@ -1,9 +1,16 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Crown, RotateCcw, Share2 } from "lucide-react";
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { Link, useNavigate } from "react-router";
+import { Share } from "lucide-react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
+import { useNavigate } from "react-router";
 import { cn } from "cn";
 import { Button } from "@/components/ui/button";
+import { StatPair, type StatCell } from "@/components/ui/stat-pair";
 import {
   meKey,
   startRun,
@@ -14,11 +21,6 @@ import { Confetti } from "@/features/play/confetti";
 import { DidYouKnowCard } from "@/features/play/did-you-know-card";
 import { LearningCard } from "@/features/play/learning-card";
 import { messages, playError } from "@/features/play/messages";
-import {
-  selectHead,
-  type HeadKey,
-  type ResultAction,
-} from "@/features/play/result-head";
 import { ShareSheet } from "@/features/play/share-sheet";
 import { buildShareText, shareUrl } from "@/features/play/share-text";
 import { useApiClient } from "@/lib/api";
@@ -28,45 +30,23 @@ import { useMessages } from "@/lib/i18n/messages";
 /** How long after the result renders its buttons ignore activation. */
 const resultGuardMs = 1000;
 
-/** How far the run came toward a new record: the gap and a bar to the best before it. */
-function GapBar({
-  previous,
-  score,
-}: {
-  previous: number;
-  score: number;
-}): ReactNode {
-  const t = useMessages(messages);
-  const labelId = useId();
-  const target = previous + 1;
-  return (
-    <div className="flex flex-col gap-1.5 rounded-[18px] bg-surface px-4 py-3.5">
-      <p className="flex justify-between text-[17px] font-bold">
-        <span id={labelId}>{t.gapToRecord(target - score)}</span>
-        <span aria-hidden="true" className="text-foreground-muted tabular-nums">
-          {previous}
-        </span>
-      </p>
-      <div
-        role="progressbar"
-        aria-labelledby={labelId}
-        aria-valuemin={0}
-        aria-valuemax={target}
-        aria-valuenow={score}
-        className="h-3 overflow-hidden rounded-full bg-surface-2"
-      >
-        <div
-          className="h-full rounded-full bg-accent"
-          style={{ width: `${Math.round((score / target) * 100)}%` }}
-        />
-      </div>
-    </div>
-  );
-}
+/** The gold record ground: ink on gold, its cards stay dark through `.theme-dark`. */
+const recordTokens = {
+  "--background": "var(--record-background)",
+  "--foreground": "var(--record-ink)",
+  "--foreground-muted": "var(--record-ink)",
+  "--emphasis": "var(--record-ink)",
+  "--action": "var(--record-ink)",
+  "--action-ink": "var(--record-background)",
+  "--outline": "var(--record-ink)",
+  "--rule": "var(--record-ink)",
+} as CSSProperties;
+
+type ResultAction = "shareRecord" | "shareRun" | "playAgain";
 
 /**
- * The end of a run: the head of the result table's first matching row, its sections, and its
- * two actions in a sticky bar that ignores activation for the first second.
+ * The end of a run: the score, a stat pair, the learning and did-you-know cards, and two actions in
+ * a sticky bar that ignores activation for the first second. A new record turns the screen gold.
  */
 export function RunResult({
   run,
@@ -85,8 +65,13 @@ export function RunResult({
   /** The share button that opened the share sheet; null while it is closed. */
   const [opener, setOpener] = useState<HTMLElement | null>(null);
   const { best, score } = result;
-  const layout = selectHead(result);
-  const record = layout.head === "headFirst" || layout.head === "headRecord";
+  const record = best.isNew;
+  // A score of 0 has nothing to share.
+  const actions = (
+    record
+      ? (["shareRecord", "playAgain"] as const)
+      : (["playAgain", "shareRun"] as const)
+  ).filter((a: ResultAction) => score > 0 || a === "playAgain");
   const again = useMutation({
     mutationFn: () => startRun(api, { name: run.name }),
     onSuccess: async ({ runId }) => {
@@ -112,164 +97,101 @@ export function RunResult({
     });
   }, [queryClient]);
 
-  const heads: Record<HeadKey, ReactNode> = {
-    headFirst: t.headFirst,
-    headRecord: t.headRecord,
-    headTied: t.headTied,
-    headNearMiss: t.headNearMiss,
-    headTimeout: t.headTimeout,
-    headOver: t.headOver,
+  const rank: StatCell = {
+    label: t.rank,
+    value: result.globalRank,
+    glyph: "podium",
+    to: "/leaderboard",
   };
-
-  // The separator stays outside the link, so only the rank is underlined.
-  const worldRank = (
-    <>
-      {" · "}
-      <Link
-        to="/leaderboard"
-        className="font-bold text-emphasis underline underline-offset-2"
-      >
-        {best.isNew
-          ? t.scoreWorldRank(result.globalRank)
-          : t.scoreBestRank(result.globalRank)}
-      </Link>
-    </>
-  );
-  let subline: ReactNode;
-  if (layout.subline === "recordLine" && best.previous !== null) {
-    subline = (
-      <>
-        {t.recordLine(best.previous)}
-        {worldRank}
-      </>
-    );
-  } else {
-    subline = (
-      <>
-        {t.scoreLine}
-        {worldRank}
-      </>
-    );
-  }
+  const cells: StatCell[] = record
+    ? [
+        ...(best.previous === null
+          ? []
+          : [
+              {
+                label: t.before,
+                value: best.previous,
+                glyph: "trophy" as const,
+              },
+            ]),
+        rank,
+      ]
+    : [{ label: t.record, value: best.score, glyph: "trophy" }, rank];
 
   function action(kind: ResultAction, primary: boolean): ReactNode {
-    const variant = primary ? "primary" : "secondary";
-    const size = primary ? "min-h-[72px] w-full text-[26px]" : "w-full";
-    switch (kind) {
-      case "playAgain":
-        return (
-          <Button
-            variant={variant}
-            guarded={guarded || again.isPending}
-            className={size}
-            onClick={() => again.mutate()}
-          >
-            <RotateCcw aria-hidden="true" />
-            {t.playAgain}
-          </Button>
-        );
-      case "shareRun":
-      case "shareRecord": {
-        const labels = {
-          shareRun: t.shareRun(score),
-          shareRecord: t.shareRecord,
-        };
-        return (
-          <Button
-            variant={variant}
-            guarded={guarded}
-            className={size}
-            onClick={(event) => setOpener(event.currentTarget)}
-          >
-            <Share2 aria-hidden="true" />
-            {labels[kind]}
-          </Button>
-        );
-      }
-    }
+    const share = kind !== "playAgain";
+    return (
+      <Button
+        key={kind}
+        variant={primary ? "primary" : "secondary"}
+        guarded={guarded || (!share && again.isPending)}
+        className="w-full"
+        onClick={
+          share
+            ? (event) => setOpener(event.currentTarget)
+            : () => again.mutate()
+        }
+      >
+        {share && <Share aria-hidden="true" />}
+        {kind === "playAgain"
+          ? t.playAgain
+          : kind === "shareRun"
+            ? t.shareRun(score)
+            : t.shareRecord}
+      </Button>
+    );
   }
 
   return (
-    <section className="relative flex flex-1 flex-col gap-3.5 pt-2 motion-safe:animate-enter">
+    <section
+      className="flex flex-1 flex-col px-1 pt-3 text-foreground"
+      style={record ? recordTokens : undefined}
+    >
       {record && (
         <>
-          {/* The glow is wider than the column; its frame clips it, so the scrolling main gains no width. */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -inset-x-4 -top-[max(1rem,env(safe-area-inset-top))] h-[400px] overflow-hidden"
-          >
-            <div className="absolute top-[-120px] left-1/2 -ml-[260px] size-[520px] rounded-full bg-[radial-gradient(circle,rgb(255_201_60/0.22),rgb(255_201_60/0)_65%)]" />
-          </div>
+            className="fixed inset-0 -z-10 bg-record-background"
+          />
           <Confetti />
         </>
       )}
-      <header className="relative flex flex-col items-center text-center">
-        {record && (
-          <Crown
-            aria-hidden="true"
-            className="size-11 fill-accent text-emphasis"
-          />
-        )}
+      <header className={cn("flex flex-col", record ? "gap-2.5" : "gap-4")}>
         <h1
           ref={headingRef}
           tabIndex={-1}
-          className={cn(
-            "outline-none",
-            record
-              ? "text-[26px] font-extrabold text-emphasis"
-              : "text-xl font-bold text-foreground-muted",
-          )}
+          className="flex flex-col outline-none"
         >
-          {heads[layout.head]}
+          {record && (
+            <span className="text-[22px] font-extrabold">{t.headRecord}</span>
+          )}{" "}
+          <span className="sr-only">{t.scoreSpoken(score)}</span>
+          <span
+            aria-hidden="true"
+            className={cn(
+              "leading-[0.85] font-black font-stretch-[70%] tabular-nums",
+              record
+                ? "text-[200px] tracking-[-4px]"
+                : "text-[168px] tracking-[-3px]",
+            )}
+          >
+            {score}
+          </span>
         </h1>
-        <p
-          className={cn(
-            "leading-[0.9] font-extrabold tabular-nums",
-            record ? "text-[96px]" : "text-[84px]",
-          )}
-        >
-          {score}
-        </p>
-        <p className="text-[17px] text-foreground-soft">{subline}</p>
+        <StatPair cells={cells} tone={record ? "record" : undefined} />
       </header>
-      {layout.sections.map((section) => {
-        switch (section) {
-          case "learningCard":
-            return (
-              <LearningCard
-                key={section}
-                missed={result.last}
-                fact={result.fact}
-                end={result.endReason}
-              />
-            );
-          case "didYouKnow":
-            return (
-              result.didYouKnow && (
-                <DidYouKnowCard
-                  key={section}
-                  card={result.didYouKnow}
-                  country={result.fact.name[locale]}
-                />
-              )
-            );
-          case "gapBar":
-            return (
-              best.previous !== null && (
-                <GapBar key={section} previous={best.previous} score={score} />
-              )
-            );
-        }
-      })}
+      <div className={cn("mt-6 flex flex-col gap-3", record && "theme-dark")}>
+        <LearningCard missed={result.last} fact={result.fact} />
+        {result.didYouKnow && <DidYouKnowCard card={result.didYouKnow} />}
+      </div>
       {/* Below 600 px of height a sticky bar would cover too much of the result, so it scrolls with it. */}
-      <div className="-mx-4 mt-auto flex flex-col gap-3 bg-background/90 px-4 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] backdrop-blur-md [@media(min-height:600px)]:sticky [@media(min-height:600px)]:bottom-0">
+      <div className="-mx-5 mt-auto flex flex-col gap-2 bg-background px-5 pt-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] [@media(min-height:600px)]:sticky [@media(min-height:600px)]:bottom-0">
         {again.isError && (
           <p role="alert" className="text-[15px] text-danger">
             {playError(again.error, locale)}
           </p>
         )}
-        {action(layout.primary, true)}
-        {layout.secondary && action(layout.secondary, false)}
+        {actions.map((kind, i) => action(kind, i === 0))}
       </div>
       <ShareSheet
         opener={opener}

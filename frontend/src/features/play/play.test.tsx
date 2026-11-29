@@ -221,69 +221,219 @@ it("keeps the pick and retries after a network error", async () => {
   expect(screen.queryByRole("alert")).not.toBeInTheDocument();
 });
 
-it("shows the result head after a wrong answer", async () => {
-  const { user } = await startPlaying({ globalRank: 12 });
-
-  await answer(user, "Frankreich");
-
-  expect(await screen.findByText("Leider falsch")).toBeInTheDocument();
-  expect(
-    screen.getByRole("button", { name: /^Deutschland\s*, richtige Antwort$/ }),
-  ).toHaveAttribute("aria-disabled", "true");
-  expect(
-    screen.getByRole("button", { name: /^Frankreich\s*, deine Antwort$/ }),
-  ).toHaveAttribute("aria-disabled", "true");
-  expect(
-    await screen.findByRole("heading", { name: "Vorbei!" }, slow),
-  ).toHaveFocus();
-  expect(screen.getByText(/^richtig in Folge/)).toHaveTextContent(
-    "richtig in Folge · bester Platz 12",
-  );
-  expect(
-    screen.queryByRole("button", { name: /Wer schafft mehr/ }),
-  ).not.toBeInTheDocument();
-});
-
-/** The learning card section, found by its title. */
-async function learningCard(): Promise<HTMLElement> {
-  return screen.findByRole("region", { name: "Merk dir das" }, slow);
+/** A fake run over `questions`, opened on its first question. */
+async function playOn(
+  questions: Parameters<typeof fakeRun>[1],
+  options?: Parameters<typeof fakeRun>[2],
+): Promise<ReturnType<typeof renderRoute>> {
+  const api = new FakeApi();
+  const ids = fakeRun(api, questions, options);
+  const rendered = renderRoute(`/play/${ids.runId}`, { api });
+  await screen.findByRole("heading", { level: 1 });
+  return rendered;
 }
 
-it("shows the learning card with the correct option, the pick and the sentence", async () => {
+/** The learning card, found by its accessible name. */
+async function learningCard(): Promise<HTMLElement> {
+  return screen.findByRole("region", { name: "Die verpasste Frage" }, slow);
+}
+
+function buttonLabels(): (string | null)[] {
+  return screen.getAllByRole("button").map((b) => b.textContent);
+}
+
+describe("result layout", () => {
+  it("shows the record layout for a new best", async () => {
+    const { user } = await startPlaying({
+      globalRank: 7,
+      best: { score: 2, isNew: true, previous: 1 },
+    });
+
+    await answer(user, "Deutschland");
+    await answer(user, "Tokio");
+    await answer(user, "Flagge 1");
+
+    expect(
+      await screen.findByRole(
+        "heading",
+        { name: "Neuer Rekord 2 richtig in Folge" },
+        slow,
+      ),
+    ).toHaveFocus();
+    expect(screen.getByText("Vorher").parentElement).toHaveTextContent(
+      "Vorher1",
+    );
+    expect(screen.getByRole("link", { name: "7" })).toHaveAttribute(
+      "href",
+      "/leaderboard",
+    );
+    expect(buttonLabels()).toEqual(["Rekord teilen", "Nochmal"]);
+  });
+
+  it("shows the plain layout otherwise", async () => {
+    const { user } = await startPlaying({
+      globalRank: 12,
+      best: { score: 5, isNew: false, previous: 5 },
+    });
+
+    await answer(user, "Deutschland");
+    await answer(user, "Kyoto");
+
+    expect(
+      await screen.findByRole("heading", { name: "1 richtig in Folge" }, slow),
+    ).toHaveFocus();
+    expect(screen.queryByText("Neuer Rekord")).not.toBeInTheDocument();
+    expect(screen.getByText("Rekord").parentElement).toHaveTextContent(
+      "Rekord5",
+    );
+    expect(screen.getByRole("link", { name: "12" })).toHaveAttribute(
+      "href",
+      "/leaderboard",
+    );
+    expect(buttonLabels()).toEqual(["Nochmal", "Wer schafft mehr als 1?"]);
+  });
+
+  it("drops the share action at a score of 0", async () => {
+    const { user } = await startPlaying();
+
+    await answer(user, "Frankreich");
+
+    await screen.findByRole("heading", { name: "0 richtig in Folge" }, slow);
+    expect(buttonLabels()).toEqual(["Nochmal"]);
+  });
+});
+
+const germanyFirst = sampleQuestions[0];
+const yen = { name: { de: "Japan", en: "Japan" }, flag: "0000000006" };
+
+/** A miss of `type` over the first sample question, its options replaced where the kind needs it. */
+function variant(
+  type: Parameters<typeof fakeRun>[1][number]["type"],
+): Parameters<typeof fakeRun>[1][number] {
+  switch (type) {
+    case "flag_currency":
+      return {
+        ...germanyFirst,
+        type,
+        options: [
+          { kind: "text", text: { de: "Euro", en: "Euro" } },
+          { kind: "text", text: { de: "Yen", en: "Yen" } },
+          { kind: "text", text: { de: "Dollar", en: "Dollar" } },
+          { kind: "text", text: { de: "Pfund", en: "Pound" } },
+        ],
+        correctOption: 0,
+        countries: [null, yen, null, null],
+      };
+    case "name_flag":
+      return {
+        ...sampleQuestions[2],
+        type,
+        prompt: { kind: "text", text: { de: "Frankreich", en: "France" } },
+      };
+    case "regional_language_name":
+      return {
+        ...germanyFirst,
+        type,
+        prompt: { kind: "text", text: { de: "Deutsch", en: "German" } },
+        fact: {
+          ...germanyFirst.fact,
+          spokenIn: [
+            { de: "Deutschland", en: "Germany" },
+            { de: "Österreich", en: "Austria" },
+          ],
+        },
+      };
+    default:
+      return {
+        ...germanyFirst,
+        type,
+        prompt: { kind: "text", text: { de: "Berlin", en: "Berlin" } },
+      };
+  }
+}
+
+describe("learning card target line", () => {
+  it.each([
+    [
+      "flag_currency",
+      "Yen",
+      "EuroYenJapanDeutschlandBerlinEuropaDeutschEuro+49Österreich, Polen",
+    ],
+    [
+      "flag_name",
+      "Frankreich",
+      "DeutschlandFrankreichBerlinEuropaDeutschEuro+49Österreich, Polen",
+    ],
+  ] as const)("of %s", async (type, pick, text) => {
+    const { user } = await playOn([variant(type)]);
+
+    await answer(user, pick);
+
+    expect((await learningCard()).textContent).toBe(text);
+  });
+});
+
+describe("learning card emphasis", () => {
+  it.each([
+    ["flag_currency", "Yen", ["Euro"]],
+    ["capital_name", "Frankreich", ["Berlin"]],
+    ["name_flag", "Flagge 1", []],
+    ["regional_language_name", "Frankreich", ["Deutschland, Österreich"]],
+  ] as const)("of %s", async (type, pick, strong) => {
+    const { user } = await playOn([variant(type)]);
+
+    await answer(user, pick);
+
+    const card = await learningCard();
+    expect(
+      [...card.querySelectorAll("strong")].map((s) => s.textContent),
+    ).toEqual(strong);
+  });
+});
+
+it("learning card pick flag: shows the pick's flag from chosenFlag", async () => {
   const { user } = await startPlaying();
 
   await answer(user, "Frankreich");
 
   const card = await learningCard();
-  expect(card).toHaveTextContent(
-    "RichtigDeutschlandDeine WahlFrankreichDiese Flagge gehört zu: Deutschland.",
-  );
-  expect([...card.querySelectorAll("dt")].map((d) => d.textContent)).toEqual([
-    "Hauptstadt",
-    "Kontinent",
-    "Amtssprache",
-    "Währung",
-    "Landesvorwahl",
-    "Nachbarländer",
-  ]);
-  expect([...card.querySelectorAll("dd")].map((d) => d.textContent)).toEqual([
-    "Berlin",
-    "Europa",
-    "Deutsch",
-    "Euro",
-    "+49",
-    "Österreich, Polen",
-  ]);
-  expect(screen.getAllByRole("region", { name: "Merk dir das" })).toHaveLength(
-    1,
-  );
+  expect(
+    [...card.querySelectorAll("img")].map((img) => img.getAttribute("src")),
+  ).toEqual(["/flags/0000000001.svg", "/flags/0000000004.svg"]);
+  expect(within(card).getByRole("img", { name: "Deine Wahl" })).toBeVisible();
 });
 
-it("shows a did-you-know fact with its source link", async () => {
-  const api = new FakeApi();
-  const ids = fakeRun(api, [
+describe("learning card after a timeout", () => {
+  it("shows the correct row only", async () => {
+    const setNow = clock();
+    await startPlaying();
+
+    setNow(15_000);
+
+    const card = await learningCard();
+    expect(within(card).getByRole("img", { name: "Richtig" })).toBeVisible();
+    expect(
+      within(card).queryByRole("img", { name: "Deine Wahl" }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("shows the correct row only after a too-fast pick", async () => {
+    const { user } = await startPlaying({ tooFast: true });
+
+    await answer(user, "Deutschland");
+
+    const card = await learningCard();
+    expect(within(card).getByRole("img", { name: "Richtig" })).toBeVisible();
+    expect(
+      within(card).queryByRole("img", { name: "Deine Wahl" }),
+    ).not.toBeInTheDocument();
+  });
+});
+
+it("did-you-know fact: shows the sentence and its source link", async () => {
+  const { user } = await playOn([
     {
-      ...sampleQuestions[0],
+      ...germanyFirst,
       didYouKnow: {
         kind: "fact",
         text: {
@@ -297,10 +447,6 @@ it("shows a did-you-know fact with its source link", async () => {
       },
     },
   ]);
-  const { user } = renderRoute(`/play/${ids.runId}`, { api });
-  await screen.findByRole("heading", {
-    name: "Welches Land hat diese Flagge?",
-  });
 
   await answer(user, "Frankreich");
 
@@ -317,24 +463,20 @@ it("shows a did-you-know fact with its source link", async () => {
   ).toHaveAttribute("href", "https://www.wikidata.org/wiki/Q3375");
 });
 
-it("shows a phrase grid with lang and dir on each word", async () => {
-  const api = new FakeApi();
-  const [question] = sampleQuestions;
-  const ids = fakeRun(api, [
+it("did-you-know phrases: one row per word with lang, dir and meaning", async () => {
+  const { user } = await playOn([
     {
-      ...question,
-      fact: { ...question.fact, name: { de: "Ungarn", en: "Hungary" } },
+      ...germanyFirst,
       didYouKnow: {
         kind: "phrases",
-        language: { de: "Ungarisch", en: "Hungarian" },
-        lang: "hu",
+        language: { de: "Russisch", en: "Russian" },
+        lang: "ru",
         dir: "ltr",
         words: [
-          { key: "hello", word: "szia" },
-          { key: "thanks", word: "köszönöm" },
-          { key: "bye", word: "viszlát" },
-          { key: "yes", word: "igen" },
-          { key: "no", word: "nem" },
+          { key: "hello", word: "Привет", transliteration: "Privet" },
+          { key: "thanks", word: "Спасибо", transliteration: "Spasibo" },
+          { key: "yes", word: "Да", transliteration: "Da" },
+          { key: "no", word: "Нет", transliteration: "Net" },
         ],
         source: {
           name: "Wiktionary",
@@ -343,36 +485,31 @@ it("shows a phrase grid with lang and dir on each word", async () => {
       },
     },
   ]);
-  const { user } = renderRoute(`/play/${ids.runId}`, { api });
-  await screen.findByRole("heading", {
-    name: "Welches Land hat diese Flagge?",
-  });
 
   await answer(user, "Frankreich");
 
   const card = await screen.findByRole(
     "complementary",
-    { name: "Wusstest du? So spricht man in: Ungarn" },
+    { name: "Wörter auf Russisch" },
     slow,
   );
   const words = within(card).getAllByRole("definition");
   expect(words.map((dd) => dd.textContent)).toEqual([
-    "szia",
-    "köszönöm",
-    "viszlát",
-    "igen",
-    "nem",
+    "ПриветPrivet",
+    "СпасибоSpasibo",
+    "ДаDa",
+    "НетNet",
   ]);
   for (const dd of words) {
-    expect(dd).toHaveAttribute("lang", "hu");
+    expect(dd).toHaveAttribute("lang", "ru");
     expect(dd).toHaveAttribute("dir", "ltr");
+    expect(dd.lastElementChild).toHaveAttribute("aria-hidden", "true");
   }
   expect(
     within(card)
       .getAllByRole("term")
       .map((dt) => dt.textContent),
-  ).toEqual(["Hallo", "Danke", "Tschüss", "Ja", "Nein"]);
-  expect(card).toHaveTextContent("Sprache: Ungarisch");
+  ).toEqual(["Hallo", "Danke", "Ja", "Nein"]);
   expect(
     within(card).getByRole("link", { name: "Quelle: Wiktionary" }),
   ).toHaveAttribute("href", "https://en.wiktionary.org/wiki/hello");
@@ -466,18 +603,6 @@ describe("NOT ask", () => {
   );
 });
 
-it("shows only the correct option after a too-fast pick", async () => {
-  const { user } = await startPlaying({ tooFast: true });
-
-  await answer(user, "Deutschland");
-
-  const card = await learningCard();
-  expect(within(card).queryByText("Deine Wahl")).not.toBeInTheDocument();
-  expect(card).toHaveTextContent(
-    "RichtigDeutschlandUnter 0,3 Sekunden zählt eine Antwort als falsch. Diese Flagge gehört zu: Deutschland.",
-  );
-});
-
 it("sends no timeout while a lost answer retries past the clock", async () => {
   const setNow = clock();
   const { api, ids, user } = await startPlaying();
@@ -503,7 +628,7 @@ it("answers nothing when the time runs out", async () => {
     expect(answers(api)).toEqual([{ position: 0, option: null }]);
   });
   expect(
-    await screen.findByRole("heading", { name: "Zeit abgelaufen" }, slow),
+    await screen.findByRole("heading", { name: "0 richtig in Folge" }, slow),
   ).toBeInTheDocument();
 });
 
@@ -525,62 +650,6 @@ it("shows the resume banner on a reload mid-question", async () => {
       screen.getByRole("progressbar", { name: "Verbleibende Zeit" }),
     ).toHaveAttribute("aria-valuetext", "3 Sekunden");
   });
-});
-
-it("shows the record head with the previous best", async () => {
-  const { user } = await startPlaying({
-    best: { score: 2, isNew: true, previous: 1 },
-  });
-
-  await answer(user, "Deutschland");
-  await screen.findByRole(
-    "heading",
-    { name: "Was ist die Hauptstadt dieses Landes?" },
-    slow,
-  );
-  await answer(user, "Tokio");
-  await screen.findByRole(
-    "heading",
-    { name: "Welche Flagge hat das Land mit dieser Hauptstadt?" },
-    slow,
-  );
-  await answer(user, "Flagge 1");
-
-  expect(
-    await screen.findByRole("heading", { name: "Neuer Rekord!" }, slow),
-  ).toHaveFocus();
-  expect(screen.getByText("vorher 1", { exact: false })).toHaveTextContent(
-    "vorher 1 · Platz 1 weltweit",
-  );
-  expect(
-    screen.getByRole("button", { name: "Rekord teilen" }),
-  ).toBeInTheDocument();
-  expect(screen.getByRole("button", { name: "Nochmal" })).toBeInTheDocument();
-});
-
-it("shows the gap bar after a near miss", async () => {
-  const { user } = await startPlaying({
-    best: { score: 3, isNew: false, previous: 3 },
-  });
-
-  await answer(user, "Deutschland");
-  await screen.findByRole(
-    "heading",
-    { name: "Was ist die Hauptstadt dieses Landes?" },
-    slow,
-  );
-  await answer(user, "Kyoto");
-
-  expect(
-    await screen.findByRole("heading", { name: "So knapp!" }, slow),
-  ).toBeInTheDocument();
-  expect(
-    screen.getByRole("progressbar", { name: "Noch 3 bis zum neuen Rekord" }),
-  ).toHaveAttribute("aria-valuenow", "1");
-  expect(screen.getAllByRole("button").map((b) => b.textContent)).toEqual([
-    "Nochmal",
-    "Wer schafft mehr als 1?",
-  ]);
 });
 
 it("plays again under the same name on a fresh run", async () => {
