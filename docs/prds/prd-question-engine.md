@@ -193,7 +193,7 @@ Examples (inference):
 ### Difficulty
 
 There is one ladder: `level = min(10, 1 + position/5)` over the 0-based position. Level 10 starts at question 46.
-The server sends `level` with every question and with the result; the client never computes it.
+The level stays on the server: the wire carries no `level`, and the UI shows none.
 Each level sets three levers: a window of type tiers, the candidate groups and the NOT cap.
 Besides the window, each level changes at most one lever.
 

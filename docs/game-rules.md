@@ -23,7 +23,7 @@ It pairs a prompt attribute with an answer attribute. Each question type has a d
 | 9 | regional language → name, capital → NOT neighbour, calling code → neighbour |
 | 10 | calling code → NOT neighbour |
 
-A run climbs one level every five questions; the server sends the level with every question and the result.
+A run climbs one level every five questions. The level stays on the server; the player never sees it.
 
 | Level | Questions | Type tiers | Wrong options first from | NOT maximum in five |
 | --- | --- | --- | --- | --- |
