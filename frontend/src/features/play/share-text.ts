@@ -16,3 +16,18 @@ export function buildShareText(
     url: shareUrl(run.shareId),
   };
 }
+
+/**
+ * What the share button hands `navigator.share`: the story image with the text where the browser
+ * shares both, else the text alone. The link rides inside `text`, never in `url`.
+ */
+export function buildShareData(
+  text: string,
+  file: File | null,
+  canShare: ((data: ShareData) => boolean) | undefined,
+): ShareData {
+  if (file && canShare?.({ files: [file], text })) {
+    return { files: [file], text };
+  }
+  return { text };
+}
