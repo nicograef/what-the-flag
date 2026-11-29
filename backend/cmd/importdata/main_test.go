@@ -115,6 +115,7 @@ func TestJudgeRoutes(t *testing.T) {
 			if err := os.CopyFS(filepath.Join(root, "data"), os.DirFS("../../../data")); err != nil {
 				t.Fatal(err)
 			}
+			clearJudgements(t, root, "data/facts.json", "data/phrase-sets.json")
 			before := snapshot(t, root)
 			var stderr bytes.Buffer
 			if code := run(root, options{judge: "accepted", ids: tt.ids}, io.Discard, &stderr); code != tt.code || !strings.Contains(stderr.String(), tt.stderr) {
@@ -159,6 +160,30 @@ func TestJudgeRoutes(t *testing.T) {
 				t.Errorf("wiktionaryCodes %s, want the committed %s", file.WiktionaryCodes, committed.WiktionaryCodes)
 			}
 		})
+	}
+}
+
+// clearJudgements empties the judgements of curated files under root, so a test stamps
+// against no judgement whatever the committed data holds.
+func clearJudgements(t *testing.T, root string, names ...string) {
+	t.Helper()
+	for _, name := range names {
+		path := filepath.Join(root, name)
+		var file map[string]json.RawMessage
+		raw, err := os.ReadFile(path)
+		if err == nil {
+			err = json.Unmarshal(raw, &file)
+		}
+		if err == nil {
+			file["judgements"] = json.RawMessage("[]")
+			raw, err = json.Marshal(file)
+		}
+		if err == nil {
+			err = os.WriteFile(path, raw, 0o644)
+		}
+		if err != nil {
+			t.Fatal(err)
+		}
 	}
 }
 
