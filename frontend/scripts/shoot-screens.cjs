@@ -30,6 +30,15 @@ async function result(page, wrong) {
   await page.waitForTimeout(1800);
 }
 
+/** Scrolls the result to its end, where the sticky actions no longer cover the did-you-know card. */
+async function toEnd(page) {
+  await page.evaluate(() => {
+    const main = document.querySelector("main");
+    if (main) main.scrollTop = main.scrollHeight;
+  });
+  await page.waitForTimeout(100);
+}
+
 /** Each screen's steps before the shot; strings every phase keeps: option labels, playAgain, timedOut, shareRecord. */
 const steps = {
   legend: async () => {},
@@ -56,8 +65,14 @@ const steps = {
     await pick(page, "Deutschland");
     await page.waitForTimeout(300);
   },
-  "result-miss": (page) => result(page, "Frankreich"),
-  "result-phrases": (page) => result(page, "Belarus"),
+  "result-miss": async (page) => {
+    await result(page, "Frankreich");
+    await toEnd(page);
+  },
+  "result-phrases": async (page) => {
+    await result(page, "Belarus");
+    await toEnd(page);
+  },
   "result-record": (page) => result(page, "Forint"),
   "share-sheet": async (page) => {
     await result(page, "Forint");
