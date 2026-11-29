@@ -7,6 +7,7 @@ Every screen of the final design (A+). Each entry links the annotated screenshot
 - Names, scores and ranks are sample data. Real share ids are UUIDs.
 - Learning cards on the images show sample sentences. The app shows the template sentences of [copy.md](copy.md#learning-sentences).
 - Images show a header per screen. The PRD's header table wins, and the data credit line closes every route except play.
+- Images show a level label on play screens and a level in the result's score line. The app shows nothing about levels.
 
 Flows:
 
@@ -49,9 +50,9 @@ Route /. Shown when `/api/me` has a `lastName`. Record first, then the ways in.
 
 Clean: [screens/F-Question.png](screens/F-Question.png) · Prototype: [prototypes/F-Question.dc.html](prototypes/F-Question.dc.html)
 
-Route /play/:runId. The core screen. No site header. Play header: level and streak; then the timer; then the prompt; answers in the thumb zone. Playable in tools/preview.html.
+Route /play/:runId. The core screen. No site header. Play header: streak and gap; then the timer; then the prompt; answers in the thumb zone. Playable in tools/preview.html.
 
-1. "Level N · Rank" from the question's `level`, 1 to 10, with the rank names of copy.md. Five pips: done, current (45 %), open (outlined). At level 10 they keep counting blocks of five.
+1. The image shows a level label and five pips, which the app does not show.
 2. Streak pill with flame: the current score. "+1" pops on each correct answer.
 3. Gap pill: "Rekord in N", "Rekord eingestellt", then "Neuer Rekord" in gold. N counts to beating `best`. A first run shows none.
 4. Timer bar from the server deadline (existing Countdown logic). Gold, orange at 5 s, red at 3 s, plus the number.
@@ -71,7 +72,7 @@ Clean: [screens/F-Correct.png](screens/F-Correct.png) · Prototype: [prototypes/
 The reveal after a correct answer, in the moment the run passes the personal best. Normal correct reveals are the same without the toast and confetti.
 
 1. The streak pill turns gold once the run passes the gap target.
-2. Toast, title only, for two events only: passing the gap target, and a level above the last question's ("Level 6 erreicht: Abenteurer"). Level 10 is the last level toast. One toast shows at a time; passing the target outranks a level up. The reveal holds 1.1 s instead of 0.65 s when a toast shows. On short screens the question and prompt fade to 15 % under it.
+2. Toast, title only, for one event only: passing the gap target. The reveal holds 1.1 s instead of 0.65 s when it shows. On short screens the question and prompt fade to 15 % under it.
 3. Correct option green with a check icon; others fade to 35 %. Colour is never the only signal.
 4. The timer bar dims while the next question loads.
 

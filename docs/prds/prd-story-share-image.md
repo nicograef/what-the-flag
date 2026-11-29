@@ -180,7 +180,7 @@ The full link wins because a viewer can copy it from a screenshot with Live Text
 ## Out of Scope
 
 - A server-rendered story image and a story route.
-- Levels, rank names, ranks and personal bests on the image: the ruling limits a share to name, score and dare.
+- Levels, world ranks and personal bests on the image: the ruling limits a share to name, score and dare.
 - Record or completed variants of the head; one layout serves every run.
 - Feed formats other than 9:16, video and animated images.
 - Automating Instagram's link sticker. The player can add it by hand.

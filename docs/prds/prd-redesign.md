@@ -23,13 +23,13 @@ Sharing sends a plain sentence.
 
 The game gets a game look and a game loop, built from few, large components.
 It uses dark navy and gold, a rounded typeface and chunky buttons that look pressable.
-While playing, the screen holds the level, the streak, the time, the question and four large answers.
+While playing, the screen holds the streak, the time, the question and four large answers.
 
 On a touch screen, the player holds an option for 0.4 seconds to answer. A fill shows the progress, and sliding off cancels.
 A mouse click or a key answers at once.
 For the first 0.4 seconds of each question nothing can be pressed. The result screen's buttons wait one second.
 
-Every five questions form a level, 1 to 10, each with a rank name. The player sees how far the personal best is.
+Questions get harder every five questions; the screen shows no level. The player sees how far the personal best is.
 Passing the personal best during a run is celebrated on the spot.
 The result screen leads with what matters at that moment: the gap after a near miss, the celebration after a record.
 It then shows one learning card about the missed question, and a did-you-know card when the target has shipped content.
@@ -51,9 +51,8 @@ Player:
 - As a player on a phone, I want answers that only count when I hold them, so that a slip of the thumb doesn't end my run.
 - As a player with a mouse, keyboard or assistive tech, I want a click or a key to answer at once, so that the hold never slows me down.
 - As a player, I want the next question to ignore presses for a moment, so that a press meant for the last question doesn't count.
-- As a player, I want to see my level and how many questions are left in it, so that I always have a next goal.
 - As a player, I want to see how far my record is while I play, so that I know when it gets tense.
-- As a player, I want a moment of celebration when I beat my record or reach a new level, so that the peak feels like one.
+- As a player, I want a moment of celebration when I beat my record, so that the peak feels like one.
 - As a player, I want to see the correct answer marked when I miss, so that I'm not left guessing.
 - As a player, I want the result to tell me how close I came to my record, so that I want another go.
 - As a player, I want one clear thing to remember from the question I missed, so that I get better each time.
@@ -94,13 +93,11 @@ Everyone:
 | Last name, personal best, world rank and score | `GET /api/me` → `{ lastName, best, worldRank, worldBest }`; all null without a known player |
 | New record and the best before the run | finished-run `best: { score, isNew, previous }` |
 | Own leaderboard row | the `own` flag the server sets from the player key |
-| Level, 1 to 10 | `level` on every question, on the result, and on a correct answer's outcome as the next question's level |
 | Learning card | finished-run `fact`, as Learning card below |
 | Did-you-know card | finished-run `didYouKnow` |
 | Sharer's name and score | `GET /api/shares/{shareId}` → `{ name, score }`; 404 `share_not_found` for a link that names nobody |
 
 - The first-visit layout shows while `lastName` is null. A failing `/api/me` shows only a danger banner with a retry.
-- The client never computes the level.
 
 ### Run hook
 
@@ -140,7 +137,7 @@ The run hook holds the answer flow below the UI:
   | --- | --- |
   | `/`, `/s/:shareId`, not found | 56 px: wordmark (links home) left; leaderboard icon and language switch right |
   | `/leaderboard` | The same, without the leaderboard icon |
-  | `/play/:runId` | None; the play header (level, streak, gap) respects the top safe-area inset |
+  | `/play/:runId` | None; the play header (streak, gap) respects the top safe-area inset |
 
 - The data credit line closes every route except `/play/:runId`, as the data licence requires. It is a 13 px caption link to NOTICE with a 44 px target.
 - Routes: `/`, `/s/:shareId`, `/play/:runId`, `/leaderboard`, not found.
@@ -182,10 +179,9 @@ The mechanics:
   These are client delays; the server clock is unchanged.
 - On touch, arming plus the hold use 0.8 s of the 15 s clock.
 
-### Levels and progress
+### Progress
 
-- The level label reads "Level {n} · {rank name}". Each of the ten levels has a neutral rank name ([copy.md](../redesign/copy.md#rank-names)).
-- Five pips show the position inside the current block of five: done, current, open. At level 10 they keep counting blocks of five.
+- The play screen shows nothing about levels: no label, no progress dots, no toast.
 - The streak pill shows the score and pops "+1" on a correct answer.
 - The gap pill counts to the own record. Its count is always the questions to beat it: record + 1 − score.
 
@@ -194,9 +190,7 @@ The mechanics:
   | Own run, `best` set | `best` from `/api/me`, read at the start | "Rekord in N" | "Rekord eingestellt" | "Neuer Rekord" |
   | Own run, first run | none | no pill | no pill | no pill |
 
-- Toasts appear for two events only:
-  - the score passes the record;
-  - the question's level is above the previous question's level. Level 10 is the last level toast.
+- A toast appears for one event only: the score passes the record.
 
 ### Result screens
 
@@ -280,13 +274,13 @@ The result shows the first row whose condition holds.
 - Every control is at least 44 px. Answers are at least 64 px (text) or 124 px (flags) tall, with 12 px between them.
 - Options grow with their text. Prompt words shrink from 46 px to 28 px, then wrap to two lines.
 - Layouts hold at 320 px width, 200 % zoom and 667×375 landscape.
-- Correct and wrong carry an icon and screen-reader text besides colour. The miss square and miss pip carry a cross glyph.
+- Correct and wrong carry an icon and screen-reader text besides colour. The miss square carries a cross glyph.
 - Options point `aria-describedby` at a static text that names every way to answer.
 - Outcomes go to one persistent `role=status` region, apart from the hint.
-- The streak is sr-only text. The timer keeps `aria-valuetext`, as today. The level label includes "Frage {k} von 5" for screen readers.
+- The streak is sr-only text. The timer keeps `aria-valuetext`, as today.
 - A new question moves focus to its heading, as today. A result moves focus to its head.
 - The sheet returns focus to its trigger on close.
-- Forced-colors mode keeps options, pips, strip squares and the hold fill visible ([design-system.md](../redesign/design-system.md#forced-colors)).
+- Forced-colors mode keeps options, strip squares and the hold fill visible ([design-system.md](../redesign/design-system.md#forced-colors)).
 - Reduced motion removes the pop, shake, toast, sheet and confetti animations. The hold fill stays because it is feedback.
 - Foreign words carry their `lang` once the catalogue names a word's language. It names none today, so labels inherit the page language.
 
@@ -309,7 +303,6 @@ Frontend feature tests with `FakeApi` and `renderRoute()`:
 - A click with no preceding pointer down answers at once.
 - During arming, options ignore activation and stay reachable by Tab.
 - Result buttons ignore activation for 1000 ms and keep their labels.
-- The level label and pips follow the server's `level` and the position. No level toast fires after level 10.
 - The gap pill and the record toast follow `/api/me` `best`.
 - Each row of the result table shows its head and its two actions. That covers completed, first run, record, tie, near, timeout and far.
 - The learning card shows the correct option, the pick and the sentence. It shows the correct option only for a too-fast pick. A completed run shows none.

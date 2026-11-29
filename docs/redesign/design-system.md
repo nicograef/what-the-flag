@@ -19,7 +19,7 @@ One dark theme (D15). The game look is part of the identity.
 | `surface` | `#1E2147` | Cards, pills, sheets, timer track | — |
 | `surface-2` | `#2A2E5E` | Answer options, chips | — |
 | `border` | `#3A3F78` | Dividers and decoration only | 1.9:1, not for controls |
-| `border-strong` | `#646AB4` | Outlines of inputs, secondary buttons and open pips | 3.7:1 on `background`, 3.1:1 on `surface`; 2.6:1 on `surface-2`, so no outlined control sits on `surface-2` |
+| `border-strong` | `#646AB4` | Outlines of inputs and secondary buttons | 3.7:1 on `background`, 3.1:1 on `surface`; 2.6:1 on `surface-2`, so no outlined control sits on `surface-2` |
 | `foreground` | `#F5F6FF` | Text | 16.8:1 on `background`, 11.8:1 on `surface-2` |
 | `foreground-soft` | `#C9CCEA` | Body text on cards | 11.5:1 on `background` |
 | `foreground-muted` | `#A9ADD6` | Labels, captions | 8.3:1 on `background`, 7.1:1 on `surface`, 5.8:1 on `surface-2` |
@@ -42,7 +42,6 @@ Rules:
 
 - Correct and wrong are never told apart by colour alone. `success` and `danger` merge under deuteranopia (1.17:1).
   - Options and chips carry a check or a cross icon, plus "richtige Antwort" / "deine Antwort" for screen readers.
-  - A missed level pip is drawn as a cross.
 - `negation` is reserved for the NOT pill. No other element uses it.
 
 ## Typography
@@ -62,7 +61,7 @@ Rules:
 | Button large | 24–26 px | 800 | Primary buttons |
 | Option | 20 px / 1.2 | 700 | Answer options |
 | Body | 16–17 px / 1.35 | 500 | Cards, explanations |
-| Label | 14–15 px | 700 | Level label, card headings |
+| Label | 14–15 px | 700 | Card headings |
 | Caption | 13 px | 600; 400 for the credit line | Hints, sources, credit line |
 
 - The prompt word shrinks with its length down to 28 px, then wraps to at most two lines.
@@ -93,11 +92,10 @@ Each maps to one React component.
 | `HoldButton` | Primary button with a fill layer that grows left→right over 200 ms during a touch or pen hold | idle, holding (fill runs, 3 px `accent` inset ring), committed | mouse click, Enter and Space commit at once; `aria-describedby` points at a static text naming every method |
 | `AnswerOption` | Text: full width, `min-height` 64 px, `surface-2`, 5 px dark bottom edge, 2 px transparent border, text left and wrapping. Flag: 2×2 grid cell, `min-height` 124 px, flag 128×96 centred. `short`: text 52 px, flag 96 px with a 96×72 flag | arming (30 %), ready, holding (fill 32 % `accent`), correct (`success`, check), chosen wrong (`danger`, cross, shake), dimmed (35 %), sending (spinner) | `<button>`; arming uses `aria-disabled`, so options stay in the tab order; flag options labelled "Flagge 1–4"; after reveal the label gains ", richtige Antwort" / ", deine Antwort" |
 | `NotPill` | Pill on the top edge of the prompt card: "NICHT" / "NOT", `negation` fill, `negation-ink` text, 13 px, weight 800 | — | `aria-hidden`: the question sentence carries NICHT/NOT for screen readers |
-| `LevelPips` | "Level N · Rank" in `foreground-muted` 14 px, five 8 px bars | done `accent`; current `accent` 45 %; open: transparent with a 2 px `border-strong` outline; a miss pip is a `danger` cross | the label is the accessible part and adds sr-only "Frage N von 5"; pips `aria-hidden` |
 | `StreakPill` | 40 px pill, flame icon + score 22 px; turns `accent` after passing the gap target | default, passed, "+1" pop | the score is sr-only text ("N richtig"), not an `aria-label` on a span |
 | `GapPill` | 13 px line under the streak pill: "Rekord in N" / "Rekord eingestellt" / "Neuer Rekord" | `foreground-muted` → `accent` | plain text |
 | `TimerBar` | 12 px `surface` track, `accent` fill by remaining time, number right | `accent` > 5 s, `warning` ≤ 5 s, `danger` ≤ 3 s; dimmed while paused, but not while a lost answer retries | `role=progressbar` with `aria-valuetext` in seconds, as today |
-| `Toast` | Gold pill with star icon, scales in | level-up, record | text goes to the persistent `role=status` region |
+| `Toast` | Gold pill with star icon, scales in | record | text goes to the persistent `role=status` region |
 | `LearningCard` | `surface`, "Merk dir das" with gold bulb icon; correct vs pick (flags 112×84 with captions, or 44 px chips that sit side by side and stack only when their names do not fit, labelled by colour and icon, their words sr-only); one sentence, none for a flag pick the captions already name; a fact row (`<dl>`) of name and flag, capital, continent, languages, currencies | — | `<section aria-labelledby>`; flags as `role=img` with country names |
 | `DidYouKnowCard` | `info-surface`. Fact: globe icon beside "Wusstest du?" in `info`, one fact in the reader's locale. Phrases: speech-bubble icon beside "Wusstest du? So spricht man in: {country}", a wrapping grid of `info-surface-2` tiles, each word over its meaning, then the language line. Both end in a 44 px source link in Caption `foreground-muted` | fact; phrases | `<aside aria-labelledby>`; phrases in a `<dl>`, `lang` and `dir` on each word's `<dd>`, the transliteration under the word `aria-hidden` |
 | `Sheet` | Native `<dialog>` opened with `showModal()`, bottom-aligned, `surface`, 28 px top radius; `::backdrop` 60–72 % | open | focus moves in; Escape, the close button and a backdrop tap close it; focus returns to the trigger; the background is inert |
@@ -138,7 +136,7 @@ Options suppress the touch callout, text selection, image dragging and the conte
 In `@media (forced-colors: active)` backgrounds and shadows drop, so:
 
 - options and buttons show their 2 px transparent border, which becomes visible;
-- pips and the completed run's squares get a 1 px `CanvasText` border;
+- the completed run's squares get a 1 px `CanvasText` border;
 - the hold fill uses `Highlight`.
 
 ## Iconography

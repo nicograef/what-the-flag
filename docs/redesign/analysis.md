@@ -38,10 +38,10 @@ These come from established UX and behavioural-science literature; no new studie
 | Hick–Hyman law | Hick 1952, Hyman 1953 | One primary action per screen; secondary ones are visibly weaker |
 | Target size | WCAG 2.2, 2.5.5 (AAA, 44 px) and 2.5.8 | Every control at least 44 px; 12 px between answers |
 | Error prevention | Norman, *The Design of Everyday Things*; Nielsen heuristic 5 | Hold to answer, arming delays, result buttons arm after 1 s |
-| Goal gradient | Hull 1932; Kivetz, Urminsky & Zheng 2006 | Levels of five questions with pips; "Rekord in N" while playing |
+| Goal gradient | Hull 1932; Kivetz, Urminsky & Zheng 2006 | "Rekord in N" counts down to the record while playing |
 | Near-miss effect | Reid 1986; Clark et al. 2009 | "So knapp!" and "Noch 2 bis zum neuen Rekord" lead the result when the gap is small |
 | Peak–end rule | Kahneman et al. 1993 | The record moment gets its own celebration during the run; the result ends on learning and one clear next step |
-| Competence need | Deci & Ryan, self-determination theory | Every miss teaches one thing; ten rank names mark the player's progress |
+| Competence need | Deci & Ryan, self-determination theory | Every miss teaches one thing |
 | Testing effect | Roediger & Karpicke 2006 | The learning card shows the correct answer right after the failed recall, which is when it sticks best |
 | Social comparison | Festinger 1954 | A share names the sharer and the exact score to beat |
 | Reciprocity | Cialdini | A friend who beats the score shares their own back from the result |
@@ -77,8 +77,8 @@ Mouse and keyboard answers skip the hold, because they don't suffer thumb slips.
 | --- | --- | --- |
 | Run length | 1 to 3 minutes; good | Unchanged |
 | Restart | One tap; risk of a mistaken restart | One tap, armed after 1 s |
-| Visible progress | Score only | Levels with pips, streak flame, live gap to the record |
-| Peak moments | New-best pill after the run | Live record toast and confetti; level-up toast |
+| Visible progress | Score only | Streak flame, live gap to the record |
+| Peak moments | New-best pill after the run | Live record toast and confetti |
 | Misses | Missed question as two rows | One learning card and a did-you-know card |
 
 ### Virality

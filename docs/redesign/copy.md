@@ -53,29 +53,10 @@ These keys keep their current text. Everything else in these files is replaced b
 
 - A failing `/api/me` shows the generic error text with play's `retry`.
 
-## Rank names
-
-One neutral rank per level. The label reads "Level {n} · {rank}".
-
-| Level | de | en |
-| --- | --- | --- |
-| 1 | Neuling | Newcomer |
-| 2 | Tourist:in | Tourist |
-| 3 | Wanderer:in | Wanderer |
-| 4 | Pfadfinder:in | Pathfinder |
-| 5 | Entdecker:in | Explorer |
-| 6 | Abenteurer:in | Adventurer |
-| 7 | Weltenbummler:in | Globetrotter |
-| 8 | Navigator:in | Navigator |
-| 9 | Kartograf:in | Cartographer |
-| 10 | Legende | Legend |
-
 ## Play
 
 | Key | de | en |
 | --- | --- | --- |
-| level | Level {n} · {rank} | Level {n} · {rank} |
-| levelPosition (sr) | Frage {k} von 5 | Question {k} of 5 |
 | streak (sr) | {n} richtig | {n} correct |
 | recordIn | Rekord in {n} | Record in {n} |
 | recordTied | Rekord eingestellt | Record tied |
@@ -89,7 +70,6 @@ One neutral rank per level. The label reads "Level {n} · {rank}".
 | resultSoon | Gleich siehst du dein Ergebnis … | Your result is coming … |
 | nextSoon (only after 500 ms of loading) | Nächste Frage kommt … | Next question … |
 | toastRecord | Neuer Rekord! | New record! |
-| toastLevel | Level {n} erreicht: {rank} | Level {n} reached: {rank} |
 | resumed | Willkommen zurück. Die Uhr lief weiter. | Welcome back. The clock kept running. |
 | offline | Keine Verbindung. Wir senden deine Antwort gleich. | No connection. We'll send your answer shortly. |
 | offlineRetry | Jetzt senden | Send now |
@@ -189,10 +169,10 @@ It stands before a dash or after a colon, as in "Schweiz – Hauptstadt: Bern". 
 | headNearMiss | So knapp! | So close! |
 | headTimeout | Zeit abgelaufen | Time's up |
 | headOver | Vorbei! | Game over |
-| scoreLine | richtig in Folge · Level {level} | in a row · level {level} |
+| scoreLine | richtig in Folge | in a row |
 | scoreWorldRank | Platz {rank} weltweit | rank {rank} worldwide |
 | scoreBestRank | bester Platz {rank} | best rank {rank} |
-| recordLine | vorher {old} · Level {level} | before {old} · level {level} |
+| recordLine | vorher {old} | before {old} |
 | gapToRecord | Noch {n} bis zum neuen Rekord | {n} more for a new record |
 | runStripCompleted (sr) | Dein Lauf: alle {n} richtig | Your run: all {n} correct |
 | dykTitle | Wusstest du? | Did you know? |
@@ -255,4 +235,3 @@ It stands before a dash or after a colon, as in "Schweiz – Hauptstadt: Bern". 
 - Plurals: a key marked (1) and (n) has a singular and a plural form, chosen by the message function.
 - Dates: `Intl.DateTimeFormat(locale, { day: "numeric", month: "short", timeZone: "UTC" })` over the plain date. That gives "28. Nov." and "Nov 28".
 - Lists: `Intl.ListFormat(locale, { type: "conjunction" })`.
-- German rank names take the gender colon (`Entdecker:in`); Neuling and Legende are neutral already.

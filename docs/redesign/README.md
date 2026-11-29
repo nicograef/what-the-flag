@@ -67,7 +67,7 @@ Where the new pieces go:
 | Tokens and font | `frontend/src/index.css`, `@fontsource-variable/baloo-2` in `frontend/package.json` |
 | `color-scheme: dark` and one `theme-color` | `frontend/index.html` |
 | `Button`, `HoldButton`, `Sheet`, `Banner` | `frontend/src/components/ui/` |
-| `AnswerOption`, `LevelPips`, `StreakPill`, `GapPill`, `TimerBar`, `Toast`, `LearningCard`, `DidYouKnowCard` | `frontend/src/features/play/` |
+| `AnswerOption`, `StreakPill`, `GapPill`, `TimerBar`, `Toast`, `LearningCard`, `DidYouKnowCard` | `frontend/src/features/play/` |
 | Reveal timings, commit latch, answer retry, resume flag | `frontend/src/features/play/use-run.ts` |
 | Share sheet and share text | `frontend/src/features/play/` (replaces `share-button.tsx`) |
 | `Podium`, `RankRow` | `frontend/src/features/leaderboard/` |
