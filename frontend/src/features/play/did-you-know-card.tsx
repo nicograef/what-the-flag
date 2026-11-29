@@ -1,9 +1,11 @@
 import { Globe, MessageCircle } from "lucide-react";
-import { useId, type ReactNode } from "react";
+import { useEffect, useId, type ReactNode } from "react";
 import type { DidYouKnowCardData } from "@/features/play/api";
 import { messages } from "@/features/play/messages";
 import { useLocale } from "@/lib/i18n/locale";
 import { useMessages } from "@/lib/i18n/messages";
+
+const cjk = new Set(["ja", "zh", "ko"]);
 
 /**
  * One shipped fact or one phrase set about the missed question's target, with a link to its source.
@@ -20,6 +22,10 @@ export function DidYouKnowCard({
   const { locale } = useLocale();
   const titleId = useId();
   const Icon = card.kind === "fact" ? Globe : MessageCircle;
+  const lang = card.kind === "phrases" ? card.lang.split("-")[0]! : "";
+  useEffect(() => {
+    if (cjk.has(lang)) void import("@/noto-cjk.css");
+  }, [lang]);
   const meanings = {
     hello: t.phraseHello,
     thanks: t.phraseThanks,
