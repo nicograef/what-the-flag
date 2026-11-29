@@ -27,19 +27,19 @@ A run climbs one level every five questions; the server sends the level with eve
 
 | Level | Questions | Type tiers | Wrong options first from | NOT maximum in five |
 | --- | --- | --- | --- | --- |
-| 1 | 1–5 | 1 | the continent | 0 |
-| 2 | 6–10 | 1–2 | the continent | 0 |
-| 3 | 11–15 | 1–3 | the continent | 0 |
-| 4 | 16–20 | 2–4 | the subregion | 0 |
-| 5 | 21–25 | 3–5 | the subregion | 1 |
-| 6 | 26–30 | 4–6 | the subregion | 1 |
-| 7 | 31–35 | 5–7 | the subregion | 1 |
-| 8 | 36–40 | 6–8 | the subregion | 1 |
-| 9 | 41–45 | 7–9 | the subregion | 1 |
-| 10 | 46+ | 8–10 | the subregion | 2 |
+| 1 | 1–5 | 1–5 | the continent | 0 |
+| 2 | 6–10 | 1–5 | the continent | 0 |
+| 3 | 11–15 | 1–5 | the continent | 0 |
+| 4 | 16–20 | 2–6 | the subregion | 0 |
+| 5 | 21–25 | 3–7 | the subregion | 1 |
+| 6 | 26–30 | 4–8 | the subregion | 1 |
+| 7 | 31–35 | 5–9 | the subregion | 1 |
+| 8 | 36–40 | 6–10 | the subregion | 1 |
+| 9 | 41–45 | 6–10 | the subregion | 1 |
+| 10 | 46+ | 6–10 | the subregion | 2 |
 
-- A level asks the tiers from two below its number up to its number, extended one tier down while that window holds fewer than four types.
-- The type is drawn at random from the window, then a target among the unused countries the type can ask about, each equally likely at every level. When none fits, the window goes.
+- A level asks the five tiers centred on its number, shifted to stay within tiers 1 to 10.
+- The type is drawn from the window with weight 3 for a type of the level's own tier, 2 one tier away and 1 further, then a target among the unused countries the type can ask about, each equally likely at every level. When none fits, the window goes.
 - No question type comes twice in a row. No language or currency is the correct answer twice within eight consecutive questions.
 - A question and the four before it hold at most the level's NOT maximum of NOT questions, and no NOT question follows another. These rules yield only when no other type or target fits.
 - No country is the target twice in one run.
