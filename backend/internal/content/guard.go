@@ -123,3 +123,28 @@ func (g *CardValueGuard) Check(text country.Names, target country.Country) []str
 	}
 	return hits
 }
+
+// copyRun is the number of consecutive normalised words a text may not share with its lead.
+const copyRun = 8
+
+// CopyGuard returns each text that shares copyRun consecutive normalised words with a lead in its own language,
+// so a fact keeps no CC BY-SA sentence of a lead it was drafted from.
+func CopyGuard(text country.Names, leads []Lead) []string {
+	var hits []string
+	for _, t := range []struct{ lang, text string }{{"de", text.De}, {"en", text.En}} {
+		words := strings.Fields(normalise(t.text))
+		for _, l := range leads {
+			if l.Lang != t.lang {
+				continue
+			}
+			lead := string(pad(l.Text))
+			for i := 0; i+copyRun <= len(words); i++ {
+				if run := strings.Join(words[i:i+copyRun], " "); strings.Contains(lead, " "+run+" ") {
+					hits = append(hits, fmt.Sprintf("%s shares %d consecutive words with lead %s: %q", t.lang, copyRun, l.ID, run))
+					break
+				}
+			}
+		}
+	}
+	return hits
+}

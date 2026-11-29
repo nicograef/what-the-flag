@@ -86,3 +86,29 @@ func TestCardValueGuard(t *testing.T) {
 		})
 	}
 }
+
+func TestCopyGuard(t *testing.T) {
+	leads := []Lead{
+		{ID: "de:Q912", Lang: "de", Text: "Mali ist ein Binnenstaat in Westafrika und grenzt an sieben andere Staaten der Region."},
+		{ID: "en:Q912", Lang: "en", Text: "Mali is a landlocked country in West Africa, the eighth-largest country in Africa."},
+	}
+	tests := []struct {
+		name string
+		text country.Names
+		want []string
+	}{
+		{"8-word shared run fails", country.Names{De: "Mali – ein Binnenstaat in Westafrika und grenzt an sieben Staaten.", En: "Mali – a fact."},
+			[]string{`de shares 8 consecutive words with lead de:Q912: "ein binnenstaat in westafrika und grenzt an sieben"`}},
+		{"7-word shared run passes", country.Names{De: "Mali – ein Binnenstaat in Westafrika und grenzt an viele.", En: "Mali – a fact."}, nil},
+		{"case and punctuation do not hide a run", country.Names{De: "Mali – ein Fakt.", En: "Mali – IS A LANDLOCKED COUNTRY, IN WEST-AFRICA... and big."},
+			[]string{`en shares 8 consecutive words with lead en:Q912: "mali is a landlocked country in west africa"`}},
+		{"other language's lead is not checked", country.Names{De: "Mali is a landlocked country in West Africa, the eighth.", En: "Mali – a fact."}, nil},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := CopyGuard(tt.text, leads); !slices.Equal(got, tt.want) {
+				t.Fatalf("got %q, want %q", got, tt.want)
+			}
+		})
+	}
+}
