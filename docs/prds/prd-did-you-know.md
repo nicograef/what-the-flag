@@ -76,8 +76,7 @@ Item ids stay off the wire.
   - each word carries the set's `lang` and `dir`;
   - the transliteration sits under the word, `aria-hidden`, so no screen reader reads it in the foreign voice.
 - Tiles wrap; a word never clips. A line under the grid names the language, then the source.
-- Non-Latin words render in the system fallback of `--font-sans`; no web font is added (D12, D16).
-  A device without a font for a script still shows the transliteration.
+- Non-Latin words render in the self-hosted "WTF Scripts" Noto faces of `--font-sans` (D12, D16).
 - A fact's text is catalogue content, not a UI string, so it stays out of `messages.ts`. The card's copy is in [copy.md](../redesign/copy.md#result).
 
 ## Editorial rules
@@ -102,7 +101,7 @@ The draft tool's prompt contract quotes these rules, and the curator applies the
 
 ## Out of Scope
 
-- Audio pronunciation and a web font for non-Latin scripts.
+- Audio pronunciation.
 - Facts during the run or on correct answers.
 - Avoiding a card the player saw in an earlier run.
 - Facts about regional languages.
