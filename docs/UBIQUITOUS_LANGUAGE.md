@@ -18,6 +18,8 @@
 | Flag key | The opaque file name of a flag, which hides the country code. | flag id, flag code |
 | Look-alike pair | Two flags a player cannot tell apart; they never share a flag question. | similar flags, twin flags |
 | Question type | A prompt attribute, an answer attribute, a polarity (positive or NOT) and a difficulty tier, e.g. flag to capital. | mode, quiz mode |
+| Kind | What a prompt shows or an option holds: flag, country, capital, continent, currency, official language, calling code, neighbour, or a regional language as a prompt; one glyph each. Code: `Kind`, `typeKinds`. | mode, category |
+| Ask | The answer kind's glyph and one word above the options, such as "Währung?"; a NOT question's ask adds a pill, such as "KEIN Nachbar?". It names the full question sentence for screen readers. | question line, mode label |
 | NOT question | A question whose correct option is the one that does not hold the relation; its type id contains `_not_`. | negative question, inverse question |
 | Difficulty tier | How hard a question type is, from tier 1 to 10: the higher subject rank of its prompt and answer, plus 2 for a chain and 1 for NOT; a level asks the tiers of its type window. | level |
 | Type window | The tiers a level asks: the five ending at the level, cut off below tier 1; a type of the level's own tier is drawn most often. | tier range |
@@ -72,7 +74,7 @@
 | Hold to answer | Committing an option by holding it 200 ms with a touch or pen; a mouse click or a key commits at once. | long press, confirm |
 | Arming | The 400 ms after a question renders in which its options ignore presses. | cooldown, debounce |
 | Result guard | The 1000 ms after a result renders in which its buttons ignore presses. | cooldown, debounce |
-| Learning card | The one card on the result screen after a miss: the correct option beside the pick, one sentence and a row of the target's key facts. | fact card, tip, info box |
+| Learning card | The one card on the result screen after a miss: the correct option and the pick, the target where the correct option is not the target, and the target's key facts behind their kind glyphs. | fact card, tip, info box |
 | Did-you-know card | The card under the learning card on a missed run's result, holding one did-you-know fact or one phrase set. The run id picks it, so a reload shows the same card. | fun fact card, trivia card |
 | Did-you-know fact | A shipped, sourced sentence about a country, derived, drafted or written, that names none of its learning-card values. | trivia; bare "fact", which is the learning card's `fact` |
 | Phrase set | Up to five basic words (hello, thank you, goodbye, yes, no) in an official or regional language of a country, with their source. | phrasebook, vocabulary |
