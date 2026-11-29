@@ -302,17 +302,17 @@ Time budget:
 | --- | --- | --- | --- | --- | --- |
 | 1 | Learning card | — | High | S | — | Shipped (E3) |
 | 2 | Same-continent and same-subregion options; the level ladder | — | High | S | K1, K4 | Shipped (E1, E2) |
-| 3 | Calling codes: "Welche Landesvorwahl hat Polen?", "Aus welchem Land kommt ein Anruf mit dieser Landesvorwahl? [+43]" | 5 | High in Europe | S | K10 | Next (E10) |
-| 4 | First NOT type: "Welches Land liegt NICHT auf diesem Kontinent? [Afrika]". It is easy by design and teaches the format | 5 | Medium | S | E1, E2 | Next (E11) |
-| 5 | Neighbours and NOT neighbours, by name and by capital | 3, 6, 7, 9 | Highest | M | K11, E11 | Next (E12) |
+| 3 | Calling codes: "Welche Landesvorwahl hat Polen?", "Aus welchem Land kommt ein Anruf mit dieser Landesvorwahl? [+43]" | 7 | High in Europe | S | K10 | Next (E10) |
+| 4 | First NOT type: "Welches Land liegt NICHT auf diesem Kontinent? [Afrika]". It is easy by design and teaches the format | 2 | Medium | S | E1, E2 | Next (E11) |
+| 5 | Neighbours and NOT neighbours, by name and by capital | 3–5 | Highest | M | K11, E11 | Next (E12) |
 | 6 | Calling-code referents: capital, neighbour, NOT neighbour of "+49" | 8–9 | High at levels 6–10 | S | E10, E12 | Next (E13) |
-| 7 | Currency prompts: "In welchem Land zahlt man mit dieser Währung? [Peso]", "… NICHT … [Euro]" | 6, 7 | High | S | E11 | Next (E14) |
+| 7 | Currency prompts: "In welchem Land zahlt man mit dieser Währung? [Peso]", "… NICHT … [Euro]" | 5, 6 | High | S | E11 | Next (E14) |
 | 8 | Capital traps | From level 3 | High | M | K6 | Next (E5) |
-| 9 | Former names: "Welches Land hieß früher Ceylon?" | 5 | High | S | K6, E10 | Next (E6) |
-| 10 | "Welche Sprache ist NICHT Amtssprache dieses Landes? [Schweiz]" | 8 | Medium; few subjects | S | E11 | Next (E15) |
-| 11 | Largest by area | 6 | Medium | S | K7 | Later (E8) |
-| 12 | Landlocked: "Welches Land ist ein Binnenstaat?" | 4 | Medium | S plus a Caspian rule | K8 | Later (E9) |
-| 13 | Borders-both: "Welches Land grenzt an Frankreich UND an Österreich?" | 7 | High | S plus a two-country prompt | E12 | Later (E9) |
+| 9 | Former names: "Welches Land hieß früher Ceylon?" | — | High | S | K6, E10 | Next (E6) |
+| 10 | "Welche Sprache ist NICHT Amtssprache dieses Landes? [Schweiz]" | 5 | Medium; few subjects | S | E11 | Next (E15) |
+| 11 | Largest by area | — | Medium | S | K7 | Later (E8) |
+| 12 | Landlocked: "Welches Land ist ein Binnenstaat?" | — | Medium | S plus a Caspian rule | K8 | Later (E9) |
+| 13 | Borders-both: "Welches Land grenzt an Frankreich UND an Österreich?" | — | High | S plus a two-country prompt | E12 | Later (E9) |
 | 14 | EU membership, driving side | — | Medium | M | K8 | Later (E9) |
 | 15 | Flag property; flag odd-one-out by continent | — | Medium | M–L | Flag features, E11 | Later (E9) |
 | 16 | Themed run, such as one continent | Mode | Medium | M | — | Later (E9) |
@@ -382,7 +382,7 @@ Capital trap rules (E5):
 | Decision | Alternatives weighed | Why this one |
 | --- | --- | --- |
 | Ordered candidate groups | Weighted similarity sampling with a position-dependent sharpness; three closeness levels L1 to L3 | S cost, explainable, testable. The alternatives rest on about seven guessed weights or on deferred data |
-| One ladder of ten levels, a level every five questions, each a window of five tiers centred on the level and weighted toward its own tier | Cumulative tiers; a window of three tiers up to the level; a table of knobs per level; rating a case by type plus target fame | Owner ruling (D21): level 10 still asks many types, and easier and harder types still get in. A case rating needs guessed coefficients |
+| One ladder of ten levels, a level every five questions, each a window of up to five tiers centred on the level and weighted toward its own tier | Cumulative tiers; a window of three tiers up to the level; a table of knobs per level; rating a case by type plus target fame | Owner ruling (D21): level 10 still asks many types, and easier and harder types still get in. A case rating needs guessed coefficients |
 | A window is cut off at tier 1 and shifted down at tier 9 | A shift at both ends; a cut at both ends | Owner ruling (D22): a run starts with easy types only, and the top levels keep five tiers |
 | A type's tier is its higher subject rank, plus 1 for a chain and 1 for NOT | Hand-set tiers; chain and NOT at plus 2 each | Owner ruling (D22): the subject drives difficulty; a chain or a NOT over an easy subject stays easy |
 | Targets drawn uniformly from the eligible pool at every level | Fame tiers with a ceiling per level and a cap per type | Owner ruling (D21): players met the same famous countries at the start of every run. Difficulty grows only through question types |
