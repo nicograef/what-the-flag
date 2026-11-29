@@ -147,6 +147,39 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.AE.Q2538723",
+          "text": {
+            "de": "Vereinigte Arabische Emirate – das Wadi Wurayah verdankt seinen Namen der Sumpfpflanze „Warrah“, die in seinen Feuchtgebieten gedeiht.",
+            "en": "United Arab Emirates – Wadi Wurayah is named after warrah, a tall marsh plant thriving in its wetlands."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Wadi_Wurayah"
+          }
+        },
+        {
+          "id": "fact.AE.Q3962347",
+          "text": {
+            "de": "Vereinigte Arabische Emirate – zum Welterbe von al-Ain gehören Rundgräber, Lehmziegelbauten und ein Bewässerungssystem der Eisenzeit.",
+            "en": "United Arab Emirates – the Al Ain heritage sites include ancient round tombs, mud-brick buildings and an Iron Age irrigation system."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Kulturstätten_von_al-Ain"
+          }
+        },
+        {
+          "id": "fact.AE.Q6172505",
+          "text": {
+            "de": "Vereinigte Arabische Emirate – Steinwerkzeuge vom Jebel Faya zählen zu den ältesten Spuren moderner Menschen außerhalb Afrikas.",
+            "en": "United Arab Emirates – stone tools from Jebel Faya are among the oldest traces of modern humans found outside Africa."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Jebel_Faya"
+          }
+        },
+        {
           "id": "fact.AE.area-vs-germany",
           "text": {
             "de": "Vereinigte Arabische Emirate – Fläche: Deutschland ist etwa 4,3-mal so groß.",
@@ -239,6 +272,28 @@
       "flagKey": "b838aa65e7",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.AF.Q50810144",
+          "text": {
+            "de": "Afghanistan – Die Kulturlandschaft des Bamiyan-Tals mit ihren archäologischen Relikten ist UNESCO-Welterbe.",
+            "en": "Afghanistan – the cultural landscape and archaeological remains of the Bamiyan Valley are a World Heritage Site."
+          },
+          "source": {
+            "name": "Wikidata",
+            "url": "https://www.wikidata.org/wiki/Q50810144"
+          }
+        },
+        {
+          "id": "fact.AF.Q65953897",
+          "text": {
+            "de": "Afghanistan – Das Minarett von Dschām steht samt seinen archäologischen Relikten auf der UNESCO-Welterbeliste.",
+            "en": "Afghanistan – the Minaret of Jam and the archaeological remains around it are a UNESCO World Heritage Site."
+          },
+          "source": {
+            "name": "Wikidata",
+            "url": "https://www.wikidata.org/wiki/Q65953897"
+          }
+        },
         {
           "id": "fact.AF.highest-point",
           "text": {
@@ -420,6 +475,39 @@
       "flagKey": "213fda8799",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.AL.Q156011",
+          "text": {
+            "de": "Albanien – Einige seiner alten Buchenwälder gehören zu einem UNESCO-Welterbe, das sich über viele Länder erstreckt.",
+            "en": "Albania – some of its ancient beech forests belong to a World Heritage Site that spans many countries."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Ancient_and_Primeval_Beech_Forests_of_the_Carpathians_and_Other_Regions_of_Europe"
+          }
+        },
+        {
+          "id": "fact.AL.Q188694",
+          "text": {
+            "de": "Albanien – Die Ruinenstadt Butrint kommt schon in Vergils Aeneis vor und ist heute UNESCO-Welterbe.",
+            "en": "Albania – the ruined city of Butrint appears in Virgil's Aeneid and is now a World Heritage Site."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Butrint"
+          }
+        },
+        {
+          "id": "fact.AL.Q3664670",
+          "text": {
+            "de": "Albanien – Gjirokastra, die „Stadt aus Stein“, liegt am steilen Hang des Drino-Tals und bildet mit Berat ein UNESCO-Welterbe.",
+            "en": "Albania – Gjirokastër, the 'city of stone', sits on a steep slope of the Drino valley and shares a World Heritage listing with Berat."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Historic_Centres_of_Berat_and_Gjirokastër"
+          }
+        },
         {
           "id": "fact.AL.area-vs-germany",
           "text": {
@@ -631,6 +719,17 @@
       "flagKey": "d9cc2194a5",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.AO.Q500189",
+          "text": {
+            "de": "Angola – M’banza Kongo war Hauptstadt des Kongoreiches; ihr Name bedeutet etwa „Königshof Kongo“. Die Altstadt ist Welterbe.",
+            "en": "Angola – M'banza-Kongo ('royal court of Kongo') was capital of the Kingdom of Kongo; its old town is a World Heritage Site."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/M’banza_Kongo"
+          }
+        },
         {
           "id": "fact.AO.area-vs-germany",
           "text": {
@@ -1110,6 +1209,39 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.BA.P1589",
+          "text": {
+            "de": "Bosnien und Herzegowina – Der tiefste Punkt liegt an der Adria: Bei Neum hat das Land einen schmalen Küstenstreifen.",
+            "en": "Bosnia and Herzegovina – its lowest point is on the Adriatic, where the country has a narrow strip of coast at Neum."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Bosnien_und_Herzegowina"
+          }
+        },
+        {
+          "id": "fact.BA.Q210055",
+          "text": {
+            "de": "Bosnien und Herzegowina – Über die Drinabrücke in Višegrad schrieb Ivo Andrić den Roman „Die Brücke über die Drina“.",
+            "en": "Bosnia and Herzegovina – Ivo Andrić wrote a novel about the World Heritage bridge over the Drina at Višegrad."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Mehmed-Paša-Sokolović-Brücke"
+          }
+        },
+        {
+          "id": "fact.BA.Q2880621",
+          "text": {
+            "de": "Bosnien und Herzegowina – Die Höhle Vjetrenica, die „Windhöhle“, gilt als artenreichste Höhle der Welt.",
+            "en": "Bosnia and Herzegovina – Vjetrenica, the 'wind cave', is considered the world's most biodiverse cave."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Vjetrenica_Cave"
+          }
+        },
+        {
           "id": "fact.BA.area-vs-germany",
           "text": {
             "de": "Bosnien und Herzegowina – Fläche: Deutschland ist etwa 7-mal so groß.",
@@ -1345,6 +1477,39 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.BD.Q305044",
+          "text": {
+            "de": "Bangladesch – Die Klosterruine Somapura Mahavihara war unter der Pala-Dynastie ein bedeutendes Zentrum für Kultur und Lehre.",
+            "en": "Bangladesh – under the Pala dynasty, the monastery of Somapura Mahavihara, now in ruins, was a major centre of culture and study."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Somapura_Mahavihara"
+          }
+        },
+        {
+          "id": "fact.BD.Q42725548",
+          "text": {
+            "de": "Bangladesch – Die Sundarbans im Mündungsdelta von Ganges, Brahmaputra und Meghna sind UNESCO-Welterbe.",
+            "en": "Bangladesh – the Sundarbans, in the delta of the Ganges, Brahmaputra and Meghna rivers, are a World Heritage Site."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Bangladesch"
+          }
+        },
+        {
+          "id": "fact.BD.Q799893",
+          "text": {
+            "de": "Bangladesch – Die Bauten der Moscheenstadt Bagerhat, einst Khalifatabad, sind aus gebranntem Ziegel und mit Terrakotta verziert.",
+            "en": "Bangladesh – the Mosque City of Bagerhat, once called Khalifatabad, is built of baked brick and adorned with terracotta."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Mosque_City_of_Bagerhat"
+          }
+        },
+        {
           "id": "fact.BD.area-vs-germany",
           "text": {
             "de": "Bangladesch – Fläche: Deutschland ist etwa 2,4-mal so groß.",
@@ -1447,6 +1612,28 @@
       "flagKey": "5964f0a157",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.BE.Q215429",
+          "text": {
+            "de": "Belgien – In jedem geraden Jahr bedeckt im August ein riesiger Blumenteppich den Grand-Place der Hauptstadt.",
+            "en": "Belgium – every other August, a vast carpet of flowers covers the Grand-Place in the capital."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Grand-Place"
+          }
+        },
+        {
+          "id": "fact.BE.Q391229",
+          "text": {
+            "de": "Belgien – Die Kathedrale von Tournai gilt als Meisterwerk der Scheldegotik und ist UNESCO-Welterbe.",
+            "en": "Belgium – Tournai Cathedral is regarded as a masterpiece of Scheldt Gothic and is a World Heritage Site."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Kathedrale_von_Tournai"
+          }
+        },
         {
           "id": "fact.BE.currency-shared",
           "text": {
@@ -1758,6 +1945,39 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.BH.Q1889313",
+          "text": {
+            "de": "Bahrain – Das Welterbe der Perlenfischerei umfasst Häuser in Muharraq, Austernbänke vor der Küste und ein Fort, von dem Boote ablegten.",
+            "en": "Bahrain – its pearling World Heritage Site links houses in Muharraq, offshore oyster beds and the fort the pearling boats set out from."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Perlenfischerei_als_Zeugnis_einer_Inselökonomie"
+          }
+        },
+        {
+          "id": "fact.BH.Q5276996",
+          "text": {
+            "de": "Bahrain – Die Grabhügel von Dilmun im Norden der Hauptinsel galten als eines der größten Gräberfelder der antiken Welt.",
+            "en": "Bahrain – the Dilmun Burial Mounds in the north of the main island were said to be among the ancient world's largest cemeteries."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Dilmun_Burial_Mounds"
+          }
+        },
+        {
+          "id": "fact.BH.Q740104",
+          "text": {
+            "de": "Bahrain – Qalʿat al-Bahrain war einst Hauptstadt der Dilmun-Kultur und gilt als älteste Befestigung am Persischen Golf.",
+            "en": "Bahrain – Qal'at al-Bahrain, once capital of the Dilmun civilisation, is considered the oldest fortification in the Gulf region."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Qal'at_al-Bahrain"
+          }
+        },
+        {
           "id": "fact.BH.area-vs-germany",
           "text": {
             "de": "Bahrain – Fläche: Deutschland ist etwa 470-mal so groß.",
@@ -2067,6 +2287,17 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.BN.P1589",
+          "text": {
+            "de": "Brunei – der einzige souveräne Staat, der vollständig auf der Insel Borneo liegt.",
+            "en": "Brunei – the only sovereign state that lies entirely on the island of Borneo."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Brunei"
+          }
+        },
+        {
           "id": "fact.BN.area-vs-germany",
           "text": {
             "de": "Brunei Darussalam – Fläche: Deutschland ist etwa 62-mal so groß.",
@@ -2302,6 +2533,39 @@
       "flagKey": "e64efd550c",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.BR.Q157603",
+          "text": {
+            "de": "Brasilien – das Pantanal ist das größte tropische Feuchtgebiet der Erde; in der Regenzeit steht der Großteil unter Wasser.",
+            "en": "Brazil – the Pantanal is the biggest tropical wetland on Earth, and most of its floodplains go under water in the rainy season."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Pantanal"
+          }
+        },
+        {
+          "id": "fact.BR.Q2844",
+          "text": {
+            "de": "Brasilien – der Grundriss der Hauptstadt gleicht einem Flugzeug; die Monumentalachse bildet seinen Rumpf.",
+            "en": "Brazil – from above, the capital's plan resembles an airplane, with the Monumental Axis as its fuselage."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Brasília"
+          }
+        },
+        {
+          "id": "fact.BR.Q36947",
+          "text": {
+            "de": "Brasilien – Salvador, die erste Hauptstadt der Kolonie, teilt sich an einem Steilhang in Ober- und Unterstadt.",
+            "en": "Brazil – Salvador, the colony's first capital, is split into an Upper Town and a Lower Town along a steep escarpment."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Salvador,_Bahia"
+          }
+        },
         {
           "id": "fact.BR.area-rank",
           "text": {
@@ -2564,6 +2828,39 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.BW.P1589",
+          "text": {
+            "de": "Botsuana – selbst der tiefste Punkt des Landes, am Limpopo, liegt noch 513 Meter über dem Meeresspiegel.",
+            "en": "Botswana – even its lowest point, on the Limpopo River, sits 513 metres above sea level."
+          },
+          "source": {
+            "name": "Wikidata",
+            "url": "https://www.wikidata.org/wiki/Q963#P1589"
+          }
+        },
+        {
+          "id": "fact.BW.Q214007",
+          "text": {
+            "de": "Botsuana – die Tsodilo-Hügel bergen Tausende Felsmalereien; ihre Haupthügel heißen Männer-, Frauen- und Kinderhügel.",
+            "en": "Botswana – the Tsodilo Hills hold thousands of rock paintings; their main hills are known as Male, Female and Child Hill."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Tsodilo"
+          }
+        },
+        {
+          "id": "fact.BW.Q650872",
+          "text": {
+            "de": "Botsuana – das Okavangodelta erreicht nie das Meer: Sein Wasser versickert im Sand oder verdunstet in der Kalahari.",
+            "en": "Botswana – the Okavango Delta never reaches the sea: its floodwater soaks into the sand or evaporates in the Kalahari."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Okavango_Delta"
+          }
+        },
+        {
           "id": "fact.BW.driving-side",
           "text": {
             "de": "Botsuana – Straßenverkehr: Hier fährt man links.",
@@ -2624,6 +2921,39 @@
       "flagKey": "585622f44f",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.BY.Q192243",
+          "text": {
+            "de": "Belarus – hier liegen Punkte des Struve-Bogens, einer Kette von Vermessungsdreiecken, mit der Größe und Form der Erde bestimmt wurden.",
+            "en": "Belarus – it holds points of the Struve Geodetic Arc, a survey chain once used to work out the size and shape of the Earth."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Struve_Geodetic_Arc"
+          }
+        },
+        {
+          "id": "fact.BY.Q192666",
+          "text": {
+            "de": "Belarus – im Białowieża-Urwald lebt der Wisent, das schwerste Landtier des Kontinents.",
+            "en": "Belarus – the Białowieża primeval forest is home to the wisent, the continent’s heaviest land animal."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Białowieża_Forest"
+          }
+        },
+        {
+          "id": "fact.BY.Q209643",
+          "text": {
+            "de": "Belarus – Schloss Mir ist eine befestigte Burganlage im Stil der späten Backsteingotik und zählt zum UNESCO-Welterbe.",
+            "en": "Belarus – Mir Castle, a fortified complex built in late Brick Gothic style, is a UNESCO World Heritage Site."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Mir_Castle_Complex"
+          }
+        },
         {
           "id": "fact.BY.highest-point",
           "text": {
@@ -2758,6 +3088,17 @@
       "flagKey": "08cdc4ceec",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.BZ.Q28361",
+          "text": {
+            "de": "Belize – kein Barriereriff der Nordhalbkugel ist länger als das Belize-Barrier-Riff in der Karibik.",
+            "en": "Belize – the Belize Barrier Reef in the Caribbean is the longest barrier reef anywhere in the Northern Hemisphere."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Belize_Barrier_Reef"
+          }
+        },
         {
           "id": "fact.BZ.area-vs-germany",
           "text": {
@@ -2957,6 +3298,39 @@
       "flagKey": "d57799b61c",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.CD.Q223589",
+          "text": {
+            "de": "Kongo-Kinshasa – im Nationalpark Virunga leben Berggorillas, und dort liegen die aktiven Vulkane Nyiragongo und Nyamuragira.",
+            "en": "DR Congo – Virunga National Park, home to mountain gorillas, contains the active volcanoes Nyiragongo and Nyamuragira."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Virunga_National_Park"
+          }
+        },
+        {
+          "id": "fact.CD.Q308893",
+          "text": {
+            "de": "Kongo-Kinshasa – Garamba zählt zu den ältesten Nationalparks des Kontinents; dort leben Elefanten, Flusspferde und Giraffen.",
+            "en": "DR Congo – Garamba National Park, one of the continent’s oldest parks, protects habitat for elephants, hippos and giraffes."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Garamba_National_Park"
+          }
+        },
+        {
+          "id": "fact.CD.Q457304",
+          "text": {
+            "de": "Kongo-Kinshasa – das Okapi-Wildtierreservat im Ituri-Regenwald schützt einen großen Bestand der bedrohten Okapis.",
+            "en": "DR Congo – the Okapi Wildlife Reserve in the Ituri Forest shelters a large population of endangered okapis."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Okapi_Wildlife_Reserve"
+          }
+        },
         {
           "id": "fact.CD.area-vs-germany",
           "text": {
@@ -3164,6 +3538,28 @@
       "flagKey": "6c84eaf332",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.CG.Q2580451",
+          "text": {
+            "de": "Kongo-Brazzaville – im Nationalpark Nouabalé-Ndoki, Teil des Welterbes Sangha Trinational, leben Waldelefanten, Gorillas und Schimpansen.",
+            "en": "Congo – Nouabalé-Ndoki National Park, part of the World Heritage Sangha Trinational, shelters forest elephants, gorillas and chimpanzees."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Sangha_Trinational"
+          }
+        },
+        {
+          "id": "fact.CG.Q263883",
+          "text": {
+            "de": "Kongo-Brazzaville – der Odzala-Kokoua-Nationalpark zählt zu den ältesten des Kontinents; dort leben Waldelefanten und viele Primatenarten.",
+            "en": "Congo – Odzala-Kokoua, one of the continent's oldest national parks, shelters forest elephants and many species of primates."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Odzala-Kokoua-Nationalpark"
+          }
+        },
         {
           "id": "fact.CG.currency-shared",
           "text": {
@@ -3433,6 +3829,39 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.CI.Q328577",
+          "text": {
+            "de": "Côte d’Ivoire – im Nationalpark Taï, dem letzten großen Regenwald im Westen des Kontinents, findet das seltene Zwergflusspferd Zuflucht.",
+            "en": "Ivory Coast – Taï National Park, the last large rainforest in the west of the continent, is a refuge for the rare pygmy hippopotamus."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Nationalpark_Taï"
+          }
+        },
+        {
+          "id": "fact.CI.Q501344",
+          "text": {
+            "de": "Côte d’Ivoire – der Nationalpark Comoé trägt den Namen des Flusses, der ihn durchquert, und ist der größte im Westen des Kontinents.",
+            "en": "Ivory Coast – Comoé National Park takes its name from the river running through it and is the largest in the west of the continent."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Nationalpark_Comoé"
+          }
+        },
+        {
+          "id": "fact.CI.Q924276",
+          "text": {
+            "de": "Côte d’Ivoire – im Naturreservat am Mont Nimba leben Arten, die es nur dort gibt, etwa lebendgebärende Kröten und die Nimba-Otterspitzmaus.",
+            "en": "Ivory Coast – the Mount Nimba reserve holds species found nowhere else, such as live-bearing toads and the Nimba otter shrew."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Mount_Nimba_Strict_Nature_Reserve"
+          }
+        },
+        {
           "id": "fact.CI.currency-shared",
           "text": {
             "de": "Côte d’Ivoire – Währung: wird auch in 7 weiteren Ländern verwendet.",
@@ -3529,6 +3958,17 @@
       "flagKey": "4444e5acae",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.CL.Q948975",
+          "text": {
+            "de": "Chile – das Inka-Straßennetz Qhapaq Ñan, Quechua für „königliche Straße“, beförderte Güter und Nachrichten ganz ohne Rad.",
+            "en": "Chile – the Inca road network, Qhapaq Ñan or 'royal road' in Quechua, carried goods and news across the empire without wheels."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Inca_road_system"
+          }
+        },
         {
           "id": "fact.CL.area-vs-germany",
           "text": {
@@ -3631,6 +4071,28 @@
       "flagKey": "9d5cf6d0dc",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.CM.Q2580451",
+          "text": {
+            "de": "Kamerun – im grenzüberschreitenden Regenwald-Schutzgebiet Sangha Trinational leben Waldelefanten, Gorillas und Schimpansen.",
+            "en": "Cameroon – forest elephants, gorillas and chimpanzees thrive in Sangha Trinational, a rainforest reserve crossing national borders."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Sangha_Trinational"
+          }
+        },
+        {
+          "id": "fact.CM.Q5285004",
+          "text": {
+            "de": "Kamerun – der Name der Fundstätten Diy-Gid-Biy in den Mandara-Bergen stammt aus dem Mafa: „Ort der Häuptlingsresidenz“.",
+            "en": "Cameroon – the Diy-Gid-Biy archaeological sites in the Mandara Mountains are named in Mafa: 'place of chiefly residence'."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Diy-Gid-Biy"
+          }
+        },
         {
           "id": "fact.CM.currency-shared",
           "text": {
@@ -3853,6 +4315,39 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.CO.P610",
+          "text": {
+            "de": "Kolumbien – Pico Cristóbal Colón und Pico Simón Bolívar teilen sich den Rang des höchsten Gipfels: beide 5775 Meter.",
+            "en": "Colombia – Pico Cristóbal Colón and Pico Simón Bolívar share the title of highest peak, both at 5,775 metres."
+          },
+          "source": {
+            "name": "Wikidata",
+            "url": "https://www.wikidata.org/wiki/Q739#P610"
+          }
+        },
+        {
+          "id": "fact.CO.Q740288",
+          "text": {
+            "de": "Kolumbien – Mompox am Unterlauf des Río Magdalena ist für seine Goldschmiedekunst bekannt.",
+            "en": "Colombia – Mompox, on the lower reaches of the Magdalena River, is known for its goldsmithing."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Mompós"
+          }
+        },
+        {
+          "id": "fact.CO.Q948975",
+          "text": {
+            "de": "Kolumbien – Teile des Inka-Straßennetzes Qhapaq Ñan liegen im Land; es hält den Vergleich mit dem Straßennetz Roms aus.",
+            "en": "Colombia – part of the Inca road network, Qhapaq Ñan, lies here; it bears comparison with the roads of the Roman Empire."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Inca_road_system"
+          }
+        },
+        {
           "id": "fact.CO.area-vs-germany",
           "text": {
             "de": "Kolumbien – Fläche: etwa 3,2-mal so groß wie Deutschland.",
@@ -3931,6 +4426,28 @@
       "flagKey": "c83647edeb",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.CR.Q282275",
+          "text": {
+            "de": "Costa Rica – die präkolumbischen Steinkugeln des Diquís-Deltas, vor Ort „bolas de piedra“ genannt, sind ein Nationalsymbol.",
+            "en": "Costa Rica – the pre-Columbian stone spheres of the Diquís Delta, locally called bolas de piedra, are a national symbol."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Stone_spheres_of_Costa_Rica"
+          }
+        },
+        {
+          "id": "fact.CR.Q775154",
+          "text": {
+            "de": "Costa Rica – das Schutzgebiet Guanacaste bewahrt einen zusammenhängenden tropischen Trockenwald, Heimat des Mittelamerikanischen Tapirs.",
+            "en": "Costa Rica – the Guanacaste Conservation Area keeps an unbroken tract of tropical dry forest, home to the Central American tapir."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Area_de_Conservación_Guanacaste_World_Heritage_Site"
+          }
+        },
         {
           "id": "fact.CR.area-vs-germany",
           "text": {
@@ -4023,6 +4540,39 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.CU.Q48108",
+          "text": {
+            "de": "Kuba – das Viñales-Tal ist Welterbe, weil seine Bauern Tabak bis heute nach überlieferten Methoden anbauen.",
+            "en": "Cuba – the Viñales Valley earned World Heritage status for the age-old methods its farmers use to grow tobacco."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Viñales_Valley"
+          }
+        },
+        {
+          "id": "fact.CU.Q48153",
+          "text": {
+            "de": "Kuba – der Alexander-von-Humboldt-Nationalpark ehrt den deutschen Forscher, der die Insel bereiste; die meisten Arten dort sind endemisch.",
+            "en": "Cuba – Alexander von Humboldt National Park honours the German explorer who toured the island; most of its species are endemic."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Alexander-von-Humboldt-Nationalpark"
+          }
+        },
+        {
+          "id": "fact.CU.Q909755",
+          "text": {
+            "de": "Kuba – der Nationalpark Desembarco del Granma ist berühmt für Karstlandschaften, gehobene Meeresterrassen und unberührte Steilküsten.",
+            "en": "Cuba – Desembarco del Granma National Park is known for karst scenery, raised marine terraces and untouched sea cliffs."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Desembarco_del_Granma_National_Park"
+          }
+        },
+        {
           "id": "fact.CU.area-vs-germany",
           "text": {
             "de": "Kuba – Fläche: Deutschland ist etwa 3,2-mal so groß.",
@@ -4111,6 +4661,17 @@
       "flagKey": "8e743d1f41",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.CV.Q464913",
+          "text": {
+            "de": "Cabo Verde – Cidade Velha, die „alte Stadt“, gilt als erste Siedlung, die Europäer in den Tropen gründeten.",
+            "en": "Cape Verde – Cidade Velha, the 'old city', was the first colonial settlement Europeans founded in the tropics."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Cidade_Velha"
+          }
+        },
         {
           "id": "fact.CV.area-vs-germany",
           "text": {
@@ -4357,6 +4918,39 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.CZ.P1589",
+          "text": {
+            "de": "Tschechien – der tiefste Punkt des Landes liegt an der Elbe.",
+            "en": "Czechia – the country's lowest point lies on the Elbe."
+          },
+          "source": {
+            "name": "Wikidata",
+            "url": "https://www.wikidata.org/wiki/Q213#P1589"
+          }
+        },
+        {
+          "id": "fact.CZ.Q156011",
+          "text": {
+            "de": "Tschechien – einige seiner Buchenwälder zählen zu einem länderübergreifenden Welterbe, das teils seit der Eiszeit ungestört wächst.",
+            "en": "Czechia – some of its beech forests belong to a cross-border World Heritage Site, parts of which have been untouched since the ice age."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Ancient_and_Primeval_Beech_Forests_of_the_Carpathians_and_Other_Regions_of_Europe"
+          }
+        },
+        {
+          "id": "fact.CZ.Q457453",
+          "text": {
+            "de": "Tschechien – die Villa Tugendhat in Brünn, entworfen von Ludwig Mies van der Rohe, gilt als Ikone der modernen Architektur.",
+            "en": "Czechia – Villa Tugendhat in Brno, designed by Ludwig Mies van der Rohe, is hailed as an icon of modern architecture."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Villa_Tugendhat"
+          }
+        },
+        {
           "id": "fact.CZ.highest-point",
           "text": {
             "de": "Tschechien – höchster Punkt: Schneekoppe, 1.603 m.",
@@ -4460,6 +5054,39 @@
       "flagKey": "b7720d2173",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.DE.Q4176",
+          "text": {
+            "de": "Deutschland – keine Kirche der Welt hat eine größere Fassade als der Kölner Dom mit seinen mächtigen Doppeltürmen.",
+            "en": "Germany – no church in the world has a bigger façade than Cologne Cathedral with its towering twin spires."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Cologne_Cathedral"
+          }
+        },
+        {
+          "id": "fact.DE.Q487070",
+          "text": {
+            "de": "Deutschland – Dessau beherbergt das Bauhaus und das Dessau-Wörlitzer Gartenreich, beide Teil des UNESCO-Welterbes.",
+            "en": "Germany – Dessau is home to the Bauhaus and the Dessau-Wörlitz Garden Realm, both on the UNESCO World Heritage list."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Dessau"
+          }
+        },
+        {
+          "id": "fact.DE.Q5908",
+          "text": {
+            "de": "Deutschland – im Aachener Dom liegt Karl der Große begraben; über Jahrhunderte wurden hier deutsche Könige gekrönt.",
+            "en": "Germany – Charlemagne lies buried in Aachen Cathedral, where kings were crowned for centuries."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Aachen_Cathedral"
+          }
+        },
         {
           "id": "fact.DE.currency-shared",
           "text": {
@@ -4646,6 +5273,28 @@
       "flagKey": "2b0f2d6b31",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.DK.Q189358",
+          "text": {
+            "de": "Dänemark – Shakespeare ließ „Hamlet“ auf Schloss Kronborg in Helsingør spielen, daher heißt es auch Hamletschloss.",
+            "en": "Denmark – Shakespeare set Hamlet at Kronborg Castle in Helsingør, which is why it is also called Hamlet's Castle."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Schloss_Kronborg"
+          }
+        },
+        {
+          "id": "fact.DK.Q209705",
+          "text": {
+            "de": "Dänemark – der Dom zu Roskilde zählt zu Skandinaviens frühesten gotischen Backsteinkirchen und half, die Backsteingotik zu verbreiten.",
+            "en": "Denmark – Roskilde Cathedral is among Scandinavia's earliest brick Gothic cathedrals and helped Brick Gothic spread across the north."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Roskilde_Cathedral"
+          }
+        },
         {
           "id": "fact.DK.highest-point",
           "text": {
@@ -4935,6 +5584,39 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.DZ.Q190048",
+          "text": {
+            "de": "Das Tassili n'Ajjer, ein Gebirge in der Sahara und UNESCO-Welterbe, birgt einige der weltweit bedeutendsten prähistorischen Felsbilder.",
+            "en": "Tassili n'Ajjer, a Saharan mountain range and World Heritage Site, holds some of the world's most important prehistoric rock art."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Tassili_n'Ajjer"
+          }
+        },
+        {
+          "id": "fact.DZ.Q457362",
+          "text": {
+            "de": "Algerien – Djémila ist Welterbe, weil seine römischen Ruinen zeigen, wie Roms Baumeister eine Stadt ins Gebirge einpassten.",
+            "en": "Algeria – Djémila is a World Heritage Site because its ruins show how Roman builders fitted a town into mountain terrain."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Djémila"
+          }
+        },
+        {
+          "id": "fact.DZ.Q459629",
+          "text": {
+            "de": "Algerien – die römischen Ruinen von Timgad zeigen bis heute besonders gut den schachbrettartigen Grundriss einer Römerstadt.",
+            "en": "Algeria – Timgad's Roman ruins are among the best surviving examples of the grid plan the Romans used to lay out their towns."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Timgad"
+          }
+        },
+        {
           "id": "fact.DZ.area-vs-germany",
           "text": {
             "de": "Algerien – Fläche: etwa 6,7-mal so groß wie Deutschland.",
@@ -5019,6 +5701,39 @@
       "flagKey": "45eaadb895",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.EC.Q2900",
+          "text": {
+            "de": "Ecuador – seine Hauptstadt zählte gemeinsam mit Krakau zu den allerersten Weltkulturerbestätten der UNESCO.",
+            "en": "Ecuador – its capital and Kraków were among the very first places UNESCO named World Cultural Heritage Sites."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Quito"
+          }
+        },
+        {
+          "id": "fact.EC.Q38095",
+          "text": {
+            "de": "Ecuador – auf den Galapagosinseln studierte Charles Darwin die vielen endemischen Arten, die ihn zur Evolutionstheorie anregten.",
+            "en": "Ecuador – the Galápagos Islands' many endemic species, studied by Charles Darwin, helped inspire his theory of evolution."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Galápagos_Islands"
+          }
+        },
+        {
+          "id": "fact.EC.Q948975",
+          "text": {
+            "de": "Ecuador – auf dem Inka-Straßensystem brachten Meldeläufer Nachrichten und Lamas Waren ans Ziel, ganz ohne das Rad.",
+            "en": "Ecuador – the Inca road network moved messages by relay runners and goods by llama, all without wheels."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Inca_road_system"
+          }
+        },
         {
           "id": "fact.EC.currency-shared",
           "text": {
@@ -5246,6 +5961,39 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.EG.P610",
+          "text": {
+            "de": "Ägyptens höchster Berg ist der Dschabal Katrin.",
+            "en": "Egypt's highest peak is Mount Catherine."
+          },
+          "source": {
+            "name": "Wikidata",
+            "url": "https://www.wikidata.org/wiki/Q79#P610"
+          }
+        },
+        {
+          "id": "fact.EG.Q501833",
+          "text": {
+            "de": "Das Wadi al-Hitan heißt „Tal der Wale“: In dem Trockental liegen zahlreiche Fossilien früher, längst ausgestorbener Urwale.",
+            "en": "Wadi Al-Hitan, the \"Valley of the Whales\", is a dry valley holding many fossils of an extinct early group of whales."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Wadi_al-Hitan"
+          }
+        },
+        {
+          "id": "fact.EG.Q9278",
+          "text": {
+            "de": "Ägypten – in der spätantiken Stadt Abu Mena ließ Grundwasser, gestiegen durch Landwirtschaft ringsum, mehrere Bauten einstürzen.",
+            "en": "Egypt – in the late-antique town of Abu Mena, groundwater raised by nearby farming has made several buildings collapse."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Abu_Mena"
+          }
+        },
+        {
           "id": "fact.EG.area-vs-germany",
           "text": {
             "de": "Ägypten – Fläche: etwa 2,8-mal so groß wie Deutschland.",
@@ -5335,6 +6083,28 @@
       "flagKey": "b95d85e968",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.ER.P610",
+          "text": {
+            "de": "Eritrea – der höchste Berg des Landes ist der Soira mit 3018 Metern.",
+            "en": "Eritrea – the country's highest peak is Emba Soira, which rises to 3018 metres."
+          },
+          "source": {
+            "name": "Wikidata",
+            "url": "https://www.wikidata.org/wiki/Q986#P610"
+          }
+        },
+        {
+          "id": "fact.ER.Q124393371",
+          "text": {
+            "de": "Eritrea – seine Hauptstadt steht als modernistische afrikanische Stadt auf der Liste des UNESCO-Welterbes.",
+            "en": "Eritrea – its capital is a UNESCO World Heritage Site, honoured as a modernist African city."
+          },
+          "source": {
+            "name": "Wikidata",
+            "url": "https://www.wikidata.org/wiki/Q124393371"
+          }
+        },
         {
           "id": "fact.ER.area-vs-germany",
           "text": {
@@ -5475,6 +6245,39 @@
       "flagKey": "cd188a6f0f",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.ES.Q133575",
+          "text": {
+            "de": "Spanien – wegen ihrer Steinzeitmalereien nennt man die Höhle von Altamira auch „Sixtinische Kapelle der Altsteinzeit“.",
+            "en": "Spain – thanks to its Stone Age paintings, the Cave of Altamira is nicknamed the “Sistine Chapel of the Paleolithic”."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Höhle_von_Altamira"
+          }
+        },
+        {
+          "id": "fact.ES.Q48435",
+          "text": {
+            "de": "Spanien – Antoni Gaudís Sagrada Família ist die höchste Kirche der Welt; ihr Baumeister liegt in ihrer Krypta begraben.",
+            "en": "Spain – Antoni Gaudí's Sagrada Família is the tallest church on Earth, and its architect lies buried in its crypt."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Sagrada_Família"
+          }
+        },
+        {
+          "id": "fact.ES.Q54898",
+          "text": {
+            "de": "Spanien – San Cristóbal de La Laguna auf Teneriffa war einst Hauptstadt der Kanaren und gilt heute als ihr kulturelles Zentrum.",
+            "en": "Spain – San Cristóbal de La Laguna on Tenerife once served as capital of the Canary Islands and is now their cultural heart."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/San_Cristóbal_de_La_Laguna"
+          }
+        },
         {
           "id": "fact.ES.currency-shared",
           "text": {
@@ -5687,6 +6490,39 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.FI.Q1292442",
+          "text": {
+            "de": "Die Seefestung Suomenlinna erstreckt sich über mehrere verbundene Inseln und wird auch „Gibraltar des Nordens“ genannt.",
+            "en": "Suomenlinna, a UNESCO-listed sea fortress built across several connected islands, is also called the \"Gibraltar of the North\"."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Suomenlinna"
+          }
+        },
+        {
+          "id": "fact.FI.Q192243",
+          "text": {
+            "de": "Der Struve-Bogen, eine Kette von Vermessungspunkten und heute Welterbe, half zu bestätigen, dass die Erde an den Polen abgeplattet ist.",
+            "en": "The Struve Geodetic Arc, a chain of survey points now on the World Heritage list, helped confirm that the Earth is flattened at the poles."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Struve-Bogen"
+          }
+        },
+        {
+          "id": "fact.FI.Q435829",
+          "text": {
+            "de": "Die Alte Kirche von Petäjävesi ist ganz aus Holz und als Welterbe ein Zeugnis nordischer Holzkirchen-Baukunst.",
+            "en": "Petäjävesi Old Church is a wooden church on the World Heritage list as a showcase of Nordic timber church architecture."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Petäjävesi_Old_Church"
+          }
+        },
+        {
           "id": "fact.FI.currency-shared",
           "text": {
             "de": "Finnland – Währung: wird auch in 26 weiteren Ländern verwendet.",
@@ -5897,6 +6733,17 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.FM.Q846967",
+          "text": {
+            "de": "Mikronesien – die Ruinenstadt Nan Madol liegt auf künstlichen Inseln in einer Lagune und wird „Venedig des Pazifiks“ genannt.",
+            "en": "Micronesia – Nan Madol, a ruined city on artificial islets laced with canals, is nicknamed the “Venice of the Pacific”."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Nan_Madol"
+          }
+        },
+        {
           "id": "fact.FM.area-vs-germany",
           "text": {
             "de": "Mikronesien – Fläche: Deutschland ist etwa 510-mal so groß.",
@@ -6083,6 +6930,28 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.GA.Q14223008",
+          "text": {
+            "de": "Gabun – das Schutzgebiet Lopé-Okanda ist Welterbe, weil es für Natur und Kultur gleichermaßen bedeutsam ist.",
+            "en": "Gabon – Lopé-Okanda is a World Heritage Site, prized both for its ecosystem and for its cultural landscape."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Lopé-Okanda"
+          }
+        },
+        {
+          "id": "fact.GA.Q9055979",
+          "text": {
+            "de": "Gabun – im Ivindo-Nationalpark liegen die Kongou- und Mingouli-Wasserfälle, bekannt als die „Wunder des Ivindo“.",
+            "en": "Gabon – Ivindo National Park is famed for the Kongou and Mingouli falls, nicknamed the “wonders of Ivindo”."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Ivindo_National_Park"
+          }
+        },
+        {
           "id": "fact.GA.currency-shared",
           "text": {
             "de": "Gabun – Währung: wird auch in 5 weiteren Ländern verwendet.",
@@ -6187,6 +7056,39 @@
       "flagKey": "33ee37a7cb",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.GB.P1589",
+          "text": {
+            "de": "Vereinigtes Königreich – der tiefste Punkt des Landes liegt in den Fens, einem einst sumpfigen Tiefland im Osten Englands.",
+            "en": "United Kingdom – the country's lowest point lies in the Fens, a once-marshy lowland in eastern England."
+          },
+          "source": {
+            "name": "Wikidata",
+            "url": "https://www.wikidata.org/wiki/Q145#P1589"
+          }
+        },
+        {
+          "id": "fact.GB.Q22889",
+          "text": {
+            "de": "Vereinigtes Königreich – in Bath sprudeln die einzigen heißen Quellen Englands; schon die Römer bauten dort Bäder.",
+            "en": "United Kingdom – Bath sits on England's only hot springs, which the Romans already tapped for their baths."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Bath"
+          }
+        },
+        {
+          "id": "fact.GB.Q39671",
+          "text": {
+            "de": "Vereinigtes Königreich – Stonehenge ist nach dem Sonnenaufgang zur Sommer- und dem Sonnenuntergang zur Wintersonnenwende ausgerichtet.",
+            "en": "United Kingdom – Stonehenge lines up with the sunrise at midsummer and the sunset at midwinter."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Stonehenge"
+          }
+        },
         {
           "id": "fact.GB.driving-side",
           "text": {
@@ -6341,6 +7243,39 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.GE.Q107694185",
+          "text": {
+            "de": "Die Kolchischen Regenwälder und Feuchtgebiete an der Schwarzmeerküste sind Georgiens erstes Welterbe, das wegen seiner Natur gelistet ist.",
+            "en": "The Colchic Rainforests and Wetlands on the Black Sea coast became Georgia's first World Heritage Site listed for its nature."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Colchic_Rainforests_and_Wetlands"
+          }
+        },
+        {
+          "id": "fact.GE.Q16946829",
+          "text": {
+            "de": "Mzcheta zählt zu den ältesten ununterbrochen bewohnten Städten der Welt; seine historischen Bauwerke sind UNESCO-Welterbe.",
+            "en": "Mtskheta ranks among the world's oldest continuously inhabited cities, and its historic monuments are a World Heritage Site."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Mtskheta"
+          }
+        },
+        {
+          "id": "fact.GE.Q679979",
+          "text": {
+            "de": "Das Kloster Gelati war im Mittelalter ein Zentrum von Kultur, Bildung und Wissenschaft und ist heute UNESCO-Welterbe.",
+            "en": "Gelati Monastery, now a World Heritage Site, served as a hub of culture, learning and science in medieval times."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Gelati_Monastery"
+          }
+        },
+        {
           "id": "fact.GE.area-vs-germany",
           "text": {
             "de": "Georgien – Fläche: Deutschland ist etwa 5,1-mal so groß.",
@@ -6430,7 +7365,30 @@
       "blockedBorders": [],
       "flagKey": "f307b0243b",
       "lookalikes": [],
-      "facts": [],
+      "facts": [
+        {
+          "id": "fact.GH.Q1141003",
+          "text": {
+            "de": "Ghana – die Traditionellen Bauten der Aschanti bei Kumasi sind aus Erde, Holz und Stroh errichtet und UNESCO-Welterbe.",
+            "en": "Ghana – the Asante Traditional Buildings near Kumasi, a World Heritage Site, are made of earth, wood and straw."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Traditionelle_Bauten_der_Aschanti"
+          }
+        },
+        {
+          "id": "fact.GH.Q778743",
+          "text": {
+            "de": "Ghana – an der Küste reihen sich europäische Festungen und Schlösser, als UNESCO-Welterbe Zeugen der Kolonialzeit.",
+            "en": "Ghana – a chain of European forts and castles lines the coast, a World Heritage Site that recalls the colonial era."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Festungen_und_Schlösser_in_der_Volta,_Greater_Accra,_Zentral-_und_Westregion"
+          }
+        }
+      ],
       "phraseSets": []
     },
     {
@@ -6472,6 +7430,28 @@
       "flagKey": "63a53471af",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.GM.Q4387456",
+          "text": {
+            "de": "Kunta Kinteh Island hieß früher James Island; die Gezeiten haben Teile der dortigen Festung Fort James weggespült.",
+            "en": "Kunta Kinteh Island, once called James Island, holds the ruins of Fort James, parts of which the tides have washed away."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Kunta_Kinteh_Island_und_zugehörige_Stätten"
+          }
+        },
+        {
+          "id": "fact.GM.Q98769058",
+          "text": {
+            "de": "Die Steinkreise von Senegambia bilden ein UNESCO-Welterbe, das über Landesgrenzen hinweg reicht.",
+            "en": "The Stone Circles of Senegambia form a UNESCO World Heritage Site that stretches across national borders."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Steinkreise_von_Senegambia"
+          }
+        },
         {
           "id": "fact.GM.area-vs-germany",
           "text": {
@@ -6528,6 +7508,17 @@
       "flagKey": "1c7d6e24f9",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.GN.Q924276",
+          "text": {
+            "de": "Im Naturschutzgebiet der Nimbaberge leben Arten, die es nirgends sonst gibt – etwa die Nimba-Otterspitzmaus und lebendgebärende Kröten.",
+            "en": "Mount Nimba Strict Nature Reserve is home to species found nowhere else, such as the Nimba otter shrew and live-bearing toads."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Mount_Nimba_Strict_Nature_Reserve"
+          }
+        },
         {
           "id": "fact.GN.highest-point",
           "text": {
@@ -6890,6 +7881,39 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.GT.Q1509537",
+          "text": {
+            "de": "Der Name der Ruinenstätte Takalik Abaj lässt sich etwa mit „Stehende Steine“ übersetzen.",
+            "en": "The name of the ancient ruins of Takalik Abaj roughly translates as \"standing stones\"."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Takalik_Abaj"
+          }
+        },
+        {
+          "id": "fact.GT.Q318422",
+          "text": {
+            "de": "In der Maya-Stätte Quiriguá steht die höchste Stele, die in der gesamten Maya-Welt je aufgerichtet wurde.",
+            "en": "The Maya site of Quiriguá boasts the tallest stela ever raised anywhere in the Maya world."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Quiriguá"
+          }
+        },
+        {
+          "id": "fact.GT.Q6063031",
+          "text": {
+            "de": "Die Maya-Ruinenstadt Tikal im Regenwald trug in der Antike vermutlich den Namen Yax Mutal.",
+            "en": "Tikal, a ruined Maya city deep in the rainforest, was probably once known as Yax Mutal."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Tikal"
+          }
+        },
+        {
           "id": "fact.GT.area-vs-germany",
           "text": {
             "de": "Guatemala – Fläche: Deutschland ist etwa 3,3-mal so groß.",
@@ -7122,6 +8146,28 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.HN.Q214827",
+          "text": {
+            "de": "Der Río Copán trug einen erheblichen Teil der Ostseite der Maya-Akropolis von Copán ab – heute ist er umgeleitet, um sie zu schützen.",
+            "en": "The Copán River eroded a significant part of the east side of Copán's Maya acropolis; it has since been rerouted to protect the site."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Copán"
+          }
+        },
+        {
+          "id": "fact.HN.Q752181",
+          "text": {
+            "de": "Das Biosphärenreservat Río Plátano schützt einen der letzten tropischen Regenwälder Zentralamerikas und ist UNESCO-Welterbe.",
+            "en": "The Río Plátano Biosphere Reserve, a World Heritage Site, protects one of Central America's last remaining tropical rainforests."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Biosphärenreservat_Río_Plátano"
+          }
+        },
+        {
           "id": "fact.HN.area-vs-germany",
           "text": {
             "de": "Honduras – Fläche: Deutschland ist etwa 3,2-mal so groß.",
@@ -7304,6 +8350,28 @@
       "flagKey": "5aceb27893",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.HT.Q206194",
+          "text": {
+            "de": "Ehemalige Sklaven erbauten die Zitadelle Laferrière, um das junge Land vor einem Angriff Frankreichs zu schützen, der nie kam.",
+            "en": "Former slaves built the Citadelle Laferrière so the newly independent nation could fend off an attack from France that never came."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Citadelle_Laferrière"
+          }
+        },
+        {
+          "id": "fact.HT.Q930795",
+          "text": {
+            "de": "Haitis Palastruine Sans-Souci ist nach verbreiteter Ansicht in Name und Bauweise dem Potsdamer Schloss Sanssouci nachempfunden.",
+            "en": "Haiti's ruined Sans-Souci Palace is widely thought to borrow its name and style from Sanssouci Palace in Potsdam."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Sans_Souci"
+          }
+        },
         {
           "id": "fact.HT.area-vs-germany",
           "text": {
@@ -7988,6 +9056,39 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.IQ.Q170047",
+          "text": {
+            "de": "Samarra wurde als Verwaltungshauptstadt der Abbasiden gegründet; seine Ruinen bewahren viel vom ursprünglichen Stadtplan.",
+            "en": "Samarra was founded as an Abbasid administrative capital, and its ruins still preserve much of the original city plan."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Samarra"
+          }
+        },
+        {
+          "id": "fact.IQ.Q200200",
+          "text": {
+            "de": "Die uralte Stadt Aššur am Tigris gab der Kultur der Assyrer ihren Namen.",
+            "en": "The ancient city of Assur on the Tigris gave the Assyrian civilisation its name."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Aššur_(Stadt)"
+          }
+        },
+        {
+          "id": "fact.IQ.Q466614",
+          "text": {
+            "de": "Die befestigte Karawanenstadt Hatra lag zwischen Römern und Parthern und gilt als reichster Fundort der Partherzeit.",
+            "en": "Hatra, a fortified caravan city between the Roman and Parthian empires, counts as the richest known site of the Parthian era."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Hatra"
+          }
+        },
+        {
           "id": "fact.IQ.highest-point",
           "text": {
             "de": "Irak – höchster Punkt: Cheekha Dar, 3.611 m.",
@@ -8121,6 +9222,39 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.IR.Q129072",
+          "text": {
+            "de": "Dreisprachige Königsinschriften in den Ruinen von Persepolis halfen Forschern, die Keilschrift erstmals zu entziffern.",
+            "en": "Trilingual royal inscriptions in the ruins of Persepolis helped scholars crack cuneiform writing for the first time."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Persepolis"
+          }
+        },
+        {
+          "id": "fact.IR.Q180773",
+          "text": {
+            "de": "In Susa stießen Archäologen auf den Codex Hammurapi – er war schon im Altertum als Kriegsbeute dorthin gelangt.",
+            "en": "Archaeologists found the Code of Hammurabi at Susa, where it had been carried off as war booty in antiquity."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Susa_(Persien)"
+          }
+        },
+        {
+          "id": "fact.IR.Q4519",
+          "text": {
+            "de": "Der Name des Naqsch-e-Dschahan-Platzes bedeutet „Abbild der Welt“; darauf spielt das Sprichwort „Isfahan ist die Hälfte der Welt“ an.",
+            "en": "The name of Naqsh-e Jahan Square means \"Image of the World\"; the saying \"Isfahan is half the world\" puns on it."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Naqsch-e_Dschahan"
+          }
+        },
+        {
           "id": "fact.IR.area-vs-germany",
           "text": {
             "de": "Iran – Fläche: etwa 4,6-mal so groß wie Deutschland.",
@@ -8212,6 +9346,39 @@
       "flagKey": "73e5671d4e",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.IS.Q107370",
+          "text": {
+            "de": "Im Nationalpark Þingvellir treffen die Eurasische und die Nordamerikanische Platte aufeinander – hier tagte einst Islands Parlament.",
+            "en": "Thingvellir National Park lies where the Eurasian and North American plates meet; Iceland's parliament, the Althing, once gathered here."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Þingvellir"
+          }
+        },
+        {
+          "id": "fact.IS.Q1353292",
+          "text": {
+            "de": "Islands größter Nationalpark, der Vatnajökull-Nationalpark, schließt den ganzen Vatnajökull-Gletscher samt Umland ein.",
+            "en": "Iceland's largest national park, Vatnajökull, takes in the whole Vatnajökull glacier and the land around it."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Vatnajökull_National_Park"
+          }
+        },
+        {
+          "id": "fact.IS.Q178124",
+          "text": {
+            "de": "Surtsey, die „Insel des Surt“, entstand bei einem Ausbruch unter Wasser und darf nur zu Forschungszwecken betreten werden.",
+            "en": "Surtsey, \"Surtr's island\", rose from an undersea eruption and may be entered only for scientific research."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Surtsey"
+          }
+        },
         {
           "id": "fact.IS.area-vs-germany",
           "text": {
@@ -8319,6 +9486,39 @@
       "flagKey": "b92086d16b",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.IT.Q179883",
+          "text": {
+            "de": "Zwei Ausbruchsarten tragen Namen der Liparischen Inseln: vulkanianisch nach Vulcano, strombolianisch nach Stromboli.",
+            "en": "Two eruption types are named after the Aeolian Islands: Vulcanian after Vulcano and Strombolian after Stromboli."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Liparische_Inseln"
+          }
+        },
+        {
+          "id": "fact.IT.Q188315",
+          "text": {
+            "de": "Porto Venere bildet zusammen mit den Cinque Terre und den Inseln Palmaria, Tino und Tinetto eine Welterbestätte.",
+            "en": "Porto Venere shares its World Heritage listing with the Cinque Terre and the islands of Palmaria, Tino and Tinetto."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Porto_Venere"
+          }
+        },
+        {
+          "id": "fact.IT.Q2028",
+          "text": {
+            "de": "Der berühmte Balkon der Casa di Giulietta in Verona kam erst hinzu, als das mittelalterliche Haus zum Museum wurde.",
+            "en": "The famous balcony of Juliet's House in Verona was only added when the medieval building became a museum."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Verona"
+          }
+        },
         {
           "id": "fact.IT.currency-shared",
           "text": {
@@ -8606,6 +9806,39 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.JP.Q120730",
+          "text": {
+            "de": "Kyōto ist neben Osaka die einzige Präfektur, die die Bezeichnung „fu“ statt des üblichen „ken“ trägt.",
+            "en": "Kyoto and Osaka are the only prefectures in Japan called \"fu\" rather than the usual \"ken\"."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Kyoto_Prefecture"
+          }
+        },
+        {
+          "id": "fact.JP.Q188754",
+          "text": {
+            "de": "Die Burg Himeji trägt wegen ihrer strahlend weißen Mauern und Dächer den Beinamen „Weißer-Reiher-Burg“.",
+            "en": "Himeji Castle is nicknamed the \"White Heron Castle\" for its brilliant white walls and roofs."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Burg_Himeji"
+          }
+        },
+        {
+          "id": "fact.JP.Q231140",
+          "text": {
+            "de": "Die Atombombenkuppel in Hiroshima wird bewusst als Ruine erhalten und mahnt an die Zerstörungskraft von Atomwaffen.",
+            "en": "Hiroshima's Atomic Bomb Dome is deliberately kept as a ruin to show how destructive nuclear weapons are."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Hiroshima_Peace_Memorial"
+          }
+        },
+        {
           "id": "fact.JP.driving-side",
           "text": {
             "de": "Japan – Straßenverkehr: Hier fährt man links.",
@@ -8704,6 +9937,28 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.KE.Q1647948",
+          "text": {
+            "de": "In den Nationalparks am Turkana-See brüten Nilkrokodile, und die Ufer bergen weltweit einzigartige Fossilien.",
+            "en": "Nile crocodiles breed in the Lake Turkana National Parks, whose deposits hold fossils unique in the world."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Lake_Turkana_National_Parks"
+          }
+        },
+        {
+          "id": "fact.KE.Q379080",
+          "text": {
+            "de": "Von oben betrachtet hat die Festung Fort Jesus in Mombasa den Grundriss einer menschlichen Gestalt.",
+            "en": "Seen from above, Fort Jesus in Mombasa is laid out in the shape of a human figure."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Fort_Jesus"
+          }
+        },
+        {
           "id": "fact.KE.driving-side",
           "text": {
             "de": "Kenia – Straßenverkehr: Hier fährt man links.",
@@ -8798,6 +10053,28 @@
       "flagKey": "dbd77c24df",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.KG.Q750190",
+          "text": {
+            "de": "Bronzezeitliche Felsritzungen am Suleiman-Too in Osch zeigen sogar Drachen, dazu Sonne, Mond, Menschen und Tiere.",
+            "en": "Bronze Age rock carvings on Sulaiman-Too in Osh depict dragons as well as the sun, moon, people and animals."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Suleiman-Too"
+          }
+        },
+        {
+          "id": "fact.KG.Q852032",
+          "text": {
+            "de": "Ein Erdbeben riss dem Burana-Turm die obere Hälfte ab – das Minarett zählt zu den ältesten Bauten der Region.",
+            "en": "An earthquake knocked off the top half of the Burana Tower, a minaret among the region’s oldest buildings."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Burana_Tower"
+          }
+        },
         {
           "id": "fact.KG.highest-point",
           "text": {
@@ -8934,6 +10211,39 @@
       "flagKey": "4154c9ae1b",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.KH.Q1778458",
+          "text": {
+            "de": "Koh Ker im Dschungel war kurzzeitig Hauptstadt des gesamten Angkor-Reiches; Inschriften nennen die Stadt Lingapura.",
+            "en": "Koh Ker, a remote jungle site, was briefly capital of the whole Angkorian Empire; inscriptions call the town Lingapura."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Koh_Ker"
+          }
+        },
+        {
+          "id": "fact.KH.Q1818746",
+          "text": {
+            "de": "Sambor Prei Kuk birgt die Ruinen von Isanapura, einst Hauptstadt des Reiches Chenla, dessen Baukunst Angkor den Weg ebnete.",
+            "en": "Sambor Prei Kuk holds the ruins of Isanapura, once capital of the Chenla kingdom, whose architecture paved the way for Angkor."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Sambor_Prei_Kuk"
+          }
+        },
+        {
+          "id": "fact.KH.Q45949",
+          "text": {
+            "de": "Anders als die meisten Tempel der Angkor-Zeit blickt Preah Vihear nicht nach Osten, sondern ist entlang einer Nord-Süd-Achse gebaut.",
+            "en": "Unlike most temples of the Angkor era, which face east, Preah Vihear is laid out along a north–south axis."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Prasat_Preah_Vihear"
+          }
+        },
         {
           "id": "fact.KH.highest-point",
           "text": {
@@ -9089,6 +10399,17 @@
       "flagKey": "8ce7441046",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.KM.Q65724639",
+          "text": {
+            "de": "Die Medinas der historischen Sultanate der Komoren zählen zum UNESCO-Welterbe.",
+            "en": "The medinas of the historic sultanates of the Comoros are a UNESCO World Heritage Site."
+          },
+          "source": {
+            "name": "Wikidata",
+            "url": "https://www.wikidata.org/wiki/Q65724639"
+          }
+        },
         {
           "id": "fact.KM.area-vs-germany",
           "text": {
@@ -9316,6 +10637,39 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.KP.Q15726137",
+          "text": {
+            "de": "Zu den Welterbe-Denkmälern von Kaesŏng gehört eine alte Sternwarte, in der man auch das Wetter beobachtete.",
+            "en": "Kaesong's World Heritage monuments include an old observatory used to watch both the stars and the weather."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Historic_Monuments_and_Sites_in_Kaesong"
+          }
+        },
+        {
+          "id": "fact.KP.Q277525",
+          "text": {
+            "de": "Leuchtend bemalte Wandbilder in den Gräbern von Goguryeo zeigen Alltag und Mythen dieses alten Königreichs.",
+            "en": "Vividly coloured murals in the Goguryeo tombs show the everyday life and myths of this ancient kingdom."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Goguryeo_tombs"
+          }
+        },
+        {
+          "id": "fact.KP.Q495501",
+          "text": {
+            "de": "Der Name des Bergmassivs Kŭmgangsan an der Ostküste bedeutet übersetzt „Diamantenberg“.",
+            "en": "The name of the Mount Kumgang massif on the east coast literally means \"Diamond Mountain\"."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Mount_Kumgang"
+          }
+        },
+        {
           "id": "fact.KP.area-vs-germany",
           "text": {
             "de": "Nordkorea – Fläche: Deutschland ist etwa 3-mal so groß.",
@@ -9409,6 +10763,39 @@
       "flagKey": "940b54c4fc",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.KR.Q477157",
+          "text": {
+            "de": "Offizieller Hauptpalast war Gyeongbokgung – doch die meisten Joseon-Könige wohnten lieber im Changdeokgung.",
+            "en": "Although Gyeongbokgung was the official main palace, most Joseon kings chose to live in Changdeokgung instead."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Changdeokgung"
+          }
+        },
+        {
+          "id": "fact.KR.Q482423",
+          "text": {
+            "de": "König Jeongjo ließ die Festung Hwaseong rund um das Zentrum von Suwon bauen, um die Gebeine seines Vaters zu ehren.",
+            "en": "King Jeongjo built Hwaseong Fortress around central Suwon in honour of his father and as a home for his remains."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Hwaseong_Fortress"
+          }
+        },
+        {
+          "id": "fact.KR.Q490497",
+          "text": {
+            "de": "Lange trennte eine Straße den Jongmyo-Schrein von den Palästen im Norden – seit sie im Tunnel liegt, sind sie wieder vereint.",
+            "en": "A road long cut Jongmyo Shrine off from the palaces to its north, until it was moved into a tunnel to reunite them."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Jongmyo"
+          }
+        },
         {
           "id": "fact.KR.area-vs-germany",
           "text": {
@@ -9750,6 +11137,28 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.LA.Q190165",
+          "text": {
+            "de": "Luang Prabang war einst Hauptstadt des Königreichs Lan Xang und blieb bis zum Ende der Monarchie die Königsstadt.",
+            "en": "Luang Prabang, once capital of the Lan Xang kingdom, remained the royal city until the monarchy was abolished."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Luang_Prabang"
+          }
+        },
+        {
+          "id": "fact.LA.Q870258",
+          "text": {
+            "de": "Auf der Ebene der Steinkrüge stehen Tausende prähistorische Megalith-Krüge, die Forscher mit alten Bestattungsbräuchen verbinden.",
+            "en": "The Plain of Jars is dotted with thousands of megalithic stone jars, which researchers link to ancient burial customs."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Plain_of_Jars"
+          }
+        },
+        {
           "id": "fact.LA.landlocked",
           "text": {
             "de": "Laos – Binnenstaat: kein Zugang zum offenen Meer.",
@@ -9836,6 +11245,39 @@
       "flagKey": "af23f19074",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.LB.Q173532",
+          "text": {
+            "de": "Libanon – die Hafenstadt Byblos ist UNESCO-Welterbe und zählt zu den ältesten dauerhaft bewohnten Orten der Welt.",
+            "en": "Lebanon – the port of Byblos, a World Heritage Site, ranks among the oldest continuously inhabited places on Earth."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Byblos"
+          }
+        },
+        {
+          "id": "fact.LB.Q178835",
+          "text": {
+            "de": "Libanon – die Welterbestätte Baalbek hieß in römischer Zeit Heliopolis und ist für ihre riesigen Tempelruinen berühmt.",
+            "en": "Lebanon – the World Heritage town of Baalbek bore the name Heliopolis in Roman times and is known for its huge temple ruins."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Baalbek"
+          }
+        },
+        {
+          "id": "fact.LB.Q60977",
+          "text": {
+            "de": "Libanon – Anjar in der Bekaa-Ebene ist UNESCO-Welterbe: Dort liegen die Ruinen einer Siedlung aus der Zeit der Umayyaden.",
+            "en": "Lebanon – Anjar in the Bekaa Valley is a World Heritage Site for the remains of a town from the Umayyad era."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Anjar,_Lebanon"
+          }
+        },
         {
           "id": "fact.LB.area-vs-germany",
           "text": {
@@ -10779,6 +12221,39 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.LY.Q191504",
+          "text": {
+            "de": "Libyen – Sanddünen begruben einst die Welterbestadt Leptis Magna und bewahrten so ihre römischen Ruinen außergewöhnlich gut.",
+            "en": "Libya – sand dunes once buried the World Heritage city of Leptis Magna, keeping its Roman ruins exceptionally intact."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Leptis_Magna"
+          }
+        },
+        {
+          "id": "fact.LY.Q308807",
+          "text": {
+            "de": "Libyen – das Akakus-Gebirge in der Sahara ist UNESCO-Welterbe und bekannt für seine vielen prähistorischen Felsbilder.",
+            "en": "Libya – the Acacus Mountains in the Sahara are a World Heritage Site, prized for their wealth of prehistoric rock art."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Acacus_Mountains"
+          }
+        },
+        {
+          "id": "fact.LY.Q44112",
+          "text": {
+            "de": "Libyen – die antike Griechenstadt Kyrene, heute UNESCO-Welterbe, gab dem Osten des Landes den Namen Kyrenaika.",
+            "en": "Libya – the ancient Greek city of Cyrene, now a World Heritage Site, lent the country's east its name, Cyrenaica."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Kyrene"
+          }
+        },
+        {
           "id": "fact.LY.area-vs-germany",
           "text": {
             "de": "Libyen – Fläche: etwa 4,9-mal so groß wie Deutschland.",
@@ -10879,6 +12354,39 @@
       "flagKey": "84244c7433",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.MA.Q309436",
+          "text": {
+            "de": "Marokko – das befestigte Lehmdorf Aït-Ben-Haddou ist UNESCO-Welterbe und lag einst an der Karawanenroute von der Sahara nach Marrakesch.",
+            "en": "Morocco – Aït Benhaddou, a World Heritage fortified village built of earth, stood on an old caravan route from the Sahara to Marrakesh."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Aït_Benhaddou"
+          }
+        },
+        {
+          "id": "fact.MA.Q3551",
+          "text": {
+            "de": "Marokkos Hauptstadt zählt zu den Königsstädten des Landes, und ihre Medina ist UNESCO-Welterbe.",
+            "en": "Morocco's capital is one of the country's imperial cities, and its medina is a World Heritage Site."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Rabat"
+          }
+        },
+        {
+          "id": "fact.MA.Q391215",
+          "text": {
+            "de": "Marokko – die römische Welterbestadt Volubilis wurde durch Olivenanbau reich und leistete sich prächtige Häuser mit Mosaikböden.",
+            "en": "Morocco – the Roman World Heritage town of Volubilis grew rich on olives, which paid for grand houses with large mosaic floors."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Volubilis"
+          }
+        },
         {
           "id": "fact.MA.highest-point",
           "text": {
@@ -11400,6 +12908,39 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.MG.Q1405154",
+          "text": {
+            "de": "Das Naturreservat Tsingy de Bemaraha nahe der Westküste ist für seine einzigartige Landschaft, Mangroven und Lemuren Welterbe.",
+            "en": "Tsingy de Bemaraha, a reserve near the west coast, is a World Heritage Site for its unique landscape, mangroves and lemurs."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Tsingy_de_Bemaraha_Strict_Nature_Reserve"
+          }
+        },
+        {
+          "id": "fact.MG.Q458167",
+          "text": {
+            "de": "Der Königshügel Ambohimanga, übersetzt „Blauer Hügel“, war lange Sitz der Könige und diente als königliche Grabstätte.",
+            "en": "Ambohimanga, whose name means \"Blue Hill\", was long a seat of kings and served as a royal burial ground."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Ambohimanga"
+          }
+        },
+        {
+          "id": "fact.MG.Q564321",
+          "text": {
+            "de": "Die Regenwälder von Atsinanana im Osten der Insel sind Welterbe und bergen seltene Lemuren, die sich isoliert entwickelten.",
+            "en": "The Rainforests of the Atsinanana in the island's east are a World Heritage Site, home to rare lemurs that evolved in isolation."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Rainforests_of_the_Atsinanana"
+          }
+        },
+        {
           "id": "fact.MG.highest-point",
           "text": {
             "de": "Madagaskar – höchster Punkt: Maromokotro, 2.876 m.",
@@ -11846,6 +13387,28 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.MM.Q17277938",
+          "text": {
+            "de": "Die Ruinenstädte der Pyu sind Welterbe und zeugen von einer der frühesten Hochkulturen der Region.",
+            "en": "The ruined Pyu cities, a World Heritage Site, bear witness to one of the region’s earliest advanced civilisations."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Historische_Städte_der_Pyu"
+          }
+        },
+        {
+          "id": "fact.MM.Q29317",
+          "text": {
+            "de": "In der alten Königsstadt Bagan stehen Tausende Tempelbauten aus Ziegeln; sie zählt zu den größten Ausgrabungsstätten der Region.",
+            "en": "The old royal city of Bagan holds thousands of brick temples and is one of the region’s largest archaeological sites."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Bagan"
+          }
+        },
+        {
           "id": "fact.MM.highest-point",
           "text": {
             "de": "Myanmar – höchster Punkt: Hkakabo Razi, 5.881 m.",
@@ -11933,6 +13496,39 @@
       "flagKey": "84b1295a81",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.MN.Q1010335",
+          "text": {
+            "de": "Mongolei – nahe dem Welterbe-Berg Burchan Chaldun soll Dschingis Khan geboren sein; vielleicht liegt dort auch sein Grab.",
+            "en": "Mongolia – Genghis Khan is said to have been born near the World Heritage mountain Burkhan Khaldun, which may also hold his grave."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Burchan_Chaldun"
+          }
+        },
+        {
+          "id": "fact.MN.Q1453235",
+          "text": {
+            "de": "Mongolei – das Orchon-Tal am gleichnamigen Fluss ist UNESCO-Welterbe als Zeugnis einer langen Tradition nomadischer Viehhaltung.",
+            "en": "Mongolia – the Orkhon Valley along its namesake river is a World Heritage Site for its long tradition of nomadic herding."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Orkhon_Valley"
+          }
+        },
+        {
+          "id": "fact.MN.Q4361429",
+          "text": {
+            "de": "Mongolei – im Altai im Westen des Landes zählen vorgeschichtliche Felsbilder und Grabmonumente zum UNESCO-Welterbe.",
+            "en": "Mongolia – in the Altai Mountains of the far west, prehistoric rock carvings and burial monuments form a World Heritage Site."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Petroglyphen_des_mongolischen_Altai"
+          }
+        },
         {
           "id": "fact.MN.area-vs-germany",
           "text": {
@@ -12385,6 +13981,28 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.MV.P1589",
+          "text": {
+            "de": "Malediven – die Atollkette des Inselstaats spannt sich über den Äquator: Das Addu-Atoll ganz im Süden liegt auf der Südhalbkugel.",
+            "en": "Maldives – its atoll chain spans the equator, so Addu Atoll at its southern end lies in the southern hemisphere."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Maldives"
+          }
+        },
+        {
+          "id": "fact.MV.P610",
+          "text": {
+            "de": "Malediven – der höchste natürliche Punkt liegt nur 2,4 Meter über dem Meer; kein anderes Land hat einen niedrigeren höchsten Punkt.",
+            "en": "Maldives – its highest natural point rises just 2.4 metres above the sea, lower than the highest point of any other country."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Maldives"
+          }
+        },
+        {
           "id": "fact.MV.area-vs-germany",
           "text": {
             "de": "Malediven – Fläche: Deutschland ist etwa 1.200-mal so groß.",
@@ -12639,6 +14257,39 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.MY.Q1984562",
+          "text": {
+            "de": "Malaysia – die Niah-Höhlen in Sarawak sind Welterbe, archäologische Fundstätte und bekannt für die Nester von Salanganen.",
+            "en": "Malaysia – the Niah Caves in Sarawak, a World Heritage Site, are a key archaeological site and famous for their swiftlet nests."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Niah-Höhlen"
+          }
+        },
+        {
+          "id": "fact.MY.Q61535",
+          "text": {
+            "de": "Malaysia – der Nationalpark Gunung Mulu in Sarawak ist UNESCO-Welterbe: Höhlen und Karstfelsen inmitten von Bergregenwald.",
+            "en": "Malaysia – Gunung Mulu National Park in Sarawak is a World Heritage Site for its caves and karst amid mountain rainforest."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Gunung_Mulu_National_Park"
+          }
+        },
+        {
+          "id": "fact.MY.Q834893",
+          "text": {
+            "de": "Malaysia – der Kinabalu-Park umgibt den höchsten Berg Borneos und ist wegen seiner enormen Pflanzenvielfalt UNESCO-Welterbe.",
+            "en": "Malaysia – Kinabalu Park surrounds Borneo's highest mountain and is a World Heritage Site for its extraordinary plant diversity."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Kinabalu_Park"
+          }
+        },
+        {
           "id": "fact.MY.driving-side",
           "text": {
             "de": "Malaysia – Straßenverkehr: Hier fährt man links.",
@@ -12741,6 +14392,17 @@
       "flagKey": "24d09e420f",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.MZ.Q331099",
+          "text": {
+            "de": "Mosambik – das Land verdankt seinen Namen der Ilha de Moçambique, einer Welterbe-Insel vor der Nordküste.",
+            "en": "Mozambique – the country takes its name from the Island of Mozambique, a World Heritage Site off its northern coast."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Island_of_Mozambique"
+          }
+        },
         {
           "id": "fact.MZ.area-vs-germany",
           "text": {
@@ -12997,6 +14659,28 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.NG.Q1123956",
+          "text": {
+            "de": "Nigeria – Sukur in den Mandara-Bergen war die erste Kulturlandschaft des Kontinents, die UNESCO-Welterbe wurde.",
+            "en": "Nigeria – Sukur in the Mandara Mountains was the continent’s first cultural landscape to be named a World Heritage Site."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Sukur"
+          }
+        },
+        {
+          "id": "fact.NG.Q621498",
+          "text": {
+            "de": "Nigeria – im Welterbe-Hain Osun-Osogbo am Fluss Osun schufen die Österreicherin Susanne Wenger und ihre Gruppe monumentale Skulpturen.",
+            "en": "Nigeria – in the World Heritage grove of Osun-Osogbo, Austrian artist Susanne Wenger and her group created monumental sculptures."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Heiliger_Hain_der_Göttin_Oshun"
+          }
+        },
+        {
           "id": "fact.NG.area-vs-germany",
           "text": {
             "de": "Nigeria – Fläche: etwa 2,6-mal so groß wie Deutschland.",
@@ -13055,6 +14739,17 @@
         "SV"
       ],
       "facts": [
+        {
+          "id": "fact.NI.Q1422898",
+          "text": {
+            "de": "León Viejo wurde nach schweren Erdbeben aufgegeben und verschwand nach und nach unter der Asche des Vulkans Momotombo.",
+            "en": "León Viejo was abandoned after strong earthquakes and slowly vanished beneath ash from the nearby Momotombo volcano."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/León_Viejo"
+          }
+        },
         {
           "id": "fact.NI.area-vs-germany",
           "text": {
@@ -13237,6 +14932,39 @@
       "flagKey": "e11df79fc4",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.NO.Q153430",
+          "text": {
+            "de": "Das Hafenviertel Bryggen in Bergen, auch „Deutsche Brücke“ genannt, war einst Sitz der Handelskontore der Hanse.",
+            "en": "Bergen's Bryggen quarter, also called the \"German Wharf\", once housed the trading offices of the Hanseatic League."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Bryggen"
+          }
+        },
+        {
+          "id": "fact.NO.Q192243",
+          "text": {
+            "de": "Der nördlichste Punkt des Struve-Bogens, einer Messkette zur Bestimmung von Größe und Form der Erde, liegt bei Hammerfest.",
+            "en": "The Struve Geodetic Arc, a survey chain built to measure the Earth's size and shape, has its northernmost point near Hammerfest."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Struve_Geodetic_Arc"
+          }
+        },
+        {
+          "id": "fact.NO.Q210678",
+          "text": {
+            "de": "Nach den Schnitzereien der Stabkirche Urnes ist ein ganzer Kunststil des nordischen Frühmittelalters benannt: der Urnes-Stil.",
+            "en": "The carvings of Urnes Stave Church gave their name to a whole early medieval Nordic art style: the Urnes style."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Stabkirche_Urnes"
+          }
+        },
         {
           "id": "fact.NO.highest-point",
           "text": {
@@ -13574,6 +15302,39 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.NZ.Q202845",
+          "text": {
+            "de": "Neuseeland – der Tongariro-Nationalpark ist der älteste des Landes; in seiner Mitte erheben sich aktive Vulkane.",
+            "en": "New Zealand – Tongariro on the North Island is the country's oldest national park, with active volcanoes rising at its heart."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Tongariro_National_Park"
+          }
+        },
+        {
+          "id": "fact.NZ.Q46275",
+          "text": {
+            "de": "Neuseeland – die subantarktischen Inseln des Landes sind Welterbe und liegen am Rand von Zealandia, einem großteils versunkenen Kontinent.",
+            "en": "New Zealand – its subantarctic islands, a World Heritage Site, lie near the edge of Zealandia, a continent mostly under the sea."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/New_Zealand_Subantarctic_Islands"
+          }
+        },
+        {
+          "id": "fact.NZ.Q575398",
+          "text": {
+            "de": "Neuseeland – Te Wāhipounamu bedeutet „Ort des Grünsteins“; das Welterbe bewahrt Tiere und Pflanzen aus Gondwana.",
+            "en": "New Zealand – Te Wāhipounamu means 'place of greenstone'; this World Heritage area's wildlife recalls ancient Gondwana."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Te_Wahipounamu"
+          }
+        },
+        {
           "id": "fact.NZ.driving-side",
           "text": {
             "de": "Neuseeland – Straßenverkehr: Hier fährt man links.",
@@ -13665,6 +15426,39 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.OM.Q118468",
+          "text": {
+            "de": "Das Weihrauchland in Dhofar vereint alte Häfen, eine Oase und wild wachsende Weihrauchbäume – Zeugen des Weihrauchhandels.",
+            "en": "The Land of Frankincense in Dhofar unites old ports, an oasis and wild frankincense trees, all tied to the ancient incense trade."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Land_of_Frankincense"
+          }
+        },
+        {
+          "id": "fact.OM.Q1408909",
+          "text": {
+            "de": "Oman – die Lehmfestung von Bahla und die ummauerte Oasenstadt um sie herum waren das erste Welterbe des Landes.",
+            "en": "Oman – Bahla's mud fort and the walled oasis town around it became the country's first World Heritage Site."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Festung_von_Bahla"
+          }
+        },
+        {
+          "id": "fact.OM.Q25495",
+          "text": {
+            "de": "„Faladsch“ bedeutet „in Teile geteilt“: Die alten Kanäle verteilen Wasser allein durch Gefälle an Häuser und Felder.",
+            "en": "\"Falaj\" means \"split into parts\": these ancient channels share out water to homes and fields by gravity alone."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Aflaj_Irrigation_Systems_of_Oman"
+          }
+        },
+        {
           "id": "fact.OM.highest-point",
           "text": {
             "de": "Oman – höchster Punkt: Dschabal Schams, 3.018 m.",
@@ -13749,6 +15543,39 @@
       "flagKey": "f01128263a",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.PA.Q3320082",
+          "text": {
+            "de": "Panama – mit den Festungen von Portobelo und San Lorenzo an der Karibikküste schützte Spanien seine Silber- und Goldtransporte.",
+            "en": "Panama – Spain built the Caribbean forts of Portobelo and San Lorenzo to guard its shipments of silver and gold."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Festungen_auf_der_karibischen_Seite_von_Panama:_Portobelo–San_Lorenzo"
+          }
+        },
+        {
+          "id": "fact.PA.Q48608",
+          "text": {
+            "de": "Panama – der Nationalpark Darién ist der größte Mittelamerikas und schützt einen der artenreichsten Regenwälder der Erde.",
+            "en": "Panama – Darién, Central America's largest national park, protects one of the most species-rich rainforests on Earth."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Nationalpark_Darién"
+          }
+        },
+        {
+          "id": "fact.PA.Q741636",
+          "text": {
+            "de": "Panama – der Nationalpark Coiba im Golf von Chiriquí zählt zu den größten Meeresnationalparks der Welt und ist UNESCO-Welterbe.",
+            "en": "Panama – Coiba National Park in the Gulf of Chiriquí is among the world's largest marine national parks and a World Heritage Site."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Nationalpark_Coiba"
+          }
+        },
         {
           "id": "fact.PA.area-vs-germany",
           "text": {
@@ -13846,6 +15673,39 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.PE.Q2620036",
+          "text": {
+            "de": "Peru – die Nazca-Linien sind riesige Scharrbilder in der Wüste, darunter Affen, Vögel und Wale; oft nur aus der Luft erkennbar.",
+            "en": "Peru – the Nazca Lines are giant figures scraped into the desert, among them monkeys, birds and whales, best seen from the air."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Nazca-Linien"
+          }
+        },
+        {
+          "id": "fact.PE.Q277540",
+          "text": {
+            "de": "Peru – Chan Chan an der Küste war die Hauptstadt des Chimú-Reiches, bis die Inka es eroberten; die Ruinen sind UNESCO-Welterbe.",
+            "en": "Peru – Chan Chan was the capital of the Chimor kingdom until the Inca took it over; its ruins are a World Heritage Site."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Chan_Chan"
+          }
+        },
+        {
+          "id": "fact.PE.Q5582862",
+          "text": {
+            "de": "Peru – Cusco im Andenhochland war einst Hauptstadt des Inkareiches und ist Ausgangspunkt für Ausflüge nach Machu Picchu.",
+            "en": "Peru – Cusco, high in the Andes, was once the capital of the Inca Empire and is the gateway to Machu Picchu."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Cusco"
+          }
+        },
+        {
           "id": "fact.PE.area-vs-germany",
           "text": {
             "de": "Peru – Fläche: etwa 3,6-mal so groß wie Deutschland.",
@@ -13937,6 +15797,17 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.PG.Q1165562",
+          "text": {
+            "de": "Papua-Neuguinea – im Kuk-Sumpf im Hochland erfanden Menschen den Ackerbau unabhängig vom Rest der Welt; heute UNESCO-Welterbe.",
+            "en": "Papua New Guinea – at Kuk Swamp in the highlands, people invented farming on their own; it is a World Heritage Site today."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Kuk_Swamp"
+          }
+        },
+        {
           "id": "fact.PG.driving-side",
           "text": {
             "de": "Papua-Neuguinea – Straßenverkehr: Hier fährt man links.",
@@ -14027,6 +15898,39 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.PH.Q235004",
+          "text": {
+            "de": "Philippinen – Vigan ist UNESCO-Welterbe: eine der wenigen Städte des Landes aus spanischer Kolonialzeit mit weitgehend erhaltenen Bauten.",
+            "en": "Philippines – Vigan, a World Heritage Site, is one of the country's few Spanish colonial towns whose old buildings largely survive."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Vigan"
+          }
+        },
+        {
+          "id": "fact.PH.Q824602",
+          "text": {
+            "de": "Philippinen – im Nationalpark Puerto Princesa auf Palawan fließt ein Fluss unterirdisch; der Park ist UNESCO-Welterbe.",
+            "en": "Philippines – Puerto Princesa park on Palawan, a World Heritage Site, is home to a river that flows underground."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Puerto_Princesa_Subterranean_River_National_Park"
+          }
+        },
+        {
+          "id": "fact.PH.Q927108",
+          "text": {
+            "de": "Philippinen – auf den unbewohnten Inseln des Tubbataha-Riffs in der Sulusee nisten Meeresschildkröten; das Riff ist UNESCO-Welterbe.",
+            "en": "Philippines – sea turtles nest on the uninhabited islets of Tubbataha Reef, a World Heritage Site in the Sulu Sea."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Tubbataha_Reef"
+          }
+        },
+        {
           "id": "fact.PH.highest-point",
           "text": {
             "de": "Philippinen – höchster Punkt: Mount Apo, 2.954 m.",
@@ -14113,6 +16017,39 @@
       "flagKey": "de249a66fb",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.PK.Q155188",
+          "text": {
+            "de": "Pakistan – in der Festung Rohtas lebt bis heute ein ganzes Dorf; die gut erhaltene Anlage ist UNESCO-Welterbe.",
+            "en": "Pakistan – a whole village still lives inside Rohtas Fort, a well-preserved World Heritage Site and a rare inhabited fort."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Rohtas_Fort"
+          }
+        },
+        {
+          "id": "fact.PK.Q156093",
+          "text": {
+            "de": "Pakistan – Taxila zählt zu den ältesten Städten seines Kontinents und war einst eine Hauptstadt Gandharas; heute UNESCO-Welterbe.",
+            "en": "Pakistan – Taxila, once a capital of Gandhara, ranks among its continent's oldest cities and is a World Heritage Site."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Taxila"
+          }
+        },
+        {
+          "id": "fact.PK.Q5725",
+          "text": {
+            "de": "Pakistan – Mohenjo-Daro am Indus gilt als größte noch erhaltene Stadt aus der Bronzezeit; der Name heißt „Hügel der Toten“.",
+            "en": "Pakistan – Mohenjo-daro on the Indus is seen as the largest surviving Bronze Age city; its name means 'Mound of the Dead'."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Mohenjo-Daro"
+          }
+        },
         {
           "id": "fact.PK.area-vs-germany",
           "text": {
@@ -14215,7 +16152,41 @@
       "blockedBorders": [],
       "flagKey": "7762d8267e",
       "lookalikes": [],
-      "facts": [],
+      "facts": [
+        {
+          "id": "fact.PL.P1589",
+          "text": {
+            "de": "Polen – der tiefste Punkt des Landes, Raczki Elbląskie, liegt unter dem Meeresspiegel.",
+            "en": "Poland – its lowest point, Raczki Elbląskie, lies below sea level."
+          },
+          "source": {
+            "name": "Wikidata",
+            "url": "https://www.wikidata.org/wiki/Q36#P1589"
+          }
+        },
+        {
+          "id": "fact.PL.Q192666",
+          "text": {
+            "de": "Polen – im Białowieża-Urwald leben Wisente, die schwersten Landtiere des Kontinents.",
+            "en": "Poland – Białowieża Forest, a remnant of ancient primeval woodland, is home to bison, the continent's heaviest land animals."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Białowieża_Forest"
+          }
+        },
+        {
+          "id": "fact.PL.Q71279",
+          "text": {
+            "de": "Polen – die Marienburg in Malbork ist, gemessen an der Fläche, die größte Burg der Welt.",
+            "en": "Poland – measured by land area, Malbork Castle is the largest castle on Earth."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Malbork_Castle"
+          }
+        }
+      ],
       "phraseSets": [
         {
           "id": "phrases.pl",
@@ -14288,6 +16259,17 @@
       "flagKey": "794b36031c",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.PS.Q194504",
+          "text": {
+            "de": "Palästina – die Geburtskirche in Bethlehem zählt zu den seltenen frühchristlichen Kirchenbauten, die vollständig erhalten sind.",
+            "en": "Palestine – Bethlehem's Church of the Nativity is one of the rare early Christian churches to survive fully intact."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Geburtskirche"
+          }
+        },
         {
           "id": "fact.PS.lowest-point",
           "text": {
@@ -14580,6 +16562,39 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.PY.P1589",
+          "text": {
+            "de": "Paraguay – der tiefste Punkt liegt am Río Paraguay, dem Fluss, der das Land durchquert und ihm seinen Namen gab.",
+            "en": "Paraguay – its lowest point lies on the Paraguay River, which crosses the country and gave it its name."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Paraguay"
+          }
+        },
+        {
+          "id": "fact.PY.Q15727363",
+          "text": {
+            "de": "Paraguay – die Jesuitenreduktionen Trinidad und Jesús im Departamento Itapúa sind bis heute erhalten und UNESCO-Welterbe.",
+            "en": "Paraguay – the Jesuit missions of Trinidad and Jesús in Itapúa department still stand today and are a World Heritage Site."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Jesuit_Missions_of_La_Santísima_Trinidad_de_Paraná_and_Jesús_de_Tavarangue"
+          }
+        },
+        {
+          "id": "fact.PY.Q157603",
+          "text": {
+            "de": "Paraguay – ein Teil des Pantanal liegt hier: das größte tropische Feuchtgebiet der Erde, in der Regenzeit großteils überflutet.",
+            "en": "Paraguay – part of the Pantanal lies here, the largest tropical wetland on Earth, mostly flooded in the rainy season."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Pantanal"
+          }
+        },
+        {
           "id": "fact.PY.highest-point",
           "text": {
             "de": "Paraguay – höchster Punkt: Cerro Tres Kandú, 842 m.",
@@ -14668,6 +16683,28 @@
       "flagKey": "66c5cac73c",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.QA.P1589",
+          "text": {
+            "de": "Katar – das ganze Land ist Wüste, ohne ganzjährige Flüsse oder Seen und fast ohne Pflanzenwuchs.",
+            "en": "Qatar – the whole country is desert, with no year-round rivers or lakes and almost no vegetation."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Katar"
+          }
+        },
+        {
+          "id": "fact.QA.Q2727469",
+          "text": {
+            "de": "Katar – Al Zubarah an der Nordküste war einst ein Hafen der Perlentaucher; die verlassene Ruinenstadt ist UNESCO-Welterbe.",
+            "en": "Qatar – the abandoned town of Al Zubarah on the north coast was once a port for pearl divers; it is a World Heritage Site."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Al_Zubarah"
+          }
+        },
         {
           "id": "fact.QA.area-vs-germany",
           "text": {
@@ -14767,7 +16804,30 @@
       "lookalikes": [
         "TD"
       ],
-      "facts": [],
+      "facts": [
+        {
+          "id": "fact.RO.Q184429",
+          "text": {
+            "de": "Rumänien – im Donaudelta wächst das größte zusammenhängende Schilfgebiet der Welt.",
+            "en": "Romania – the Danube Delta holds the world's largest continuous expanse of reed beds."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Donaudelta"
+          }
+        },
+        {
+          "id": "fact.RO.Q733069",
+          "text": {
+            "de": "Rumänien – das Kloster Horezu gilt als Meisterwerk des Brâncoveanu-Stils, bekannt für reiche Steinmetzarbeiten und Wandmalereien.",
+            "en": "Romania – Horezu Monastery is seen as a masterpiece of the Brâncovenesc style, admired for its rich carvings and painted decor."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Horezu_Monastery"
+          }
+        }
+      ],
       "phraseSets": [
         {
           "id": "phrases.ro",
@@ -14843,6 +16903,28 @@
       "flagKey": "367b0c6061",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.RS.Q143042",
+          "text": {
+            "de": "Serbien – im Kloster Studenica sind die Marienkirche und die Königskirche beide aus weißem Marmor gebaut.",
+            "en": "Serbia – at Studenica Monastery, the Virgin's Church and the King's Church are both made of white marble."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Studenica_Monastery"
+          }
+        },
+        {
+          "id": "fact.RS.Q904128",
+          "text": {
+            "de": "Serbien – bei Gamzigrad liegen die Reste von Felix Romuliana, einer römischen Palast- und Tempelanlage des Kaisers Galerius.",
+            "en": "Serbia – Gamzigrad holds the remains of Felix Romuliana, a Roman palace and temple complex built by Emperor Galerius."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Gamzigrad"
+          }
+        },
         {
           "id": "fact.RS.landlocked",
           "text": {
@@ -15252,6 +17334,39 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.SA.Q20643274",
+          "text": {
+            "de": "Saudi-Arabien – in Felsen der Wüste um Ha'il ritzten frühe Menschen Bilder und Inschriften; die Stätten sind UNESCO-Welterbe.",
+            "en": "Saudi Arabia – ancient people carved petroglyphs and inscriptions into desert rocks of the Ha'il Region, now a World Heritage Site."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Rock_Art_of_Hail_Province"
+          }
+        },
+        {
+          "id": "fact.SA.Q27356",
+          "text": {
+            "de": "Saudi-Arabien – Hegra wurde als erste Stätte des Landes UNESCO-Welterbe; berühmt sind die in Sandstein gehauenen Gräber der Nabatäer.",
+            "en": "Saudi Arabia – Hegra became the kingdom's first World Heritage Site, famed for the tombs the Nabataeans cut into sandstone."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Hegra"
+          }
+        },
+        {
+          "id": "fact.SA.Q311341",
+          "text": {
+            "de": "Saudi-Arabien – die Oase al-Ahsa, ein UNESCO-Welterbe, ist so groß, dass mehrere Städte und viele Dörfer in ihr liegen.",
+            "en": "Saudi Arabia – the Al-Ahsa Oasis, a World Heritage Site, is so large that several cities and many villages lie within it."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Al-Ahsa_Oasis"
+          }
+        },
+        {
           "id": "fact.SA.area-vs-germany",
           "text": {
             "de": "Saudi-Arabien – Fläche: etwa 6-mal so groß wie Deutschland.",
@@ -15615,6 +17730,28 @@
       "flagKey": "10a710762c",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.SE.Q208559",
+          "text": {
+            "de": "Schweden – das barocke Schloss Drottningholm ist UNESCO-Welterbe und trägt den Beinamen „schwedisches Versailles“.",
+            "en": "Sweden – Drottningholm Palace, a Baroque World Heritage Site, is nicknamed “Sweden’s Versailles”."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Schloss_Drottningholm"
+          }
+        },
+        {
+          "id": "fact.SE.Q213988",
+          "text": {
+            "de": "Schweden – der Waldfriedhof Skogskyrkogården ist Welterbe; seine Anlage zeigt den Weg vom nordischen Klassizismus zum Funktionalismus.",
+            "en": "Sweden – Skogskyrkogården, the Woodland Cemetery, is a World Heritage Site whose design traces Nordic Classicism's path to functionalism."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Skogskyrkogården"
+          }
+        },
         {
           "id": "fact.SE.highest-point",
           "text": {
@@ -16101,6 +18238,17 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.SL.Q1512159",
+          "text": {
+            "de": "Sierra Leone – der Gola-Nationalpark schützt das größte Stück Regenwald des Landes, Teil eines Biodiversitäts-Hotspots.",
+            "en": "Sierra Leone – Gola National Park protects the largest stretch of rainforest in the country, part of a biodiversity hotspot."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Gola_Rainforest_National_Park"
+          }
+        },
+        {
           "id": "fact.SL.area-vs-germany",
           "text": {
             "de": "Sierra Leone – Fläche: Deutschland ist etwa 5-mal so groß.",
@@ -16279,6 +18427,28 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.SN.Q244347",
+          "text": {
+            "de": "Senegal – die Insel Gorée mit ihrem Sklavenhaus ist heute ein Gedenkort für den Sklavenhandel über den Atlantik.",
+            "en": "Senegal – Gorée Island and its House of Slaves have become a place of remembrance for the Atlantic slave trade."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Gorée"
+          }
+        },
+        {
+          "id": "fact.SN.Q733676",
+          "text": {
+            "de": "Senegal – im Vogelschutzgebiet Djoudj, einem UNESCO-Welterbe, fallen unter den Zugvögeln vor allem Pelikane und Flamingos auf.",
+            "en": "Senegal – pelicans and flamingos are the most eye-catching birds in the Djoudj sanctuary, a World Heritage Site."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Djoudj_National_Bird_Sanctuary"
+          }
+        },
+        {
           "id": "fact.SN.currency-shared",
           "text": {
             "de": "Senegal – Währung: wird auch in 7 weiteren Ländern verwendet.",
@@ -16362,7 +18532,19 @@
       "blockedBorders": [],
       "flagKey": "d7105a7def",
       "lookalikes": [],
-      "facts": [],
+      "facts": [
+        {
+          "id": "fact.SO.P1589",
+          "text": {
+            "de": "Somalia – kein Festlandstaat seines Kontinents hat eine längere Küste; sie liegt am Golf von Aden und am Indischen Ozean.",
+            "en": "Somalia – it has the longest coastline of any country on its continent's mainland, along the Gulf of Aden and the Indian Ocean."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Somalia"
+          }
+        }
+      ],
       "phraseSets": [
         {
           "id": "phrases.ar",
@@ -16581,6 +18763,28 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.SS.P1589",
+          "text": {
+            "de": "Südsudan – der tiefste Punkt liegt am Weißen Nil; das Nilsystem durchquert das Land von Süden nach Norden durch den Sumpf Sudd.",
+            "en": "South Sudan – its lowest point lies on the White Nile; the Nile system crosses the country south to north through the vast Sudd swamp."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/South_Sudan"
+          }
+        },
+        {
+          "id": "fact.SS.Q60848196",
+          "text": {
+            "de": "Südsudan – in Boma-Badingilo ziehen riesige Antilopenherden auf der Suche nach Wasser: die größte Wanderung von Landsäugetieren.",
+            "en": "South Sudan – Boma-Badingilo hosts the world's largest land mammal migration, as huge antelope herds move in search of water."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Boma–Badingilo_Migratory_Landscape"
+          }
+        },
+        {
           "id": "fact.SS.highest-point",
           "text": {
             "de": "Südsudan – höchster Punkt: Kinyeti, 3.187 m.",
@@ -16636,6 +18840,17 @@
       "flagKey": "0e13cfbb52",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.ST.Q140698922",
+          "text": {
+            "de": "São Tomé und Príncipe – die Roças sind als Zeugnis eines kolonialen Agrarsystems und der Zwangsmigration UNESCO-Welterbe.",
+            "en": "São Tomé and Príncipe – the roças are a World Heritage Site as a record of a colonial farming system and forced migration."
+          },
+          "source": {
+            "name": "Wikidata",
+            "url": "https://www.wikidata.org/wiki/Q140698922"
+          }
+        },
         {
           "id": "fact.ST.area-vs-germany",
           "text": {
@@ -16718,6 +18933,28 @@
         "NI"
       ],
       "facts": [
+        {
+          "id": "fact.SV.P1589",
+          "text": {
+            "de": "El Salvador – das kleinste Land Zentralamerikas liegt am Pazifik, in einem Erdbebengebiet.",
+            "en": "El Salvador – Central America's smallest country lies on the Pacific, in an earthquake zone."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/El_Salvador"
+          }
+        },
+        {
+          "id": "fact.SV.Q27985",
+          "text": {
+            "de": "El Salvador – Joya de Cerén, ein unter Vulkanasche begrabenes Maya-Bauerndorf, wird oft mit Pompeji verglichen.",
+            "en": "El Salvador – Joya de Cerén, a Maya farming village buried under volcanic ash, is often compared to Pompeii."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Joya_de_Cerén"
+          }
+        },
         {
           "id": "fact.SV.area-vs-germany",
           "text": {
@@ -16813,6 +19050,39 @@
       "flagKey": "2d7972eb5f",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.SY.Q272680",
+          "text": {
+            "de": "Syrien – Bosra war einst nördliche Hauptstadt der Nabatäer und später Hauptort der römischen Provinz Arabia Petraea.",
+            "en": "Syria – Bosra was once the Nabataeans' northern capital and later the capital of Rome's Arabia Petraea province."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Bosra"
+          }
+        },
+        {
+          "id": "fact.SY.Q393841",
+          "text": {
+            "de": "Syrien – die „Toten Städte“ sind verlassene Dörfer der Spätantike im Kalksteinmassiv; Oliven, Wein und Getreide brachten ihnen Wohlstand.",
+            "en": "Syria – the Dead Cities are abandoned late-antique villages on a limestone massif that grew rich on olives, wine and grain."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Tote_Städte"
+          }
+        },
+        {
+          "id": "fact.SY.Q5747",
+          "text": {
+            "de": "Syrien – Karawanenhandel machte Palmyra reich und bezahlte Bauten wie den Bel-Tempel und die markanten Turmgräber.",
+            "en": "Syria – caravan trade made Palmyra wealthy and paid for monuments such as the Temple of Bel and its distinctive tower tombs."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Palmyra"
+          }
+        },
         {
           "id": "fact.SY.highest-point",
           "text": {
@@ -17243,6 +19513,39 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.TH.Q1025100",
+          "text": {
+            "de": "Thailand – Der Geschichtspark Ayutthaya ist UNESCO-Welterbe und bewahrt die Ruinen einer einstigen Königsstadt.",
+            "en": "Thailand – Ayutthaya Historical Park, a UNESCO World Heritage Site, preserves what is left of a former royal capital."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Ayutthaya_Historical_Park"
+          }
+        },
+        {
+          "id": "fact.TH.Q422995",
+          "text": {
+            "de": "Thailand – Thung Yai Naresuan heißt übersetzt „Große Ebene Naresuan“; das Wildschutzgebiet ist mit Huai Kha Khaeng Welterbe.",
+            "en": "Thailand – Thung Yai Naresuan means 'Great Plain Naresuan'; the wildlife sanctuary shares World Heritage status with Huai Kha Khaeng."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Wildschutzgebiet_Thung_Yai_Naresuan"
+          }
+        },
+        {
+          "id": "fact.TH.Q584125",
+          "text": {
+            "de": "Thailand – Die Ausgrabungsstätte Ban Chiang in Udon Thani ist UNESCO-Welterbe und berühmt für uralte rot bemalte Keramik.",
+            "en": "Thailand – Ban Chiang, a World Heritage dig site in Udon Thani province, became famous for its ancient red-painted pottery."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Ban_Chiang"
+          }
+        },
+        {
           "id": "fact.TH.driving-side",
           "text": {
             "de": "Thailand – Straßenverkehr: Hier fährt man links.",
@@ -17341,6 +19644,39 @@
       "flagKey": "0577191c2d",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.TJ.Q1138108",
+          "text": {
+            "de": "Tadschikistan – Im heutigen Welterbe Tigrowaja Balka fand der inzwischen ausgestorbene Kaspische Tiger eine seiner letzten Zufluchten.",
+            "en": "Tajikistan – Tigrovaya Balka Nature Reserve, now World Heritage, was among the last homes of the extinct Caspian tiger."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Tigrowaja-Balka-Naturreservat"
+          }
+        },
+        {
+          "id": "fact.TJ.Q3076575",
+          "text": {
+            "de": "Tadschikistan – Der Pamir-Nationalpark schützt Hochgebirge im Osten des Landes und ist Weltnaturerbe.",
+            "en": "Tajikistan – Pamir National Park protects high mountains in the east of the country and is a World Heritage Site."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Tadschikischer_Nationalpark"
+          }
+        },
+        {
+          "id": "fact.TJ.Q422929",
+          "text": {
+            "de": "Tadschikistan – Der Name Sarasm bedeutet „wo das Land beginnt“; die frühe Siedlung trieb Handel bis ins Indus-Tal.",
+            "en": "Tajikistan – Sarazm, whose name means 'where the land begins', was an early town that traded as far as the Indus Valley."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Sarasm"
+          }
+        },
         {
           "id": "fact.TJ.area-vs-germany",
           "text": {
@@ -17583,6 +19919,39 @@
       "flagKey": "56dd45b038",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.TM.Q193325",
+          "text": {
+            "de": "Turkmenistan – Merw gilt als älteste und am besten erhaltene Oasenstadt der Region an der historischen Seidenstraße.",
+            "en": "Turkmenistan – ancient Merv is the region's oldest and best-preserved oasis city on the Silk Road."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Merv"
+          }
+        },
+        {
+          "id": "fact.TM.Q48472",
+          "text": {
+            "de": "Turkmenistan – in Köneürgentsch liegen die Ruinen der einstigen Hauptstadt Choresmiens, seit dem Wegzug der Bewohner unberührt.",
+            "en": "Turkmenistan – Konye-Urgench holds the ruins of Khwarazm's old capital, untouched since its people left to settle elsewhere."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Konye-Urgench"
+          }
+        },
+        {
+          "id": "fact.TM.Q854672",
+          "text": {
+            "de": "Turkmenistan – Nisa war die erste Hauptstadt der Parther; ihr Beiname Mithridatkert bedeutet „Festung des Mithradates“.",
+            "en": "Turkmenistan – Nisa was the first capital of the Parthians; its other name, Mithridatkert, means 'fortress of Mithradates'."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Nisa_(Parther)"
+          }
+        },
         {
           "id": "fact.TM.landlocked",
           "text": {
@@ -17880,6 +20249,39 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.TR.Q192522",
+          "text": {
+            "de": "Türkei – Çatalhöyük nahe Konya gilt als erste Großsiedlung der Weltgeschichte; der Name bedeutet etwa „Gabelhügel“.",
+            "en": "Türkiye – Çatalhöyük near Konya is considered the first large town in human history; its name roughly means “fork mound”."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Çatalhöyük"
+          }
+        },
+        {
+          "id": "fact.TR.Q214944",
+          "text": {
+            "de": "Türkei – Die Steinpfeiler von Göbekli Tepe, dem „bauchigen Hügel“, zählen zu den ältesten bekannten Megalithen der Welt.",
+            "en": "Türkiye – Göbekli Tepe, or 'Potbelly Hill', holds huge carved stone pillars ranking among the oldest known megaliths on Earth."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Göbekli_Tepe"
+          }
+        },
+        {
+          "id": "fact.TR.Q22647",
+          "text": {
+            "de": "Türkei – Bei Çanakkale liegen die Ruinen von Troja, Schauplatz der Sage vom Trojanischen Krieg und heute UNESCO-Welterbe.",
+            "en": "Türkiye – The ruins of Troy, the legendary city of the Trojan War, lie at Hisarlık near Çanakkale and are a World Heritage Site."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Troy"
+          }
+        },
+        {
           "id": "fact.TR.area-vs-germany",
           "text": {
             "de": "Türkei – Fläche: etwa 2,2-mal so groß wie Deutschland.",
@@ -18133,6 +20535,17 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.TW.P1622",
+          "text": {
+            "de": "Taiwan – In Taiwan, dessen Hauptinsel früher Formosa hieß, herrscht Rechtsverkehr.",
+            "en": "Taiwan – Traffic keeps to the right in Taiwan, whose main island was once known as Formosa."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Taiwan"
+          }
+        },
+        {
           "id": "fact.TW.area-vs-germany",
           "text": {
             "de": "Taiwan – Fläche: Deutschland ist etwa 9,9-mal so groß.",
@@ -18351,6 +20764,39 @@
       "flagKey": "12d335d348",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.UA.Q184429",
+          "text": {
+            "de": "Ukraine – Ein kleiner Teil des Donaudeltas, des am besten erhaltenen Flussdeltas des Kontinents, liegt im Land.",
+            "en": "Ukraine – A small part of the Danube Delta, the continent’s best-preserved river delta, lies within the country."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Danube_Delta"
+          }
+        },
+        {
+          "id": "fact.UA.Q192243",
+          "text": {
+            "de": "Ukraine – der Struve-Bogen, eine Vermessungskette zur Bestimmung der Erdgestalt, endet im Süden nahe dem Schwarzen Meer.",
+            "en": "Ukraine – the Struve Geodetic Arc, a survey chain that measured the Earth's shape, ends in the south near the Black Sea."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Struve_Geodetic_Arc"
+          }
+        },
+        {
+          "id": "fact.UA.Q830054",
+          "text": {
+            "de": "Ukraine – die Sophienkathedrale zählt zu den ersten Welterbestätten des Landes und ist heute ein Museum.",
+            "en": "Ukraine – Saint Sophia Cathedral was among the country's first World Heritage Sites and today serves as a museum."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Saint_Sophia_Cathedral,_Kyiv"
+          }
+        },
         {
           "id": "fact.UA.highest-point",
           "text": {
@@ -18659,6 +21105,28 @@
       "flagKey": "a43139cc7f",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.UY.Q26721344",
+          "text": {
+            "de": "Uruguay – Die Kirche von Estación Atlántida entwarf Eladio Dieste aus bewehrtem Backstein, mit Wänden und Dach in Wellenform.",
+            "en": "Uruguay – Eladio Dieste designed the church in Estación Atlántida from reinforced brick, its walls and roof curving in waves."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Iglesia_de_Cristo_Obrero_y_Nuestra_Señora_de_Lourdes"
+          }
+        },
+        {
+          "id": "fact.UY.Q9643691",
+          "text": {
+            "de": "Uruguay – Colonia del Sacramento, deren Altstadt UNESCO-Welterbe ist, wurde von den Portugiesen gegründet.",
+            "en": "Uruguay – Colonia del Sacramento, whose historic quarter is a World Heritage Site, was founded by the Portuguese."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Uruguay"
+          }
+        },
         {
           "id": "fact.UY.highest-point",
           "text": {
@@ -19082,6 +21550,28 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.VE.Q1061531",
+          "text": {
+            "de": "Venezuela – Den Campus der Zentraluniversität in der Hauptstadt entwarf allein Carlos Raúl Villanueva; er ist UNESCO-Welterbe.",
+            "en": "Venezuela – Carlos Raúl Villanueva alone designed the Central University campus in the capital, now a World Heritage Site."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/University_City_of_Caracas"
+          }
+        },
+        {
+          "id": "fact.VE.Q1244337",
+          "text": {
+            "de": "Venezuela – Der Nationalpark Canaima umfasst große Teile der Gran Sabana im Südosten des Landes und ist UNESCO-Welterbe.",
+            "en": "Venezuela – Canaima National Park, a World Heritage Site, covers much of the Gran Sabana region in the country’s southeast."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Canaima_National_Park"
+          }
+        },
+        {
           "id": "fact.VE.area-vs-germany",
           "text": {
             "de": "Venezuela – Fläche: etwa 2,6-mal so groß wie Deutschland.",
@@ -19163,7 +21653,41 @@
       "blockedBorders": [],
       "flagKey": "8fbd8998c4",
       "lookalikes": [],
-      "facts": [],
+      "facts": [
+        {
+          "id": "fact.VN.P610",
+          "text": {
+            "de": "Vietnam – der Fansipan ist mit 3143 Metern der höchste Berg des Landes.",
+            "en": "Vietnam – Fansipan, the country's highest peak, rises to 3,143 metres."
+          },
+          "source": {
+            "name": "Wikidata",
+            "url": "https://www.wikidata.org/wiki/Q881#P610"
+          }
+        },
+        {
+          "id": "fact.VN.Q190128",
+          "text": {
+            "de": "Vietnam – Hạ Long heißt „herabsteigender Drache“; in der Bucht ragen Tausende Kalksteinfelsen aus dem Meer.",
+            "en": "Vietnam – Hạ Long means 'descending dragon', and the bay is studded with thousands of limestone islets and karst towers."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Hạ_Long_Bay"
+          }
+        },
+        {
+          "id": "fact.VN.Q23513",
+          "text": {
+            "de": "Vietnam – im Nationalpark Phong Nha-Kẻ Bàng liegt Sơn Đoòng, die wohl größte Höhle der Welt.",
+            "en": "Vietnam – Phong Nha–Kẻ Bàng National Park is home to Sơn Đoòng, regarded as the world's largest cave."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Phong_Nha–Kẻ_Bàng_National_Park"
+          }
+        }
+      ],
       "phraseSets": [
         {
           "id": "phrases.vi",
@@ -19232,6 +21756,17 @@
       "flagKey": "ee2d5e026e",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.VU.Q1072369",
+          "text": {
+            "de": "Vanuatu – Chief Roi Mata’s Domain und Kuk in Papua-Neuguinea waren die ersten Weltkulturerbestätten unabhängiger Pazifikstaaten.",
+            "en": "Vanuatu – Chief Roi Mata’s Domain and Papua New Guinea’s Kuk were the first cultural World Heritage Sites of independent Pacific nations."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Chief_Roi_Mata’s_Domain"
+          }
+        },
         {
           "id": "fact.VU.area-vs-germany",
           "text": {
@@ -19569,6 +22104,39 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.YE.Q138986",
+          "text": {
+            "de": "Jemen – Zabid in der westlichen Küstenebene zählt zu den ältesten Städten des Landes und war Hauptstadt mehrerer Dynastien.",
+            "en": "Yemen – Zabid, on the western coastal plain, is among the country's oldest towns and served as capital to several dynasties."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Zabid"
+          }
+        },
+        {
+          "id": "fact.YE.Q192518",
+          "text": {
+            "de": "Jemen – Schibam im Wadi Hadramaut trägt wegen seiner hohen Wohntürme aus Lehmziegeln den Beinamen „Manhattan der Wüste“.",
+            "en": "Yemen – Shibam's tall mudbrick tower houses have earned the town the nickname 'Manhattan of the Desert'."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Shibam"
+          }
+        },
+        {
+          "id": "fact.YE.Q2860218",
+          "text": {
+            "de": "Jemen – Der Sokotra-Archipel im Indischen Ozean liegt näher an Somalia als am jemenitischen Festland und ist UNESCO-Welterbe.",
+            "en": "Yemen – the Socotra Archipelago, a World Heritage Site in the Indian Ocean, lies closer to Somalia than to the Yemeni mainland."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Socotra_Governorate"
+          }
+        },
+        {
           "id": "fact.YE.highest-point",
           "text": {
             "de": "Jemen – höchster Punkt: Dschabal an-Nabi Schuʿaib, 3.666 m.",
@@ -19671,6 +22239,39 @@
       "flagKey": "c080d7bc55",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.ZA.Q1130112",
+          "text": {
+            "de": "Südafrika – Die Kalksteinhöhlen der Wiege der Menschheit in Gauteng bergen die größte bekannte Ansammlung von Fossilien unserer Vorfahren.",
+            "en": "South Africa – The limestone caves of the Cradle of Humankind in Gauteng hold more fossils of human ancestors than any other known site."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Cradle_of_Humankind"
+          }
+        },
+        {
+          "id": "fact.ZA.Q192493",
+          "text": {
+            "de": "Südafrika – Die Insel Robben Island in der Tafelbucht verdankt ihren Namen dem alten niederländischen Wort für Robben.",
+            "en": "South Africa – Robben Island in Table Bay is named after an old Dutch word for seals and is now a World Heritage Site."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Robben_Island"
+          }
+        },
+        {
+          "id": "fact.ZA.Q330095",
+          "text": {
+            "de": "Südafrika – Der Vredefort-Krater in der Provinz Freistaat gehört zu den größten und ältesten bekannten Einschlagstrukturen der Erde.",
+            "en": "South Africa – The Vredefort crater in Free State province is one of Earth's largest and oldest known impact structures."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Vredefort_impact_structure"
+          }
+        },
         {
           "id": "fact.ZA.area-vs-germany",
           "text": {

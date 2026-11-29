@@ -21,6 +21,21 @@
       "hash": "b8296fdbf1ec"
     },
     {
+      "id": "fact.AE.Q2538723",
+      "status": "accepted",
+      "hash": "58636aa1faa1"
+    },
+    {
+      "id": "fact.AE.Q3962347",
+      "status": "accepted",
+      "hash": "65f9e015e133"
+    },
+    {
+      "id": "fact.AE.Q6172505",
+      "status": "accepted",
+      "hash": "686d5c771362"
+    },
+    {
       "id": "fact.AE.area-vs-germany",
       "status": "accepted",
       "hash": "0f4a69d8f3ab"
@@ -30,6 +45,22 @@
       "status": "rejected",
       "hash": "a6caf3a75ff3",
       "reason": "Jebel Jais's summit lies in Oman; the UAE's point on its slope is given as 1,892 m by other references, so 1,911 m is unsettled."
+    },
+    {
+      "id": "fact.AF.P1589",
+      "status": "rejected",
+      "hash": "349e5dc21303",
+      "reason": "29 m is the Amu Darya's own elevation in Wikidata, not Afghanistan's lowest point, which Wikipedia gives as 258 m at Khamyab; the number cannot be edited."
+    },
+    {
+      "id": "fact.AF.Q50810144",
+      "status": "accepted",
+      "hash": "9360f6af2fc0"
+    },
+    {
+      "id": "fact.AF.Q65953897",
+      "status": "accepted",
+      "hash": "e86f56d4ba15"
     },
     {
       "id": "fact.AF.highest-point",
@@ -72,6 +103,36 @@
       "reason": "The Cabinet restored the name Boggy Peak in 2016; Mount Obama is outdated."
     },
     {
+      "id": "fact.AL.Q156011",
+      "status": "edited",
+      "hash": "7b000af3f81f",
+      "text": {
+        "de": "Albanien – Einige seiner alten Buchenwälder gehören zu einem UNESCO-Welterbe, das sich über viele Länder erstreckt.",
+        "en": "Albania – some of its ancient beech forests belong to a World Heritage Site that spans many countries."
+      },
+      "reason": "The German opening \"Auch hier\" has no antecedent, and naming the continent gives away a card answer; both texts now say the site spans many countries."
+    },
+    {
+      "id": "fact.AL.Q188694",
+      "status": "edited",
+      "hash": "20c6f59e9bf4",
+      "text": {
+        "de": "Albanien – Die Ruinenstadt Butrint kommt schon in Vergils Aeneis vor und ist heute UNESCO-Welterbe.",
+        "en": "Albania – the ruined city of Butrint appears in Virgil's Aeneid and is now a World Heritage Site."
+      },
+      "reason": "\"already features\" calques German \"schon\"; English now says \"appears in\"."
+    },
+    {
+      "id": "fact.AL.Q3664670",
+      "status": "edited",
+      "hash": "ae673d417507",
+      "text": {
+        "de": "Albanien – Gjirokastra, die „Stadt aus Stein“, liegt am steilen Hang des Drino-Tals und bildet mit Berat ein UNESCO-Welterbe.",
+        "en": "Albania – Gjirokastër, the 'city of stone', sits on a steep slope of the Drino valley and shares a World Heritage listing with Berat."
+      },
+      "reason": "\"ist mit Berat UNESCO-Welterbe\" and \"with Berat it is World Heritage\" are clumsy; rephrased as a shared listing."
+    },
+    {
       "id": "fact.AL.area-vs-germany",
       "status": "accepted",
       "hash": "48b9eec9cefc"
@@ -95,6 +156,16 @@
       "id": "fact.AM.landlocked",
       "status": "accepted",
       "hash": "e8815d7f4e63"
+    },
+    {
+      "id": "fact.AO.Q500189",
+      "status": "edited",
+      "hash": "561f19ae00e1",
+      "text": {
+        "de": "Angola – M’banza Kongo war Hauptstadt des Kongoreiches; ihr Name bedeutet etwa „Königshof Kongo“. Die Altstadt ist Welterbe.",
+        "en": "Angola – M'banza-Kongo ('royal court of Kongo') was capital of the Kingdom of Kongo; its old town is a World Heritage Site."
+      },
+      "reason": "The English \"It is World Heritage.\" is clumsy; it now glosses the name and calls the old town a World Heritage Site."
     },
     {
       "id": "fact.AO.area-vs-germany",
@@ -187,6 +258,21 @@
       "reason": "The Caspian Sea keeps falling and passed 29 m below sea level in July 2025 (en Wikipedia), so the source 28 m is outdated; the edit drops the fast-changing figure."
     },
     {
+      "id": "fact.BA.P1589",
+      "status": "accepted",
+      "hash": "04920e5ca215"
+    },
+    {
+      "id": "fact.BA.Q210055",
+      "status": "accepted",
+      "hash": "0dc00b0409d6"
+    },
+    {
+      "id": "fact.BA.Q2880621",
+      "status": "accepted",
+      "hash": "2d92158b8cbb"
+    },
+    {
       "id": "fact.BA.area-vs-germany",
       "status": "accepted",
       "hash": "112315c0eb22"
@@ -217,6 +303,21 @@
       "hash": "78b9c93d18b2"
     },
     {
+      "id": "fact.BD.Q305044",
+      "status": "accepted",
+      "hash": "4b592b14c6dc"
+    },
+    {
+      "id": "fact.BD.Q42725548",
+      "status": "accepted",
+      "hash": "59b48db29100"
+    },
+    {
+      "id": "fact.BD.Q799893",
+      "status": "accepted",
+      "hash": "468e4c9fb613"
+    },
+    {
       "id": "fact.BD.area-vs-germany",
       "status": "accepted",
       "hash": "969dd449722a"
@@ -231,6 +332,22 @@
       "status": "rejected",
       "hash": "67ba30348c50",
       "reason": "Bangladesh's highest point is unsettled: references name Saka Haphong at 1,063 m, others Mowdok Mual at 1,052 m or Keokradong."
+    },
+    {
+      "id": "fact.BE.P1589",
+      "status": "rejected",
+      "hash": "d1183f817b7e",
+      "reason": "Trivial: a place name without elevation or context teaches nothing memorable."
+    },
+    {
+      "id": "fact.BE.Q215429",
+      "status": "accepted",
+      "hash": "f80f506d90ea"
+    },
+    {
+      "id": "fact.BE.Q391229",
+      "status": "accepted",
+      "hash": "e23ef9e76ec9"
     },
     {
       "id": "fact.BE.currency-shared",
@@ -271,6 +388,31 @@
       "id": "fact.BG.highest-point",
       "status": "accepted",
       "hash": "ef4ecd9ed64a"
+    },
+    {
+      "id": "fact.BH.Q1889313",
+      "status": "edited",
+      "hash": "79c4c8b5164d",
+      "text": {
+        "de": "Bahrain – Das Welterbe der Perlenfischerei umfasst Häuser in Muharraq, Austernbänke vor der Küste und ein Fort, von dem Boote ablegten.",
+        "en": "Bahrain – its pearling World Heritage Site links houses in Muharraq, offshore oyster beds and the fort the pearling boats set out from."
+      },
+      "reason": "\"Pearling Trail\" is not the site's English name (Pearling Path / Pearling, Testimony of an Island Economy); the English text now describes it without a name."
+    },
+    {
+      "id": "fact.BH.Q5276996",
+      "status": "accepted",
+      "hash": "134dbf22954e"
+    },
+    {
+      "id": "fact.BH.Q740104",
+      "status": "edited",
+      "hash": "7b23ad3955c3",
+      "text": {
+        "de": "Bahrain – Qalʿat al-Bahrain war einst Hauptstadt der Dilmun-Kultur und gilt als älteste Befestigung am Persischen Golf.",
+        "en": "Bahrain – Qal'at al-Bahrain, once capital of the Dilmun civilisation, is considered the oldest fortification in the Gulf region."
+      },
+      "reason": "\"counts as\" is a Germanism in English; \"is considered\" is natural."
     },
     {
       "id": "fact.BH.area-vs-germany",
@@ -318,6 +460,16 @@
       "hash": "fbae54467c91"
     },
     {
+      "id": "fact.BN.P1589",
+      "status": "edited",
+      "hash": "991b51df1530",
+      "text": {
+        "de": "Brunei – der einzige souveräne Staat, der vollständig auf der Insel Borneo liegt.",
+        "en": "Brunei – the only sovereign state that lies entirely on the island of Borneo."
+      },
+      "reason": "\"Its lowest point is the sea\" holds for every coastal country and adds nothing; the Borneo fact stands alone."
+    },
+    {
       "id": "fact.BN.area-vs-germany",
       "status": "accepted",
       "hash": "bf6ee4719cd2"
@@ -347,6 +499,21 @@
       "id": "fact.BO.landlocked",
       "status": "accepted",
       "hash": "7e1a894881d8"
+    },
+    {
+      "id": "fact.BR.Q157603",
+      "status": "accepted",
+      "hash": "c2b175d7984c"
+    },
+    {
+      "id": "fact.BR.Q2844",
+      "status": "accepted",
+      "hash": "9f25df81d16a"
+    },
+    {
+      "id": "fact.BR.Q36947",
+      "status": "accepted",
+      "hash": "48c50aadffc2"
     },
     {
       "id": "fact.BR.area-rank",
@@ -405,6 +572,21 @@
       "hash": "892d962041e0"
     },
     {
+      "id": "fact.BW.P1589",
+      "status": "accepted",
+      "hash": "9948aed29e1e"
+    },
+    {
+      "id": "fact.BW.Q214007",
+      "status": "accepted",
+      "hash": "71a0bb6e526e"
+    },
+    {
+      "id": "fact.BW.Q650872",
+      "status": "accepted",
+      "hash": "d0380597991d"
+    },
+    {
       "id": "fact.BW.driving-side",
       "status": "accepted",
       "hash": "c159b7de8a46"
@@ -421,6 +603,31 @@
       "hash": "d1a7e97989f0"
     },
     {
+      "id": "fact.BY.Q192243",
+      "status": "edited",
+      "hash": "5c7492095a6a",
+      "text": {
+        "de": "Belarus – hier liegen Punkte des Struve-Bogens, einer Kette von Vermessungsdreiecken, mit der Größe und Form der Erde bestimmt wurden.",
+        "en": "Belarus – it holds points of the Struve Geodetic Arc, a survey chain once used to work out the size and shape of the Earth."
+      },
+      "reason": "\"Kette von Vermessungen\" is imprecise German; the arc is a chain of survey triangles."
+    },
+    {
+      "id": "fact.BY.Q192666",
+      "status": "edited",
+      "hash": "f09036b2aaab",
+      "text": {
+        "de": "Belarus – im Białowieża-Urwald lebt der Wisent, das schwerste Landtier des Kontinents.",
+        "en": "Belarus – the Białowieża primeval forest is home to the wisent, the continent’s heaviest land animal."
+      },
+      "reason": "Naming the continent gives away a card answer; both texts say \"the continent\" instead."
+    },
+    {
+      "id": "fact.BY.Q209643",
+      "status": "accepted",
+      "hash": "46219421abdf"
+    },
+    {
       "id": "fact.BY.highest-point",
       "status": "edited",
       "hash": "3ab1b177fa0d",
@@ -434,6 +641,11 @@
       "id": "fact.BY.landlocked",
       "status": "accepted",
       "hash": "236b635e3066"
+    },
+    {
+      "id": "fact.BZ.Q28361",
+      "status": "accepted",
+      "hash": "73ff7737dbc1"
     },
     {
       "id": "fact.BZ.area-vs-germany",
@@ -466,6 +678,31 @@
       "hash": "edc46ac0fab4"
     },
     {
+      "id": "fact.CD.Q223589",
+      "status": "edited",
+      "hash": "44c07b76ec45",
+      "text": {
+        "de": "Kongo-Kinshasa – im Nationalpark Virunga leben Berggorillas, und dort liegen die aktiven Vulkane Nyiragongo und Nyamuragira.",
+        "en": "DR Congo – Virunga National Park, home to mountain gorillas, contains the active volcanoes Nyiragongo and Nyamuragira."
+      },
+      "reason": "\"a home of mountain gorillas\" is unidiomatic English; \"home to\" is natural."
+    },
+    {
+      "id": "fact.CD.Q308893",
+      "status": "edited",
+      "hash": "351d173192ab",
+      "text": {
+        "de": "Kongo-Kinshasa – Garamba zählt zu den ältesten Nationalparks des Kontinents; dort leben Elefanten, Flusspferde und Giraffen.",
+        "en": "DR Congo – Garamba National Park, one of the continent’s oldest parks, protects habitat for elephants, hippos and giraffes."
+      },
+      "reason": "Naming the continent gives away a card answer; both texts say \"the continent\" instead."
+    },
+    {
+      "id": "fact.CD.Q457304",
+      "status": "accepted",
+      "hash": "8fbb9b13997a"
+    },
+    {
       "id": "fact.CD.area-vs-germany",
       "status": "accepted",
       "hash": "13efebe58f29"
@@ -489,6 +726,26 @@
       "id": "fact.CF.landlocked",
       "status": "accepted",
       "hash": "786c1fac331b"
+    },
+    {
+      "id": "fact.CG.Q2580451",
+      "status": "edited",
+      "hash": "5486b48acf28",
+      "text": {
+        "de": "Kongo-Brazzaville – im Nationalpark Nouabalé-Ndoki, Teil des Welterbes Sangha Trinational, leben Waldelefanten, Gorillas und Schimpansen.",
+        "en": "Congo – Nouabalé-Ndoki National Park, part of the World Heritage Sangha Trinational, shelters forest elephants, gorillas and chimpanzees."
+      },
+      "reason": "Naming which park is Congo's share teaches nothing; the lead's wildlife makes the same anchor memorable."
+    },
+    {
+      "id": "fact.CG.Q263883",
+      "status": "edited",
+      "hash": "3a0d84976efa",
+      "text": {
+        "de": "Kongo-Brazzaville – der Odzala-Kokoua-Nationalpark zählt zu den ältesten des Kontinents; dort leben Waldelefanten und viele Primatenarten.",
+        "en": "Congo – Odzala-Kokoua, one of the continent's oldest national parks, shelters forest elephants and many species of primates."
+      },
+      "reason": "The text names the continent (Afrikas/Africa's), which the card-value guard rejects; 'the continent's' keeps the claim."
     },
     {
       "id": "fact.CG.currency-shared",
@@ -521,6 +778,36 @@
       "hash": "0ed59055ffb5"
     },
     {
+      "id": "fact.CI.Q328577",
+      "status": "edited",
+      "hash": "b12dbdac47b7",
+      "text": {
+        "de": "Côte d’Ivoire – im Nationalpark Taï, dem letzten großen Regenwald im Westen des Kontinents, findet das seltene Zwergflusspferd Zuflucht.",
+        "en": "Ivory Coast – Taï National Park, the last large rainforest in the west of the continent, is a refuge for the rare pygmy hippopotamus."
+      },
+      "reason": "'West Africa's' names the continent, which the card-value guard rejects in the English text."
+    },
+    {
+      "id": "fact.CI.Q501344",
+      "status": "edited",
+      "hash": "707f383ba126",
+      "text": {
+        "de": "Côte d’Ivoire – der Nationalpark Comoé trägt den Namen des Flusses, der ihn durchquert, und ist der größte im Westen des Kontinents.",
+        "en": "Ivory Coast – Comoé National Park takes its name from the river running through it and is the largest in the west of the continent."
+      },
+      "reason": "'West Africa' names the continent, which the card-value guard rejects in the English text."
+    },
+    {
+      "id": "fact.CI.Q924276",
+      "status": "edited",
+      "hash": "1a684699eaed",
+      "text": {
+        "de": "Côte d’Ivoire – im Naturreservat am Mont Nimba leben Arten, die es nur dort gibt, etwa lebendgebärende Kröten und die Nimba-Otterspitzmaus.",
+        "en": "Ivory Coast – the Mount Nimba reserve holds species found nowhere else, such as live-bearing toads and the Nimba otter shrew."
+      },
+      "reason": "German 'Reservat Berg Nimba' is unidiomatic; German calls the mountain Mont Nimba."
+    },
+    {
       "id": "fact.CI.currency-shared",
       "status": "accepted",
       "hash": "7aed88f2d6a9"
@@ -536,6 +823,11 @@
       "reason": "English knows the peak as Mount Nimba; Richard-Molard is an obscure alternative name."
     },
     {
+      "id": "fact.CL.Q948975",
+      "status": "accepted",
+      "hash": "4f1b03979712"
+    },
+    {
       "id": "fact.CL.area-vs-germany",
       "status": "accepted",
       "hash": "defb79209593"
@@ -544,6 +836,27 @@
       "id": "fact.CL.highest-point",
       "status": "accepted",
       "hash": "4434c438114c"
+    },
+    {
+      "id": "fact.CM.Q2580451",
+      "status": "accepted",
+      "hash": "454d5a52b28d"
+    },
+    {
+      "id": "fact.CM.Q5285004",
+      "status": "edited",
+      "hash": "6629e8c1b6ce",
+      "text": {
+        "de": "Kamerun – der Name der Fundstätten Diy-Gid-Biy in den Mandara-Bergen stammt aus dem Mafa: „Ort der Häuptlingsresidenz“.",
+        "en": "Cameroon – the Diy-Gid-Biy archaeological sites in the Mandara Mountains are named in Mafa: 'place of chiefly residence'."
+      },
+      "reason": "The English verb disagrees with the plural 'sites'."
+    },
+    {
+      "id": "fact.CM.Q843147",
+      "status": "rejected",
+      "hash": "0728c2e3000d",
+      "reason": "Trivial: a reserve lying in a river loop teaches a player nothing memorable about Cameroon."
     },
     {
       "id": "fact.CM.currency-shared",
@@ -582,9 +895,39 @@
       "reason": "German Wikipedia names the lake Aydingkol-See; Aydingköl is not the German form."
     },
     {
+      "id": "fact.CO.P610",
+      "status": "accepted",
+      "hash": "ee7f94d13c2c"
+    },
+    {
+      "id": "fact.CO.Q740288",
+      "status": "accepted",
+      "hash": "016973a2bbe3"
+    },
+    {
+      "id": "fact.CO.Q948975",
+      "status": "edited",
+      "hash": "433c40c93d72",
+      "text": {
+        "de": "Kolumbien – Teile des Inka-Straßennetzes Qhapaq Ñan liegen im Land; es hält den Vergleich mit dem Straßennetz Roms aus.",
+        "en": "Colombia – part of the Inca road network, Qhapaq Ñan, lies here; it bears comparison with the roads of the Roman Empire."
+      },
+      "reason": "'auch hier' / 'this country' needs context the card lacks and the text teaches almost nothing; the lead's Roman-roads comparison gives it substance."
+    },
+    {
       "id": "fact.CO.area-vs-germany",
       "status": "accepted",
       "hash": "874e8c5b47d9"
+    },
+    {
+      "id": "fact.CR.Q282275",
+      "status": "accepted",
+      "hash": "7e39d97b6a7d"
+    },
+    {
+      "id": "fact.CR.Q775154",
+      "status": "accepted",
+      "hash": "a89cbbdb7a02"
     },
     {
       "id": "fact.CR.area-vs-germany",
@@ -597,6 +940,21 @@
       "hash": "b4ef42d00f44"
     },
     {
+      "id": "fact.CU.Q48108",
+      "status": "accepted",
+      "hash": "59b7c4b062e0"
+    },
+    {
+      "id": "fact.CU.Q48153",
+      "status": "accepted",
+      "hash": "181b2ca81986"
+    },
+    {
+      "id": "fact.CU.Q909755",
+      "status": "accepted",
+      "hash": "cf58c3ad48aa"
+    },
+    {
       "id": "fact.CU.area-vs-germany",
       "status": "accepted",
       "hash": "fef8a0b22c5d"
@@ -605,6 +963,16 @@
       "id": "fact.CU.highest-point",
       "status": "accepted",
       "hash": "2d5d0792000d"
+    },
+    {
+      "id": "fact.CV.Q464913",
+      "status": "edited",
+      "hash": "9ba09693f4ed",
+      "text": {
+        "de": "Cabo Verde – Cidade Velha, die „alte Stadt“, gilt als erste Siedlung, die Europäer in den Tropen gründeten.",
+        "en": "Cape Verde – Cidade Velha, the 'old city', was the first colonial settlement Europeans founded in the tropics."
+      },
+      "reason": "The English names Portuguese, an official language on Cape Verde's learning card."
     },
     {
       "id": "fact.CV.area-vs-germany",
@@ -643,6 +1011,26 @@
       "hash": "43cab9c5ba6f"
     },
     {
+      "id": "fact.CZ.P1589",
+      "status": "accepted",
+      "hash": "843602c37689"
+    },
+    {
+      "id": "fact.CZ.Q156011",
+      "status": "edited",
+      "hash": "80fc49d05408",
+      "text": {
+        "de": "Tschechien – einige seiner Buchenwälder zählen zu einem länderübergreifenden Welterbe, das teils seit der Eiszeit ungestört wächst.",
+        "en": "Czechia – some of its beech forests belong to a cross-border World Heritage Site, parts of which have been untouched since the ice age."
+      },
+      "reason": "The text never ties the site to Czechia, and 'Europas'/'Europe's' names the continent, which the card-value guard rejects."
+    },
+    {
+      "id": "fact.CZ.Q457453",
+      "status": "accepted",
+      "hash": "87abe728950a"
+    },
+    {
       "id": "fact.CZ.highest-point",
       "status": "accepted",
       "hash": "b4f927c7a46a"
@@ -651,6 +1039,26 @@
       "id": "fact.CZ.landlocked",
       "status": "accepted",
       "hash": "efc63ba81f95"
+    },
+    {
+      "id": "fact.DE.Q4176",
+      "status": "accepted",
+      "hash": "3ebc9cac83b2"
+    },
+    {
+      "id": "fact.DE.Q487070",
+      "status": "accepted",
+      "hash": "64bf7830e67a"
+    },
+    {
+      "id": "fact.DE.Q5908",
+      "status": "edited",
+      "hash": "31a1361fbdfd",
+      "text": {
+        "de": "Deutschland – im Aachener Dom liegt Karl der Große begraben; über Jahrhunderte wurden hier deutsche Könige gekrönt.",
+        "en": "Germany – Charlemagne lies buried in Aachen Cathedral, where kings were crowned for centuries."
+      },
+      "reason": "English 'German kings' names Germany's official language, which the card-value guard rejects."
     },
     {
       "id": "fact.DE.currency-shared",
@@ -678,6 +1086,21 @@
       "status": "rejected",
       "hash": "dd8ca580eb16",
       "reason": "Unsettled: Wikidata gives -153 m without a reference, en Wikipedia 155 m and de Wikipedia 157 m below sea level, and the number cannot be edited."
+    },
+    {
+      "id": "fact.DK.Q189358",
+      "status": "accepted",
+      "hash": "e89d73f5f170"
+    },
+    {
+      "id": "fact.DK.Q209705",
+      "status": "edited",
+      "hash": "a9c0563c3c58",
+      "text": {
+        "de": "Dänemark – der Dom zu Roskilde zählt zu Skandinaviens frühesten gotischen Backsteinkirchen und half, die Backsteingotik zu verbreiten.",
+        "en": "Denmark – Roskilde Cathedral is among Scandinavia's earliest brick Gothic cathedrals and helped Brick Gothic spread across the north."
+      },
+      "reason": "German 'förderte die Backsteingotik' is unidiomatic and drops that it spread the style across Northern Europe."
     },
     {
       "id": "fact.DK.highest-point",
@@ -730,6 +1153,31 @@
       "hash": "156b19008c45"
     },
     {
+      "id": "fact.DZ.Q190048",
+      "status": "accepted",
+      "hash": "b133e9002fd7"
+    },
+    {
+      "id": "fact.DZ.Q457362",
+      "status": "edited",
+      "hash": "7d2f4d5a5bcc",
+      "text": {
+        "de": "Algerien – Djémila ist Welterbe, weil seine römischen Ruinen zeigen, wie Roms Baumeister eine Stadt ins Gebirge einpassten.",
+        "en": "Algeria – Djémila is a World Heritage Site because its ruins show how Roman builders fitted a town into mountain terrain."
+      },
+      "reason": "'zeigt einzigartig' and 'show, uniquely,' read awkwardly in both languages."
+    },
+    {
+      "id": "fact.DZ.Q459629",
+      "status": "edited",
+      "hash": "35919caabe39",
+      "text": {
+        "de": "Algerien – die römischen Ruinen von Timgad zeigen bis heute besonders gut den schachbrettartigen Grundriss einer Römerstadt.",
+        "en": "Algeria – Timgad's Roman ruins are among the best surviving examples of the grid plan the Romans used to lay out their towns."
+      },
+      "reason": "'Pompeii of North Africa' names the continent, which the card-value guard rejects in the English text; the grid plan carries the fact."
+    },
+    {
       "id": "fact.DZ.area-vs-germany",
       "status": "accepted",
       "hash": "30b2c9cc251a"
@@ -739,6 +1187,26 @@
       "status": "rejected",
       "hash": "0cb97066523d",
       "reason": "en and de Wikipedia and the CIA Factbook put Chott Melrhir at -40 m, so the Wikidata -35 m teaches a wrong figure that an edit may not change."
+    },
+    {
+      "id": "fact.EC.Q2900",
+      "status": "edited",
+      "hash": "4e81a916522f",
+      "text": {
+        "de": "Ecuador – seine Hauptstadt zählte gemeinsam mit Krakau zu den allerersten Weltkulturerbestätten der UNESCO.",
+        "en": "Ecuador – its capital and Kraków were among the very first places UNESCO named World Cultural Heritage Sites."
+      },
+      "reason": "The English 'the very first' overclaims: the lead's first 1978 listing held more sites, as the German 'zu den allerersten' already says."
+    },
+    {
+      "id": "fact.EC.Q38095",
+      "status": "accepted",
+      "hash": "cf85aca176b8"
+    },
+    {
+      "id": "fact.EC.Q948975",
+      "status": "accepted",
+      "hash": "6b8c257a17d7"
     },
     {
       "id": "fact.EC.currency-shared",
@@ -771,6 +1239,26 @@
       "hash": "00666c675c3e"
     },
     {
+      "id": "fact.EG.P610",
+      "status": "accepted",
+      "hash": "aed6285a6f9e"
+    },
+    {
+      "id": "fact.EG.Q501833",
+      "status": "accepted",
+      "hash": "6e3c5009ce8f"
+    },
+    {
+      "id": "fact.EG.Q9278",
+      "status": "edited",
+      "hash": "a68782916a25",
+      "text": {
+        "de": "Ägypten – in der spätantiken Stadt Abu Mena ließ Grundwasser, gestiegen durch Landwirtschaft ringsum, mehrere Bauten einstürzen.",
+        "en": "Egypt – in the late-antique town of Abu Mena, groundwater raised by nearby farming has made several buildings collapse."
+      },
+      "reason": "'Little still stands' teaches nothing; the lead's collapse through farming-raised groundwater is the memorable fact."
+    },
+    {
       "id": "fact.EG.area-vs-germany",
       "status": "accepted",
       "hash": "a065ffe99c0a"
@@ -788,6 +1276,16 @@
       "reason": "en and de Wikipedia and the CIA Factbook put the Qattara Depression at -133 m, so the Wikidata -134 m is a wrong figure that an edit may not change."
     },
     {
+      "id": "fact.ER.P610",
+      "status": "accepted",
+      "hash": "af4637a0b243"
+    },
+    {
+      "id": "fact.ER.Q124393371",
+      "status": "accepted",
+      "hash": "cf1ca29a0a6a"
+    },
+    {
       "id": "fact.ER.area-vs-germany",
       "status": "accepted",
       "hash": "f0e7e25d9416"
@@ -796,6 +1294,21 @@
       "id": "fact.ER.lowest-point",
       "status": "accepted",
       "hash": "903230e0cc61"
+    },
+    {
+      "id": "fact.ES.Q133575",
+      "status": "accepted",
+      "hash": "ab4e01a7f445"
+    },
+    {
+      "id": "fact.ES.Q48435",
+      "status": "accepted",
+      "hash": "121cd3120e55"
+    },
+    {
+      "id": "fact.ES.Q54898",
+      "status": "accepted",
+      "hash": "d52878017976"
     },
     {
       "id": "fact.ES.currency-shared",
@@ -829,6 +1342,21 @@
       "hash": "f9fa0269b543"
     },
     {
+      "id": "fact.FI.Q1292442",
+      "status": "accepted",
+      "hash": "909ce883c6af"
+    },
+    {
+      "id": "fact.FI.Q192243",
+      "status": "accepted",
+      "hash": "ecb00fa2c8e3"
+    },
+    {
+      "id": "fact.FI.Q435829",
+      "status": "accepted",
+      "hash": "c24e6b27f15b"
+    },
+    {
       "id": "fact.FI.currency-shared",
       "status": "accepted",
       "hash": "dd8fec1e1627"
@@ -853,6 +1381,11 @@
       "id": "fact.FJ.highest-point",
       "status": "accepted",
       "hash": "9df9b34c7b8f"
+    },
+    {
+      "id": "fact.FM.Q846967",
+      "status": "accepted",
+      "hash": "435f8833451c"
     },
     {
       "id": "fact.FM.area-vs-germany",
@@ -891,6 +1424,16 @@
       "hash": "6e7594be636d"
     },
     {
+      "id": "fact.GA.Q14223008",
+      "status": "accepted",
+      "hash": "f63158ec1ab8"
+    },
+    {
+      "id": "fact.GA.Q9055979",
+      "status": "accepted",
+      "hash": "144a6b8b51d6"
+    },
+    {
       "id": "fact.GA.currency-shared",
       "status": "accepted",
       "hash": "13333bc00e21"
@@ -899,6 +1442,26 @@
       "id": "fact.GA.highest-point",
       "status": "accepted",
       "hash": "f14f9ceba4ec"
+    },
+    {
+      "id": "fact.GB.P1589",
+      "status": "edited",
+      "hash": "f8364e74f5d8",
+      "text": {
+        "de": "Vereinigtes Königreich – der tiefste Punkt des Landes liegt in den Fens, einem einst sumpfigen Tiefland im Osten Englands.",
+        "en": "United Kingdom – the country's lowest point lies in the Fens, a once-marshy lowland in eastern England."
+      },
+      "reason": "A bare \"the Fens\" teaches nothing to most players; the edit says what the Fens are, a naturally marshy, now largely drained region (Wikidata Q1404827)."
+    },
+    {
+      "id": "fact.GB.Q22889",
+      "status": "accepted",
+      "hash": "bc9c6a367ece"
+    },
+    {
+      "id": "fact.GB.Q39671",
+      "status": "accepted",
+      "hash": "7aeabfdd35d5"
     },
     {
       "id": "fact.GB.driving-side",
@@ -936,6 +1499,21 @@
       "hash": "c95c264b24f7"
     },
     {
+      "id": "fact.GE.Q107694185",
+      "status": "accepted",
+      "hash": "ab7a0e19aa97"
+    },
+    {
+      "id": "fact.GE.Q16946829",
+      "status": "accepted",
+      "hash": "22af523633ca"
+    },
+    {
+      "id": "fact.GE.Q679979",
+      "status": "accepted",
+      "hash": "72f5bb471504"
+    },
+    {
       "id": "fact.GE.area-vs-germany",
       "status": "accepted",
       "hash": "05642d41d12c"
@@ -947,9 +1525,45 @@
       "reason": "Unsettled: references give Shkhara as 5,193 m or 5,203 m."
     },
     {
+      "id": "fact.GH.P610",
+      "status": "rejected",
+      "hash": "e199beaf19ab",
+      "reason": "Disputed: en.wikipedia now gives Mount Afadja a true height of 587 m and names Leklata, not Afadja, as Ghana's highest peak, so the 885 m highest-peak claim is unsettled."
+    },
+    {
+      "id": "fact.GH.Q1141003",
+      "status": "accepted",
+      "hash": "4de95bd54070"
+    },
+    {
+      "id": "fact.GH.Q778743",
+      "status": "accepted",
+      "hash": "d4b1dbb131fc"
+    },
+    {
+      "id": "fact.GM.Q4387456",
+      "status": "accepted",
+      "hash": "cb2475f6d58c"
+    },
+    {
+      "id": "fact.GM.Q98769058",
+      "status": "accepted",
+      "hash": "ce88d9539ae7"
+    },
+    {
       "id": "fact.GM.area-vs-germany",
       "status": "accepted",
       "hash": "7a09ba7154bb"
+    },
+    {
+      "id": "fact.GN.Q924276",
+      "status": "edited",
+      "hash": "3ac28da4540b",
+      "text": {
+        "de": "Im Naturschutzgebiet der Nimbaberge leben Arten, die es nirgends sonst gibt – etwa die Nimba-Otterspitzmaus und lebendgebärende Kröten.",
+        "en": "Mount Nimba Strict Nature Reserve is home to species found nowhere else, such as the Nimba otter shrew and live-bearing toads."
+      },
+      "reason": "\"Totalreservat Berg Nimba\" is no German name for the reserve; the edit uses the natural form \"Nimbaberge\"."
     },
     {
       "id": "fact.GN.highest-point",
@@ -997,6 +1611,21 @@
       "reason": "German calls the mountain Olymp, without Berg."
     },
     {
+      "id": "fact.GT.Q1509537",
+      "status": "accepted",
+      "hash": "0da0d3cb7356"
+    },
+    {
+      "id": "fact.GT.Q318422",
+      "status": "accepted",
+      "hash": "6f35a90ec469"
+    },
+    {
+      "id": "fact.GT.Q6063031",
+      "status": "accepted",
+      "hash": "352b53199314"
+    },
+    {
       "id": "fact.GT.area-vs-germany",
       "status": "accepted",
       "hash": "0a517696fa2b"
@@ -1005,6 +1634,12 @@
       "id": "fact.GT.highest-point",
       "status": "accepted",
       "hash": "a67d9a177ba6"
+    },
+    {
+      "id": "fact.GW.Q63353195",
+      "status": "rejected",
+      "hash": "db035ddc2547",
+      "reason": "Trivial: it only restates the 2025 World Heritage designation and names no feature of the archipelago worth learning."
     },
     {
       "id": "fact.GW.area-vs-germany",
@@ -1034,6 +1669,21 @@
       "reason": "Roraima's 2,810 m summit lies in Venezuela; Guyana's highest point on the massif is about 2,772 m."
     },
     {
+      "id": "fact.HN.Q214827",
+      "status": "edited",
+      "hash": "90de7d0ec21a",
+      "text": {
+        "de": "Der Río Copán trug einen erheblichen Teil der Ostseite der Maya-Akropolis von Copán ab – heute ist er umgeleitet, um sie zu schützen.",
+        "en": "The Copán River eroded a significant part of the east side of Copán's Maya acropolis; it has since been rerouted to protect the site."
+      },
+      "reason": "The de and en texts disagree (\"einen Teil\" vs \"much\"), and the de text leaves the river unnamed; the lead says a significant portion of the acropolis's eastern side eroded, not much of the whole."
+    },
+    {
+      "id": "fact.HN.Q752181",
+      "status": "accepted",
+      "hash": "cc0d620411a3"
+    },
+    {
       "id": "fact.HN.area-vs-germany",
       "status": "accepted",
       "hash": "2c7f908fba06"
@@ -1058,6 +1708,21 @@
       "id": "fact.HR.highest-point",
       "status": "accepted",
       "hash": "bceb8f1bae5f"
+    },
+    {
+      "id": "fact.HT.Q206194",
+      "status": "edited",
+      "hash": "8e643016ad0a",
+      "text": {
+        "de": "Ehemalige Sklaven erbauten die Zitadelle Laferrière, um das junge Land vor einem Angriff Frankreichs zu schützen, der nie kam.",
+        "en": "Former slaves built the Citadelle Laferrière so the newly independent nation could fend off an attack from France that never came."
+      },
+      "reason": "The en word \"French\" matches Haiti's card language and fails the card-value guard; the de text also misspells Laferrière and drops \"that never came\"."
+    },
+    {
+      "id": "fact.HT.Q930795",
+      "status": "accepted",
+      "hash": "105163204eb7"
     },
     {
       "id": "fact.HT.area-vs-germany",
@@ -1189,9 +1854,44 @@
       "hash": "d6df9e8e26ea"
     },
     {
+      "id": "fact.IQ.Q170047",
+      "status": "accepted",
+      "hash": "aac9ad838667"
+    },
+    {
+      "id": "fact.IQ.Q200200",
+      "status": "accepted",
+      "hash": "9abdec3c70db"
+    },
+    {
+      "id": "fact.IQ.Q466614",
+      "status": "accepted",
+      "hash": "ceedc9dbf22a"
+    },
+    {
       "id": "fact.IQ.highest-point",
       "status": "accepted",
       "hash": "a8672010c2a0"
+    },
+    {
+      "id": "fact.IR.Q129072",
+      "status": "accepted",
+      "hash": "12522174e6d4"
+    },
+    {
+      "id": "fact.IR.Q180773",
+      "status": "accepted",
+      "hash": "32eb59769e76"
+    },
+    {
+      "id": "fact.IR.Q4519",
+      "status": "edited",
+      "hash": "afd56df94ace",
+      "text": {
+        "de": "Der Name des Naqsch-e-Dschahan-Platzes bedeutet „Abbild der Welt“; darauf spielt das Sprichwort „Isfahan ist die Hälfte der Welt“ an.",
+        "en": "The name of Naqsh-e Jahan Square means \"Image of the World\"; the saying \"Isfahan is half the world\" puns on it."
+      },
+      "reason": "The square does not mean \"Image of the World\", its name does; the saying is a pun on that name."
     },
     {
       "id": "fact.IR.area-vs-germany",
@@ -1209,6 +1909,26 @@
       "reason": "The Caspian Sea keeps falling and passed 29 m below sea level in July 2025 (en Wikipedia), so the source 28 m is outdated; the edit drops the fast-changing figure."
     },
     {
+      "id": "fact.IS.Q107370",
+      "status": "edited",
+      "hash": "4653bb85e8ec",
+      "text": {
+        "de": "Im Nationalpark Þingvellir treffen die Eurasische und die Nordamerikanische Platte aufeinander – hier tagte einst Islands Parlament.",
+        "en": "Thingvellir National Park lies where the Eurasian and North American plates meet; Iceland's parliament, the Althing, once gathered here."
+      },
+      "reason": "The de text drops the articles before the plate names, and neither text says what the Althing is."
+    },
+    {
+      "id": "fact.IS.Q1353292",
+      "status": "accepted",
+      "hash": "fabc0f3b4724"
+    },
+    {
+      "id": "fact.IS.Q178124",
+      "status": "accepted",
+      "hash": "54dd34eeecef"
+    },
+    {
       "id": "fact.IS.area-vs-germany",
       "status": "accepted",
       "hash": "6191c67ee533"
@@ -1217,6 +1937,26 @@
       "id": "fact.IS.highest-point",
       "status": "accepted",
       "hash": "6dea13b8a809"
+    },
+    {
+      "id": "fact.IT.Q179883",
+      "status": "edited",
+      "hash": "54dd71f71d05",
+      "text": {
+        "de": "Zwei Ausbruchsarten tragen Namen der Liparischen Inseln: vulkanianisch nach Vulcano, strombolianisch nach Stromboli.",
+        "en": "Two eruption types are named after the Aeolian Islands: Vulcanian after Vulcano and Strombolian after Stromboli."
+      },
+      "reason": "The established terms are Vulcanian/Strombolian and vulkanianisch/strombolianisch, not Vulcano-type/Stromboli-type; naming the source islands makes the fact land."
+    },
+    {
+      "id": "fact.IT.Q188315",
+      "status": "accepted",
+      "hash": "45bff02d55f2"
+    },
+    {
+      "id": "fact.IT.Q2028",
+      "status": "accepted",
+      "hash": "00012363b280"
     },
     {
       "id": "fact.IT.currency-shared",
@@ -1285,6 +2025,26 @@
       "reason": "The Dead Sea falls by more than 1 m a year (en Wikipedia: 439.78 m in 2025, Wikidata 441.53 m), a fast-changing figure; the edit drops the number and keeps the stable claim."
     },
     {
+      "id": "fact.JP.Q120730",
+      "status": "edited",
+      "hash": "cd362a668253",
+      "text": {
+        "de": "Kyōto ist neben Osaka die einzige Präfektur, die die Bezeichnung „fu“ statt des üblichen „ken“ trägt.",
+        "en": "Kyoto and Osaka are the only prefectures in Japan called \"fu\" rather than the usual \"ken\"."
+      },
+      "reason": "The English 'shares only with Osaka the title' is unidiomatic."
+    },
+    {
+      "id": "fact.JP.Q188754",
+      "status": "accepted",
+      "hash": "a74404caafba"
+    },
+    {
+      "id": "fact.JP.Q231140",
+      "status": "accepted",
+      "hash": "b1a65cd28060"
+    },
+    {
       "id": "fact.JP.driving-side",
       "status": "accepted",
       "hash": "676ccd57e2e8"
@@ -1302,6 +2062,22 @@
       "reason": "Wikidata's -15 m was imported from dewiki without a source; en Wikipedia and the CIA Factbook give Hachirōgata as Japan's lowest point at -4 m."
     },
     {
+      "id": "fact.KE.Q1639468",
+      "status": "rejected",
+      "hash": "1e3a8290f7ce",
+      "reason": "Trivial: almost every mountain national park is also a water catchment, so the fact teaches nothing memorable."
+    },
+    {
+      "id": "fact.KE.Q1647948",
+      "status": "accepted",
+      "hash": "34b25bca75a6"
+    },
+    {
+      "id": "fact.KE.Q379080",
+      "status": "accepted",
+      "hash": "95be623762a6"
+    },
+    {
       "id": "fact.KE.driving-side",
       "status": "accepted",
       "hash": "de9600e802e8"
@@ -1317,6 +2093,21 @@
       "reason": "The German label names the massif; the peak is Mount Kenya."
     },
     {
+      "id": "fact.KG.Q750190",
+      "status": "accepted",
+      "hash": "14966802d96a"
+    },
+    {
+      "id": "fact.KG.Q852032",
+      "status": "edited",
+      "hash": "204088b829be",
+      "text": {
+        "de": "Ein Erdbeben riss dem Burana-Turm die obere Hälfte ab – das Minarett zählt zu den ältesten Bauten der Region.",
+        "en": "An earthquake knocked off the top half of the Burana Tower, a minaret among the region’s oldest buildings."
+      },
+      "reason": "\"Central Asia\" gives away the continent card; both texts say \"the region\" instead."
+    },
+    {
       "id": "fact.KG.highest-point",
       "status": "accepted",
       "hash": "b38296dca347"
@@ -1325,6 +2116,31 @@
       "id": "fact.KG.landlocked",
       "status": "accepted",
       "hash": "68df2548c0c0"
+    },
+    {
+      "id": "fact.KH.Q1778458",
+      "status": "edited",
+      "hash": "f5d25ed90a45",
+      "text": {
+        "de": "Koh Ker im Dschungel war kurzzeitig Hauptstadt des gesamten Angkor-Reiches; Inschriften nennen die Stadt Lingapura.",
+        "en": "Koh Ker, a remote jungle site, was briefly capital of the whole Angkorian Empire; inscriptions call the town Lingapura."
+      },
+      "reason": "\"Khmer Empire\" names the official language; both texts use the empire's other name, Angkorian Empire."
+    },
+    {
+      "id": "fact.KH.Q1818746",
+      "status": "accepted",
+      "hash": "2791368e31db"
+    },
+    {
+      "id": "fact.KH.Q45949",
+      "status": "edited",
+      "hash": "868db1012197",
+      "text": {
+        "de": "Anders als die meisten Tempel der Angkor-Zeit blickt Preah Vihear nicht nach Osten, sondern ist entlang einer Nord-Süd-Achse gebaut.",
+        "en": "Unlike most temples of the Angkor era, which face east, Preah Vihear is laid out along a north–south axis."
+      },
+      "reason": "\"Khmer temples\" names the official language; both texts say temples of the Angkor era instead."
     },
     {
       "id": "fact.KH.highest-point",
@@ -1350,6 +2166,16 @@
       "id": "fact.KI.highest-point",
       "status": "accepted",
       "hash": "2cc8cc3954ec"
+    },
+    {
+      "id": "fact.KM.Q65724639",
+      "status": "edited",
+      "hash": "c5280db87e60",
+      "text": {
+        "de": "Die Medinas der historischen Sultanate der Komoren zählen zum UNESCO-Welterbe.",
+        "en": "The medinas of the historic sultanates of the Comoros are a UNESCO World Heritage Site."
+      },
+      "reason": "The 'Komoren – Die' template breaks German capitalisation; the sentence now names the islands itself, without the uncited inscription year."
     },
     {
       "id": "fact.KM.area-vs-germany",
@@ -1392,6 +2218,26 @@
       "hash": "dd2f7602d965"
     },
     {
+      "id": "fact.KP.Q15726137",
+      "status": "accepted",
+      "hash": "1080ce5d9bed"
+    },
+    {
+      "id": "fact.KP.Q277525",
+      "status": "edited",
+      "hash": "6e46a23d4bd1",
+      "text": {
+        "de": "Leuchtend bemalte Wandbilder in den Gräbern von Goguryeo zeigen Alltag und Mythen dieses alten Königreichs.",
+        "en": "Vividly coloured murals in the Goguryeo tombs show the everyday life and myths of this ancient kingdom."
+      },
+      "reason": "The draft mixes Koguryo and Goguryeo in one German sentence and repeats Goguryeo in English; \"Korean\" names the official language and is dropped."
+    },
+    {
+      "id": "fact.KP.Q495501",
+      "status": "accepted",
+      "hash": "a2475995e33f"
+    },
+    {
       "id": "fact.KP.area-vs-germany",
       "status": "accepted",
       "hash": "f935e777fd0a"
@@ -1407,6 +2253,26 @@
       "reason": "The English label uses South Korean romanisation; English references name it Paektu Mountain."
     },
     {
+      "id": "fact.KR.Q477157",
+      "status": "accepted",
+      "hash": "390cb73345e8"
+    },
+    {
+      "id": "fact.KR.Q482423",
+      "status": "edited",
+      "hash": "7f48083fd455",
+      "text": {
+        "de": "König Jeongjo ließ die Festung Hwaseong rund um das Zentrum von Suwon bauen, um die Gebeine seines Vaters zu ehren.",
+        "en": "King Jeongjo built Hwaseong Fortress around central Suwon in honour of his father and as a home for his remains."
+      },
+      "reason": "The English clause 'whose remains it was to hold' is clumsy."
+    },
+    {
+      "id": "fact.KR.Q490497",
+      "status": "accepted",
+      "hash": "02889981cc45"
+    },
+    {
       "id": "fact.KR.area-vs-germany",
       "status": "accepted",
       "hash": "6fdfa80e8188"
@@ -1415,6 +2281,12 @@
       "id": "fact.KR.highest-point",
       "status": "accepted",
       "hash": "2fc71c1d7cfa"
+    },
+    {
+      "id": "fact.KW.P1589",
+      "status": "rejected",
+      "hash": "3b908384a3db",
+      "reason": "Trivial: the sea is the lowest point of nearly every coastal country."
     },
     {
       "id": "fact.KW.area-vs-germany",
@@ -1443,6 +2315,21 @@
       "hash": "69c65028b545"
     },
     {
+      "id": "fact.LA.Q190165",
+      "status": "accepted",
+      "hash": "d62ca31066ae"
+    },
+    {
+      "id": "fact.LA.Q870258",
+      "status": "edited",
+      "hash": "de268e0ff5fe",
+      "text": {
+        "de": "Auf der Ebene der Steinkrüge stehen Tausende prähistorische Megalith-Krüge, die Forscher mit alten Bestattungsbräuchen verbinden.",
+        "en": "The Plain of Jars is dotted with thousands of megalithic stone jars, which researchers link to ancient burial customs."
+      },
+      "reason": "The German 'Ebene der Steinkrüge … Megalith-Krüge aus Stein' repeats itself."
+    },
+    {
       "id": "fact.LA.highest-point",
       "status": "rejected",
       "hash": "98d7ded5ad57",
@@ -1452,6 +2339,21 @@
       "id": "fact.LA.landlocked",
       "status": "accepted",
       "hash": "b489f5f3e0dc"
+    },
+    {
+      "id": "fact.LB.Q173532",
+      "status": "accepted",
+      "hash": "d757d27d7cba"
+    },
+    {
+      "id": "fact.LB.Q178835",
+      "status": "accepted",
+      "hash": "1955926bfa36"
+    },
+    {
+      "id": "fact.LB.Q60977",
+      "status": "accepted",
+      "hash": "910489052a13"
     },
     {
       "id": "fact.LB.area-vs-germany",
@@ -1610,6 +2512,21 @@
       "hash": "ba4662b47649"
     },
     {
+      "id": "fact.LY.Q191504",
+      "status": "accepted",
+      "hash": "370ef21b8985"
+    },
+    {
+      "id": "fact.LY.Q308807",
+      "status": "accepted",
+      "hash": "8ed65f2f7217"
+    },
+    {
+      "id": "fact.LY.Q44112",
+      "status": "accepted",
+      "hash": "7fe88a2a405a"
+    },
+    {
       "id": "fact.LY.area-vs-germany",
       "status": "accepted",
       "hash": "caf828614213"
@@ -1624,6 +2541,26 @@
       "id": "fact.LY.lowest-point",
       "status": "accepted",
       "hash": "1ce46e62da87"
+    },
+    {
+      "id": "fact.MA.Q309436",
+      "status": "edited",
+      "hash": "86ffbb63f8c0",
+      "text": {
+        "de": "Marokko – das befestigte Lehmdorf Aït-Ben-Haddou ist UNESCO-Welterbe und lag einst an der Karawanenroute von der Sahara nach Marrakesch.",
+        "en": "Morocco – Aït Benhaddou, a World Heritage fortified village built of earth, stood on an old caravan route from the Sahara to Marrakesh."
+      },
+      "reason": "'ksar' is unknown to most English players; 'fortified village' says the same thing plainly."
+    },
+    {
+      "id": "fact.MA.Q3551",
+      "status": "accepted",
+      "hash": "561f9b453c04"
+    },
+    {
+      "id": "fact.MA.Q391215",
+      "status": "accepted",
+      "hash": "11bd10b1b42a"
     },
     {
       "id": "fact.MA.highest-point",
@@ -1689,6 +2626,21 @@
       "id": "fact.ME.highest-point",
       "status": "accepted",
       "hash": "925f8e630098"
+    },
+    {
+      "id": "fact.MG.Q1405154",
+      "status": "accepted",
+      "hash": "de1bd4d41998"
+    },
+    {
+      "id": "fact.MG.Q458167",
+      "status": "accepted",
+      "hash": "7c331ab403be"
+    },
+    {
+      "id": "fact.MG.Q564321",
+      "status": "accepted",
+      "hash": "261bd829b2c1"
     },
     {
       "id": "fact.MG.highest-point",
@@ -1762,9 +2714,44 @@
       "hash": "cf8d7fb8e798"
     },
     {
+      "id": "fact.MM.Q17277938",
+      "status": "edited",
+      "hash": "7258135d836b",
+      "text": {
+        "de": "Die Ruinenstädte der Pyu sind Welterbe und zeugen von einer der frühesten Hochkulturen der Region.",
+        "en": "The ruined Pyu cities, a World Heritage Site, bear witness to one of the region’s earliest advanced civilisations."
+      },
+      "reason": "\"Southeast Asia\" gives away the continent card; both texts say \"the region\" instead."
+    },
+    {
+      "id": "fact.MM.Q29317",
+      "status": "edited",
+      "hash": "12f6f0d20a7a",
+      "text": {
+        "de": "In der alten Königsstadt Bagan stehen Tausende Tempelbauten aus Ziegeln; sie zählt zu den größten Ausgrabungsstätten der Region.",
+        "en": "The old royal city of Bagan holds thousands of brick temples and is one of the region’s largest archaeological sites."
+      },
+      "reason": "\"Southeast Asia\" gives away the continent card; both texts say \"the region\" instead."
+    },
+    {
       "id": "fact.MM.highest-point",
       "status": "accepted",
       "hash": "9fc6a81c7f07"
+    },
+    {
+      "id": "fact.MN.Q1010335",
+      "status": "accepted",
+      "hash": "055b4ca0b853"
+    },
+    {
+      "id": "fact.MN.Q1453235",
+      "status": "accepted",
+      "hash": "190905483196"
+    },
+    {
+      "id": "fact.MN.Q4361429",
+      "status": "accepted",
+      "hash": "3c333d3adb07"
     },
     {
       "id": "fact.MN.area-vs-germany",
@@ -1839,6 +2826,26 @@
       "hash": "e12f02f0d975"
     },
     {
+      "id": "fact.MV.P1589",
+      "status": "edited",
+      "hash": "c11c606d0f41",
+      "text": {
+        "de": "Malediven – die Atollkette des Inselstaats spannt sich über den Äquator: Das Addu-Atoll ganz im Süden liegt auf der Südhalbkugel.",
+        "en": "Maldives – its atoll chain spans the equator, so Addu Atoll at its southern end lies in the southern hemisphere."
+      },
+      "reason": "The sea as lowest point holds for every island state and teaches nothing; the equator crossing from the same lead is the memorable part."
+    },
+    {
+      "id": "fact.MV.P610",
+      "status": "edited",
+      "hash": "68fd85458029",
+      "text": {
+        "de": "Malediven – der höchste natürliche Punkt liegt nur 2,4 Meter über dem Meer; kein anderes Land hat einen niedrigeren höchsten Punkt.",
+        "en": "Maldives – its highest natural point rises just 2.4 metres above the sea, lower than the highest point of any other country."
+      },
+      "reason": "\"No country lies lower\" misleads, as the Netherlands has land below sea level; the claim is that no country's highest point is lower."
+    },
+    {
       "id": "fact.MV.area-rank",
       "status": "rejected",
       "hash": "f421c15680bf",
@@ -1900,6 +2907,31 @@
       "hash": "de80f36957ad"
     },
     {
+      "id": "fact.MY.Q1984562",
+      "status": "accepted",
+      "hash": "85d97ff7b25d"
+    },
+    {
+      "id": "fact.MY.Q61535",
+      "status": "edited",
+      "hash": "f3db210511ae",
+      "text": {
+        "de": "Malaysia – der Nationalpark Gunung Mulu in Sarawak ist UNESCO-Welterbe: Höhlen und Karstfelsen inmitten von Bergregenwald.",
+        "en": "Malaysia – Gunung Mulu National Park in Sarawak is a World Heritage Site for its caves and karst amid mountain rainforest."
+      },
+      "reason": "\"is World Heritage for\" is clumsy English; it now says World Heritage Site."
+    },
+    {
+      "id": "fact.MY.Q834893",
+      "status": "edited",
+      "hash": "aed41067d3e9",
+      "text": {
+        "de": "Malaysia – der Kinabalu-Park umgibt den höchsten Berg Borneos und ist wegen seiner enormen Pflanzenvielfalt UNESCO-Welterbe.",
+        "en": "Malaysia – Kinabalu Park surrounds Borneo's highest mountain and is a World Heritage Site for its extraordinary plant diversity."
+      },
+      "reason": "\"First World Heritage Site\" misleads: Gunung Mulu was inscribed at the same December 2000 session; the lead's highest-mountain fact replaces it."
+    },
+    {
       "id": "fact.MY.driving-side",
       "status": "accepted",
       "hash": "bbbc02ec67be"
@@ -1908,6 +2940,17 @@
       "id": "fact.MY.highest-point",
       "status": "accepted",
       "hash": "024fe59a8618"
+    },
+    {
+      "id": "fact.MZ.P1589",
+      "status": "rejected",
+      "hash": "d5a73147dd1f",
+      "reason": "Trivial: the sea is the lowest point of nearly every coastal country, and the strait's description teaches nothing about Mozambique."
+    },
+    {
+      "id": "fact.MZ.Q331099",
+      "status": "accepted",
+      "hash": "803991f5fcbf"
     },
     {
       "id": "fact.MZ.area-vs-germany",
@@ -1962,6 +3005,27 @@
       "hash": "18edc05d89b9"
     },
     {
+      "id": "fact.NG.P1589",
+      "status": "rejected",
+      "hash": "6b060866deb0",
+      "reason": "Trivial: the sea is the lowest point of nearly every coastal country."
+    },
+    {
+      "id": "fact.NG.Q1123956",
+      "status": "edited",
+      "hash": "efff238bcbda",
+      "text": {
+        "de": "Nigeria – Sukur in den Mandara-Bergen war die erste Kulturlandschaft des Kontinents, die UNESCO-Welterbe wurde.",
+        "en": "Nigeria – Sukur in the Mandara Mountains was the continent’s first cultural landscape to be named a World Heritage Site."
+      },
+      "reason": "Naming the continent gives away a card answer; both texts say \"the continent\" instead."
+    },
+    {
+      "id": "fact.NG.Q621498",
+      "status": "accepted",
+      "hash": "44d711919e7a"
+    },
+    {
       "id": "fact.NG.area-vs-germany",
       "status": "accepted",
       "hash": "e16f696c7459"
@@ -1970,6 +3034,17 @@
       "id": "fact.NG.highest-point",
       "status": "accepted",
       "hash": "2bece1c454a8"
+    },
+    {
+      "id": "fact.NI.Q1422898",
+      "status": "accepted",
+      "hash": "7e5d7f031d5f"
+    },
+    {
+      "id": "fact.NI.Q48605",
+      "status": "rejected",
+      "hash": "231d65ff98d8",
+      "reason": "Trivial and overstated: the lead gives the honorific only as an alternative name, not an official title, and a title teaches little."
     },
     {
       "id": "fact.NI.area-vs-germany",
@@ -1981,6 +3056,12 @@
       "status": "rejected",
       "hash": "0ddce0e759ed",
       "reason": "Wikipedia gives Mogotón as 2,085 m, not 2,107 m, and the number cannot be edited."
+    },
+    {
+      "id": "fact.NL.P1589",
+      "status": "rejected",
+      "hash": "17937ca8624d",
+      "reason": "Trivial: a place name without elevation or context teaches nothing memorable."
     },
     {
       "id": "fact.NL.currency-shared",
@@ -1996,6 +3077,26 @@
         "en": "Netherlands – highest point: Mount Scenery on the Caribbean island of Saba, 870 m."
       },
       "reason": "True but misleading without context: Mount Scenery is on Saba in the Caribbean, not in the European Netherlands."
+    },
+    {
+      "id": "fact.NO.Q153430",
+      "status": "edited",
+      "hash": "201091cd8c41",
+      "text": {
+        "de": "Das Hafenviertel Bryggen in Bergen, auch „Deutsche Brücke“ genannt, war einst Sitz der Handelskontore der Hanse.",
+        "en": "Bergen's Bryggen quarter, also called the \"German Wharf\", once housed the trading offices of the Hanseatic League."
+      },
+      "reason": "Tyskebryggen's standard English gloss is \"German Wharf\", not \"German Dock\"."
+    },
+    {
+      "id": "fact.NO.Q192243",
+      "status": "accepted",
+      "hash": "fc0f9e150f74"
+    },
+    {
+      "id": "fact.NO.Q210678",
+      "status": "accepted",
+      "hash": "b411670dd877"
     },
     {
       "id": "fact.NO.highest-point",
@@ -2049,6 +3150,26 @@
       "reason": "Wikipedia gives Command Ridge as 65 m, not 71 m, and the number cannot be edited."
     },
     {
+      "id": "fact.NZ.Q202845",
+      "status": "accepted",
+      "hash": "677fca9ab7ea"
+    },
+    {
+      "id": "fact.NZ.Q46275",
+      "status": "accepted",
+      "hash": "b1ecf2710669"
+    },
+    {
+      "id": "fact.NZ.Q575398",
+      "status": "edited",
+      "hash": "1b93ffa567b1",
+      "text": {
+        "de": "Neuseeland – Te Wāhipounamu bedeutet „Ort des Grünsteins“; das Welterbe bewahrt Tiere und Pflanzen aus Gondwana.",
+        "en": "New Zealand – Te Wāhipounamu means 'place of greenstone'; this World Heritage area's wildlife recalls ancient Gondwana."
+      },
+      "reason": "\"auf Māori\" names an official language the learning card lists for New Zealand; the translation stays without naming it."
+    },
+    {
       "id": "fact.NZ.driving-side",
       "status": "accepted",
       "hash": "17c2d4b3b507"
@@ -2059,9 +3180,49 @@
       "hash": "46b81b500df0"
     },
     {
+      "id": "fact.OM.Q118468",
+      "status": "accepted",
+      "hash": "8b2e2ae72696"
+    },
+    {
+      "id": "fact.OM.Q1408909",
+      "status": "edited",
+      "hash": "6fc07787ddc2",
+      "text": {
+        "de": "Oman – die Lehmfestung von Bahla und die ummauerte Oasenstadt um sie herum waren das erste Welterbe des Landes.",
+        "en": "Oman – Bahla's mud fort and the walled oasis town around it became the country's first World Heritage Site."
+      },
+      "reason": "\"a wall kilometres long\" and \"both are a World Heritage Site\" are clumsy; the lead's point that it was Oman's first World Heritage Site is more memorable."
+    },
+    {
+      "id": "fact.OM.Q25495",
+      "status": "accepted",
+      "hash": "2be3268574f4"
+    },
+    {
       "id": "fact.OM.highest-point",
       "status": "accepted",
       "hash": "449a86cb8874"
+    },
+    {
+      "id": "fact.PA.Q3320082",
+      "status": "accepted",
+      "hash": "53e779427c4f"
+    },
+    {
+      "id": "fact.PA.Q48608",
+      "status": "accepted",
+      "hash": "6b181e6f0446"
+    },
+    {
+      "id": "fact.PA.Q741636",
+      "status": "edited",
+      "hash": "96097f9f4867",
+      "text": {
+        "de": "Panama – der Nationalpark Coiba im Golf von Chiriquí zählt zu den größten Meeresnationalparks der Welt und ist UNESCO-Welterbe.",
+        "en": "Panama – Coiba National Park in the Gulf of Chiriquí is among the world's largest marine national parks and a World Heritage Site."
+      },
+      "reason": "A list of islands and a reef is trivial; the lead's ranking among the world's largest marine national parks is memorable."
     },
     {
       "id": "fact.PA.area-vs-germany",
@@ -2079,6 +3240,21 @@
       "reason": "English drops the accents of Volcán Barú."
     },
     {
+      "id": "fact.PE.Q2620036",
+      "status": "accepted",
+      "hash": "f241e3943149"
+    },
+    {
+      "id": "fact.PE.Q277540",
+      "status": "accepted",
+      "hash": "a1b99b53aef7"
+    },
+    {
+      "id": "fact.PE.Q5582862",
+      "status": "accepted",
+      "hash": "1df32b052c5d"
+    },
+    {
       "id": "fact.PE.area-vs-germany",
       "status": "accepted",
       "hash": "c25cf924bbcc"
@@ -2087,6 +3263,17 @@
       "id": "fact.PE.highest-point",
       "status": "accepted",
       "hash": "8fc5529da69e"
+    },
+    {
+      "id": "fact.PG.Q1165562",
+      "status": "accepted",
+      "hash": "fe5d7da8b3a2"
+    },
+    {
+      "id": "fact.PG.Q1698443",
+      "status": "rejected",
+      "hash": "e7c6dcd2f539",
+      "reason": "Duplicates fact.PG.Q1165562: Kuk and Kuk Swamp are the same World Heritage site, so the card would teach one place twice."
     },
     {
       "id": "fact.PG.driving-side",
@@ -2099,6 +3286,31 @@
       "hash": "a2ea7d55c8e6"
     },
     {
+      "id": "fact.PH.Q235004",
+      "status": "edited",
+      "hash": "2c1939b63b4d",
+      "text": {
+        "de": "Philippinen – Vigan ist UNESCO-Welterbe: eine der wenigen Städte des Landes aus spanischer Kolonialzeit mit weitgehend erhaltenen Bauten.",
+        "en": "Philippines – Vigan, a World Heritage Site, is one of the country's few Spanish colonial towns whose old buildings largely survive."
+      },
+      "reason": "\"one of the few Spanish colonial towns\" is false worldwide; the lead limits it to the Philippines."
+    },
+    {
+      "id": "fact.PH.Q824602",
+      "status": "accepted",
+      "hash": "524b30dcd4f9"
+    },
+    {
+      "id": "fact.PH.Q927108",
+      "status": "edited",
+      "hash": "d5f6475c3c6b",
+      "text": {
+        "de": "Philippinen – auf den unbewohnten Inseln des Tubbataha-Riffs in der Sulusee nisten Meeresschildkröten; das Riff ist UNESCO-Welterbe.",
+        "en": "Philippines – sea turtles nest on the uninhabited islets of Tubbataha Reef, a World Heritage Site in the Sulu Sea."
+      },
+      "reason": "The English appositive made the Sulu Sea the World Heritage Site; it now attaches to the reef."
+    },
+    {
       "id": "fact.PH.highest-point",
       "status": "edited",
       "hash": "e1fa4f3bc0bf",
@@ -2107,6 +3319,31 @@
         "en": "Philippines – highest point: Mount Apo, 2,954 m."
       },
       "reason": "German 'Apo' alone reads oddly; the mountain is known as Mount Apo."
+    },
+    {
+      "id": "fact.PK.Q155188",
+      "status": "accepted",
+      "hash": "8e069b66ae26"
+    },
+    {
+      "id": "fact.PK.Q156093",
+      "status": "edited",
+      "hash": "656e98166220",
+      "text": {
+        "de": "Pakistan – Taxila zählt zu den ältesten Städten seines Kontinents und war einst eine Hauptstadt Gandharas; heute UNESCO-Welterbe.",
+        "en": "Pakistan – Taxila, once a capital of Gandhara, ranks among its continent's oldest cities and is a World Heritage Site."
+      },
+      "reason": "\"Asiens\"/\"Asia's\" names Pakistan's continent, a learning-card value the card-value guard rejects; the edit says \"its continent\"."
+    },
+    {
+      "id": "fact.PK.Q5725",
+      "status": "edited",
+      "hash": "eb25a0c3df2c",
+      "text": {
+        "de": "Pakistan – Mohenjo-Daro am Indus gilt als größte noch erhaltene Stadt aus der Bronzezeit; der Name heißt „Hügel der Toten“.",
+        "en": "Pakistan – Mohenjo-daro on the Indus is seen as the largest surviving Bronze Age city; its name means 'Mound of the Dead'."
+      },
+      "reason": "The lead only says Mohenjo-Daro is listed as the largest surviving Bronze Age city, and larger rivals such as Uruk are argued; the English now hedges like the German \"gilt als\"."
     },
     {
       "id": "fact.PK.area-vs-germany",
@@ -2130,10 +3367,30 @@
       "reason": "K2 lies in Gilgit-Baltistan, which India claims and officially lists as its own highest point, so the fact takes a side in the Kashmir dispute."
     },
     {
+      "id": "fact.PL.P1589",
+      "status": "accepted",
+      "hash": "bfaa525e4293"
+    },
+    {
+      "id": "fact.PL.Q192666",
+      "status": "accepted",
+      "hash": "06f8c9520ecc"
+    },
+    {
+      "id": "fact.PL.Q71279",
+      "status": "accepted",
+      "hash": "e5aa87d1dffb"
+    },
+    {
       "id": "fact.PL.highest-point",
       "status": "rejected",
       "hash": "b62722fbc8c1",
       "reason": "2,501 m is Rysy's middle summit in Slovakia; Poland's highest point is the north-western summit at about 2,500 m, and the number cannot be edited."
+    },
+    {
+      "id": "fact.PS.Q194504",
+      "status": "accepted",
+      "hash": "f4001a8c8065"
     },
     {
       "id": "fact.PS.area-vs-germany",
@@ -2198,6 +3455,21 @@
       "hash": "53693181f7fa"
     },
     {
+      "id": "fact.PY.P1589",
+      "status": "accepted",
+      "hash": "c1024934a3a2"
+    },
+    {
+      "id": "fact.PY.Q15727363",
+      "status": "accepted",
+      "hash": "6d40baf86eae"
+    },
+    {
+      "id": "fact.PY.Q157603",
+      "status": "accepted",
+      "hash": "a1cffd0677d7"
+    },
+    {
       "id": "fact.PY.highest-point",
       "status": "accepted",
       "hash": "53f0d42ff148"
@@ -2206,6 +3478,21 @@
       "id": "fact.PY.landlocked",
       "status": "accepted",
       "hash": "a917e2b9bdf1"
+    },
+    {
+      "id": "fact.QA.P1589",
+      "status": "edited",
+      "hash": "13f1bbd52fce",
+      "text": {
+        "de": "Katar – das ganze Land ist Wüste, ohne ganzjährige Flüsse oder Seen und fast ohne Pflanzenwuchs.",
+        "en": "Qatar – the whole country is desert, with no year-round rivers or lakes and almost no vegetation."
+      },
+      "reason": "\"Its lowest point is the Persian Gulf\" holds for every coastal country and adds nothing; the edit keeps the desert fact and adds the lead's near-absence of vegetation."
+    },
+    {
+      "id": "fact.QA.Q2727469",
+      "status": "accepted",
+      "hash": "cdc99f3704b6"
     },
     {
       "id": "fact.QA.area-vs-germany",
@@ -2218,10 +3505,41 @@
       "hash": "feda370a90b9"
     },
     {
+      "id": "fact.RO.Q184429",
+      "status": "accepted",
+      "hash": "d70efb8ca52f"
+    },
+    {
+      "id": "fact.RO.Q733069",
+      "status": "accepted",
+      "hash": "f1f562a1143f"
+    },
+    {
       "id": "fact.RO.highest-point",
       "status": "rejected",
       "hash": "328fc009d82d",
       "reason": "Unsettled: Wikipedia gives Moldoveanu as 2,545 m, other references 2,544 m."
+    },
+    {
+      "id": "fact.RS.P1589",
+      "status": "rejected",
+      "hash": "726b02f671d6",
+      "reason": "Trivial: a river name without elevation or context teaches nothing memorable about Serbia."
+    },
+    {
+      "id": "fact.RS.Q143042",
+      "status": "edited",
+      "hash": "c468bcc7cae2",
+      "text": {
+        "de": "Serbien – im Kloster Studenica sind die Marienkirche und die Königskirche beide aus weißem Marmor gebaut.",
+        "en": "Serbia – at Studenica Monastery, the Virgin's Church and the King's Church are both made of white marble."
+      },
+      "reason": "The English \"dedicated to the Virgin and to the King\" is false: the King's Church is named after its founder, King Milutin, and is dedicated to Saints Joachim and Anne."
+    },
+    {
+      "id": "fact.RS.Q904128",
+      "status": "accepted",
+      "hash": "77f79a22e48e"
     },
     {
       "id": "fact.RS.area-vs-germany",
@@ -2281,6 +3599,31 @@
       "hash": "2817391820fc"
     },
     {
+      "id": "fact.SA.Q20643274",
+      "status": "edited",
+      "hash": "81633644a0de",
+      "text": {
+        "de": "Saudi-Arabien – in Felsen der Wüste um Ha'il ritzten frühe Menschen Bilder und Inschriften; die Stätten sind UNESCO-Welterbe.",
+        "en": "Saudi Arabia – ancient people carved petroglyphs and inscriptions into desert rocks of the Ha'il Region, now a World Heritage Site."
+      },
+      "reason": "There is no \"Ha'il desert\"; the sites lie in the deserts of the Ha'il Region."
+    },
+    {
+      "id": "fact.SA.Q27356",
+      "status": "accepted",
+      "hash": "c78f59a364e9"
+    },
+    {
+      "id": "fact.SA.Q311341",
+      "status": "edited",
+      "hash": "fbce225b6893",
+      "text": {
+        "de": "Saudi-Arabien – die Oase al-Ahsa, ein UNESCO-Welterbe, ist so groß, dass mehrere Städte und viele Dörfer in ihr liegen.",
+        "en": "Saudi Arabia – the Al-Ahsa Oasis, a World Heritage Site, is so large that several cities and many villages lie within it."
+      },
+      "reason": "Naming a governorate after an oasis teaches nothing; the lead's oasis holding whole cities and villages is the memorable fact."
+    },
+    {
       "id": "fact.SA.area-vs-germany",
       "status": "accepted",
       "hash": "09c227e7d471"
@@ -2322,6 +3665,24 @@
       "hash": "e9eaaa7beb6c"
     },
     {
+      "id": "fact.SD.Q15278408",
+      "status": "rejected",
+      "hash": "3097257c0b95",
+      "reason": "Trivial: it only restates the World Heritage designation and names no feature of the sites worth learning."
+    },
+    {
+      "id": "fact.SD.Q3962345",
+      "status": "rejected",
+      "hash": "97ea6bededf5",
+      "reason": "Trivial: it only restates the World Heritage designation, and the \"Island\" of Meroe, which is no island, misleads without context."
+    },
+    {
+      "id": "fact.SD.Q65937857",
+      "status": "rejected",
+      "hash": "1f96fbed689e",
+      "reason": "Trivial: it only restates the World Heritage designation and names no feature of the marine parks worth learning."
+    },
+    {
       "id": "fact.SD.area-vs-germany",
       "status": "accepted",
       "hash": "2e83ae4eb3c0"
@@ -2330,6 +3691,32 @@
       "id": "fact.SD.highest-point",
       "status": "accepted",
       "hash": "8c22f87ede68"
+    },
+    {
+      "id": "fact.SE.P1589",
+      "status": "rejected",
+      "hash": "d9873ff26b9b",
+      "reason": "Trivial: a town name without elevation or context teaches nothing memorable about Sweden."
+    },
+    {
+      "id": "fact.SE.Q208559",
+      "status": "edited",
+      "hash": "39b514c4e398",
+      "text": {
+        "de": "Schweden – das barocke Schloss Drottningholm ist UNESCO-Welterbe und trägt den Beinamen „schwedisches Versailles“.",
+        "en": "Sweden – Drottningholm Palace, a Baroque World Heritage Site, is nicknamed “Sweden’s Versailles”."
+      },
+      "reason": "\"Swedish\" names the official language; the English nickname reads \"Sweden's Versailles\" instead."
+    },
+    {
+      "id": "fact.SE.Q213988",
+      "status": "edited",
+      "hash": "9aac3e17a7e3",
+      "text": {
+        "de": "Schweden – der Waldfriedhof Skogskyrkogården ist Welterbe; seine Anlage zeigt den Weg vom nordischen Klassizismus zum Funktionalismus.",
+        "en": "Sweden – Skogskyrkogården, the Woodland Cemetery, is a World Heritage Site whose design traces Nordic Classicism's path to functionalism."
+      },
+      "reason": "The English \"is a Woodland Cemetery that … designed\" is clumsy, and naming two architects teaches little; the lead's style transition gives it substance."
     },
     {
       "id": "fact.SE.highest-point",
@@ -2387,6 +3774,17 @@
       "hash": "3423349dcfea"
     },
     {
+      "id": "fact.SL.Q127463879",
+      "status": "rejected",
+      "hash": "4c5398b38878",
+      "reason": "Trivial and redundant: it only lists the listing's parts, fact.SL.Q1512159 teaches the Gola rainforest better, and \"links/verbindet\" wrongly suggests a physical connection."
+    },
+    {
+      "id": "fact.SL.Q1512159",
+      "status": "accepted",
+      "hash": "0e71e9e6643d"
+    },
+    {
       "id": "fact.SL.area-vs-germany",
       "status": "accepted",
       "hash": "0b981e0a5d33"
@@ -2417,6 +3815,16 @@
       "hash": "d7c3e7affed0"
     },
     {
+      "id": "fact.SN.Q244347",
+      "status": "accepted",
+      "hash": "cbe230b58f48"
+    },
+    {
+      "id": "fact.SN.Q733676",
+      "status": "accepted",
+      "hash": "88018cc29cb0"
+    },
+    {
       "id": "fact.SN.currency-shared",
       "status": "accepted",
       "hash": "88671610d698"
@@ -2426,6 +3834,16 @@
       "status": "rejected",
       "hash": "acefbcb15470",
       "reason": "Unverifiable: references name Felo Barkere at 638 m or a ridge near Népen Diakha at 648 m, not Népin Cliff at 531 m."
+    },
+    {
+      "id": "fact.SO.P1589",
+      "status": "edited",
+      "hash": "22917fc28726",
+      "text": {
+        "de": "Somalia – kein Festlandstaat seines Kontinents hat eine längere Küste; sie liegt am Golf von Aden und am Indischen Ozean.",
+        "en": "Somalia – it has the longest coastline of any country on its continent's mainland, along the Gulf of Aden and the Indian Ocean."
+      },
+      "reason": "\"which runs along the Indian Ocean\" omits the Gulf of Aden coast, and the English negation reads awkwardly."
     },
     {
       "id": "fact.SO.highest-point",
@@ -2449,6 +3867,16 @@
       "hash": "185d01f6c402"
     },
     {
+      "id": "fact.SS.P1589",
+      "status": "accepted",
+      "hash": "74a3502a0a8e"
+    },
+    {
+      "id": "fact.SS.Q60848196",
+      "status": "accepted",
+      "hash": "38202e19cfd5"
+    },
+    {
       "id": "fact.SS.highest-point",
       "status": "accepted",
       "hash": "09834d5bebd3"
@@ -2457,6 +3885,11 @@
       "id": "fact.SS.landlocked",
       "status": "accepted",
       "hash": "2bd0d2cc7391"
+    },
+    {
+      "id": "fact.ST.Q140698922",
+      "status": "accepted",
+      "hash": "947afacbdeec"
     },
     {
       "id": "fact.ST.area-vs-germany",
@@ -2470,6 +3903,26 @@
       "reason": "The peak's name Pico de São Tomé repeats the capital, which the card-value guard forbids; no wording avoids it."
     },
     {
+      "id": "fact.SV.P1589",
+      "status": "edited",
+      "hash": "3cb6252f1ac6",
+      "text": {
+        "de": "El Salvador – das kleinste Land Zentralamerikas liegt am Pazifik, in einem Erdbebengebiet.",
+        "en": "El Salvador – Central America's smallest country lies on the Pacific, in an earthquake zone."
+      },
+      "reason": "\"Its lowest point is the Pacific\" holds for every coastal country; the edit keeps the anchor as the country's coast. The German drops \"mitten\", which the lead does not say."
+    },
+    {
+      "id": "fact.SV.Q27985",
+      "status": "edited",
+      "hash": "8fa3262ffda6",
+      "text": {
+        "de": "El Salvador – Joya de Cerén, ein unter Vulkanasche begrabenes Maya-Bauerndorf, wird oft mit Pompeji verglichen.",
+        "en": "El Salvador – Joya de Cerén, a Maya farming village buried under volcanic ash, is often compared to Pompeii."
+      },
+      "reason": "The nickname \"Pompeii of the Americas\" gives away the continent card; both texts keep only the comparison with Pompeii."
+    },
+    {
       "id": "fact.SV.area-vs-germany",
       "status": "accepted",
       "hash": "8a62daf791e7"
@@ -2478,6 +3931,21 @@
       "id": "fact.SV.highest-point",
       "status": "accepted",
       "hash": "6733353a5bfa"
+    },
+    {
+      "id": "fact.SY.Q272680",
+      "status": "accepted",
+      "hash": "95bb19a2a57b"
+    },
+    {
+      "id": "fact.SY.Q393841",
+      "status": "accepted",
+      "hash": "d1701a82a7d5"
+    },
+    {
+      "id": "fact.SY.Q5747",
+      "status": "accepted",
+      "hash": "4b0b09a6dbb6"
     },
     {
       "id": "fact.SY.highest-point",
@@ -2547,6 +4015,21 @@
       "hash": "cded549ef925"
     },
     {
+      "id": "fact.TH.Q1025100",
+      "status": "accepted",
+      "hash": "a7c7bc5a7577"
+    },
+    {
+      "id": "fact.TH.Q422995",
+      "status": "accepted",
+      "hash": "32492434ce64"
+    },
+    {
+      "id": "fact.TH.Q584125",
+      "status": "accepted",
+      "hash": "7a22479a7017"
+    },
+    {
       "id": "fact.TH.driving-side",
       "status": "accepted",
       "hash": "5a37c601bb95"
@@ -2555,6 +4038,26 @@
       "id": "fact.TH.highest-point",
       "status": "accepted",
       "hash": "bf6633ce90b3"
+    },
+    {
+      "id": "fact.TJ.Q1138108",
+      "status": "accepted",
+      "hash": "b33e5e05e455"
+    },
+    {
+      "id": "fact.TJ.Q3076575",
+      "status": "edited",
+      "hash": "70eb848d6560",
+      "text": {
+        "de": "Tadschikistan – Der Pamir-Nationalpark schützt Hochgebirge im Osten des Landes und ist Weltnaturerbe.",
+        "en": "Tajikistan – Pamir National Park protects high mountains in the east of the country and is a World Heritage Site."
+      },
+      "reason": "The draft disagrees with the lead on which name is official, and \"Tajik National Park\" names the official language; both texts use only the name Pamir National Park."
+    },
+    {
+      "id": "fact.TJ.Q422929",
+      "status": "accepted",
+      "hash": "12f449b72709"
     },
     {
       "id": "fact.TJ.area-vs-germany",
@@ -2598,6 +4101,26 @@
       "hash": "4bdd3597c932"
     },
     {
+      "id": "fact.TM.Q193325",
+      "status": "accepted",
+      "hash": "2a9dcb09f573"
+    },
+    {
+      "id": "fact.TM.Q48472",
+      "status": "accepted",
+      "hash": "5e73321ac54a"
+    },
+    {
+      "id": "fact.TM.Q854672",
+      "status": "edited",
+      "hash": "aad813dd3fca",
+      "text": {
+        "de": "Turkmenistan – Nisa war die erste Hauptstadt der Parther; ihr Beiname Mithridatkert bedeutet „Festung des Mithradates“.",
+        "en": "Turkmenistan – Nisa was the first capital of the Parthians; its other name, Mithridatkert, means 'fortress of Mithradates'."
+      },
+      "reason": "'erste Hauptsitz' is clumsy German for the lead's 'erste Hauptstadt', and Mithridatkert is one of several names, not the name."
+    },
+    {
       "id": "fact.TM.highest-point",
       "status": "rejected",
       "hash": "afa40570f9c0",
@@ -2637,6 +4160,31 @@
       "id": "fact.TO.highest-point",
       "status": "accepted",
       "hash": "c0349620a50d"
+    },
+    {
+      "id": "fact.TR.Q192522",
+      "status": "edited",
+      "hash": "c77f74677d2d",
+      "text": {
+        "de": "Türkei – Çatalhöyük nahe Konya gilt als erste Großsiedlung der Weltgeschichte; der Name bedeutet etwa „Gabelhügel“.",
+        "en": "Türkiye – Çatalhöyük near Konya is considered the first large town in human history; its name roughly means “fork mound”."
+      },
+      "reason": "'counts as' is a Germanism in English; \"Turkish name\" names the official language and becomes \"name\"."
+    },
+    {
+      "id": "fact.TR.Q214944",
+      "status": "edited",
+      "hash": "9533896a878b",
+      "text": {
+        "de": "Türkei – Die Steinpfeiler von Göbekli Tepe, dem „bauchigen Hügel“, zählen zu den ältesten bekannten Megalithen der Welt.",
+        "en": "Türkiye – Göbekli Tepe, or 'Potbelly Hill', holds huge carved stone pillars ranking among the oldest known megaliths on Earth."
+      },
+      "reason": "'Dickbauchhügel' is an invented German rendering; 'bauchiger Hügel' is the usual German gloss of the name."
+    },
+    {
+      "id": "fact.TR.Q22647",
+      "status": "accepted",
+      "hash": "358bc221bae5"
     },
     {
       "id": "fact.TR.area-vs-germany",
@@ -2694,6 +4242,16 @@
       "hash": "4f40cf93ad34"
     },
     {
+      "id": "fact.TW.P1622",
+      "status": "edited",
+      "hash": "7f33f5592db4",
+      "text": {
+        "de": "Taiwan – In Taiwan, dessen Hauptinsel früher Formosa hieß, herrscht Rechtsverkehr.",
+        "en": "Taiwan – Traffic keeps to the right in Taiwan, whose main island was once known as Formosa."
+      },
+      "reason": "'On the main island' wrongly implies right-hand traffic applies only there; the statement is about all of Taiwan."
+    },
+    {
       "id": "fact.TW.area-vs-germany",
       "status": "accepted",
       "hash": "4e747fb6a817"
@@ -2722,6 +4280,26 @@
         "en": "Tanzania – highest point: Kibo on Mount Kilimanjaro, 5,895 m."
       },
       "reason": "'Mount Kibo' is unnatural; Kibo is Kilimanjaro's summit cone, and players know the mountain as Kilimanjaro."
+    },
+    {
+      "id": "fact.UA.Q184429",
+      "status": "edited",
+      "hash": "5b26d6e56522",
+      "text": {
+        "de": "Ukraine – Ein kleiner Teil des Donaudeltas, des am besten erhaltenen Flussdeltas des Kontinents, liegt im Land.",
+        "en": "Ukraine – A small part of the Danube Delta, the continent’s best-preserved river delta, lies within the country."
+      },
+      "reason": "The Danube Delta World Heritage Site lies in Romania only, so calling the Ukrainian part World Heritage misleads; the lead's best-preserved claim carries the fact, saying \"the continent\" so no card answer is named."
+    },
+    {
+      "id": "fact.UA.Q192243",
+      "status": "accepted",
+      "hash": "5026e87b9e08"
+    },
+    {
+      "id": "fact.UA.Q830054",
+      "status": "accepted",
+      "hash": "a64eedb520e0"
     },
     {
       "id": "fact.UA.highest-point",
@@ -2782,6 +4360,22 @@
       "id": "fact.US.lowest-point",
       "status": "accepted",
       "hash": "8a6809fc0db6"
+    },
+    {
+      "id": "fact.UY.Q26721344",
+      "status": "accepted",
+      "hash": "75f80eb71a5c"
+    },
+    {
+      "id": "fact.UY.Q29905581",
+      "status": "rejected",
+      "hash": "3a9ba6b3955a",
+      "reason": "Trivial: it only names a World Heritage Site without saying what it is or why it matters, so it teaches nothing memorable."
+    },
+    {
+      "id": "fact.UY.Q9643691",
+      "status": "accepted",
+      "hash": "62c52a51200a"
     },
     {
       "id": "fact.UY.highest-point",
@@ -2855,6 +4449,21 @@
       "reason": "Wikipedia gives La Soufrière as 1,235 m, not 1,220 m, and the number cannot be edited."
     },
     {
+      "id": "fact.VE.Q1061531",
+      "status": "accepted",
+      "hash": "8d6ec8d81123"
+    },
+    {
+      "id": "fact.VE.Q1244337",
+      "status": "edited",
+      "hash": "b441256f1c9c",
+      "text": {
+        "de": "Venezuela – Der Nationalpark Canaima umfasst große Teile der Gran Sabana im Südosten des Landes und ist UNESCO-Welterbe.",
+        "en": "Venezuela – Canaima National Park, a World Heritage Site, covers much of the Gran Sabana region in the country’s southeast."
+      },
+      "reason": "\"Bolívar State\" names the currency; both texts place the park in the country's southeast instead."
+    },
+    {
       "id": "fact.VE.area-vs-germany",
       "status": "accepted",
       "hash": "107b3c7b6615"
@@ -2864,6 +4473,31 @@
       "status": "rejected",
       "hash": "33f0e1dedc81",
       "reason": "The peak's name Pico Bolívar repeats the currency, which the card-value guard forbids; no wording avoids it."
+    },
+    {
+      "id": "fact.VN.P610",
+      "status": "accepted",
+      "hash": "856c02cac93a"
+    },
+    {
+      "id": "fact.VN.Q190128",
+      "status": "accepted",
+      "hash": "8d9948cc27e9"
+    },
+    {
+      "id": "fact.VN.Q23513",
+      "status": "accepted",
+      "hash": "c90fa01ea623"
+    },
+    {
+      "id": "fact.VU.Q1072369",
+      "status": "edited",
+      "hash": "ae88bc3acd74",
+      "text": {
+        "de": "Vanuatu – Chief Roi Mata’s Domain und Kuk in Papua-Neuguinea waren die ersten Weltkulturerbestätten unabhängiger Pazifikstaaten.",
+        "en": "Vanuatu – Chief Roi Mata’s Domain and Papua New Guinea’s Kuk were the first cultural World Heritage Sites of independent Pacific nations."
+      },
+      "reason": "The English drops 'cultural', and East Rennell (1998) predates it as a natural site; the lead's claim is the first cultural site, shared with Kuk, stated without the uncited year."
     },
     {
       "id": "fact.VU.area-vs-germany",
@@ -2912,9 +4546,44 @@
       "hash": "2373419fa85d"
     },
     {
+      "id": "fact.YE.Q138986",
+      "status": "accepted",
+      "hash": "fc1cbb06c36e"
+    },
+    {
+      "id": "fact.YE.Q192518",
+      "status": "accepted",
+      "hash": "4b134df54fbd"
+    },
+    {
+      "id": "fact.YE.Q2860218",
+      "status": "edited",
+      "hash": "810bcb710085",
+      "text": {
+        "de": "Jemen – Der Sokotra-Archipel im Indischen Ozean liegt näher an Somalia als am jemenitischen Festland und ist UNESCO-Welterbe.",
+        "en": "Yemen – the Socotra Archipelago, a World Heritage Site in the Indian Ocean, lies closer to Somalia than to the Yemeni mainland."
+      },
+      "reason": "\"Horn of Africa\" gives away the continent card; both texts place the archipelago relative to Somalia instead."
+    },
+    {
       "id": "fact.YE.highest-point",
       "status": "accepted",
       "hash": "b1dadbcaa646"
+    },
+    {
+      "id": "fact.ZA.Q1130112",
+      "status": "accepted",
+      "hash": "306188904ded"
+    },
+    {
+      "id": "fact.ZA.Q192493",
+      "status": "accepted",
+      "hash": "24105324a8e0"
+    },
+    {
+      "id": "fact.ZA.Q330095",
+      "status": "accepted",
+      "hash": "4f872d38552e"
     },
     {
       "id": "fact.ZA.area-vs-germany",
