@@ -246,7 +246,7 @@ func pairedLatin(terms []phraseTerm, i int) string {
 }
 
 // checkWiktionaryCodes reports a wiktionaryCodes entry that maps a code to itself, or to a code and script no table
-// holds, as problems, and the official languages without a table row as one warn line.
+// holds, as problems, and the languages without a table row as one warn line.
 func checkWiktionaryCodes(codes map[string]content.WiktionaryCode, tables phraseTables, languages []string) (warnings, problems []string) {
 	for _, lang := range slices.Sorted(maps.Keys(codes)) {
 		wc := codes[lang]
@@ -269,7 +269,7 @@ func checkWiktionaryCodes(codes map[string]content.WiktionaryCode, tables phrase
 		}
 	}
 	if len(missing) > 0 {
-		warnings = append(warnings, fmt.Sprintf("%d official languages have no Wiktionary row: %s", len(missing), strings.Join(missing, " ")))
+		warnings = append(warnings, fmt.Sprintf("%d languages have no Wiktionary row: %s", len(missing), strings.Join(missing, " ")))
 	}
 	return warnings, problems
 }

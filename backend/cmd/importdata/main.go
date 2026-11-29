@@ -148,7 +148,7 @@ func run(rootDir string, o options, stdout, stderr io.Writer) int {
 		}
 	}
 	if len(unphrased) > 0 {
-		warnings = append(warnings, fmt.Sprintf("%d official languages ship no phrase set: %s", len(unphrased), strings.Join(unphrased, " ")))
+		warnings = append(warnings, fmt.Sprintf("%d languages ship no phrase set: %s", len(unphrased), strings.Join(unphrased, " ")))
 	}
 	for _, w := range warnings {
 		_, _ = fmt.Fprintln(stderr, "warn: "+w)

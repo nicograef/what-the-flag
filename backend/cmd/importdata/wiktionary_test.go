@@ -55,11 +55,11 @@ func TestExtractPhrases(t *testing.T) {
 			map[string]content.WiktionaryCode{"zh": {Code: "cmn", Script: "Hans"}}, "zh", []country.Word{{Key: "hello", Word: "谢谢", Transliteration: "xièxie"}}, "", ""},
 		{"Hani for Hans", `<li>Chinese:<dl><dd>Mandarin: <span class="Hani" lang="cmn">你好</span> (<span lang="cmn-Latn" class="tr Latn">nǐ hǎo</span>)</dd></dl></li>`,
 			map[string]content.WiktionaryCode{"zh": {Code: "cmn", Script: "Hans"}}, "zh", []country.Word{{Key: "hello", Word: "你好", Transliteration: "nǐ hǎo"}}, "", ""},
-		{"term to be checked", hungarian + unchecked, nil, "fj", nil, "", "1 official languages have no Wiktionary row: fj"},
+		{"term to be checked", hungarian + unchecked, nil, "fj", nil, "", "1 languages have no Wiktionary row: fj"},
 		{"wiktionary code maps to itself", hungarian, map[string]content.WiktionaryCode{"hu": {Code: "hu"}}, "hu",
 			[]country.Word{{Key: "hello", Word: "szia"}}, "wiktionaryCodes maps hu to itself", ""},
 		{"wiktionary code without a table", hungarian, map[string]content.WiktionaryCode{"zh": {Code: "cmn"}}, "zh",
-			nil, "wiktionaryCodes maps zh to cmn, which no Wiktionary table holds", "1 official languages have no Wiktionary row: zh"},
+			nil, "wiktionaryCodes maps zh to cmn, which no Wiktionary table holds", "1 languages have no Wiktionary row: zh"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
