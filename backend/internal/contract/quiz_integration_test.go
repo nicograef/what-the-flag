@@ -886,3 +886,31 @@ func TestReadRateLimit(t *testing.T) {
 	}
 	decodeQuiz[leaderboard](t, newClient(t, srv).get(paths[0]), http.StatusOK)
 }
+
+func TestPreviewRateLimit(t *testing.T) {
+	srv := newServer(t)
+	c := newClient(t, srv)
+	shareID := finishedShare(t, c, "crawled", 0)
+	// The preview bucket: a burst of 240, then one more request every 250 ms.
+	for i := 0; ; i++ {
+		resp := c.get("/api/shares/" + shareID + "/preview.png")
+		if resp.StatusCode == http.StatusOK {
+			_ = resp.Body.Close()
+			if i >= 480 {
+				t.Fatalf("%d previews allowed, want a refusal after the burst of 240", i+1)
+			}
+			continue
+		}
+		if i < 240 {
+			t.Fatalf("preview %d: status %d, want 200 within the burst", i+1, resp.StatusCode)
+		}
+		if retry, err := strconv.Atoi(resp.Header.Get("Retry-After")); err != nil || retry < 1 {
+			t.Fatalf("Retry-After = %q, want whole seconds", resp.Header.Get("Retry-After"))
+		}
+		expectError(t, resp, http.StatusTooManyRequests, "rate_limited")
+		break
+	}
+	if got := decode[shared](t, c.get("/api/shares/"+shareID), http.StatusOK); got != (shared{"crawled", 0}) {
+		t.Fatalf("share after the preview bucket ran dry = %+v, want crawled with 0", got)
+	}
+}
