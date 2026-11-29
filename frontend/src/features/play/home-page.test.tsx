@@ -200,6 +200,16 @@ it("credits: the page lists the six data sources", async () => {
     "flag-iconsFlaggenMIT",
   ]);
   expect(
+    sources.map((li) => within(li).getByRole("link").getAttribute("href")),
+  ).toEqual([
+    "https://github.com/mledoze/countries",
+    "https://www.wikidata.org",
+    "https://github.com/unicode-org/cldr-json",
+    "https://www.wikipedia.org",
+    "https://en.wiktionary.org",
+    "https://github.com/lipis/flag-icons",
+  ]);
+  expect(
     screen.getByRole("link", { name: "Alle Angaben im Detail" }),
   ).toHaveAttribute("href", expect.stringMatching(/\/NOTICE$/));
 });

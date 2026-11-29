@@ -15,7 +15,7 @@ const dataSources = [
   },
   {
     name: "Wikipedia",
-    url: "https://en.wikipedia.org",
+    url: "https://www.wikipedia.org",
     licence: "CC BY-SA 4.0",
   },
   {

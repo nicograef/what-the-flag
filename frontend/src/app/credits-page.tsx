@@ -34,7 +34,7 @@ export function CreditsPage(): ReactNode {
               <span className="flex min-w-0 flex-col gap-0.5">
                 <a
                   href={source.url}
-                  className="w-fit text-[19px] font-extrabold hover:text-emphasis"
+                  className="inline-flex min-h-11 w-fit items-center text-[19px] font-extrabold hover:text-emphasis"
                 >
                   {source.name}
                 </a>
