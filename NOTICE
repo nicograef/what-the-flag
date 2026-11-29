@@ -2,7 +2,7 @@ What The Flag
 https://what-the-flag.de
 
 Code: MIT, full text in LICENSE.
-Fonts: OFL-1.1, full text in each package's LICENSE; the Fonts section names them.
+Fonts: OFL-1.1, full text in each package's LICENSE or beside the embedded files; the Fonts section names them.
 Data: ODbL-1.0, full text in data/LICENSE. These paths are ODbL-1.0:
   data/overrides.json
   data/currency-units.json
@@ -65,10 +65,13 @@ lipis/flag-icons
   Full text: data/sources/flag-icons/LICENSE
 
 Fonts. The SPA bundles them from Fontsource; frontend/pnpm-lock.yaml pins the packages.
+The backend embeds two static Archivo files for the link preview.
 
 Archivo
   URL:       https://github.com/Omnibus-Type/Archivo
   Package:   @fontsource-variable/archivo
+  Backend:   the static Bold and ExtraBold TTFs, embedded in backend/internal/preview/fonts/;
+             full text in backend/internal/preview/fonts/OFL.txt
   Licence:   OFL-1.1
   Copyright: Copyright 2020 The Archivo Project Authors
 
