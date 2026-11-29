@@ -6,9 +6,14 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"image"
+	_ "image/png"
 	"io"
 	"net/http"
+	"net/http/httptest"
 	"net/url"
+	"os"
+	"path/filepath"
 	"strconv"
 	"strings"
 	"sync"
@@ -688,12 +693,8 @@ func TestMe(t *testing.T) {
 func TestShare(t *testing.T) {
 	srv := newServer(t)
 	c := newClient(t, srv)
-	s := playScore(t, c, map[string]any{"name": "sharer"}, 1)
-	res := readState(t, c, s.RunID).Result
-	if res == nil {
-		t.Fatal("an ended run has no result")
-	}
-	path := "/api/shares/" + res.ShareID
+	shareID := finishedShare(t, c, "sharer", 1)
+	path := "/api/shares/" + shareID
 
 	resp := c.get(path)
 	if cookies := resp.Header.Values("Set-Cookie"); len(cookies) != 0 {
@@ -703,23 +704,109 @@ func TestShare(t *testing.T) {
 		t.Fatalf("share = %+v, want sharer with 1", got)
 	}
 
-	playing := startRun(t, newClient(t, srv), map[string]any{"name": "playing"})
-	var playingShare string
-	if err := postgres.TestPool(t).QueryRow(context.Background(),
-		`SELECT share_id FROM runs WHERE id = $1`, playing.RunID).Scan(&playingShare); err != nil {
-		t.Fatalf("share id of %s: %v", playing.RunID, err)
-	}
-	for _, id := range []string{"nope", "00000000-0000-4000-8000-000000000000", playingShare} {
+	for _, id := range []string{"nope", "00000000-0000-4000-8000-000000000000", playingShare(t, srv)} {
 		expectError(t, c.get("/api/shares/"+id), http.StatusNotFound, "share_not_found")
 	}
 
-	// make hide's statement, given the share id.
+	hideSharer(t, shareID)
+	expectError(t, c.get(path), http.StatusNotFound, "share_not_found")
+}
+
+// finishedShare plays a run of name to score with c and returns its share id.
+func finishedShare(t *testing.T, c *client, name string, score int) string {
+	t.Helper()
+	s := playScore(t, c, map[string]any{"name": name}, score)
+	res := readState(t, c, s.RunID).Result
+	if res == nil {
+		t.Fatal("an ended run has no result")
+	}
+	return res.ShareID
+}
+
+// playingShare starts a run with a new client and returns the share id of the run, still playing.
+func playingShare(t *testing.T, srv *httptest.Server) string {
+	t.Helper()
+	playing := startRun(t, newClient(t, srv), map[string]any{"name": "playing"})
+	var id string
+	if err := postgres.TestPool(t).QueryRow(context.Background(),
+		`SELECT share_id FROM runs WHERE id = $1`, playing.RunID).Scan(&id); err != nil {
+		t.Fatalf("share id of %s: %v", playing.RunID, err)
+	}
+	return id
+}
+
+// hideSharer runs make hide's statement, given the share id.
+func hideSharer(t *testing.T, shareID string) {
+	t.Helper()
 	if _, err := postgres.TestPool(t).Exec(context.Background(),
 		`UPDATE runs SET hidden = true WHERE player_id IN (SELECT player_id FROM runs WHERE $1 IN (id, share_id))`,
-		res.ShareID); err != nil {
+		shareID); err != nil {
 		t.Fatalf("hide sharer: %v", err)
 	}
-	expectError(t, c.get(path), http.StatusNotFound, "share_not_found")
+}
+
+func TestSharePreviewImage(t *testing.T) {
+	srv := newServer(t)
+	t.Run("renders", func(t *testing.T) {
+		for _, tt := range []struct {
+			file, name, query string
+			score             int
+		}{
+			{"latin-de.png", "Zoë", "", 7},
+			{"long-en.png", "Maximiliane Schröder", "?l=en&v=1", 123},
+			{"cyrillic-de.png", "Анастасия", "?l=de&v=1", 42},
+		} {
+			c := newClient(t, srv)
+			shareID := finishedShare(t, c, tt.name, 1)
+			// Playing to 123 takes minutes, so the stored score is set directly; the hide keeps it off the top list.
+			t.Cleanup(func() { hideSharer(t, shareID) })
+			if _, err := postgres.TestPool(t).Exec(context.Background(),
+				`UPDATE runs SET score = $2 WHERE share_id = $1`, shareID, tt.score); err != nil {
+				t.Fatalf("set score of %s: %v", shareID, err)
+			}
+			resp := c.get("/api/shares/" + shareID + "/preview.png" + tt.query)
+			png := expectPreview(t, resp)
+			if cookies := resp.Header.Values("Set-Cookie"); len(cookies) != 0 {
+				t.Fatalf("%s: the preview image set cookies %v", tt.file, cookies)
+			}
+			if dir := os.Getenv("PREVIEW_DIR"); dir != "" {
+				if err := os.MkdirAll(dir, 0o750); err != nil {
+					t.Fatalf("create %s: %v", dir, err)
+				}
+				if err := os.WriteFile(filepath.Join(dir, tt.file), png, 0o600); err != nil {
+					t.Fatalf("write %s: %v", tt.file, err)
+				}
+			}
+		}
+	})
+}
+
+// expectPreview checks a preview image answer: 200, a 1200×630 PNG under 300 000 bytes, cacheable for an hour.
+// It returns the PNG.
+func expectPreview(t *testing.T, resp *http.Response) []byte {
+	t.Helper()
+	defer func() { _ = resp.Body.Close() }()
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		t.Fatalf("read body: %v", err)
+	}
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("status = %d, want 200; body %s", resp.StatusCode, body)
+	}
+	if got := resp.Header.Get("Content-Type"); got != "image/png" {
+		t.Fatalf("Content-Type = %q, want image/png", got)
+	}
+	if got := resp.Header.Get("Cache-Control"); got != "public, max-age=3600" {
+		t.Fatalf("Cache-Control = %q, want public, max-age=3600", got)
+	}
+	if len(body) >= 300000 {
+		t.Fatalf("preview has %d bytes, want under 300000", len(body))
+	}
+	cfg, format, err := image.DecodeConfig(bytes.NewReader(body))
+	if err != nil || format != "png" || cfg.Width != 1200 || cfg.Height != 630 {
+		t.Fatalf("preview = %s %d×%d (%v), want a 1200×630 png", format, cfg.Width, cfg.Height, err)
+	}
+	return body
 }
 
 func TestBestPrevious(t *testing.T) {

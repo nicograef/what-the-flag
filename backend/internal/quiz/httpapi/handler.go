@@ -9,6 +9,7 @@ import (
 	"github.com/google/uuid"
 
 	"github.com/nicograef/what-the-flag/internal/httpx"
+	"github.com/nicograef/what-the-flag/internal/preview"
 	"github.com/nicograef/what-the-flag/internal/quiz"
 	"github.com/nicograef/what-the-flag/internal/ratelimit"
 )
@@ -19,34 +20,40 @@ type Handler struct {
 	players Players
 	pr      *presenter
 	limits  Limits
+	preview *preview.Renderer
 }
 
-// Limits rate-limit run starts and reads. Each kind has a bucket per client key and per network
-// key; run starts also share a global bucket.
+// Limits rate-limit run starts, reads and link previews. Each kind has a bucket per client key and per
+// network key; run starts also share a global bucket.
 type Limits struct {
-	Start        *ratelimit.Limiter
-	StartNetwork *ratelimit.Limiter
-	StartGlobal  *ratelimit.Limiter
-	Read         *ratelimit.Limiter
-	ReadNetwork  *ratelimit.Limiter
+	Start          *ratelimit.Limiter
+	StartNetwork   *ratelimit.Limiter
+	StartGlobal    *ratelimit.Limiter
+	Read           *ratelimit.Limiter
+	ReadNetwork    *ratelimit.Limiter
+	Preview        *ratelimit.Limiter
+	PreviewNetwork *ratelimit.Limiter
 }
 
 // NewLimits returns the limits. Run starts: 60 per client and one more every 5 s, four times that per IPv6 /48,
 // 600 in all and one more every 100 ms. Reads: 120 per client and one more every 500 ms,
-// four times that per IPv6 /48.
+// four times that per IPv6 /48. Link previews: 240 per client and one more every 250 ms, four times that per
+// IPv6 /48, so crawlers cannot drain players' reads.
 func NewLimits(now func() time.Time) Limits {
 	return Limits{
-		Start:        ratelimit.New(60, 5*time.Second, now),
-		StartNetwork: ratelimit.New(240, 1250*time.Millisecond, now),
-		StartGlobal:  ratelimit.New(600, 100*time.Millisecond, now),
-		Read:         ratelimit.New(120, 500*time.Millisecond, now),
-		ReadNetwork:  ratelimit.New(480, 125*time.Millisecond, now),
+		Start:          ratelimit.New(60, 5*time.Second, now),
+		StartNetwork:   ratelimit.New(240, 1250*time.Millisecond, now),
+		StartGlobal:    ratelimit.New(600, 100*time.Millisecond, now),
+		Read:           ratelimit.New(120, 500*time.Millisecond, now),
+		ReadNetwork:    ratelimit.New(480, 125*time.Millisecond, now),
+		Preview:        ratelimit.New(240, 250*time.Millisecond, now),
+		PreviewNetwork: ratelimit.New(960, 62500*time.Microsecond, now),
 	}
 }
 
 // NewHandler returns a Handler over svc and players; cat supplies the flag keys and labels of the responses.
 func NewHandler(svc *quiz.Service, players Players, cat quiz.Catalogue, limits Limits) *Handler {
-	return &Handler{svc: svc, players: players, pr: newPresenter(cat), limits: limits}
+	return &Handler{svc: svc, players: players, pr: newPresenter(cat), limits: limits, preview: preview.NewRenderer()}
 }
 
 // Register adds the quiz routes to mux.
@@ -57,6 +64,7 @@ func (h *Handler) Register(mux *http.ServeMux) {
 	mux.HandleFunc("GET /api/leaderboard", h.leaderboard)
 	mux.HandleFunc("GET /api/me", h.me)
 	mux.HandleFunc("GET /api/shares/{id}", h.share)
+	mux.HandleFunc("GET /api/shares/{id}/preview.png", h.previewImage)
 }
 
 // allowStart takes a token from the client's, its network's and the global bucket, and answers a refusal with 429.
@@ -70,6 +78,12 @@ func (h *Handler) allowStart(w http.ResponseWriter, r *http.Request) bool {
 func (h *Handler) allowRead(w http.ResponseWriter, r *http.Request) bool {
 	ok, wait := ratelimit.AllowAll(clientSteps(r, h.limits.Read, h.limits.ReadNetwork)...)
 	return allowed(w, r, ok, wait, "too many reads; retry later")
+}
+
+// allowPreview takes a token from the client's and its network's preview bucket, and answers a refusal with 429.
+func (h *Handler) allowPreview(w http.ResponseWriter, r *http.Request) bool {
+	ok, wait := ratelimit.AllowAll(clientSteps(r, h.limits.Preview, h.limits.PreviewNetwork)...)
+	return allowed(w, r, ok, wait, "too many preview requests; retry later")
 }
 
 // clientSteps returns the client's bucket in perClient and, for an IPv6 client, its network's in perNetwork.
