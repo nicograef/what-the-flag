@@ -181,7 +181,12 @@ export function LeaderboardPage(): ReactNode {
           <StatPair
             cells={[
               { label: t.yourRecord, value: own.worldBest, glyph: "trophy" },
-              { label: t.yourRank, value: own.worldRank, glyph: "podium" },
+              {
+                label: t.yourRank,
+                value: own.worldRank,
+                glyph: "podium",
+                emphasis: true,
+              },
             ]}
           />
         )}

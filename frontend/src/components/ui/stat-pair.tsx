@@ -10,6 +10,8 @@ export interface StatCell {
   glyph?: "trophy" | "podium";
   /** Makes the value a link with a chevron, such as the rank to the leaderboard. */
   to?: string;
+  /** Draws value and glyph in `emphasis`, as the player's own rank. */
+  emphasis?: boolean;
 }
 
 /** One or two labelled numbers under a 2 px rule. `record` draws it on the gold record ground. */
@@ -45,8 +47,14 @@ export function StatPair({
             <span className="tabular-nums">{cell.value}</span>
           </>
         );
-        const valueClass =
-          "flex min-h-11 items-center gap-2 text-[32px] leading-none font-black font-stretch-[75%]";
+        const valueClass = cn(
+          "flex min-h-11 items-center gap-2 text-[32px] leading-none font-black font-stretch-[75%]",
+          record
+            ? "text-record-ink"
+            : cell.emphasis
+              ? "text-emphasis"
+              : cell.to === undefined && "[&>svg]:text-foreground-muted",
+        );
         return (
           <div key={cell.label} className="flex min-w-0 flex-col">
             <dt
@@ -59,22 +67,11 @@ export function StatPair({
             </dt>
             <dd className="m-0">
               {cell.to === undefined ? (
-                <span
-                  className={cn(
-                    valueClass,
-                    !record && "[&>svg]:text-foreground-muted",
-                  )}
-                >
-                  {value}
-                </span>
+                <span className={valueClass}>{value}</span>
               ) : (
                 <Link
                   to={cell.to}
-                  className={cn(
-                    valueClass,
-                    "w-fit",
-                    record ? "text-record-ink" : "text-emphasis",
-                  )}
+                  className={cn(valueClass, "w-fit")}
                 >
                   {value}
                   <ChevronRight

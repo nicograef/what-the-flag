@@ -82,7 +82,13 @@ export function Legend(): ReactNode {
       <StatPair
         cells={[
           { label: "Rekord", value: 23, glyph: "trophy" },
-          { label: "Platz", value: 148, glyph: "podium", to: "/leaderboard" },
+          {
+            label: "Platz",
+            value: 148,
+            glyph: "podium",
+            to: "/leaderboard",
+            emphasis: true,
+          },
         ]}
       />
       <div className="bg-record-background p-4">
