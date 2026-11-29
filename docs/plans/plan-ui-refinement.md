@@ -451,14 +451,14 @@ copy.md is followed, with these fixes:
 
 ### Acceptance criteria
 
-- [ ] The goldens carry `chosenFlag`, pinned on the miss and null on the timeout: `test "$(grep -h '"chosenFlag"' backend/internal/contract/testdata/run-finished.json backend/internal/contract/testdata/run-timeout.json | tr -d ' ')" = "$(printf '"chosenFlag":"0123456789",\n"chosenFlag":null,')"`.
-- [ ] Schemas parse the goldens unchanged: `cd frontend && pnpm vitest run src/test/api-contract.test.ts`.
-- [ ] Result layouts, learning card and DYK card: `cd frontend && pnpm vitest run src/features/play/play.test.tsx -t "result layout|learning card|did-you-know|time runs out" | grep -E "Tests +[0-9]+ passed"`.
-- [ ] Replaced modules are gone: `cd frontend/src/features/play && test ! -e result-head.ts -a ! -e result-head.test.ts -a ! -e learning-sentence.ts -a ! -e learning-sentence.test.ts`.
-- [ ] Result screens render: `cd frontend && flock /tmp/wtf-gate.lock env LD_LIBRARY_PATH=/tmp/wtf-ux/libs/usr/lib/x86_64-linux-gnu FONTCONFIG_FILE=/tmp/wtf-ux/fc/fonts.conf NODE_PATH=/tmp/wtf-ui-pw/node_modules node scripts/shoot-screens.cjs phase-3 result-miss result-phrases result-record`.
+- [x] The goldens carry `chosenFlag`, pinned on the miss and null on the timeout: `test "$(grep -h '"chosenFlag"' backend/internal/contract/testdata/run-finished.json backend/internal/contract/testdata/run-timeout.json | tr -d ' ')" = "$(printf '"chosenFlag":"0123456789",\n"chosenFlag":null,')"`.
+- [x] Schemas parse the goldens unchanged: `cd frontend && pnpm vitest run src/test/api-contract.test.ts`.
+- [x] Result layouts, learning card and DYK card: `cd frontend && pnpm vitest run src/features/play/play.test.tsx -t "result layout|learning card|did-you-know|time runs out" | grep -E "Tests +[0-9]+ passed"`.
+- [x] Replaced modules are gone: `cd frontend/src/features/play && test ! -e result-head.ts -a ! -e result-head.test.ts -a ! -e learning-sentence.ts -a ! -e learning-sentence.test.ts`.
+- [x] Result screens render: `cd frontend && flock /tmp/wtf-gate.lock env LD_LIBRARY_PATH=/tmp/wtf-ux/libs/usr/lib/x86_64-linux-gnu FONTCONFIG_FILE=/tmp/wtf-ux/fc/fonts.conf NODE_PATH=/tmp/wtf-ui-pw/node_modules node scripts/shoot-screens.cjs phase-3 result-miss result-phrases result-record`.
   The lead compares with `Result-miss`, `Result-phrases`, `Result-record`, `Dyk`, `Light-result` and `Light-phrases`.
   The lead checks that the Cyrillic phrase words render in Noto, not a system face.
-- [ ] The full gate passes: `flock /tmp/wtf-gate.lock make check && flock /tmp/wtf-gate.lock make be-integration`.
+- [x] The full gate passes: `flock /tmp/wtf-gate.lock make check && flock /tmp/wtf-gate.lock make be-integration`.
 
 ## Phase 4: Home, share page, header and footer
 
