@@ -333,7 +333,7 @@ The curator reads `make data-review`, then accepts a whole kind with `make conte
     - A call sends the country's statements, its de and en leads with their ids, and the anchors already covered: derived kinds (P610 and its point, P1589 and its point, P1622) and judged drafts.
     - The inputs hash is SHA-256 over `contractVersion()` and everything sent. A call whose hash equals its `calls` entry is skipped.
   - `contract.go — contractVersion(), factPrompt()` with `prompts/facts.md` (embedded): the PRD's prompt contract, quoting the knowledge and did-you-know editorial rules.
-    The reply schema is `{drafts: [{anchor, text {de, en}, refs, lead}]}`; `lead` is an enum of the call's lead ids. `contractVersion()` follows the header decision.
+    The reply schema is `{drafts: [{anchor, text {de, en}, refs, lead}]}`; `lead` is an enum of the call's lead ids or the empty string, for a fact resting on statements alone. `contractVersion()` follows the header decision.
   - `model.go — model, anthropicModel`: `countTokens()` over `client.Messages.CountTokens`; `draft()` is wired in phase 6.
   - The dry run prints one line per call and per skip, the input-token total, and calls × 4,000 as worst-case output, thinking included. It never calls `draft()`.
 - `Makefile`: `content-draft` (`## Dry-run a draft batch, or spend with SPEND=1 after the owner's approval (SCOPE=<country codes>)`) runs `-scope="$$SCOPE" -model="$$CONTENT_MODEL" -spend="$${SPEND:-0}"`, and joins `CLASS_developer`.
@@ -349,14 +349,14 @@ The curator reads `make data-review`, then accepts a whole kind with `make conte
 
 ### Acceptance criteria
 
-- [ ] `head -n1 data/sources/wikidata/heritage.csv | grep -q '^iso2,site,labelEn,labelDe,articleDe,articleEn,sitelinks' && head -n1 data/sources/wikidata/sitelinks.csv | grep -qx 'iso2,item,articleDe,articleEn'`
-- [ ] `test -s data/sources/wikipedia/manifest.csv && test -s data/sources/wikipedia/LICENSE && test -s data/sources/wikipedia/de/Q912.txt && test -s data/sources/wikipedia/en/Q183.txt`
-- [ ] `cd backend && go test ./cmd/contentdraft -count=1 -run '^TestPlanCalls$' -v | grep -q -- '--- PASS: TestPlanCalls '`
-- [ ] `cd backend && go test ./cmd/contentdraft -count=1 -run '^TestDryRun$' -v | grep -q -- '--- PASS: TestDryRun '`
-- [ ] `make help | grep -q 'content-draft' && grep -q 'make content-draft SPEND=1. runs only after the owner approves that batch' AGENTS.md && grep -q 'anthropic-sdk-go/v2' backend/go.mod`
-- [ ] `grep -q 'Wikimedia Pageviews, Wikipedia, Wiktionary; Flaggen' frontend/src/app/messages.ts && ! grep -q '^| \[Generated content\]' docs/redesign/copy.md && ! grep -q 'when the generated-content PRD ships' docs/redesign/copy.md && grep -q 'data/drafted/' NOTICE && grep -q 'Wikipedia' data/SOURCES.md`
-- [ ] `! grep -q 'as-of date' docs/prds/prd-generated-content.md && ! grep -q 'copy.md#follow-ups' docs/prds/prd-generated-content.md && ! grep -q "copy.md's Follow-ups" docs/prds/prd-generated-content.md`
-- [ ] `make check && make POSTGRES_DB="$POSTGRES_DB" be-integration TEST_ARGS=-count=1`
+- [x] `head -n1 data/sources/wikidata/heritage.csv | grep -q '^iso2,site,labelEn,labelDe,articleDe,articleEn,sitelinks' && head -n1 data/sources/wikidata/sitelinks.csv | grep -qx 'iso2,item,articleDe,articleEn'`
+- [x] `test -s data/sources/wikipedia/manifest.csv && test -s data/sources/wikipedia/LICENSE && test -s data/sources/wikipedia/de/Q912.txt && test -s data/sources/wikipedia/en/Q183.txt`
+- [x] `cd backend && go test ./cmd/contentdraft -count=1 -run '^TestPlanCalls$' -v | grep -q -- '--- PASS: TestPlanCalls '`
+- [x] `cd backend && go test ./cmd/contentdraft -count=1 -run '^TestDryRun$' -v | grep -q -- '--- PASS: TestDryRun '`
+- [x] `make help | grep -q 'content-draft' && grep -q 'make content-draft SPEND=1. runs only after the owner approves that batch' AGENTS.md && grep -q 'anthropic-sdk-go/v2' backend/go.mod`
+- [x] `grep -q 'Wikimedia Pageviews, Wikipedia, Wiktionary; Flaggen' frontend/src/app/messages.ts && ! grep -q '^| \[Generated content\]' docs/redesign/copy.md && ! grep -q 'when the generated-content PRD ships' docs/redesign/copy.md && grep -q 'data/drafted/' NOTICE && grep -q 'Wikipedia' data/SOURCES.md`
+- [x] `! grep -q 'as-of date' docs/prds/prd-generated-content.md && ! grep -q 'copy.md#follow-ups' docs/prds/prd-generated-content.md && ! grep -q "copy.md's Follow-ups" docs/prds/prd-generated-content.md`
+- [x] `make check && make POSTGRES_DB="$POSTGRES_DB" be-integration TEST_ARGS=-count=1`
 
 ## Phase 6: Paid fact drafts
 
@@ -382,7 +382,7 @@ With the owner's approval, `make content-draft SCOPE='ML' SPEND=1` drafts up to 
   - `model.go — draft()` over `client.Messages.New` with the header's call settings. The reply is checked against the schema; any other stop reason is a failed call.
   - `batch.go — runBatch()` (new). Per reply:
     - it drops a draft whose anchor fails `^[QP]\d+$`, whose `Q` anchor is not the subject of one of its cited statement refs, or whose `P` anchor is not the property of a cited ref on the country's item;
-    - it drops a draft whose `lead` is not among the call's lead ids;
+    - it drops a draft whose non-empty `lead` is not among the call's lead ids;
     - it drops a draft that is a fourth one, repeats an anchor, covers a covered anchor, holds an id a curated entry holds, fails the copy guard or fails the fact check, and logs why;
     - for each kept draft it sets `id` = `fact.<CC>.<anchor>`, `source` = the cited lead's manifest URL, else the anchor's Wikidata page, `basis` = its cited refs' values plus the lead id and revision, `model` and `contract`.
   - After each call it rewrites the drafted file: the country's unjudged drafts are replaced, judged drafts are kept, and the `calls` entry is written even when every draft was dropped. A failed call stops the batch.

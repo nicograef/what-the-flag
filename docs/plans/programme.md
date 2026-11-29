@@ -79,7 +79,7 @@ The lead asks for each one when its wave comes up.
 | generated-content 4 | gc4 | landed | d0a8186; branch lane/gc4b |
 | installable-app 2 | inst2 | landed | ce00b68 |
 | installable-app 3 | inst3 | landed | 455207a; plan fully ticked |
-| generated-content 5 | gc5 | running | |
-| generated-content 6 | gc6 | waiting | wave 7 lands |
+| generated-content 5 | gc5 | landed | eb68c56 |
+| generated-content 6 | gc6 | running | |
 | did-you-know 1 | dyk1 | waiting | wave 8 lands |
 | did-you-know 2 | dyk2 | waiting | wave 9 lands; owner gate |
