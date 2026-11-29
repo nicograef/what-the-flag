@@ -27,6 +27,10 @@ var propertyLabels = map[string]string{
 // call is one planned fact call for one country.
 type call struct {
 	Code string
+	// Item is the country's Wikidata item; Statements and Leads are the ones the call sends.
+	Item       string
+	Statements []content.Statement
+	Leads      []content.Lead
 	// Covered holds the anchors a derived fact or a judged draft already covers, sorted.
 	Covered []string
 	Request request
@@ -66,8 +70,8 @@ func planCalls(files content.Files, cat *country.Catalogue, scope []string) (cal
 			return nil, nil, fmt.Errorf("%s has no Wikidata item in %s", code, content.SitelinksPath)
 		}
 		seen[code] = true
-		cl := call{Code: code, Covered: covered[code]}
 		leads := callLeads(files, code, items[code])
+		cl := call{Code: code, Item: items[code], Statements: statements[code], Leads: leads, Covered: covered[code]}
 		user := renderInput(c, items[code], statements[code], cl.Covered, leads)
 		cl.Request = request{System: factPrompt(), User: user, Schema: factSchema(leadIDs(leads))}
 		hashed := renderInput(c, items[code], statements[code], derivedCovered[code], leads)

@@ -241,3 +241,26 @@ func MarshalItems(items []Item) ([]byte, error) {
 	}
 	return append(raw, '\n'), nil
 }
+
+// MarshalDrafted renders the drafted file: its drafts sorted by id, each with its hash, and the calls map.
+func MarshalDrafted(drafts []Draft, calls map[string]CallRecord) ([]byte, error) {
+	sorted := slices.SortedFunc(slices.Values(drafts), func(a, b Draft) int { return strings.Compare(a.ID, b.ID) })
+	file := struct {
+		Items []draftJSON           `json:"items"`
+		Calls map[string]CallRecord `json:"calls"`
+	}{Items: make([]draftJSON, len(sorted)), Calls: calls}
+	if file.Calls == nil {
+		file.Calls = map[string]CallRecord{}
+	}
+	for i, d := range sorted {
+		file.Items[i] = draftJSON{
+			itemJSON: itemJSON{ID: d.ID, Text: d.Text, Source: d.Source, Basis: d.Basis, Hash: d.Hash()},
+			Refs:     d.Refs, Lead: d.Lead, Model: d.Model, Contract: d.Contract,
+		}
+	}
+	raw, err := json.MarshalIndent(file, "", "  ")
+	if err != nil {
+		return nil, err
+	}
+	return append(raw, '\n'), nil
+}

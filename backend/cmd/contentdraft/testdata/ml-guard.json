@@ -1,0 +1,22 @@
+{
+  "drafts": [
+    {
+      "anchor": "P1622",
+      "text": {
+        "de": "Mali – ein Binnenstaat in Westafrika und grenzt an sieben Staaten.",
+        "en": "Mali – traffic keeps to the right."
+      },
+      "refs": [{"subject": "Q912", "property": "P1622", "value": "Q14565199"}],
+      "lead": "de:Q912"
+    },
+    {
+      "anchor": "Q503823",
+      "text": {
+        "de": "Mali – das Grabmal von Askia ist seit 2004 UNESCO-Welterbe.",
+        "en": "Mali – the Tomb of Askia has been a World Heritage Site since 2004."
+      },
+      "refs": [{"subject": "Q503823", "property": "P1435", "value": "Q9259"}],
+      "lead": ""
+    }
+  ]
+}

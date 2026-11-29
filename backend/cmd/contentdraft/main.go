@@ -1,8 +1,9 @@
 // Command contentdraft plans the draft calls of a batch of countries and, as a dry run, counts their tokens.
+// With -spend it makes the calls and writes the kept drafts to the drafted file.
 //
-// Usage: contentdraft -scope='ML DE' -model=<id> [-root=..]
+// Usage: contentdraft -scope='ML DE' -model=<id> [-spend] [-root=..]
 //
-// The dry run drafts nothing: it calls only the free token-counting endpoint, with the API key from the environment.
+// The dry run drafts nothing: it calls only the free token-counting endpoint. The API key comes from the environment.
 package main
 
 import (
@@ -12,6 +13,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"path"
 	"strings"
 
 	"github.com/anthropics/anthropic-sdk-go/v2"
@@ -26,6 +28,9 @@ func main() {
 	}
 }
 
+// skipLine reports a call whose inputs hash equals its recorded one.
+const skipLine = "skip %s: inputs unchanged since its recorded call\n"
+
 func run(ctx context.Context, args []string, w io.Writer) error {
 	fs := flag.NewFlagSet("contentdraft", flag.ContinueOnError)
 	scope := fs.String("scope", "", "the country codes of the batch, space-separated")
@@ -38,10 +43,12 @@ func run(ctx context.Context, args []string, w io.Writer) error {
 	if *modelID == "" {
 		return errors.New("-model: no model id")
 	}
-	if *spend {
-		return errors.New("-spend: the paid batch is not built yet; run without it for the dry run")
+	r, err := os.OpenRoot(*root)
+	if err != nil {
+		return err
 	}
-	files, err := content.Load(os.DirFS(*root))
+	defer func() { _ = r.Close() }()
+	files, err := content.Load(r.FS())
 	if err != nil {
 		return err
 	}
@@ -53,7 +60,21 @@ func run(ctx context.Context, args []string, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return dryRun(ctx, w, *modelID, anthropicModel{client: anthropic.NewClient(), id: *modelID}, calls, skipped)
+	m := anthropicModel{client: anthropic.NewClient(), id: *modelID}
+	if !*spend {
+		return dryRun(ctx, w, *modelID, m, calls, skipped)
+	}
+	for _, c := range skipped {
+		if _, err := fmt.Fprintf(w, skipLine, c.Code); err != nil {
+			return err
+		}
+	}
+	return runBatch(ctx, w, m, *modelID, files, calls, func(raw []byte) error {
+		if err := r.MkdirAll(path.Dir(content.DraftedFactsPath), 0o755); err != nil {
+			return err
+		}
+		return r.WriteFile(content.DraftedFactsPath, raw, 0o644)
+	})
 }
 
 // dryRun prints the model id, each call with its input tokens, each skipped call, the input-token total and the worst-case
@@ -80,7 +101,7 @@ func dryRun(ctx context.Context, w io.Writer, modelID string, m model, calls, sk
 		printf("call %s: %d input tokens; covered: %s\n", c.Code, n, covered)
 	}
 	for _, c := range skipped {
-		printf("skip %s: inputs unchanged since its recorded call\n", c.Code)
+		printf(skipLine, c.Code)
 	}
 	printf("%d calls, %d skipped\n", len(calls), len(skipped))
 	printf("input tokens: %d\n", total)

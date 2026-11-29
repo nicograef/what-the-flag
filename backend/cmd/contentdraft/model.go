@@ -2,7 +2,8 @@ package main
 
 import (
 	"context"
-	"errors"
+	"fmt"
+	"strings"
 
 	"github.com/anthropics/anthropic-sdk-go/v2"
 )
@@ -24,7 +25,7 @@ type request struct {
 type model interface {
 	// countTokens returns the input tokens of a request from the free token-counting endpoint.
 	countTokens(ctx context.Context, req request) (int64, error)
-	// draft sends a request as a paid call.
+	// draft sends a request as a paid call and returns the reply's text.
 	draft(ctx context.Context, req request) (string, error)
 }
 
@@ -36,14 +37,11 @@ type anthropicModel struct {
 
 func (m anthropicModel) countTokens(ctx context.Context, req request) (int64, error) {
 	res, err := m.client.Messages.CountTokens(ctx, anthropic.MessageCountTokensParams{
-		Model:    m.id,
-		System:   anthropic.MessageCountTokensParamsSystemUnion{OfString: anthropic.String(req.System)},
-		Messages: []anthropic.MessageParam{anthropic.NewUserMessage(anthropic.NewTextBlock(req.User))},
-		Thinking: anthropic.ThinkingConfigParamUnion{OfAdaptive: &anthropic.ThinkingConfigAdaptiveParam{}},
-		OutputConfig: anthropic.OutputConfigParam{
-			Effort: effort,
-			Format: anthropic.JSONOutputFormatParam{Schema: req.Schema},
-		},
+		Model:        m.id,
+		System:       anthropic.MessageCountTokensParamsSystemUnion{OfString: anthropic.String(req.System)},
+		Messages:     []anthropic.MessageParam{anthropic.NewUserMessage(anthropic.NewTextBlock(req.User))},
+		Thinking:     thinking(),
+		OutputConfig: outputConfig(req),
 	})
 	if err != nil {
 		return 0, err
@@ -51,6 +49,38 @@ func (m anthropicModel) countTokens(ctx context.Context, req request) (int64, er
 	return res.InputTokens, nil
 }
 
-func (m anthropicModel) draft(context.Context, request) (string, error) {
-	return "", errors.New("the paid batch is not built yet")
+// draft returns the reply's text. Any stop reason but end_turn, a refusal or a max_tokens cut among them, fails the call,
+// as there is no server-side fallback.
+func (m anthropicModel) draft(ctx context.Context, req request) (string, error) {
+	msg, err := m.client.Messages.New(ctx, anthropic.MessageNewParams{
+		Model:        m.id,
+		MaxTokens:    maxTokens,
+		System:       []anthropic.TextBlockParam{{Text: req.System}},
+		Messages:     []anthropic.MessageParam{anthropic.NewUserMessage(anthropic.NewTextBlock(req.User))},
+		Thinking:     thinking(),
+		OutputConfig: outputConfig(req),
+	})
+	if err != nil {
+		return "", err
+	}
+	if msg.StopReason != anthropic.StopReasonEndTurn {
+		return "", fmt.Errorf("stop reason %s", msg.StopReason)
+	}
+	var text strings.Builder
+	for _, b := range msg.Content {
+		if b.Type == "text" {
+			text.WriteString(b.Text)
+		}
+	}
+	return text.String(), nil
+}
+
+// thinking is adaptive, as the model always thinks.
+func thinking() anthropic.ThinkingConfigParamUnion {
+	return anthropic.ThinkingConfigParamUnion{OfAdaptive: &anthropic.ThinkingConfigAdaptiveParam{}}
+}
+
+// outputConfig sets the effort and constrains the reply to the request's schema.
+func outputConfig(req request) anthropic.OutputConfigParam {
+	return anthropic.OutputConfigParam{Effort: effort, Format: anthropic.JSONOutputFormatParam{Schema: req.Schema}}
 }

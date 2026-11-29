@@ -1,0 +1,31 @@
+{
+  "drafts": [
+    {
+      "anchor": "capital",
+      "text": {
+        "de": "Mali – der Hombori Tondo ist der höchste Berg.",
+        "en": "Mali – Mount Hombori is its highest mountain."
+      },
+      "refs": [{"subject": "Q912", "property": "P610", "value": "Q1454300"}],
+      "lead": ""
+    },
+    {
+      "anchor": "Q503823",
+      "text": {
+        "de": "Mali – das Grabmal von Askia zählt zum UNESCO-Welterbe.",
+        "en": "Mali – the Tomb of Askia is a UNESCO World Heritage Site."
+      },
+      "refs": [{"subject": "Q912", "property": "P610", "value": "Q1454300"}],
+      "lead": ""
+    },
+    {
+      "anchor": "P2044",
+      "text": {
+        "de": "Mali – der Hombori Tondo ist rund 1.150 m hoch.",
+        "en": "Mali – Mount Hombori rises 1,153 m."
+      },
+      "refs": [{"subject": "Q1454300", "property": "P2044", "value": "1153.0"}],
+      "lead": ""
+    }
+  ]
+}
