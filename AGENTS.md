@@ -44,6 +44,7 @@ A Go backend on Postgres serves a React SPA through a Caddy edge.
 
 - The UI speaks German and English. Repository files are English.
 - UI strings live only in a `messages.ts` built with `defineMessages`: a feature's, or `src/app/messages.ts`.
+- The link preview's strings live in `backend/internal/preview`.
 - A feature maps its own error codes there. Generic codes map in `src/lib/i18n/error-messages.ts`.
 
 ### Frontend
@@ -57,6 +58,7 @@ A Go backend on Postgres serves a React SPA through a Caddy edge.
 - A domain (`quiz`, `country`) is a pure core in `internal/<domain>/`; its adapters, where it has any, sit in `internal/<domain>/postgres` and `internal/<domain>/httpapi`.
   A `depguard` rule in `backend/.golangci.yml` keeps HTTP and database imports out of every domain core; a new domain joins its file list.
 - `internal/content` is pure; only the importer, the review dump and the draft tool import it. Only the draft tool imports the Anthropic SDK.
+- `internal/preview` is pure; only the quiz HTTP adapter and the wiring import it.
 - `internal/health` is infrastructure, not a domain: its handler serves `GET /api/health` over a database `Pinger`.
 - Wiring lives in `internal/app/app.go`.
 - Each domain with tables has one sqlc block and `sqlc/queries/<domain>.sql`. Generated code is regenerated, never edited.
