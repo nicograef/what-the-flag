@@ -1662,7 +1662,71 @@
       }
     },
     {
-      "id": "phrases.ku",
+      "id": "phrases.ku.AM",
+      "status": "written",
+      "words": [
+        {
+          "key": "hello",
+          "word": "silav"
+        },
+        {
+          "key": "thanks",
+          "word": "spas"
+        },
+        {
+          "key": "bye",
+          "word": "bi xatirê te"
+        },
+        {
+          "key": "yes",
+          "word": "erê"
+        },
+        {
+          "key": "no",
+          "word": "na"
+        }
+      ],
+      "lang": "ku",
+      "dir": "ltr",
+      "source": {
+        "name": "Wiktionary: bi xatirê te (Northern Kurdish)",
+        "url": "https://en.wiktionary.org/wiki/bi_xatir%C3%AA_te"
+      }
+    },
+    {
+      "id": "phrases.ku.SY",
+      "status": "written",
+      "words": [
+        {
+          "key": "hello",
+          "word": "silav"
+        },
+        {
+          "key": "thanks",
+          "word": "spas"
+        },
+        {
+          "key": "bye",
+          "word": "bi xatirê te"
+        },
+        {
+          "key": "yes",
+          "word": "erê"
+        },
+        {
+          "key": "no",
+          "word": "na"
+        }
+      ],
+      "lang": "ku",
+      "dir": "ltr",
+      "source": {
+        "name": "Wiktionary: bi xatirê te (Northern Kurdish)",
+        "url": "https://en.wiktionary.org/wiki/bi_xatir%C3%AA_te"
+      }
+    },
+    {
+      "id": "phrases.ku.TR",
       "status": "written",
       "words": [
         {

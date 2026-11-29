@@ -747,7 +747,7 @@
           }
         },
         {
-          "id": "phrases.ku",
+          "id": "phrases.ku.AM",
           "language": "ku",
           "lang": "ku",
           "dir": "ltr",
@@ -13294,38 +13294,6 @@
             "name": "Wiktionary",
             "url": "https://en.wiktionary.org/wiki/hello"
           }
-        },
-        {
-          "id": "phrases.ku",
-          "language": "ku",
-          "lang": "ku",
-          "dir": "ltr",
-          "words": [
-            {
-              "key": "hello",
-              "word": "silav"
-            },
-            {
-              "key": "thanks",
-              "word": "spas"
-            },
-            {
-              "key": "bye",
-              "word": "bi xatirê te"
-            },
-            {
-              "key": "yes",
-              "word": "erê"
-            },
-            {
-              "key": "no",
-              "word": "na"
-            }
-          ],
-          "source": {
-            "name": "Wiktionary: bi xatirê te (Northern Kurdish)",
-            "url": "https://en.wiktionary.org/wiki/bi_xatir%C3%AA_te"
-          }
         }
       ]
     },
@@ -13465,38 +13433,6 @@
           "source": {
             "name": "Wiktionary",
             "url": "https://en.wiktionary.org/wiki/hello"
-          }
-        },
-        {
-          "id": "phrases.ku",
-          "language": "ku",
-          "lang": "ku",
-          "dir": "ltr",
-          "words": [
-            {
-              "key": "hello",
-              "word": "silav"
-            },
-            {
-              "key": "thanks",
-              "word": "spas"
-            },
-            {
-              "key": "bye",
-              "word": "bi xatirê te"
-            },
-            {
-              "key": "yes",
-              "word": "erê"
-            },
-            {
-              "key": "no",
-              "word": "na"
-            }
-          ],
-          "source": {
-            "name": "Wiktionary: bi xatirê te (Northern Kurdish)",
-            "url": "https://en.wiktionary.org/wiki/bi_xatir%C3%AA_te"
           }
         }
       ]
@@ -26706,7 +26642,7 @@
           }
         },
         {
-          "id": "phrases.ku",
+          "id": "phrases.ku.SY",
           "language": "ku",
           "lang": "ku",
           "dir": "ltr",
@@ -28293,7 +28229,7 @@
       ],
       "phraseSets": [
         {
-          "id": "phrases.ku",
+          "id": "phrases.ku.TR",
           "language": "ku",
           "lang": "ku",
           "dir": "ltr",
