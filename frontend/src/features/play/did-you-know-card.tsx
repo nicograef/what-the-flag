@@ -28,7 +28,7 @@ export function DidYouKnowCard({
         {/* Same tab, so Back returns to this result. */}
         <a
           href={card.source.url}
-          className="inline-flex min-h-11 items-center self-start text-[15px] font-semibold text-foreground-muted underline underline-offset-2"
+          className="inline-flex min-h-11 items-center self-start text-[13px] font-semibold text-foreground-muted underline underline-offset-2"
         >
           {t.source(card.source.name)}
         </a>
