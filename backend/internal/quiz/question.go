@@ -57,7 +57,10 @@ func (t QuestionType) valuePrompt() bool {
 // true for every prompt attribute but name, flag and capital, which show the target itself.
 func (t QuestionType) PromptStored() bool { return !t.Prompt.identifiesCountry() }
 
-// Types holds every question type; the tiers run from 1 to 10.
+// maxTier is the hardest type tier.
+const maxTier = 10
+
+// Types holds every question type; the tiers run from 1 to maxTier.
 var Types = []QuestionType{
 	{Prompt: AttrFlag, Answer: AttrName, Tier: 1},
 	{Prompt: AttrName, Answer: AttrFlag, Tier: 1},

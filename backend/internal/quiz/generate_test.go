@@ -109,19 +109,59 @@ func TestLevel(t *testing.T) {
 	}
 }
 
-// levelTiers holds, per level from 1, the lowest and highest type tier of its window, extension included.
-var levelTiers = [...][2]int{{1, 1}, {1, 2}, {1, 3}, {2, 4}, {3, 5}, {4, 6}, {5, 7}, {6, 8}, {7, 9}, {8, 10}}
+// levelTiers holds, per level from 1, the lowest and highest type tier of its window.
+var levelTiers = [...][2]int{{1, 5}, {1, 5}, {1, 5}, {2, 6}, {3, 7}, {4, 8}, {5, 9}, {6, 10}, {6, 10}, {6, 10}}
 
-// TestWindow pins levelTiers to window: its lowest and highest tier per level.
+// TestWindow pins levelTiers to window: its lowest and highest tier per level, every type of those tiers included.
 func TestWindow(t *testing.T) {
 	for level := 1; level <= maxLevel; level++ {
-		types := window(level)
-		low, high := types[0].Tier, types[0].Tier
-		for _, ty := range types {
-			low, high = min(low, ty.Tier), max(high, ty.Tier)
+		tiers := levelTiers[level-1]
+		var want []QuestionType
+		for _, ty := range Types {
+			if ty.Tier >= tiers[0] && ty.Tier <= tiers[1] {
+				want = append(want, ty)
+			}
 		}
-		if got := [2]int{low, high}; got != levelTiers[level-1] {
-			t.Errorf("level %d: window tiers %v, want %v", level, got, levelTiers[level-1])
+		if got := window(level); !slices.Equal(got, want) {
+			t.Errorf("level %d: window %v, want the types of tiers %v", level, got, tiers)
+		}
+	}
+}
+
+func TestTypeWeight(t *testing.T) {
+	for _, tt := range []struct{ level, tier, want int }{
+		{1, 1, 3}, {1, 2, 2}, {1, 3, 1}, {1, 5, 1},
+		{5, 3, 1}, {5, 4, 2}, {5, 5, 3}, {5, 6, 2}, {5, 7, 1},
+		{10, 10, 3}, {10, 9, 2}, {10, 8, 1}, {10, 6, 1},
+	} {
+		if got := typeWeight(QuestionType{Tier: tt.tier}, tt.level); got != tt.want {
+			t.Errorf("typeWeight(tier %d, level %d) = %d, want %d", tt.tier, tt.level, got, tt.want)
+		}
+	}
+}
+
+// TestLevelTenVariety pins the owner's ruling that level 10 still asks many types: over seeded runs, its
+// questions ask every type of its window.
+func TestLevelTenVariety(t *testing.T) {
+	cat := realCatalogue(t)
+	asked := map[string]bool{}
+	for seed := range uint64(20) {
+		rnd := newRand(seed)
+		var stored []Question
+		for len(stored) < 65 {
+			q, err := Generate(cat, stored, rnd)
+			if err != nil {
+				t.Fatalf("seed %d position %d: %v", seed, len(stored), err)
+			}
+			if Level(len(stored)) == maxLevel {
+				asked[q.Type.ID()] = true
+			}
+			stored = append(stored, q)
+		}
+	}
+	for _, ty := range window(maxLevel) {
+		if !asked[ty.ID()] {
+			t.Errorf("level %d never asks %s", maxLevel, ty.ID())
 		}
 	}
 }
@@ -269,13 +309,29 @@ func fiveCountries(t *testing.T) {
 	asked := func(codes ...string) []Question {
 		stored := make([]Question, len(codes))
 		for i, code := range codes {
-			stored[i] = Question{Type: typeOf(t, "regional_language_name"), Target: code}
+			stored[i] = Question{Type: typeOf(t, "calling_code_neighbour"), Target: code}
 		}
 		return stored
 	}
 	others := asked("BB", "CC", "DD", "EE")
+	// sparse has two continents, so no region type fits, gives AA's name and capital a shared word, so no
+	// name-capital type fits, and has no currency; AA's look-alikes rule out every flag type.
+	sparse := func() fakeCatalogue {
+		cat := fivePool("R1", "R2", "R1", "R2", "R1")
+		cat[0].Capital = country.Names{De: "NAA Stadt", En: "NAA City"}
+		for i := range cat {
+			cat[i].Currencies = nil
+		}
+		return cat
+	}
 	repeated := asked("BB", "CC", "DD", "EE")
-	repeated[3].Type = typeOf(t, "name_region")
+	repeated[3].Type = typeOf(t, "name_language")
+	// regional keeps only AA's regional language, whose type lies beyond the level 1 window.
+	regional := sparse()
+	for i := range regional {
+		regional[i].Languages = nil
+	}
+	regional[0].RegionalLanguages = []string{"rAA"}
 	three := fivePool("R1", "R2", "R3", "R4", "R5")[:3]
 	// AA's look-alikes must stay inside the pool, as the importer guarantees; DD and EE are cut off.
 	three[0].Lookalikes = []string{"BB", "CC"}
@@ -287,12 +343,12 @@ func fiveCountries(t *testing.T) {
 		wantErr error
 	}{
 		{"every country used", fivePool("R1", "R2", "R3", "R4", "R5"), asked("AA", "BB", "CC", "DD", "EE"), nil, errQuizExhausted},
-		{"look-alike flags fall back to name_region", fivePool("R1", "R2", "R3", "R4", "R5"), others,
-			func(q Question) bool { return q.Type.ID() == "name_region" }, nil},
-		{"no other type fits, so the type repeats", fivePool("R1", "R2", "R3", "R4", "R5"), repeated,
-			func(q Question) bool { return q.Type.ID() == "name_region" }, nil},
-		{"no window type fits, so any type does", fivePool("R1", "R2", "R1", "R2", "R1"), others,
-			func(q Question) bool { return q.Type.Tier > 1 }, nil},
+		{"look-alike flags fall back to a type without a flag", fivePool("R1", "R2", "R3", "R4", "R5"), others,
+			func(q Question) bool { return !flagType(q.Type) }, nil},
+		{"no other type fits, so the type repeats", sparse(), repeated,
+			func(q Question) bool { return q.Type.ID() == "name_language" }, nil},
+		{"no window type fits, so any type does", regional, others,
+			func(q Question) bool { return q.Type.ID() == "regional_language_name" }, nil},
 		{"no type has three distractors", three, asked("BB", "CC"), nil, errPoolTooSmall},
 	}
 	for _, tt := range tests {

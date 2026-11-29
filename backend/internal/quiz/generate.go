@@ -33,20 +33,54 @@ func notMax(level int) int {
 // notSpan is the span of positions, the drawn one included, over which notMax counts.
 const notSpan = 5
 
-// window returns the types a level asks: tiers level-2 to level, extended one tier down
-// while it holds fewer than four types, as far as tier 1.
+// windowSpan is the number of type tiers a level's window holds.
+const windowSpan = 5
+
+// window returns the types a level asks: the windowSpan tiers centred on the level, shifted to stay within
+// tiers 1 to maxTier.
 func window(level int) []QuestionType {
-	for low := level - 2; ; low-- {
-		var types []QuestionType
-		for _, t := range Types {
-			if t.Tier >= low && t.Tier <= level {
-				types = append(types, t)
-			}
-		}
-		if len(types) >= 4 || low <= 1 {
-			return types
+	low := min(max(level-windowSpan/2, 1), maxTier-windowSpan+1)
+	var types []QuestionType
+	for _, t := range Types {
+		if t.Tier >= low && t.Tier < low+windowSpan {
+			types = append(types, t)
 		}
 	}
+	return types
+}
+
+// typeWeight is a type's draw weight at a level: 3 for the level's own tier, 2 one tier away, 1 further.
+func typeWeight(t QuestionType, level int) int {
+	return max(1, 3-abs(t.Tier-level))
+}
+
+func abs(n int) int {
+	if n < 0 {
+		return -n
+	}
+	return n
+}
+
+// weightedOrder returns types in a random order that draws each next type with its typeWeight at level.
+func weightedOrder(types []QuestionType, level int, rnd Rand) []QuestionType {
+	rest := slices.Clone(types)
+	total := 0
+	for _, t := range rest {
+		total += typeWeight(t, level)
+	}
+	order := make([]QuestionType, 0, len(rest))
+	for len(rest) > 0 {
+		r := rnd.IntN(total)
+		i := 0
+		for r >= typeWeight(rest[i], level) {
+			r -= typeWeight(rest[i], level)
+			i++
+		}
+		total -= typeWeight(rest[i], level)
+		order = append(order, rest[i])
+		rest = slices.Delete(rest, i, i+1)
+	}
+	return order
 }
 
 // varietyWindow is the span of positions, the drawn one included, in which no language or currency is the correct answer twice.
@@ -61,8 +95,8 @@ type varietyStep struct {
 }
 
 // Generate draws the question at position len(stored) of a run whose questions by position are stored.
-// It shuffles the level's window and takes the first type with an eligible unused target, then that target and
-// one of its cases, each uniformly. When nothing fits it retries with every type. Each pass relaxes the variety
+// It orders the level's window by weightedOrder and takes the first type with an eligible unused target, then that
+// target and one of its cases, each uniformly. When nothing fits it retries with every type. Each pass relaxes the variety
 // rules in steps: no type twice in a row, no language or currency the correct answer twice within varietyWindow
 // positions, and the NOT cap: no NOT question after a NOT question nor beyond the level's notMax within notSpan positions.
 // It returns errQuizExhausted when every pool country was a target.
@@ -116,9 +150,7 @@ func Generate(cat Catalogue, stored []Question, rnd Rand) (Question, error) {
 	targets := make([]*country.Country, 0, len(unused))
 	for _, pass := range passes {
 		for _, step := range steps {
-			types := slices.Clone(pass)
-			rnd.Shuffle(len(types), func(i, j int) { types[i], types[j] = types[j], types[i] })
-			for _, t := range types {
+			for _, t := range weightedOrder(pass, level, rnd) {
 				if t == step.skip || (step.skipNot && t.Not) {
 					continue
 				}
