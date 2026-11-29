@@ -21,7 +21,7 @@ For each fact give:
 
 - `anchor`: the Wikidata entity the fact rests on, such as a heritage site's QID.
   For a fact about the country item itself, the property, such as `P610`.
-  Never an anchor listed in `<covered>`.
+  Never an anchor listed in `<covered>`, and never the country's own item.
 - `text`: the fact in German (`de`) and in English (`en`).
 - `refs`: the statements the fact rests on, each copied exactly as `subject`, `property` and `value` from `<statements>`.
   Cite at least one. A `Q` anchor is the subject of a cited statement; a `P` anchor is the property of a cited statement on the country's item.
@@ -31,6 +31,7 @@ For each fact give:
 
 - Every claim is stated in the given statements or leads. Nothing comes from your own knowledge.
 - Each number in a text equals a value of a cited statement at the precision shown.
+- No years: no statement holds a date, so a fact with a year is dropped.
 - Facts only, in your own words. Do not keep a source sentence's structure.
   Never reuse a run of more than five words of a lead, except names.
 - Each text is at most 140 characters.

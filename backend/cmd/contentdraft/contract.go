@@ -19,6 +19,7 @@ func factPrompt() string {
 // factSchema returns the reply schema of a fact call; a draft's lead is one of the call's lead ids, or empty for none.
 func factSchema(leadIDs []string) map[string]any {
 	str := map[string]any{"type": "string"}
+	text := map[string]any{"type": "string", "minLength": 1}
 	object := func(props map[string]any) map[string]any {
 		required := make([]string, 0, len(props))
 		for k := range props {
@@ -29,7 +30,7 @@ func factSchema(leadIDs []string) map[string]any {
 	}
 	draft := object(map[string]any{
 		"anchor": str,
-		"text":   object(map[string]any{"de": str, "en": str}),
+		"text":   object(map[string]any{"de": text, "en": text}),
 		"refs": map[string]any{
 			"type": "array", "minItems": 1,
 			"items": object(map[string]any{"subject": str, "property": str, "value": str}),

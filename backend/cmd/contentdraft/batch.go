@@ -115,6 +115,8 @@ func (c call) dropReason(i int, d replyDraft, seen, curated map[string]bool) str
 		return "the anchor is no Wikidata item or property"
 	case seen[d.Anchor]:
 		return "an earlier draft has the anchor"
+	case d.Anchor == c.Item:
+		return "the anchor is the country's own item; a fact on it takes the property as anchor"
 	case d.Anchor[0] == 'Q' && !cites(func(r content.Ref) bool { return r.Subject == d.Anchor }):
 		return "no cited ref has the anchor as its subject"
 	case d.Anchor[0] == 'P' && !cites(func(r content.Ref) bool { return r.Subject == c.Item && r.Property == d.Anchor }):

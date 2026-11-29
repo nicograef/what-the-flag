@@ -170,17 +170,22 @@ func TestDraftBatch(t *testing.T) {
 	})
 
 	t.Run("bad anchor dropped", func(t *testing.T) {
-		files, cat := batchFixture()
-		files, _, log, err := batch(t, files, cat, ml, "ml-bad-anchor.json")
-		if err != nil {
-			t.Fatal(err)
-		}
-		if want := []string{"fact.ML.Q9427"}; !slices.Equal(draftIDs(files), want) {
-			t.Errorf("drafts %v, want only the judged %v", draftIDs(files), want)
+		var log string
+		for _, reply := range []string{"ml-bad-anchor.json", "ml-own-item.json"} {
+			files, cat := batchFixture()
+			files, _, out, err := batch(t, files, cat, ml, reply)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if want := []string{"fact.ML.Q9427"}; !slices.Equal(draftIDs(files), want) {
+				t.Errorf("%s: drafts %v, want only the judged %v", reply, draftIDs(files), want)
+			}
+			log += out
 		}
 		for _, why := range []string{`anchor "capital": the anchor is no Wikidata item or property`,
 			`anchor "Q503823": no cited ref has the anchor as its subject`,
-			`anchor "P2044": no cited ref on the country's item has the anchor as its property`} {
+			`anchor "P2044": no cited ref on the country's item has the anchor as its property`,
+			`anchor "Q912": the anchor is the country's own item`} {
 			if !strings.Contains(log, why) {
 				t.Errorf("the log lacks %q:\n%s", why, log)
 			}
