@@ -76,6 +76,8 @@ Accessible names of the prompt glyphs and the fact glyphs. The fact labels exist
 | --- | --- | --- | --- |
 | `headRecord` | Neuer Rekord | New record | Loses its exclamation mark; a first record uses it too |
 | `before` | Vorher | Before | The previous record on a record result |
+| `rank` | Platz | Rank | The stat pair's rank cell, as on home |
+| `missedLabel` | Die verpasste Frage | The missed question | Accessible name of the learning card |
 | `scoreSpoken` | {n} richtig in Folge | {n} correct in a row | Accessible name of the big score |
 | `phrasesLabel` | Wörter auf {language} | Words in {language} | Accessible name of the phrases heading |
 | `source` | Quelle: {source} | Source: {source} | Stays |

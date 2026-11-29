@@ -79,22 +79,23 @@ type didYouKnow struct {
 }
 
 // fact is what the learning card shows about a missed question's target. Languages are the official ones and
-// currencies their units. CallingCode is null for a country excluded from calling-code questions. ChosenCountry
-// is the country of the picked option and ChosenFlag its flag key, both null where quiz.ChosenCountry finds none.
-// SpokenIn, only for a regional-language prompt, lists the countries where its language is official or regional.
-// Neighbours lists the target's land neighbours in borders order, blocked borders left out.
+// currencies their units.
 type fact struct {
-	Name          country.Names   `json:"name"`
-	Flag          string          `json:"flag"`
-	Capital       country.Names   `json:"capital"`
-	Region        country.Names   `json:"region"`
-	Languages     []country.Names `json:"languages"`
-	Currencies    []country.Names `json:"currencies"`
-	CallingCode   *string         `json:"callingCode"`
-	Neighbours    []country.Names `json:"neighbours"`
-	ChosenCountry *country.Names  `json:"chosenCountry"`
-	ChosenFlag    *string         `json:"chosenFlag"`
-	SpokenIn      []country.Names `json:"spokenIn,omitempty"`
+	Name       country.Names   `json:"name"`
+	Flag       string          `json:"flag"`
+	Capital    country.Names   `json:"capital"`
+	Region     country.Names   `json:"region"`
+	Languages  []country.Names `json:"languages"`
+	Currencies []country.Names `json:"currencies"`
+	// CallingCode is null for a country excluded from calling-code questions.
+	CallingCode *string `json:"callingCode"`
+	// Neighbours lists the land neighbours in borders order, blocked borders left out.
+	Neighbours []country.Names `json:"neighbours"`
+	// ChosenCountry is the picked option's country and ChosenFlag its flag key, both null where quiz.ChosenCountry finds none.
+	ChosenCountry *country.Names `json:"chosenCountry"`
+	ChosenFlag    *string        `json:"chosenFlag"`
+	// SpokenIn, only for a regional-language prompt, lists the countries where its language is official or regional.
+	SpokenIn []country.Names `json:"spokenIn,omitempty"`
 }
 
 type best struct {
