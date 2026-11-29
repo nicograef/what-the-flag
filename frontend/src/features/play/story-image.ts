@@ -37,7 +37,7 @@ interface StoryLayout {
   score: Box;
   inARow: Box;
   target: Box[];
-  link: Box;
+  link: Box[];
 }
 
 const width = 1080;
@@ -54,6 +54,8 @@ const wordmarkHeight = 77;
 const dareHeight = 77;
 const targetHeight = 67;
 const linkHeight = 38;
+/** The smallest link size in px that stays legible in a story; below it the link takes two lines. */
+const linkFloor = 24;
 /** The score's 233 px at line height 0.85, and `inARow`'s 48 px × 1.2. */
 const scoreHeight = 198;
 const inARowHeight = 58;
@@ -63,13 +65,14 @@ const discSize = 480;
 export function storyLayout(lines: {
   dare: 1 | 2;
   target: 1 | 2;
+  link: 1 | 2;
 }): StoryLayout {
   const stackHeight =
     wordmarkHeight +
     lines.dare * dareHeight +
     medallionSize +
     lines.target * targetHeight +
-    linkHeight +
+    lines.link * linkHeight +
     4 * gap;
   let y = bandTop + Math.floor((bandHeight - stackHeight) / 2);
 
@@ -92,7 +95,7 @@ export function storyLayout(lines: {
   y += medallionSize + gap;
   const target = Array.from({ length: lines.target }, () => text(targetHeight));
   y += gap;
-  const link = text(linkHeight);
+  const link = Array.from({ length: lines.link }, () => text(linkHeight));
 
   const discX = (width - discSize) / 2;
   const stackTop =
@@ -136,7 +139,7 @@ const palette = {
 
 /**
  * Paints the story image of a run and encodes it as a PNG. Any missing browser capability
- * returns null, so jsdom and old browsers show no story row.
+ * returns null, so jsdom and old browsers show the message card instead.
  */
 export async function paintStory(
   run: StoryRun,
@@ -215,14 +218,21 @@ export async function paintStory(
   const targetLines = breakLines(target);
   let linkSize = 32;
   font(700, linkSize);
-  while (linkSize > 1 && !fits(run.link)) {
+  while (linkSize > linkFloor && !fits(run.link)) {
     linkSize -= 1;
     font(700, linkSize);
   }
+  // Below the floor the link breaks after `/s/`, so the share id keeps a line of its own.
+  const cut = run.link.indexOf("/s/") + "/s/".length;
+  const linkLines =
+    fits(run.link) || cut < "/s/".length
+      ? [run.link]
+      : [run.link.slice(0, cut), run.link.slice(cut)];
 
   const layout = storyLayout({
     dare: dareLines.length === 1 ? 1 : 2,
     target: targetLines.length === 1 ? 1 : 2,
+    link: linkLines.length === 1 ? 1 : 2,
   });
   const centreX = width / 2;
   ctx.textBaseline = "middle";
@@ -300,7 +310,10 @@ export async function paintStory(
 
   ctx.fillStyle = colour("accent");
   font(700, linkSize);
-  ctx.fillText(run.link, centreX, centreY(layout.link));
+  linkLines.forEach((line, i) => {
+    const box = layout.link[i];
+    if (box) ctx.fillText(line, centreX, centreY(box));
+  });
 
   const blob = await new Promise<Blob | null>((resolve) =>
     canvas.toBlob(resolve, "image/png"),

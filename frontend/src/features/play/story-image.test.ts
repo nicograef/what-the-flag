@@ -11,22 +11,24 @@ function inside(inner: Box, outer: Box): boolean {
 }
 
 it.each([
-  { dare: 1, target: 2 },
-  { dare: 2, target: 2 },
+  { dare: 1, target: 2, link: 1 },
+  { dare: 2, target: 2, link: 1 },
+  { dare: 2, target: 2, link: 2 },
 ] as const)(
-  "story layout fits $dare dare and $target target lines",
+  "story layout fits $dare dare, $target target and $link link lines",
   (lines) => {
     const layout = storyLayout(lines);
 
     expect(layout.dare).toHaveLength(lines.dare);
     expect(layout.target).toHaveLength(lines.target);
+    expect(layout.link).toHaveLength(lines.link);
 
     const stack = [
       layout.wordmark,
       ...layout.dare,
       layout.medallion,
       ...layout.target,
-      layout.link,
+      ...layout.link,
     ];
     const band = { x: 0, y: 250, w: 1080, h: 1420 };
     stack.forEach((box, i) => {
