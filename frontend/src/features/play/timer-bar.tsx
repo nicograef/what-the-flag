@@ -65,6 +65,7 @@ export function TimerBar({
   const percent = Math.round((remaining / limitMs) * 100);
   return (
     <div
+      data-timer-track=""
       role="progressbar"
       aria-label={t.timeLeft}
       aria-valuemin={0}
@@ -75,6 +76,7 @@ export function TimerBar({
       className="-mx-5 mt-[calc(env(safe-area-inset-top)_-_max(1rem,env(safe-area-inset-top)))] h-2.5 shrink-0 bg-timer-track"
     >
       <div
+        data-timer-fill=""
         className="h-full bg-timer-fill transition-[width] duration-100 ease-linear motion-reduce:transition-none"
         style={{ width: `${percent}%` }}
       />

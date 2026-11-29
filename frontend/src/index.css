@@ -359,4 +359,11 @@
     color: HighlightText;
     forced-color-adjust: none;
   }
+  [data-timer-track] {
+    border: 1px solid CanvasText;
+  }
+  [data-timer-fill] {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
 }
