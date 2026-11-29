@@ -361,6 +361,17 @@ func TestRun(t *testing.T) {
 		last.ChosenOption == nil || *last.ChosenOption != wrong {
 		t.Fatalf("last = %+v, want position 2, correct %d, chosen %d", last, right, wrong)
 	}
+	// The golden pins both flag keys, so only this check tells the pick's flag from the target's.
+	var fact struct {
+		Flag       string  `json:"flag"`
+		ChosenFlag *string `json:"chosenFlag"`
+	}
+	if err := json.Unmarshal(end.Result.Fact, &fact); err != nil {
+		t.Fatalf("fact: %v", err)
+	}
+	if fact.ChosenFlag == nil || *fact.ChosenFlag == "" || *fact.ChosenFlag == fact.Flag {
+		t.Fatalf("fact flag %q, chosenFlag %v: want the pick's own flag", fact.Flag, fact.ChosenFlag)
+	}
 }
 
 func sameOutcome(a, b outcome) bool {
