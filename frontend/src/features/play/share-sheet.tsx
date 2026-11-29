@@ -1,4 +1,4 @@
-import { Copy, Share2 } from "lucide-react";
+import { Share2 } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { messages as appMessages } from "@/app/messages";
 import { Button } from "@/components/ui/button";
@@ -81,7 +81,6 @@ export function ShareSheet({
         onClick={() => void copy()}
         className="w-full"
       >
-        {!native && <Copy aria-hidden="true" />}
         {t.copy}
       </Button>
       <p
