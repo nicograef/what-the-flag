@@ -346,14 +346,14 @@ copy.md is followed, with these fixes:
 
 ### Acceptance criteria
 
-- [ ] Every phrase word still falls in a declared `unicode-range` and the script faces share one weight: `cd frontend && pnpm vitest run src/fonts.test.ts`.
-- [ ] The build emits the three Archivo width faces: `cd frontend && pnpm build && test "$(ls dist/assets | grep -c '^archivo-.*-wdth-normal')" -eq 3`.
-- [ ] Baloo 2 is gone: `! grep -rli baloo frontend/src frontend/package.json frontend/pnpm-lock.yaml NOTICE`.
-- [ ] The manifest colours equal the dark `theme-color`: `cd frontend && pnpm vitest run src/features/install/manifest.test.ts`.
-- [ ] The status band exists once and no theme overrides its colour: `test "$(grep -c -- '--status-band:' frontend/src/index.css)" -eq 1 && grep -qE 'height: *env\(safe-area-inset-top\)' frontend/src/index.css && grep -q 'black-translucent' frontend/index.html`.
-- [ ] The harness renders every screen id in both themes and sizes, 72 PNGs: `cd frontend && flock /tmp/wtf-gate.lock env LD_LIBRARY_PATH=/tmp/wtf-ux/libs/usr/lib/x86_64-linux-gnu FONTCONFIG_FILE=/tmp/wtf-ux/fc/fonts.conf NODE_PATH=/tmp/wtf-ui-pw/node_modules node scripts/shoot-screens.cjs phase-1`.
+- [x] Every phrase word still falls in a declared `unicode-range` and the script faces share one weight: `cd frontend && pnpm vitest run src/fonts.test.ts`.
+- [x] The build emits the three Archivo width faces: `cd frontend && pnpm build && test "$(ls dist/assets | grep -c '^archivo-.*-wdth-normal')" -eq 3`.
+- [x] Baloo 2 is gone: `! grep -rli baloo frontend/src frontend/package.json frontend/pnpm-lock.yaml NOTICE`.
+- [x] The manifest colours equal the dark `theme-color`: `cd frontend && pnpm vitest run src/features/install/manifest.test.ts`.
+- [x] The status band exists once and no theme overrides its colour: `test "$(grep -c -- '--status-band:' frontend/src/index.css)" -eq 1 && grep -qE 'height: *env\(safe-area-inset-top\)' frontend/src/index.css && grep -q 'black-translucent' frontend/index.html`.
+- [x] The harness renders every screen id in both themes and sizes, 72 PNGs: `cd frontend && flock /tmp/wtf-gate.lock env LD_LIBRARY_PATH=/tmp/wtf-ux/libs/usr/lib/x86_64-linux-gnu FONTCONFIG_FILE=/tmp/wtf-ux/fc/fonts.conf NODE_PATH=/tmp/wtf-ui-pw/node_modules node scripts/shoot-screens.cjs phase-1`.
   The lead compares `legend-*` with `docs/ui-refinement/screens/Legend.png` and `Palette.png`, and checks the light screens for gold text on the light ground.
-- [ ] The full gate passes: `flock /tmp/wtf-gate.lock make check`.
+- [x] The full gate passes: `flock /tmp/wtf-gate.lock make check`.
 
 ## Phase 2: Play: kinds, ask, header, timer and reveal
 
