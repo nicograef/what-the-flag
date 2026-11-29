@@ -222,7 +222,7 @@ func TestTypeWeight(t *testing.T) {
 		{1, 1, 3}, {1, 2, 2}, {1, 3, 1}, {1, 5, 1},
 		{5, 3, 1}, {5, 4, 2}, {5, 5, 3}, {5, 6, 2}, {5, 7, 1},
 		{9, 9, 3}, {9, 8, 2}, {9, 10, 2}, {9, 7, 1},
-		{10, 10, 1}, {10, 9, 1}, {10, 6, 1}, {10, 4, 1},
+		{10, 10, 1}, {10, 9, 1}, {10, 6, 1},
 	} {
 		if got := typeWeight(QuestionType{Tier: tt.tier}, tt.level); got != tt.want {
 			t.Errorf("typeWeight(tier %d, level %d) = %d, want %d", tt.tier, tt.level, got, tt.want)

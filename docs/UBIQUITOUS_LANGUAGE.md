@@ -22,7 +22,7 @@
 | Ask | The answer kind's glyph and one word above the options, such as "Währung?"; a NOT question's ask adds a pill, such as "KEIN Nachbar?". It names the full question sentence for screen readers. | question line, mode label |
 | NOT question | A question whose correct option is the one that does not hold the relation; its type id contains `_not_`. | negative question, inverse question |
 | Difficulty tier | How hard a question type is, from tier 1 to 10: the higher subject rank of its prompt and answer, plus 2 for a chain and 1 for NOT; a level asks the tiers of its type window. | level |
-| Type window | The tiers a level asks: the five ending at the level, cut off below tier 1; a type of the level's own tier is drawn most often. | tier range |
+| Type window | The tiers a level asks: the five ending at the level, cut off below tier 1; level 10 asks tiers 4 to 10; a type of the level's own tier is drawn most often. | tier range |
 | Candidate group | One set of possible wrong options, such as the countries of the target's subregion; groups are drawn in order. | proximity level |
 | Giveaway | A name-capital pair sharing a word, such as Guatemala and Guatemala-Stadt; name → capital and capital → name skip its country. In a neighbour question, a country sharing a name word with the target, such as South Sudan for Sudan, is never an option. | leak |
 | Neighbour | A pool country sharing an undisputed land border with another. Code: `Country.Borders`, `AttrNeighbour`. | adjacent country |
