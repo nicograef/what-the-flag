@@ -22,7 +22,7 @@ export function InstallRow({ onGone }: { onGone: () => void }): ReactNode {
     <div className="flex items-center">
       <button
         type="button"
-        className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-chip text-[15px] text-foreground-soft"
+        className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded text-[15px] text-foreground"
         onClick={(event) => {
           if (offer === "steps") {
             setOpener(event.currentTarget);
@@ -38,7 +38,7 @@ export function InstallRow({ onGone }: { onGone: () => void }): ReactNode {
       <button
         type="button"
         aria-label={t.installHide}
-        className="flex size-11 shrink-0 items-center justify-center rounded-chip text-foreground-muted"
+        className="flex size-11 shrink-0 items-center justify-center rounded text-foreground-muted"
         onClick={() => {
           hide();
           onGone();

@@ -90,39 +90,12 @@
   --color-not-ink: var(--not-ink);
   --color-record-background: var(--record-background);
   --color-record-ink: var(--record-ink);
-  /* Aliases of removed tokens, kept until every screen migrates. */
-  --color-surface-2: var(--surface-2);
-  --color-border: var(--border);
-  --color-border-strong: var(--border-strong);
-  --color-foreground-soft: var(--foreground-soft);
-  --color-accent-edge: var(--accent-edge);
-  --color-success-edge: var(--success-edge);
-  --color-danger-edge: var(--danger-edge);
-  --color-warning: var(--warning);
-  --color-negation: var(--negation);
-  --color-negation-ink: var(--negation-ink);
-  --color-info: var(--info);
-  --color-info-surface: var(--info-surface);
-  --color-info-surface-2: var(--info-surface-2);
-  --color-medal-1: var(--medal-1);
-  --color-medal-1-ink: var(--medal-1-ink);
-  --color-medal-2: var(--medal-2);
-  --color-medal-2-ink: var(--medal-2-ink);
-  --color-medal-3: var(--medal-3);
-  --color-medal-3-ink: var(--medal-3-ink);
-  --radius-chip: 4px;
-  --radius-option: 4px;
-  --radius-card: 4px;
-  --radius-sheet: 4px;
 }
 
 @theme {
   --animate-enter: enter 200ms ease-out;
-  --animate-shake: shake 320ms ease-in-out;
-  --animate-pop: pop 700ms ease-out;
   --animate-hold-fill: hold-fill 200ms linear forwards;
   --animate-hold-fill-up: hold-fill-up 200ms linear forwards;
-  --animate-toast: toast 1s ease-out forwards;
   --animate-confetti: confetti 1.6s ease-in forwards;
   --animate-rise: rise 300ms ease-out;
   --animate-score-pop: score-pop 300ms ease-out;
@@ -149,22 +122,6 @@
       transform: scaleY(1);
     }
   }
-  @keyframes toast {
-    0% {
-      opacity: 0;
-      transform: scale(0.6);
-    }
-    20% {
-      opacity: 1;
-      transform: scale(1.08);
-    }
-    35% {
-      transform: scale(1);
-    }
-    100% {
-      opacity: 1;
-    }
-  }
   @keyframes confetti {
     to {
       transform: translateY(110vh) rotate(540deg);
@@ -179,38 +136,6 @@
     from {
       opacity: 0;
       transform: translateY(40px);
-    }
-  }
-  @keyframes shake {
-    0%,
-    100% {
-      transform: translateX(0);
-    }
-    20% {
-      transform: translateX(-6px);
-    }
-    40% {
-      transform: translateX(6px);
-    }
-    60% {
-      transform: translateX(-4px);
-    }
-    80% {
-      transform: translateX(4px);
-    }
-  }
-  @keyframes pop {
-    0% {
-      opacity: 0;
-      transform: translateY(0) scale(0.6);
-    }
-    30% {
-      opacity: 1;
-      transform: translateY(-6px) scale(1.15);
-    }
-    100% {
-      opacity: 0;
-      transform: translateY(-18px) scale(1);
     }
   }
 }
@@ -270,31 +195,6 @@
     --danger-ink: #ffffff;
     --flag-hairline: rgb(14 16 32 / 0.3);
   }
-}
-
-/* Aliases of removed tokens, until every screen migrates. Declared per theme root, because a custom
-   property resolves its var() where it is declared. */
-:root,
-.theme-dark {
-  --surface-2: var(--option);
-  --info-surface-2: var(--option);
-  --border: var(--rule);
-  --border-strong: var(--outline);
-  --foreground-soft: var(--foreground);
-  --accent-edge: var(--action);
-  --success-edge: var(--success);
-  --danger-edge: var(--danger);
-  --warning: var(--emphasis);
-  --info: var(--emphasis);
-  --negation: var(--not-background);
-  --negation-ink: var(--not-foreground);
-  --info-surface: var(--surface);
-  --medal-1: var(--action);
-  --medal-2: var(--action);
-  --medal-3: var(--action);
-  --medal-1-ink: var(--action-ink);
-  --medal-2-ink: var(--action-ink);
-  --medal-3-ink: var(--action-ink);
 }
 
 .theme-dark {
