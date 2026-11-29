@@ -1,5 +1,11 @@
 {
-  "judgements": [],
+  "judgements": [
+    {
+      "id": "phrases.hu",
+      "status": "accepted",
+      "hash": "df036afc248e"
+    }
+  ],
   "wiktionaryCodes": {
     "bs": {
       "code": "sh",

@@ -3038,7 +3038,40 @@
       "flagKey": "a85bdb3771",
       "lookalikes": [],
       "facts": [],
-      "phraseSets": []
+      "phraseSets": [
+        {
+          "id": "phrases.hu",
+          "language": "hu",
+          "lang": "hu",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "szia"
+            },
+            {
+              "key": "thanks",
+              "word": "köszönöm"
+            },
+            {
+              "key": "bye",
+              "word": "viszlát"
+            },
+            {
+              "key": "yes",
+              "word": "igen"
+            },
+            {
+              "key": "no",
+              "word": "nem"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        }
+      ]
     },
     {
       "code": "ID",
