@@ -30,13 +30,20 @@ func notMax(level int) int {
 // notSpan is the span of positions, the drawn one included, over which notMax counts.
 const notSpan = 5
 
-// windowSpan is the most type tiers a level's window holds.
+// windowSpan is the most type tiers a level's window holds below maxLevel.
 const windowSpan = 5
 
+// endlessLowTier is the lowest tier of the maxLevel window. It reaches below the five-tier span so the hardest
+// tiers, calling codes above all, do not fill the endless level.
+const endlessLowTier = 4
+
 // window returns the types a level asks: the windowSpan tiers ending at the level, clipped at tier 1, so a tier
-// first appears at the level of its number.
+// first appears at the level of its number; maxLevel asks tiers endlessLowTier to maxTier.
 func window(level int) []QuestionType {
 	low := max(1, level-windowSpan+1)
+	if level == maxLevel {
+		low = endlessLowTier
+	}
 	high := min(maxTier, level)
 	var types []QuestionType
 	for _, t := range Types {

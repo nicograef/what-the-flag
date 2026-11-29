@@ -154,7 +154,7 @@ func TestLevel(t *testing.T) {
 }
 
 // levelTiers holds, per level from 1, the lowest and highest type tier of its window.
-var levelTiers = [...][2]int{{1, 1}, {1, 2}, {1, 3}, {1, 4}, {1, 5}, {2, 6}, {3, 7}, {4, 8}, {5, 9}, {6, 10}}
+var levelTiers = [...][2]int{{1, 1}, {1, 2}, {1, 3}, {1, 4}, {1, 5}, {2, 6}, {3, 7}, {4, 8}, {5, 9}, {4, 10}}
 
 // TestWindow pins levelTiers to window: its lowest and highest tier per level, every type of those tiers included.
 func TestWindow(t *testing.T) {
@@ -222,7 +222,7 @@ func TestTypeWeight(t *testing.T) {
 		{1, 1, 3}, {1, 2, 2}, {1, 3, 1}, {1, 5, 1},
 		{5, 3, 1}, {5, 4, 2}, {5, 5, 3}, {5, 6, 2}, {5, 7, 1},
 		{9, 9, 3}, {9, 8, 2}, {9, 10, 2}, {9, 7, 1},
-		{10, 10, 1}, {10, 9, 1}, {10, 6, 1},
+		{10, 10, 1}, {10, 9, 1}, {10, 6, 1}, {10, 4, 1},
 	} {
 		if got := typeWeight(QuestionType{Tier: tt.tier}, tt.level); got != tt.want {
 			t.Errorf("typeWeight(tier %d, level %d) = %d, want %d", tt.tier, tt.level, got, tt.want)
