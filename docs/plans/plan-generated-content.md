@@ -275,7 +275,7 @@ The curator reads `make data-review`, then accepts a whole kind with `make conte
 - **Country**: `PhraseSet`, `Word` and `Country.PhraseSets` of the header.
 - `data/phrase-sets.json` (new): `wiktionaryCodes` and `{"judgements": []}`.
 - **Docs**:
-  - Credits read "…, Wikimedia Pageviews, Wiktionary; Flaggen: …" and "…, Wikimedia pageviews, Wiktionary; Flags: …".
+  - Credits read "…, Wiktionary; Flaggen: …" and "…, Wiktionary; Flags: …".
   - `SOURCES.md` gains the Wiktionary row and `phrase-sets.json`, and its CLDR row names likely subtags and script metadata. `NOTICE` gains Wiktionary under CC BY-SA 4.0 and `data/phrase-sets.json` under ODbL-1.0.
   - The generated-content PRD's lexeme bullets state the decision and its reason; its Further Notes order item 2 reads "The derived phrase sets from Wiktionary". The knowledge PRD's CLDR and Wiktionary cells say vendored.
   - `prd-did-you-know.md` Boundaries: the row reads "Phrase-set checks and resolution per country | This PRD specifies them; [prd-generated-content.md](prd-generated-content.md) implements them".
@@ -301,7 +301,7 @@ The curator reads `make data-review`, then accepts a whole kind with `make conte
 - [x] `cd backend && go test ./cmd/importdata -count=1 -run '^TestJudgeRoutes$' -v | grep -cE -- '--- PASS: TestJudgeRoutes/(phrase_set_judged_into_its_own_file|pattern_without_a_kind_fails) ' | grep -qx 2`
 - [x] `test -s data/sources/wiktionary/manifest.csv && test -s data/sources/wiktionary/LICENSE && jq -e '.supplemental.likelySubtags' data/sources/cldr/supplemental/likelySubtags.json >/dev/null && jq -e '.scriptMetadata' data/sources/cldr/scriptMetadata.json >/dev/null`
 - [x] `make data-check && jq -e 'any(.items[]; .id == "phrases.hu")' data/generated/phrase-sets.derived.json && jq -e '.countries | all(.[]; (.phraseSets | type) == "array")' backend/internal/country/dataset/countries.json`
-- [x] `grep -q 'Wikimedia Pageviews, Wiktionary; Flaggen' frontend/src/app/messages.ts && grep -q 'Wiktionary' NOTICE && grep -q '^| .phrase-sets.json. |' data/SOURCES.md && ! grep -qiE 'lexeme coverage query|coverage query over lexemes' docs/prds/prd-generated-content.md`
+- [x] `grep -q 'Wiktionary; Flaggen' frontend/src/app/messages.ts && grep -q 'Wiktionary' NOTICE && grep -q '^| .phrase-sets.json. |' data/SOURCES.md && ! grep -qiE 'lexeme coverage query|coverage query over lexemes' docs/prds/prd-generated-content.md`
 - [x] `! grep -q 'TestImporterRejects' docs/prds/prd-did-you-know.md && grep -q 'TestPhraseSetsFor' docs/prds/prd-did-you-know.md && grep -q 'This PRD specifies them' docs/prds/prd-did-you-know.md`
 - [x] `make check && make POSTGRES_DB="$POSTGRES_DB" be-integration TEST_ARGS=-count=1`
 
@@ -354,7 +354,7 @@ The curator reads `make data-review`, then accepts a whole kind with `make conte
 - [x] `cd backend && go test ./cmd/contentdraft -count=1 -run '^TestPlanCalls$' -v | grep -q -- '--- PASS: TestPlanCalls '`
 - [x] `cd backend && go test ./cmd/contentdraft -count=1 -run '^TestDryRun$' -v | grep -q -- '--- PASS: TestDryRun '`
 - [x] `make help | grep -q 'content-draft' && grep -q 'make content-draft SPEND=1. runs only after the owner approves that batch' AGENTS.md && grep -q 'anthropic-sdk-go/v2' backend/go.mod`
-- [x] `grep -q 'Wikimedia Pageviews, Wikipedia, Wiktionary; Flaggen' frontend/src/app/messages.ts && ! grep -q '^| \[Generated content\]' docs/redesign/copy.md && ! grep -q 'when the generated-content PRD ships' docs/redesign/copy.md && grep -q 'data/drafted/' NOTICE && grep -q 'Wikipedia' data/SOURCES.md`
+- [x] `grep -q 'Wikipedia, Wiktionary; Flaggen' frontend/src/app/messages.ts && ! grep -q '^| \[Generated content\]' docs/redesign/copy.md && ! grep -q 'when the generated-content PRD ships' docs/redesign/copy.md && grep -q 'data/drafted/' NOTICE && grep -q 'Wikipedia' data/SOURCES.md`
 - [x] `! grep -q 'as-of date' docs/prds/prd-generated-content.md && ! grep -q 'copy.md#follow-ups' docs/prds/prd-generated-content.md && ! grep -q "copy.md's Follow-ups" docs/prds/prd-generated-content.md`
 - [x] `make check && make POSTGRES_DB="$POSTGRES_DB" be-integration TEST_ARGS=-count=1`
 
