@@ -235,10 +235,11 @@ function run(
   };
 }
 
-const record = run([flagName], {
-  score: 31,
+// A value answer with a target line; a three-digit score shows the widest record number.
+const record = run([{ ...capitalCurrency, didYouKnow: flagName.didYouKnow }], {
+  score: 208,
   globalRank: 12,
-  best: { score: 31, isNew: true, previous: 23 },
+  best: { score: 208, isNew: true, previous: 197 },
 });
 
 /** Each screen sets up its fake server and returns the path it opens. */

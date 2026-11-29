@@ -568,7 +568,7 @@ describe("ask and prompt kind", () => {
     ]);
     renderRoute(`/play/${ids.runId}`, { api });
 
-    expect(await screen.findByRole("heading", { level: 1 })).toHaveTextContent(
+    expect((await screen.findByRole("heading", { level: 1 })).textContent).toBe(
       ask,
     );
     expect(screen.getAllByRole("img")).toEqual([

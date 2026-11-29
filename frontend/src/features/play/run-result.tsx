@@ -169,10 +169,10 @@ export function RunResult({
           <span
             aria-hidden="true"
             className={cn(
-              "leading-[0.85] font-black font-stretch-[70%] tabular-nums",
+              "font-black font-stretch-[70%] tabular-nums",
               record
-                ? "text-[200px] tracking-[-4px]"
-                : "text-[168px] tracking-[-3px]",
+                ? "text-[200px]/[0.85] tracking-[-4px]"
+                : "text-[168px]/[0.85] tracking-[-3px]",
             )}
           >
             {score}

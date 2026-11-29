@@ -58,9 +58,9 @@ const steps = {
   },
   "result-miss": (page) => result(page, "Frankreich"),
   "result-phrases": (page) => result(page, "Belarus"),
-  "result-record": (page) => result(page, "Frankreich"),
+  "result-record": (page) => result(page, "Forint"),
   "share-sheet": async (page) => {
-    await result(page, "Frankreich");
+    await result(page, "Forint");
     await page.getByRole("button", { name: "Rekord teilen" }).click();
     await page.waitForTimeout(600);
   },
