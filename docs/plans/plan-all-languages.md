@@ -86,11 +86,11 @@ Owner rulings (2026-11-29):
 
 ### Acceptance criteria
 
-- [ ] Every non-whitespace code point of every shipped phrase word and transliteration falls in a declared `unicode-range`: `cd frontend && pnpm vitest run src/fonts.test.ts`.
-- [ ] The precache holds no Noto file: `cd frontend && pnpm build && grep -c noto- dist/sw.js` prints 0.
-- [ ] The build emits every subset, and the loop prints nothing: `for s in cyrillic greek arabic devanagari ethiopic canadian-aboriginal tibetan tifinagh bengali cherokee thaana hebrew armenian georgian khmer lao myanmar gurmukhi sinhala tamil telugu thai vai; do ls frontend/dist/assets | grep -q "^noto-.*$s" || echo $s; done`.
-- [ ] The screenshot shows every sample word without a box. It runs under `flock /tmp/wtf-gate.lock` with `LD_LIBRARY_PATH=/tmp/wtf-ux/libs/usr/lib/x86_64-linux-gnu FONTCONFIG_FILE=/tmp/wtf-ux/fc/fonts.conf NODE_PATH=/tmp/wtf-ui-pw/node_modules`. It serves `frontend/dist` with the sample page and saves `/tmp/wtf-scripts.png` for the lead to read.
-- [ ] The full gate passes: `make check`.
+- [x] Every non-whitespace code point of every shipped phrase word and transliteration falls in a declared `unicode-range`: `cd frontend && pnpm vitest run src/fonts.test.ts`.
+- [x] The precache holds no Noto file: `cd frontend && pnpm build && grep -c noto- dist/sw.js` prints 0.
+- [x] The build emits every subset, and the loop prints nothing: `for s in cyrillic greek arabic devanagari ethiopic canadian-aboriginal tibetan tifinagh bengali cherokee thaana hebrew armenian georgian khmer lao myanmar gurmukhi sinhala tamil telugu thai vai; do ls frontend/dist/assets | grep -q "^noto-.*$s" || echo $s; done`.
+- [x] The screenshot shows every sample word without a box. It runs under `flock /tmp/wtf-gate.lock` with `LD_LIBRARY_PATH=/tmp/wtf-ux/libs/usr/lib/x86_64-linux-gnu FONTCONFIG_FILE=/tmp/wtf-ux/fc/fonts.conf NODE_PATH=/tmp/wtf-ui-pw/node_modules`. It serves `frontend/dist` with the sample page and saves `/tmp/wtf-scripts.png` for the lead to read.
+- [x] The full gate passes: `make check`.
 
 ## Phase 2: Phrase-set rules for every catalogue language
 
