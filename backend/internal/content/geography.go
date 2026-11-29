@@ -1,13 +1,10 @@
 package content
 
 import (
-	"bytes"
-	"encoding/csv"
 	"fmt"
 	"io/fs"
 	"regexp"
 	"strconv"
-	"strings"
 
 	"github.com/nicograef/what-the-flag/internal/country"
 )
@@ -49,27 +46,21 @@ type GeographyRow struct {
 
 // ReadGeography reads the vendored geography CSV and rejects a wrong header, property, entity or elevation.
 func ReadGeography(fsys fs.FS) ([]GeographyRow, error) {
-	raw, err := fs.ReadFile(fsys, GeographyPath)
+	records, err := ReadCSV(fsys, GeographyPath, geographyHeader)
 	if err != nil {
 		return nil, err
 	}
-	r := csv.NewReader(bytes.NewReader(raw))
-	r.FieldsPerRecord = strings.Count(geographyHeader, ",") + 1
-	records, err := r.ReadAll()
-	if err != nil {
-		return nil, fmt.Errorf("%s: %w", GeographyPath, err)
-	}
-	if len(records) == 0 || strings.Join(records[0], ",") != geographyHeader {
-		return nil, fmt.Errorf("%s: the header is not %q", GeographyPath, geographyHeader)
-	}
-	rows := make([]GeographyRow, 0, len(records)-1)
-	for i, rec := range records[1:] {
+	rows := make([]GeographyRow, len(records))
+	for i, rec := range records {
 		line := i + 2
 		row := GeographyRow{
 			Code: rec[0], Property: rec[1], Label: country.Names{En: rec[3], De: rec[4]}, Elevation: rec[5],
 		}
-		if !iso2Re.MatchString(row.Code) {
-			return nil, fmt.Errorf("%s:%d: iso2 %q is not two capital letters", GeographyPath, line, row.Code)
+		if row.Item, err = entityRow(GeographyPath, i, row.Code, "item", rec[2]); err != nil {
+			return nil, err
+		}
+		if row.Country, err = entityRow(GeographyPath, i, row.Code, "country", rec[6]); err != nil {
+			return nil, err
 		}
 		switch row.Property {
 		case PropHighestPoint, PropLowestPoint, PropDrivingSide:
@@ -77,22 +68,12 @@ func ReadGeography(fsys fs.FS) ([]GeographyRow, error) {
 			return nil, fmt.Errorf("%s:%d: property %q is none of %s, %s and %s",
 				GeographyPath, line, row.Property, PropHighestPoint, PropLowestPoint, PropDrivingSide)
 		}
-		for _, e := range []struct {
-			field, uri string
-			qid        *string
-		}{{"item", rec[2], &row.Item}, {"country", rec[6], &row.Country}} {
-			qid, ok := strings.CutPrefix(e.uri, entityPrefix)
-			if !ok || !qidRe.MatchString(qid) {
-				return nil, fmt.Errorf("%s:%d: %s %q is no Wikidata item", GeographyPath, line, e.field, e.uri)
-			}
-			*e.qid = qid
-		}
 		if row.Elevation != "" {
 			if _, err := strconv.ParseFloat(row.Elevation, 64); err != nil {
 				return nil, fmt.Errorf("%s:%d: elevation %q is no number", GeographyPath, line, row.Elevation)
 			}
 		}
-		rows = append(rows, row)
+		rows[i] = row
 	}
 	return rows, nil
 }

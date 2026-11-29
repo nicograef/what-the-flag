@@ -3,6 +3,7 @@ package content
 import (
 	"bytes"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"path"
 	"slices"
@@ -27,7 +28,7 @@ func Stamp(judgements []Judgement, res Resolution, cat *country.Catalogue, statu
 	}
 	exact := !strings.ContainsAny(pattern, `*?[\`)
 	if status == StatusEdited && !exact {
-		return nil, nil, fmt.Errorf("a glob never stamps an edited judgement; name the id exactly")
+		return nil, nil, errors.New("a glob never stamps an edited judgement; name the id exactly")
 	}
 	out := slices.Clone(judgements)
 	index := map[string]int{}
@@ -95,7 +96,7 @@ func Stamp(judgements []Judgement, res Resolution, cat *country.Catalogue, statu
 		if len(skipped) > 0 {
 			msg += "; skipped: " + strings.Join(skipped, ", ")
 		}
-		return nil, nil, fmt.Errorf("%s", msg)
+		return nil, nil, errors.New(msg)
 	}
 	slices.SortStableFunc(out, func(a, b Judgement) int { return strings.Compare(a.ID, b.ID) })
 	return out, stamped, nil

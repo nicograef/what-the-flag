@@ -70,8 +70,8 @@ func TestNotCap(t *testing.T) {
 					n++
 				}
 			}
-			if want := map[bool]int{true: 2, false: 1}[Level(position) == 10]; Level(position) < 5 || n > want {
-				t.Fatalf("seed %d position %d level %d: %d NOT questions within five positions", seed, position, Level(position), n)
+			if want := map[bool]int{true: 2, false: 1}[levelAt(position) == 10]; levelAt(position) < 5 || n > want {
+				t.Fatalf("seed %d position %d level %d: %d NOT questions within five positions", seed, position, levelAt(position), n)
 			}
 		}
 	}
@@ -110,10 +110,9 @@ func TestFirstQuestion(t *testing.T) {
 }
 
 func TestLevel(t *testing.T) {
-	// The play API accepts levels 1 to 10 only.
 	for _, tt := range []struct{ position, want int }{{0, 1}, {4, 1}, {5, 2}, {44, 9}, {45, 10}, {500, 10}} {
-		if got := Level(tt.position); got != tt.want {
-			t.Errorf("Level(%d) = %d, want %d", tt.position, got, tt.want)
+		if got := levelAt(tt.position); got != tt.want {
+			t.Errorf("levelAt(%d) = %d, want %d", tt.position, got, tt.want)
 		}
 	}
 }
@@ -197,7 +196,7 @@ func TestLevelTenVariety(t *testing.T) {
 			if err != nil {
 				t.Fatalf("seed %d position %d: %v", seed, len(stored), err)
 			}
-			if Level(len(stored)) == maxLevel {
+			if levelAt(len(stored)) == maxLevel {
 				asked[q.Type.ID()] = true
 			}
 			stored = append(stored, q)

@@ -13,8 +13,8 @@ var errPoolTooSmall = errors.New("quiz: pool too small for any question type")
 // maxLevel is the last level; the ladder stays there from position 45 on.
 const maxLevel = 10
 
-// Level is the difficulty level of a 0-based run position: one per five questions, from 1 to 10.
-func Level(position int) int { return min(maxLevel, 1+position/5) }
+// levelAt is the difficulty level of a 0-based run position: one per five questions, from 1 to 10.
+func levelAt(position int) int { return min(maxLevel, 1+position/5) }
 
 // notMax is the most NOT questions a level allows among a position and the four before it.
 func notMax(level int) int {
@@ -124,7 +124,7 @@ func Generate(cat Catalogue, stored []Question, rnd Rand) (Question, error) {
 			recent[q.Options[q.Correct]] = true
 		}
 	}
-	level := Level(position)
+	level := levelAt(position)
 	nots := 0
 	for _, q := range stored[max(0, position-notSpan+1):] {
 		if q.Type.Not {

@@ -393,12 +393,16 @@ func shuffled(t QuestionType, target string, options []string, rnd Rand) Questio
 // candidates returns c's true, contested and false sets. The false set holds three candidate groups, each in
 // pool order: the target's subregion from level 4 or its continent at levels 1 to 3, the rest of the continent,
 // which is empty at levels 1 to 3, then the rest of the pool. A continent of fewer than minRegion countries falls
-// into the rest. A value candidate belongs to the best group
-// of any country holding it.
+// into the rest. A value candidate belongs to the best group of any country holding it. A neighbour case's sets
+// come from neighbourSets.
 func candidates(cat Catalogue, pool []country.Country, c Case, level int) optionSets {
 	target := countryOf(pool, c.Target)
 	if target == nil {
 		return optionSets{}
+	}
+	answer := c.Type.Answer
+	if answer == AttrNeighbour {
+		return neighbourSets(pool, target, c.Type.Not)
 	}
 	continent := regionSize(pool, target.Region) >= minRegion
 	group := func(o *country.Country) int {
@@ -410,11 +414,7 @@ func candidates(cat Catalogue, pool []country.Country, c Case, level int) option
 		}
 		return 0
 	}
-	answer := c.Type.Answer
 	var sets optionSets
-	if answer == AttrNeighbour {
-		return neighbourSets(pool, target, c.Type.Not)
-	}
 	if answer.identifiesCountry() {
 		// A subject or referring prompt names the target, the one true answer; a value prompt's answers hold it.
 		prompt := c.Type.Prompt

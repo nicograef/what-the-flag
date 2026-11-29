@@ -67,7 +67,7 @@ type Statement struct {
 
 // ReadHeritage reads the vendored heritage query result and rejects a wrong header, entity or sitelink count.
 func ReadHeritage(fsys fs.FS) ([]HeritageRow, error) {
-	records, err := readCSV(fsys, HeritagePath, heritageHeader)
+	records, err := ReadCSV(fsys, HeritagePath, heritageHeader)
 	if err != nil {
 		return nil, err
 	}
@@ -89,7 +89,7 @@ func ReadHeritage(fsys fs.FS) ([]HeritageRow, error) {
 
 // ReadSitelinks reads the vendored sitelinks query result and rejects a wrong header, an entity or a code twice.
 func ReadSitelinks(fsys fs.FS) ([]SitelinkRow, error) {
-	records, err := readCSV(fsys, SitelinksPath, sitelinksHeader)
+	records, err := ReadCSV(fsys, SitelinksPath, sitelinksHeader)
 	if err != nil {
 		return nil, err
 	}
@@ -174,8 +174,8 @@ func Statements(f Files) map[string][]Statement {
 	return out
 }
 
-// readCSV reads a vendored CSV, checks its header and returns its records without it.
-func readCSV(fsys fs.FS, name, header string) ([][]string, error) {
+// ReadCSV reads a CSV file, checks its header and returns its records without it.
+func ReadCSV(fsys fs.FS, name, header string) ([][]string, error) {
 	raw, err := fs.ReadFile(fsys, name)
 	if err != nil {
 		return nil, err

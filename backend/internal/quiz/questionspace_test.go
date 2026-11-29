@@ -264,25 +264,22 @@ func namesCapital(t QuestionType) bool {
 	return (t.Prompt == AttrName && t.Answer == AttrCapital) || (t.Prompt == AttrCapital && t.Answer == AttrName)
 }
 
-// namesShareWord reports whether two countries' names share a word in de or en, words split at spaces and hyphens.
+// namesShareWord reports whether two countries' names share a word in de or en.
 func namesShareWord(a, b *country.Country) bool {
-	for _, n := range [][2]string{{a.Name.De, b.Name.De}, {a.Name.En, b.Name.En}} {
+	return labelsShareWord(a.Name, b.Name)
+}
+
+// nameCapitalShareWord reports whether c's name and capital share a word in de or en.
+func nameCapitalShareWord(c *country.Country) bool {
+	return labelsShareWord(c.Name, c.Capital)
+}
+
+// labelsShareWord reports whether two labels share a word in de or en, words split at spaces and hyphens.
+func labelsShareWord(a, b country.Names) bool {
+	for _, n := range [][2]string{{a.De, b.De}, {a.En, b.En}} {
 		other := strings.Fields(strings.ReplaceAll(n[1], "-", " "))
 		for _, w := range strings.Fields(strings.ReplaceAll(n[0], "-", " ")) {
 			if slices.Contains(other, w) {
-				return true
-			}
-		}
-	}
-	return false
-}
-
-// nameCapitalShareWord reports whether c's name and capital share a word in de or en, words split at spaces and hyphens.
-func nameCapitalShareWord(c *country.Country) bool {
-	for _, n := range [][2]string{{c.Name.De, c.Capital.De}, {c.Name.En, c.Capital.En}} {
-		capital := strings.Fields(strings.ReplaceAll(n[1], "-", " "))
-		for _, w := range strings.Fields(strings.ReplaceAll(n[0], "-", " ")) {
-			if slices.Contains(capital, w) {
 				return true
 			}
 		}

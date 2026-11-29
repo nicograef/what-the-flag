@@ -16,8 +16,6 @@ import (
 const (
 	// areaEdgeGap is the least lead the last country of an area band needs over the first one outside it.
 	areaEdgeGap = 1.05
-	// maxDerivedLen is the most characters a derived text holds per language.
-	maxDerivedLen = 140
 	// landFloor is the lowest elevation in metres a lowest point on land can have; the Dead Sea shore lies near −440 m.
 	landFloor = -500.0
 )
@@ -128,8 +126,8 @@ func deriveFacts(src sources, ds country.Dataset) ([]content.Item, []string, []s
 
 	for _, it := range items {
 		for _, t := range []struct{ lang, text string }{{"de", it.Text.De}, {"en", it.Text.En}} {
-			if n := utf8.RuneCountInString(t.text); n > maxDerivedLen {
-				p.add("%s: the %s text has %d characters, over %d", it.ID, t.lang, n, maxDerivedLen)
+			if n := utf8.RuneCountInString(t.text); n > content.MaxTextLen {
+				p.add("%s: the %s text has %d characters, over %d", it.ID, t.lang, n, content.MaxTextLen)
 			}
 		}
 	}

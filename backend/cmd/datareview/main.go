@@ -57,7 +57,7 @@ func dump(out io.Writer, cat *country.Catalogue, files content.Files) error {
 		_, _ = fmt.Fprintf(w, "%s\n\n", heading)
 		q, ok := quiz.Draw(cat, c, c.Type.Tier, rand.New(rand.NewPCG(seed, seed))) //nolint:gosec // G404: a fixed seed, no secret depends on it.
 		if !ok {
-			_, _ = fmt.Fprint(w, "No question: fewer than three wrong options fit.\n\n")
+			_, _ = fmt.Fprint(w, "No question: no four options fit together.\n\n")
 			continue
 		}
 		prompt := text(cat, byCode, c.Type.Prompt, c.Target)

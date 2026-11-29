@@ -34,8 +34,8 @@ const wiktionarySourceName = "Wiktionary"
 
 // wiktionaryPage is one vendored entry: its manifest row and its rendered translations section.
 type wiktionaryPage struct {
-	entry, title, revision, url string
-	html                        []byte
+	entry, revision, url string
+	html                 []byte
 }
 
 // phraseTerm is one listed translation: its rendered word, its script class, its rendered transliteration and the

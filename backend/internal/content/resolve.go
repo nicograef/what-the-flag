@@ -11,8 +11,8 @@ import (
 	"github.com/nicograef/what-the-flag/internal/country"
 )
 
-// maxTextLen is the most characters a shipped text holds per language.
-const maxTextLen = 140
+// MaxTextLen is the most characters a shipped text holds per language.
+const MaxTextLen = 140
 
 // Resolved is one item's or written judgement's status, with the reasons an invalid or stale one has.
 type Resolved struct {
@@ -164,8 +164,8 @@ func checkShipped(guard *CardValueGuard, text country.Names, c country.Country) 
 		switch n := utf8.RuneCountInString(t.text); {
 		case strings.TrimSpace(t.text) == "":
 			reasons = append(reasons, "no "+t.lang+" text")
-		case n > maxTextLen:
-			reasons = append(reasons, fmt.Sprintf("%s text has %d characters, over %d", t.lang, n, maxTextLen))
+		case n > MaxTextLen:
+			reasons = append(reasons, fmt.Sprintf("%s text has %d characters, over %d", t.lang, n, MaxTextLen))
 		}
 	}
 	return append(reasons, guard.Check(text, c)...)

@@ -1,8 +1,6 @@
 package main
 
 import (
-	"bytes"
-	"encoding/csv"
 	"encoding/json"
 	"fmt"
 	"io/fs"
@@ -258,13 +256,13 @@ func readSources(root *os.Root) (sources, error) {
 	if src.flags, err = readFlags(root); err != nil {
 		return sources{}, err
 	}
-	if err := readStrict(root, overridesPath, &src.overrides); err != nil {
+	if err := content.ReadStrict(root.FS(), overridesPath, &src.overrides); err != nil {
 		return sources{}, err
 	}
-	if err := readStrict(root, currencyUnitsPath, &src.currencyUnits); err != nil {
+	if err := content.ReadStrict(root.FS(), currencyUnitsPath, &src.currencyUnits); err != nil {
 		return sources{}, err
 	}
-	if err := readStrict(root, regionalPath, &src.regional); err != nil {
+	if err := content.ReadStrict(root.FS(), regionalPath, &src.regional); err != nil {
 		return sources{}, err
 	}
 	if src.dataLicense, err = root.ReadFile(dataLicensePath); err != nil {
@@ -451,13 +449,13 @@ func readScripts(root *os.Root, src *sources) error {
 // readWiktionary reads the manifest, which must list each pinned entry once, and each entry's page.
 func readWiktionary(root *os.Root) ([]wiktionaryPage, error) {
 	manifest := path.Join(wiktionaryDir, "manifest.csv")
-	records, err := readCSV(root, manifest, wiktionaryHeader)
+	records, err := content.ReadCSV(root.FS(), manifest, wiktionaryHeader)
 	if err != nil {
 		return nil, err
 	}
 	var pages []wiktionaryPage
 	for _, rec := range records {
-		page := wiktionaryPage{entry: rec[0], title: rec[1], revision: rec[2], url: rec[3]}
+		page := wiktionaryPage{entry: rec[0], revision: rec[2], url: rec[3]}
 		switch {
 		case !slices.ContainsFunc(phraseEntries, func(e phraseEntry) bool { return e.entry == page.entry }):
 			return nil, fmt.Errorf("%s: entry %q is not pinned", manifest, page.entry)
@@ -490,7 +488,7 @@ func setLabel(labels map[string]country.Names, code, lang, name string) {
 }
 
 func readCapitals(root *os.Root) ([]capitalRow, error) {
-	records, err := readCSV(root, capitalsPath, capitalsHeader)
+	records, err := content.ReadCSV(root.FS(), capitalsPath, capitalsHeader)
 	if err != nil {
 		return nil, err
 	}
@@ -503,24 +501,6 @@ func readCapitals(root *os.Root) ([]capitalRow, error) {
 		}
 	}
 	return rows, nil
-}
-
-// readCSV returns a CSV file's records after checking its header.
-func readCSV(root *os.Root, name, header string) ([][]string, error) {
-	raw, err := root.ReadFile(name)
-	if err != nil {
-		return nil, err
-	}
-	r := csv.NewReader(bytes.NewReader(raw))
-	r.FieldsPerRecord = strings.Count(header, ",") + 1
-	records, err := r.ReadAll()
-	if err != nil {
-		return nil, fmt.Errorf("%s: %w", name, err)
-	}
-	if len(records) == 0 || strings.Join(records[0], ",") != header {
-		return nil, fmt.Errorf("%s: the header is not %q", name, header)
-	}
-	return records[1:], nil
 }
 
 // readFlags returns every flag source, keyed by the upper-case code its file name carries.
@@ -542,18 +522,4 @@ func readFlags(root *os.Root) (map[string][]byte, error) {
 		flags[strings.ToUpper(code)] = svg
 	}
 	return flags, nil
-}
-
-// readStrict decodes a curated JSON file into v and rejects unknown fields.
-func readStrict(root *os.Root, name string, v any) error {
-	raw, err := root.ReadFile(name)
-	if err != nil {
-		return err
-	}
-	dec := json.NewDecoder(bytes.NewReader(raw))
-	dec.DisallowUnknownFields()
-	if err := dec.Decode(v); err != nil {
-		return fmt.Errorf("%s: %w", name, err)
-	}
-	return nil
 }

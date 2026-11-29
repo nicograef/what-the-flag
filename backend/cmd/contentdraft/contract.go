@@ -8,13 +8,10 @@ import (
 	"slices"
 )
 
+// factPrompt is the system prompt of a fact call: the prompt contract and the editorial rules it quotes.
+//
 //go:embed prompts/facts.md
-var factsPrompt string
-
-// factPrompt returns the system prompt of a fact call: the prompt contract and the editorial rules it quotes.
-func factPrompt() string {
-	return factsPrompt
-}
+var factPrompt string
 
 // factSchema returns the reply schema of a fact call; a draft's lead is one of the call's lead ids, or empty for none.
 func factSchema(leadIDs []string) map[string]any {
@@ -47,6 +44,6 @@ func contractVersion() string {
 	if err != nil {
 		panic(err) // a literal map of strings always marshals
 	}
-	sum := sha256.Sum256(append([]byte(factPrompt()+"\x00"), schema...))
+	sum := sha256.Sum256(append([]byte(factPrompt+"\x00"), schema...))
 	return hex.EncodeToString(sum[:])[:12]
 }

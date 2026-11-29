@@ -143,7 +143,7 @@ func LoadInputs(fsys fs.FS) (Files, error) {
 
 // readCurated decodes a curated file into v, whose judgements must hold an array.
 func readCurated(fsys fs.FS, name string, v any, judgements *[]Judgement) error {
-	if err := readStrict(fsys, name, v); err != nil {
+	if err := ReadStrict(fsys, name, v); err != nil {
 		return err
 	}
 	if *judgements == nil {
@@ -156,7 +156,7 @@ func readItems(fsys fs.FS, name string) ([]Item, error) {
 	var file struct {
 		Items []itemJSON `json:"items"`
 	}
-	if err := readStrict(fsys, name, &file); errors.Is(err, fs.ErrNotExist) {
+	if err := ReadStrict(fsys, name, &file); errors.Is(err, fs.ErrNotExist) {
 		return nil, nil
 	} else if err != nil {
 		return nil, err
@@ -186,7 +186,7 @@ func ReadDrafted(fsys fs.FS) ([]Draft, map[string]CallRecord, error) {
 		Items []draftJSON           `json:"items"`
 		Calls map[string]CallRecord `json:"calls"`
 	}
-	if err := readStrict(fsys, DraftedFactsPath, &file); errors.Is(err, fs.ErrNotExist) {
+	if err := ReadStrict(fsys, DraftedFactsPath, &file); errors.Is(err, fs.ErrNotExist) {
 		return nil, map[string]CallRecord{}, nil
 	} else if err != nil {
 		return nil, nil, err
@@ -206,8 +206,8 @@ func ReadDrafted(fsys fs.FS) ([]Draft, map[string]CallRecord, error) {
 	return drafts, file.Calls, nil
 }
 
-// readStrict decodes a JSON file into v and rejects unknown fields and trailing data.
-func readStrict(fsys fs.FS, name string, v any) error {
+// ReadStrict decodes a JSON file into v and rejects unknown fields and trailing data.
+func ReadStrict(fsys fs.FS, name string, v any) error {
 	raw, err := fs.ReadFile(fsys, name)
 	if err != nil {
 		return err
