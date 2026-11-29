@@ -27,7 +27,7 @@ Keep difficulty explainable. One table of ten levels sets, per level, a window o
 Player:
 
 - As a player, I see wrong options I could plausibly believe, so that I need knowledge, not elimination.
-- As a player, the quiz climbs one level every five questions, from level 1 to level 10, so that a long run gets harder until only the hardest questions remain.
+- As a player, the quiz climbs one level every five questions, from level 1 to level 10, so that a long run gets harder while each level still mixes easier and harder types.
 - As a player, from question 16 the wrong options come from the target's own subregion, so that a long run ends on a challenge, not on luck.
 - As a player, I never get a question whose prompt contains its answer, so that every point is earned.
 - As a player, I do not get the same kind of question twice in a row, so that the game feels varied.
@@ -114,7 +114,7 @@ These rules apply to every question:
 Polarity is a generation axis of the type table, not a coin flip per question.
 A NOT type is its own row, with its own tier and sentence.
 A NOT form reads slower, so it sits 1 to 4 tiers above its positive form.
-The generator draws it at random like any type in the level's window, under the NOT cap of the variety rules.
+The generator draws it by weight like any type in the level's window, under the NOT cap of the variety rules.
 
 A type gets a NOT variant only when all three hold:
 
@@ -197,20 +197,22 @@ The server sends `level` with every question and with the result; the client nev
 Each level sets three levers: a window of type tiers, the candidate groups and the NOT cap.
 Besides the window, each level changes at most one lever.
 
-**Level table.** "Types" counts the window twice: over the 29 types of the type tier table, after E15, and over today's 16.
+**Level table.** "Types" counts the window over the 29 types of the type tier table.
 
-| Level | Questions | Type tiers | Types (after E15 / today) | Groups | NOT max in 5 | NOT types in the window | Referring prompts |
+| Level | Questions | Type tiers | Types | Groups | NOT max in 5 | NOT types in the window | Referring prompts |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 1–5 | 1 | 3 / 3 | continent | 0 | — | — |
-| 2 | 6–10 | 1–2 | 6 / 6 | continent | 0 | — | flag |
-| 3 | 11–15 | 1–3 | 9 / 8 | continent | 0 | — | flag, capital |
-| 4 | 16–20 | 2–4 | 9 / 8 | subregion | 0 | — | flag, capital |
-| 5 | 21–25 | 3–5 | 9 / 5 | subregion | 1 | `region_not_name` | flag, capital |
-| 6 | 26–30 | 4–6 | 9 / 4 | subregion | 1 | `region_not_name`, `name_not_neighbour` | flag, capital |
-| 7 | 31–35 | 5–7 | 9 / 5 (tiers 4–7) | subregion | 1 | `region_not_name`, `name_not_neighbour`, `currency_not_name` | flag, capital |
-| 8 | 36–40 | 6–8 | 10 / 4 | subregion | 1 | `name_not_neighbour`, `currency_not_name`, `name_not_language` | flag, capital, calling code |
-| 9 | 41–45 | 7–9 | 10 / 4 | subregion | 1 | `currency_not_name`, `name_not_language`, `capital_not_neighbour` | flag, capital, calling code; capital with NOT |
-| 10 | 46+ | 8–10 | 8 / 4 (tiers 7–10) | subregion | 2 | `name_not_language`, `capital_not_neighbour`, `calling_code_not_neighbour` | flag, capital, calling code; capital and calling code with NOT |
+| 1 | 1–5 | 1–5 | 15 | continent | 0 | `region_not_name` | flag, capital |
+| 2 | 6–10 | 1–5 | 15 | continent | 0 | `region_not_name` | flag, capital |
+| 3 | 11–15 | 1–5 | 15 | continent | 0 | `region_not_name` | flag, capital |
+| 4 | 16–20 | 2–6 | 15 | subregion | 0 | `region_not_name`, `name_not_neighbour` | flag, capital |
+| 5 | 21–25 | 3–7 | 15 | subregion | 1 | `region_not_name`, `name_not_neighbour`, `currency_not_name` | flag, capital |
+| 6 | 26–30 | 4–8 | 16 | subregion | 1 | `region_not_name`, `name_not_neighbour`, `currency_not_name`, `name_not_language` | flag, capital, calling code |
+| 7 | 31–35 | 5–9 | 16 | subregion | 1 | `region_not_name`, `name_not_neighbour`, `currency_not_name`, `name_not_language`, `capital_not_neighbour` | flag, capital, calling code; capital with NOT |
+| 8 | 36–40 | 6–10 | 14 | subregion | 1 | `name_not_neighbour`, `currency_not_name`, `name_not_language`, `capital_not_neighbour`, `calling_code_not_neighbour` | flag, capital, calling code; capital and calling code with NOT |
+| 9 | 41–45 | 6–10 | 14 | subregion | 1 | as level 8 | as level 8 |
+| 10 | 46+ | 6–10 | 14 | subregion | 2 | as level 8 | as level 8 |
+
+A NOT maximum of 0 keeps the NOT types of the window out of levels 1 to 4 while another type fits.
 
 **Type tiers.** Later types take the tier of the ranked list below.
 
@@ -239,11 +241,11 @@ Besides the window, each level changes at most one lever.
 
 **Selection** is type-first:
 
-1. Build the window: tiers L−2 to L. While it holds fewer than four types, extend it one tier down, as far as tier 1.
-2. Shuffle the window and drop the types a soft rule skips.
+1. Build the window: the five tiers L−2 to L+2, shifted to stay within tiers 1 to 10.
+2. Order the window by a weighted draw without replacement, weight 3 for a type of tier L, 2 for tiers L±1 and 1 further, and drop the types a soft rule skips.
 3. Take the first type with an unused target it can ask about.
 4. Pick the target uniformly among those, then its case uniformly. Every eligible country is equally likely at every level.
-5. If no type fits, retry with any type. `flag_name` fits every target, so the `completed` end stays reachable.
+5. If no type fits, retry with any type, under the same weights. `flag_name` fits every target, so the `completed` end stays reachable.
 
 Further rules:
 
@@ -384,8 +386,8 @@ Capital trap rules (E5):
 | Decision | Alternatives weighed | Why this one |
 | --- | --- | --- |
 | Ordered candidate groups | Weighted similarity sampling with a position-dependent sharpness; three closeness levels L1 to L3 | S cost, explainable, testable. The alternatives rest on about seven guessed weights or on deferred data |
-| One ladder of ten levels, a level every five questions, each a window of three tiers | Cumulative tiers; a 16-type ladder spread over 10 tiers; a table of knobs per level; rating a case by type plus target fame | Owner decision. The window drops easy types, so level 10 asks only tiers 8–10. Spreading today's 16 types would make every question from question 36 a language question. A case rating needs guessed coefficients |
-| A window holds at least four types and extends downward | A clamp to the highest tier; empty levels | One loop keeps every level playable while tiers are empty, today at tiers 5 and 10 |
+| One ladder of ten levels, a level every five questions, each a window of five tiers centred on the level and weighted toward its own tier | Cumulative tiers; a window of three tiers up to the level; a table of knobs per level; rating a case by type plus target fame | Owner ruling (D21): level 10 still asks many types, and easier and harder types still get in. A case rating needs guessed coefficients |
+| A window shifts to stay within tiers 1 to 10 | A narrower window at the first and last levels | Every level asks five tiers, so levels 1 and 10 keep as many types as the middle |
 | Targets drawn uniformly from the eligible pool at every level | Fame tiers with a ceiling per level and a cap per type | Owner ruling (D21): players met the same famous countries at the start of every run. Difficulty grows only through question types |
 | Type-first selection | Target-first | NOT and neighbour types fit only some targets. With target-first, their share would depend on chance |
 | Polarity as a property of each type | A NOT coin flip over every type; no NOT | 11 of 16 types have one true member. A coin flip makes the share uncontrollable. Each NOT form needs its own sentence and tier |
@@ -433,7 +435,8 @@ Each phase ships alone. E1 to E4 need no new question type.
   - In a NOT case, the three wrong options hold the relation beyond dispute, and the correct option lies outside the defensible set.
   - It also checks the giveaway skip, calling-code referent uniqueness, and that traps and seats are never correct.
 - `checkRun` keeps the sampling properties over seeded runs:
-  - while more than 20 targets remain unused, each type lies in its level's window, extension included;
+  - while more than 20 targets remain unused, each type lies in its level's window;
+  - over seeded runs, level 10 asks every type of its window;
   - no repeated target; the variety rules; the NOT cap and no two NOT questions in a row;
   - at levels 1 to 3, country distractors come from the target's continent whenever that group holds three;
 - `TestFirstTargetUniform` pins uniform targets: over seeded runs, each pool country is the first target between half and twice its fair share.
