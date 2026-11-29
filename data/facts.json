@@ -1092,6 +1092,18 @@
       "reason": "Wikipedia gives Mousa Ali's higher summit as 2,021 m, not 2,028 m, and the number cannot be edited."
     },
     {
+      "id": "fact.DJ.lake-abbe-chimneys",
+      "status": "written",
+      "text": {
+        "de": "Dschibuti – am Abbe-See ragen bis zu 50 m hohe Kalkschlote auf, aus denen noch heute Dampf strömt.",
+        "en": "Djibouti – at Lake Abbe, limestone chimneys up to 50 m tall still spew out steam."
+      },
+      "source": {
+        "name": "Wikipedia: Lake Abbe",
+        "url": "https://en.wikipedia.org/wiki/Lake_Abbe"
+      }
+    },
+    {
       "id": "fact.DJ.lowest-point",
       "status": "rejected",
       "hash": "dd8ca580eb16",
@@ -2350,10 +2362,34 @@
       "hash": "9b4c841cbc02"
     },
     {
+      "id": "fact.KW.failaka-ikaros",
+      "status": "written",
+      "text": {
+        "de": "Kuwait – Alexander der Große soll die Insel Failaka „Ikaros“ genannt haben, nach einer Insel in der Ägäis.",
+        "en": "Kuwait – Alexander the Great is said to have named Failaka Island “Ikaros”, after an island in the Aegean Sea."
+      },
+      "source": {
+        "name": "Wikipedia: Failaka Island",
+        "url": "https://en.wikipedia.org/wiki/Failaka_Island"
+      }
+    },
+    {
       "id": "fact.KW.highest-point",
       "status": "rejected",
       "hash": "6babfb6f2ec6",
       "reason": "Kuwait's highest point is an unnamed spot of about 291–306 m in the far west, not Mutla Ridge."
+    },
+    {
+      "id": "fact.KW.mitribah-heat",
+      "status": "written",
+      "text": {
+        "de": "Kuwait – 2016 maß die Wüstenstation Mitribah 53,9 °C, eine der höchsten je verlässlich gemessenen Temperaturen der Erde.",
+        "en": "Kuwait – in 2016 the desert station Mitribah measured 53.9 °C, one of the highest temperatures ever reliably recorded on Earth."
+      },
+      "source": {
+        "name": "Wikipedia: Mitribah",
+        "url": "https://en.wikipedia.org/wiki/Mitribah"
+      }
     },
     {
       "id": "fact.KZ.area-vs-germany",
@@ -3145,6 +3181,18 @@
       "hash": "fc177dee932a"
     },
     {
+      "id": "fact.NL.flevopolder",
+      "status": "written",
+      "text": {
+        "de": "Niederlande – der Flevopolder, bis 1968 trockengelegt, gilt mit 970 km² als größte künstliche Insel der Welt.",
+        "en": "Netherlands – the Flevopolder, drained by 1968, is by some definitions the world's largest artificial island: 970 km²."
+      },
+      "source": {
+        "name": "Wikipedia: Flevopolder",
+        "url": "https://en.wikipedia.org/wiki/Flevopolder"
+      }
+    },
+    {
       "id": "fact.NL.highest-point",
       "status": "edited",
       "hash": "69c032ea9402",
@@ -3475,6 +3523,18 @@
       "reason": "The 6,220 km² figure disagrees with the UN Statistics Division and Wikipedia (6,020 km², ratio 59, not 57); Palestine has no agreed borders, so its area is a claim a player could argue."
     },
     {
+      "id": "fact.PS.embroidery",
+      "status": "written",
+      "text": {
+        "de": "Palästina – bei der traditionellen Stickerei zeigten Farben und Muster eines Kleides Herkunftsregion und Familienstand der Frau.",
+        "en": "Palestine – in traditional embroidery, the colours and patterns of a woman's dress showed her home region and marital status."
+      },
+      "source": {
+        "name": "UNESCO: The art of embroidery in Palestine",
+        "url": "https://ich.unesco.org/en/RL/the-art-of-embroidery-in-palestine-practices-skills-knowledge-and-rituals-01722"
+      }
+    },
+    {
       "id": "fact.PS.highest-point",
       "status": "rejected",
       "hash": "8388b4afb098",
@@ -3782,6 +3842,18 @@
       "id": "fact.SD.highest-point",
       "status": "accepted",
       "hash": "8c22f87ede68"
+    },
+    {
+      "id": "fact.SD.nubian-pyramids",
+      "status": "written",
+      "text": {
+        "de": "Sudan – die alten Nubier errichteten rund 255 Pyramiden; ihre steilen Flanken sind etwa 70° geneigt.",
+        "en": "Sudan – the ancient Nubians built about 255 pyramids, with steep sides inclined at around 70°."
+      },
+      "source": {
+        "name": "Wikipedia: Nubian pyramids",
+        "url": "https://en.wikipedia.org/wiki/Nubian_pyramids"
+      }
     },
     {
       "id": "fact.SE.P1589",

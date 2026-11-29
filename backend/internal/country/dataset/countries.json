@@ -5170,6 +5170,17 @@
             "name": "mledoze/countries",
             "url": "https://github.com/mledoze/countries"
           }
+        },
+        {
+          "id": "fact.DJ.lake-abbe-chimneys",
+          "text": {
+            "de": "Dschibuti – am Abbe-See ragen bis zu 50 m hohe Kalkschlote auf, aus denen noch heute Dampf strömt.",
+            "en": "Djibouti – at Lake Abbe, limestone chimneys up to 50 m tall still spew out steam."
+          },
+          "source": {
+            "name": "Wikipedia: Lake Abbe",
+            "url": "https://en.wikipedia.org/wiki/Lake_Abbe"
+          }
         }
       ],
       "phraseSets": [
@@ -10978,6 +10989,28 @@
             "name": "mledoze/countries",
             "url": "https://github.com/mledoze/countries"
           }
+        },
+        {
+          "id": "fact.KW.failaka-ikaros",
+          "text": {
+            "de": "Kuwait – Alexander der Große soll die Insel Failaka „Ikaros“ genannt haben, nach einer Insel in der Ägäis.",
+            "en": "Kuwait – Alexander the Great is said to have named Failaka Island “Ikaros”, after an island in the Aegean Sea."
+          },
+          "source": {
+            "name": "Wikipedia: Failaka Island",
+            "url": "https://en.wikipedia.org/wiki/Failaka_Island"
+          }
+        },
+        {
+          "id": "fact.KW.mitribah-heat",
+          "text": {
+            "de": "Kuwait – 2016 maß die Wüstenstation Mitribah 53,9 °C, eine der höchsten je verlässlich gemessenen Temperaturen der Erde.",
+            "en": "Kuwait – in 2016 the desert station Mitribah measured 53.9 °C, one of the highest temperatures ever reliably recorded on Earth."
+          },
+          "source": {
+            "name": "Wikipedia: Mitribah",
+            "url": "https://en.wikipedia.org/wiki/Mitribah"
+          }
         }
       ],
       "phraseSets": [
@@ -14961,6 +14994,17 @@
           }
         },
         {
+          "id": "fact.NL.flevopolder",
+          "text": {
+            "de": "Niederlande – der Flevopolder, bis 1968 trockengelegt, gilt mit 970 km² als größte künstliche Insel der Welt.",
+            "en": "Netherlands – the Flevopolder, drained by 1968, is by some definitions the world's largest artificial island: 970 km²."
+          },
+          "source": {
+            "name": "Wikipedia: Flevopolder",
+            "url": "https://en.wikipedia.org/wiki/Flevopolder"
+          }
+        },
+        {
           "id": "fact.NL.highest-point",
           "text": {
             "de": "Niederlande – höchster Punkt: Mount Scenery auf der Karibikinsel Saba, 870 m.",
@@ -16381,6 +16425,17 @@
           }
         },
         {
+          "id": "fact.PS.embroidery",
+          "text": {
+            "de": "Palästina – bei der traditionellen Stickerei zeigten Farben und Muster eines Kleides Herkunftsregion und Familienstand der Frau.",
+            "en": "Palestine – in traditional embroidery, the colours and patterns of a woman's dress showed her home region and marital status."
+          },
+          "source": {
+            "name": "UNESCO: The art of embroidery in Palestine",
+            "url": "https://ich.unesco.org/en/RL/the-art-of-embroidery-in-palestine-practices-skills-knowledge-and-rituals-01722"
+          }
+        },
+        {
           "id": "fact.PS.lowest-point",
           "text": {
             "de": "Palästina – tiefster Punkt: Ufer des Toten Meeres, die tiefste Landstelle der Erde.",
@@ -17781,6 +17836,17 @@
           "source": {
             "name": "Wikidata",
             "url": "https://www.wikidata.org/wiki/Q2520348"
+          }
+        },
+        {
+          "id": "fact.SD.nubian-pyramids",
+          "text": {
+            "de": "Sudan – die alten Nubier errichteten rund 255 Pyramiden; ihre steilen Flanken sind etwa 70° geneigt.",
+            "en": "Sudan – the ancient Nubians built about 255 pyramids, with steep sides inclined at around 70°."
+          },
+          "source": {
+            "name": "Wikipedia: Nubian pyramids",
+            "url": "https://en.wikipedia.org/wiki/Nubian_pyramids"
           }
         }
       ],
