@@ -16,7 +16,7 @@
 | Currency family | Currency units a player could mistake for one another, such as Rupee and Rupiah, or every Dollar; no two options of a currency question share one. | currency group |
 | Primary capital | The one capital a question about a country uses. | main city |
 | Flag key | The opaque file name of a flag, which hides the country code. | flag id, flag code |
-| Look-alike pair | Two flags a player cannot tell apart; they never share a flag question. | similar flags, twin flags |
+| Look-alike pair | Two flags a player cannot tell apart at card size, also under red–green colour blindness; they never share a flag question. | similar flags, twin flags |
 | Question type | A prompt attribute, an answer attribute, a polarity (positive or NOT) and a difficulty tier, e.g. flag to capital. | mode, quiz mode |
 | Kind | What a prompt shows or an option holds: flag, country, capital, continent, currency, official language, calling code, neighbour, or a regional language as a prompt; one glyph each. Code: `Kind`, `typeKinds`. | mode, category |
 | Ask | The answer kind's glyph and one word above the options, such as "Währung?"; a NOT question's ask adds a pill, such as "KEIN Nachbar?". It names the full question sentence for screen readers. | question line, mode label |

@@ -17,7 +17,7 @@ const (
 )
 
 var (
-	// regionLabels holds mledoze's regions, which the PRD calls continents.
+	// regionLabels holds mledoze's regions, which the game calls continents.
 	regionLabels = map[string]country.Names{
 		"Africa":   {De: "Afrika", En: "Africa"},
 		"Americas": {De: "Amerika", En: "Americas"},

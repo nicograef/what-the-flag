@@ -4,7 +4,7 @@ What The Flag is an endless quiz about flags, countries and capitals for `what-t
 A Go backend on Postgres serves a React SPA through a Caddy edge.
 
 - Game rules: [docs/game-rules.md](docs/game-rules.md).
-- What the game does: [docs/prds/prd-rebuild.md](docs/prds/prd-rebuild.md).
+- What is still to build: [docs/prds/prd-public-launch.md](docs/prds/prd-public-launch.md) and [docs/prds/prd-question-roadmap.md](docs/prds/prd-question-roadmap.md).
 - Domain terms: [docs/UBIQUITOUS_LANGUAGE.md](docs/UBIQUITOUS_LANGUAGE.md).
 - Architecture decisions: [docs/decisions.md](docs/decisions.md).
 
@@ -36,7 +36,7 @@ A Go backend on Postgres serves a React SPA through a Caddy edge.
 | `reverse-proxy/` | The Caddyfile and the edge image, which bakes in the SPA |
 | `data/` | Vendored country sources, curated data files, generated content and the data licence |
 | `scripts/` | Deploy, backup, e2e stack, smoke and data-fetch scripts |
-| `docs/` | Game rules, glossary, decisions and the PRDs; `docs/README.md` indexes them |
+| `docs/` | Game rules, glossary, decisions and the PRDs of open scope; `docs/README.md` indexes them |
 
 ## Rules
 
@@ -44,7 +44,7 @@ A Go backend on Postgres serves a React SPA through a Caddy edge.
 
 - The UI speaks German and English. Repository files are English.
 - UI strings live only in a `messages.ts` built with `defineMessages`: a feature's, or `src/app/messages.ts`.
-- The link preview's strings live in `backend/internal/preview`.
+- The link preview's strings live in `backend/internal/preview`. Its dare, "in a row" and target repeat the share feature's strings, so a rewording touches both.
 - A feature maps its own error codes there. Generic codes map in `src/lib/i18n/error-messages.ts`.
 
 ### Frontend
@@ -52,6 +52,8 @@ A Go backend on Postgres serves a React SPA through a Caddy edge.
 - Code lives in `features/<name>/`. File names are kebab-case.
 - Components reach the server only through feature API functions over `ApiClient`.
 - Feature tests fake the server only via `FakeApi` and `renderRoute()`.
+- Visual changes have no snapshot tests. `node scripts/shoot-screens.cjs <out-dir> [ids…]`, run in `frontend/`, shoots every screen in both themes into `/tmp/wtf-ui/<out-dir>`; it needs Playwright on `NODE_PATH` and a Chromium with its system libraries and fonts.
+  `frontend/scripts/script-sample.html`, served with a build, shows one word per script, so a missing glyph shows as a box.
 
 ### Backend
 
@@ -69,6 +71,8 @@ A Go backend on Postgres serves a React SPA through a Caddy edge.
 
 ### Content
 
+- A data change: edit `data/`, run `make data`, read its CLDR diff and `make data-review`, then commit. The CLDR diff only warns, as CLDR counts diaspora languages; the curator decides each.
+- A fact round: `make content-export`, agents write each `<CC>.json` reply into `DIR`, `make content-ingest`, `make data-review`, then `make content-judge`. Rounds repeat over the codes `make content-count` lists.
 - `make content-draft SPEND=1` runs only after the owner approves that batch's dry run; this file grants no standing spend approval.
 
 ### Database

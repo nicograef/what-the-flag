@@ -85,7 +85,7 @@ GROUP BY q.type, level
 ORDER BY q.type, level;
 
 -- A distractor's lure share is the share of the answers to questions offering it that picked it; n counts those answers.
--- n ≥ 10 is the question-engine PRD's review threshold for a lure share.
+-- n ≥ 10 is the review threshold for a lure share.
 \echo 'Distractor lure shares'
 SELECT q.type, q.target, o.option, count(*) AS n,
   round(avg(coalesce(q.options[a.option_index + 1] = o.option, false)::int), 3) AS lure_share
