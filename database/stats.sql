@@ -34,12 +34,11 @@ HAVING count(*) >= 5
 ORDER BY mean_seconds
 LIMIT 20;
 
--- A run's score is the position of the question that ended it; a completed run has none left.
+-- A run's score is the position of the question that ended it.
 \echo 'Ended runs by final position, visible runs only'
 SELECT score AS position,
   count(*) FILTER (WHERE end_reason = 'wrong') AS wrong,
-  count(*) FILTER (WHERE end_reason = 'timeout') AS timeout,
-  count(*) FILTER (WHERE end_reason = 'completed') AS completed
+  count(*) FILTER (WHERE end_reason = 'timeout') AS timeout
 FROM ended
 WHERE NOT hidden
 GROUP BY score
