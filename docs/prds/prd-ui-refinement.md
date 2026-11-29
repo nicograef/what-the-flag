@@ -61,7 +61,7 @@ The app is flat and follows the device: a dark and a light theme, no switch. It 
   A known player without a record sees the rule sentence instead of the stat pair.
 - The name field is always visible. Its label row names it and says the name shows in the leaderboard.
 - The install row shows for a known player only, under the button ([prd-installable-app.md](prd-installable-app.md)).
-- A flag grid of eleven CSS-striped flags and a `?` tile tops the screen, `aria-hidden`. It hides below 700 px of height, so home fits 375×667.
+- A flag grid of eleven CSS-striped flags and a `?` tile tops the screen, `aria-hidden`. Up to 700 px of height it keeps two rows, the first seven flags and the `?` tile, and up to 640 px it hides, so home and the share page fit 375×667.
 - A failing `/api/me` shows only a danger banner with a retry.
 - The share page has home's layout: `challengedBy` with the name in `emphasis`, a stat pair of the shared score and the dare target, the rules, a hold button labelled accept.
 - While the share loads, the head keeps its space empty and the button already works. The start sends `fromShare: true`.

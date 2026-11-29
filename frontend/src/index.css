@@ -4,7 +4,7 @@
 /* Short viewports such as a 320×568 SE: screens tighten so the options and main actions stay in view. */
 @custom-variant short (@media (max-height: 640px));
 
-/* Below 700 px of height home and the share page drop the flag grid, so a 375×667 phone needs no scroll. */
+/* Up to 700 px of height the flag grid of home and the share page keeps two rows, so a 375×667 phone needs no scroll. */
 @custom-variant compact (@media (max-height: 700px));
 
 /* Latin, latin-ext and vietnamese with the width axis; Vietnamese words would otherwise mix faces.

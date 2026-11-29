@@ -29,12 +29,13 @@ const gridFlags: { stripes: string[]; vertical?: boolean; disc?: string }[] = [
   { stripes: ["#FFFFFF", "#DC143C"] },
 ];
 
-/** Eleven CSS-striped flags and a question mark; decoration only, hidden below 700 px of height. */
+/** Eleven CSS-striped flags and a question mark; decoration only. Up to 700 px of height it drops the third row of
+ * flags, so the question mark closes the second; up to 640 px it hides. */
 export function FlagGrid(): ReactNode {
   return (
     <div
       aria-hidden="true"
-      className="grid grid-cols-4 outline-flag-hairline compact:hidden [@media(prefers-color-scheme:light)]:outline-1"
+      className="grid grid-cols-4 outline-flag-hairline short:hidden [@media(prefers-color-scheme:light)]:outline-1"
     >
       {gridFlags.map((flag, i) => (
         <div
@@ -42,6 +43,7 @@ export function FlagGrid(): ReactNode {
           className={cn(
             "relative flex aspect-[4/3] items-center justify-center",
             !flag.vertical && "flex-col",
+            i >= 7 && "compact:hidden",
           )}
         >
           {flag.stripes.map((colour, j) => (
