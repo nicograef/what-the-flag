@@ -32,7 +32,7 @@ Owner rulings (2026-11-29):
   - Japanese, Chinese and Korean are sliced and overlap on Han. `fonts.css` imports their packages' `700.css`, and `:lang(ja)`, `:lang(zh)` and `:lang(ko)` pick the family; the card sets `lang` on each word.
   - The service worker's precache leaves out every file whose name holds `noto-`. Caddy serves `/assets/*` as immutable, so the browser cache keeps them; the card needs the API anyway, so it has no offline use.
   - CSP stays same-origin (D12).
-- **Decision record.** Phase 3 writes both decisions: D23 records the scope and the German and English inclusion, and D16 names the Noto faces.
+- **Decision record.** Phase 3 writes both decisions: D24 records the scope and the German and English inclusion, and D16 names the Noto faces.
 
 ## Inventory
 
@@ -147,7 +147,7 @@ Owner rulings (2026-11-29):
 - `data/generated/phrase-sets.derived.json`: the derived sets awaiting judgement.
 - `/home/nico/r/what-the-flag-wt/apply-judgements.py` and the review workflow script named in the Inventory.
 - `frontend/src/fonts.css`: gains a face when a set brings a new script.
-- `docs/decisions.md`: D16 and the new D23. Phases 1 and 2 leave this shared file alone.
+- `docs/decisions.md`: D16 and the new D24. Phases 1 and 2 leave this shared file alone.
 
 ### What to build
 
@@ -155,7 +155,7 @@ Owner rulings (2026-11-29):
 - For each language still without a shipped set, an agent adds a `wiktionaryCodes` entry where Wiktionary lists the language under another code or script. Otherwise it writes a `written` set from a cited reliable source: a Wiktionary entry, a university or institute phrasebook, or Omniglot.
 - A language whose five words no source confirms stays without a set. The commit body lists it with its reason.
 - When the font test flags a new script, add its face to `fonts.css` or pin the likely script in `wiktionaryCodes`.
-- D16 names the Noto faces and the on-demand rule. D23 records the scope (the 240 catalogue languages) and the German and English inclusion.
+- D16 names the Noto faces and the on-demand rule. D24 records the scope (the 240 catalogue languages) and the German and English inclusion.
 - The run stays on the subscription: Claude Code agents only, never the paid API.
 
 ### Acceptance criteria
@@ -164,5 +164,5 @@ Owner rulings (2026-11-29):
 - [ ] The importer's "ship no phrase set" warning names only languages listed with a reason in the commit body: `make data 2>&1 | grep "phrase set"`.
 - [ ] Every country without a phrase set is listed with its reason in the commit body; today 39 are empty: `python3 -I -c "import json;print(' '.join(c['code'] for c in json.load(open('backend/internal/country/dataset/countries.json'))['countries'] if not c['phraseSets']))"`.
 - [ ] The font test passes with the new words: `cd frontend && pnpm vitest run src/fonts.test.ts`.
-- [ ] D16 and D23 hold the font and scope rulings: `grep -nE "^- D23|Noto" docs/decisions.md`.
+- [ ] D16 and D24 hold the font and scope rulings: `grep -nE "^- D24|Noto" docs/decisions.md`.
 - [ ] The full gate passes: `make check` and `make be-integration`.
