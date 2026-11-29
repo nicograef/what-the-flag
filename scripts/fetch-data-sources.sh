@@ -2,7 +2,7 @@
 # fetch-data-sources.sh – vendor the pinned country sources into data/sources/
 #
 # Usage:
-#   scripts/fetch-data-sources.sh [mledoze] [cldr] [wikidata] [wikimedia] [wiktionary] [flag-icons]
+#   scripts/fetch-data-sources.sh [mledoze] [cldr] [wikidata] [wikimedia] [wiktionary] [wikipedia] [flag-icons]
 #   MLEDOZE_REV=<commit> CLDR_TAG=<tag> FLAG_ICONS_TAG=<tag> PAGEVIEWS_END=<YYYY-MM> scripts/fetch-data-sources.sh
 #
 # What it does:
@@ -17,12 +17,15 @@
 #      then sums each article's monthly user pageviews over the 12 full months ending at
 #      PAGEVIEWS_END, one request at a time as the API's access policy asks. The wiktionary source
 #      takes each WIKTIONARY_ENTRIES page's current revision and renders the Translations section under
-#      its English part of speech at that revision
+#      its English part of speech at that revision. The wikipedia source reads heritage.csv and
+#      sitelinks.csv, staged or vendored, and takes the plain-text de and en lead of each country's
+#      article and of its three heritage sites with the most sitelinks (ties by the lower Q number),
+#      each with its current revision id from one TextExtracts request per batch of 20 titles
 #   2. Only after every download succeeded, replaces each named data/sources/<source>/ with the
 #      files the importer reads plus the source's LICENSE, writes capitals.csv and geography.csv
 #      as served (CRLF), and writes wikidata/heritage.csv, sitelinks.csv, articles.csv and
-#      wikimedia/pageviews.csv, and the wiktionary source's <entry>.html files, manifest.csv and the
-#      CC BY-SA 4.0 LICENSE
+#      wikimedia/pageviews.csv, the wiktionary source's <entry>.html files, manifest.csv and the
+#      CC BY-SA 4.0 LICENSE, and the wikipedia source's <lang>/<Qid>.txt leads, manifest.csv and LICENSE
 #
 # It writes nothing outside DATA_DIR/sources and nothing of an unnamed source.
 # A pin change also updates data/SOURCES.md by hand.
@@ -46,10 +49,12 @@ SITELINKS_QUERY="$SOURCES_DIR/wikidata/sitelinks.rq"
 CLDR_NAMES="cldr-json/cldr-localenames-full"
 CLDR_CORE="cldr-json/cldr-core"
 CLDR_LOCALES=(de en)
-ALL_SOURCES=(mledoze cldr wikidata wikimedia wiktionary flag-icons)
+ALL_SOURCES=(mledoze cldr wikidata wikimedia wiktionary wikipedia flag-icons)
 SPARQL_ENDPOINT="https://query.wikidata.org/sparql"
 PAGEVIEWS_API="https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/de.wikipedia.org/all-access/user"
 WIKTIONARY_API="https://en.wiktionary.org/w/api.php"
+WIKIPEDIA_LANGS=(de en)
+ENTITY_PREFIX="http://www.wikidata.org/entity/"
 # entry|page title|English part of speech whose Translations section the entry vendors.
 # The "no" entry moved its translations to a subpage.
 WIKTIONARY_ENTRIES=(
@@ -142,6 +147,7 @@ if selected wikidata; then
       --data-urlencode "query@$query" --output "$STAGE/wikidata/$(basename "$query" .rq).csv" \
       "$SPARQL_ENDPOINT"
   done
+  # Every field is quoted, so the wikipedia source reads these CSVs with one jq pattern.
   for query in "$HERITAGE_QUERY" "$SITELINKS_QUERY"; do
     name="$(basename "$query" .rq)"
     curl --silent --show-error --fail --retry 3 --retry-delay 65 \
@@ -202,9 +208,56 @@ if selected wiktionary; then
     --output "$STAGE/wiktionary/LICENSE" "$CC_BY_SA_LEGALCODE"
 fi
 
+if selected wikipedia; then
+  info "Wikipedia leads at each article's current revision"
+  # csv_rows parses a CSV whose every field is quoted into one JSON array per row, the header dropped.
+  csv_rows='split("\n")[1:][] | select(. != "") | [scan("\"((?:[^\"]|\"\")*)\"") | .[0] | gsub("\"\""; "\"")]'
+  wikidata_csv() { if [[ -f "$STAGE/wikidata/$1" ]]; then echo "$STAGE/wikidata/$1"; else echo "$SOURCES_DIR/wikidata/$1"; fi; }
+  # One line per lead: lang, Qid, article title.
+  {
+    jq -rRs --arg p "$ENTITY_PREFIX" "$csv_rows"' | (.[1] | ltrimstr($p)) as $q
+      | (["de", $q, .[2]], ["en", $q, .[3]]) | select(.[2] != "") | @tsv' "$(wikidata_csv sitelinks.csv)"
+    jq -rRs --arg p "$ENTITY_PREFIX" "[$csv_rows]"' | group_by(.[0])[]
+      | map({q: (.[1] | ltrimstr($p)), de: .[4], en: .[5], links: (.[6] | tonumber)})
+      | sort_by(-.links, (.q | ltrimstr("Q") | tonumber))[:3][]
+      | (["de", .q, .de], ["en", .q, .en]) | select(.[2] != "") | @tsv' "$(wikidata_csv heritage.csv)"
+  } | LC_ALL=C sort -u > "$WORK_DIR/leads.tsv"
+  for lang in "${WIKIPEDIA_LANGS[@]}"; do
+    mkdir -p "$STAGE/wikipedia/$lang"
+    awk -F '\t' -v l="$lang" '$1 == l' "$WORK_DIR/leads.tsv" | split -l 20 - "$WORK_DIR/batch-$lang-"
+  done
+  : > "$WORK_DIR/manifest.body"
+  for batch in "$WORK_DIR"/batch-*; do
+    lang="$(cut -f1 "$batch" | head -n1)"
+    titles="$(cut -f3 "$batch" | paste -sd '|')"
+    curl --silent --show-error --fail --retry 3 --user-agent "$USER_AGENT" --get \
+      --data-urlencode "titles=$titles" \
+      --data 'action=query&prop=extracts|revisions&exintro=1&explaintext=1&exlimit=20&rvprop=ids&redirects=1&format=json&formatversion=2' \
+      --output "$WORK_DIR/extracts.json" "https://$lang.wikipedia.org/w/api.php"
+    jq -e 'has("continue") | not' "$WORK_DIR/extracts.json" >/dev/null \
+      || fatal "TextExtracts split the $lang batch $(basename "$batch"); its leads came from more than one request"
+    while IFS=$'\t' read -r _ qid title; do
+      lead="$(jq -ce --arg t "$title" '.query as $r
+        | ([$r.normalized[]? | select(.from == $t) | .to][0] // $t) as $n
+        | ([$r.redirects[]? | select(.from == $n) | .to][0] // $n) as $page
+        | $r.pages[] | select(.title == $page and (.missing | not))
+        | {title, revision: .revisions[0].revid, extract}' "$WORK_DIR/extracts.json")" \
+        || fatal "No $lang Wikipedia page $title for $qid"
+      jq -er '.extract | select(test("\\S"))' <<< "$lead" > "$STAGE/wikipedia/$lang/$qid.txt" \
+        || fatal "An empty lead in $lang Wikipedia $title for $qid"
+      jq -r --arg l "$lang" --arg q "$qid" \
+        '[$l + ":" + $q, $l, .title, (.revision | tostring), "https://" + $l + ".wikipedia.org/wiki/" + (.title | gsub(" "; "_"))] | @csv' \
+        <<< "$lead" >> "$WORK_DIR/manifest.body"
+    done < "$batch"
+  done
+  { echo "id,lang,title,revision,url"; LC_ALL=C sort "$WORK_DIR/manifest.body"; } > "$STAGE/wikipedia/manifest.csv"
+  curl --silent --show-error --fail --retry 3 --user-agent "$USER_AGENT" \
+    --output "$STAGE/wikipedia/LICENSE" "$CC_BY_SA_LEGALCODE"
+fi
+
 # ── Replace ──
 
-for source in mledoze-countries cldr wiktionary flag-icons; do
+for source in mledoze-countries cldr wiktionary wikipedia flag-icons; do
   [[ -d "$STAGE/$source" ]] || continue
   rm -rf "${SOURCES_DIR:?}/$source"
   cp -R "$STAGE/$source" "$SOURCES_DIR/$source"
