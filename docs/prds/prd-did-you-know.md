@@ -44,7 +44,7 @@ Only judged items ship. This PRD picks, shows and words the card, and sets the r
 ## Coverage
 
 - Goal: at least three shipped facts for each of the 197 pool countries; `make content-count` lists the gaps.
-- Goal: a shipped phrase set for each of the catalogue's official and regional languages, German and English included.
+- Goal: a shipped phrase set for each of the catalogue's 240 official and regional languages, German and English included, where a reliable source confirms at least four words (D24).
 - Coverage is a goal, not a release gate. The card is absent for a target without shipped content.
 
 ## Selection
