@@ -66,11 +66,11 @@ lipis/flag-icons
 
 Fonts. The SPA bundles them from Fontsource; frontend/pnpm-lock.yaml pins the packages.
 
-Baloo 2
-  URL:       https://github.com/EkType/Baloo2
-  Package:   @fontsource-variable/baloo-2
+Archivo
+  URL:       https://github.com/Omnibus-Type/Archivo
+  Package:   @fontsource-variable/archivo
   Licence:   OFL-1.1
-  Copyright: Copyright 2019 The Baloo 2 Project Authors
+  Copyright: Copyright 2020 The Archivo Project Authors
 
 Noto
   URL:       https://github.com/notofonts
