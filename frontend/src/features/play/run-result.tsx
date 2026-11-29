@@ -103,6 +103,7 @@ export function RunResult({
     value: result.globalRank,
     glyph: "podium",
     to: "/leaderboard",
+    emphasis: true,
   };
   const cells: StatCell[] = record
     ? [
