@@ -307,9 +307,13 @@ export const messages = defineMessages<{
       name_not_language: { pill: "NOT", rest: () => "an official language?" },
       currency_not_name: {
         pill: "NOT",
-        rest: (prompt) => `a ${prompt} country?`,
+        rest: (prompt) => `using the ${prompt}?`,
       },
-      region_not_name: { pill: "NOT", rest: (prompt) => `in ${prompt}?` },
+      region_not_name: {
+        pill: "NOT",
+        rest: (prompt) =>
+          `in ${prompt === "Americas" ? "the Americas" : prompt}?`,
+      },
     },
     kinds: {
       flag: () => "Flag",

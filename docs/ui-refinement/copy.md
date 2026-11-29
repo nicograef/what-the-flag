@@ -25,8 +25,8 @@ A NOT question shows a pill and a rest. `{prompt}` is the prompt's label in the 
 | --- | --- | --- | --- | --- |
 | `name_not_neighbour`, `capital_not_neighbour`, `calling_code_not_neighbour` | KEIN | Nachbar? | NOT | a neighbour? |
 | `name_not_language` | KEINE | Amtssprache? | NOT | an official language? |
-| `currency_not_name` | KEIN | {prompt}-Land? | NOT | a {prompt} country? |
-| `region_not_name` | NICHT | in {prompt}? | NOT | in {prompt}? |
+| `currency_not_name` | KEIN | {prompt}-Land? | NOT | using the {prompt}? |
+| `region_not_name` | NICHT | in {prompt}? | NOT | in {prompt}?, with "the Americas" for Americas |
 
 - The 29 `questions` sentences stay. Each is the accessible name of its ask.
 - `notPill` goes; the pill word comes from the table above.
