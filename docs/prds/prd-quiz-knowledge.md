@@ -312,7 +312,6 @@ Each phase ships alone. K1 goes first because it guards the rest. K2 depends on 
 | --- | --- | --- | --- | --- |
 | K1 Question-space check | Shipped | One deterministic function returning each case's true, contested and false sets, shared by `Generate`, the check and the dump. The check runs in `make check`. `make data-review` prints one fixed-seed question per (type, target, prompt) as Markdown to stdout | — | M |
 | K2 Honest language relation | Shipped | Disjoint lists, `blockedIn`, the build cap deleted, `kind` deleted, four label fixes, the 7 official-only entries deleted. The generator reads spoken-in from all three lists and prompts from `regionalLanguages`. `territoryInfo` is vendored and its diff printed. Gaps found are fixed, Quechua in Chile first. The 65 sources are backfilled: a `nico:web-researcher` agent drafts, the owner spot-checks 10% | K1 | M |
-| K3 Fame from pageviews | Withdrawn (D21) | Nothing: fame tiers left the product, and targets are drawn uniformly | — | — |
 | K4 Subregion | Shipped | `subregion` on Country, read from mledoze | — | S |
 | K5 Stable stored questions | Before the public launch | One final reset, then each stored question also stores its displayed texts | — | S–M |
 | K6 Trap and former-name data | Next | `capital-traps.json`, `former-names.json` and their importer checks, shipped with engine E5 and E6 | K1 | S each |
