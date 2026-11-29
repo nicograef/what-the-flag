@@ -85,7 +85,7 @@ A type gets a NOT variant only when all three hold:
 5. If no type fits, retry over every type under the same weights. `flag_name` fits every target, so every cycle reaches each pool country.
 
 - Type-first keeps the type shares stable: NOT and neighbour types fit only some targets.
-- A country that one of a level's types cannot ask about is drawn less often at that level and reaches its turn later in the cycle; France at level 1, which the continent question cannot ask about, is the one case.
+- A country that one of a level's types cannot ask about is drawn less often at that level and reaches its turn later in the cycle; France, which the continent question cannot ask about, is the one case at level 1; from level 3 the neighbour types skip island countries alike.
 - Moving a type to another tier changes the subject ranks or the type table and game-rules.md. Stored rows hold type ids, so no migration is needed.
 - For a multi-valued answer, the correct value is a uniform draw.
 
@@ -153,7 +153,7 @@ Not planned:
 | Decision | Alternatives weighed | Why |
 | --- | --- | --- |
 | Ordered candidate groups | Weighted similarity sampling; three closeness levels | Explainable and testable; the alternatives rest on guessed weights |
-| Levels, windows and tiers (D21, D22) | Cumulative tiers; hand-set tiers; a case rating by type and target fame | Owner rulings; a case rating needs guessed coefficients |
+| Levels, windows and tiers (D21, D22) | An uncapped window up to the level; hand-set tiers; a case rating by type and target fame | Owner rulings; a case rating needs guessed coefficients |
 | Uniform targets at every level (D21) | Fame tiers per level | Players met the same famous countries at the start of every run |
 | An explicit NOT cap per level; never two NOT in a row | A share derived from the window | Under sudden death a NOT miss is usually a misread |
 | Two-hop neighbours first for neighbour answers | Subregion only | The natural closeness of a border; it yields Liechtenstein for Germany |
