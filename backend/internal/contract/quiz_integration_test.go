@@ -59,8 +59,9 @@ type result struct {
 	Level     int     `json:"level"`
 	EndReason string  `json:"endReason"`
 	Last      *missed `json:"last"`
-	// Fact is pinned by the goldens; the strict decoder only needs to accept it.
+	// Fact and DidYouKnow are pinned by the goldens; the strict decoder only needs to accept them.
 	Fact       json.RawMessage `json:"fact"`
+	DidYouKnow json.RawMessage `json:"didYouKnow"`
 	GlobalRank int             `json:"globalRank"`
 	Best       best            `json:"best"`
 	ShareID    string          `json:"shareId"`
@@ -216,6 +217,30 @@ func pinQuestion(t *testing.T, runID string, position int, typ, prompt string) {
 	}
 }
 
+// pinFactCard returns a golden edit hook that checks the result's did-you-know card is a fact with an https
+// source, then replaces it with a fixed fact, as the run id picks which of the target's facts it shows.
+func pinFactCard(t *testing.T) func(map[string]any) {
+	return func(state map[string]any) {
+		t.Helper()
+		res, _ := state["result"].(map[string]any)
+		card, _ := res["didYouKnow"].(map[string]any)
+		text, _ := card["text"].(map[string]any)
+		source, _ := card["source"].(map[string]any)
+		de, _ := text["de"].(string)
+		en, _ := text["en"].(string)
+		name, _ := source["name"].(string)
+		link, _ := source["url"].(string)
+		if card["kind"] != "fact" || de == "" || en == "" || name == "" || !strings.HasPrefix(link, "https://") {
+			t.Fatalf("didYouKnow = %v, want a fact with both texts and an https source", res["didYouKnow"])
+		}
+		res["didYouKnow"] = map[string]any{
+			"kind":   "fact",
+			"text":   map[string]any{"de": "Ein Fakt über Deutschland.", "en": "A fact about Germany."},
+			"source": map[string]any{"name": "Wikidata", "url": "https://www.wikidata.org/wiki/Q183"},
+		}
+	}
+}
+
 func startRun(t *testing.T, c *client, body map[string]any) started {
 	t.Helper()
 	return decodeQuiz[started](t, c.post("/api/runs", body), http.StatusCreated)
@@ -287,7 +312,7 @@ func TestRun(t *testing.T) {
 		t.Fatalf("repeat answer = %+v, want the stored %+v", got, want)
 	}
 
-	end := decodeGolden[runState](t, "run-finished", c.get("/api/runs/"+s.RunID), http.StatusOK, nil)
+	end := decodeGolden[runState](t, "run-finished", c.get("/api/runs/"+s.RunID), http.StatusOK, pinFactCard(t))
 	if end.Status != "finished" || end.Question != nil || end.Result == nil ||
 		end.Result.Score != 2 || end.Result.EndReason != "wrong" || end.Result.Last == nil ||
 		end.Result.GlobalRank < 1 || end.Result.ShareID == "" {
@@ -318,7 +343,7 @@ func TestTimeout(t *testing.T) {
 		if want := (outcome{TimedOut: true, Finished: true}); !sameOutcome(got, want) {
 			t.Fatalf("null answer = %+v, want %+v", got, want)
 		}
-		end := decodeGolden[runState](t, "run-timeout", c.get("/api/runs/"+s.RunID), http.StatusOK, nil)
+		end := decodeGolden[runState](t, "run-timeout", c.get("/api/runs/"+s.RunID), http.StatusOK, pinFactCard(t))
 		if end.Result == nil || end.Result.EndReason != "timeout" || end.Result.Last == nil ||
 			end.Result.Last.ChosenOption != nil {
 			t.Fatalf("state after a null answer = %+v, want a timeout with no chosen option", end)

@@ -96,6 +96,21 @@ const factSchema = z.object({
   spokenIn: z.optional(z.array(labelSchema)),
 });
 
+/** A content card's source; only an https URL reaches a link's href. */
+const sourceSchema = z.object({
+  name: z.string(),
+  url: z.url({ protocol: /^https$/ }),
+});
+
+/** The did-you-know card: one shipped fact about the missed question's target. */
+const factCardSchema = z.object({
+  kind: z.literal("fact"),
+  text: labelSchema,
+  source: sourceSchema,
+});
+
+export type DidYouKnowCardData = z.infer<typeof factCardSchema>;
+
 const resultSchema = z.object({
   score: z.int().check(z.minimum(0)),
   level: levelSchema,
@@ -103,6 +118,8 @@ const resultSchema = z.object({
   last: z.nullable(missedSchema),
   /** Present after a miss only. */
   fact: z.optional(factSchema),
+  /** Present after a miss whose target has shipped content. */
+  didYouKnow: z.optional(factCardSchema),
   globalRank: z.int().check(z.minimum(1)),
   best: bestSchema,
   /** The run's public id, which its share link carries. */

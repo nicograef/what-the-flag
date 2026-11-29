@@ -8,6 +8,17 @@
       "previous": null,
       "score": 2
     },
+    "didYouKnow": {
+      "kind": "fact",
+      "source": {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q183"
+      },
+      "text": {
+        "de": "Ein Fakt über Deutschland.",
+        "en": "A fact about Germany."
+      }
+    },
     "endReason": "wrong",
     "fact": {
       "callingCode": "+49",

@@ -55,16 +55,25 @@ type question struct {
 	LimitMs  int64     `json:"limitMs"`
 }
 
-// result.Level is the level of the run's last question. Fact is present after a miss only.
+// result.Level is the level of the run's last question. Fact is present after a miss only, DidYouKnow after a
+// miss whose target has shipped content.
 type result struct {
-	Score      int       `json:"score"`
-	Level      int       `json:"level"`
-	EndReason  string    `json:"endReason"`
-	Last       *missed   `json:"last"`
-	Fact       *fact     `json:"fact,omitempty"`
-	GlobalRank int       `json:"globalRank"`
-	Best       best      `json:"best"`
-	ShareID    uuid.UUID `json:"shareId"`
+	Score      int         `json:"score"`
+	Level      int         `json:"level"`
+	EndReason  string      `json:"endReason"`
+	Last       *missed     `json:"last"`
+	Fact       *fact       `json:"fact,omitempty"`
+	DidYouKnow *didYouKnow `json:"didYouKnow,omitempty"`
+	GlobalRank int         `json:"globalRank"`
+	Best       best        `json:"best"`
+	ShareID    uuid.UUID   `json:"shareId"`
+}
+
+// didYouKnow is the did-you-know card; Kind is "fact". The item id stays off the wire.
+type didYouKnow struct {
+	Kind   string         `json:"kind"`
+	Text   country.Names  `json:"text"`
+	Source country.Source `json:"source"`
 }
 
 // fact is what the learning card shows about a missed question's target. Languages are the official ones and
@@ -173,6 +182,9 @@ func (p *presenter) state(st quiz.RunState) (runState, error) {
 			}
 			if out.Result.Fact, err = p.fact(last); err != nil {
 				return runState{}, err
+			}
+			if card := quiz.PickDidYouKnow(p.countries[last.Question.Target], st.Result.EndReason, st.ID); card != nil {
+				out.Result.DidYouKnow = &didYouKnow{Kind: "fact", Text: card.Fact.Text, Source: card.Fact.Source}
 			}
 		}
 	}
