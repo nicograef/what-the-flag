@@ -60,7 +60,8 @@
 | Share id | A run's public id, which a share link carries instead of the private run id. | public run id, quiz id |
 | Share link | The public link `/s/<shareId>` that a share sends. | challenge link, invite |
 | Share page | The page a share link opens: the sharer's name and score, then a start of a fresh run. | challenge page, lobby |
-| Story image | A 1080×1920 PNG of a finished run that the browser draws for stories: the player's name, the score, the dare and the share link, never a question. | story card, share image, screenshot |
+| Story image | A 1080×1920 PNG of a finished run that the browser draws for stories: the player's name, the score, the dare and the share link, never a question. The link shrinks to a 24 px floor, then takes two lines. A share sends it with the share text where the browser shares files. | story card, share image, screenshot |
+| Link preview | The 1200×630 image and page metas a chat shows for a share link: the sharer's name, score and target, never a question. | OG card, thumbnail |
 | Player name | The free text a visitor enters to start a run; the leaderboards show it. | username, account, nickname |
 | Player | A visitor recognised by a player key, without signup; runs belong to a player, and a later account would attach to one. | user, account, profile |
 | Player key | The random key in the HttpOnly cookie `wtf_player` that identifies a player; the server stores only its hash. | session, token, user id |
