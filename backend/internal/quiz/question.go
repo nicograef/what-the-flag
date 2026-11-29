@@ -32,13 +32,11 @@ func (a Attr) identifiesCountry() bool {
 func (a Attr) countryOption() bool { return a.identifiesCountry() || a == AttrNeighbour }
 
 // QuestionType pairs a prompt attribute with an answer attribute under a polarity; Tier 1 is the easiest.
-// A NOT type asks for the one option that does not hold the relation. FameCap, 1 to 3, is the least famous
-// fame tier the type allows for its targets at any level.
+// A NOT type asks for the one option that does not hold the relation.
 type QuestionType struct {
 	Prompt, Answer Attr
 	Not            bool
 	Tier           int
-	FameCap        int
 }
 
 // ID is the type's wire name, such as flag_capital, or region_not_name for a NOT type.
@@ -61,35 +59,35 @@ func (t QuestionType) PromptStored() bool { return !t.Prompt.identifiesCountry()
 
 // Types holds every question type; the tiers run from 1 to 10.
 var Types = []QuestionType{
-	{Prompt: AttrFlag, Answer: AttrName, Tier: 1, FameCap: 3},
-	{Prompt: AttrName, Answer: AttrFlag, Tier: 1, FameCap: 3},
-	{Prompt: AttrName, Answer: AttrRegion, Tier: 1, FameCap: 3},
-	{Prompt: AttrName, Answer: AttrCapital, Tier: 2, FameCap: 3},
-	{Prompt: AttrCapital, Answer: AttrName, Tier: 2, FameCap: 3},
-	{Prompt: AttrFlag, Answer: AttrRegion, Tier: 2, FameCap: 3},
-	{Prompt: AttrName, Answer: AttrCurrency, Tier: 3, FameCap: 3},
-	{Prompt: AttrName, Answer: AttrNeighbour, Tier: 3, FameCap: 3},
-	{Prompt: AttrCapital, Answer: AttrRegion, Tier: 3, FameCap: 3},
-	{Prompt: AttrFlag, Answer: AttrCapital, Tier: 4, FameCap: 3},
-	{Prompt: AttrCapital, Answer: AttrFlag, Tier: 4, FameCap: 3},
-	{Prompt: AttrName, Answer: AttrLanguage, Tier: 4, FameCap: 3},
-	{Prompt: AttrName, Answer: AttrCallingCode, Tier: 5, FameCap: 1},
-	{Prompt: AttrCallingCode, Answer: AttrName, Tier: 5, FameCap: 1},
-	{Prompt: AttrRegion, Answer: AttrName, Not: true, Tier: 5, FameCap: 3},
-	{Prompt: AttrFlag, Answer: AttrCurrency, Tier: 6, FameCap: 3},
-	{Prompt: AttrCurrency, Answer: AttrName, Tier: 6, FameCap: 3},
-	{Prompt: AttrName, Answer: AttrNeighbour, Not: true, Tier: 6, FameCap: 3},
-	{Prompt: AttrCapital, Answer: AttrCurrency, Tier: 7, FameCap: 3},
-	{Prompt: AttrCapital, Answer: AttrNeighbour, Tier: 7, FameCap: 3},
-	{Prompt: AttrCurrency, Answer: AttrName, Not: true, Tier: 7, FameCap: 3},
-	{Prompt: AttrFlag, Answer: AttrLanguage, Tier: 8, FameCap: 3},
-	{Prompt: AttrCapital, Answer: AttrLanguage, Tier: 8, FameCap: 3},
-	{Prompt: AttrCallingCode, Answer: AttrCapital, Tier: 8, FameCap: 1},
-	{Prompt: AttrName, Answer: AttrLanguage, Not: true, Tier: 8, FameCap: 1},
-	{Prompt: AttrRegionalLanguage, Answer: AttrName, Tier: 9, FameCap: 3},
-	{Prompt: AttrCapital, Answer: AttrNeighbour, Not: true, Tier: 9, FameCap: 2},
-	{Prompt: AttrCallingCode, Answer: AttrNeighbour, Tier: 9, FameCap: 1},
-	{Prompt: AttrCallingCode, Answer: AttrNeighbour, Not: true, Tier: 10, FameCap: 1},
+	{Prompt: AttrFlag, Answer: AttrName, Tier: 1},
+	{Prompt: AttrName, Answer: AttrFlag, Tier: 1},
+	{Prompt: AttrName, Answer: AttrRegion, Tier: 1},
+	{Prompt: AttrName, Answer: AttrCapital, Tier: 2},
+	{Prompt: AttrCapital, Answer: AttrName, Tier: 2},
+	{Prompt: AttrFlag, Answer: AttrRegion, Tier: 2},
+	{Prompt: AttrName, Answer: AttrCurrency, Tier: 3},
+	{Prompt: AttrName, Answer: AttrNeighbour, Tier: 3},
+	{Prompt: AttrCapital, Answer: AttrRegion, Tier: 3},
+	{Prompt: AttrFlag, Answer: AttrCapital, Tier: 4},
+	{Prompt: AttrCapital, Answer: AttrFlag, Tier: 4},
+	{Prompt: AttrName, Answer: AttrLanguage, Tier: 4},
+	{Prompt: AttrName, Answer: AttrCallingCode, Tier: 5},
+	{Prompt: AttrCallingCode, Answer: AttrName, Tier: 5},
+	{Prompt: AttrRegion, Answer: AttrName, Not: true, Tier: 5},
+	{Prompt: AttrFlag, Answer: AttrCurrency, Tier: 6},
+	{Prompt: AttrCurrency, Answer: AttrName, Tier: 6},
+	{Prompt: AttrName, Answer: AttrNeighbour, Not: true, Tier: 6},
+	{Prompt: AttrCapital, Answer: AttrCurrency, Tier: 7},
+	{Prompt: AttrCapital, Answer: AttrNeighbour, Tier: 7},
+	{Prompt: AttrCurrency, Answer: AttrName, Not: true, Tier: 7},
+	{Prompt: AttrFlag, Answer: AttrLanguage, Tier: 8},
+	{Prompt: AttrCapital, Answer: AttrLanguage, Tier: 8},
+	{Prompt: AttrCallingCode, Answer: AttrCapital, Tier: 8},
+	{Prompt: AttrName, Answer: AttrLanguage, Not: true, Tier: 8},
+	{Prompt: AttrRegionalLanguage, Answer: AttrName, Tier: 9},
+	{Prompt: AttrCapital, Answer: AttrNeighbour, Not: true, Tier: 9},
+	{Prompt: AttrCallingCode, Answer: AttrNeighbour, Tier: 9},
+	{Prompt: AttrCallingCode, Answer: AttrNeighbour, Not: true, Tier: 10},
 }
 
 // Question asks about Target, an alpha-2 code. Options are alpha-2 codes for a

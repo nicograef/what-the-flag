@@ -79,6 +79,27 @@ func TestNotCap(t *testing.T) {
 	}
 }
 
+// TestFirstTargetUniform pins the owner's ruling that every country is equally likely as a target from the first
+// question on: over seeded runs, each pool country is the first target between half and twice its fair share.
+func TestFirstTargetUniform(t *testing.T) {
+	cat := realCatalogue(t)
+	const perCountry = 200
+	draws := perCountry * len(cat.pool)
+	counts := map[string]int{}
+	for seed := range uint64(draws) {
+		q, err := Generate(cat, nil, newRand(seed))
+		if err != nil {
+			t.Fatalf("seed %d: %v", seed, err)
+		}
+		counts[q.Target]++
+	}
+	for i := range cat.pool {
+		if code := cat.pool[i].Code; counts[code] < perCountry/2 || counts[code] > 2*perCountry {
+			t.Errorf("%s is the first target %d times in %d runs, want %d to %d", code, counts[code], draws, perCountry/2, 2*perCountry)
+		}
+	}
+}
+
 func TestLevel(t *testing.T) {
 	// The play API accepts levels 1 to 10 only.
 	for _, tt := range []struct{ position, want int }{{0, 1}, {4, 1}, {5, 2}, {44, 9}, {45, 10}, {500, 10}} {
@@ -106,8 +127,7 @@ func TestWindow(t *testing.T) {
 }
 
 // checkRun generates one run's questions from position 0 until the pool is exhausted and checks each
-// against the question rules, its type's fame cap, its level's type window and fame ceiling, the variety rules
-// and the order of the candidate groups.
+// against the question rules, its level's type window, the variety rules and the order of the candidate groups.
 func checkRun(t *testing.T, s space, seed uint64) {
 	t.Helper()
 	pool := s.cat.pool
@@ -120,13 +140,6 @@ func checkRun(t *testing.T, s space, seed uint64) {
 	var stored []Question
 	for position := 0; ; position++ {
 		level := min(10, 1+position/5)
-		ceiling := 3
-		if level <= 2 {
-			ceiling = 1
-		} else if level <= 5 {
-			ceiling = 2
-		}
-		famousLeft := slices.ContainsFunc(pool, func(c country.Country) bool { return !used[c.Code] && c.Fame <= ceiling })
 		q, err := Generate(s.cat, stored, rnd)
 		if position == len(pool) {
 			if !errors.Is(err, errQuizExhausted) {
@@ -145,9 +158,6 @@ func checkRun(t *testing.T, s space, seed uint64) {
 		if used[q.Target] {
 			fail("target repeats")
 		}
-		if target.Fame > q.Type.FameCap {
-			fail("fame %d beyond the fame cap %d", target.Fame, q.Type.FameCap)
-		}
 		if len(pool)-len(used) > 20 {
 			if tiers := levelTiers[level-1]; q.Type.Tier < tiers[0] || q.Type.Tier > tiers[1] {
 				fail("tier %d outside the level %d window %v", q.Type.Tier, level, tiers)
@@ -165,36 +175,32 @@ func checkRun(t *testing.T, s space, seed uint64) {
 		}
 		used[q.Target] = true
 		stored = append(stored, q)
-		if famousLeft && target.Fame > ceiling {
-			fail("fame %d above the ceiling %d", target.Fame, ceiling)
-		}
 		if p := s.problems(q); len(p) > 0 {
 			fail("%s", strings.Join(p, "; "))
 		}
 		if !q.Type.Answer.identifiesCountry() {
 			continue
 		}
-		// group ranks a country as a distractor: the target's continent within the ceiling at levels 1 to 3 or its
-		// subregion from level 4, the continent, then the rest, with continents under eight countries counted as the rest.
+		// group ranks a country as a distractor: the target's continent at levels 1 to 3 or its subregion from
+		// level 4, the continent, then the rest, with continents under eight countries counted as the rest.
 		small := regionSize[target.Region] < 8
 		group := func(c *country.Country) int {
 			switch {
 			case small || c.Region != target.Region:
 				return 2
-			case level <= 3 && c.Fame <= ceiling, level > 3 && c.Subregion == target.Subregion:
+			case level <= 3, c.Subregion == target.Subregion:
 				return 0
 			}
 			return 1
 		}
 		qc := Case{Type: q.Type, Target: q.Target, Prompt: q.Prompt}
 		if q.Type.Not {
-			// A NOT question's wrong options come from the true set group by group, the more famous tier first.
-			rank := func(c *country.Country) int { return 3*group(c) + c.Fame - 1 }
+			// A NOT question's wrong options come from the true set group by group.
 			for i, o := range q.Options {
 				for j := range pool {
 					c := &pool[j]
-					if i != q.Correct && s.holds(qc, c.Code) && rank(c) < rank(s.byCode[o]) && !slices.Contains(q.Options[:], c.Code) {
-						fail("wrong option %s has rank %d, though %s of rank %d holds", o, rank(s.byCode[o]), c.Code, rank(c))
+					if i != q.Correct && s.holds(qc, c.Code) && group(c) < group(s.byCode[o]) && !slices.Contains(q.Options[:], c.Code) {
+						fail("wrong option %s is in group %d, though %s of group %d holds", o, group(s.byCode[o]), c.Code, group(c))
 					}
 				}
 			}
@@ -247,7 +253,6 @@ func fivePool(regions ...string) fakeCatalogue {
 			Region:     regions[i],
 			Languages:  []string{"l" + code},
 			Currencies: []string{"c" + code},
-			Fame:       1,
 			FlagKey:    "f" + code,
 		}
 		if code == "AA" {
@@ -271,8 +276,6 @@ func fiveCountries(t *testing.T) {
 	others := asked("BB", "CC", "DD", "EE")
 	repeated := asked("BB", "CC", "DD", "EE")
 	repeated[3].Type = typeOf(t, "name_region")
-	obscure := fivePool("R1", "R2", "R3", "R4", "R5")
-	obscure[0].Fame = 3
 	three := fivePool("R1", "R2", "R3", "R4", "R5")[:3]
 	// AA's look-alikes must stay inside the pool, as the importer guarantees; DD and EE are cut off.
 	three[0].Lookalikes = []string{"BB", "CC"}
@@ -288,8 +291,6 @@ func fiveCountries(t *testing.T) {
 			func(q Question) bool { return q.Type.ID() == "name_region" }, nil},
 		{"no other type fits, so the type repeats", fivePool("R1", "R2", "R3", "R4", "R5"), repeated,
 			func(q Question) bool { return q.Type.ID() == "name_region" }, nil},
-		{"no target within the fame ceiling retries without it", obscure, others,
-			func(q Question) bool { return q.Target == "AA" && q.Type.ID() == "name_region" }, nil},
 		{"no window type fits, so any type does", fivePool("R1", "R2", "R1", "R2", "R1"), others,
 			func(q Question) bool { return q.Type.Tier > 1 }, nil},
 		{"no type has three distractors", three, asked("BB", "CC"), nil, errPoolTooSmall},

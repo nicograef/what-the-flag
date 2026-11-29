@@ -345,9 +345,6 @@ func TestQuestionSpace(t *testing.T) {
 				t.Errorf("%s: prompt held by %v and blocked by %v, so it names no one country", name, holders, blockers)
 			}
 		}
-		if f := s.byCode[c.Target].Fame; f > c.Type.FameCap {
-			t.Errorf("%s: target fame %d beyond the fame cap %d", name, f, c.Type.FameCap)
-		}
 		sets := candidates(cat, cat.pool, c, c.Type.Tier)
 		for _, v := range sets.True {
 			if !s.holds(c, v) {
@@ -416,10 +413,10 @@ func TestQuestionSpace(t *testing.T) {
 	for _, c := range cases {
 		present[c.Type.ID()+" "+c.Target] = true
 	}
-	// Every type between subject and plain attribute asks every target but the giveaways.
+	// Every positive type between subject and plain attribute asks every target but the giveaways.
 	plain := []Attr{AttrName, AttrFlag, AttrCapital, AttrRegion, AttrLanguage, AttrCurrency}
 	for _, ty := range Types {
-		if !ty.Prompt.identifiesCountry() || !slices.Contains(plain, ty.Answer) || ty.FameCap < 3 {
+		if !ty.Prompt.identifiesCountry() || !slices.Contains(plain, ty.Answer) || ty.Not {
 			continue
 		}
 		for i := range cat.pool {

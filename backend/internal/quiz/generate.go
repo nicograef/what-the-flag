@@ -19,17 +19,6 @@ const maxLevel = 10
 // Level is the difficulty level of a 0-based run position: one per five questions, from 1 to 10.
 func Level(position int) int { return min(maxLevel, 1+position/5) }
 
-// fameCeiling is the least famous fame tier a level prefers for targets and first-group distractors.
-func fameCeiling(level int) int {
-	switch {
-	case level <= 2:
-		return 1
-	case level <= 5:
-		return 2
-	}
-	return 3
-}
-
 // notMax is the most NOT questions a level allows among a position and the four before it.
 func notMax(level int) int {
 	switch {
@@ -72,11 +61,10 @@ type varietyStep struct {
 }
 
 // Generate draws the question at position len(stored) of a run whose questions by position are stored.
-// It shuffles the level's window and takes the first type with an unused target within the fame ceiling and the
-// type's fame cap, then that target and one of its cases, each uniformly. When nothing fits it retries without
-// the ceiling, then with every type; the fame cap always holds. Each pass relaxes the variety rules in steps:
-// no type twice in a row, no language or currency the correct answer twice within varietyWindow positions, and
-// the NOT cap: no NOT question after a NOT question nor beyond the level's notMax within notSpan positions.
+// It shuffles the level's window and takes the first type with an eligible unused target, then that target and
+// one of its cases, each uniformly. When nothing fits it retries with every type. Each pass relaxes the variety
+// rules in steps: no type twice in a row, no language or currency the correct answer twice within varietyWindow
+// positions, and the NOT cap: no NOT question after a NOT question nor beyond the level's notMax within notSpan positions.
 // It returns errQuizExhausted when every pool country was a target.
 func Generate(cat Catalogue, stored []Question, rnd Rand) (Question, error) {
 	pool := cat.Pool()
@@ -112,14 +100,7 @@ func Generate(cat Catalogue, stored []Question, rnd Rand) (Question, error) {
 		}
 	}
 	notCapped := nots >= notMax(level) || (position > 0 && last.Not)
-	passes := []struct {
-		types   []QuestionType
-		ceiling int
-	}{
-		{window(level), fameCeiling(level)},
-		{window(level), 3},
-		{Types, 3},
-	}
+	passes := [][]QuestionType{window(level), Types}
 	// The variety rules relax in steps: all, then the value rule and the NOT cap, then the NOT cap, then none.
 	// A step that would retry the one before, because nothing more was skipped or avoided, is left out.
 	steps := []varietyStep{{last, recent, notCapped}}
@@ -133,16 +114,9 @@ func Generate(cat Catalogue, stored []Question, rnd Rand) (Question, error) {
 		steps = append(steps, varietyStep{})
 	}
 	targets := make([]*country.Country, 0, len(unused))
-	var tried []QuestionType
-	triedCeiling := 0
 	for _, pass := range passes {
-		// A pass equal to the one before has nothing left to try.
-		if pass.ceiling == triedCeiling && slices.Equal(pass.types, tried) {
-			continue
-		}
-		tried, triedCeiling = pass.types, pass.ceiling
 		for _, step := range steps {
-			types := slices.Clone(pass.types)
+			types := slices.Clone(pass)
 			rnd.Shuffle(len(types), func(i, j int) { types[i], types[j] = types[j], types[i] })
 			for _, t := range types {
 				if t == step.skip || (step.skipNot && t.Not) {
@@ -150,7 +124,7 @@ func Generate(cat Catalogue, stored []Question, rnd Rand) (Question, error) {
 				}
 				targets = targets[:0]
 				for _, c := range unused {
-					if c.Fame <= pass.ceiling && eligible(t, c) && !stale(t, c, step.avoid) {
+					if eligible(t, c) && !stale(t, c, step.avoid) {
 						targets = append(targets, c)
 					}
 				}

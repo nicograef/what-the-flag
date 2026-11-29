@@ -19,8 +19,7 @@ type Case struct {
 
 // optionSets splits a case's candidate options by status. True holds the answers that hold the relation;
 // Contested holds the answers a player could defend though they do not. False holds every other candidate, in
-// ordered groups. TrueGroups, for a NOT case only, orders the true set by the same groups and, within a group
-// of countries, by fame tier, the most famous first.
+// ordered groups. TrueGroups, for a NOT case only, orders the true set by the same groups.
 type optionSets struct {
 	True       []string
 	Contested  []string
@@ -41,7 +40,7 @@ func Cases(cat Catalogue) []Case {
 }
 
 // targetCases returns the cases of one type and target: one per prompt for a prompt type, else one,
-// and none for a target the type would give away or that lies beyond its fame cap.
+// and none for a target the type would give away.
 func targetCases(cat Catalogue, pool []country.Country, t QuestionType, target *country.Country) []Case {
 	if !eligible(t, target) {
 		return nil
@@ -191,13 +190,11 @@ func neighbours(pool []country.Country, target *country.Country) []string {
 	})
 }
 
-// eligible reports whether a type has a case for target: the target lies within the type's fame cap,
-// a regional-language prompt needs one of its regional languages, a calling-code type needs its calling code,
-// and a name-capital pair skips a target whose name and capital share a word.
+// eligible reports whether a type has a case for target: a regional-language prompt needs one of its regional
+// languages, a calling-code type needs its calling code, and a name-capital pair skips a target whose name and
+// capital share a word.
 func eligible(t QuestionType, target *country.Country) bool {
 	switch {
-	case target.Fame > t.FameCap:
-		return false
 	case t.Prompt == AttrRegionalLanguage:
 		return len(target.RegionalLanguages) > 0
 	case t.Prompt == AttrCallingCode || t.Answer == AttrCallingCode:
@@ -394,9 +391,9 @@ func shuffled(t QuestionType, target string, options []string, rnd Rand) Questio
 }
 
 // candidates returns c's true, contested and false sets. The false set holds three candidate groups, each in
-// pool order: at levels 1 to 3 the target's continent within the level's fame ceiling, the rest of the continent,
-// then the rest of the pool; from level 4 the target's subregion, the rest of the continent, then the rest.
-// A continent of fewer than minRegion countries falls into the rest. A value candidate belongs to the best group
+// pool order: the target's subregion from level 4 or its continent at levels 1 to 3, the rest of the continent,
+// which is empty at levels 1 to 3, then the rest of the pool. A continent of fewer than minRegion countries falls
+// into the rest. A value candidate belongs to the best group
 // of any country holding it.
 func candidates(cat Catalogue, pool []country.Country, c Case, level int) optionSets {
 	target := countryOf(pool, c.Target)
@@ -408,10 +405,10 @@ func candidates(cat Catalogue, pool []country.Country, c Case, level int) option
 		switch {
 		case !continent || o.Region != target.Region:
 			return 2
-		case level <= 3 && o.Fame <= fameCeiling(level), level > 3 && o.Subregion == target.Subregion:
-			return 0
+		case level > 3 && o.Subregion != target.Subregion:
+			return 1
 		}
-		return 1
+		return 0
 	}
 	answer := c.Type.Answer
 	var sets optionSets
@@ -473,15 +470,14 @@ func candidates(cat Catalogue, pool []country.Country, c Case, level int) option
 		}
 		sets.False = make([][]string, 3)
 		if c.Type.Not {
-			sets.TrueGroups = make([][]string, 3*len(sets.False))
+			sets.TrueGroups = make([][]string, len(sets.False))
 		}
 		for i := range pool {
 			code := pool[i].Code
 			switch g := group(&pool[i]); {
 			case slices.Contains(sets.True, code):
 				if c.Type.Not {
-					r := 3*g + pool[i].Fame - 1
-					sets.TrueGroups[r] = append(sets.TrueGroups[r], code)
+					sets.TrueGroups[g] = append(sets.TrueGroups[g], code)
 				}
 			case !slices.Contains(sets.Contested, code):
 				sets.False[g] = append(sets.False[g], code)
@@ -597,15 +593,14 @@ func neighbourSets(pool []country.Country, target *country.Country, not bool) op
 	}
 	sets.False = make([][]string, 4)
 	if not {
-		sets.TrueGroups = make([][]string, 3*len(sets.False))
+		sets.TrueGroups = make([][]string, len(sets.False))
 	}
 	for i := range pool {
 		o := &pool[i]
 		switch g := group(o); {
 		case slices.Contains(sets.True, o.Code):
 			if not {
-				r := 3*g + o.Fame - 1
-				sets.TrueGroups[r] = append(sets.TrueGroups[r], o.Code)
+				sets.TrueGroups[g] = append(sets.TrueGroups[g], o.Code)
 			}
 		case o.Code == target.Code || sharesNameWord(target, o):
 			if !slices.Contains(sets.Contested, o.Code) {
