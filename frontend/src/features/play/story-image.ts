@@ -123,6 +123,17 @@ function centreY(box: Box): number {
   return box.y + box.h / 2;
 }
 
+/** The dark theme's values, fixed: the image looks the same whichever theme the page shows. */
+const palette = {
+  background: "#0e1020",
+  surface: "#171a2e",
+  rule: "#1f2238",
+  foreground: "#ffffff",
+  "foreground-muted": "#a6aac0",
+  accent: "#ffc93c",
+  "accent-ink": "#0e1020",
+} as const;
+
 /**
  * Paints the story image of a run and encodes it as a PNG. Any missing browser capability
  * returns null, so jsdom and old browsers show no story row.
@@ -166,9 +177,7 @@ export async function paintStory(
   canvas.height = height;
   const ctx = canvas.getContext("2d");
   if (!ctx) return null;
-  const root = getComputedStyle(document.documentElement);
-  const colour = (token: string): string =>
-    root.getPropertyValue(`--${token}`).trim();
+  const colour = (token: keyof typeof palette): string => palette[token];
 
   const font = (weight: 700 | 800, size: number): void => {
     ctx.font = `${weight} ${size}px ${family}`;
@@ -265,7 +274,7 @@ export async function paintStory(
 
   const discY = centreY(layout.medallion);
   for (const [radius, token] of [
-    [278, "border"],
+    [278, "rule"],
     [272, "surface"],
     [240, "accent"],
   ] as const) {
@@ -282,7 +291,7 @@ export async function paintStory(
   font(700, 48);
   ctx.fillText(strings.inARow, centreX, centreY(layout.inARow));
 
-  ctx.fillStyle = colour("foreground-soft");
+  ctx.fillStyle = colour("foreground-muted");
   font(700, 56);
   targetLines.forEach((line, i) => {
     const box = layout.target[i];
