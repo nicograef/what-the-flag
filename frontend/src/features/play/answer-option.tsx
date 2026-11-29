@@ -10,6 +10,7 @@ import { useMessages } from "@/lib/i18n/messages";
 /** How an option shows: revealed, or on its way to the server; null otherwise. */
 export type Mark = "correct" | "chosen" | "dimmed" | "sending" | null;
 
+/** The reveal's check or cross: inline after a text option, on a disc at a flag tile's top right. */
 function MarkIcon({
   mark,
   flag,
@@ -18,13 +19,16 @@ function MarkIcon({
   flag: boolean;
 }): ReactNode {
   const Icon = mark === "correct" ? Check : X;
-  const ink = mark === "correct" ? "text-[#0B6B47]" : "text-[#8A0A1C]";
   if (!flag) {
     return (
       <Icon
         aria-hidden="true"
-        className={cn("size-6 shrink-0", ink)}
-        strokeWidth={3.2}
+        className={cn(
+          "size-[26px] shrink-0",
+          mark === "chosen" && "text-danger",
+        )}
+        strokeWidth={3}
+        strokeLinecap="square"
       />
     );
   }
@@ -33,7 +37,14 @@ function MarkIcon({
       aria-hidden="true"
       className="absolute top-2 right-2 flex size-[30px] items-center justify-center rounded-full bg-foreground"
     >
-      <Icon className={cn("size-5", ink)} strokeWidth={3.2} />
+      <Icon
+        className={cn(
+          "size-5",
+          mark === "correct" ? "text-success" : "text-danger",
+        )}
+        strokeWidth={3}
+        strokeLinecap="square"
+      />
     </span>
   );
 }
@@ -77,34 +88,34 @@ export function AnswerOption({
       aria-disabled={!ready || undefined}
       aria-describedby={describedBy}
       className={cn(
-        "relative flex w-full items-center overflow-hidden rounded-option border-2 border-transparent text-left text-xl leading-tight font-bold",
-        "[transition:opacity_200ms,transform_100ms,box-shadow_100ms] motion-reduce:transition-none",
+        "relative flex w-full items-center overflow-hidden rounded border-3 border-transparent text-left transition-opacity duration-200 motion-reduce:transition-none",
         holdSurface,
         flag
-          ? "min-h-[124px] justify-center p-2.5 short:min-h-24 short:p-2"
-          : "min-h-16 justify-between gap-3 px-[18px] py-3 hyphens-auto [overflow-wrap:anywhere] short:min-h-13 short:py-2",
+          ? "h-[136px] p-[5px]"
+          : "min-h-16 justify-between gap-3 px-[15px] py-2 text-[22px] leading-tight font-bold hyphens-auto [overflow-wrap:anywhere]",
         mark === "correct"
-          ? "bg-success text-success-ink shadow-[0_5px_0_var(--color-success-edge)]"
-          : mark === "chosen"
-            ? "bg-danger text-danger-ink shadow-[0_5px_0_var(--color-danger-edge)] motion-safe:animate-shake"
-            : "bg-surface-2 shadow-[0_5px_0_#1A1D40]",
+          ? "bg-success font-extrabold text-success-ink"
+          : "bg-option text-foreground",
+        mark === "chosen" && "border-danger text-danger",
         mark === "dimmed" && "opacity-35",
-        mark === "sending" &&
-          "bg-[#4A4A52] shadow-[0_5px_0_#1A1D40,inset_0_0_0_3px_var(--color-accent)]",
+        (mark === "sending" || holding) && "border-emphasis",
         !armed && "opacity-30",
-        holding &&
-          "translate-y-[3px] shadow-[0_2px_0_#1A1D40,inset_0_0_0_3px_var(--color-accent)] motion-reduce:translate-y-0",
       )}
       {...handlers}
     >
-      {holding && <HoldFill up={flag} className="bg-accent/32" />}
-      <span className="relative flex min-w-0 items-center">
+      {holding && <HoldFill up={flag} className="bg-emphasis/32" />}
+      <span
+        className={cn(
+          "relative flex min-w-0 items-center",
+          flag && "size-full",
+        )}
+      >
         <ItemView
           item={item}
           alt={t.flagOption(index + 1)}
-          width={128}
-          height={96}
-          className="h-24 w-32 rounded-md object-cover ring-1 ring-black/40 short:h-[72px] short:w-24"
+          width={160}
+          height={120}
+          className="size-full object-cover outline-1 outline-flag-hairline"
         />
       </span>
       {mark === "correct" && (
@@ -117,7 +128,7 @@ export function AnswerOption({
         <>
           <LoaderCircle
             aria-hidden="true"
-            className="size-6 shrink-0 text-emphasis motion-safe:animate-spin"
+            className="size-6 shrink-0 text-foreground motion-safe:animate-spin"
             strokeWidth={3}
           />
           <span className="sr-only">, {t.sending}</span>

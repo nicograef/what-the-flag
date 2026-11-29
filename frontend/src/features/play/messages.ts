@@ -1,4 +1,6 @@
+import type { Kind } from "@/components/ui/glyphs";
 import type { QuestionType } from "@/features/play/api";
+import type { AnswerKind, NotType } from "@/features/play/kinds";
 import { ApiError } from "@/lib/api";
 import { errorMessage } from "@/lib/i18n/error-messages";
 import type { Locale } from "@/lib/i18n/locale";
@@ -38,23 +40,23 @@ export const messages = defineMessages<{
   accept: string;
   answerHow: string;
   questions: Record<QuestionType, string>;
-  /** The pill a NOT question shows on its prompt. */
-  notPill: string;
+  /** The visible ask: one word for the answer's kind. */
+  ask: Record<AnswerKind, string>;
+  /** A NOT question's ask: the pill, then the rest around the prompt's label. */
+  notAsk: Record<NotType, { pill: string; rest: (prompt: string) => string }>;
+  /** Accessible names of the kind glyphs; `n` picks the plural where a fact lists several. */
+  kinds: Record<Kind, (n: number) => string>;
   flag: string;
   flagOption: (n: number) => string;
   timeLeft: string;
   seconds: (s: number) => string;
-  secondsShort: (s: number) => string;
   correct: string;
   wrong: string;
   timedOut: string;
   tooFast: string;
+  tooFastShort: string;
+  record: string;
   streak: (n: number) => string;
-  recordIn: (n: number) => string;
-  recordTied: string;
-  recordNew: string;
-  holdHint: string;
-  holding: string;
   resultSoon: string;
   nextSoon: string;
   toastRecord: string;
@@ -178,22 +180,46 @@ export const messages = defineMessages<{
       currency_not_name: "In welchem Land zahlt man NICHT mit dieser Währung?",
       name_not_language: "Welche Sprache ist NICHT Amtssprache dieses Landes?",
     },
-    notPill: "NICHT",
+    ask: {
+      flag: "Flagge?",
+      name: "Land?",
+      capital: "Hauptstadt?",
+      region: "Kontinent?",
+      currency: "Währung?",
+      language: "Amtssprache?",
+      calling_code: "Vorwahl?",
+      neighbour: "Nachbar?",
+    },
+    notAsk: {
+      name_not_neighbour: { pill: "KEIN", rest: () => "Nachbar?" },
+      capital_not_neighbour: { pill: "KEIN", rest: () => "Nachbar?" },
+      calling_code_not_neighbour: { pill: "KEIN", rest: () => "Nachbar?" },
+      name_not_language: { pill: "KEINE", rest: () => "Amtssprache?" },
+      currency_not_name: { pill: "KEIN", rest: (prompt) => `${prompt}-Land?` },
+      region_not_name: { pill: "NICHT", rest: (prompt) => `in ${prompt}?` },
+    },
+    kinds: {
+      flag: () => "Flagge",
+      name: () => "Land",
+      capital: () => "Hauptstadt",
+      region: () => "Kontinent",
+      currency: (n) => (n === 1 ? "Währung" : "Währungen"),
+      language: (n) => (n === 1 ? "Amtssprache" : "Amtssprachen"),
+      regional_language: () => "Sprache",
+      calling_code: () => "Landesvorwahl",
+      neighbour: (n) => (n === 1 ? "Nachbarland" : "Nachbarländer"),
+    },
     flag: "Flagge",
     flagOption: (n) => `Flagge ${n}`,
     timeLeft: "Verbleibende Zeit",
     seconds: (s) => `${s} Sekunden`,
-    secondsShort: (s) => `${s} s`,
     correct: "Richtig!",
     wrong: "Leider falsch",
     timedOut: "Zeit abgelaufen",
     tooFast: "Zu schnell geantwortet.",
+    tooFastShort: "Zu schnell",
+    record: "Rekord",
     streak: (n) => `${n} richtig`,
-    recordIn: (n) => `Rekord in ${n}`,
-    recordTied: "Rekord eingestellt",
-    recordNew: "Neuer Rekord",
-    holdHint: "Antwort halten, bis der Balken voll ist",
-    holding: "Festhalten …",
     resultSoon: "Gleich siehst du dein Ergebnis …",
     nextSoon: "Nächste Frage kommt …",
     toastRecord: "Neuer Rekord!",
@@ -441,22 +467,49 @@ export const messages = defineMessages<{
       name_not_language:
         "Which language is NOT an official language of this country?",
     },
-    notPill: "NOT",
+    ask: {
+      flag: "Flag?",
+      name: "Country?",
+      capital: "Capital?",
+      region: "Continent?",
+      currency: "Currency?",
+      language: "Official language?",
+      calling_code: "Calling code?",
+      neighbour: "Neighbour?",
+    },
+    notAsk: {
+      name_not_neighbour: { pill: "NOT", rest: () => "a neighbour?" },
+      capital_not_neighbour: { pill: "NOT", rest: () => "a neighbour?" },
+      calling_code_not_neighbour: { pill: "NOT", rest: () => "a neighbour?" },
+      name_not_language: { pill: "NOT", rest: () => "an official language?" },
+      currency_not_name: {
+        pill: "NOT",
+        rest: (prompt) => `a ${prompt} country?`,
+      },
+      region_not_name: { pill: "NOT", rest: (prompt) => `in ${prompt}?` },
+    },
+    kinds: {
+      flag: () => "Flag",
+      name: () => "Country",
+      capital: () => "Capital",
+      region: () => "Continent",
+      currency: (n) => (n === 1 ? "Currency" : "Currencies"),
+      language: (n) => (n === 1 ? "Official language" : "Official languages"),
+      regional_language: () => "Language",
+      calling_code: () => "Country calling code",
+      neighbour: (n) => (n === 1 ? "Neighbour" : "Neighbours"),
+    },
     flag: "Flag",
     flagOption: (n) => `Flag ${n}`,
     timeLeft: "Time left",
     seconds: (s) => `${s} seconds`,
-    secondsShort: (s) => `${s} s`,
     correct: "Correct!",
     wrong: "Not quite",
     timedOut: "Time's up",
     tooFast: "Answered too fast.",
+    tooFastShort: "Too fast",
+    record: "Record",
     streak: (n) => `${n} correct`,
-    recordIn: (n) => `Record in ${n}`,
-    recordTied: "Record tied",
-    recordNew: "New record",
-    holdHint: "Hold your answer until the bar fills",
-    holding: "Keep holding …",
     resultSoon: "Your result is coming …",
     nextSoon: "Next question …",
     toastRecord: "New record!",

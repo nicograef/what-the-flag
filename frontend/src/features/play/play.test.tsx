@@ -60,17 +60,15 @@ async function startPlaying(
 }
 
 it("says the next question is coming only when it loads slowly", async () => {
-  const { api, ids, user } = await startPlaying({
-    me: { ...unknownPlayer, best: 0 },
-  });
+  const { api, ids, user } = await startPlaying();
   api.delayOnce(`GET /api/runs/${ids.runId}`, 2000);
 
   await answer(user, "Deutschland");
   expect(await screen.findByText("Richtig!")).toBeInTheDocument();
-  // The record-toast reveal lasts 1100 ms; the hint waits 500 ms more of loading.
-  await advance(1400);
+  // The reveal lasts 650 ms; the hint waits 500 ms more of loading.
+  await advance(1050);
   expect(screen.queryByText("Nächste Frage kommt …")).not.toBeInTheDocument();
-  await advance(400);
+  await advance(200);
   expect(screen.getByText("Nächste Frage kommt …")).toBeInTheDocument();
 });
 
@@ -380,30 +378,92 @@ it("shows a phrase grid with lang and dir on each word", async () => {
   ).toHaveAttribute("href", "https://en.wiktionary.org/wiki/hello");
 });
 
-it("shows the NICHT pill on a NOT question", async () => {
-  const api = new FakeApi();
-  const ids = fakeRun(api, [
-    {
-      ...sampleQuestions[0],
-      type: "region_not_name",
-      prompt: { kind: "text", text: { de: "Afrika", en: "Africa" } },
-    },
-    sampleQuestions[1],
-  ]);
-  const { user } = renderRoute(`/play/${ids.runId}`, { api });
-  await screen.findByRole("heading", {
-    name: "Welches Land liegt NICHT auf diesem Kontinent?",
+describe("ask and prompt kind", () => {
+  // A word prompt reads "Dollar"; a flag prompt has no kind glyph, so its only image is the flag.
+  it.each([
+    ["flag_name", "Land?", null],
+    ["name_flag", "Flagge?", "Land"],
+    ["name_region", "Kontinent?", "Land"],
+    ["name_capital", "Hauptstadt?", "Land"],
+    ["capital_name", "Land?", "Hauptstadt"],
+    ["flag_region", "Kontinent?", null],
+    ["name_currency", "Währung?", "Land"],
+    ["flag_capital", "Hauptstadt?", null],
+    ["capital_flag", "Flagge?", "Hauptstadt"],
+    ["name_language", "Amtssprache?", "Land"],
+    ["capital_region", "Kontinent?", "Hauptstadt"],
+    ["name_calling_code", "Vorwahl?", "Land"],
+    ["calling_code_name", "Land?", "Landesvorwahl"],
+    ["flag_currency", "Währung?", null],
+    ["flag_language", "Amtssprache?", null],
+    ["capital_currency", "Währung?", "Hauptstadt"],
+    ["capital_language", "Amtssprache?", "Hauptstadt"],
+    ["regional_language_name", "Land?", "Sprache"],
+    ["region_not_name", "NICHTin Dollar?", "Kontinent"],
+    ["name_neighbour", "Nachbar?", "Land"],
+    ["name_not_neighbour", "KEINNachbar?", "Land"],
+    ["capital_neighbour", "Nachbar?", "Hauptstadt"],
+    ["capital_not_neighbour", "KEINNachbar?", "Hauptstadt"],
+    ["calling_code_capital", "Hauptstadt?", "Landesvorwahl"],
+    ["calling_code_neighbour", "Nachbar?", "Landesvorwahl"],
+    ["calling_code_not_neighbour", "KEINNachbar?", "Landesvorwahl"],
+    ["currency_name", "Land?", "Währung"],
+    ["currency_not_name", "KEINDollar-Land?", "Währung"],
+    ["name_not_language", "KEINEAmtssprache?", "Land"],
+  ] as const)("of %s", async (type, ask, promptKind) => {
+    const api = new FakeApi();
+    const ids = fakeRun(api, [
+      {
+        ...sampleQuestions[0],
+        type,
+        prompt:
+          promptKind === null
+            ? sampleQuestions[0].prompt
+            : { kind: "text", text: { de: "Dollar", en: "Dollar" } },
+      },
+    ]);
+    renderRoute(`/play/${ids.runId}`, { api });
+
+    expect(await screen.findByRole("heading", { level: 1 })).toHaveTextContent(
+      ask,
+    );
+    expect(screen.getAllByRole("img")).toEqual([
+      screen.getByRole("img", { name: promptKind ?? "Flagge" }),
+    ]);
   });
+});
 
-  expect(screen.getByText("NICHT")).toBeInTheDocument();
+describe("NOT ask", () => {
+  it.each([
+    ["currency_not_name", "Dollar", "KEIN", "Dollar-Land?"],
+    ["region_not_name", "Afrika", "NICHT", "in Afrika?"],
+  ] as const)(
+    "%s with prompt %s shows %s and %s",
+    async (type, prompt, pill, rest) => {
+      const api = new FakeApi();
+      const ids = fakeRun(api, [
+        {
+          ...sampleQuestions[0],
+          type,
+          prompt: { kind: "text", text: { de: prompt, en: prompt } },
+        },
+        sampleQuestions[1],
+      ]);
+      const { user } = renderRoute(`/play/${ids.runId}`, { api });
+      const ask = await screen.findByRole("heading", { level: 1 });
 
-  await answer(user, "Deutschland");
-  await screen.findByRole(
-    "heading",
-    { name: "Was ist die Hauptstadt dieses Landes?" },
-    slow,
+      expect(within(ask).getByText(pill)).toBeInTheDocument();
+      expect(ask).toHaveTextContent(`${pill}${rest}`);
+
+      await answer(user, "Deutschland");
+      await screen.findByRole(
+        "heading",
+        { name: "Was ist die Hauptstadt dieses Landes?" },
+        slow,
+      );
+      expect(screen.queryByText(pill)).not.toBeInTheDocument();
+    },
   );
-  expect(screen.queryByText("NICHT")).not.toBeInTheDocument();
 });
 
 it("shows only the correct option after a too-fast pick", async () => {
@@ -451,7 +511,6 @@ it("shows the resume banner on a reload mid-question", async () => {
   const setNow = clock(1_000);
   await startPlaying({ remainingMs: 5_000 });
 
-  expect(screen.getByText("5 s")).toBeInTheDocument();
   expect(
     screen.getByText("Willkommen zurück. Die Uhr lief weiter.").parentElement,
   ).toHaveAttribute("role", "status");
@@ -461,7 +520,11 @@ it("shows the resume banner on a reload mid-question", async () => {
 
   setNow(3_000);
 
-  expect(await screen.findByText("3 s")).toBeInTheDocument();
+  await waitFor(() => {
+    expect(
+      screen.getByRole("progressbar", { name: "Verbleibende Zeit" }),
+    ).toHaveAttribute("aria-valuetext", "3 Sekunden");
+  });
 });
 
 it("shows the record head with the previous best", async () => {
@@ -629,48 +692,92 @@ it("keeps the share sheet open when a selection ends on its backdrop", async () 
   expect(sheet).toHaveAttribute("open");
 });
 
-it("counts the gap pill to the record from /api/me", async () => {
-  const { user } = await startPlaying({ me: { ...unknownPlayer, best: 1 } });
+describe("play header", () => {
+  it("shows the record from /api/me", async () => {
+    await startPlaying({ me: { ...unknownPlayer, best: 23 } });
 
-  expect(screen.getByText("Rekord in 2")).toBeInTheDocument();
-  await answer(user, "Deutschland");
-  expect(await screen.findByText("Rekord eingestellt")).toBeInTheDocument();
-  await screen.findByRole(
-    "heading",
-    { name: "Was ist die Hauptstadt dieses Landes?" },
-    slow,
-  );
-  await answer(user, "Tokio");
-  expect(await screen.findByText("Neuer Rekord")).toBeInTheDocument();
+    expect(
+      screen.getByRole("img", { name: "Rekord" }).parentElement,
+    ).toHaveTextContent("23");
+  });
+
+  it("shows no record on a first run", async () => {
+    const { user } = await startPlaying();
+
+    await answer(user, "Deutschland");
+
+    expect(await screen.findByText("1 richtig")).toBeInTheDocument();
+    expect(
+      screen.queryByRole("img", { name: "Rekord" }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("announces the beaten record once", async () => {
+    const { user } = await startPlaying({ me: { ...unknownPlayer, best: 1 } });
+    const outcome = (): HTMLElement =>
+      screen.getAllByRole("status").find((s) => s.textContent !== "")!;
+
+    await answer(user, "Deutschland");
+    await screen.findByText("Richtig!");
+    expect(outcome()).toHaveTextContent(/^Richtig!$/);
+    await screen.findByRole(
+      "heading",
+      { name: "Was ist die Hauptstadt dieses Landes?" },
+      slow,
+    );
+    await answer(user, "Tokio");
+    await screen.findByText(/Neuer Rekord!/);
+    expect(outcome()).toHaveTextContent("Richtig! Neuer Rekord!");
+    await screen.findByRole(
+      "heading",
+      { name: "Welche Flagge hat das Land mit dieser Hauptstadt?" },
+      slow,
+    );
+    await answer(user, "Flagge 3");
+    await screen.findByText("3 richtig");
+    expect(outcome()).toHaveTextContent(/^Richtig!$/);
+  });
 });
 
-it("shows no gap pill on a first run", async () => {
-  const { user } = await startPlaying();
+describe("ask slot", () => {
+  it("shows the timeout in the ask and marks no pick", async () => {
+    const setNow = clock();
+    await startPlaying();
 
-  await answer(user, "Deutschland");
+    setNow(15_000);
 
-  expect(await screen.findByText("1 richtig")).toBeInTheDocument();
-  expect(screen.queryByText(/^Rekord/)).not.toBeInTheDocument();
-  expect(screen.queryByText("Neuer Rekord")).not.toBeInTheDocument();
-});
+    const ask = screen.getByRole("heading", { level: 1 });
+    await waitFor(() => {
+      expect(ask).toHaveTextContent("Zeit abgelaufen");
+    });
+    expect(
+      screen.getByRole("button", {
+        name: /^Deutschland\s*, richtige Antwort$/,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: /deine Antwort/ }),
+    ).not.toBeInTheDocument();
+  });
 
-it("toasts a new record when the score passes the best", async () => {
-  const { user } = await startPlaying({ me: { ...unknownPlayer, best: 1 } });
-  const outcome = (): HTMLElement =>
-    screen.getAllByRole("status").find((s) => s.textContent !== "")!;
+  it("shows a too-fast answer in the ask and marks no pick", async () => {
+    const { user } = await startPlaying({ tooFast: true });
 
-  await answer(user, "Deutschland");
-  await screen.findByText("Rekord eingestellt");
-  expect(screen.queryByText("Neuer Rekord!")).not.toBeInTheDocument();
-  await screen.findByRole(
-    "heading",
-    { name: "Was ist die Hauptstadt dieses Landes?" },
-    slow,
-  );
-  await answer(user, "Tokio");
+    await answer(user, "Deutschland");
 
-  expect(await screen.findByText("Neuer Rekord!")).toBeInTheDocument();
-  expect(outcome()).toHaveTextContent("Richtig!Neuer Rekord!");
+    const ask = screen.getByRole("heading", { level: 1 });
+    await waitFor(() => {
+      expect(ask).toHaveTextContent("Zu schnell");
+    });
+    expect(
+      screen.getByRole("button", {
+        name: /^Deutschland\s*, richtige Antwort$/,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: /deine Antwort/ }),
+    ).not.toBeInTheDocument();
+  });
 });
 
 /** Moves the fake timers by `ms` and lets React render what they set off. */
@@ -756,7 +863,9 @@ describe("hold to answer", () => {
     await advance(50);
     setNow(15_000);
     await advance(100);
-    expect(screen.getByText("0 s")).toBeInTheDocument();
+    expect(
+      screen.getByRole("progressbar", { name: "Verbleibende Zeit" }),
+    ).toHaveAttribute("aria-valuetext", "0 Sekunden");
     expect(answers(api)).toEqual([]);
     await advance(50);
 
