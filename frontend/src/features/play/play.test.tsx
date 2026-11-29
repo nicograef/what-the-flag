@@ -317,6 +317,67 @@ it("shows a did-you-know fact with its source link", async () => {
   ).toHaveAttribute("href", "https://www.wikidata.org/wiki/Q3375");
 });
 
+it("shows a phrase grid with lang and dir on each word", async () => {
+  const api = new FakeApi();
+  const [question] = sampleQuestions;
+  const ids = fakeRun(api, [
+    {
+      ...question,
+      fact: { ...question.fact, name: { de: "Ungarn", en: "Hungary" } },
+      didYouKnow: {
+        kind: "phrases",
+        language: { de: "Ungarisch", en: "Hungarian" },
+        lang: "hu",
+        dir: "ltr",
+        words: [
+          { key: "hello", word: "szia" },
+          { key: "thanks", word: "köszönöm" },
+          { key: "bye", word: "viszlát" },
+          { key: "yes", word: "igen" },
+          { key: "no", word: "nem" },
+        ],
+        source: {
+          name: "Wiktionary",
+          url: "https://en.wiktionary.org/wiki/hello",
+        },
+      },
+    },
+  ]);
+  const { user } = renderRoute(`/play/${ids.runId}`, { api });
+  await screen.findByRole("heading", {
+    name: "Welches Land hat diese Flagge?",
+  });
+
+  await answer(user, "Frankreich");
+
+  const card = await screen.findByRole(
+    "complementary",
+    { name: "Wusstest du? So spricht man in: Ungarn" },
+    slow,
+  );
+  const words = within(card).getAllByRole("definition");
+  expect(words.map((dd) => dd.textContent)).toEqual([
+    "szia",
+    "köszönöm",
+    "viszlát",
+    "igen",
+    "nem",
+  ]);
+  for (const dd of words) {
+    expect(dd).toHaveAttribute("lang", "hu");
+    expect(dd).toHaveAttribute("dir", "ltr");
+  }
+  expect(
+    within(card)
+      .getAllByRole("term")
+      .map((dt) => dt.textContent),
+  ).toEqual(["Hallo", "Danke", "Tschüss", "Ja", "Nein"]);
+  expect(card).toHaveTextContent("Sprache: Ungarisch");
+  expect(
+    within(card).getByRole("link", { name: "Quelle: Wiktionary" }),
+  ).toHaveAttribute("href", "https://en.wiktionary.org/wiki/hello");
+});
+
 it("shows the NICHT pill on a NOT question", async () => {
   const api = new FakeApi();
   const ids = fakeRun(api, [
