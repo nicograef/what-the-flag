@@ -134,15 +134,11 @@ const didYouKnow = {
   },
 };
 
-function level(position) {
-  return Math.min(10, 1 + Math.floor(position / 5));
-}
-
 function playing({ name = "Nico", position, question, remainingMs = 14000 }) {
   return {
     id: runId, name, status: "playing", score: position, serverNow,
     question: {
-      position, level: level(position), type: question.type, prompt: question.prompt, options: question.options,
+      position, type: question.type, prompt: question.prompt, options: question.options,
       deadline: new Date(Date.parse(serverNow) + remainingMs).toISOString(), limitMs: 15000,
     },
     result: null,
@@ -151,7 +147,7 @@ function playing({ name = "Nico", position, question, remainingMs = 14000 }) {
 
 function finished({ name = "Nico", score, endReason = "wrong", question, chosen, fact, card, best, globalRank = 1 }) {
   const result = {
-    score, level: level(endReason === "completed" ? score - 1 : score), endReason,
+    score, endReason,
     last: question
       ? { position: score, type: question.type, prompt: question.prompt, options: question.options, correctOption: question.correct, chosenOption: chosen }
       : null,
