@@ -319,6 +319,43 @@
       ],
       "phraseSets": [
         {
+          "id": "phrases.fa-AF",
+          "language": "fa-AF",
+          "lang": "fa-AF",
+          "dir": "rtl",
+          "words": [
+            {
+              "key": "hello",
+              "word": "سلام",
+              "transliteration": "salâm"
+            },
+            {
+              "key": "thanks",
+              "word": "تشکر",
+              "transliteration": "tašakor"
+            },
+            {
+              "key": "bye",
+              "word": "خدا حافظ",
+              "transliteration": "xudâ hâfez"
+            },
+            {
+              "key": "yes",
+              "word": "بله",
+              "transliteration": "bale"
+            },
+            {
+              "key": "no",
+              "word": "نه",
+              "transliteration": "ne"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Dari phrases",
+            "url": "https://www.omniglot.com/language/phrases/dari.htm"
+          }
+        },
+        {
           "id": "phrases.ps",
           "language": "ps",
           "lang": "ps",
@@ -1800,7 +1837,40 @@
           }
         }
       ],
-      "phraseSets": []
+      "phraseSets": [
+        {
+          "id": "phrases.mos",
+          "language": "mos",
+          "lang": "mos",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "ne y windiga"
+            },
+            {
+              "key": "thanks",
+              "word": "barka"
+            },
+            {
+              "key": "bye",
+              "word": "wend na kon-d nindaare"
+            },
+            {
+              "key": "yes",
+              "word": "nye"
+            },
+            {
+              "key": "no",
+              "word": "ayo"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Mossi phrases",
+            "url": "https://www.omniglot.com/language/phrases/mossi.htm"
+          }
+        }
+      ]
     },
     {
       "code": "BG",
@@ -2429,6 +2499,38 @@
       ],
       "phraseSets": [
         {
+          "id": "phrases.ay",
+          "language": "ay",
+          "lang": "ay",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "aski urükipana"
+            },
+            {
+              "key": "thanks",
+              "word": "yuspagara"
+            },
+            {
+              "key": "bye",
+              "word": "jikisiñkama"
+            },
+            {
+              "key": "yes",
+              "word": "jisa"
+            },
+            {
+              "key": "no",
+              "word": "janiwa"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Aymara phrases",
+            "url": "https://www.omniglot.com/language/phrases/aymara.htm"
+          }
+        },
+        {
           "id": "phrases.es",
           "language": "es",
           "lang": "es",
@@ -2458,6 +2560,38 @@
           "source": {
             "name": "Wiktionary",
             "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.gn",
+          "language": "gn",
+          "lang": "gn",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "maitei"
+            },
+            {
+              "key": "thanks",
+              "word": "aguyje"
+            },
+            {
+              "key": "bye",
+              "word": "jajotopata"
+            },
+            {
+              "key": "yes",
+              "word": "heẽ"
+            },
+            {
+              "key": "no",
+              "word": "nahániri"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary: Paraguayan Guarani interjections",
+            "url": "https://en.wiktionary.org/wiki/Category:Paraguayan_Guarani_interjections"
           }
         },
         {
@@ -2783,7 +2917,45 @@
           }
         }
       ],
-      "phraseSets": []
+      "phraseSets": [
+        {
+          "id": "phrases.dz",
+          "language": "dz",
+          "lang": "dz",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "སྐུ་གཟུགས་བཟང་པོ",
+              "transliteration": "kuzu zangpo"
+            },
+            {
+              "key": "thanks",
+              "word": "བཀའ་དྲིན་ཆེ",
+              "transliteration": "kadrin chhe"
+            },
+            {
+              "key": "bye",
+              "word": "ལོག་ཤུལ་ལས་འབྱལ་གེ",
+              "transliteration": "lok shu ley jel gey"
+            },
+            {
+              "key": "yes",
+              "word": "ཨིན",
+              "transliteration": "ing"
+            },
+            {
+              "key": "no",
+              "word": "མེན",
+              "transliteration": "men"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Dzongkha phrases",
+            "url": "https://www.omniglot.com/language/phrases/dzongkha.htm"
+          }
+        }
+      ]
     },
     {
       "code": "BW",
@@ -3495,6 +3667,38 @@
           "source": {
             "name": "Wiktionary",
             "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.sg",
+          "language": "sg",
+          "lang": "sg",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "balaô"
+            },
+            {
+              "key": "thanks",
+              "word": "singîla"
+            },
+            {
+              "key": "bye",
+              "word": "mbi zia mo"
+            },
+            {
+              "key": "yes",
+              "word": "en"
+            },
+            {
+              "key": "no",
+              "word": "ên en"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Sango phrases",
+            "url": "https://www.omniglot.com/language/phrases/sango.htm"
           }
         }
       ]
@@ -10454,7 +10658,40 @@
           }
         }
       ],
-      "phraseSets": []
+      "phraseSets": [
+        {
+          "id": "phrases.gil",
+          "language": "gil",
+          "lang": "gil",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "mauri"
+            },
+            {
+              "key": "thanks",
+              "word": "ko rabwa"
+            },
+            {
+              "key": "bye",
+              "word": "ti a boo"
+            },
+            {
+              "key": "yes",
+              "word": "e eng"
+            },
+            {
+              "key": "no",
+              "word": "tiaki"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Kiribati phrases",
+            "url": "https://www.omniglot.com/language/phrases/kiribati.htm"
+          }
+        }
+      ]
     },
     {
       "code": "KM",
@@ -13478,7 +13715,68 @@
           }
         }
       ],
-      "phraseSets": []
+      "phraseSets": [
+        {
+          "id": "phrases.bm",
+          "language": "bm",
+          "lang": "bm",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "thanks",
+              "word": "i ni ce"
+            },
+            {
+              "key": "bye",
+              "word": "k'an bɛn"
+            },
+            {
+              "key": "yes",
+              "word": "awɔ"
+            },
+            {
+              "key": "no",
+              "word": "ayi"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Bambara phrases",
+            "url": "https://www.omniglot.com/language/phrases/bambara.htm"
+          }
+        },
+        {
+          "id": "phrases.tmh",
+          "language": "tmh",
+          "lang": "tmh",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "ahul"
+            },
+            {
+              "key": "thanks",
+              "word": "tanəmmert"
+            },
+            {
+              "key": "bye",
+              "word": "əgleɣ"
+            },
+            {
+              "key": "yes",
+              "word": "iyya"
+            },
+            {
+              "key": "no",
+              "word": "kălă"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Tamasheq phrases",
+            "url": "https://www.omniglot.com/language/phrases/tamasheq.htm"
+          }
+        }
+      ]
     },
     {
       "code": "MM",
@@ -14157,7 +14455,45 @@
           }
         }
       ],
-      "phraseSets": []
+      "phraseSets": [
+        {
+          "id": "phrases.dv",
+          "language": "dv",
+          "lang": "dv",
+          "dir": "rtl",
+          "words": [
+            {
+              "key": "hello",
+              "word": "އައްސަލާމު ޢަލައިކުމް",
+              "transliteration": "assalāmu ʿalaikum̊"
+            },
+            {
+              "key": "thanks",
+              "word": "ޝުކުރިއްޔާ",
+              "transliteration": "šukuriyyā"
+            },
+            {
+              "key": "bye",
+              "word": "ވަކިވެލަން",
+              "transliteration": "vakivelan̊"
+            },
+            {
+              "key": "yes",
+              "word": "އާން",
+              "transliteration": "ān̊"
+            },
+            {
+              "key": "no",
+              "word": "ނޫން",
+              "transliteration": "nūn̊"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary: Dhivehi interjections",
+            "url": "https://en.wiktionary.org/wiki/Category:Dhivehi_interjections"
+          }
+        }
+      ]
     },
     {
       "code": "MW",
@@ -14747,7 +15083,40 @@
           }
         }
       ],
-      "phraseSets": []
+      "phraseSets": [
+        {
+          "id": "phrases.ha",
+          "language": "ha",
+          "lang": "ha",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "sannu"
+            },
+            {
+              "key": "thanks",
+              "word": "na gode"
+            },
+            {
+              "key": "bye",
+              "word": "sai an jima"
+            },
+            {
+              "key": "yes",
+              "word": "eh"
+            },
+            {
+              "key": "no",
+              "word": "a'a"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Hausa phrases",
+            "url": "https://www.omniglot.com/language/phrases/hausa.php"
+          }
+        }
+      ]
     },
     {
       "code": "NG",
@@ -15423,7 +15792,40 @@
           }
         }
       ],
-      "phraseSets": []
+      "phraseSets": [
+        {
+          "id": "phrases.na",
+          "language": "na",
+          "lang": "na",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "ekamowir omo"
+            },
+            {
+              "key": "thanks",
+              "word": "tubwa kor"
+            },
+            {
+              "key": "bye",
+              "word": "tarawong"
+            },
+            {
+              "key": "yes",
+              "word": "eh"
+            },
+            {
+              "key": "no",
+              "word": "deo"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Nauruan phrases",
+            "url": "https://www.omniglot.com/language/phrases/nauruan.htm"
+          }
+        }
+      ]
     },
     {
       "code": "NZ",
@@ -16814,6 +17216,38 @@
             "name": "Wiktionary",
             "url": "https://en.wiktionary.org/wiki/hello"
           }
+        },
+        {
+          "id": "phrases.gn",
+          "language": "gn",
+          "lang": "gn",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "maitei"
+            },
+            {
+              "key": "thanks",
+              "word": "aguyje"
+            },
+            {
+              "key": "bye",
+              "word": "jajotopata"
+            },
+            {
+              "key": "yes",
+              "word": "heẽ"
+            },
+            {
+              "key": "no",
+              "word": "nahániri"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary: Paraguayan Guarani interjections",
+            "url": "https://en.wiktionary.org/wiki/Category:Paraguayan_Guarani_interjections"
+          }
         }
       ]
     },
@@ -17739,6 +18173,38 @@
         }
       ],
       "phraseSets": [
+        {
+          "id": "phrases.crs",
+          "language": "crs",
+          "lang": "crs",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "bonzour"
+            },
+            {
+              "key": "thanks",
+              "word": "mersi"
+            },
+            {
+              "key": "bye",
+              "word": "orevwar"
+            },
+            {
+              "key": "yes",
+              "word": "wi"
+            },
+            {
+              "key": "no",
+              "word": "non"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary: Seychellois Creole interjections",
+            "url": "https://en.wiktionary.org/wiki/Category:Seychellois_Creole_interjections"
+          }
+        },
         {
           "id": "phrases.fr",
           "language": "fr",
@@ -19447,7 +19913,40 @@
           }
         }
       ],
-      "phraseSets": []
+      "phraseSets": [
+        {
+          "id": "phrases.ss",
+          "language": "ss",
+          "lang": "ss",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "sawubona"
+            },
+            {
+              "key": "thanks",
+              "word": "ngiyabonga"
+            },
+            {
+              "key": "bye",
+              "word": "sala kahle"
+            },
+            {
+              "key": "yes",
+              "word": "yebo"
+            },
+            {
+              "key": "no",
+              "word": "cha"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Swati phrases",
+            "url": "https://www.omniglot.com/language/phrases/swazi.htm"
+          }
+        }
+      ]
     },
     {
       "code": "TD",
@@ -20734,7 +21233,40 @@
           }
         }
       ],
-      "phraseSets": []
+      "phraseSets": [
+        {
+          "id": "phrases.tvl",
+          "language": "tvl",
+          "lang": "tvl",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "tālofa"
+            },
+            {
+              "key": "thanks",
+              "word": "fakafetai"
+            },
+            {
+              "key": "bye",
+              "word": "tōfā"
+            },
+            {
+              "key": "yes",
+              "word": "ao"
+            },
+            {
+              "key": "no",
+              "word": "ikai"
+            }
+          ],
+          "source": {
+            "name": "A Dictionary of the Tuvaluan Language \u0026 Culture",
+            "url": "https://tuvalu.aa-ken.jp/en/word_index/all/"
+          }
+        }
+      ]
     },
     {
       "code": "TW",
@@ -22023,6 +22555,38 @@
       ],
       "phraseSets": [
         {
+          "id": "phrases.bi",
+          "language": "bi",
+          "lang": "bi",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "halo"
+            },
+            {
+              "key": "thanks",
+              "word": "tangkyu"
+            },
+            {
+              "key": "bye",
+              "word": "tata"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Bislama phrases",
+            "url": "https://www.omniglot.com/language/phrases/bislama.htm"
+          }
+        },
+        {
           "id": "phrases.fr",
           "language": "fr",
           "lang": "fr",
@@ -22560,6 +23124,102 @@
           }
         },
         {
+          "id": "phrases.nr",
+          "language": "nr",
+          "lang": "nr",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "lotjhani"
+            },
+            {
+              "key": "thanks",
+              "word": "ngiyathokoza"
+            },
+            {
+              "key": "bye",
+              "word": "sala kuhle"
+            },
+            {
+              "key": "yes",
+              "word": "iye"
+            },
+            {
+              "key": "no",
+              "word": "awa"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Southern Ndebele phrases",
+            "url": "https://www.omniglot.com/language/phrases/southernndebele.htm"
+          }
+        },
+        {
+          "id": "phrases.nso",
+          "language": "nso",
+          "lang": "nso",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "dumela"
+            },
+            {
+              "key": "thanks",
+              "word": "ke a leboga"
+            },
+            {
+              "key": "bye",
+              "word": "sala hantle"
+            },
+            {
+              "key": "yes",
+              "word": "ee"
+            },
+            {
+              "key": "no",
+              "word": "aowa"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Northern Sotho phrases",
+            "url": "https://www.omniglot.com/language/phrases/northernsotho.htm"
+          }
+        },
+        {
+          "id": "phrases.ss",
+          "language": "ss",
+          "lang": "ss",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "sawubona"
+            },
+            {
+              "key": "thanks",
+              "word": "ngiyabonga"
+            },
+            {
+              "key": "bye",
+              "word": "sala kahle"
+            },
+            {
+              "key": "yes",
+              "word": "yebo"
+            },
+            {
+              "key": "no",
+              "word": "cha"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Swati phrases",
+            "url": "https://www.omniglot.com/language/phrases/swazi.htm"
+          }
+        },
+        {
           "id": "phrases.st",
           "language": "st",
           "lang": "st",
@@ -22617,6 +23277,70 @@
           "source": {
             "name": "Wiktionary",
             "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.ts",
+          "language": "ts",
+          "lang": "ts",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "xewani"
+            },
+            {
+              "key": "thanks",
+              "word": "ndza nkhensa"
+            },
+            {
+              "key": "bye",
+              "word": "sala kahle"
+            },
+            {
+              "key": "yes",
+              "word": "ina"
+            },
+            {
+              "key": "no",
+              "word": "e-e"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Tsonga phrases",
+            "url": "https://www.omniglot.com/language/phrases/tsonga.htm"
+          }
+        },
+        {
+          "id": "phrases.ve",
+          "language": "ve",
+          "lang": "ve",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "ndaa"
+            },
+            {
+              "key": "thanks",
+              "word": "ndo livhuwa"
+            },
+            {
+              "key": "bye",
+              "word": "kha vha sale"
+            },
+            {
+              "key": "yes",
+              "word": "ee"
+            },
+            {
+              "key": "no",
+              "word": "hai"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Venda phrases",
+            "url": "https://www.omniglot.com/language/phrases/venda.htm"
           }
         },
         {
@@ -22973,6 +23697,70 @@
           "source": {
             "name": "Wiktionary",
             "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.ts",
+          "language": "ts",
+          "lang": "ts",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "xewani"
+            },
+            {
+              "key": "thanks",
+              "word": "ndza nkhensa"
+            },
+            {
+              "key": "bye",
+              "word": "sala kahle"
+            },
+            {
+              "key": "yes",
+              "word": "ina"
+            },
+            {
+              "key": "no",
+              "word": "e-e"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Tsonga phrases",
+            "url": "https://www.omniglot.com/language/phrases/tsonga.htm"
+          }
+        },
+        {
+          "id": "phrases.ve",
+          "language": "ve",
+          "lang": "ve",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "ndaa"
+            },
+            {
+              "key": "thanks",
+              "word": "ndo livhuwa"
+            },
+            {
+              "key": "bye",
+              "word": "kha vha sale"
+            },
+            {
+              "key": "yes",
+              "word": "ee"
+            },
+            {
+              "key": "no",
+              "word": "hai"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Venda phrases",
+            "url": "https://www.omniglot.com/language/phrases/venda.htm"
           }
         },
         {
