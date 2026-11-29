@@ -79,7 +79,7 @@ func dump(out io.Writer, cat *country.Catalogue, files content.Files) error {
 }
 
 // reviewed lists the statuses that wait for the curator, in the order the content section prints them.
-var reviewed = []content.Status{content.StatusGenerated, content.StatusStale, content.StatusInvalid}
+var reviewed = []content.Status{content.StatusGenerated, content.StatusStale, content.StatusUnverified, content.StatusInvalid}
 
 // dumpContent writes a `### <status>` block per reviewed status that has items, one line per item: its id, de and
 // en text, source URL, basis and reasons. A phrase set shows its words, then its lang and dir, in place of the texts.
