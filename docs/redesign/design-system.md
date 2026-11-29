@@ -28,7 +28,7 @@ One dark theme (D15). The game look is part of the identity.
 | `accent-edge` | `#C7901A` | 3D bottom edge of primary buttons | — |
 | `success` | `#34D399` | Correct option | ink `#062B1D`, 8:1 |
 | `success-edge` | `#1F9E6E` | 3D edge of a correct option | — |
-| `danger` | `#FF6B7A` | Chosen wrong option, miss square | ink `#3A0009`, 6.5:1 |
+| `danger` | `#FF6B7A` | Chosen wrong option | ink `#3A0009`, 6.5:1 |
 | `danger-edge` | `#C23A4A` | 3D edge of a wrong option | — |
 | `warning` | `#FF9F43` | Timer at 5 s and below, flame | 8.9:1 on `background` |
 | `negation` | `#C4A8FF` | The NICHT/NOT pill | 7.6:1 on `surface`, 9.0:1 on `background`; ink `negation-ink` `#1F0B4D`, 8.6:1 |

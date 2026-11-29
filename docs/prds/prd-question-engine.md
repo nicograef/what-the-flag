@@ -86,7 +86,7 @@ These rules apply to every question:
   - A value prompt shows a value whose answer is a country: a regional language, calling code, continent, currency or former name.
   - A referring prompt names the target by flag, capital or calling code and asks a further fact, such as flag → currency. It has one referent and one relation, never more.
 - **Case:** `Case{Type, Target, Prompt}`.
-  - The target is the country the question is about. The learning card shows it, and it is a target once per run.
+  - The target is the country the question is about. The learning card shows it, and it is a target at most once per cycle.
   - The prompt is the shown code ("+49", "EUR", "Africa", a language code) for value prompts and calling-code referents. Otherwise it is empty.
 - `candidates(cat, case, level)` returns the split into true, contested and false sets. Only the order of the false groups depends on the level.
 - `Draw(cat, case, level, rnd)` builds the question:

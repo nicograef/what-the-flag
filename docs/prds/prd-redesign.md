@@ -272,13 +272,13 @@ The result shows the first row whose condition holds.
 - Every control is at least 44 px. Answers are at least 64 px (text) or 124 px (flags) tall, with 12 px between them.
 - Options grow with their text. Prompt words shrink from 46 px to 28 px, then wrap to two lines.
 - Layouts hold at 320 px width, 200 % zoom and 667×375 landscape.
-- Correct and wrong carry an icon and screen-reader text besides colour. The miss square carries a cross glyph.
+- Correct and wrong carry an icon and screen-reader text besides colour.
 - Options point `aria-describedby` at a static text that names every way to answer.
 - Outcomes go to one persistent `role=status` region, apart from the hint.
 - The streak is sr-only text. The timer keeps `aria-valuetext`, as today.
 - A new question moves focus to its heading, as today. A result moves focus to its head.
 - The sheet returns focus to its trigger on close.
-- Forced-colors mode keeps options, strip squares and the hold fill visible ([design-system.md](../redesign/design-system.md#forced-colors)).
+- Forced-colors mode keeps options and the hold fill visible ([design-system.md](../redesign/design-system.md#forced-colors)).
 - Reduced motion removes the pop, shake, toast, sheet and confetti animations. The hold fill stays because it is feedback.
 - Foreign words carry their `lang` once the catalogue names a word's language. It names none today, so labels inherit the page language.
 

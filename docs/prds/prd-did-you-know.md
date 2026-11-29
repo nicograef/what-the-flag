@@ -51,7 +51,7 @@ Where the pick happens:
 
 | Approach | Effort | Risk | Reversibility | Pick |
 | --- | --- | --- | --- | --- |
-| A pure function in the quiz core, mapped by the HTTP presenter | Low | None beyond the function | High | **Yes**: the rule reads the run's end reason and target, which the core owns, like `quiz.ChosenCountry` |
+| A pure function in the quiz core, mapped by the HTTP presenter | Low | None beyond the function | High | **Yes**: the rule reads the run's target and id, which the core owns, like `quiz.ChosenCountry` |
 | Inside the presenter, beside the learning-card `fact` | Low | A game rule in an adapter, which only maps | High | No |
 | In the frontend, over every candidate sent | Medium | A larger payload; the rule tested twice | High | No |
 
