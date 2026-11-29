@@ -12960,7 +12960,7 @@
           }
         },
         {
-          "id": "phrases.pa",
+          "id": "phrases.pa.IN",
           "language": "pa",
           "lang": "pa",
           "dir": "ltr",
@@ -22677,43 +22677,6 @@
             {
               "key": "no",
               "word": "no"
-            }
-          ],
-          "source": {
-            "name": "Wiktionary",
-            "url": "https://en.wiktionary.org/wiki/hello"
-          }
-        },
-        {
-          "id": "phrases.pa",
-          "language": "pa",
-          "lang": "pa",
-          "dir": "ltr",
-          "words": [
-            {
-              "key": "hello",
-              "word": "ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ",
-              "transliteration": "sat srī akāl"
-            },
-            {
-              "key": "thanks",
-              "word": "ਸ਼ੁਕਰੀਆ",
-              "transliteration": "śukrīā"
-            },
-            {
-              "key": "bye",
-              "word": "ਰੱਬ ਰਾਖਾ",
-              "transliteration": "rabb rākhā"
-            },
-            {
-              "key": "yes",
-              "word": "ਹਾਂ",
-              "transliteration": "hā̃"
-            },
-            {
-              "key": "no",
-              "word": "ਨਹੀਂ",
-              "transliteration": "nahī̃"
             }
           ],
           "source": {

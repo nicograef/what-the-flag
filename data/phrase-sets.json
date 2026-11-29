@@ -2582,8 +2582,13 @@
     },
     {
       "id": "phrases.pa",
-      "status": "edited",
+      "status": "rejected",
       "hash": "3fe60d894e91",
+      "reason": "Gurmukhi fits India only; Pakistan writes Punjabi in Shahmukhi."
+    },
+    {
+      "id": "phrases.pa.IN",
+      "status": "written",
       "words": [
         {
           "key": "hello",
@@ -2611,7 +2616,12 @@
           "transliteration": "nahī̃"
         }
       ],
-      "reason": "The table spellings ਸਤਿ ਸ਼੍ਰੀ ਅਕਾਲ and ਸ਼ੁਕਰਿਆ have no Wiktionary entry; the lemmas are ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ and ਸ਼ੁਕਰੀਆ, which Omniglot also uses."
+      "lang": "pa",
+      "dir": "ltr",
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      }
     },
     {
       "id": "phrases.pau",
