@@ -61,3 +61,21 @@ it("declares every script face at one weight", () => {
   ].map((m) => m[1]);
   expect(new Set(weights)).toEqual(new Set(["700"]));
 });
+
+it("lists the script faces before any local-only face", () => {
+  // A local() face has no unicode-range, so the system font behind it would take every script.
+  const css = read("./index.css") + read("./fonts.css");
+  const stack = css
+    .match(/--font-sans:([^;]+);/)![1]!
+    .split(",")
+    .map((family) => family.trim().replaceAll('"', ""));
+  const localOnly = [...css.matchAll(/@font-face\s*{([^}]*)}/g)]
+    .filter(([, body]) => !/url\(/.test(body!))
+    .map(([, body]) => body!.match(/font-family: "([^"]+)"/)![1]!);
+  expect(localOnly).not.toEqual([]);
+  for (const family of localOnly)
+    expect(stack.indexOf("WTF Scripts")).toBeLessThan(stack.indexOf(family));
+  expect(stack.indexOf("WTF Scripts")).toBeLessThan(
+    stack.indexOf("var(--font-cjk)"),
+  );
+});

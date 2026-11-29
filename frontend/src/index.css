@@ -58,7 +58,7 @@
 
 @theme inline {
   --font-sans:
-    "Baloo 2 Variable", "Baloo 2 Fallback", "WTF Scripts", var(--font-cjk),
+    "Baloo 2 Variable", "WTF Scripts", var(--font-cjk), "Baloo 2 Fallback",
     system-ui, sans-serif;
   --color-background: var(--background);
   --color-surface: var(--surface);
