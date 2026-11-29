@@ -847,6 +847,17 @@ func TestSharePreviewPage(t *testing.T) {
 			expectPreview(t, c.get(strings.TrimPrefix(image, origin)))
 		})
 	}
+	t.Run("not_found", func(t *testing.T) {
+		c := newClient(t, srv)
+		hidden := finishedShare(t, c, "hidden", 1)
+		hideSharer(t, hidden)
+		for _, id := range []string{"nope", "00000000-0000-4000-8000-000000000000", playingShare(t, srv), hidden} {
+			_, metas := expectPage(t, c.get("/api/shares/"+id+"/preview"), http.StatusNotFound)
+			if metas["og:image"] != "https://what-the-flag.de/og.png" || metas["og:title"] != "What The Flag" {
+				t.Fatalf("%s: og:image %q, og:title %q, want the generic page", id, metas["og:image"], metas["og:title"])
+			}
+		}
+	})
 }
 
 // expectPage checks a preview page answer's status and headers. It returns the page's lang and its metas by
