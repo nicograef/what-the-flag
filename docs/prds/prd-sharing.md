@@ -79,7 +79,7 @@ The story image hides as a 72×128 thumbnail at the bottom of the sheet and neve
 
 ### Preview page
 
-- `lang` is the preview locale. The page holds `title`, `og:type` `website`, `og:site_name`, `og:title`, `og:description`, `og:url`, `og:locale`, `og:image`, `og:image:type`, `og:image:width`, `og:image:height`, `og:image:alt`, `twitter:card` `summary_large_image`, `twitter:title`, `twitter:description`, `twitter:image`.
+- `lang` is the preview locale. The page holds `title`, `og:type` `website`, `og:site_name`, `og:title`, `og:description`, `og:url`, `og:locale`, `og:image`, `og:image:type`, `og:image:width`, `og:image:height`, `og:image:alt`, `twitter:card` `summary_large_image`, `twitter:title`, `twitter:description`, `twitter:image`, and `robots` `noindex`, which keeps names out of search indexes such as Applebot's.
 - Absolute URLs use `https://` and the request's host, so staging previews point at staging.
 - `og:url` is the share link; `og:image` is the image route with `l` and the renderer's version `v`.
 - The body holds the title as a heading and a link to the share link.
