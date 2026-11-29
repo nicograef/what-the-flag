@@ -1,7 +1,6 @@
 package main
 
 import (
-	"cmp"
 	"fmt"
 	"maps"
 	"net/url"
@@ -15,9 +14,6 @@ import (
 const (
 	wantUNMembers = 193
 	wantPool      = 197
-	// Fame tiers by German Wikipedia pageview rank in the pool, most viewed first: ranks up to tier1MaxRank are tier 1.
-	tier1MaxRank = 50
-	tier2MaxRank = 120
 )
 
 var (
@@ -84,7 +80,6 @@ func build(src sources) (country.Dataset, []string) {
 	})
 	regional, community := b.regionalLanguages(languages)
 	blocked := b.blockedLanguages(languages, regional, community)
-	fame := b.fameTiers()
 	officialUseOnly := b.officialUseOnly()
 	callingCodes, blockedCodes := b.callingCodes()
 	borders, blockedBorders := b.borders()
@@ -111,7 +106,6 @@ func build(src sources) (country.Dataset, []string) {
 			BlockedCallingCodes: append([]string{}, blockedCodes[code]...),
 			Borders:             append([]string{}, borders[code]...),
 			BlockedBorders:      append([]string{}, blockedBorders[code]...),
-			Fame:                fame[code],
 			FlagKey:             country.FlagKey(code),
 			Lookalikes:          append([]string{}, lookalikes[code]...),
 		})
@@ -763,55 +757,6 @@ func (b *builder) languageFamilies(labels map[string]country.LanguageLabel) {
 	}
 }
 
-// fameTiers ranks the pool by its German Wikipedia pageviews, most viewed first, and applies the fameTiers overrides.
-func (b *builder) fameTiers() map[string]int {
-	views := make(map[string]int, len(b.pool))
-	for _, code := range b.pool {
-		article, ok := b.src.articles[code]
-		if !ok {
-			b.p.add("%s: no German Wikipedia article in %s", code, articlesPath)
-			continue
-		}
-		n, ok := b.src.pageviews[article]
-		if !ok {
-			b.p.add("%s: article %q has no view count in %s", code, article, pageviewsPath)
-		}
-		views[code] = n
-	}
-	ranked := slices.Clone(b.pool)
-	// Stable on the code-sorted pool, so equal counts rank by code.
-	slices.SortStableFunc(ranked, func(x, y string) int { return cmp.Compare(views[y], views[x]) })
-	tiers := make(map[string]int, len(ranked))
-	rank := make(map[string]int, len(ranked))
-	for i, code := range ranked {
-		rank[code] = i + 1
-		switch {
-		case i+1 <= tier1MaxRank:
-			tiers[code] = 1
-		case i+1 <= tier2MaxRank:
-			tiers[code] = 2
-		default:
-			tiers[code] = 3
-		}
-	}
-	ov := b.src.overrides.FameTiers
-	for _, code := range slices.Sorted(maps.Keys(ov)) {
-		o, name := ov[code], "fameTiers "+code
-		requireReason(&b.p, name, o.Reason)
-		switch {
-		case !b.inPool(code):
-			b.p.add("%s: not a pool code", name)
-		case o.Tier < 1 || o.Tier > 3:
-			b.p.add("%s: tier %d is not 1-3", name, o.Tier)
-		case o.Tier == tiers[code]:
-			b.p.add("%s: equals tier %d from pageview rank %d", name, o.Tier, rank[code])
-		default:
-			tiers[code] = o.Tier
-		}
-	}
-	return tiers
-}
-
 // applyLabels returns names with the override's languages replaced.
 func applyLabels(p *problems, name string, names country.Names, ov labelOverride) country.Names {
 	requireReason(p, name, ov.Reason)
@@ -880,9 +825,6 @@ func validate(ds country.Dataset, p *problems) {
 		}
 		if c.Subregion == "" {
 			p.add("%s: no subregion", c.Code)
-		}
-		if c.Fame < 1 || c.Fame > 3 {
-			p.add("%s: fame %d is not 1-3", c.Code, c.Fame)
 		}
 		if !flagKeyRe.MatchString(c.FlagKey) {
 			p.add("%s: flag key %q is not 10 hex chars", c.Code, c.FlagKey)

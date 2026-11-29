@@ -29,7 +29,6 @@ type Country struct {
 	BlockedCallingCodes []string    `json:"blockedCallingCodes"` // codes an excluded country uses in practice; never a referent, and the country is never an option for them
 	Borders             []string    `json:"borders"`             // pool countries sharing a land border both states agree on; sorted, symmetric
 	BlockedBorders      []string    `json:"blockedBorders"`      // pool countries whose land border with this one a player could argue either way; sorted, symmetric
-	Fame                int         `json:"fame"`
 	FlagKey             string      `json:"flagKey"`
 	Lookalikes          []string    `json:"lookalikes"`
 	Facts               []Fact      `json:"facts"`      // shipped did-you-know facts, sorted by id

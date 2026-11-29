@@ -2,8 +2,8 @@
 # fetch-data-sources.sh – vendor the pinned country sources into data/sources/
 #
 # Usage:
-#   scripts/fetch-data-sources.sh [mledoze] [cldr] [wikidata] [wikimedia] [wiktionary] [wikipedia] [flag-icons]
-#   MLEDOZE_REV=<commit> CLDR_TAG=<tag> FLAG_ICONS_TAG=<tag> PAGEVIEWS_END=<YYYY-MM> scripts/fetch-data-sources.sh
+#   scripts/fetch-data-sources.sh [mledoze] [cldr] [wikidata] [wiktionary] [wikipedia] [flag-icons]
+#   MLEDOZE_REV=<commit> CLDR_TAG=<tag> FLAG_ICONS_TAG=<tag> scripts/fetch-data-sources.sh
 #
 # What it does:
 #   1. Fetches each named source, or every source when none is named, into a temporary directory:
@@ -12,10 +12,7 @@
 #      the script metadata), flag-icons at
 #      FLAG_ICONS_TAG, and the Wikidata capitals.csv and geography.csv by POSTing
 #      data/sources/wikidata/capitals.rq and geography.rq to the SPARQL endpoint, and heritage.csv and
-#      sitelinks.csv from heritage.rq and sitelinks.rq. The wikimedia
-#      source POSTs data/sources/wikidata/articles.rq for each country's German Wikipedia article,
-#      then sums each article's monthly user pageviews over the 12 full months ending at
-#      PAGEVIEWS_END, one request at a time as the API's access policy asks. The wiktionary source
+#      sitelinks.csv from heritage.rq and sitelinks.rq. The wiktionary source
 #      takes each WIKTIONARY_ENTRIES page's current revision and renders the Translations section under
 #      its English part of speech at that revision. The wikipedia source reads heritage.csv and
 #      sitelinks.csv, staged or vendored, and takes the plain-text de and en lead of each country's
@@ -23,9 +20,9 @@
 #      each with its current revision id from one TextExtracts request per batch of 20 titles
 #   2. Only after every download succeeded, replaces each named data/sources/<source>/ with the
 #      files the importer reads plus the source's LICENSE, writes capitals.csv and geography.csv
-#      as served (CRLF), and writes wikidata/heritage.csv, sitelinks.csv, articles.csv and
-#      wikimedia/pageviews.csv, the wiktionary source's <entry>.html files, manifest.csv and the
-#      CC BY-SA 4.0 LICENSE, and the wikipedia source's <lang>/<Qid>.txt leads, manifest.csv and LICENSE
+#      as served (CRLF), and writes wikidata/heritage.csv and sitelinks.csv, the wiktionary source's
+#      <entry>.html files, manifest.csv and the CC BY-SA 4.0 LICENSE, and the wikipedia source's
+#      <lang>/<Qid>.txt leads, manifest.csv and LICENSE
 #
 # It writes nothing outside DATA_DIR/sources and nothing of an unnamed source.
 # A pin change also updates data/SOURCES.md by hand.
@@ -37,21 +34,18 @@ PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 MLEDOZE_REV="${MLEDOZE_REV:-fa4f62182d19ff4f8b325cde6387c9cd9d80955a}"
 CLDR_TAG="${CLDR_TAG:-49.0.0}"
 FLAG_ICONS_TAG="${FLAG_ICONS_TAG:-v7.6.0}"
-PAGEVIEWS_END="${PAGEVIEWS_END:-2026-10}"
 DATA_DIR="${DATA_DIR:-$PROJECT_ROOT/data}"
 
 SOURCES_DIR="$DATA_DIR/sources"
 QUERY_FILE="$SOURCES_DIR/wikidata/capitals.rq"
-ARTICLES_QUERY="$SOURCES_DIR/wikidata/articles.rq"
 GEOGRAPHY_QUERY="$SOURCES_DIR/wikidata/geography.rq"
 HERITAGE_QUERY="$SOURCES_DIR/wikidata/heritage.rq"
 SITELINKS_QUERY="$SOURCES_DIR/wikidata/sitelinks.rq"
 CLDR_NAMES="cldr-json/cldr-localenames-full"
 CLDR_CORE="cldr-json/cldr-core"
 CLDR_LOCALES=(de en)
-ALL_SOURCES=(mledoze cldr wikidata wikimedia wiktionary wikipedia flag-icons)
+ALL_SOURCES=(mledoze cldr wikidata wiktionary wikipedia flag-icons)
 SPARQL_ENDPOINT="https://query.wikidata.org/sparql"
-PAGEVIEWS_API="https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/de.wikipedia.org/all-access/user"
 WIKTIONARY_API="https://en.wiktionary.org/w/api.php"
 WIKIPEDIA_LANGS=(de en)
 ENTITY_PREFIX="http://www.wikidata.org/entity/"
@@ -159,27 +153,6 @@ if selected wikidata; then
   done
 fi
 
-if selected wikimedia; then
-  start="$(date -d "$PAGEVIEWS_END-01 -11 months" +%Y%m%d)00"
-  end="$(date -d "$PAGEVIEWS_END-01 +1 month -1 day" +%Y%m%d)00"
-  info "Wikidata dewiki articles and their pageviews from $start to $end"
-  mkdir -p "$STAGE/wikimedia"
-  curl --silent --show-error --fail --retry 3 --retry-delay 65 \
-    --header 'Accept: application/sparql-results+json' --user-agent "$USER_AGENT" \
-    --data-urlencode "query@$ARTICLES_QUERY" --output "$WORK_DIR/articles.json" \
-    "$SPARQL_ENDPOINT"
-  jq -r '"iso2,article", (.results.bindings[] | [.iso2.value, .article.value] | @csv)' \
-    "$WORK_DIR/articles.json" > "$STAGE/wikimedia/articles.csv"
-  echo "article,views" > "$STAGE/wikimedia/pageviews.csv"
-  jq -r '.results.bindings[].article.value' "$WORK_DIR/articles.json" | LC_ALL=C sort -u | while IFS= read -r article; do
-    path="$(jq -rn --arg t "$article" '$t | gsub(" "; "_") | @uri')"
-    views="$(curl --silent --show-error --fail --retry 3 --user-agent "$USER_AGENT" \
-      "$PAGEVIEWS_API/$path/monthly/$start/$end" | jq -e '[.items[].views] | add')" \
-      || fatal "No pageviews for $article"
-    jq -rn --arg a "$article" --argjson v "$views" '[$a, $v] | @csv' >> "$STAGE/wikimedia/pageviews.csv"
-  done
-fi
-
 if selected wiktionary; then
   info "Wiktionary translation sections at each entry's current revision"
   mkdir -p "$STAGE/wiktionary"
@@ -265,11 +238,6 @@ done
 if [[ -d "$STAGE/wikidata" ]]; then
   cp "$STAGE/wikidata/capitals.csv" "$STAGE/wikidata/geography.csv" "$STAGE/wikidata/heritage.csv" \
     "$STAGE/wikidata/sitelinks.csv" "$SOURCES_DIR/wikidata/"
-fi
-if [[ -d "$STAGE/wikimedia" ]]; then
-  cp "$STAGE/wikimedia/articles.csv" "$SOURCES_DIR/wikidata/articles.csv"
-  mkdir -p "$SOURCES_DIR/wikimedia"
-  cp "$STAGE/wikimedia/pageviews.csv" "$SOURCES_DIR/wikimedia/pageviews.csv"
 fi
 
 info "Vendored into $SOURCES_DIR; review with: git diff --stat -- data/sources"

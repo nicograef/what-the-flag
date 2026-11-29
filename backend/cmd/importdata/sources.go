@@ -35,10 +35,6 @@ const (
 	currencyUnitsPath = "data/currency-units.json"
 	regionalPath      = "data/regional-languages.json"
 	capitalsHeader    = "iso2,capital,capitalEn,capitalDe"
-	articlesPath      = "data/sources/wikidata/articles.csv"
-	articlesHeader    = "iso2,article"
-	pageviewsPath     = "data/sources/wikimedia/pageviews.csv"
-	pageviewsHeader   = "article,views"
 	cldrAltKeyMarker  = "-alt-"
 )
 
@@ -55,11 +51,8 @@ type sources struct {
 	// currencyUnits is keyed by ISO 4217 code.
 	currencyUnits map[string]country.CurrencyLabel
 	// regional is keyed by CLDR language code.
-	regional map[string]regionalLanguage
-	capitals []capitalRow
-	// articles maps a code to its German Wikipedia article; pageviews maps an article to its yearly user views.
-	articles    map[string]string
-	pageviews   map[string]int
+	regional    map[string]regionalLanguage
+	capitals    []capitalRow
 	flags       map[string][]byte
 	overrides   overrides
 	dataLicense []byte
@@ -139,7 +132,6 @@ type overrides struct {
 	NameExceptions   nameExceptions              `json:"nameExceptions"`
 	Lookalikes       []lookalike                 `json:"lookalikes"`
 	OtherRegions     map[string]otherRegions     `json:"otherRegions"`
-	FameTiers        map[string]fameTier         `json:"fameTiers"`
 	Languages        map[string]listOverride     `json:"languages"`
 	LanguageLabels   map[string]labelOverride    `json:"languageLabels"`
 	LanguageFamilies map[string]languageList     `json:"languageFamilies"`
@@ -181,11 +173,6 @@ type callingCode struct {
 type languageList struct {
 	Languages []string `json:"languages"`
 	Reason    string   `json:"reason"`
-}
-
-type fameTier struct {
-	Tier   int    `json:"tier"`
-	Reason string `json:"reason"`
 }
 
 // listOverride edits one country's code list: Remove names codes after the source mapping.
@@ -266,9 +253,6 @@ func readSources(root *os.Root) (sources, error) {
 		return sources{}, err
 	}
 	if src.capitals, err = readCapitals(root); err != nil {
-		return sources{}, err
-	}
-	if src.articles, src.pageviews, err = readFame(root); err != nil {
 		return sources{}, err
 	}
 	if src.flags, err = readFlags(root); err != nil {
@@ -519,33 +503,6 @@ func readCapitals(root *os.Root) ([]capitalRow, error) {
 		}
 	}
 	return rows, nil
-}
-
-// readFame returns each code's German Wikipedia article and each article's view count.
-func readFame(root *os.Root) (map[string]string, map[string]int, error) {
-	records, err := readCSV(root, articlesPath, articlesHeader)
-	if err != nil {
-		return nil, nil, err
-	}
-	articles := map[string]string{}
-	for _, rec := range records {
-		if prev, dup := articles[rec[0]]; dup {
-			return nil, nil, fmt.Errorf("%s: %s has two articles, %q and %q", articlesPath, rec[0], prev, rec[1])
-		}
-		articles[rec[0]] = rec[1]
-	}
-	if records, err = readCSV(root, pageviewsPath, pageviewsHeader); err != nil {
-		return nil, nil, err
-	}
-	views := map[string]int{}
-	for _, rec := range records {
-		n, err := strconv.Atoi(rec[1])
-		if err != nil {
-			return nil, nil, fmt.Errorf("%s: %q: %w", pageviewsPath, rec[0], err)
-		}
-		views[rec[0]] = n
-	}
-	return articles, views, nil
 }
 
 // readCSV returns a CSV file's records after checking its header.

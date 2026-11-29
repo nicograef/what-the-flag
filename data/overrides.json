@@ -164,26 +164,6 @@
     "US": {"regions": ["Oceania"], "reason": "Hawaii, a US state, lies in Polynesia, in Oceania", "source": "https://en.wikipedia.org/wiki/Hawaii"},
     "YE": {"regions": ["Africa"], "reason": "Socotra, a Yemeni governorate, lies off the Horn of Africa", "source": "https://en.wikipedia.org/wiki/Socotra"}
   },
-  "fameTiers": {
-    "CD": {"tier": 2, "reason": "A one-month spike lifts its pageview rank to 14; its median month ranks 56"},
-    "CI": {"tier": 2, "reason": "A one-month spike lifts its pageview rank to 9; its median month ranks 108"},
-    "CV": {"tier": 2, "reason": "A one-month spike lifts its pageview rank to 4; its median month ranks 60"},
-    "EC": {"tier": 3, "reason": "A one-month spike lifts its pageview rank to 55; its median month ranks 159"},
-    "EG": {"tier": 1, "reason": "Major holiday destination; its median month ranks 47"},
-    "GR": {"tier": 1, "reason": "Ancient history, major holiday destination"},
-    "IE": {"tier": 1, "reason": "Widely known European country"},
-    "JM": {"tier": 1, "reason": "Known for reggae and sprinters"},
-    "KR": {"tier": 1, "reason": "Major economy, widely known through its culture and brands"},
-    "MC": {"tier": 1, "reason": "Grand Prix and famous microstate"},
-    "MX": {"tier": 1, "reason": "Co-host of the 2026 football World Cup and known worldwide; its pageview rank is 65"},
-    "NL": {"tier": 1, "reason": "Neighbour of Germany, widely known; its sitelink is the article on the Kingdom, so the views of \"Niederlande\" go uncounted"},
-    "NZ": {"tier": 1, "reason": "Widely known through tourism and sport"},
-    "PT": {"tier": 1, "reason": "Major holiday destination, football"},
-    "PY": {"tier": 3, "reason": "A one-month spike lifts its pageview rank to 25; its median month ranks 147"},
-    "QA": {"tier": 1, "reason": "Hosted the 2022 football World Cup"},
-    "VA": {"tier": 1, "reason": "Seat of the Pope, famous microstate"},
-    "VE": {"tier": 2, "reason": "A one-month news spike lifts its pageview rank to 7; its median month ranks 85"}
-  },
   "languages": {
     "AF": {"remove": ["tk"], "reason": "Dari and Pashto are the national official languages; Turkmen is official only regionally"},
     "AR": {"remove": ["gn"], "reason": "Spanish is the de facto national language; Guarani is official only in Corrientes province"},
