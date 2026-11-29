@@ -995,9 +995,10 @@ func TestPreviewRateLimit(t *testing.T) {
 	srv := newServer(t)
 	c := newClient(t, srv)
 	shareID := finishedShare(t, c, "crawled", 0)
-	// The preview bucket: a burst of 240, then one more request every 250 ms.
+	// The image and the page share the preview bucket: a burst of 240, then one more request every 250 ms.
+	paths := []string{"/api/shares/" + shareID + "/preview.png", "/api/shares/" + shareID + "/preview"}
 	for i := 0; ; i++ {
-		resp := c.get("/api/shares/" + shareID + "/preview.png")
+		resp := c.get(paths[i%len(paths)])
 		if resp.StatusCode == http.StatusOK {
 			_ = resp.Body.Close()
 			if i >= 480 {
