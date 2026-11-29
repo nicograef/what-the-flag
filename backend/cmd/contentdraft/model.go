@@ -54,14 +54,7 @@ func (m anthropicModel) countTokens(ctx context.Context, req request) (int64, er
 // as there is no server-side fallback. It never retries: a failed call stops the batch, and a rerun resumes after the
 // recorded calls.
 func (m anthropicModel) draft(ctx context.Context, req request) (string, error) {
-	msg, err := m.client.Messages.New(ctx, anthropic.MessageNewParams{
-		Model:        m.id,
-		MaxTokens:    maxTokens,
-		System:       []anthropic.TextBlockParam{{Text: req.System}},
-		Messages:     []anthropic.MessageParam{anthropic.NewUserMessage(anthropic.NewTextBlock(req.User))},
-		Thinking:     thinking(),
-		OutputConfig: outputConfig(req),
-	}, option.WithMaxRetries(0)) // a retry after a lost response would bill the call twice
+	msg, err := m.client.Messages.New(ctx, messageParams(m.id, req), option.WithMaxRetries(0)) // a retry after a lost response would bill the call twice
 	if err != nil {
 		return "", err
 	}
@@ -75,6 +68,18 @@ func (m anthropicModel) draft(ctx context.Context, req request) (string, error) 
 		}
 	}
 	return text.String(), nil
+}
+
+// messageParams is the paid call of a request.
+func messageParams(modelID string, req request) anthropic.MessageNewParams {
+	return anthropic.MessageNewParams{
+		Model:        modelID,
+		MaxTokens:    maxTokens,
+		System:       []anthropic.TextBlockParam{{Text: req.System}},
+		Messages:     []anthropic.MessageParam{anthropic.NewUserMessage(anthropic.NewTextBlock(req.User))},
+		Thinking:     thinking(),
+		OutputConfig: outputConfig(req),
+	}
 }
 
 // thinking is adaptive, as the model always thinks.

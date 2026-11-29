@@ -1,9 +1,13 @@
 // Command contentdraft plans the draft calls of a batch of countries and, as a dry run, counts their tokens.
 // With -spend it makes the calls and writes the kept drafts to the drafted file.
+// With -export it writes each call's request for Claude Code agents.
 //
 // Usage: contentdraft -scope='ML DE' -model=<id> [-spend] [-root=..]
 //
+//	contentdraft -scope='ML DE' -export=<dir> [-root=..]
+//
 // The dry run drafts nothing: it calls only the free token-counting endpoint. The API key comes from the environment.
+// Export calls no API.
 package main
 
 import (
@@ -36,11 +40,15 @@ func run(ctx context.Context, args []string, w io.Writer) error {
 	scope := fs.String("scope", "", "the country codes of the batch, space-separated")
 	modelID := fs.String("model", "", "the Claude model id; make content-draft passes CONTENT_MODEL")
 	spend := fs.Bool("spend", false, "run the paid batch instead of the dry run")
+	exportDir := fs.String("export", "", "write each call's request to this directory for Claude Code agents")
 	root := fs.String("root", "..", "the repository root")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
-	if *modelID == "" {
+	switch {
+	case *exportDir != "" && *spend:
+		return errors.New("-export makes no call, so it takes no -spend")
+	case *exportDir == "" && *modelID == "":
 		return errors.New("-model: no model id")
 	}
 	r, err := os.OpenRoot(*root)
@@ -59,6 +67,9 @@ func run(ctx context.Context, args []string, w io.Writer) error {
 	calls, skipped, err := planCalls(files, cat, strings.Fields(*scope))
 	if err != nil {
 		return err
+	}
+	if *exportDir != "" {
+		return export(w, *exportDir, calls, skipped)
 	}
 	m := anthropicModel{client: anthropic.NewClient(), id: *modelID}
 	if !*spend {

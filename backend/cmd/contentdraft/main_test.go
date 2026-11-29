@@ -2,6 +2,10 @@ package main
 
 import (
 	"context"
+	"encoding/json"
+	"os"
+	"path/filepath"
+	"reflect"
 	"strings"
 	"testing"
 )
@@ -49,5 +53,65 @@ worst-case output tokens: 8000 (2 calls × 4000, thinking included)
 	}
 	if m.drafted != 0 {
 		t.Errorf("draft called %d times, want 0", m.drafted)
+	}
+}
+
+func TestExport(t *testing.T) {
+	files, cat := batchFixture()
+	calls, _, err := planCalls(files, cat, []string{"ML", "DE"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	dir := t.TempDir()
+	var out strings.Builder
+	if err := export(&out, dir, calls, []call{{Code: "FR"}}); err != nil {
+		t.Fatal(err)
+	}
+	var index struct{ Countries []string }
+	readJSON(t, filepath.Join(dir, "index.json"), &index)
+	if want := []string{"ML", "DE"}; !reflect.DeepEqual(index.Countries, want) {
+		t.Errorf("index countries %v, want %v", index.Countries, want)
+	}
+	if !strings.Contains(out.String(), "skip FR") {
+		t.Errorf("the output lacks the skipped call:\n%s", out.String())
+	}
+	for _, c := range calls {
+		var got struct {
+			System, User string
+			Schema       any
+			MaxTokens    int
+		}
+		readJSON(t, filepath.Join(dir, c.Code+".request.json"), &got)
+		paid, err := json.Marshal(messageParams("claude-opus-5-5", c.Request))
+		if err != nil {
+			t.Fatal(err)
+		}
+		var sent struct {
+			System       []struct{ Text string }
+			Messages     []struct{ Content []struct{ Text string } }
+			OutputConfig struct{ Format struct{ Schema any } } `json:"output_config"`
+			MaxTokens    int                                    `json:"max_tokens"`
+		}
+		if err := json.Unmarshal(paid, &sent); err != nil {
+			t.Fatal(err)
+		}
+		if got.System != sent.System[0].Text || got.User != sent.Messages[0].Content[0].Text {
+			t.Errorf("%s: the exported system or user message differs from the paid call's", c.Code)
+		}
+		if !reflect.DeepEqual(got.Schema, sent.OutputConfig.Format.Schema) || got.MaxTokens != sent.MaxTokens {
+			t.Errorf("%s: schema %v and max tokens %d, want the paid call's %v and %d",
+				c.Code, got.Schema, got.MaxTokens, sent.OutputConfig.Format.Schema, sent.MaxTokens)
+		}
+	}
+}
+
+func readJSON(t *testing.T, name string, v any) {
+	t.Helper()
+	raw, err := os.ReadFile(name)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal(raw, v); err != nil {
+		t.Fatal(err)
 	}
 }
