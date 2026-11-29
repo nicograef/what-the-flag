@@ -15,6 +15,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/google/uuid"
+
 	"github.com/nicograef/what-the-flag/internal/country"
 	"github.com/nicograef/what-the-flag/internal/postgres"
 	"github.com/nicograef/what-the-flag/internal/quiz"
@@ -203,15 +205,22 @@ func correctOption(t *testing.T, runID string, position int) int {
 	return correct
 }
 
-// pinQuestion replaces the stored question of runID at position with a fixed question about DE
-// of type typ, whose correct option is 0, so a golden file holds the same question on every test run.
+// pinQuestion replaces the stored question of runID at position with a fixed question about target
+// of type typ, so a golden file holds the same question on every test run. Its options are target, the correct
+// option 0, then the first three of DE, FR, IT and ES that differ from target.
 // prompt is the stored prompt, empty for a type without one.
-func pinQuestion(t *testing.T, runID string, position int, typ, prompt string) {
+func pinQuestion(t *testing.T, runID string, position int, typ, prompt, target string) {
 	t.Helper()
+	options := []string{target}
+	for _, code := range []string{"DE", "FR", "IT", "ES"} {
+		if code != target && len(options) < 4 {
+			options = append(options, code)
+		}
+	}
 	tag, err := postgres.TestPool(t).Exec(context.Background(), `
 		UPDATE run_questions
-		SET type = $3, target = 'DE', prompt = NULLIF($4, ''), options = '{DE,FR,IT,ES}', correct_index = 0
-		WHERE run_id = $1 AND position = $2`, runID, position, typ, prompt)
+		SET type = $3, target = $5, prompt = NULLIF($4, ''), options = $6, correct_index = 0
+		WHERE run_id = $1 AND position = $2`, runID, position, typ, prompt, target, options)
 	if err != nil || tag.RowsAffected() != 1 {
 		t.Fatalf("pin question %d of %s: %v, %d rows", position, runID, err, tag.RowsAffected())
 	}
@@ -279,7 +288,7 @@ func TestRun(t *testing.T) {
 	if again := readState(t, c, s.RunID); again.Question == nil || *again.Question != *st.Question {
 		t.Fatalf("second read = %+v, want the served question %+v", again.Question, st.Question)
 	}
-	pinQuestion(t, s.RunID, 0, "flag_name", "")
+	pinQuestion(t, s.RunID, 0, "flag_name", "", "DE")
 	decodeGolden[runState](t, "run-playing", c.get("/api/runs/"+s.RunID), http.StatusOK, nil)
 
 	for position := range 2 {
@@ -300,7 +309,7 @@ func TestRun(t *testing.T) {
 		}
 	}
 
-	pinQuestion(t, s.RunID, 2, "regional_language_name", "hsb")
+	pinQuestion(t, s.RunID, 2, "regional_language_name", "hsb", "DE")
 	right, wrong := 0, 1
 	want := outcome{Position: 2, ChosenOption: &wrong, CorrectOption: right, Finished: true, Score: 2}
 	got := decodeGolden[outcome](t, "outcome-wrong",
@@ -337,7 +346,7 @@ func TestTimeout(t *testing.T) {
 	t.Run("null answer", func(t *testing.T) {
 		s := startRun(t, c, map[string]any{"name": "silent"})
 		readState(t, c, s.RunID)
-		pinQuestion(t, s.RunID, 0, "flag_name", "")
+		pinQuestion(t, s.RunID, 0, "flag_name", "", "DE")
 		got := decodeGolden[outcome](t, "outcome-timeout",
 			c.post("/api/runs/"+s.RunID+"/answers", answerBody{0, nil}), http.StatusOK, nil)
 		if want := (outcome{TimedOut: true, Finished: true}); !sameOutcome(got, want) {
@@ -382,6 +391,51 @@ func expectStoredTimeout(t *testing.T, runID string) {
 	if reason == nil || *reason != "timeout" || !finished || correct == nil || *correct || option != nil {
 		t.Fatalf("stored run: end %v, finished %t, correct %v, option %v; want a timeout with no option",
 			reason, finished, correct, option)
+	}
+}
+
+// TestDidYouKnowPhrases pins a miss on HU, whose one phrase set is phrases.hu, in a run that
+// PickDidYouKnow gives phrases, so the golden holds the phrase card.
+func TestDidYouKnowPhrases(t *testing.T) {
+	cat, err := country.Load()
+	if err != nil {
+		t.Fatalf("load catalogue: %v", err)
+	}
+	var hu *country.Country
+	for i, pool := 0, cat.Pool(); i < len(pool) && hu == nil; i++ {
+		if pool[i].Code == "HU" {
+			hu = &pool[i]
+		}
+	}
+	if hu == nil {
+		t.Fatal("HU is not in the pool")
+	}
+	c := newClient(t, newServer(t))
+	var s started
+	for i := 0; ; i++ {
+		if i == 32 {
+			t.Fatal("32 runs drew no phrase card for HU")
+		}
+		s = startRun(t, c, map[string]any{"name": "phrases"})
+		if card := quiz.PickDidYouKnow(hu, quiz.EndWrong, quiz.RunID(uuid.MustParse(s.RunID))); card != nil && card.Phrases != nil {
+			break
+		}
+	}
+	readState(t, c, s.RunID)
+	pinQuestion(t, s.RunID, 0, "flag_name", "", "HU")
+	answer(t, c, s.RunID, 0, new(1))
+	end := decodeGolden[runState](t, "run-phrases", c.get("/api/runs/"+s.RunID), http.StatusOK, nil)
+	var card struct {
+		Kind  string            `json:"kind"`
+		Lang  string            `json:"lang"`
+		Words []json.RawMessage `json:"words"`
+	}
+	if end.Result == nil {
+		t.Fatalf("state after a miss = %+v, want a result", end)
+	}
+	if err := json.Unmarshal(end.Result.DidYouKnow, &card); err != nil || card.Kind != "phrases" ||
+		card.Lang != "hu" || len(card.Words) != 5 {
+		t.Fatalf("didYouKnow = %s, want phrases in hu with five words", end.Result.DidYouKnow)
 	}
 }
 

@@ -1,0 +1,157 @@
+{
+  "id": "00000000-0000-4000-8000-000000000001",
+  "name": "phrases",
+  "question": null,
+  "result": {
+    "best": {
+      "isNew": false,
+      "previous": null,
+      "score": 0
+    },
+    "didYouKnow": {
+      "dir": "ltr",
+      "kind": "phrases",
+      "lang": "hu",
+      "language": {
+        "de": "Ungarisch",
+        "en": "Hungarian"
+      },
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      },
+      "words": [
+        {
+          "key": "hello",
+          "word": "szia"
+        },
+        {
+          "key": "thanks",
+          "word": "köszönöm"
+        },
+        {
+          "key": "bye",
+          "word": "viszlát"
+        },
+        {
+          "key": "yes",
+          "word": "igen"
+        },
+        {
+          "key": "no",
+          "word": "nem"
+        }
+      ]
+    },
+    "endReason": "wrong",
+    "fact": {
+      "callingCode": "+36",
+      "capital": {
+        "de": "Budapest",
+        "en": "Budapest"
+      },
+      "chosenCountry": {
+        "de": "Deutschland",
+        "en": "Germany"
+      },
+      "currencies": [
+        {
+          "de": "Forint",
+          "en": "Forint"
+        }
+      ],
+      "flag": "0123456789",
+      "languages": [
+        {
+          "de": "Ungarisch",
+          "en": "Hungarian"
+        }
+      ],
+      "name": {
+        "de": "Ungarn",
+        "en": "Hungary"
+      },
+      "neighbours": [
+        {
+          "de": "Österreich",
+          "en": "Austria"
+        },
+        {
+          "de": "Kroatien",
+          "en": "Croatia"
+        },
+        {
+          "de": "Rumänien",
+          "en": "Romania"
+        },
+        {
+          "de": "Serbien",
+          "en": "Serbia"
+        },
+        {
+          "de": "Slowenien",
+          "en": "Slovenia"
+        },
+        {
+          "de": "Slowakei",
+          "en": "Slovakia"
+        },
+        {
+          "de": "Ukraine",
+          "en": "Ukraine"
+        }
+      ],
+      "region": {
+        "de": "Europa",
+        "en": "Europe"
+      }
+    },
+    "globalRank": 1,
+    "last": {
+      "chosenOption": 1,
+      "correctOption": 0,
+      "options": [
+        {
+          "kind": "text",
+          "text": {
+            "de": "Ungarn",
+            "en": "Hungary"
+          }
+        },
+        {
+          "kind": "text",
+          "text": {
+            "de": "Deutschland",
+            "en": "Germany"
+          }
+        },
+        {
+          "kind": "text",
+          "text": {
+            "de": "Frankreich",
+            "en": "France"
+          }
+        },
+        {
+          "kind": "text",
+          "text": {
+            "de": "Italien",
+            "en": "Italy"
+          }
+        }
+      ],
+      "position": 0,
+      "prompt": {
+        "flagKey": "0123456789",
+        "kind": "flag"
+      },
+      "type": "flag_name"
+    },
+    "level": 1,
+    "score": 0,
+    "shareId": "00000000-0000-4000-8000-000000000002"
+  },
+  "score": 0,
+  "serverNow": "2026-01-01T12:00:00.123456Z",
+  "status": "finished"
+}

@@ -69,11 +69,16 @@ type result struct {
 	ShareID    uuid.UUID   `json:"shareId"`
 }
 
-// didYouKnow is the did-you-know card; Kind is "fact". The item id stays off the wire.
+// didYouKnow is the did-you-know card. Kind "fact" sets Text; kind "phrases" sets Language, Lang, Dir and Words.
+// The item id stays off the wire.
 type didYouKnow struct {
-	Kind   string         `json:"kind"`
-	Text   country.Names  `json:"text"`
-	Source country.Source `json:"source"`
+	Kind     string         `json:"kind"`
+	Text     country.Names  `json:"text,omitzero"`
+	Language country.Names  `json:"language,omitzero"`
+	Lang     string         `json:"lang,omitempty"`
+	Dir      string         `json:"dir,omitempty"`
+	Words    []country.Word `json:"words,omitempty"`
+	Source   country.Source `json:"source"`
 }
 
 // fact is what the learning card shows about a missed question's target. Languages are the official ones and
@@ -184,11 +189,26 @@ func (p *presenter) state(st quiz.RunState) (runState, error) {
 				return runState{}, err
 			}
 			if card := quiz.PickDidYouKnow(p.countries[last.Question.Target], st.Result.EndReason, st.ID); card != nil {
-				out.Result.DidYouKnow = &didYouKnow{Kind: "fact", Text: card.Fact.Text, Source: card.Fact.Source}
+				if out.Result.DidYouKnow, err = p.didYouKnow(card); err != nil {
+					return runState{}, err
+				}
 			}
 		}
 	}
 	return out, nil
+}
+
+// didYouKnow presents a did-you-know card; a phrase set's language comes from the catalogue.
+func (p *presenter) didYouKnow(card *quiz.DidYouKnow) (*didYouKnow, error) {
+	if f := card.Fact; f != nil {
+		return &didYouKnow{Kind: "fact", Text: f.Text, Source: f.Source}, nil
+	}
+	set := card.Phrases
+	language, ok := p.cat.Label(country.LabelLanguage, set.Language)
+	if !ok {
+		return nil, fmt.Errorf("no %s label for %q", country.LabelLanguage, set.Language)
+	}
+	return &didYouKnow{Kind: "phrases", Language: language, Lang: set.Lang, Dir: set.Dir, Words: set.Words, Source: set.Source}, nil
 }
 
 // fact presents the learning-card facts of a missed question, all from the catalogue.
