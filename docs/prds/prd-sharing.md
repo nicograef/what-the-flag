@@ -102,7 +102,7 @@ The story image hides as a 72×128 thumbnail at the bottom of the sheet and neve
   The score at 194 px, weight 800, `accent-ink`, shrinking to fit 340 px; `inARow` below at 40 px, weight 700.
 - Right column from x 600 to x 1140, its stack centred vertically, 28 px gaps:
   - the wordmark: the 40 px flag mark and "What The Flag" at 40 px, weight 800, `foreground-muted`;
-  - the dare at 56 px, weight 800, `foreground`, the name in `accent`, at most two lines, shrinking to 36 px;
+  - the dare at 56 px, weight 800, `foreground`, the name in `accent`, at most two lines, shrinking until every line fits, as a 20-letter name has no break;
   - the target, the description string, at 36 px, weight 700, `foreground-muted`, at most two lines;
   - the host at 30 px, weight 700, `accent`.
 - A name with a rune the embedded faces lack paints the dare without a name; the title still names the player.
