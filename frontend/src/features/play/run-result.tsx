@@ -143,55 +143,58 @@ export function RunResult({
   }
 
   return (
-    <section
-      className="flex flex-1 flex-col px-1 pt-3 text-foreground"
-      style={record ? recordTokens : undefined}
-    >
-      {record && (
-        <>
-          <div
-            aria-hidden="true"
-            className="fixed inset-0 -z-10 bg-record-background"
-          />
-          <Confetti />
-        </>
-      )}
-      <header className={cn("flex flex-col", record ? "gap-2.5" : "gap-4")}>
-        <h1
-          ref={headingRef}
-          tabIndex={-1}
-          className="flex flex-col outline-none"
-        >
-          {record && (
-            <span className="text-[22px] font-extrabold">{t.headRecord}</span>
-          )}{" "}
-          <span className="sr-only">{t.scoreSpoken(score)}</span>
-          <span
-            aria-hidden="true"
-            className={cn(
-              "font-black font-stretch-[70%] tabular-nums",
-              record
-                ? "text-[200px]/[0.85] tracking-[-4px]"
-                : "text-[168px]/[0.85] tracking-[-3px]",
-            )}
-          >
-            {score}
-          </span>
-        </h1>
-        <StatPair cells={cells} tone={record ? "record" : undefined} />
-      </header>
-      <div className={cn("mt-6 flex flex-col gap-3", record && "theme-dark")}>
-        <LearningCard missed={result.last} fact={result.fact} />
-        {result.didYouKnow && <DidYouKnowCard card={result.didYouKnow} />}
-      </div>
-      {/* Below 600 px of height a sticky bar would cover too much of the result, so it scrolls with it. */}
-      <div className="-mx-5 mt-auto flex flex-col gap-2 bg-background px-5 pt-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] [@media(min-height:600px)]:sticky [@media(min-height:600px)]:bottom-0">
-        {again.isError && (
-          <p role="alert" className="text-[15px] text-danger">
-            {playError(again.error, locale)}
-          </p>
+    <section className="flex flex-1 flex-col">
+      {/* The sheet stays outside the record scope: a top-layer dialog still inherits its tokens. */}
+      <div
+        className="flex flex-1 flex-col px-1 pt-3 text-foreground"
+        style={record ? recordTokens : undefined}
+      >
+        {record && (
+          <>
+            <div
+              aria-hidden="true"
+              className="fixed inset-0 -z-10 bg-record-background"
+            />
+            <Confetti />
+          </>
         )}
-        {actions.map((kind, i) => action(kind, i === 0))}
+        <header className={cn("flex flex-col", record ? "gap-2.5" : "gap-4")}>
+          <h1
+            ref={headingRef}
+            tabIndex={-1}
+            className="flex flex-col outline-none"
+          >
+            {record && (
+              <span className="text-[22px] font-extrabold">{t.headRecord}</span>
+            )}{" "}
+            <span className="sr-only">{t.scoreSpoken(score)}</span>
+            <span
+              aria-hidden="true"
+              className={cn(
+                "font-black font-stretch-[70%] tabular-nums",
+                record
+                  ? "text-[200px]/[0.85] tracking-[-4px]"
+                  : "text-[168px]/[0.85] tracking-[-3px]",
+              )}
+            >
+              {score}
+            </span>
+          </h1>
+          <StatPair cells={cells} tone={record ? "record" : undefined} />
+        </header>
+        <div className={cn("mt-6 flex flex-col gap-3", record && "theme-dark")}>
+          <LearningCard missed={result.last} fact={result.fact} />
+          {result.didYouKnow && <DidYouKnowCard card={result.didYouKnow} />}
+        </div>
+        {/* Below 600 px of height a sticky bar would cover too much of the result, so it scrolls with it. */}
+        <div className="-mx-5 mt-auto flex flex-col gap-2 bg-background px-5 pt-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] [@media(min-height:600px)]:sticky [@media(min-height:600px)]:bottom-0">
+          {again.isError && (
+            <p role="alert" className="text-[15px] text-danger">
+              {playError(again.error, locale)}
+            </p>
+          )}
+          {actions.map((kind, i) => action(kind, i === 0))}
+        </div>
       </div>
       <ShareSheet
         opener={opener}
