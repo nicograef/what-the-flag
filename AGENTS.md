@@ -20,8 +20,9 @@ A Go backend on Postgres serves a React SPA through a Caddy edge.
 | `make be-integration` | Runs CI's integration tests against the `make db` database |
 | `make content-judge` | Stamps judgements into a curated file: `STATUS=accepted\|rejected\|edited IDS=<id or glob>` |
 | `make content-draft` | Dry-runs a fact draft batch, printing its calls and their tokens: `SCOPE=<country codes>` |
-| `make content-export` | Writes each fact draft call's request for Claude Code agents: `SCOPE=<country codes> DIR=<path>` |
-| `make content-ingest` | Runs the agents' `<CC>.json` replies in `DIR` through the batch checks: `SCOPE=<country codes> DIR=<path>` |
+| `make content-export` | Writes each fact draft call's request for Claude Code agents: `SCOPE=<country codes> DIR=<path>`; `REDRAFT=1` re-asks unchanged countries |
+| `make content-ingest` | Runs the agents' `<CC>.json` replies in `DIR` through the batch checks: `SCOPE=<country codes> DIR=<path>`, `REDRAFT` as exported |
+| `make content-count` | Prints each pool country's shipped facts, fewest first, and the codes below `MIN` (default 3) |
 | `make e2e` | Runs CI's e2e job: builds the production stack, serves it with local TLS and runs `scripts/smoke.sh` |
 | `make help` | Lists every target, the production ones included |
 

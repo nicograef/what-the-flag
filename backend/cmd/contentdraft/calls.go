@@ -39,9 +39,9 @@ type call struct {
 	InputsHash string
 }
 
-// planCalls plans one call per country code in scope and splits off the calls whose inputs hash equals the one
-// the drafted file records for their country.
-func planCalls(files content.Files, cat *country.Catalogue, scope []string) (calls, skipped []call, err error) {
+// planCalls plans one call per country code in scope and, unless redraft, splits off the calls whose inputs hash
+// equals the one the drafted file records for their country.
+func planCalls(files content.Files, cat *country.Catalogue, scope []string, redraft bool) (calls, skipped []call, err error) {
 	if len(scope) == 0 {
 		return nil, nil, fmt.Errorf("the scope names no country code")
 	}
@@ -77,7 +77,7 @@ func planCalls(files content.Files, cat *country.Catalogue, scope []string) (cal
 		hashed := renderInput(c, items[code], statements[code], derivedCovered[code], leads)
 		sum := sha256.Sum256([]byte(contractVersion() + "\x00" + hashed))
 		cl.InputsHash = hex.EncodeToString(sum[:])
-		if rec, ok := files.Calls[code]; ok && rec.InputsHash == cl.InputsHash {
+		if rec, ok := files.Calls[code]; ok && rec.InputsHash == cl.InputsHash && !redraft {
 			skipped = append(skipped, cl)
 		} else {
 			calls = append(calls, cl)

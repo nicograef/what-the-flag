@@ -66,7 +66,7 @@ be-check: data-check ## Backend: Go gate (modules, generated code, format, vet, 
 be-integration: ## Backend: integration tests against the `make db` database (TEST_ARGS passes go test flags)
 	cd $(BACKEND_DIR) && go test -tags=integration -race $(TEST_ARGS) ./...
 
-.PHONY: data data-check data-review content-judge content-draft content-export content-ingest
+.PHONY: data data-check data-review content-judge content-draft content-export content-ingest content-count
 
 CONTENT_MODEL ?= claude-opus-5-5
 
@@ -92,17 +92,23 @@ content-draft: ## Dry-run a draft batch, or spend with SPEND=1 after the owner's
 	  -spend=$(if $(filter command line,$(origin SPEND)),"$$SPEND",0)
 
 # SCOPE and DIR reach the shell only as quoted variables; a relative DIR is relative to the directory make runs in.
+# Only a REDRAFT on the make command line redrafts, as only such a SPEND spends.
 define content-dir
 @test -n "$$SCOPE" && test -n "$$DIR" || { echo 'Error: set SCOPE=<country codes> and DIR=<path>' >&2; exit 1; }
 case "$$DIR" in /*) dir="$$DIR" ;; *) dir="$(CURDIR)/$$DIR" ;; esac; \
-  cd $(BACKEND_DIR) && go run ./cmd/contentdraft -scope="$$SCOPE" $(1)="$$dir"
+  cd $(BACKEND_DIR) && go run ./cmd/contentdraft -scope="$$SCOPE" \
+  -redraft=$(if $(filter command line,$(origin REDRAFT)),"$$REDRAFT",0) $(1)="$$dir"
 endef
 
-content-export: ## Write each draft call's request to DIR for Claude Code agents (SCOPE=<codes>, DIR=<path>)
+content-export: ## Write each draft call's request to DIR for Claude Code agents (SCOPE=<codes>, DIR=<path>, REDRAFT=1 re-asks unchanged countries)
 	$(call content-dir,-export)
 
-content-ingest: ## Run the drafted replies in DIR through the batch checks (SCOPE, DIR)
+content-ingest: ## Run the drafted replies in DIR through the batch checks (SCOPE, DIR, REDRAFT as exported)
 	$(call content-dir,-model="$$CONTENT_MODEL" -replies)
+
+# MIN reaches the shell only as a quoted variable.
+content-count: ## Print each pool country's shipped facts, fewest first, and the codes below MIN (default 3)
+	cd $(BACKEND_DIR) && go run ./cmd/contentdraft -count -min="$${MIN:-3}"
 # <<< stack: go
 
 # >>> stack: frontend
@@ -229,7 +235,7 @@ hide:          ## Hide every run of a run's or share's player from every leaderb
 
 # Every documented target stands in exactly one CLASS_* list, and `make help` prints the
 # lists as its sections. A target in none prints under UNCLASSIFIED.
-CLASS_developer := db be fe be-check be-integration data data-check data-review content-judge content-draft content-export content-ingest fe-check check e2e up down logs db-shell db-migrate stats hide help
+CLASS_developer := db be fe be-check be-integration data data-check data-review content-judge content-draft content-export content-ingest content-count fe-check check e2e up down logs db-shell db-migrate stats hide help
 CLASS_production := prod-deploy prod-down prod-logs prod-migrate prod-stats prod-hide prod-release
 
 HELP_WIDTH ?= 96

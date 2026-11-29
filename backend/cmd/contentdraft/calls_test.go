@@ -55,7 +55,7 @@ func TestPlanCalls(t *testing.T) {
 		for i := range 201 {
 			scope = append(scope, fmt.Sprintf("%c%c", 'A'+i/26, 'A'+i%26))
 		}
-		_, _, err := planCalls(files, cat, scope)
+		_, _, err := planCalls(files, cat, scope, false)
 		if err == nil || !strings.Contains(err.Error(), "at most 200 calls") {
 			t.Fatalf("err = %v, want the 200-call cap", err)
 		}
@@ -63,7 +63,7 @@ func TestPlanCalls(t *testing.T) {
 
 	t.Run("covered anchors reach the call", func(t *testing.T) {
 		files, cat := planFixture()
-		calls, _, err := planCalls(files, cat, []string{"ML"})
+		calls, _, err := planCalls(files, cat, []string{"ML"}, false)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -80,12 +80,12 @@ func TestPlanCalls(t *testing.T) {
 
 	t.Run("unchanged inputs hash skips", func(t *testing.T) {
 		files, cat := planFixture()
-		first, _, err := planCalls(files, cat, []string{"DE", "ML"})
+		first, _, err := planCalls(files, cat, []string{"DE", "ML"}, false)
 		if err != nil {
 			t.Fatal(err)
 		}
 		files.Calls["ML"] = content.CallRecord{InputsHash: byCode(first, "ML").InputsHash}
-		calls, skipped, err := planCalls(files, cat, []string{"DE", "ML"})
+		calls, skipped, err := planCalls(files, cat, []string{"DE", "ML"}, false)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -94,14 +94,30 @@ func TestPlanCalls(t *testing.T) {
 		}
 	})
 
+	t.Run("redraft plans an unchanged call", func(t *testing.T) {
+		files, cat := planFixture()
+		first, _, err := planCalls(files, cat, []string{"ML"}, false)
+		if err != nil {
+			t.Fatal(err)
+		}
+		files.Calls["ML"] = content.CallRecord{InputsHash: first[0].InputsHash}
+		calls, skipped, err := planCalls(files, cat, []string{"ML"}, true)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(calls) != 1 || len(skipped) != 0 || calls[0].InputsHash != first[0].InputsHash {
+			t.Errorf("calls %v, skipped %v; want ML planned with its recorded hash", codes(calls), codes(skipped))
+		}
+	})
+
 	t.Run("judging a draft leaves the hash unchanged", func(t *testing.T) {
 		files, cat := planFixture()
-		before, _, err := planCalls(files, cat, []string{"ML"})
+		before, _, err := planCalls(files, cat, []string{"ML"}, false)
 		if err != nil {
 			t.Fatal(err)
 		}
 		files.Facts = append(files.Facts, content.Judgement{ID: "fact.ML.Q503823", Status: content.StatusRejected, Hash: "0123456789ab"})
-		after, _, err := planCalls(files, cat, []string{"ML"})
+		after, _, err := planCalls(files, cat, []string{"ML"}, false)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -115,12 +131,12 @@ func TestPlanCalls(t *testing.T) {
 
 	t.Run("changed lead changes only its country's hash", func(t *testing.T) {
 		files, cat := planFixture()
-		before, _, err := planCalls(files, cat, []string{"DE", "ML"})
+		before, _, err := planCalls(files, cat, []string{"DE", "ML"}, false)
 		if err != nil {
 			t.Fatal(err)
 		}
 		files.Leads[1].Text = "Timbuktu is an ancient city in Mali."
-		after, _, err := planCalls(files, cat, []string{"DE", "ML"})
+		after, _, err := planCalls(files, cat, []string{"DE", "ML"}, false)
 		if err != nil {
 			t.Fatal(err)
 		}

@@ -8,6 +8,8 @@ import (
 	"reflect"
 	"strings"
 	"testing"
+
+	"github.com/nicograef/what-the-flag/internal/country"
 )
 
 // fakeModel counts tokens from a table keyed by the request's user message and records every draft call.
@@ -58,16 +60,16 @@ worst-case output tokens: 8000 (2 calls × 4000, thinking included)
 
 func TestExport(t *testing.T) {
 	files, cat := batchFixture()
-	calls, _, err := planCalls(files, cat, []string{"ML", "DE"})
+	calls, _, err := planCalls(files, cat, []string{"ML", "DE"}, false)
 	if err != nil {
 		t.Fatal(err)
 	}
 	dir := t.TempDir()
 	var out strings.Builder
-	if err := export(&out, dir, calls, []call{{Code: "FR"}}); err != nil {
+	if err := export(&out, dir, calls, []call{{Code: "FR"}}, false); err != nil {
 		t.Fatal(err)
 	}
-	if err := export(&out, dir, calls, nil); err == nil || !strings.Contains(err.Error(), "already holds files") {
+	if err := export(&out, dir, calls, nil, false); err == nil || !strings.Contains(err.Error(), "already holds files") {
 		t.Errorf("a second export into %s: error %v, want the directory refused", dir, err)
 	}
 	var index struct{ Countries []string }
@@ -147,5 +149,32 @@ func TestCompileSchema(t *testing.T) {
 		if _, err := compileSchema(s, "schema"); err == nil || err.Error() != tt.want {
 			t.Errorf("%s: error %v, want %s", tt.name, err, tt.want)
 		}
+	}
+}
+
+func TestPrintCounts(t *testing.T) {
+	cat := country.NewCatalogue(country.Dataset{Countries: []country.Country{
+		{Code: "DE", Name: country.Names{De: "Deutschland", En: "Germany"}},
+		{Code: "FR", Name: country.Names{De: "Frankreich", En: "France"}},
+		{Code: "ML", Name: country.Names{De: "Mali", En: "Mali"}},
+		{Code: "NE", Name: country.Names{De: "Niger", En: "Niger"}},
+	}})
+	shipped := map[string][]country.Fact{
+		"DE": {{ID: "fact.DE.a"}, {ID: "fact.DE.b"}, {ID: "fact.DE.c"}},
+		"FR": {{ID: "fact.FR.a"}},
+		"ML": {{ID: "fact.ML.a"}, {ID: "fact.ML.b"}, {ID: "fact.ML.c"}, {ID: "fact.ML.d"}},
+	}
+	var out strings.Builder
+	if err := printCounts(&out, cat, shipped, 3); err != nil {
+		t.Fatal(err)
+	}
+	want := `NE 0
+FR 1
+DE 3
+ML 4
+below 3 (2 of 4): NE FR
+`
+	if out.String() != want {
+		t.Errorf("output:\n%s\nwant:\n%s", out.String(), want)
 	}
 }

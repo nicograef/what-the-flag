@@ -7,8 +7,13 @@
 //
 //	contentdraft -scope='ML DE' -export=<dir> [-root=..]
 //
+//	contentdraft -count [-min=3] [-root=..]
+//
+// -redraft plans every scope country, also one whose inputs are unchanged since its recorded call.
+// -count prints each pool country's shipped facts, fewest first, and the codes below -min.
+//
 // The dry run drafts nothing: it calls only the free token-counting endpoint. The API key comes from the environment.
-// Export and ingest call no API.
+// Export, ingest and count call no API.
 package main
 
 import (
@@ -43,16 +48,21 @@ func run(ctx context.Context, args []string, w io.Writer) error {
 	spend := fs.Bool("spend", false, "run the paid batch instead of the dry run")
 	exportDir := fs.String("export", "", "write each call's request to this directory for Claude Code agents")
 	repliesDir := fs.String("replies", "", "run the agents' replies in this directory, one <CC>.json per call, through the batch")
+	redraft := fs.Bool("redraft", false, "plan every scope country, also one whose inputs are unchanged since its recorded call")
+	count := fs.Bool("count", false, "print each pool country's shipped facts and the codes below -min")
+	minFacts := fs.Int("min", 3, "the fewest shipped facts -count accepts per country")
 	root := fs.String("root", "..", "the repository root")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
 	switch {
+	case *count && (*scope != "" || *spend || *exportDir != "" || *repliesDir != "" || *redraft):
+		return errors.New("-count reads the shipped facts, so it takes no batch flag")
 	case *exportDir != "" && (*spend || *repliesDir != ""):
 		return errors.New("-export makes no call, so it takes neither -spend nor -replies")
 	case *spend && *repliesDir != "":
 		return errors.New("-replies drafts from files, so it takes no -spend")
-	case *exportDir == "" && *modelID == "":
+	case !*count && *exportDir == "" && *modelID == "":
 		return errors.New("-model: no model id")
 	}
 	r, err := os.OpenRoot(*root)
@@ -68,17 +78,20 @@ func run(ctx context.Context, args []string, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	calls, skipped, err := planCalls(files, cat, strings.Fields(*scope))
+	if *count {
+		return printCounts(w, cat, content.Resolve(files, cat).Facts, *minFacts)
+	}
+	calls, skipped, err := planCalls(files, cat, strings.Fields(*scope), *redraft)
 	if err != nil {
 		return err
 	}
 	if *exportDir != "" {
-		return export(w, *exportDir, calls, skipped)
+		return export(w, *exportDir, calls, skipped, *redraft)
 	}
 	var m model
 	if *repliesDir == "" {
 		m = anthropicModel{client: anthropic.NewClient(), id: *modelID}
-	} else if m, err = newReplyFiles(*repliesDir, calls); err != nil {
+	} else if m, err = newReplyFiles(*repliesDir, calls, *redraft); err != nil {
 		return err
 	}
 	if !*spend && *repliesDir == "" {

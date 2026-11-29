@@ -397,6 +397,8 @@ Idempotence:
 - Each model call has an inputs hash over the contract version and the statements and leads it sends.
 - The tool skips a call whose inputs hash equals the one in the drafted file's `calls` map.
   A call whose drafts were all dropped is skipped too, so a rerun never pays twice.
+- A redraft plans every scope country despite an unchanged hash, so a country whose drafts were all rejected is asked again.
+  It hashes and records the call as any call. Judged drafts, rejected ones included, stay and are covered, so it drafts new anchors.
 - The tool never replaces or removes a draft that has a judgement. The call receives it as "already covered".
 - To redraft a judged item, the curator deletes its judgement.
 - The tool never emits an id that a curated entry holds.
@@ -421,7 +423,10 @@ Batch, tokens and spend:
   - an agent writes each call's reply to `<CC>.json` in the same directory;
   - `make content-ingest` takes exactly the exported countries and runs the replies through the paid batch's checks: the reply schema, every drop rule, the copy guard, the fact check and the `calls` entry;
   - a missing reply, one outside the schema, or one whose call's inputs changed since export, is a failed call;
-  - each draft and call records the agents' model, `CONTENT_MODEL`.
+  - each draft and call records the agents' model, `CONTENT_MODEL`;
+  - `REDRAFT=1` on the make command line makes both a redraft; `index.json` records it, and ingest refuses a mismatch.
+- `make content-count` prints each pool country's shipped facts, fewest first, and the codes below `MIN` (default 3) on one line.
+  A loop of export, agents, ingest and judgement over those codes, redrafting, runs until every pool country ships at least three facts.
 - Estimates, before the dry run measures (inference from lead lengths):
 
   | Call | Input tokens | Worst-case output tokens |
@@ -519,7 +524,7 @@ The catalogue carries shipped items only. Status, basis and hash never reach it.
 | --- | --- |
 | `docs/decisions.md` | D19: content comes from two committed build-time layers, derived and drafted. A curator judges each item by id and hash, and the judgement wins. Nothing is generated at runtime |
 | `docs/UBIQUITOUS_LANGUAGE.md` | The pipeline's follow-up rows move into the main table |
-| `AGENTS.md` | The `content-draft`, `content-export`, `content-ingest` and `content-judge` targets; the spend rule quoted above; the data row names generated content |
+| `AGENTS.md` | The `content-draft`, `content-export`, `content-ingest`, `content-count` and `content-judge` targets; the spend rule quoted above; the data row names generated content |
 | `data/SOURCES.md` | Rows for the leads, the Wiktionary entries and the new Wikidata queries; CLDR names likely subtags and script metadata; mledoze names `landlocked` and `area`; the curated files; the generated folder |
 | `NOTICE` | The generated folder and the curated files under the ODbL; the leads and the Wiktionary entries under CC BY-SA 4.0 |
 | `frontend/src/app/messages.ts` | `credits` gains Wikipedia and Wiktionary |

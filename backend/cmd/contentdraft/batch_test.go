@@ -68,7 +68,7 @@ func batch(t *testing.T, files content.Files, cat *country.Catalogue, scope []st
 
 func plan(t *testing.T, files content.Files, cat *country.Catalogue, scope []string) []call {
 	t.Helper()
-	calls, _, err := planCalls(files, cat, scope)
+	calls, _, err := planCalls(files, cat, scope, false)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -91,7 +91,7 @@ func batchWith(files content.Files, calls []call, m model) ([]byte, string, erro
 func agentDir(t *testing.T, calls []call, replies map[string]string) string {
 	t.Helper()
 	dir := t.TempDir()
-	if err := export(io.Discard, dir, calls, nil); err != nil {
+	if err := export(io.Discard, dir, calls, nil, false); err != nil {
 		t.Fatal(err)
 	}
 	for code, raw := range replies {
@@ -105,7 +105,7 @@ func agentDir(t *testing.T, calls []call, replies map[string]string) string {
 // ingest binds the calls to the export in dir and runs them over its replies.
 func ingest(t *testing.T, files content.Files, calls []call, dir string) ([]byte, string, error) {
 	t.Helper()
-	m, err := newReplyFiles(dir, calls)
+	m, err := newReplyFiles(dir, calls, false)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -259,10 +259,54 @@ func TestDraftBatch(t *testing.T) {
 		}
 	})
 
+	t.Run("redraft keeps judged drafts", func(t *testing.T) {
+		files, cat := batchFixture()
+		files, _, _, err := batch(t, files, cat, ml, "ml-kept.json")
+		if err != nil {
+			t.Fatal(err)
+		}
+		rejected := files.Drafts[slices.IndexFunc(files.Drafts, func(d content.Draft) bool { return d.ID == "fact.ML.P1622" })]
+		files.Facts = append(files.Facts, content.Judgement{ID: rejected.ID, Status: content.StatusRejected, Hash: "0123456789ab", Reason: "dull"})
+		if calls, _, err := planCalls(files, cat, ml, false); err != nil || len(calls) != 0 {
+			t.Fatalf("without redraft: %d calls, error %v; want ML skipped", len(calls), err)
+		}
+		calls, _, err := planCalls(files, cat, ml, true)
+		if err != nil {
+			t.Fatal(err)
+		}
+		saved, log, err := batchWith(files, calls, &replayModel{replies: []string{"ml-judged.json"}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if files.Drafts, files.Calls, err = content.ReadDrafted(fstest.MapFS{content.DraftedFactsPath: {Data: saved}}); err != nil {
+			t.Fatal(err)
+		}
+		if want := []string{"fact.ML.P1622", "fact.ML.Q503823", "fact.ML.Q9427"}; !slices.Equal(draftIDs(files), want) {
+			t.Fatalf("drafts %v, want %v", draftIDs(files), want)
+		}
+		if !reflect.DeepEqual(files.Drafts[0], rejected) {
+			t.Errorf("the rejected draft became\n%+v\nwant\n%+v", files.Drafts[0], rejected)
+		}
+		for _, why := range []string{`anchor "P1622": the anchor is covered`, `anchor "Q9427": the anchor is covered`} {
+			if !strings.Contains(log, why) {
+				t.Errorf("the log lacks %q:\n%s", why, log)
+			}
+		}
+	})
+
+	t.Run("ingest refuses a redraft mismatch", func(t *testing.T) {
+		files, cat := batchFixture()
+		calls := plan(t, files, cat, ml)
+		_, err := newReplyFiles(agentDir(t, calls, nil), calls, true)
+		if err == nil || !strings.Contains(err.Error(), "has redraft false, the ingest true") {
+			t.Errorf("error %v, want the mismatch refused", err)
+		}
+	})
+
 	t.Run("ingest scope differs from export", func(t *testing.T) {
 		files, cat := batchFixture()
 		dir := agentDir(t, plan(t, files, cat, []string{"ML", "DE"}), nil)
-		_, err := newReplyFiles(dir, plan(t, files, cat, ml))
+		_, err := newReplyFiles(dir, plan(t, files, cat, ml), false)
 		if err == nil || !strings.Contains(err.Error(), "are not the exported countries [DE ML]") {
 			t.Errorf("error %v, want the scope refused", err)
 		}

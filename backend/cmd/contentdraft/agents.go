@@ -27,7 +27,7 @@ type exportedRequest struct {
 
 // export writes each call's request to <dir>/<CC>.request.json and the calls' country codes to <dir>/index.json.
 // It makes no call, and refuses a directory that holds files, as an old reply there would answer a new request.
-func export(w io.Writer, dir string, calls, skipped []call) error {
+func export(w io.Writer, dir string, calls, skipped []call, redraft bool) error {
 	if err := os.MkdirAll(dir, 0o750); err != nil {
 		return err
 	}
@@ -58,7 +58,7 @@ func export(w io.Writer, dir string, calls, skipped []call) error {
 			return err
 		}
 	}
-	raw, err := marshalExport(exportIndex{Countries: countries})
+	raw, err := marshalExport(exportIndex{Countries: countries, Redraft: redraft})
 	if err != nil {
 		return err
 	}
@@ -74,9 +74,10 @@ func export(w io.Writer, dir string, calls, skipped []call) error {
 	return err
 }
 
-// exportIndex lists an export's countries in call order.
+// exportIndex lists an export's countries in call order, and whether it ignored the recorded-call skip.
 type exportIndex struct {
 	Countries []string `json:"countries"`
+	Redraft   bool     `json:"redraft"`
 }
 
 // marshalExport indents with two spaces and keeps <, > and & as they are, as the user message is tagged data.
@@ -98,12 +99,15 @@ type replyFiles struct {
 	hashes map[string]string
 }
 
-// newReplyFiles binds an ingest to the export in dir: the planned calls must be exactly the countries of its index.json,
-// so no exported country is left out silently and no unexported one is ingested.
-func newReplyFiles(dir string, calls []call) (replyFiles, error) {
+// newReplyFiles binds an ingest to the export in dir: both redraft or neither, and the planned calls must be exactly
+// the countries of its index.json, so no exported country is left out silently and no unexported one is ingested.
+func newReplyFiles(dir string, calls []call, redraft bool) (replyFiles, error) {
 	var index exportIndex
 	if err := readExport(dir, "index.json", &index); err != nil {
 		return replyFiles{}, err
+	}
+	if index.Redraft != redraft {
+		return replyFiles{}, fmt.Errorf("the export in %s has redraft %t, the ingest %t; ingest as exported", dir, index.Redraft, redraft)
 	}
 	planned := make([]string, len(calls))
 	hashes := make(map[string]string, len(calls))
