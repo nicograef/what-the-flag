@@ -590,14 +590,14 @@ copy.md is followed, with these fixes:
 
 ### Acceptance criteria
 
-- [ ] No Baloo anywhere outside plans: `! grep -rli baloo frontend/src frontend/package.json frontend/pnpm-lock.yaml NOTICE docs --exclude-dir=plans`.
-- [ ] No removed token or radius class: `! grep -rnE "\b(bg|text|border|fill|ring|outline|decoration|shadow)-(surface-2|border|border-strong|foreground-soft|accent-edge|success-edge|danger-edge|warning|negation(-ink)?|info(-surface(-2)?)?|medal-[123](-ink)?)\b|--(surface-2|border|border-strong|foreground-soft|[a-z]+-edge|warning|negation|info|medal|radius-(chip|option|card|sheet))\b|rounded-([trblse]{1,2}-)?(chip|option|card|sheet)\b" frontend/src`.
-- [ ] No shadow, gradient or glow: `! grep -rnE "shadow-\[|gradient\(|backdrop-blur" frontend/src`.
-- [ ] No Google Fonts in the build: `cd frontend && pnpm build && ! grep -rlE "fonts\.(googleapis|gstatic)" dist`.
-- [ ] No reference to a deleted doc: `! grep -rn "ui-refinement/\|redesign/\|prd-redesign" --include='*.md' --include='*.ts' --include='*.tsx' --include='*.css' . --exclude-dir=node_modules --exclude-dir=plans --exclude-dir=.git`.
-- [ ] The handoff folders are gone: `test ! -e docs/ui-refinement -a ! -e docs/redesign -a ! -e docs/prds/prd-redesign.md`.
-- [ ] D15 and D16 state the current look: `test "$(grep -cE '^- D15: .*prefers-color-scheme|^- D16: .*Archivo' docs/decisions.md)" -eq 2`.
-- [ ] The glossary defines Kind and Ask: `test "$(grep -cE '^\| (Kind|Ask) \|' docs/UBIQUITOUS_LANGUAGE.md)" -eq 2`.
-- [ ] Every screen renders: `cd frontend && flock /tmp/wtf-gate.lock env LD_LIBRARY_PATH=/tmp/wtf-ux/libs/usr/lib/x86_64-linux-gnu FONTCONFIG_FILE=/tmp/wtf-ux/fc/fonts.conf NODE_PATH=/tmp/wtf-ui-pw/node_modules node scripts/shoot-screens.cjs phase-7`.
+- [x] No Baloo anywhere outside plans: `! grep -rli baloo frontend/src frontend/package.json frontend/pnpm-lock.yaml NOTICE docs --exclude-dir=plans`.
+- [x] No removed token or radius class: `! grep -rnE "\b(bg|text|border|fill|ring|outline|decoration|shadow)-(surface-2|border|border-strong|foreground-soft|accent-edge|success-edge|danger-edge|warning|negation(-ink)?|info(-surface(-2)?)?|medal-[123](-ink)?)\b|--(surface-2|border|border-strong|foreground-soft|[a-z]+-edge|warning|negation|info|medal|radius-(chip|option|card|sheet))\b|rounded-([trblse]{1,2}-)?(chip|option|card|sheet)\b" frontend/src`.
+- [x] No shadow, gradient or glow: `! grep -rnE "shadow-\[|gradient\(|backdrop-blur" frontend/src`.
+- [x] No Google Fonts in the build: `cd frontend && pnpm build && ! grep -rlE "fonts\.(googleapis|gstatic)" dist`.
+- [x] No reference to a deleted doc: `! grep -rn "ui-refinement/\|redesign/\|prd-redesign" --include='*.md' --include='*.ts' --include='*.tsx' --include='*.css' . --exclude-dir=node_modules --exclude-dir=plans --exclude-dir=.git`.
+- [x] The handoff folders are gone: `test ! -e docs/ui-refinement -a ! -e docs/redesign -a ! -e docs/prds/prd-redesign.md`.
+- [x] D15 and D16 state the current look: `test "$(grep -cE '^- D15: .*prefers-color-scheme|^- D16: .*Archivo' docs/decisions.md)" -eq 2`.
+- [x] The glossary defines Kind and Ask: `test "$(grep -cE '^\| (Kind|Ask) \|' docs/UBIQUITOUS_LANGUAGE.md)" -eq 2`.
+- [x] Every screen renders: `cd frontend && flock /tmp/wtf-gate.lock env LD_LIBRARY_PATH=/tmp/wtf-ux/libs/usr/lib/x86_64-linux-gnu FONTCONFIG_FILE=/tmp/wtf-ux/fc/fonts.conf NODE_PATH=/tmp/wtf-ui-pw/node_modules node scripts/shoot-screens.cjs phase-7`.
   The lead compares with the handoff screens at `94cbe63`, such as `git show 94cbe63:docs/ui-refinement/screens/Main.png`.
-- [ ] The full gate passes: `flock /tmp/wtf-gate.lock make check && flock /tmp/wtf-gate.lock make be-integration`.
+- [x] The full gate passes: `flock /tmp/wtf-gate.lock make check && flock /tmp/wtf-gate.lock make be-integration`.
