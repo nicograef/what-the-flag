@@ -26,7 +26,7 @@ Route /. Shown while `/api/me` has no `lastName`. The only job: get a name and s
 1. One headline. The flag collage is decoration (`aria-hidden`). At most 640 px of height the collage hides and the headline shrinks to 34 px, so the start button stays in view.
 2. Three plain rules, not steps: time limit, harder every 5 questions, one miss ends the run.
 3. Name field: label above, 56 px tall, maxlength 20, autocomplete nickname. The hint says the name is public.
-4. HoldButton. On touch, hold 300 ms while the fill runs left to right; releasing early cancels. A click, Enter or Space starts at once.
+4. HoldButton. On touch, hold 200 ms while the fill runs left to right; releasing early cancels. A click, Enter or Space starts at once.
 5. On touch, one line connects the start hold to answering.
 
 ## 02 · Home, returning player
@@ -58,7 +58,7 @@ Route /play/:runId. The core screen. No site header. Play header: level and stre
 5. Prompt: question text, then a flag (232×174) or a word (28–46 px, gold, at most two lines). A NOT question adds the NICHT pill.
 6. AnswerOption: full width, at least 64 px, 12 px gap for text; 2×2 grid, at least 124 px for flags.
    At most 640 px of height the flag shrinks to 20 % of the height, text options to 52 px, flag options to 96 px and the gap to 8 px, so all four options fit on a 320×568 screen.
-   On touch, hold 300 ms to answer; sliding off or releasing early cancels. A click, Enter or Space answers at once.
+   On touch, hold 200 ms to answer; sliding off or releasing early cancels. A click, Enter or Space answers at once.
    Options are `aria-disabled` for the first 400 ms of each question (arming).
 7. On touch, the hint line shows for the first three questions of a first run. While a press is held it reads "Festhalten …".
 

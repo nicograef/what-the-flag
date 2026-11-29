@@ -150,11 +150,11 @@ The run hook holds the answer flow below the UI:
 
 Who holds:
 
-- Touch and pen pointers must hold. An option commits 300 ms after `pointerdown`, while the pointer is still down on it.
+- Touch and pen pointers must hold. An option commits 200 ms after `pointerdown`, while the pointer is still down on it.
 - A mouse click commits at once. So do Enter and Space on a focused option.
 - A click that no touch or pen `pointerdown` on the same option preceded commits at once. Screen readers and switch access send such clicks.
 
-Cancelling a touch hold before 300 ms:
+Cancelling a touch hold before 200 ms:
 
 - releasing the pointer;
 - leaving the option: a hit test on `pointermove` with 12 px slop, because touch pointers are implicitly captured;
@@ -303,7 +303,7 @@ Frontend feature tests with `FakeApi` and `renderRoute()`:
 
 - Flow tests answer with a mouse click or Enter once arming ends, through one shared helper.
 - Hold tests use fake timers and touch pointer events:
-  - a 300 ms touch hold answers; a release at 200 ms or a slide off the option does not;
+  - a 200 ms touch hold answers; a release at 150 ms or a slide off the option does not;
   - a touch hold that started at 14.8 s answers when the clock reaches 0;
   - a hold and the expiry together send one answer.
 - A click with no preceding pointer down answers at once.

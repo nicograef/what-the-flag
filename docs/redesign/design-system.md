@@ -90,7 +90,7 @@ Each maps to one React component.
 | --- | --- | --- | --- |
 | `Button` (primary) | 68–72 px tall, `accent` fill, `accent-ink` text, 6 px `accent-edge` bottom shadow, 2 px transparent border; presses down 3 px | default, pressed, guarded (dimmed, fades in) | real `<button>`/`<a>`; guarded means `aria-disabled` with activation ignored, same label |
 | `Button` (secondary) | 56 px, 2 px `border-strong` outline, transparent | default, pressed, guarded | same |
-| `HoldButton` | Primary button with a fill layer that grows left→right over 300 ms during a touch or pen hold | idle, holding (fill runs, 3 px `accent` inset ring), committed | mouse click, Enter and Space commit at once; `aria-describedby` points at a static text naming every method |
+| `HoldButton` | Primary button with a fill layer that grows left→right over 200 ms during a touch or pen hold | idle, holding (fill runs, 3 px `accent` inset ring), committed | mouse click, Enter and Space commit at once; `aria-describedby` points at a static text naming every method |
 | `AnswerOption` | Text: full width, `min-height` 64 px, `surface-2`, 5 px dark bottom edge, 2 px transparent border, text left and wrapping. Flag: 2×2 grid cell, `min-height` 124 px, flag 128×96 centred. `short`: text 52 px, flag 96 px with a 96×72 flag | arming (30 %), ready, holding (fill 32 % `accent`), correct (`success`, check), chosen wrong (`danger`, cross, shake), dimmed (35 %), sending (spinner) | `<button>`; arming uses `aria-disabled`, so options stay in the tab order; flag options labelled "Flagge 1–4"; after reveal the label gains ", richtige Antwort" / ", deine Antwort" |
 | `NotPill` | Pill on the top edge of the prompt card: "NICHT" / "NOT", `negation` fill, `negation-ink` text, 13 px, weight 800 | — | `aria-hidden`: the question sentence carries NICHT/NOT for screen readers |
 | `LevelPips` | "Level N · Rank" in `foreground-muted` 14 px, five 8 px bars | done `accent`; current `accent` 45 %; open: transparent with a 2 px `border-strong` outline; a miss pip is a `danger` cross | the label is the accessible part and adds sr-only "Frage N von 5"; pips `aria-hidden` |
@@ -114,9 +114,9 @@ Focus ring: 3 px with a 2 px offset. It is `accent` on dark surfaces and `foregr
 | Name | Value | Why |
 | --- | --- | --- |
 | Arming | 400 ms after a question renders; options `aria-disabled` at 30 % opacity | A press carried over from the last question does nothing |
-| Hold (touch, pen) | Commits 300 ms after `pointerdown` while the pointer is still on the option | No touch answer can arrive within the server's 300 ms "too fast" window |
+| Hold (touch, pen) | Commits 200 ms after `pointerdown` while the pointer is still on the option | With the 400 ms arming, no touch answer can arrive within the server's 300 ms "too fast" window |
 | Mouse, keyboard, assistive tech | A click, Enter or Space commits at once once arming ends | The hold guards thumbs; other inputs don't slip |
-| Hold cancel | Release before 300 ms, a `pointermove` more than 12 px outside the option, or `pointercancel` | Sliding off is the escape hatch; touch pointers are captured, so `pointerleave` never fires |
+| Hold cancel | Release before 200 ms, a `pointermove` more than 12 px outside the option, or `pointercancel` | Sliding off is the escape hatch; touch pointers are captured, so `pointerleave` never fires |
 | Hold at 0 s | A running hold completes and commits; the expiry waits for it | The server's 2 s grace accepts it |
 | Reveal, correct | 650 ms; 1100 ms with a toast | Long enough to see the result, short enough to keep the flow |
 | Reveal, wrong | 1300 ms, then the result screen | Time to see the correct answer |

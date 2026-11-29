@@ -736,14 +736,14 @@ async function armed(name: string): Promise<HTMLElement> {
 }
 
 describe("hold to answer", () => {
-  it("a 300 ms touch hold answers", async () => {
+  it("a 200 ms touch hold answers", async () => {
     const { api } = await startPlaying();
     const option = await armed("Deutschland");
 
     fireEvent.pointerDown(option, touch);
-    await advance(200);
+    await advance(150);
     expect(answers(api)).toEqual([]);
-    await advance(100);
+    await advance(50);
     fireEvent.pointerUp(option, touch);
     fireEvent.click(option);
 
@@ -752,12 +752,12 @@ describe("hold to answer", () => {
     });
   });
 
-  it("a touch release at 200 ms answers nothing", async () => {
+  it("a touch release at 150 ms answers nothing", async () => {
     const { api } = await startPlaying();
     const option = await armed("Deutschland");
 
     fireEvent.pointerDown(option, touch);
-    await advance(200);
+    await advance(150);
     fireEvent.pointerUp(option, touch);
     fireEvent.click(option);
     await advance(1000);
@@ -800,12 +800,12 @@ describe("hold to answer", () => {
     setNow(14_800);
     await advance(100);
     fireEvent.pointerDown(option, touch);
-    await advance(100);
+    await advance(50);
     setNow(15_000);
     await advance(100);
     expect(screen.getByText("0 s")).toBeInTheDocument();
     expect(answers(api)).toEqual([]);
-    await advance(100);
+    await advance(50);
 
     await waitFor(() => {
       expect(answers(api)).toEqual([{ position: 0, option: 1 }]);
@@ -889,7 +889,7 @@ it("sends the timeout when a hold that outlived the clock is released", async ()
   await advance(100);
   fireEvent.pointerDown(option, touch);
   setNow(15_000);
-  await advance(200);
+  await advance(150);
   expect(answers(api)).toEqual([]);
   fireEvent.pointerUp(option, touch);
 
