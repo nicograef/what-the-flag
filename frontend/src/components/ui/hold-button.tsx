@@ -252,13 +252,13 @@ export function HoldButton({
         buttonClass("primary"),
         holdSurface,
         "overflow-hidden",
-        holding && "ring-3 ring-accent ring-inset",
+        holding && "ring-3 ring-action-ink ring-inset",
         className,
       )}
       {...handlers}
       {...props}
     >
-      {holding && <HoldFill className="bg-accent/32" />}
+      {holding && <HoldFill className="bg-action-ink/32" />}
       <span className="relative inline-flex items-center gap-2.5">
         {/* Guarded, the hand hides but keeps its room, so the label stays put. */}
         {coarse && (
