@@ -34,6 +34,7 @@ func testCatalogue() *country.Catalogue {
 				"en":  {Names: country.Names{De: "Englisch", En: "English"}},
 				"fr":  {Names: country.Names{De: "Französisch", En: "French"}},
 				"hsb": {Names: country.Names{De: "Obersorbisch", En: "Upper Sorbian"}},
+				"ru":  {Names: country.Names{De: "Russisch", En: "Russian"}},
 				"pt":  {Names: country.Names{De: "Portugiesisch", En: "Portuguese"}},
 				"uz":  {Names: country.Names{De: "Usbekisch", En: "Uzbek"}},
 			},

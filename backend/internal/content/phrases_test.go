@@ -50,7 +50,7 @@ func TestCheckPhraseSet(t *testing.T) {
 		{"modifier letters in a transliteration", func(s *country.PhraseSet) { s.Words[0].Transliteration = "naʿam" }, arabic, ""},
 		{"language unknown", func(s *country.PhraseSet) { s.ID, s.Language, s.Lang = "phrases.xx", "xx", "xx" }, uzbek,
 			`language "xx" is neither official nor regional in a pool country`},
-		{"language official nowhere in the pool", func(s *country.PhraseSet) { s.ID, s.Language, s.Lang = "phrases.ru", "ru", "ru" }, uzbek,
+		{"labelled language spoken nowhere in the pool", func(s *country.PhraseSet) { s.ID, s.Language, s.Lang = "phrases.ru", "ru", "ru" }, uzbek,
 			`language "ru" is neither official nor regional in a pool country`},
 		{"limited to a country where it is neither", func(s *country.PhraseSet) { s.ID = "phrases.ar.UZ" }, arabic,
 			"limited to UZ, where ar is neither official nor regional"},
