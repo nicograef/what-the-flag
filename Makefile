@@ -86,8 +86,10 @@ content-judge: ## Stamp judgements in a curated file (STATUS=accepted|rejected|e
 	cd $(BACKEND_DIR) && go run ./cmd/importdata -judge="$$STATUS" -ids="$$IDS"
 
 # SCOPE and SPEND reach the shell only as quoted variables (the top-level `export`), never as recipe text.
+# Only a SPEND on the make command line spends; one from .env or the shell environment dry-runs.
 content-draft: ## Dry-run a draft batch, or spend with SPEND=1 after the owner's approval (SCOPE=<country codes>)
-	cd $(BACKEND_DIR) && go run ./cmd/contentdraft -scope="$$SCOPE" -model="$$CONTENT_MODEL" -spend="$${SPEND:-0}"
+	cd $(BACKEND_DIR) && go run ./cmd/contentdraft -scope="$$SCOPE" -model="$$CONTENT_MODEL" \
+	  -spend=$(if $(filter command line,$(origin SPEND)),"$$SPEND",0)
 # <<< stack: go
 
 # >>> stack: frontend
