@@ -19,8 +19,8 @@
 | Look-alike pair | Two flags a player cannot tell apart; they never share a flag question. | similar flags, twin flags |
 | Question type | A prompt attribute, an answer attribute, a polarity (positive or NOT) and a difficulty tier, e.g. flag to capital. | mode, quiz mode |
 | NOT question | A question whose correct option is the one that does not hold the relation; its type id contains `_not_`. | negative question, inverse question |
-| Difficulty tier | How hard a question type is, from tier 1 to 9: the higher subject rank of its prompt and answer, plus 1 for a chain and 1 for NOT; a level asks the tiers of its type window. | level |
-| Type window | The tiers a level asks: the five centred on the level, cut off below tier 1 and shifted down to stay within tier 9; a type of the level's own tier is drawn most often. | tier range |
+| Difficulty tier | How hard a question type is, from tier 1 to 10: the higher subject rank of its prompt and answer, plus 2 for a chain and 1 for NOT; a level asks the tiers of its type window. | level |
+| Type window | The tiers a level asks: the five ending at the level, cut off below tier 1; a type of the level's own tier is drawn most often. | tier range |
 | Candidate group | One set of possible wrong options, such as the countries of the target's subregion; groups are drawn in order. | proximity level |
 | Giveaway | A name-capital pair sharing a word, such as Guatemala and Guatemala-Stadt; name → capital and capital → name skip its country. In a neighbour question, a country sharing a name word with the target, such as South Sudan for Sudan, is never an option. | leak |
 | Neighbour | A pool country sharing an undisputed land border with another. Code: `Country.Borders`, `AttrNeighbour`. | adjacent country |

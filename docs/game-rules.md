@@ -8,37 +8,37 @@ Terms are defined in [UBIQUITOUS_LANGUAGE.md](UBIQUITOUS_LANGUAGE.md).
 
 A question asks about one target country and shows four options; exactly one is correct.
 A NOT question shows three options that hold the relation; the correct option is the one that does not. Its sentence and a NICHT/NOT pill on the prompt mark it.
-It pairs a prompt attribute with an answer attribute. Each question type has a difficulty tier. Each subject has a rank: flag, name and continent 1, capital 2, neighbour 3, official language 4, currency 5, calling code 7, regional language 9. A type's tier is the higher rank of its two subjects, plus 1 for a chain, where neither side is the name, plus 1 for NOT:
+It pairs a prompt attribute with an answer attribute. Each question type has a difficulty tier. Each subject has a rank: flag, name and continent 1, capital 2, neighbour 3, official language 4, currency 5, calling code 7, regional language 9. A type's tier is the higher rank of its two subjects, plus 2 for a chain, where neither side is the name, plus 1 for NOT. Tier 8 holds no type:
 
 | Tier | Question types (prompt → answer) |
 | --- | --- |
 | 1 | flag → name, name → flag, name → continent |
-| 2 | name → capital, capital → name, flag → continent, continent → NOT name |
-| 3 | capital → continent, flag → capital, capital → flag, name → neighbour |
-| 4 | name → official language, capital → neighbour, name → NOT neighbour |
-| 5 | name → currency, currency → name, flag → official language, capital → official language, name → NOT official language, capital → NOT neighbour |
-| 6 | flag → currency, capital → currency, currency → NOT name |
-| 7 | name → calling code, calling code → name |
-| 8 | calling code → capital, calling code → neighbour |
-| 9 | calling code → NOT neighbour, regional language → name |
+| 2 | name → capital, capital → name, continent → NOT name |
+| 3 | name → neighbour, flag → continent |
+| 4 | name → official language, name → NOT neighbour, capital → continent, flag → capital, capital → flag |
+| 5 | name → currency, currency → name, name → NOT official language, capital → neighbour |
+| 6 | currency → NOT name, flag → official language, capital → official language, capital → NOT neighbour |
+| 7 | name → calling code, calling code → name, flag → currency, capital → currency |
+| 9 | regional language → name, calling code → capital, calling code → neighbour |
+| 10 | calling code → NOT neighbour |
 
 A run climbs one level every five questions. The level stays on the server; the player never sees it.
 
 | Level | Questions | Type tiers | Wrong options first from | NOT maximum in five |
 | --- | --- | --- | --- | --- |
-| 1 | 1–5 | 1–3 | the continent | 0 |
-| 2 | 6–10 | 1–4 | the continent | 0 |
-| 3 | 11–15 | 1–5 | the continent | 0 |
-| 4 | 16–20 | 2–6 | the subregion | 0 |
-| 5 | 21–25 | 3–7 | the subregion | 1 |
-| 6 | 26–30 | 4–8 | the subregion | 1 |
-| 7 | 31–35 | 5–9 | the subregion | 1 |
-| 8 | 36–40 | 5–9 | the subregion | 1 |
+| 1 | 1–5 | 1 | the continent | 0 |
+| 2 | 6–10 | 1–2 | the continent | 0 |
+| 3 | 11–15 | 1–3 | the continent | 0 |
+| 4 | 16–20 | 1–4 | the subregion | 0 |
+| 5 | 21–25 | 1–5 | the subregion | 1 |
+| 6 | 26–30 | 2–6 | the subregion | 1 |
+| 7 | 31–35 | 3–7 | the subregion | 1 |
+| 8 | 36–40 | 4–8 | the subregion | 1 |
 | 9 | 41–45 | 5–9 | the subregion | 1 |
-| 10 | 46+ | 5–9 | the subregion | 2 |
+| 10 | 46+ | 6–10 | the subregion | 2 |
 
-- A level asks the five tiers centred on its number, cut off below tier 1 and shifted down to stay within tier 9, so a run starts with fewer, easier types and the top levels keep five tiers.
-- The type is drawn from the window with weight 3 for a type of the level's own tier, 2 one tier away and 1 further, levels above 9 weighing as 9, then a target among the countries of the current cycle not yet asked that the type can ask about, each equally likely at every level. When none fits, the window goes.
+- A level asks the five tiers ending at its number, cut off below tier 1, so a tier first appears at the level of its number. Chains and neighbours start at level 3, calling codes at level 7.
+- The type is drawn from the window with weight 3 for a type of the level's own tier, 2 one tier away and 1 further, then a target among the countries of the current cycle not yet asked that the type can ask about, each equally likely at every level. When none fits, the window goes.
 - No question type comes twice in a row. No language or currency is the correct answer twice within eight consecutive questions.
 - A question and the four before it hold at most the level's NOT maximum of NOT questions, and no NOT question follows another. These rules yield only when no other type or target fits.
 - A run is endless and moves through the pool in cycles. No country is the target twice in one cycle. A cycle ends once every pool country was the target; the next starts with all countries open again, but never with the previous question's target. The rules above run on across a cycle's end.
