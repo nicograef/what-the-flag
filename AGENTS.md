@@ -19,6 +19,7 @@ A Go backend on Postgres serves a React SPA through a Caddy edge.
 | `make check` | Runs the steps of CI's backend and frontend jobs |
 | `make be-integration` | Runs CI's integration tests against the `make db` database |
 | `make content-judge` | Stamps judgements into a curated file: `STATUS=accepted\|rejected\|edited IDS=<id or glob>` |
+| `make content-draft` | Dry-runs a fact draft batch, printing its calls and their tokens: `SCOPE=<country codes>` |
 | `make e2e` | Runs CI's e2e job: builds the production stack, serves it with local TLS and runs `scripts/smoke.sh` |
 | `make help` | Lists every target, the production ones included |
 
@@ -52,7 +53,7 @@ A Go backend on Postgres serves a React SPA through a Caddy edge.
 
 - A domain (`quiz`, `country`) is a pure core in `internal/<domain>/`; its adapters, where it has any, sit in `internal/<domain>/postgres` and `internal/<domain>/httpapi`.
   A `depguard` rule in `backend/.golangci.yml` keeps HTTP and database imports out of every domain core; a new domain joins its file list.
-- `internal/content` is pure; only the importer, the review dump and the draft tool import it.
+- `internal/content` is pure; only the importer, the review dump and the draft tool import it. Only the draft tool imports the Anthropic SDK.
 - `internal/health` is infrastructure, not a domain: its handler serves `GET /api/health` over a database `Pinger`.
 - Wiring lives in `internal/app/app.go`.
 - Each domain with tables has one sqlc block and `sqlc/queries/<domain>.sql`. Generated code is regenerated, never edited.
@@ -60,6 +61,10 @@ A Go backend on Postgres serves a React SPA through a Caddy edge.
 - Integration tests carry the `integration` tag, are named `*_integration_test.go` and never truncate.
 - A route lands with `internal/contract/<domain>_integration_test.go`.
 - The error envelope's `message` is English developer text.
+
+### Content
+
+- `make content-draft SPEND=1` runs only after the owner approves that batch's dry run; this file grants no standing spend approval.
 
 ### Database
 

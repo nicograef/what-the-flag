@@ -66,7 +66,9 @@ be-check: data-check ## Backend: Go gate (modules, generated code, format, vet, 
 be-integration: ## Backend: integration tests against the `make db` database (TEST_ARGS passes go test flags)
 	cd $(BACKEND_DIR) && go test -tags=integration -race $(TEST_ARGS) ./...
 
-.PHONY: data data-check data-review content-judge
+.PHONY: data data-check data-review content-judge content-draft
+
+CONTENT_MODEL ?= claude-opus-5-5
 
 data:          ## Regenerate the country dataset, flags, derived facts and phrase sets from data/
 	cd $(BACKEND_DIR) && go run ./cmd/importdata
@@ -82,6 +84,10 @@ content-judge: ## Stamp judgements in a curated file (STATUS=accepted|rejected|e
 	@test -n "$$STATUS" && test -n "$$IDS" \
 	  || { echo 'Error: set STATUS=accepted|rejected|edited and IDS=<id or glob>' >&2; exit 1; }
 	cd $(BACKEND_DIR) && go run ./cmd/importdata -judge="$$STATUS" -ids="$$IDS"
+
+# SCOPE and SPEND reach the shell only as quoted variables (the top-level `export`), never as recipe text.
+content-draft: ## Dry-run a draft batch, or spend with SPEND=1 after the owner's approval (SCOPE=<country codes>)
+	cd $(BACKEND_DIR) && go run ./cmd/contentdraft -scope="$$SCOPE" -model="$$CONTENT_MODEL" -spend="$${SPEND:-0}"
 # <<< stack: go
 
 # >>> stack: frontend
@@ -208,7 +214,7 @@ hide:          ## Hide every run of a run's or share's player from every leaderb
 
 # Every documented target stands in exactly one CLASS_* list, and `make help` prints the
 # lists as its sections. A target in none prints under UNCLASSIFIED.
-CLASS_developer := db be fe be-check be-integration data data-check data-review content-judge fe-check check e2e up down logs db-shell db-migrate stats hide help
+CLASS_developer := db be fe be-check be-integration data data-check data-review content-judge content-draft fe-check check e2e up down logs db-shell db-migrate stats hide help
 CLASS_production := prod-deploy prod-down prod-logs prod-migrate prod-stats prod-hide prod-release
 
 HELP_WIDTH ?= 96
