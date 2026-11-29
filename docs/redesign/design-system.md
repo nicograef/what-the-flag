@@ -49,6 +49,10 @@ Rules:
   - It loads the latin, latin-ext and vietnamese subsets. Their `unicode-range` limits the first page load to the subsets it needs; the service worker then precaches all three.
   - The `wght` axis covers the weights in use: 500, 600, 700, 800.
   - A fallback `@font-face` over local Segoe UI, Roboto, Helvetica Neue or Arial sets `size-adjust` and the metric overrides to Baloo 2's, so the swap shifts no layout.
+- Phrase words in other scripts use **WTF Scripts**, after Baloo 2 in the stack: the static Noto faces (SIL OFL) at weight 700, Noto Serif Tibetan for Tibetan. Noto Sans Vai and Tifinagh exist only at 400 and are declared as 700, since a family's lookup joins only one weight's faces.
+  - `frontend/src/fonts.css` declares one face per Fontsource subset with its `unicode-range`, so a face loads only when a word needs it.
+  - Japanese, Chinese and Korean share Han code points, so their families (Noto Sans JP, SC, KR) come from the word's `lang`. `noto-cjk.css` declares them and loads with the first card that shows such a word.
+  - The service worker precaches no `noto-` file; the browser caches each face as an immutable asset.
 - Numbers that change (score, timer, ranks) use `font-variant-numeric: tabular-nums`.
 
 | Style | Size / line height | Weight | Use |

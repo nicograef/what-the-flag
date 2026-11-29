@@ -1,0 +1,4 @@
+/* About 300 KB of unicode-range slices, so the card imports this only for a Japanese, Chinese or Korean word. */
+@import "@fontsource/noto-sans-jp/700.css";
+@import "@fontsource/noto-sans-sc/700.css";
+@import "@fontsource/noto-sans-kr/700.css";

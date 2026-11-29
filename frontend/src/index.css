@@ -1,10 +1,11 @@
 @import "tailwindcss";
+@import "./fonts.css";
 
 /* Short viewports such as a 320×568 SE: screens tighten so the options and main actions stay in view. */
 @custom-variant short (@media (max-height: 640px));
 
-/* Latin, latin-ext and vietnamese; Vietnamese words would otherwise mix Baloo 2 and fallback glyphs. Devanagari
-   (115 KB, precached by the service worker) stays out: whole Devanagari words render in one system font. */
+/* Latin, latin-ext and vietnamese; Vietnamese words would otherwise mix Baloo 2 and fallback glyphs.
+   Every other script comes from "WTF Scripts" in fonts.css. */
 @font-face {
   font-family: "Baloo 2 Variable";
   font-style: normal;
@@ -56,7 +57,9 @@
 }
 
 @theme inline {
-  --font-sans: "Baloo 2 Variable", "Baloo 2 Fallback", system-ui, sans-serif;
+  --font-sans:
+    "Baloo 2 Variable", "Baloo 2 Fallback", "WTF Scripts", var(--font-cjk),
+    system-ui, sans-serif;
   --color-background: var(--background);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);

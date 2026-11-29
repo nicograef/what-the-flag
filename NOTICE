@@ -2,6 +2,7 @@ What The Flag
 https://what-the-flag.de
 
 Code: MIT, full text in LICENSE.
+Fonts: OFL-1.1, full text in each package's LICENSE; the Fonts section names them.
 Data: ODbL-1.0, full text in data/LICENSE. These paths are ODbL-1.0:
   data/overrides.json
   data/currency-units.json
@@ -62,3 +63,17 @@ lipis/flag-icons
   Licence:   MIT
   Copyright: Copyright (c) 2013 Panayiotis Lipiridis
   Full text: data/sources/flag-icons/LICENSE
+
+Fonts. The SPA bundles them from Fontsource; frontend/pnpm-lock.yaml pins the packages.
+
+Baloo 2
+  URL:       https://github.com/EkType/Baloo2
+  Package:   @fontsource-variable/baloo-2
+  Licence:   OFL-1.1
+  Copyright: Copyright 2019 The Baloo 2 Project Authors
+
+Noto
+  URL:       https://github.com/notofonts
+  Packages:  @fontsource/noto-sans, @fontsource/noto-sans-* and @fontsource/noto-serif-tibetan
+  Licence:   OFL-1.1
+  Copyright: Copyright 2022–2025 The Noto Project Authors; Noto Sans JP, SC and KR: Google Inc.
