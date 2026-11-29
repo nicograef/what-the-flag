@@ -7,7 +7,6 @@ The database, the API and the UI are only the environment they run in.
 
 The owner curates alone, so a data edit can create an unfair question unless a check catches it.
 A relation spread over overlapping lists, or a fact without a source, cannot be audited.
-Fame from area makes the opening questions ask about Chad and Mauritania.
 Vendored data that would make options more plausible, such as calling codes and borders, sits unused.
 The owner wants to know which data to add next, and in which shape, before the schema grows by accident.
 
@@ -22,7 +21,6 @@ Three gates protect it:
 
 Each (country, language) pair gets exactly one status, held as three disjoint lists.
 Every curated fact carries a URL. CLDR flags likely gaps, and the curator decides on each.
-German Wikipedia pageviews replace area as the fame signal.
 Data is added only when a consumer exists, in roadmap order.
 A consumer is a question rule, an option rule or a content kind of [generated content](prd-generated-content.md).
 
@@ -54,11 +52,11 @@ Curator (the owner):
 
 ### Current state
 
-- K1 to K4, K9, K10 and K11 have shipped.
+- K1, K2, K4, K9, K10 and K11 have shipped.
 - The only entity is Country, with 197 in the pool. Schema lists its fields; its Change column marks what later phases add.
-- The importer builds the embedded artefact from vendored mledoze, CLDR, Wikidata, Wikimedia and flag-icons data plus three curated files.
+- The importer builds the embedded artefact from vendored mledoze, CLDR, Wikidata, Wiktionary and flag-icons data plus three curated files.
 - The three language lists are disjoint, and every regional-language entry cites an https source.
-- Fame comes from the German Wikipedia pageview rank. There are 3 look-alike pairs.
+- Every pool country is an equally likely target; there is no fame signal (D21). There are 3 look-alike pairs.
 - The value prompt is a one-off patch: a presenter branch and a `prompt` column tied to one type id.
   It generalises when `calling_code_name`, the second value-prompt type, lands ([engine](prd-question-engine.md) E10).
 
@@ -92,9 +90,8 @@ Missing data, to curate or fetch:
 | --- | --- | --- |
 | mledoze/countries | ODbL-1.0 | Vendored; `subregion` read; `idd` (K10) and `borders` (K11) next |
 | Unicode CLDR `cldr-core`, `cldr-localenames-full` | Unicode-3.0 | Vendored, `territoryInfo.json` included; likely subtags and script metadata vendored for phrase sets ([generated content](prd-generated-content.md)) |
-| Wikidata SPARQL | CC0-1.0 | Capitals, dewiki sitelinks and geography vendored; heritage sites and de/en sitelinks vendored for [generated content](prd-generated-content.md) |
+| Wikidata SPARQL | CC0-1.0 | Capitals and geography vendored; heritage sites and de/en sitelinks vendored for [generated content](prd-generated-content.md) |
 | lipis/flag-icons | MIT | Vendored |
-| Wikimedia pageviews | CC0-1.0 | Vendored |
 | Wikipedia article text | CC BY-SA 4.0 | Vendored: the de and en leads the draft tool reads, never shipped ([generated content](prd-generated-content.md)). Never copied: facts only, in own words, cited by URL |
 | Wiktionary translation tables | CC BY-SA 4.0 | Five entries vendored at pinned revisions. Only single words ship, in derived phrase sets ([generated content](prd-generated-content.md)) |
 
@@ -166,7 +163,6 @@ Country after this PRD:
 | blockedCallingCodes | 0..n | Codes an excluded country uses in practice; never a referent, and the country is never an option for them | New (K10) |
 | borders | 0..n | Pool countries sharing an undisputed land border; sorted, symmetric | New (K11) |
 | blockedBorders | 0..n | Pool countries whose land border with this one a player could argue either way; symmetric, disjoint from `borders` | New (K11) |
-| fame | 1 | 1..3 from the dewiki pageview rank | — |
 | flagKey, lookalikes | 1, 0..n | — | — |
 
 The three language lists are disjoint. A pair's list is its status:
@@ -257,11 +253,11 @@ The pipeline ends at the embedded artefact, not at Postgres. Postgres stores wha
 
 | # | Stage | Does | Fails when |
 | --- | --- | --- | --- |
-| 1 | Fetch | Pins revisions where the source has them, copies files unchanged. Wikidata has no pin; the pageview window is pinned by its end month | A download or checkout fails |
+| 1 | Fetch | Pins revisions where the source has them, copies files unchanged. Wikidata has no pin | A download or checkout fails |
 | 2 | Read | Decodes each source strictly, checks CSV headers, applies CLDR aliases | A field, header or file is unknown or missing |
 | 3 | Pool | Joins on alpha-2; applies `unMember` and `poolAdditions` | Not 193 members or not 197 countries |
 | 4 | Overlay | Applies the curated files | A reason or source is missing, an override changes nothing, a code is unknown |
-| 5 | Derive | Fame from the pageview rank, subregion, disjoint language lists, labels | A label or a pool country's rank is missing |
+| 5 | Derive | Subregion, disjoint language lists, labels | A label is missing |
 | 6 | Validate | Checks every invariant and reports all violations at once | Any violation |
 | 6a | Derive content | Renders derived facts and phrase sets ([generated content](prd-generated-content.md)) | A rule of that PRD |
 | 6b | Judge | Resolves judgements, runs the content guards ([generated content](prd-generated-content.md)) | A gate rule of that PRD |
@@ -274,7 +270,7 @@ Until K5, a data edit that removes a code also resets the staging database.
 
 ### Editorial rules
 
-- A fact needs a source URL; a judgement, such as fame or a look-alike, needs a reason.
+- A fact needs a source URL; a judgement, such as a look-alike, needs a reason.
 - Where the Auswärtiges Amt Länderverzeichnis names a different capital city, it wins (owner ruling, K9): GQ Malabo, KI Bairiki, LK Colombo. Israel keeps Jerusalem, which the list leaves out.
 - The capital rule goes into game-rules.md: "The primary capital is the city the country's constitution or law names. Where law names several, it is the seat of the executive. Where the state has never controlled the named city, it is the seat of government."
   Inference: this rule reproduces the other five `primaryCapitals` choices and NL Amsterdam:
@@ -299,7 +295,7 @@ Until K5, a data edit that removes a code also resets the staging database.
 | Typed structs; each relation a true list plus a blocked list; language status as three disjoint lists | A fact graph with relation and status vocabularies; a relations array; a six-value status enum per pair; a relation model with a status per fact | The graph is an M-cost rewrite. Each relation's contested rule differs. The lists cost S, change no consumer, and the engine reads them in one place. The refactor trigger revisits it |
 | The importer is the anti-corruption layer; no validation at `Load` | `country.Validate` at import and at `Load` | `data-check` already rejects any artefact the importer did not build |
 | CLDR `territoryInfo` as a warn-only oracle | Derive statuses from CLDR; a failing lint with exception maps | CLDR shares include diaspora and immigrant languages. A failing lint would grow a third curated file |
-| Fame from the 12-month dewiki pageview rank alone | de plus en sum; a blend with area and population; fame per attribute; a calibrated difficulty model | The audience reads German, and one quiz serves both locales, so one fame. Blends add weights without ground truth. Beta volume cannot fit a model |
+| No fame signal: every pool country is an equally likely target (D21) | Fame tiers from the 12-month dewiki pageview rank; a blend with area and population; a calibrated difficulty model | Owner ruling: players met the same famous countries at the start of every run. Difficulty grows through question types |
 | Subregion as mledoze's string key | An M49 code with CLDR labels | No label is shown yet. The mapping waits for a consumer that displays it |
 | No cap on spoken-in lists; `blockedIn` holds diaspora | Keeping the build cap; the cap as a prompt filter; a heartland and also-spoken rewrite of 155 entries | The build cap caused truncation. As a prompt filter it would disable Quechua once Chile is added, and 11 languages sit at exactly five today. The generator's pool fallback already guarantees three wrong countries. `blockedIn` is additive |
 | An https URL on curated fact entries; no dates | URL plus a checked date and a staleness report on every entry | In-scope facts rarely change, so dates are bookkeeping |
@@ -310,13 +306,13 @@ Until K5, a data edit that removes a code also resets the staging database.
 
 ### Roadmap
 
-Each phase ships alone. K1 goes first because it guards the rest. K2 depends on K1, because it changes what the generator reads. K3, K4 and K9 are independent.
+Each phase ships alone. K1 goes first because it guards the rest. K2 depends on K1, because it changes what the generator reads. K4 and K9 are independent.
 
 | Phase | Horizon | Ships | Depends on | Cost |
 | --- | --- | --- | --- | --- |
 | K1 Question-space check | Shipped | One deterministic function returning each case's true, contested and false sets, shared by `Generate`, the check and the dump. The check runs in `make check`. `make data-review` prints one fixed-seed question per (type, target, prompt) as Markdown to stdout | — | M |
 | K2 Honest language relation | Shipped | Disjoint lists, `blockedIn`, the build cap deleted, `kind` deleted, four label fixes, the 7 official-only entries deleted. The generator reads spoken-in from all three lists and prompts from `regionalLanguages`. `territoryInfo` is vendored and its diff printed. Gaps found are fixed, Quechua in Chile first. The 65 sources are backfilled: a `nico:web-researcher` agent drafts, the owner spot-checks 10% | K1 | M |
-| K3 Fame from pageviews | Shipped | A new Wikidata query `data/sources/wikidata/articles.rq` fetches each country's dewiki sitelink, joined on ISO alpha-2 through `wdt:P297` like `capitals.rq`. The fetch script reads monthly `agent=user` views of that title over the last 12 full months into a CSV; the end month is its pin. The rank replaces area with the same cut-offs. The importer then rejects redundant `fameTiers` overrides, and lowering overrides become possible | — | S |
+| K3 Fame from pageviews | Withdrawn (D21) | Nothing: fame tiers left the product, and targets are drawn uniformly | — | — |
 | K4 Subregion | Shipped | `subregion` on Country, read from mledoze | — | S |
 | K5 Stable stored questions | Before the public launch | One final reset, then each stored question also stores its displayed texts | — | S–M |
 | K6 Trap and former-name data | Next | `capital-traps.json`, `former-names.json` and their importer checks, shipped with engine E5 and E6 | K1 | S each |
@@ -325,12 +321,6 @@ Each phase ships alone. K1 goes first because it guards the rest. K2 depends on 
 | K9 German names | Shipped | A curation pass of German country and capital names against the Auswärtiges Amt list; differences land as `countryNames` and `capitalLabels` overrides with the list as source, except named `nameExceptions` | — | S |
 | K10 Calling codes | Next | `callingCode`, `blockedCallingCodes`, the `callingCodes` overrides, the invariants; shipped with engine E10 | K1 | S |
 | K11 Borders | Next | `borders`, `blockedBorders`, the `borders` overrides, the XK/PS rule, the symmetry invariant; shipped with engine E12 | K1 | M |
-
-K3's join and its failure modes:
-
-- A sitelink names the item's own article, never a redirect or a disambiguation page.
-- Views through redirect titles, such as "Kongo", are not counted. Inference: this skews few countries; the curator reads the tier diff and corrects an outlier through `fameTiers`.
-- The importer fails when a pool country has no sitelink or no view count.
 
 ## Testing Decisions
 
@@ -361,7 +351,7 @@ K3's join and its failure modes:
 ## Out of Scope
 
 - Catalogue tables in Postgres, a knowledge graph, EAV, and validation at `Load`.
-- Fame per attribute and a calibrated difficulty model.
+- A calibrated difficulty model.
 - A flag rasteriser and flag feature tags.
 - New entity kinds: World Heritage sites, peaks, rivers, cities as entities.
 - Demonyms, IOC codes, TLDs, official names, religion, heads of state, maritime borders.

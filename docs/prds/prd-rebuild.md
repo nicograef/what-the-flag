@@ -83,15 +83,14 @@ Stored questions keep a reload on the same question and show which questions peo
 | German country names; German and English language names; language status per territory | Unicode CLDR `de` and `en`, pinned release | Unicode-3.0 |
 | German and English currency unit names and currency families | Curated in the repository | ODbL-1.0 |
 | Regional, minority, creole and indigenous languages and the countries they are spoken in | Curated in the repository | ODbL-1.0 |
-| Capital names in German and English; each country's German Wikipedia article | Wikidata SPARQL exports, checked in | CC0 |
-| Fame: German Wikipedia user pageviews over 12 months | Wikimedia pageviews, pinned by end month | CC0 |
+| Capital names in German and English | Wikidata SPARQL exports, checked in | CC0 |
 | Flags as 4:3 SVG | lipis/flag-icons v7.6.0 | MIT |
 
 - The raw sources are committed unchanged. An importer command builds the generated files from them.
 - A gate step fails when the generated files differ from the importer's output.
 - A curated override file fixes what the sources get wrong: primary capitals, spellings, missing labels.
 - The quiz pool holds 197 countries: the 193 UN members, Vatican City, Palestine, Kosovo and Taiwan.
-- Each entry has a code, both names, a primary capital, a continent and subregion, official, regional and blocked languages, currencies, a fame tier, a flag key and its look-alikes.
+- Each entry has a code, both names, a primary capital, a continent and subregion, official, regional and blocked languages, currencies, a flag key and its look-alikes.
 - Every attribute value carries a German and an English label.
 - The derived dataset is licensed ODbL-1.0; the code stays MIT. A notice file credits every source.
 - The backend loads the dataset into memory at start. The database stores country codes and attribute values only.
@@ -224,7 +223,7 @@ Before the public launch:
 
 Tuning after the beta, read off `make prod-stats`:
 
-- The positions where harder question and fame tiers unlock, and the fame tiers' pageview-rank cut-offs, are guesses.
+- The positions where harder question tiers unlock are guesses.
 - mledoze does not tell official from widely used languages. The languages override fixes the wrong entries the beta reports.
 
 Other notes:

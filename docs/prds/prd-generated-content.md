@@ -306,7 +306,6 @@ Fetch additions:
 - A Wikidata heritage query: items with a World Heritage Site designation (P1435) per country (P17).
   It returns their de and en labels, de and en sitelinks and sitelink counts.
 - A Wikidata sitelink query: the de and en sitelinks of each pool country.
-  The fame rank's query stays unchanged.
 - A `wikipedia` source: the plain-text leads the draft tool reads, at pinned revisions, with a manifest.
 - A `wiktionary` source: the rendered HTML of the five entries' translation sections at pinned revisions, with a manifest.
 - CLDR's likely subtags and script metadata, for each phrase set's script and `dir`.

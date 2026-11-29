@@ -305,7 +305,7 @@ Time budget:
 | # | Item | Tier | Fun | Cost | Needs | Phase |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Learning card | — | High | S | — | Shipped (E3) |
-| 2 | Same-continent and same-subregion options; the level ladder | — | High | S | K1, K3, K4 | Shipped (E1, E2) |
+| 2 | Same-continent and same-subregion options; the level ladder | — | High | S | K1, K4 | Shipped (E1, E2) |
 | 3 | Calling codes: "Welche Landesvorwahl hat Polen?", "Aus welchem Land kommt ein Anruf mit dieser Landesvorwahl? [+43]" | 5 | High in Europe | S | K10 | Next (E10) |
 | 4 | First NOT type: "Welches Land liegt NICHT auf diesem Kontinent? [Afrika]". It is easy by design and teaches the format | 5 | Medium | S | E1, E2 | Next (E11) |
 | 5 | Neighbours and NOT neighbours, by name and by capital | 3, 6, 7, 9 | Highest | M | K11, E11 | Next (E12) |
@@ -412,7 +412,7 @@ Each phase ships alone. E1 to E4 need no new question type.
 
 | Phase | Horizon | Ships | Depends on | Cost |
 | --- | --- | --- | --- | --- |
-| E1 Fair options and the level ladder | Shipped | True, contested and false sets; the level table; today's 16 types on tiers 1–9; type-first selection; continent groups; the giveaway rule | K1; better after K3 | S |
+| E1 Fair options and the level ladder | Shipped | True, contested and false sets; the level table; today's 16 types on tiers 1–9; type-first selection; continent groups; the giveaway rule | K1 | S |
 | E2 Subregion groups and variety | Shipped | Subregion groups from level 4; the two variety rules | K4 | S |
 | E3 Learning card | Shipped | The `result.fact` payload and its presenter; the card's UI and copy ship with [prd-redesign.md](prd-redesign.md) | — | S |
 | E4 Measurement | Shipped | Two `stats.sql` queries: per (type, level), with timeout share, and per (type, target, option) | — | S |
