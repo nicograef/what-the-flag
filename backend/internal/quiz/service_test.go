@@ -79,7 +79,7 @@ func TestService(t *testing.T) {
 		}
 	})
 
-	t.Run("a run that used every country completes", func(t *testing.T) {
+	t.Run("a run plays on after every country was a target", func(t *testing.T) {
 		mem, clock := newMemory(), &fixedClock{now: t0}
 		s := NewService(mem, mem, fivePool("R1", "R2", "R3", "R4", "R5"), clock, newRand(1))
 		runID, err := s.Start(ctx, nico, "Nico", false)
@@ -94,9 +94,11 @@ func TestService(t *testing.T) {
 			}
 		}
 		st := state(t, s, runID)
-		want := &Result{Score: 5, EndReason: EndCompleted, ShareID: mem.runs[runID].ShareID}
-		if st.Question != nil || !reflect.DeepEqual(st.Result, want) {
-			t.Errorf("State = question %+v, result %+v; want no question and %+v", st.Question, st.Result, want)
+		if st.Result != nil || st.Question == nil || st.Question.Position != 5 {
+			t.Fatalf("State = question %+v, result %+v; want the question at position 5", st.Question, st.Result)
+		}
+		if got, fifth := st.Question.Question.Target, mem.questions[runID][4].Target; got == fifth {
+			t.Errorf("position 5 target = %s, the target of position 4", got)
 		}
 	})
 }

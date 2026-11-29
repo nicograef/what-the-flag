@@ -7,11 +7,8 @@ import (
 	"github.com/nicograef/what-the-flag/internal/country"
 )
 
-// errQuizExhausted ends a run as completed; errPoolTooSmall means the catalogue cannot fill any type.
-var (
-	errQuizExhausted = errors.New("quiz: no unused country left")
-	errPoolTooSmall  = errors.New("quiz: pool too small for any question type")
-)
+// errPoolTooSmall means the catalogue cannot fill any type.
+var errPoolTooSmall = errors.New("quiz: pool too small for any question type")
 
 // maxLevel is the last level; the ladder stays there from position 45 on.
 const maxLevel = 10
@@ -97,31 +94,29 @@ type varietyStep struct {
 }
 
 // Generate draws the question at position len(stored) of a run whose questions by position are stored.
+// A pool country is the target at most once per cycle: a cycle ends once every pool country was a target, and the
+// next cycle's first target is not the previous question's target.
 // It orders the level's window by weightedOrder and takes the first type with an eligible unused target, then that
 // target and one of its cases, each uniformly. When nothing fits it retries with every type. Each pass relaxes the variety
 // rules in steps: no type twice in a row, no language or currency the correct answer twice within varietyWindow
 // positions, and the NOT cap: no NOT question after a NOT question nor beyond the level's notMax within notSpan positions.
 // A level whose notMax is 0 never relaxes the NOT cap within its window.
-// It returns errQuizExhausted when every pool country was a target.
 func Generate(cat Catalogue, stored []Question, rnd Rand) (Question, error) {
 	pool := cat.Pool()
-	used := make(map[string]bool, len(stored))
-	for _, q := range stored {
-		used[q.Target] = true
+	used := cycleTargets(pool, stored)
+	position := len(stored)
+	var last QuestionType
+	if position > 0 {
+		last = stored[position-1].Type
+		if len(used) == 0 {
+			used[stored[position-1].Target] = true
+		}
 	}
 	unused := make([]*country.Country, 0, len(pool))
 	for i := range pool {
 		if !used[pool[i].Code] {
 			unused = append(unused, &pool[i])
 		}
-	}
-	if len(unused) == 0 {
-		return Question{}, errQuizExhausted
-	}
-	position := len(stored)
-	var last QuestionType
-	if position > 0 {
-		last = stored[position-1].Type
 	}
 	recent := map[string]bool{}
 	for _, q := range stored[max(0, position-varietyWindow+1):] {
@@ -182,6 +177,25 @@ func Generate(cat Catalogue, stored []Question, rnd Rand) (Question, error) {
 		}
 	}
 	return Question{}, errPoolTooSmall
+}
+
+// cycleTargets returns the pool countries that were a target in the current cycle of stored; it is empty when
+// the next question starts a cycle.
+func cycleTargets(pool []country.Country, stored []Question) map[string]bool {
+	inPool := make(map[string]bool, len(pool))
+	for i := range pool {
+		inPool[pool[i].Code] = true
+	}
+	used := make(map[string]bool, len(pool))
+	for _, q := range stored {
+		if inPool[q.Target] {
+			used[q.Target] = true
+		}
+		if len(used) == len(pool) {
+			clear(used)
+		}
+	}
+	return used
 }
 
 // stale reports whether every value c has for t's answer is in avoid, the recent correct answers.

@@ -98,18 +98,6 @@ func TestRun(t *testing.T) {
 			wantErr: ErrInvalidOption,
 			wantRun: *playing(),
 		},
-		{
-			name: "exhausted quiz completes the run",
-			act: func(r *Run) (Outcome, error) {
-				if _, err := r.Answer(1, new(3), 3, at(time.Second)); err != nil {
-					return Outcome{}, err
-				}
-				r.Complete(at(2 * time.Second))
-				return Outcome{}, nil
-			},
-			wantRun: Run{Score: 2, EndReason: EndCompleted, FinishedAt: new(at(2 * time.Second)), Answers: []Answer{first,
-				{Position: 1, ServedAt: t0, AnsweredAt: new(at(time.Second)), Option: new(3), Correct: new(true)}}},
-		},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

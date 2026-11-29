@@ -13,9 +13,8 @@ const (
 type EndReason string
 
 const (
-	EndWrong     EndReason = "wrong"
-	EndTimeout   EndReason = "timeout"
-	EndCompleted EndReason = "completed"
+	EndWrong   EndReason = "wrong"
+	EndTimeout EndReason = "timeout"
 )
 
 // Run is one visitor's pass through freshly drawn questions; FromShare marks a run started from a share page.
@@ -101,14 +100,6 @@ func (r *Run) Serve(position int, now time.Time) error {
 	}
 	r.Answers = append(r.Answers, Answer{Position: position, ServedAt: now})
 	return nil
-}
-
-// Complete ends a playing run with no open answer as completed: no unused country is left.
-func (r *Run) Complete(now time.Time) {
-	if r.Finished() || r.open() != nil {
-		return
-	}
-	r.end(EndCompleted, now)
 }
 
 // Answer answers the question at position with option, nil for no answer. The correct option is correctIndex.

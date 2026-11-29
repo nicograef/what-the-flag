@@ -413,7 +413,7 @@ func TestDidYouKnowPhrases(t *testing.T) {
 			t.Fatal("32 runs drew no phrase card for HU")
 		}
 		s = startRun(t, c, map[string]any{"name": "phrases"})
-		if card := quiz.PickDidYouKnow(hu, quiz.EndWrong, quiz.RunID(uuid.MustParse(s.RunID))); card != nil && card.Phrases != nil {
+		if card := quiz.PickDidYouKnow(hu, quiz.RunID(uuid.MustParse(s.RunID))); card != nil && card.Phrases != nil {
 			break
 		}
 	}

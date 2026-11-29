@@ -40,7 +40,7 @@ type Served struct {
 	Deadline time.Time
 }
 
-// Result is how a run ended; Last is the missed question, nil for a completed run.
+// Result is how a run ended; Last is the missed question.
 type Result struct {
 	Score      int
 	EndReason  EndReason
@@ -174,8 +174,7 @@ func (s *Service) Share(ctx context.Context, id ShareID) (SharedRun, error) {
 	return shared, nil
 }
 
-// serveNext serves the question at the run's next position, drawing and storing it first. A run without an
-// unused country completes.
+// serveNext serves the question at the run's next position, drawing and storing it first.
 func (s *Service) serveNext(uow UnitOfWork, r *Run, now time.Time) error {
 	position := r.Score
 	stored, err := uow.Questions()
@@ -186,10 +185,6 @@ func (s *Service) serveNext(uow UnitOfWork, r *Run, now time.Time) error {
 		return fmt.Errorf("run stores %d questions before position %d", len(stored), position)
 	}
 	q, err := Generate(s.cat, stored, s.rnd)
-	if errors.Is(err, errQuizExhausted) {
-		r.Complete(now)
-		return nil
-	}
 	if err != nil {
 		return err
 	}
@@ -213,7 +208,7 @@ func (s *Service) state(uow UnitOfWork, r *Run, now time.Time) (RunState, error)
 		return st, nil
 	}
 	st.Result = &Result{Score: r.Score, EndReason: r.EndReason, ShareID: r.ShareID}
-	if a := r.answer(r.Score); a != nil && r.EndReason != EndCompleted {
+	if a := r.answer(r.Score); a != nil {
 		q, err := storedQuestion(uow, a.Position)
 		if err != nil {
 			return RunState{}, err

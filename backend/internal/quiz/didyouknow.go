@@ -14,12 +14,9 @@ type DidYouKnow struct {
 	Phrases *country.PhraseSet
 }
 
-// PickDidYouKnow returns the card for a run that ended with reason on a question about target, or nil for a
-// completed run and a target without shipped content. The run id seeds the pick, so a run always shows the same card.
-func PickDidYouKnow(target *country.Country, reason EndReason, id RunID) *DidYouKnow {
-	if reason != EndWrong && reason != EndTimeout {
-		return nil
-	}
+// PickDidYouKnow returns the card for a run that ended on a question about target, or nil for a target without
+// shipped content. The run id seeds the pick, so a run always shows the same card.
+func PickDidYouKnow(target *country.Country, id RunID) *DidYouKnow {
 	facts, sets := len(target.Facts), len(target.PhraseSets)
 	if facts == 0 && sets == 0 {
 		return nil

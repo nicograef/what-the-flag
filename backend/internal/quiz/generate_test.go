@@ -210,8 +210,9 @@ func TestLevelTenVariety(t *testing.T) {
 	}
 }
 
-// checkRun generates one run's questions from position 0 until the pool is exhausted and checks each
-// against the question rules, its level's type window, the variety rules and the order of the candidate groups.
+// checkRun generates one cycle of a run's questions from position 0 and checks each against the question rules,
+// its level's type window, the variety rules and the order of the candidate groups, then that the next cycle starts
+// with another target.
 func checkRun(t *testing.T, s space, seed uint64) {
 	t.Helper()
 	pool := s.cat.pool
@@ -225,14 +226,14 @@ func checkRun(t *testing.T, s space, seed uint64) {
 	for position := 0; ; position++ {
 		level := min(10, 1+position/5)
 		q, err := Generate(s.cat, stored, rnd)
-		if position == len(pool) {
-			if !errors.Is(err, errQuizExhausted) {
-				t.Fatalf("seed %d position %d: err %v, want errQuizExhausted", seed, position, err)
-			}
-			return
-		}
 		if err != nil {
 			t.Fatalf("seed %d position %d: %v", seed, position, err)
+		}
+		if position == len(pool) {
+			if q.Target == stored[position-1].Target {
+				t.Fatalf("seed %d position %d: target %s repeats back to back across cycles", seed, position, q.Target)
+			}
+			return
 		}
 		fail := func(format string, args ...any) {
 			t.Helper()
@@ -347,7 +348,7 @@ func fivePool(regions ...string) fakeCatalogue {
 	return cat
 }
 
-// fiveCountries pins exhaustion, the fallbacks and errPoolTooSmall on a literal pool.
+// fiveCountries pins the target cycle, the fallbacks and errPoolTooSmall on a literal pool.
 func fiveCountries(t *testing.T) {
 	// asked stores a question per code, of a type no five-pool country has, so no variety rule touches the draw.
 	asked := func(codes ...string) []Question {
@@ -399,7 +400,10 @@ func fiveCountries(t *testing.T) {
 		want    func(Question) bool
 		wantErr error
 	}{
-		{"every country used", fivePool("R1", "R2", "R3", "R4", "R5"), asked("AA", "BB", "CC", "DD", "EE"), nil, errQuizExhausted},
+		{"every country used, so a new cycle starts without the last target", fivePool("R1", "R2", "R3", "R4", "R5"),
+			asked("AA", "BB", "CC", "DD", "EE"), func(q Question) bool { return q.Target != "EE" }, nil},
+		{"a cycle in progress asks only its unused countries", fivePool("R1", "R2", "R3", "R4", "R5"),
+			asked("AA", "BB", "CC", "DD", "EE", "BB", "DD", "AA", "EE"), func(q Question) bool { return q.Target == "CC" }, nil},
 		{"look-alike flags fall back to a type without a flag", fivePool("R1", "R2", "R3", "R4", "R5"), others,
 			func(q Question) bool { return !flagType(q.Type) }, nil},
 		{"no other window type fits, so the type repeats", bordered, repeated,
@@ -420,4 +424,33 @@ func fiveCountries(t *testing.T) {
 			}
 		})
 	}
+	t.Run("three cycles ask each country once per cycle", func(t *testing.T) {
+		cat := fivePool("R1", "R2", "R3", "R4", "R5")
+		for seed := range uint64(20) {
+			rnd := newRand(seed)
+			var stored []Question
+			for range 3 * len(cat) {
+				q, err := Generate(cat, stored, rnd)
+				if err != nil {
+					t.Fatalf("seed %d position %d: %v", seed, len(stored), err)
+				}
+				stored = append(stored, q)
+			}
+			for c := range 3 {
+				var targets []string
+				for _, q := range stored[c*len(cat) : (c+1)*len(cat)] {
+					targets = append(targets, q.Target)
+				}
+				slices.Sort(targets)
+				if !slices.Equal(targets, []string{"AA", "BB", "CC", "DD", "EE"}) {
+					t.Fatalf("seed %d cycle %d: targets %v, want AA to EE once each", seed, c, targets)
+				}
+			}
+			for i := 1; i < len(stored); i++ {
+				if stored[i].Target == stored[i-1].Target {
+					t.Fatalf("seed %d position %d: target %s repeats back to back", seed, i, stored[i].Target)
+				}
+			}
+		}
+	})
 }

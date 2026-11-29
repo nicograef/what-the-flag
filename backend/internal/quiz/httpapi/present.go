@@ -176,7 +176,7 @@ func (p *presenter) state(st quiz.RunState) (runState, error) {
 			if out.Result.Fact, err = p.fact(last); err != nil {
 				return runState{}, err
 			}
-			if card := quiz.PickDidYouKnow(p.countries[last.Question.Target], st.Result.EndReason, st.ID); card != nil {
+			if card := quiz.PickDidYouKnow(p.countries[last.Question.Target], st.ID); card != nil {
 				if out.Result.DidYouKnow, err = p.didYouKnow(card); err != nil {
 					return runState{}, err
 				}
