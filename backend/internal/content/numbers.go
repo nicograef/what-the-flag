@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"math"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -73,6 +74,11 @@ func NumbersIn(lang, text string) []Number {
 	return nums
 }
 
+// Shows reports whether v, rounded to the number's shown precision, is the number.
+func (n Number) Shows(v float64) bool {
+	return math.Abs(math.Round(v/n.Unit)*n.Unit-n.Value) < n.Unit/1000
+}
+
 // NumberCheck returns each number of a text that equals no basis value at the text's shown precision.
 func NumberCheck(text country.Names, basis map[string]string) []string {
 	var values []float64
@@ -84,14 +90,7 @@ func NumberCheck(text country.Names, basis map[string]string) []string {
 	var bad []string
 	for _, t := range []struct{ lang, text string }{{"de", text.De}, {"en", text.En}} {
 		for _, n := range NumbersIn(t.lang, t.text) {
-			ok := false
-			for _, v := range values {
-				if math.Abs(math.Round(v/n.Unit)*n.Unit-n.Value) < n.Unit/1000 {
-					ok = true
-					break
-				}
-			}
-			if !ok {
+			if !slices.ContainsFunc(values, n.Shows) {
 				bad = append(bad, fmt.Sprintf("%s %q equals no basis value", t.lang, n.Text))
 			}
 		}
