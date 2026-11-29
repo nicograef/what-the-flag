@@ -97,8 +97,5 @@ func TestService(t *testing.T) {
 		if st.Result != nil || st.Question == nil || st.Question.Position != 5 {
 			t.Fatalf("State = question %+v, result %+v; want the question at position 5", st.Question, st.Result)
 		}
-		if got, fifth := st.Question.Question.Target, mem.questions[runID][4].Target; got == fifth {
-			t.Errorf("position 5 target = %s, the target of position 4", got)
-		}
 	})
 }

@@ -54,12 +54,12 @@ type question struct {
 	LimitMs  int64     `json:"limitMs"`
 }
 
-// Fact is present after a miss only, DidYouKnow after a miss whose target has shipped content.
+// DidYouKnow is present when the target has shipped content.
 type result struct {
 	Score      int         `json:"score"`
 	EndReason  string      `json:"endReason"`
-	Last       *missed     `json:"last"`
-	Fact       *fact       `json:"fact,omitempty"`
+	Last       missed      `json:"last"`
+	Fact       fact        `json:"fact"`
 	DidYouKnow *didYouKnow `json:"didYouKnow,omitempty"`
 	GlobalRank int         `json:"globalRank"`
 	Best       best        `json:"best"`
@@ -153,33 +153,34 @@ func (p *presenter) state(st quiz.RunState) (runState, error) {
 	}
 	if st.Result != nil {
 		out.Status = "finished"
-		out.Result = &result{
-			Score:      st.Result.Score,
-			EndReason:  string(st.Result.EndReason),
-			GlobalRank: st.Result.GlobalRank,
-			Best:       best{Score: st.Result.Best.Score, IsNew: st.Result.Best.IsNew, Previous: st.Result.Best.Previous},
-			ShareID:    uuid.UUID(st.Result.ShareID),
+		last := &st.Result.Last
+		prompt, options, err := p.question(last.Question)
+		if err != nil {
+			return runState{}, err
 		}
-		if last := st.Result.Last; last != nil {
-			prompt, options, err := p.question(last.Question)
-			if err != nil {
-				return runState{}, err
-			}
-			out.Result.Last = &missed{
+		out.Result = &result{
+			Score:     st.Result.Score,
+			EndReason: string(st.Result.EndReason),
+			Last: missed{
 				Position:      last.Position,
 				Type:          last.Question.Type.ID(),
 				Prompt:        prompt,
 				Options:       options,
 				CorrectOption: last.Question.Correct,
 				ChosenOption:  last.Chosen,
-			}
-			if out.Result.Fact, err = p.fact(last); err != nil {
+			},
+			GlobalRank: st.Result.GlobalRank,
+			Best:       best{Score: st.Result.Best.Score, IsNew: st.Result.Best.IsNew, Previous: st.Result.Best.Previous},
+			ShareID:    uuid.UUID(st.Result.ShareID),
+		}
+		f, err := p.fact(last)
+		if err != nil {
+			return runState{}, err
+		}
+		out.Result.Fact = *f
+		if card := quiz.PickDidYouKnow(p.countries[last.Question.Target], st.ID); card != nil {
+			if out.Result.DidYouKnow, err = p.didYouKnow(card); err != nil {
 				return runState{}, err
-			}
-			if card := quiz.PickDidYouKnow(p.countries[last.Question.Target], st.ID); card != nil {
-				if out.Result.DidYouKnow, err = p.didYouKnow(card); err != nil {
-					return runState{}, err
-				}
 			}
 		}
 	}

@@ -44,7 +44,7 @@ type Served struct {
 type Result struct {
 	Score      int
 	EndReason  EndReason
-	Last       *Missed
+	Last       Missed
 	GlobalRank int
 	Best       Best
 	ShareID    ShareID
@@ -207,14 +207,16 @@ func (s *Service) state(uow UnitOfWork, r *Run, now time.Time) (RunState, error)
 	if !r.Finished() {
 		return st, nil
 	}
-	st.Result = &Result{Score: r.Score, EndReason: r.EndReason, ShareID: r.ShareID}
-	if a := r.answer(r.Score); a != nil {
-		q, err := storedQuestion(uow, a.Position)
-		if err != nil {
-			return RunState{}, err
-		}
-		st.Result.Last = &Missed{Position: a.Position, Question: q, Chosen: a.Option}
+	a := r.answer(r.Score)
+	if a == nil {
+		return RunState{}, fmt.Errorf("finished run has no answer at position %d", r.Score)
 	}
+	q, err := storedQuestion(uow, a.Position)
+	if err != nil {
+		return RunState{}, err
+	}
+	st.Result = &Result{Score: r.Score, EndReason: r.EndReason, ShareID: r.ShareID,
+		Last: Missed{Position: a.Position, Question: q, Chosen: a.Option}}
 	return st, nil
 }
 

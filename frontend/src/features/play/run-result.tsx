@@ -236,21 +236,16 @@ export function RunResult({
         switch (section) {
           case "learningCard":
             return (
-              // Only the miss rows list the card, and only a miss sends `last` and `fact`.
-              result.last &&
-              result.fact && (
-                <LearningCard
-                  key={section}
-                  missed={result.last}
-                  fact={result.fact}
-                  end={result.endReason === "timeout" ? "timeout" : "wrong"}
-                />
-              )
+              <LearningCard
+                key={section}
+                missed={result.last}
+                fact={result.fact}
+                end={result.endReason}
+              />
             );
           case "didYouKnow":
             return (
-              result.didYouKnow &&
-              result.fact && (
+              result.didYouKnow && (
                 <DidYouKnowCard
                   key={section}
                   card={result.didYouKnow}
