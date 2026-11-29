@@ -85,6 +85,7 @@ A type gets a NOT variant only when all three hold:
 5. If no type fits, retry over every type under the same weights. `flag_name` fits every target, so every cycle reaches each pool country.
 
 - Type-first keeps the type shares stable: NOT and neighbour types fit only some targets.
+- A country that one of a level's types cannot ask about is drawn less often at that level and reaches its turn later in the cycle; France at level 1, which the continent question cannot ask about, is the one case.
 - Moving a type to another tier changes the subject ranks or the type table and game-rules.md. Stored rows hold type ids, so no migration is needed.
 - For a multi-valued answer, the correct value is a uniform draw.
 
