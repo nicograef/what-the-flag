@@ -46,8 +46,8 @@ export function useMedia(query: string): boolean {
   );
 }
 
-/** Whether the primary pointer is coarse: a hold label and the touch hints show then. */
-export function useCoarsePointer(): boolean {
+/** Whether the primary pointer is coarse: the hold label shows then. */
+function useCoarsePointer(): boolean {
   return useMedia("(pointer: coarse)");
 }
 
