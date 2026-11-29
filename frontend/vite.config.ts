@@ -5,7 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 
-/** Bakes the build's /assets/ paths into the service worker as its precache, and their and the shell's content hash as its cache name. */
+/** Bakes the build's /assets/ paths, Noto faces aside, into the service worker as its precache, and their and the shell's content hash as its cache name. */
 function serviceWorker(): Plugin {
   return {
     name: "service-worker",
@@ -14,7 +14,8 @@ function serviceWorker(): Plugin {
     enforce: "post",
     generateBundle(_options, bundle) {
       const precache = Object.keys(bundle)
-        .filter((file) => file.startsWith("assets/"))
+        // Noto faces load on demand: Caddy serves /assets/ immutable, so the browser cache keeps them.
+        .filter((file) => file.startsWith("assets/") && !file.includes("noto-"))
         .sort()
         .map((file) => `/${file}`);
       const shell = bundle["index.html"];
