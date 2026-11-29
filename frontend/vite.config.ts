@@ -37,6 +37,19 @@ function serviceWorker(): Plugin {
   };
 }
 
+/** Drops the woff sources Fontsource lists after each woff2, which every supported browser reads, so the build emits no .woff. */
+const woff2Only = {
+  postcssPlugin: "woff2-only",
+  Declaration: {
+    src(decl: { value: string }) {
+      decl.value = decl.value
+        .split(/,(?=\s*url\()/)
+        .filter((source) => !/format\(["']woff["']\)/.test(source))
+        .join(",");
+    },
+  },
+};
+
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss(), serviceWorker()],
@@ -52,6 +65,7 @@ export default defineConfig({
       },
     },
   },
+  css: { postcss: { plugins: [woff2Only] } },
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),
