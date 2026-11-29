@@ -5,6 +5,7 @@ import (
 	"net"
 	"net/http"
 	"strconv"
+	"strings"
 
 	"github.com/google/uuid"
 	"golang.org/x/text/language"
@@ -107,15 +108,21 @@ func writePage(w http.ResponseWriter, status int, page []byte) {
 	_, _ = w.Write(page) //nolint:gosec // G705: html/template escaped every field of page.
 }
 
-// requestHost returns the request's host and its name without a port, which the image paints and caches by.
-// It refuses a name that is empty or longer than a DNS name's 253 bytes.
+// requestHost returns the request's host and its name without a port, lowercased and without a trailing dot,
+// which the image paints and caches by. It refuses a name that is empty or longer than a DNS name's 253 bytes.
 func requestHost(r *http.Request) (host, name string, err error) {
-	host, name = r.Host, r.Host
-	if n, _, err := net.SplitHostPort(host); err == nil {
-		name = n
+	host = strings.ToLower(r.Host)
+	name, port, splitErr := net.SplitHostPort(host)
+	if splitErr != nil {
+		name, port = host, ""
 	}
+	name = strings.TrimSuffix(name, ".")
 	if name == "" || len(name) > 253 {
 		return "", "", errInvalidHost
+	}
+	host = name
+	if port != "" {
+		host = net.JoinHostPort(name, port)
 	}
 	return host, name, nil
 }

@@ -809,26 +809,26 @@ func TestSharePreviewImage(t *testing.T) {
 
 func TestSharePreviewPage(t *testing.T) {
 	srv := newServer(t)
-	origin := "https://" + strings.TrimPrefix(srv.URL, "http://")
 	for _, tt := range []struct {
-		name, lang, html, title, description, alt, locale, l string
+		name, lang, host, origin, html, title, description, alt, locale, l string
 	}{
-		{"de", "de-DE,de;q=0.9", "de", "Zoë fordert dich heraus: 4 in Folge", "Eigenes Spiel, gleiche Regeln. Schaffst du 5?",
+		{"de", "de-DE,de;q=0.9", "", "https://" + strings.TrimPrefix(srv.URL, "http://"), "de",
+			"Zoë fordert dich heraus: 4 in Folge", "Eigenes Spiel, gleiche Regeln. Schaffst du 5?",
 			"Zoë mit 4 in Folge bei What The Flag", "de_DE", "de"},
-		{"en", "en-GB", "en", "Zoë challenges you: 4 in a row", "Your own game, same rules. Can you get 5?",
-			"Zoë with 4 in a row on What The Flag", "en_US", "en"},
+		{"en", "en-GB", "WhAt-ThE-fLaG.de.", "https://what-the-flag.de", "en", "Zoë challenges you: 4 in a row",
+			"Your own game, same rules. Can you get 5?", "Zoë with 4 in a row on What The Flag", "en_US", "en"},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			c := newClient(t, srv)
 			shareID := finishedShare(t, c, "Zoë", 4)
 			t.Cleanup(func() { hideSharer(t, shareID) })
-			resp := c.getLang("/api/shares/"+shareID+"/preview", tt.lang)
+			resp := c.getPage("/api/shares/"+shareID+"/preview", tt.lang, tt.host)
 			if cookies := resp.Header.Values("Set-Cookie"); len(cookies) != 0 {
 				t.Fatalf("the preview page set cookies %v", cookies)
 			}
 			lang, metas := expectPage(t, resp, http.StatusOK)
-			shareURL := origin + "/s/" + shareID
-			image := origin + "/api/shares/" + shareID + "/preview.png?l=" + tt.l + "&v=1"
+			shareURL := tt.origin + "/s/" + shareID
+			image := tt.origin + "/api/shares/" + shareID + "/preview.png?l=" + tt.l + "&v=1"
 			want := map[string]string{
 				"og:type": "website", "og:site_name": "What The Flag", "og:title": tt.title, "og:url": shareURL,
 				"og:locale": tt.locale, "og:image": image, "og:image:type": "image/png", "og:image:width": "1200",
@@ -844,7 +844,7 @@ func TestSharePreviewPage(t *testing.T) {
 					t.Fatalf("%s = %q, want %q", k, metas[k], v)
 				}
 			}
-			expectPreview(t, c.get(strings.TrimPrefix(image, origin)))
+			expectPreview(t, c.get(strings.TrimPrefix(image, tt.origin)))
 		})
 	}
 	t.Run("not_found", func(t *testing.T) {
