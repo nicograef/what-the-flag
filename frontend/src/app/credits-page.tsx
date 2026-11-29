@@ -25,11 +25,11 @@ export function CreditsPage(): ReactNode {
         <h2 id="sources" className={sectionTitle}>
           {t.sourcesTitle}
         </h2>
-        <ul className="flex flex-col border-b">
+        <ul className="flex flex-col border-b border-rule">
           {t.sources.map((source) => (
             <li
               key={source.name}
-              className="flex min-h-14 items-center justify-between gap-3 border-t py-2"
+              className="flex min-h-14 items-center justify-between gap-3 border-t border-rule py-2"
             >
               <span className="flex min-w-0 flex-col gap-0.5">
                 <a

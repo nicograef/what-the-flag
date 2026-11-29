@@ -24,7 +24,7 @@ function RankRow({ entry }: { entry: Entry }): ReactNode {
     <li
       aria-current={entry.own ? "true" : undefined}
       className={cn(
-        "flex min-h-[46px] items-center gap-3 border-b px-4 last:border-b-0",
+        "flex min-h-[46px] items-center gap-3 border-b border-rule px-4 last:border-b-0",
         entry.own && "outline-2 -outline-offset-2 outline-emphasis",
       )}
     >
@@ -41,7 +41,10 @@ function RankRow({ entry }: { entry: Entry }): ReactNode {
       </span>
       <span className="flex min-w-0 flex-1 items-center gap-1.5">
         <span
-          className={cn("truncate", topThree ? "font-extrabold" : "font-semibold")}
+          className={cn(
+            "truncate",
+            topThree ? "font-extrabold" : "font-semibold",
+          )}
         >
           {entry.name}
         </span>
@@ -68,7 +71,7 @@ function Board({ entries }: { entries: Entry[] }): ReactNode {
     );
   }
   return (
-    <ol className="-mx-4 mt-3.5 flex flex-col border-t-2 text-[19px]">
+    <ol className="-mx-4 mt-3.5 flex flex-col border-t-2 border-rule text-[19px]">
       {entries.map((entry, i) => (
         // Names repeat and ranks tie; the position is the entry's identity.
         <RankRow key={i} entry={entry} />
@@ -97,7 +100,7 @@ function PlayAction({ me }: { me: Me | undefined }): ReactNode {
   });
 
   return (
-    <div className="sticky bottom-0 -mx-4 mt-auto -mb-6 flex flex-col gap-2 border-t-2 bg-background px-4 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+    <div className="sticky bottom-0 -mx-4 mt-auto -mb-6 flex flex-col gap-2 border-t-2 border-rule bg-background px-4 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
       {start.isError && (
         <p role="alert" className="text-[15px] text-danger">
           {playError(start.error, locale)}
