@@ -94,16 +94,16 @@ Runs in parallel with Phase 2: it touches only `backend/` files, Phase 2 only `f
 
 ### Acceptance criteria
 
-- [ ] The layout fits every box inside 1200×630 for (1,1), (1,2), (2,1) and (2,2) lines: `cd backend && go test -count=1 -v -run 'TestLayout' ./internal/preview/ | grep -q -- '--- PASS: TestLayout'`
-- [ ] Coverage rejects "سارا" and "李明" and accepts "Zoë" and "Złoty": `cd backend && go test -count=1 -v -run 'TestCovers' ./internal/preview/ | grep -q -- '--- PASS: TestCovers'`
-- [ ] The strings match the PRD table literally: `cd backend && go test -count=1 -v -run 'TestStrings' ./internal/preview/ | grep -q -- '--- PASS: TestStrings'`
-- [ ] The preview core imports no HTTP code: `grep -q 'internal/preview/\*.go' backend/.golangci.yml`
-- [ ] The image route answers 200 `image/png`, 1200×630, under 300000 bytes, with `public, max-age=3600` and no `Set-Cookie`: `flock /tmp/wtf-gate.lock make POSTGRES_DB=wtf_sharing be-integration TEST_ARGS='-count=1 -v -run=TestSharePreviewImage/renders' | grep -q -- '--- PASS: TestSharePreviewImage/renders'`
-- [ ] It answers 404 `share_not_found` for "nope", an unknown uuid, a playing run and a hidden run: `flock /tmp/wtf-gate.lock make POSTGRES_DB=wtf_sharing be-integration TEST_ARGS='-count=1 -v -run=TestSharePreviewImage/not_found' | grep -q -- '--- PASS: TestSharePreviewImage/not_found'`
-- [ ] A hide after a cached render turns the next fetch into 404: `flock /tmp/wtf-gate.lock make POSTGRES_DB=wtf_sharing be-integration TEST_ARGS='-count=1 -v -run=TestSharePreviewImage/hidden_after_cache' | grep -q -- '--- PASS: TestSharePreviewImage/hidden_after_cache'`
-- [ ] The preview bucket refuses with 429 and `Retry-After` while `/api/shares/{id}` still answers 200: `flock /tmp/wtf-gate.lock make POSTGRES_DB=wtf_sharing be-integration TEST_ARGS='-count=1 -v -run=TestPreviewRateLimit' | grep -q -- '--- PASS: TestPreviewRateLimit'`
-- [ ] The lead reads three preview PNGs: `rm -rf /tmp/wtf-preview && PREVIEW_DIR=/tmp/wtf-preview flock /tmp/wtf-gate.lock make POSTGRES_DB=wtf_sharing be-integration TEST_ARGS='-count=1 -run=TestSharePreviewImage/renders' && test -s /tmp/wtf-preview/latin-de.png -a -s /tmp/wtf-preview/long-en.png -a -s /tmp/wtf-preview/cyrillic-de.png`
-- [ ] The gate passes: `flock /tmp/wtf-gate.lock make POSTGRES_DB=wtf_sharing check`
+- [x] The layout fits every box inside 1200×630 for (1,1), (1,2), (2,1) and (2,2) lines: `cd backend && go test -count=1 -v -run 'TestLayout' ./internal/preview/ | grep -q -- '--- PASS: TestLayout'`
+- [x] Coverage rejects "سارا" and "李明" and accepts "Zoë" and "Złoty": `cd backend && go test -count=1 -v -run 'TestCovers' ./internal/preview/ | grep -q -- '--- PASS: TestCovers'`
+- [x] The strings match the PRD table literally: `cd backend && go test -count=1 -v -run 'TestStrings' ./internal/preview/ | grep -q -- '--- PASS: TestStrings'`
+- [x] The preview core imports no HTTP code: `grep -q 'internal/preview/\*.go' backend/.golangci.yml`
+- [x] The image route answers 200 `image/png`, 1200×630, under 300000 bytes, with `public, max-age=3600` and no `Set-Cookie`: `flock /tmp/wtf-gate.lock make POSTGRES_DB=wtf_sharing be-integration TEST_ARGS='-count=1 -v -run=TestSharePreviewImage/renders' | grep -q -- '--- PASS: TestSharePreviewImage/renders'`
+- [x] It answers 404 `share_not_found` for "nope", an unknown uuid, a playing run and a hidden run: `flock /tmp/wtf-gate.lock make POSTGRES_DB=wtf_sharing be-integration TEST_ARGS='-count=1 -v -run=TestSharePreviewImage/not_found' | grep -q -- '--- PASS: TestSharePreviewImage/not_found'`
+- [x] A hide after a cached render turns the next fetch into 404: `flock /tmp/wtf-gate.lock make POSTGRES_DB=wtf_sharing be-integration TEST_ARGS='-count=1 -v -run=TestSharePreviewImage/hidden_after_cache' | grep -q -- '--- PASS: TestSharePreviewImage/hidden_after_cache'`
+- [x] The preview bucket refuses with 429 and `Retry-After` while `/api/shares/{id}` still answers 200: `flock /tmp/wtf-gate.lock make POSTGRES_DB=wtf_sharing be-integration TEST_ARGS='-count=1 -v -run=TestPreviewRateLimit' | grep -q -- '--- PASS: TestPreviewRateLimit'`
+- [x] The lead reads three preview PNGs: `rm -rf /tmp/wtf-preview && PREVIEW_DIR=/tmp/wtf-preview flock /tmp/wtf-gate.lock make POSTGRES_DB=wtf_sharing be-integration TEST_ARGS='-count=1 -run=TestSharePreviewImage/renders' && test -s /tmp/wtf-preview/latin-de.png -a -s /tmp/wtf-preview/long-en.png -a -s /tmp/wtf-preview/cyrillic-de.png`
+- [x] The gate passes: `flock /tmp/wtf-gate.lock make POSTGRES_DB=wtf_sharing check`
 
 ## Phase 2: Share sheet around the story image
 
@@ -146,15 +146,15 @@ Runs in parallel with Phase 1: it touches only `frontend/` files, Phase 1 only `
 
 ### Acceptance criteria
 
-- [ ] The share data builder returns each table row: `cd frontend && pnpm vitest run src/features/play/share-text.test.ts -t "share data" | grep -E "Tests +[0-9]+ passed"`
-- [ ] The story layout fits a two-line link: `cd frontend && pnpm vitest run src/features/play/story-image.test.ts -t "2 link lines" | grep -E "Tests +[0-9]+ passed"`
-- [ ] Share failures, cancels and copy failures behave as the PRD says: `cd frontend && pnpm vitest run src/features/play/play.test.tsx -t "share feedback" | grep -E "Tests +[0-9]+ passed"`
-- [ ] Without an image, share sends `{ text }` and copy writes the same text: `cd frontend && pnpm vitest run src/features/play/play.test.tsx -t "(shares the run|copies text and link)" | grep -E "Tests +2 passed"`
-- [ ] The story row is gone: `test ! -e frontend/src/features/play/story-row.tsx`
-- [ ] The file-alone story share and the status hack are gone: `! grep -rnE "storyShare|empty:absolute" frontend/src`
-- [ ] The sheet shows the image as the canvas, never through an `img`: `! grep -n "<img" frontend/src/features/play/share-sheet.tsx`
-- [ ] The lead reads both sheets in both themes at 375×667 and 390×844: `rm -rf /tmp/wtf-ui/sharing && cd frontend && flock /tmp/wtf-gate.lock env LD_LIBRARY_PATH=/tmp/wtf-ux/libs/usr/lib/x86_64-linux-gnu FONTCONFIG_FILE=/tmp/wtf-ux/fc/fonts.conf NODE_PATH=/tmp/wtf-ui-pw/node_modules node scripts/shoot-screens.cjs sharing share-sheet share-sheet-native && test -s /tmp/wtf-ui/sharing/share-sheet-native-light-375x667.png`
-- [ ] The gate passes: `flock /tmp/wtf-gate.lock make POSTGRES_DB=wtf_sharing check`
+- [x] The share data builder returns each table row: `cd frontend && pnpm vitest run src/features/play/share-text.test.ts -t "share data" | grep -E "Tests +[0-9]+ passed"`
+- [x] The story layout fits a two-line link: `cd frontend && pnpm vitest run src/features/play/story-image.test.ts -t "2 link lines" | grep -E "Tests +[0-9]+ passed"`
+- [x] Share failures, cancels and copy failures behave as the PRD says: `cd frontend && pnpm vitest run src/features/play/play.test.tsx -t "share feedback" | grep -E "Tests +[0-9]+ passed"`
+- [x] Without an image, share sends `{ text }` and copy writes the same text: `cd frontend && pnpm vitest run src/features/play/play.test.tsx -t "(shares the run|copies text and link)" | grep -E "Tests +2 passed"`
+- [x] The story row is gone: `test ! -e frontend/src/features/play/story-row.tsx`
+- [x] The file-alone story share and the status hack are gone: `! grep -rnE "storyShare|empty:absolute" frontend/src`
+- [x] The sheet shows the image as the canvas, never through an `img`: `! grep -n "<img" frontend/src/features/play/share-sheet.tsx`
+- [x] The lead reads both sheets in both themes at 375×667 and 390×844: `rm -rf /tmp/wtf-ui/sharing && cd frontend && flock /tmp/wtf-gate.lock env LD_LIBRARY_PATH=/tmp/wtf-ux/libs/usr/lib/x86_64-linux-gnu FONTCONFIG_FILE=/tmp/wtf-ux/fc/fonts.conf NODE_PATH=/tmp/wtf-ui-pw/node_modules node scripts/shoot-screens.cjs sharing share-sheet share-sheet-native && test -s /tmp/wtf-ui/sharing/share-sheet-native-light-375x667.png`
+- [x] The gate passes: `flock /tmp/wtf-gate.lock make POSTGRES_DB=wtf_sharing check`
 
 ## Phase 3: Link preview for crawlers
 
@@ -192,13 +192,13 @@ Runs beside Phase 2 if Phase 2 is still open: it touches `backend/`, `reverse-pr
 
 ### Acceptance criteria
 
-- [ ] The page names sharer, score and target in German with absolute `og:url` and `og:image`: `flock /tmp/wtf-gate.lock make POSTGRES_DB=wtf_sharing be-integration TEST_ARGS='-count=1 -v -run=TestSharePreviewPage/de' | grep -q -- '--- PASS: TestSharePreviewPage/de'`
-- [ ] `Accept-Language: en-GB` gets the English title and `l=en`: `flock /tmp/wtf-gate.lock make POSTGRES_DB=wtf_sharing be-integration TEST_ARGS='-count=1 -v -run=TestSharePreviewPage/en' | grep -q -- '--- PASS: TestSharePreviewPage/en'`
-- [ ] An unparsable, playing or hidden share gets 404 and the generic page with `og.png`: `flock /tmp/wtf-gate.lock make POSTGRES_DB=wtf_sharing be-integration TEST_ARGS='-count=1 -v -run=TestSharePreviewPage/not_found' | grep -q -- '--- PASS: TestSharePreviewPage/not_found'`
-- [ ] The page route draws from the preview bucket: `flock /tmp/wtf-gate.lock make POSTGRES_DB=wtf_sharing be-integration TEST_ARGS='-count=1 -v -run=TestPreviewRateLimit' | grep -q -- '--- PASS: TestPreviewRateLimit'`
-- [ ] The smoke script checks the crawler path: `grep -q 'ok preview' scripts/smoke.sh`
-- [ ] Through the edge, a crawler gets the personal preview and its image, and curl gets the SPA root: `flock /tmp/wtf-gate.lock make e2e`
-- [ ] The gate passes: `flock /tmp/wtf-gate.lock make POSTGRES_DB=wtf_sharing check`
+- [x] The page names sharer, score and target in German with absolute `og:url` and `og:image`: `flock /tmp/wtf-gate.lock make POSTGRES_DB=wtf_sharing be-integration TEST_ARGS='-count=1 -v -run=TestSharePreviewPage/de' | grep -q -- '--- PASS: TestSharePreviewPage/de'`
+- [x] `Accept-Language: en-GB` gets the English title and `l=en`: `flock /tmp/wtf-gate.lock make POSTGRES_DB=wtf_sharing be-integration TEST_ARGS='-count=1 -v -run=TestSharePreviewPage/en' | grep -q -- '--- PASS: TestSharePreviewPage/en'`
+- [x] An unparsable, playing or hidden share gets 404 and the generic page with `og.png`: `flock /tmp/wtf-gate.lock make POSTGRES_DB=wtf_sharing be-integration TEST_ARGS='-count=1 -v -run=TestSharePreviewPage/not_found' | grep -q -- '--- PASS: TestSharePreviewPage/not_found'`
+- [x] The page route draws from the preview bucket: `flock /tmp/wtf-gate.lock make POSTGRES_DB=wtf_sharing be-integration TEST_ARGS='-count=1 -v -run=TestPreviewRateLimit' | grep -q -- '--- PASS: TestPreviewRateLimit'`
+- [x] The smoke script checks the crawler path: `grep -q 'ok preview' scripts/smoke.sh`
+- [x] Through the edge, a crawler gets the personal preview and its image, and curl gets the SPA root: `flock /tmp/wtf-gate.lock make e2e`
+- [x] The gate passes: `flock /tmp/wtf-gate.lock make POSTGRES_DB=wtf_sharing check`
 
 ## Phase 4: Docs
 
