@@ -26,7 +26,7 @@ Owner rulings (2026-11-29):
   - A language without a usable row gets a `written` set from a cited source. Only judged items ship.
 - **Fonts.**
   - Static `@fontsource/noto-*` packages (OFL-1.1) at weight 700. Vai and Tifinagh exist only at 400.
-  - Tibetan uses `noto-serif-tibetan`, since no Noto Sans Tibetan exists. Devanagari reuses Baloo 2's own Devanagari subset from the installed package.
+  - Tibetan uses `noto-serif-tibetan`, since no Noto Sans Tibetan exists. Devanagari uses `noto-sans-devanagari`, so no script face depends on the UI font.
   - Each face goes into `fonts.css` with its package's `unicode-range`, one face per Fontsource subset the script needs. Examples: cyrillic and cyrillic-ext, greek and greek-ext.
   - The family is "WTF Scripts", after Baloo 2 in `--font-sans`.
   - Japanese, Chinese and Korean are sliced and overlap on Han. `fonts.css` imports their packages' `700.css`, and `:lang(ja)`, `:lang(zh)` and `:lang(ko)` pick the family; the card sets `lang` on each word.
@@ -60,10 +60,6 @@ Owner rulings (2026-11-29):
 - **Wiktionary rows.** English likely has none, since the source page is the English entry. Many regional languages will need written sets. A language whose five words no reliable source confirms stays without a set; its reason goes in the phase 3 commit body.
 - **Duplicates.** For a player in German or English, those sets' words repeat the meanings under them. The owner accepted this.
 - **Coverage is not glyph presence.** The font test proves `unicode-range` coverage only. The render check proves the glyphs.
-- **Run state, 2026-11-29.**
-  - Lane `vocab` (`../what-the-flag-wt/w14/vocab/repo`) writes sets for 31 official languages. Its `4cfc3c8` adds Baloo 2's Vietnamese subset.
-  - Lane `endless` changes runs and the contract tests.
-  - Both land before this plan starts.
 
 ## Phase 1: Self-hosted fonts for every script
 
@@ -81,7 +77,6 @@ Owner rulings (2026-11-29):
 
 - Install the static Noto packages with `pnpm add`.
 - Add `frontend/src/fonts.css`, imported by `index.css`. It declares "WTF Scripts" with one `@font-face` per needed Fontsource subset, and imports the JP, SC and KR `700.css` files with `:lang()` rules.
-- Add Baloo 2's Devanagari subset to `index.css`.
 - Put "WTF Scripts" after Baloo 2 in `--font-sans`.
 - `serviceWorker()` leaves out every asset whose name holds `noto-`.
 - `NOTICE` gains a Fonts entry naming Baloo 2 and Noto under the OFL-1.1.
@@ -93,7 +88,7 @@ Owner rulings (2026-11-29):
 
 - [ ] Every non-whitespace code point of every shipped phrase word and transliteration falls in a declared `unicode-range`: `cd frontend && pnpm vitest run src/fonts.test.ts`.
 - [ ] The precache holds no Noto file: `cd frontend && pnpm build && grep -c noto- dist/sw.js` prints 0.
-- [ ] The build emits every subset, and the loop prints nothing: `for s in cyrillic greek arabic ethiopic canadian-aboriginal tibetan tifinagh bengali cherokee thaana hebrew armenian georgian khmer lao myanmar gurmukhi sinhala tamil telugu thai vai; do ls frontend/dist/assets | grep -q "^noto-.*$s" || echo $s; done`.
+- [ ] The build emits every subset, and the loop prints nothing: `for s in cyrillic greek arabic devanagari ethiopic canadian-aboriginal tibetan tifinagh bengali cherokee thaana hebrew armenian georgian khmer lao myanmar gurmukhi sinhala tamil telugu thai vai; do ls frontend/dist/assets | grep -q "^noto-.*$s" || echo $s; done`.
 - [ ] The screenshot shows every sample word without a box. It runs under `flock /tmp/wtf-gate.lock` with `LD_LIBRARY_PATH=/tmp/wtf-ux/libs/usr/lib/x86_64-linux-gnu FONTCONFIG_FILE=/tmp/wtf-ux/fc/fonts.conf NODE_PATH=/tmp/wtf-ui-pw/node_modules`. It serves `frontend/dist` with the sample page and saves `/tmp/wtf-scripts.png` for the lead to read.
 - [ ] The full gate passes: `make check`.
 
@@ -127,15 +122,15 @@ Owner rulings (2026-11-29):
 
 ### Acceptance criteria
 
-- [ ] Table rows pin the new eligibility: `cd backend && go test ./internal/content/ -run 'TestCheckPhraseSet|TestPhraseSetsFor'`.
+- [x] Table rows pin the new eligibility: `cd backend && go test ./internal/content/ -run 'TestCheckPhraseSet|TestPhraseSetsFor'`.
   - A regional-only language is accepted.
   - `de` is accepted.
   - A language neither official nor regional anywhere is rejected.
   - A set limited to a country where its language is regional is accepted.
-- [ ] Derived sets exist for Welsh and Basque (regional-only) and German, and the command prints True: `python3 -I -c "import json;ids={i['id'] for i in json.load(open('data/generated/phrase-sets.derived.json'))['items']};print({'phrases.cy','phrases.eu','phrases.de'}<=ids)"`.
-- [ ] The importer tests pass with the new warnings: `cd backend && go test ./cmd/importdata/`.
-- [ ] No doc keeps the official-only or UI-language rule, and the command prints nothing: `grep -rnE "other than German and English|get no phrase set|is a UI language|124 official languages|in an official language" docs --exclude-dir=plans`.
-- [ ] The full gate passes: `make check` and `make be-integration`.
+- [x] Derived sets exist for Welsh and Basque (regional-only) and German, and the command prints True: `python3 -I -c "import json;ids={i['id'] for i in json.load(open('data/generated/phrase-sets.derived.json'))['items']};print({'phrases.cy','phrases.eu','phrases.de'}<=ids)"`.
+- [x] The importer tests pass with the new warnings: `cd backend && go test ./cmd/importdata/`.
+- [x] No doc keeps the official-only or UI-language rule, and the command prints nothing: `grep -rnE "other than German and English|get no phrase set|is a UI language|124 official languages|in an official language" docs --exclude-dir=plans`.
+- [x] The full gate passes: `make check` and `make be-integration`.
 
 ## Phase 3: Judge and fill every language
 
