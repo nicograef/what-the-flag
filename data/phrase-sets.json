@@ -1,9 +1,1819 @@
 {
   "judgements": [
     {
+      "id": "phrases.af",
+      "status": "accepted",
+      "hash": "b91685779a22"
+    },
+    {
+      "id": "phrases.am",
+      "status": "edited",
+      "hash": "cb6eb81690ac",
+      "words": [
+        {
+          "key": "hello",
+          "word": "ሰላም",
+          "transliteration": "sälam"
+        },
+        {
+          "key": "thanks",
+          "word": "አመሰግናለሁ",
+          "transliteration": "ʾämäsägnalähu"
+        },
+        {
+          "key": "bye",
+          "word": "ደኅና ሁን",
+          "transliteration": "däḫna hun"
+        },
+        {
+          "key": "yes",
+          "word": "አዎን",
+          "transliteration": "ʾäwon"
+        },
+        {
+          "key": "no",
+          "word": "የለም",
+          "transliteration": "yäläm"
+        }
+      ],
+      "reason": "The thanks spelling ኣመሰገናልሎ is non-standard; the everyday Amharic form is አመሰግናለሁ."
+    },
+    {
+      "id": "phrases.ar",
+      "status": "edited",
+      "hash": "c7ab61e2219d",
+      "words": [
+        {
+          "key": "hello",
+          "word": "السلام عليكم",
+          "transliteration": "as-salāmu ʿalaykum"
+        },
+        {
+          "key": "thanks",
+          "word": "شكرا",
+          "transliteration": "šukran"
+        },
+        {
+          "key": "bye",
+          "word": "مع السلامة",
+          "transliteration": "maʿa s-salāma"
+        },
+        {
+          "key": "yes",
+          "word": "نعم",
+          "transliteration": "naʿam"
+        },
+        {
+          "key": "no",
+          "word": "لا",
+          "transliteration": "lā"
+        }
+      ],
+      "reason": "Transliterations used the IPA letter ʕ; standard romanisation writes ʿayn as ʿ."
+    },
+    {
+      "id": "phrases.ay",
+      "status": "rejected",
+      "hash": "20cd0c1c8a08",
+      "reason": "Wiktionary yields one word only; a set needs four and the rest is unsourced."
+    },
+    {
+      "id": "phrases.az",
+      "status": "edited",
+      "hash": "b64c9138b6bd",
+      "words": [
+        {
+          "key": "hello",
+          "word": "salam"
+        },
+        {
+          "key": "thanks",
+          "word": "sağ ol"
+        },
+        {
+          "key": "bye",
+          "word": "xudahafiz"
+        },
+        {
+          "key": "yes",
+          "word": "bəli"
+        },
+        {
+          "key": "no",
+          "word": "yox"
+        }
+      ],
+      "reason": "təşəkkür alone is the noun 'gratitude'; the everyday thanks is 'sağ ol'."
+    },
+    {
+      "id": "phrases.be",
+      "status": "edited",
+      "hash": "d5753843f8a9",
+      "words": [
+        {
+          "key": "hello",
+          "word": "вітаю",
+          "transliteration": "vitaju"
+        },
+        {
+          "key": "thanks",
+          "word": "дзякуй",
+          "transliteration": "dziakuj"
+        },
+        {
+          "key": "bye",
+          "word": "да пабачэння",
+          "transliteration": "da pabačennia"
+        },
+        {
+          "key": "yes",
+          "word": "так",
+          "transliteration": "tak"
+        },
+        {
+          "key": "no",
+          "word": "не",
+          "transliteration": "nie"
+        }
+      ],
+      "reason": "Transliterations carried stress accents; replaced with the official Belarusian national romanisation."
+    },
+    {
+      "id": "phrases.bg",
+      "status": "edited",
+      "hash": "0ae73f24c5e3",
+      "words": [
+        {
+          "key": "hello",
+          "word": "здрасти",
+          "transliteration": "zdrasti"
+        },
+        {
+          "key": "thanks",
+          "word": "благодаря",
+          "transliteration": "blagodarya"
+        },
+        {
+          "key": "bye",
+          "word": "довиждане",
+          "transliteration": "dovizhdane"
+        },
+        {
+          "key": "yes",
+          "word": "да",
+          "transliteration": "da"
+        },
+        {
+          "key": "no",
+          "word": "не",
+          "transliteration": "ne"
+        }
+      ],
+      "reason": "Transliterations carried stress accents; replaced with Bulgaria's official Streamlined System."
+    },
+    {
+      "id": "phrases.bm",
+      "status": "rejected",
+      "hash": "dd7e8257bc3c",
+      "reason": "Wiktionary yields one word only; a set needs four and the rest is unsourced."
+    },
+    {
+      "id": "phrases.bn",
+      "status": "edited",
+      "hash": "e5fef181d35a",
+      "words": [
+        {
+          "key": "hello",
+          "word": "আসসালামু আলাইকুম",
+          "transliteration": "assalamu alaikum"
+        },
+        {
+          "key": "thanks",
+          "word": "ধন্যবাদ",
+          "transliteration": "dhonnobad"
+        },
+        {
+          "key": "bye",
+          "word": "বিদায়",
+          "transliteration": "biday"
+        },
+        {
+          "key": "yes",
+          "word": "হ্যাঁ",
+          "transliteration": "hyã"
+        },
+        {
+          "key": "no",
+          "word": "না",
+          "transliteration": "na"
+        }
+      ],
+      "reason": "Transliterations 'bidaẏ' and 'hễ' use obscure diacritics; replaced with readable forms matching the other words."
+    },
+    {
+      "id": "phrases.bs",
+      "status": "accepted",
+      "hash": "e683812b6ec5"
+    },
+    {
+      "id": "phrases.ca",
+      "status": "accepted",
+      "hash": "8ec4cdecff23"
+    },
+    {
+      "id": "phrases.ckb",
+      "status": "edited",
+      "hash": "780fafd50576",
+      "words": [
+        {
+          "key": "hello",
+          "word": "سڵاو",
+          "transliteration": "silaw"
+        },
+        {
+          "key": "thanks",
+          "word": "سوپاس",
+          "transliteration": "supas"
+        },
+        {
+          "key": "bye",
+          "word": "خوا حافیز",
+          "transliteration": "xwa hafîz"
+        },
+        {
+          "key": "yes",
+          "word": "ئەرێ",
+          "transliteration": "erê"
+        },
+        {
+          "key": "no",
+          "word": "نا",
+          "transliteration": "na"
+        }
+      ],
+      "reason": "Only three words; added the certain hello سڵاو and no نا, and fixed the nonstandard ḧ in xwa hafîz."
+    },
+    {
+      "id": "phrases.cs",
+      "status": "accepted",
+      "hash": "3e1557db351d"
+    },
+    {
+      "id": "phrases.da",
+      "status": "accepted",
+      "hash": "c0082431fee0"
+    },
+    {
+      "id": "phrases.dv",
+      "status": "rejected",
+      "hash": "d521e2f6a1c1",
+      "reason": "Wiktionary yields two words only; a set needs four and the rest is unsourced."
+    },
+    {
+      "id": "phrases.dz",
+      "status": "rejected",
+      "hash": "aab7750131c1",
+      "reason": "Wiktionary yields one word only, in Wylie a player cannot read; a set needs four."
+    },
+    {
+      "id": "phrases.el",
+      "status": "accepted",
+      "hash": "a562ad22b5f3"
+    },
+    {
+      "id": "phrases.es",
+      "status": "accepted",
+      "hash": "6ef71b06ed9b"
+    },
+    {
+      "id": "phrases.et",
+      "status": "accepted",
+      "hash": "ab87b82f78c0"
+    },
+    {
+      "id": "phrases.fa",
+      "status": "edited",
+      "hash": "38d18fc95a1c",
+      "words": [
+        {
+          "key": "hello",
+          "word": "سلام",
+          "transliteration": "salām"
+        },
+        {
+          "key": "thanks",
+          "word": "ممنونم",
+          "transliteration": "mamnunam"
+        },
+        {
+          "key": "bye",
+          "word": "خداحافظ",
+          "transliteration": "khodāhāfez"
+        },
+        {
+          "key": "yes",
+          "word": "بله",
+          "transliteration": "bale"
+        },
+        {
+          "key": "no",
+          "word": "نه",
+          "transliteration": "na"
+        }
+      ],
+      "reason": "آری and نی are Dari/archaic, but this set serves Iran: Iranian bale/na; transliterations unified."
+    },
+    {
+      "id": "phrases.ff",
+      "status": "rejected",
+      "hash": "2faa0b2bc992",
+      "reason": "Only two words, 'mihofnima' is no common Fula greeting, and Fula's dialects differ by country."
+    },
+    {
+      "id": "phrases.fi",
+      "status": "accepted",
+      "hash": "704847ad0523"
+    },
+    {
+      "id": "phrases.fil",
+      "status": "accepted",
+      "hash": "40c9612dbacc"
+    },
+    {
+      "id": "phrases.fj",
+      "status": "accepted",
+      "hash": "45018bbebf0c"
+    },
+    {
+      "id": "phrases.fr",
+      "status": "edited",
+      "hash": "a99eae3bda74",
+      "words": [
+        {
+          "key": "hello",
+          "word": "bonjour"
+        },
+        {
+          "key": "thanks",
+          "word": "merci"
+        },
+        {
+          "key": "bye",
+          "word": "au revoir"
+        },
+        {
+          "key": "yes",
+          "word": "oui"
+        },
+        {
+          "key": "no",
+          "word": "non"
+        }
+      ],
+      "reason": "'bon vent' is a rare idiom; the everyday French goodbye is 'au revoir'."
+    },
+    {
+      "id": "phrases.ga",
+      "status": "accepted",
+      "hash": "2188198ffbab"
+    },
+    {
+      "id": "phrases.gil",
+      "status": "rejected",
+      "hash": "8d566ab175e0",
+      "reason": "Wiktionary yields two words only; a set needs four and the rest is unsourced."
+    },
+    {
+      "id": "phrases.ha",
+      "status": "rejected",
+      "hash": "f3df5d636b3b",
+      "reason": "Wiktionary yields two words only; a set needs four and the rest is unsourced."
+    },
+    {
+      "id": "phrases.he",
+      "status": "edited",
+      "hash": "4d266f205e31",
+      "words": [
+        {
+          "key": "hello",
+          "word": "שלום",
+          "transliteration": "shalom"
+        },
+        {
+          "key": "thanks",
+          "word": "תודה",
+          "transliteration": "toda"
+        },
+        {
+          "key": "bye",
+          "word": "להתראות",
+          "transliteration": "lehitraot"
+        },
+        {
+          "key": "yes",
+          "word": "כן",
+          "transliteration": "ken"
+        },
+        {
+          "key": "no",
+          "word": "לא",
+          "transliteration": "lo"
+        }
+      ],
+      "reason": "Stress accents dropped from transliterations, 'l'hitra'ót' replaced by the common 'lehitraot', and the missing thanks תודה added."
+    },
+    {
+      "id": "phrases.hi",
+      "status": "accepted",
+      "hash": "9a614bac3aab"
+    },
+    {
+      "id": "phrases.hr",
+      "status": "edited",
+      "hash": "e683812b6ec5",
+      "words": [
+        {
+          "key": "hello",
+          "word": "bok"
+        },
+        {
+          "key": "thanks",
+          "word": "hvala"
+        },
+        {
+          "key": "bye",
+          "word": "do viđenja"
+        },
+        {
+          "key": "yes",
+          "word": "da"
+        },
+        {
+          "key": "no",
+          "word": "ne"
+        }
+      ],
+      "reason": "'zdravo' is marked as Serbian/Bosnian in Croatia; the everyday Croatian hello is 'bok'."
+    },
+    {
+      "id": "phrases.ht",
+      "status": "edited",
+      "hash": "c9b956d4c2ba",
+      "words": [
+        {
+          "key": "hello",
+          "word": "bonjou"
+        },
+        {
+          "key": "thanks",
+          "word": "mèsi"
+        },
+        {
+          "key": "bye",
+          "word": "orevwa"
+        },
+        {
+          "key": "yes",
+          "word": "wi"
+        },
+        {
+          "key": "no",
+          "word": "non"
+        }
+      ],
+      "reason": "Only two words; added the certain Haitian Creole orevwa, wi and non."
+    },
+    {
       "id": "phrases.hu",
       "status": "accepted",
       "hash": "df036afc248e"
+    },
+    {
+      "id": "phrases.hy",
+      "status": "accepted",
+      "hash": "1e1d90a043b7"
+    },
+    {
+      "id": "phrases.id",
+      "status": "accepted",
+      "hash": "39f25988f5a7"
+    },
+    {
+      "id": "phrases.is",
+      "status": "accepted",
+      "hash": "e8a5660e6b47"
+    },
+    {
+      "id": "phrases.it",
+      "status": "accepted",
+      "hash": "b36294a5fb0c"
+    },
+    {
+      "id": "phrases.ja",
+      "status": "edited",
+      "hash": "c424904ecba5",
+      "words": [
+        {
+          "key": "hello",
+          "word": "こんにちは",
+          "transliteration": "konnichiwa"
+        },
+        {
+          "key": "thanks",
+          "word": "ありがとうございます",
+          "transliteration": "arigatō gozaimasu"
+        },
+        {
+          "key": "bye",
+          "word": "さようなら",
+          "transliteration": "sayōnara"
+        },
+        {
+          "key": "yes",
+          "word": "はい",
+          "transliteration": "hai"
+        },
+        {
+          "key": "no",
+          "word": "いいえ",
+          "transliteration": "iie"
+        }
+      ],
+      "reason": "おはよう means 'good morning'; the everyday hello is こんにちは."
+    },
+    {
+      "id": "phrases.ka",
+      "status": "edited",
+      "hash": "b2716d6f6b59",
+      "words": [
+        {
+          "key": "hello",
+          "word": "გამარჯობა",
+          "transliteration": "gamarjoba"
+        },
+        {
+          "key": "thanks",
+          "word": "მადლობა",
+          "transliteration": "madloba"
+        },
+        {
+          "key": "bye",
+          "word": "ნახვამდის",
+          "transliteration": "nakhvamdis"
+        },
+        {
+          "key": "yes",
+          "word": "დიახ",
+          "transliteration": "diakh"
+        },
+        {
+          "key": "no",
+          "word": "არა",
+          "transliteration": "ara"
+        }
+      ],
+      "reason": "არ is the negation particle, the answer 'no' is არა; transliterations moved to Georgia's national system instead of ǯ."
+    },
+    {
+      "id": "phrases.kk",
+      "status": "edited",
+      "hash": "b8f89e87cb8f",
+      "words": [
+        {
+          "key": "hello",
+          "word": "сәлем",
+          "transliteration": "sälem"
+        },
+        {
+          "key": "thanks",
+          "word": "рақмет",
+          "transliteration": "raqmet"
+        },
+        {
+          "key": "bye",
+          "word": "қош болыңыз",
+          "transliteration": "qoš bolıŋız"
+        },
+        {
+          "key": "yes",
+          "word": "иә",
+          "transliteration": "iyä"
+        },
+        {
+          "key": "no",
+          "word": "жоқ",
+          "transliteration": "joq"
+        }
+      ],
+      "reason": "'сізге рахмет' is a formal phrase in nonstandard spelling; the everyday thanks is рақмет."
+    },
+    {
+      "id": "phrases.km",
+      "status": "edited",
+      "hash": "73bd8cda374f",
+      "words": [
+        {
+          "key": "hello",
+          "word": "ជម្រាបសួរ",
+          "transliteration": "cumriəp suə"
+        },
+        {
+          "key": "thanks",
+          "word": "អរគុណ",
+          "transliteration": "ʼɑɑ kun"
+        },
+        {
+          "key": "bye",
+          "word": "លាហើយ",
+          "transliteration": "liə haəy"
+        },
+        {
+          "key": "no",
+          "word": "ទេ",
+          "transliteration": "tei"
+        }
+      ],
+      "reason": "Khmer yes is gendered (Wiktionary: female ច៎ា, male បាទ), so it has no plain equivalent and is left out; the card shows four words."
+    },
+    {
+      "id": "phrases.ko",
+      "status": "edited",
+      "hash": "00044e7a79bf",
+      "words": [
+        {
+          "key": "hello",
+          "word": "안녕하세요",
+          "transliteration": "annyeonghaseyo"
+        },
+        {
+          "key": "thanks",
+          "word": "고맙습니다",
+          "transliteration": "gomapseumnida"
+        },
+        {
+          "key": "bye",
+          "word": "안녕히 가세요",
+          "transliteration": "annyeonghi gaseyo"
+        },
+        {
+          "key": "yes",
+          "word": "네",
+          "transliteration": "ne"
+        },
+        {
+          "key": "no",
+          "word": "아니요",
+          "transliteration": "aniyo"
+        }
+      ],
+      "reason": "안녕하십니까 and 안녕히 가십시오 are the very formal forms; the everyday forms are 안녕하세요 and 안녕히 가세요."
+    },
+    {
+      "id": "phrases.ky",
+      "status": "edited",
+      "hash": "0c17a7b3e3a4",
+      "words": [
+        {
+          "key": "hello",
+          "word": "салам",
+          "transliteration": "salam"
+        },
+        {
+          "key": "thanks",
+          "word": "рахмат",
+          "transliteration": "rahmat"
+        },
+        {
+          "key": "bye",
+          "word": "кош бол",
+          "transliteration": "koş bol"
+        },
+        {
+          "key": "yes",
+          "word": "ооба",
+          "transliteration": "ooba"
+        },
+        {
+          "key": "no",
+          "word": "жок",
+          "transliteration": "jok"
+        }
+      ],
+      "reason": "саламатсыздарбы is a formal plural 'how are you'; the everyday hello is салам."
+    },
+    {
+      "id": "phrases.la",
+      "status": "accepted",
+      "hash": "c1f61c08388e"
+    },
+    {
+      "id": "phrases.lb",
+      "status": "edited",
+      "hash": "4fe8fb337d26",
+      "words": [
+        {
+          "key": "hello",
+          "word": "Moien"
+        },
+        {
+          "key": "thanks",
+          "word": "merci"
+        },
+        {
+          "key": "bye",
+          "word": "äddi"
+        },
+        {
+          "key": "yes",
+          "word": "jo"
+        },
+        {
+          "key": "no",
+          "word": "nee"
+        }
+      ],
+      "reason": "Moien is the everyday Luxembourgish greeting (Wiktionary: Moien, interjection); hallo is the shared loan."
+    },
+    {
+      "id": "phrases.lo",
+      "status": "accepted",
+      "hash": "b97c1d9d7b3a"
+    },
+    {
+      "id": "phrases.lt",
+      "status": "accepted",
+      "hash": "5f28d8eb7abe"
+    },
+    {
+      "id": "phrases.lv",
+      "status": "accepted",
+      "hash": "774a01fb966f"
+    },
+    {
+      "id": "phrases.mfe",
+      "status": "edited",
+      "hash": "85a7137dd9e4",
+      "words": [
+        {
+          "key": "hello",
+          "word": "bonzour"
+        },
+        {
+          "key": "thanks",
+          "word": "mersi"
+        },
+        {
+          "key": "bye",
+          "word": "orevwar"
+        },
+        {
+          "key": "yes",
+          "word": "wi"
+        },
+        {
+          "key": "no",
+          "word": "non"
+        }
+      ],
+      "reason": "Only three words; added the certain Kreol Morisien bonzour and orevwar."
+    },
+    {
+      "id": "phrases.mg",
+      "status": "edited",
+      "hash": "38ed8b9c2022",
+      "words": [
+        {
+          "key": "hello",
+          "word": "manao ahoana"
+        },
+        {
+          "key": "thanks",
+          "word": "misaotra"
+        },
+        {
+          "key": "bye",
+          "word": "veloma"
+        },
+        {
+          "key": "yes",
+          "word": "eny"
+        },
+        {
+          "key": "no",
+          "word": "tsia"
+        }
+      ],
+      "reason": "Only three words and a stray question mark; added the certain veloma and tsia."
+    },
+    {
+      "id": "phrases.mh",
+      "status": "edited",
+      "hash": "817fa3c82c16",
+      "words": [
+        {
+          "key": "hello",
+          "word": "io̧kwe"
+        },
+        {
+          "key": "thanks",
+          "word": "kom̧m̧ool"
+        },
+        {
+          "key": "yes",
+          "word": "aaet"
+        },
+        {
+          "key": "no",
+          "word": "jaab"
+        }
+      ],
+      "reason": "Only three words make the set invalid; adds 'jaab' (no), per Wikipedia's Marshallese article."
+    },
+    {
+      "id": "phrases.mi",
+      "status": "edited",
+      "hash": "09bdd8ee3397",
+      "words": [
+        {
+          "key": "hello",
+          "word": "kia ora"
+        },
+        {
+          "key": "thanks",
+          "word": "kia ora"
+        },
+        {
+          "key": "bye",
+          "word": "ka kite anō"
+        },
+        {
+          "key": "yes",
+          "word": "āe"
+        },
+        {
+          "key": "no",
+          "word": "kāo"
+        }
+      ],
+      "reason": "'hei konā' is a leave-taking only the one leaving says; 'ka kite anō' is the everyday goodbye."
+    },
+    {
+      "id": "phrases.mk",
+      "status": "accepted",
+      "hash": "51695147dd56"
+    },
+    {
+      "id": "phrases.mn",
+      "status": "accepted",
+      "hash": "a4471f664397"
+    },
+    {
+      "id": "phrases.ms",
+      "status": "accepted",
+      "hash": "767af7c0d5bf"
+    },
+    {
+      "id": "phrases.mt",
+      "status": "accepted",
+      "hash": "857f9506b5ae"
+    },
+    {
+      "id": "phrases.my",
+      "status": "edited",
+      "hash": "add07d721338",
+      "words": [
+        {
+          "key": "hello",
+          "word": "မင်္ဂလာပါ",
+          "transliteration": "mangga.lapa"
+        },
+        {
+          "key": "thanks",
+          "word": "ကျေးဇူးတင်ပါတယ်",
+          "transliteration": "kye:ju:tangpatai"
+        },
+        {
+          "key": "bye",
+          "word": "သွားတော့မယ်",
+          "transliteration": "swa:tau.mai"
+        },
+        {
+          "key": "yes",
+          "word": "ဟုတ်ကဲ့",
+          "transliteration": "hutkai."
+        },
+        {
+          "key": "no",
+          "word": "မဟုတ်ပါဘူး",
+          "transliteration": "ma.hutpabhu:"
+        }
+      ],
+      "reason": "'ဒါပါပဲ' means 'that's all' and is a telephone sign-off; Wiktionary's next entry 'သွားတော့မယ်' is the everyday goodbye."
+    },
+    {
+      "id": "phrases.nb",
+      "status": "edited",
+      "hash": "d091c8a7d64b",
+      "words": [
+        {
+          "key": "hello",
+          "word": "hei"
+        },
+        {
+          "key": "thanks",
+          "word": "takk"
+        },
+        {
+          "key": "bye",
+          "word": "ha det"
+        },
+        {
+          "key": "yes",
+          "word": "ja"
+        },
+        {
+          "key": "no",
+          "word": "nei"
+        }
+      ],
+      "reason": "Three words make it invalid; 'adjø' is formal and 'hei'/'ha det' are the everyday forms; adds ja/nei."
+    },
+    {
+      "id": "phrases.ne",
+      "status": "edited",
+      "hash": "58279ec4a240",
+      "words": [
+        {
+          "key": "hello",
+          "word": "नमस्ते",
+          "transliteration": "namaste"
+        },
+        {
+          "key": "thanks",
+          "word": "धन्यवाद",
+          "transliteration": "dhanyavād"
+        },
+        {
+          "key": "bye",
+          "word": "नमस्ते",
+          "transliteration": "namaste"
+        },
+        {
+          "key": "yes",
+          "word": "हो",
+          "transliteration": "ho"
+        },
+        {
+          "key": "no",
+          "word": "होइन",
+          "transliteration": "hoina"
+        }
+      ],
+      "reason": "'सही' means 'correct' and 'नाई' is marginal; 'हो' and 'होइन' are the everyday yes and no."
+    },
+    {
+      "id": "phrases.nl",
+      "status": "accepted",
+      "hash": "c1ef2d7e3c15"
+    },
+    {
+      "id": "phrases.nn",
+      "status": "edited",
+      "hash": "495e78eeee91",
+      "words": [
+        {
+          "key": "hello",
+          "word": "hei"
+        },
+        {
+          "key": "thanks",
+          "word": "takk"
+        },
+        {
+          "key": "bye",
+          "word": "ha det"
+        },
+        {
+          "key": "yes",
+          "word": "ja"
+        },
+        {
+          "key": "no",
+          "word": "nei"
+        }
+      ],
+      "reason": "Two words make it invalid; completes the set with the everyday Nynorsk forms, identical to Bokmål."
+    },
+    {
+      "id": "phrases.ny",
+      "status": "accepted",
+      "hash": "20ecf99005e3"
+    },
+    {
+      "id": "phrases.pau",
+      "status": "accepted",
+      "hash": "7a5d7b595348"
+    },
+    {
+      "id": "phrases.pl",
+      "status": "edited",
+      "hash": "72c60bb8b619",
+      "words": [
+        {
+          "key": "hello",
+          "word": "cześć"
+        },
+        {
+          "key": "thanks",
+          "word": "dziękuję"
+        },
+        {
+          "key": "bye",
+          "word": "do widzenia"
+        },
+        {
+          "key": "yes",
+          "word": "tak"
+        },
+        {
+          "key": "no",
+          "word": "nie"
+        }
+      ],
+      "reason": "'żegnaj' is a final, dramatic farewell; 'do widzenia' is the everyday goodbye."
+    },
+    {
+      "id": "phrases.ps",
+      "status": "edited",
+      "hash": "2ce14f97d7f0",
+      "words": [
+        {
+          "key": "hello",
+          "word": "سلام",
+          "transliteration": "salām"
+        },
+        {
+          "key": "thanks",
+          "word": "مننه",
+          "transliteration": "manana"
+        },
+        {
+          "key": "yes",
+          "word": "هو",
+          "transliteration": "ho"
+        },
+        {
+          "key": "no",
+          "word": "نه",
+          "transliteration": "na"
+        }
+      ],
+      "reason": "'تشکر' is a Persian loan; the native Pashto 'مننه' (manana) is the everyday thanks."
+    },
+    {
+      "id": "phrases.pt",
+      "status": "edited",
+      "hash": "0860bc400601",
+      "words": [
+        {
+          "key": "hello",
+          "word": "olá"
+        },
+        {
+          "key": "thanks",
+          "word": "obrigado"
+        },
+        {
+          "key": "bye",
+          "word": "tchau"
+        },
+        {
+          "key": "yes",
+          "word": "sim"
+        },
+        {
+          "key": "no",
+          "word": "não"
+        }
+      ],
+      "reason": "'oi' is Brazilian only and 'adeus' sounds final in Brazil; 'olá' and 'tchau' work across the Lusophone countries."
+    },
+    {
+      "id": "phrases.qu",
+      "status": "edited",
+      "hash": "7483950fee89",
+      "words": [
+        {
+          "key": "hello",
+          "word": "imaynalla"
+        },
+        {
+          "key": "thanks",
+          "word": "yusulpayki"
+        },
+        {
+          "key": "yes",
+          "word": "arí"
+        },
+        {
+          "key": "no",
+          "word": "mana"
+        }
+      ],
+      "reason": "Three words make it invalid; uses the common Southern Quechua greeting imaynalla, the established thanks yusulpayki and the bare mana for no."
+    },
+    {
+      "id": "phrases.rm",
+      "status": "edited",
+      "hash": "67bf7b5f2d96",
+      "words": [
+        {
+          "key": "hello",
+          "word": "allegra"
+        },
+        {
+          "key": "thanks",
+          "word": "grazia"
+        },
+        {
+          "key": "bye",
+          "word": "a revair"
+        },
+        {
+          "key": "yes",
+          "word": "gea"
+        },
+        {
+          "key": "no",
+          "word": "na"
+        }
+      ],
+      "reason": "Hello is missing though 'allegra' is the iconic Romansh greeting; 'grazia' is the plain thanks, 'engraziel fetg' means 'thanks a lot'."
+    },
+    {
+      "id": "phrases.ro",
+      "status": "accepted",
+      "hash": "b1df3676b5fa"
+    },
+    {
+      "id": "phrases.ru",
+      "status": "edited",
+      "hash": "62431cbbe0d0",
+      "words": [
+        {
+          "key": "hello",
+          "word": "привет",
+          "transliteration": "privét"
+        },
+        {
+          "key": "thanks",
+          "word": "спасибо",
+          "transliteration": "spasíbo"
+        },
+        {
+          "key": "bye",
+          "word": "пока",
+          "transliteration": "poká"
+        },
+        {
+          "key": "yes",
+          "word": "да",
+          "transliteration": "da"
+        },
+        {
+          "key": "no",
+          "word": "нет",
+          "transliteration": "net"
+        }
+      ],
+      "reason": "'прощай' means farewell forever; 'пока' is the everyday goodbye matching the informal 'привет'."
+    },
+    {
+      "id": "phrases.rw",
+      "status": "edited",
+      "hash": "b931c7927ade",
+      "words": [
+        {
+          "key": "hello",
+          "word": "muraho"
+        },
+        {
+          "key": "thanks",
+          "word": "urakoze"
+        },
+        {
+          "key": "bye",
+          "word": "murabeho"
+        },
+        {
+          "key": "yes",
+          "word": "yego"
+        },
+        {
+          "key": "no",
+          "word": "oya"
+        }
+      ],
+      "reason": "Two words make it invalid; adds the everyday Kinyarwanda murabeho, yego and oya."
+    },
+    {
+      "id": "phrases.se",
+      "status": "edited",
+      "hash": "9bca8a8b027f",
+      "words": [
+        {
+          "key": "hello",
+          "word": "bures"
+        },
+        {
+          "key": "thanks",
+          "word": "giitu"
+        },
+        {
+          "key": "bye",
+          "word": "mana dearvan"
+        },
+        {
+          "key": "yes",
+          "word": "juo"
+        }
+      ],
+      "reason": "'bures' is the everyday Northern Sami greeting; 'a-a' is no plain no, as Sami negates with a verb, so no is left out."
+    },
+    {
+      "id": "phrases.si",
+      "status": "edited",
+      "hash": "b2a8f551d617",
+      "words": [
+        {
+          "key": "hello",
+          "word": "ආයුබෝවන්",
+          "transliteration": "āyubōwan"
+        },
+        {
+          "key": "thanks",
+          "word": "ස්තූතියි",
+          "transliteration": "stūtiyi"
+        },
+        {
+          "key": "bye",
+          "word": "ගිහින් එන්නම්",
+          "transliteration": "gihin ennam"
+        },
+        {
+          "key": "yes",
+          "word": "ඔව්",
+          "transliteration": "ow"
+        },
+        {
+          "key": "no",
+          "word": "නැහැ",
+          "transliteration": "næhæ"
+        }
+      ],
+      "reason": "'හලෝ' is the English loan; ආයුබෝවන් is the Sinhala greeting, and the yes, no, thanks and bye use current everyday forms."
+    },
+    {
+      "id": "phrases.sk",
+      "status": "edited",
+      "hash": "a8f8ea32ac23",
+      "words": [
+        {
+          "key": "hello",
+          "word": "ahoj"
+        },
+        {
+          "key": "thanks",
+          "word": "ďakujem"
+        },
+        {
+          "key": "bye",
+          "word": "dovidenia"
+        },
+        {
+          "key": "yes",
+          "word": "áno"
+        },
+        {
+          "key": "no",
+          "word": "nie"
+        }
+      ],
+      "reason": "'zbohom' is an archaic final farewell; 'dovidenia' is the everyday goodbye."
+    },
+    {
+      "id": "phrases.sl",
+      "status": "accepted",
+      "hash": "f78f20d93e47"
+    },
+    {
+      "id": "phrases.sm",
+      "status": "accepted",
+      "hash": "c056985ff8f2"
+    },
+    {
+      "id": "phrases.sn",
+      "status": "edited",
+      "hash": "0f1244e4f03f",
+      "words": [
+        {
+          "key": "hello",
+          "word": "mhoro"
+        },
+        {
+          "key": "thanks",
+          "word": "ndatenda"
+        },
+        {
+          "key": "bye",
+          "word": "chisarai"
+        },
+        {
+          "key": "yes",
+          "word": "hongu"
+        },
+        {
+          "key": "no",
+          "word": "kwete"
+        }
+      ],
+      "reason": "One word makes it invalid; adds the everyday Shona ndatenda, chisarai, hongu and kwete."
+    },
+    {
+      "id": "phrases.so",
+      "status": "edited",
+      "hash": "c5feb2184c41",
+      "words": [
+        {
+          "key": "hello",
+          "word": "ma nabad baa"
+        },
+        {
+          "key": "thanks",
+          "word": "mahadsanid"
+        },
+        {
+          "key": "bye",
+          "word": "nabad gelyo"
+        },
+        {
+          "key": "yes",
+          "word": "haa"
+        },
+        {
+          "key": "no",
+          "word": "maya"
+        }
+      ],
+      "reason": "Three words make it invalid; adds the everyday Somali 'nabad gelyo' and 'maya'."
+    },
+    {
+      "id": "phrases.sq",
+      "status": "accepted",
+      "hash": "a368a995afc9"
+    },
+    {
+      "id": "phrases.sr",
+      "status": "accepted",
+      "hash": "3ef75bf11750"
+    },
+    {
+      "id": "phrases.st",
+      "status": "edited",
+      "hash": "74896ab08a03",
+      "words": [
+        {
+          "key": "hello",
+          "word": "lumela"
+        },
+        {
+          "key": "thanks",
+          "word": "kea leboha"
+        },
+        {
+          "key": "bye",
+          "word": "sala hantle"
+        },
+        {
+          "key": "yes",
+          "word": "e"
+        }
+      ],
+      "reason": "Three words make it invalid; adds Sesotho 'e' (yes); no is left out because Lesotho and South Africa spell it differently."
+    },
+    {
+      "id": "phrases.sv",
+      "status": "edited",
+      "hash": "51d8e621fe22",
+      "words": [
+        {
+          "key": "hello",
+          "word": "hej"
+        },
+        {
+          "key": "thanks",
+          "word": "tack"
+        },
+        {
+          "key": "bye",
+          "word": "hej då"
+        },
+        {
+          "key": "yes",
+          "word": "ja"
+        },
+        {
+          "key": "no",
+          "word": "nej"
+        }
+      ],
+      "reason": "'hallå' and 'adjö' are not everyday; 'hej' and 'hej då' are."
+    },
+    {
+      "id": "phrases.sw",
+      "status": "accepted",
+      "hash": "b6e4da4b2ded"
+    },
+    {
+      "id": "phrases.ta",
+      "status": "accepted",
+      "hash": "db273c26482b"
+    },
+    {
+      "id": "phrases.tet",
+      "status": "edited",
+      "hash": "7218cef71923",
+      "words": [
+        {
+          "key": "hello",
+          "word": "bondia"
+        },
+        {
+          "key": "thanks",
+          "word": "obrigadu"
+        },
+        {
+          "key": "bye",
+          "word": "adeus"
+        },
+        {
+          "key": "no",
+          "word": "lae"
+        }
+      ],
+      "reason": "Two words make it invalid and elo is marginal; uses bondia, obrigadu, adeus and lae as Wikipedia's Tetum article gives them."
+    },
+    {
+      "id": "phrases.tg",
+      "status": "accepted",
+      "hash": "26fc5d5cdf44"
+    },
+    {
+      "id": "phrases.th",
+      "status": "edited",
+      "hash": "0d5b2e016f98",
+      "words": [
+        {
+          "key": "hello",
+          "word": "สวัสดี",
+          "transliteration": "sà-wàt-dii"
+        },
+        {
+          "key": "thanks",
+          "word": "ขอบคุณ",
+          "transliteration": "kɔ̀ɔp-kun"
+        },
+        {
+          "key": "bye",
+          "word": "สวัสดี",
+          "transliteration": "sà-wàt-dii"
+        },
+        {
+          "key": "yes",
+          "word": "ใช่",
+          "transliteration": "châi"
+        },
+        {
+          "key": "no",
+          "word": "ไม่ใช่",
+          "transliteration": "mâi châi"
+        }
+      ],
+      "reason": "'ไฮ้' is no Thai 'no'; 'ไม่ใช่' is the plain no paired with 'ใช่'."
+    },
+    {
+      "id": "phrases.ti",
+      "status": "edited",
+      "hash": "78fbe7a384e2",
+      "words": [
+        {
+          "key": "hello",
+          "word": "ሰላም",
+          "transliteration": "sälam"
+        },
+        {
+          "key": "thanks",
+          "word": "የቐንየለይ",
+          "transliteration": "yäx̣änyäläy"
+        },
+        {
+          "key": "yes",
+          "word": "እወ",
+          "transliteration": "əwwä"
+        },
+        {
+          "key": "no",
+          "word": "ኣይፋል",
+          "transliteration": "ayfal"
+        }
+      ],
+      "reason": "Two words make it invalid; adds the everyday Tigrinya yes 'እወ' and no 'ኣይፋል'."
+    },
+    {
+      "id": "phrases.tk",
+      "status": "edited",
+      "hash": "fe12b8e4976c",
+      "words": [
+        {
+          "key": "hello",
+          "word": "salam"
+        },
+        {
+          "key": "thanks",
+          "word": "sag boluň"
+        },
+        {
+          "key": "bye",
+          "word": "hoş gal"
+        },
+        {
+          "key": "yes",
+          "word": "hawa"
+        },
+        {
+          "key": "no",
+          "word": "ýok"
+        }
+      ],
+      "reason": "'hoşlaşma' is the noun 'farewell'; 'hoş gal' is the everyday goodbye."
+    },
+    {
+      "id": "phrases.tn",
+      "status": "edited",
+      "hash": "50c6c6d8187d",
+      "words": [
+        {
+          "key": "hello",
+          "word": "dumela"
+        },
+        {
+          "key": "thanks",
+          "word": "ke a leboga"
+        },
+        {
+          "key": "bye",
+          "word": "sala sentle"
+        },
+        {
+          "key": "yes",
+          "word": "ee"
+        },
+        {
+          "key": "no",
+          "word": "nnyaa"
+        }
+      ],
+      "reason": "Two words make it invalid; adds the everyday Setswana 'sala sentle', 'ee' and 'nnyaa'."
+    },
+    {
+      "id": "phrases.to",
+      "status": "edited",
+      "hash": "2febe92cb971",
+      "words": [
+        {
+          "key": "hello",
+          "word": "mālō e lelei"
+        },
+        {
+          "key": "thanks",
+          "word": "mālō"
+        },
+        {
+          "key": "bye",
+          "word": "nofo ā"
+        },
+        {
+          "key": "yes",
+          "word": "io"
+        },
+        {
+          "key": "no",
+          "word": "ʻikai"
+        }
+      ],
+      "reason": "Bare 'nofo' means 'stay'; the goodbye is 'nofo ā'; adds 'ʻikai' (no)."
+    },
+    {
+      "id": "phrases.tpi",
+      "status": "edited",
+      "hash": "096a02ad4a6c",
+      "words": [
+        {
+          "key": "hello",
+          "word": "gude"
+        },
+        {
+          "key": "thanks",
+          "word": "tenkyu"
+        },
+        {
+          "key": "bye",
+          "word": "lukim yu"
+        },
+        {
+          "key": "yes",
+          "word": "ya"
+        },
+        {
+          "key": "no",
+          "word": "nogat"
+        }
+      ],
+      "reason": "Three words make it invalid; adds 'gude' and 'nogat' and shortens bye to the everyday 'lukim yu'."
+    },
+    {
+      "id": "phrases.tr",
+      "status": "edited",
+      "hash": "5c090f6840d6",
+      "words": [
+        {
+          "key": "hello",
+          "word": "merhaba"
+        },
+        {
+          "key": "thanks",
+          "word": "teşekkürler"
+        },
+        {
+          "key": "bye",
+          "word": "güle güle"
+        },
+        {
+          "key": "yes",
+          "word": "evet"
+        },
+        {
+          "key": "no",
+          "word": "hayır"
+        }
+      ],
+      "reason": "'yok' means 'there is none', not no; 'hayır' is no, and 'teşekkürler' is the thanks a traveller uses."
+    },
+    {
+      "id": "phrases.uk",
+      "status": "accepted",
+      "hash": "5322b1e6f87b"
+    },
+    {
+      "id": "phrases.ur",
+      "status": "edited",
+      "hash": "9261ba12cdf0",
+      "words": [
+        {
+          "key": "hello",
+          "word": "سلام علیکم",
+          "transliteration": "salām alaikum"
+        },
+        {
+          "key": "thanks",
+          "word": "شکریہ",
+          "transliteration": "shukriya"
+        },
+        {
+          "key": "bye",
+          "word": "خدا حافظ",
+          "transliteration": "khudā hāfiz"
+        },
+        {
+          "key": "yes",
+          "word": "ہاں",
+          "transliteration": "hān"
+        },
+        {
+          "key": "no",
+          "word": "نہیں",
+          "transliteration": "nahīn"
+        }
+      ],
+      "reason": "The romanisation uses 'ś', 'x' and combining tildes that misread; uses the common Urdu romanisation."
+    },
+    {
+      "id": "phrases.uz",
+      "status": "accepted",
+      "hash": "45782c2a2f0f"
+    },
+    {
+      "id": "phrases.vi",
+      "status": "edited",
+      "hash": "38b78c30ab2b",
+      "words": [
+        {
+          "key": "hello",
+          "word": "xin chào"
+        },
+        {
+          "key": "thanks",
+          "word": "cảm ơn"
+        },
+        {
+          "key": "bye",
+          "word": "tạm biệt"
+        },
+        {
+          "key": "yes",
+          "word": "vâng"
+        },
+        {
+          "key": "no",
+          "word": "không"
+        }
+      ],
+      "reason": "'cám ơn' is a dated spelling variant; 'cảm ơn' is the standard form."
+    },
+    {
+      "id": "phrases.xh",
+      "status": "edited",
+      "hash": "45c74b949e9b",
+      "words": [
+        {
+          "key": "hello",
+          "word": "molo"
+        },
+        {
+          "key": "thanks",
+          "word": "enkosi"
+        },
+        {
+          "key": "bye",
+          "word": "hamba kahle"
+        },
+        {
+          "key": "yes",
+          "word": "ewe"
+        },
+        {
+          "key": "no",
+          "word": "hayi"
+        }
+      ],
+      "reason": "Adds the missing everyday Xhosa no, 'hayi'."
+    },
+    {
+      "id": "phrases.zh",
+      "status": "accepted",
+      "hash": "78afd21e554a"
+    },
+    {
+      "id": "phrases.zh.TW",
+      "status": "written",
+      "words": [
+        {
+          "key": "hello",
+          "word": "你好",
+          "transliteration": "nǐ hǎo"
+        },
+        {
+          "key": "thanks",
+          "word": "謝謝",
+          "transliteration": "xièxie"
+        },
+        {
+          "key": "bye",
+          "word": "再見",
+          "transliteration": "zàijiàn"
+        },
+        {
+          "key": "yes",
+          "word": "是",
+          "transliteration": "shì"
+        },
+        {
+          "key": "no",
+          "word": "不",
+          "transliteration": "bù"
+        }
+      ],
+      "lang": "zh-Hant",
+      "dir": "ltr",
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      }
+    },
+    {
+      "id": "phrases.zu",
+      "status": "accepted",
+      "hash": "35cb6222d4e9"
     }
   ],
   "wiktionaryCodes": {

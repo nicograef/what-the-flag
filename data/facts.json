@@ -1,15 +1,2977 @@
 {
   "judgements": [
     {
+      "id": "fact.AD.area-vs-germany",
+      "status": "accepted",
+      "hash": "92ba8d87c355"
+    },
+    {
+      "id": "fact.AD.currency-shared",
+      "status": "accepted",
+      "hash": "b2f600938138"
+    },
+    {
+      "id": "fact.AD.highest-point",
+      "status": "accepted",
+      "hash": "707bceaa220d"
+    },
+    {
+      "id": "fact.AD.landlocked",
+      "status": "accepted",
+      "hash": "b8296fdbf1ec"
+    },
+    {
+      "id": "fact.AE.area-vs-germany",
+      "status": "accepted",
+      "hash": "0f4a69d8f3ab"
+    },
+    {
+      "id": "fact.AE.highest-point",
+      "status": "rejected",
+      "hash": "a6caf3a75ff3",
+      "reason": "Jebel Jais's summit lies in Oman; the UAE's point on its slope is given as 1,892 m by other references, so 1,911 m is unsettled."
+    },
+    {
+      "id": "fact.AF.highest-point",
+      "status": "accepted",
+      "hash": "8ca116fea4dc"
+    },
+    {
+      "id": "fact.AF.landlocked",
+      "status": "accepted",
+      "hash": "ddf6dd2fc0f0"
+    },
+    {
+      "id": "fact.AG.area-vs-germany",
+      "status": "accepted",
+      "hash": "87f25229e108"
+    },
+    {
+      "id": "fact.AG.calling-code-shared",
+      "status": "accepted",
+      "hash": "931a291bfd02"
+    },
+    {
+      "id": "fact.AG.currency-shared",
+      "status": "accepted",
+      "hash": "2c2acb5fb5db"
+    },
+    {
+      "id": "fact.AG.driving-side",
+      "status": "accepted",
+      "hash": "cd0d64ec2cad"
+    },
+    {
+      "id": "fact.AG.highest-point",
+      "status": "edited",
+      "hash": "32091ee411a5",
+      "text": {
+        "de": "Antigua und Barbuda – höchster Punkt: Boggy Peak, 402 m.",
+        "en": "Antigua and Barbuda – highest point: Boggy Peak, 402 m."
+      },
+      "reason": "The Cabinet restored the name Boggy Peak in 2016; Mount Obama is outdated."
+    },
+    {
+      "id": "fact.AL.area-vs-germany",
+      "status": "accepted",
+      "hash": "48b9eec9cefc"
+    },
+    {
+      "id": "fact.AL.highest-point",
+      "status": "accepted",
+      "hash": "f0352f3f35f5"
+    },
+    {
+      "id": "fact.AM.area-vs-germany",
+      "status": "accepted",
+      "hash": "bc77a463842f"
+    },
+    {
+      "id": "fact.AM.highest-point",
+      "status": "accepted",
+      "hash": "3fe72ae7f2a5"
+    },
+    {
+      "id": "fact.AM.landlocked",
+      "status": "accepted",
+      "hash": "e8815d7f4e63"
+    },
+    {
+      "id": "fact.AO.area-vs-germany",
+      "status": "accepted",
+      "hash": "70e0749c4547"
+    },
+    {
+      "id": "fact.AO.highest-point",
+      "status": "accepted",
+      "hash": "fbb64338b18a"
+    },
+    {
+      "id": "fact.AR.area-vs-germany",
+      "status": "accepted",
+      "hash": "df14cebb154e"
+    },
+    {
+      "id": "fact.AR.highest-point",
+      "status": "accepted",
+      "hash": "732efdd5b84d"
+    },
+    {
+      "id": "fact.AR.lowest-point",
+      "status": "accepted",
+      "hash": "13d192dd7a6e"
+    },
+    {
+      "id": "fact.AT.currency-shared",
+      "status": "accepted",
+      "hash": "ca2c7f2eca59"
+    },
+    {
+      "id": "fact.AT.highest-point",
+      "status": "accepted",
+      "hash": "27eb47ce7774"
+    },
+    {
+      "id": "fact.AT.landlocked",
+      "status": "accepted",
+      "hash": "5782529021fe"
+    },
+    {
+      "id": "fact.AU.area-vs-germany",
+      "status": "accepted",
+      "hash": "2bf13a2417c0"
+    },
+    {
+      "id": "fact.AU.currency-shared",
+      "status": "accepted",
+      "hash": "db566fe1cea0"
+    },
+    {
+      "id": "fact.AU.driving-side",
+      "status": "accepted",
+      "hash": "3756c4748f76"
+    },
+    {
+      "id": "fact.AU.highest-point",
+      "status": "edited",
+      "hash": "f8697b844586",
+      "text": {
+        "de": "Australien – höchster Punkt: Mawson Peak auf der Heard-Insel, 2.745 m; auf dem Festland der Mount Kosciuszko.",
+        "en": "Australia – highest point: Mawson Peak on Heard Island, 2,745 m; on the mainland, Mount Kosciuszko."
+      },
+      "reason": "Mawson Peak is on the external territory Heard Island; players expect Kosciuszko, so the card names the island and the mainland peak."
+    },
+    {
+      "id": "fact.AU.lowest-point",
+      "status": "accepted",
+      "hash": "38b5a471e356"
+    },
+    {
+      "id": "fact.AZ.area-vs-germany",
+      "status": "accepted",
+      "hash": "2b6265ac94ab"
+    },
+    {
+      "id": "fact.AZ.landlocked",
+      "status": "accepted",
+      "hash": "7c6eea29228b"
+    },
+    {
+      "id": "fact.AZ.lowest-point",
+      "status": "edited",
+      "hash": "6cbca8d58591",
+      "text": {
+        "de": "Aserbaidschan – tiefster Punkt: Ufer des Kaspischen Meeres, unter dem Meeresspiegel.",
+        "en": "Azerbaijan – lowest point: Caspian Sea shore, below sea level."
+      },
+      "reason": "The Caspian Sea keeps falling and passed 29 m below sea level in July 2025 (en Wikipedia), so the source 28 m is outdated; the edit drops the fast-changing figure."
+    },
+    {
+      "id": "fact.BA.area-vs-germany",
+      "status": "accepted",
+      "hash": "112315c0eb22"
+    },
+    {
+      "id": "fact.BA.highest-point",
+      "status": "accepted",
+      "hash": "af94cc4b039f"
+    },
+    {
+      "id": "fact.BB.area-vs-germany",
+      "status": "accepted",
+      "hash": "e4a178446e6f"
+    },
+    {
+      "id": "fact.BB.calling-code-shared",
+      "status": "accepted",
+      "hash": "ae3e433bca3a"
+    },
+    {
+      "id": "fact.BB.driving-side",
+      "status": "accepted",
+      "hash": "0b65f5412e93"
+    },
+    {
+      "id": "fact.BB.highest-point",
+      "status": "accepted",
+      "hash": "78b9c93d18b2"
+    },
+    {
+      "id": "fact.BD.area-vs-germany",
+      "status": "accepted",
+      "hash": "969dd449722a"
+    },
+    {
+      "id": "fact.BD.driving-side",
+      "status": "accepted",
+      "hash": "9669d6f73d9e"
+    },
+    {
+      "id": "fact.BD.highest-point",
+      "status": "rejected",
+      "hash": "67ba30348c50",
+      "reason": "Bangladesh's highest point is unsettled: references name Saka Haphong at 1,063 m, others Mowdok Mual at 1,052 m or Keokradong."
+    },
+    {
+      "id": "fact.BE.currency-shared",
+      "status": "accepted",
+      "hash": "8d9dd5082db5"
+    },
+    {
+      "id": "fact.BE.highest-point",
+      "status": "accepted",
+      "hash": "e782b33e7e62"
+    },
+    {
+      "id": "fact.BF.currency-shared",
+      "status": "accepted",
+      "hash": "c1135fcdbc74"
+    },
+    {
+      "id": "fact.BF.highest-point",
+      "status": "accepted",
+      "hash": "7831da5364bf"
+    },
+    {
+      "id": "fact.BF.landlocked",
+      "status": "accepted",
+      "hash": "6c56ca0afcbc"
+    },
+    {
+      "id": "fact.BG.area-vs-germany",
+      "status": "accepted",
+      "hash": "7a87195aa799"
+    },
+    {
+      "id": "fact.BG.currency-shared",
+      "status": "accepted",
+      "hash": "5b569d141f22"
+    },
+    {
+      "id": "fact.BG.highest-point",
+      "status": "accepted",
+      "hash": "ef4ecd9ed64a"
+    },
+    {
+      "id": "fact.BH.area-vs-germany",
+      "status": "accepted",
+      "hash": "cca23912d8b4"
+    },
+    {
+      "id": "fact.BH.highest-point",
+      "status": "edited",
+      "hash": "82b4be891d2a",
+      "text": {
+        "de": "Bahrain – höchster Punkt: Dschabal ad-Duchan, 134 m.",
+        "en": "Bahrain – highest point: Jabal ad Dukhan, 134 m."
+      },
+      "reason": "The English name is a translation, not the mountain's name."
+    },
+    {
+      "id": "fact.BI.area-vs-germany",
+      "status": "accepted",
+      "hash": "430cc45d5cdb"
+    },
+    {
+      "id": "fact.BI.highest-point",
+      "status": "accepted",
+      "hash": "da4e7ff0d349"
+    },
+    {
+      "id": "fact.BI.landlocked",
+      "status": "accepted",
+      "hash": "98d4030a8b50"
+    },
+    {
+      "id": "fact.BJ.area-vs-germany",
+      "status": "accepted",
+      "hash": "7cae8d75ee20"
+    },
+    {
+      "id": "fact.BJ.currency-shared",
+      "status": "accepted",
+      "hash": "13f41a5bea57"
+    },
+    {
+      "id": "fact.BJ.highest-point",
+      "status": "accepted",
+      "hash": "fbae54467c91"
+    },
+    {
+      "id": "fact.BN.area-vs-germany",
+      "status": "accepted",
+      "hash": "bf6ee4719cd2"
+    },
+    {
+      "id": "fact.BN.driving-side",
+      "status": "accepted",
+      "hash": "7bdec5aad54a"
+    },
+    {
+      "id": "fact.BN.highest-point",
+      "status": "rejected",
+      "hash": "d078566255f6",
+      "reason": "Unsettled: references give Bukit Pagon as 1,841 m, 1,843 m, 1,850 m or 1,875 m."
+    },
+    {
+      "id": "fact.BO.area-vs-germany",
+      "status": "accepted",
+      "hash": "f3dd5cb56f75"
+    },
+    {
+      "id": "fact.BO.highest-point",
+      "status": "accepted",
+      "hash": "2aca551e8b75"
+    },
+    {
+      "id": "fact.BO.landlocked",
+      "status": "accepted",
+      "hash": "7e1a894881d8"
+    },
+    {
+      "id": "fact.BR.area-rank",
+      "status": "accepted",
+      "hash": "41bdf8e77452"
+    },
+    {
+      "id": "fact.BR.area-vs-germany",
+      "status": "accepted",
+      "hash": "ee2bf7e105de"
+    },
+    {
+      "id": "fact.BR.highest-point",
+      "status": "rejected",
+      "hash": "deb249a69bbe",
+      "reason": "IBGE's official height since 2016 is 2,995.30 m; the source's 2,994 m is the superseded 2004 figure and the number cannot be edited."
+    },
+    {
+      "id": "fact.BS.area-vs-germany",
+      "status": "accepted",
+      "hash": "de7afa3cf7be"
+    },
+    {
+      "id": "fact.BS.calling-code-shared",
+      "status": "accepted",
+      "hash": "f90b41b310eb"
+    },
+    {
+      "id": "fact.BS.driving-side",
+      "status": "accepted",
+      "hash": "37e35bcddb22"
+    },
+    {
+      "id": "fact.BS.highest-point",
+      "status": "accepted",
+      "hash": "5ebb0afa7c60"
+    },
+    {
+      "id": "fact.BT.area-vs-germany",
+      "status": "accepted",
+      "hash": "50b28e7f9ed3"
+    },
+    {
+      "id": "fact.BT.driving-side",
+      "status": "accepted",
+      "hash": "264f392c2b32"
+    },
+    {
+      "id": "fact.BT.highest-point",
+      "status": "accepted",
+      "hash": "ed8800e5a69b"
+    },
+    {
+      "id": "fact.BT.landlocked",
+      "status": "accepted",
+      "hash": "892d962041e0"
+    },
+    {
+      "id": "fact.BW.driving-side",
+      "status": "accepted",
+      "hash": "c159b7de8a46"
+    },
+    {
+      "id": "fact.BW.highest-point",
+      "status": "rejected",
+      "hash": "8dccc28d1c4e",
+      "reason": "Unsettled: references name Otse Hill or Monalanong Hill as Botswana's highest point, at 1,491 m or 1,494 m."
+    },
+    {
+      "id": "fact.BW.landlocked",
+      "status": "accepted",
+      "hash": "d1a7e97989f0"
+    },
+    {
+      "id": "fact.BY.highest-point",
+      "status": "edited",
+      "hash": "3ab1b177fa0d",
+      "text": {
+        "de": "Belarus – höchster Punkt: Dsjarschynskaja Hara, 345 m.",
+        "en": "Belarus – highest point: Dzyarzhynskaya Hara, 345 m."
+      },
+      "reason": "The English label is a misspelt Łacinka form; English uses the standard romanisation."
+    },
+    {
+      "id": "fact.BY.landlocked",
+      "status": "accepted",
+      "hash": "236b635e3066"
+    },
+    {
+      "id": "fact.BZ.area-vs-germany",
+      "status": "accepted",
+      "hash": "afd6ed88c55b"
+    },
+    {
+      "id": "fact.BZ.highest-point",
+      "status": "accepted",
+      "hash": "34100bb4b82e"
+    },
+    {
+      "id": "fact.CA.area-rank",
+      "status": "accepted",
+      "hash": "cc56a9558774"
+    },
+    {
+      "id": "fact.CA.area-vs-germany",
+      "status": "accepted",
+      "hash": "92413976900b"
+    },
+    {
+      "id": "fact.CA.calling-code-shared",
+      "status": "accepted",
+      "hash": "2789ed6b2523"
+    },
+    {
+      "id": "fact.CA.highest-point",
+      "status": "accepted",
+      "hash": "edc46ac0fab4"
+    },
+    {
+      "id": "fact.CD.area-vs-germany",
+      "status": "accepted",
+      "hash": "13efebe58f29"
+    },
+    {
+      "id": "fact.CD.highest-point",
+      "status": "accepted",
+      "hash": "16af32894bfb"
+    },
+    {
+      "id": "fact.CF.currency-shared",
+      "status": "accepted",
+      "hash": "02268c26391e"
+    },
+    {
+      "id": "fact.CF.highest-point",
+      "status": "accepted",
+      "hash": "9972900ddddc"
+    },
+    {
+      "id": "fact.CF.landlocked",
+      "status": "accepted",
+      "hash": "786c1fac331b"
+    },
+    {
+      "id": "fact.CG.currency-shared",
+      "status": "accepted",
+      "hash": "24248dd53b28"
+    },
+    {
+      "id": "fact.CG.highest-point",
+      "status": "edited",
+      "hash": "8b315194ec68",
+      "text": {
+        "de": "Kongo-Brazzaville – höchster Punkt: Mont Nabemba, 1.020 m.",
+        "en": "Congo – highest point: Mont Nabemba, 1,020 m."
+      },
+      "reason": "The German label misspells Mont Nabemba."
+    },
+    {
+      "id": "fact.CH.currency-shared",
+      "status": "accepted",
+      "hash": "913a818caa6f"
+    },
+    {
+      "id": "fact.CH.highest-point",
+      "status": "accepted",
+      "hash": "9bccfab8377f"
+    },
+    {
+      "id": "fact.CH.landlocked",
+      "status": "accepted",
+      "hash": "0ed59055ffb5"
+    },
+    {
+      "id": "fact.CI.currency-shared",
+      "status": "accepted",
+      "hash": "7aed88f2d6a9"
+    },
+    {
+      "id": "fact.CI.highest-point",
+      "status": "edited",
+      "hash": "a2354fa8051f",
+      "text": {
+        "de": "Côte d’Ivoire – höchster Punkt: Mont Nimba, 1.752 m.",
+        "en": "Ivory Coast – highest point: Mount Nimba, 1,752 m."
+      },
+      "reason": "English knows the peak as Mount Nimba; Richard-Molard is an obscure alternative name."
+    },
+    {
+      "id": "fact.CL.area-vs-germany",
+      "status": "accepted",
+      "hash": "defb79209593"
+    },
+    {
+      "id": "fact.CL.highest-point",
+      "status": "accepted",
+      "hash": "4434c438114c"
+    },
+    {
+      "id": "fact.CM.currency-shared",
+      "status": "accepted",
+      "hash": "27483678128b"
+    },
+    {
+      "id": "fact.CM.highest-point",
+      "status": "rejected",
+      "hash": "256bdb1478c6",
+      "reason": "Unsettled: Wikipedia gives Mount Cameroon as 4,040 m and notes the often-quoted 4,095 m contradicts SRTM data."
+    },
+    {
+      "id": "fact.CN.area-rank",
+      "status": "accepted",
+      "hash": "69e0b6dcb743"
+    },
+    {
+      "id": "fact.CN.area-vs-germany",
+      "status": "accepted",
+      "hash": "31b14b80ff86"
+    },
+    {
+      "id": "fact.CN.highest-point",
+      "status": "accepted",
+      "hash": "11d69b25962b"
+    },
+    {
+      "id": "fact.CN.lowest-point",
+      "status": "edited",
+      "hash": "bd7bde838a84",
+      "text": {
+        "de": "China – tiefster Punkt: Aydingkol-See, 154 m unter dem Meeresspiegel.",
+        "en": "China – lowest point: Ayding Lake, 154 m below sea level."
+      },
+      "reason": "German Wikipedia names the lake Aydingkol-See; Aydingköl is not the German form."
+    },
+    {
+      "id": "fact.CO.area-vs-germany",
+      "status": "accepted",
+      "hash": "874e8c5b47d9"
+    },
+    {
+      "id": "fact.CR.area-vs-germany",
+      "status": "accepted",
+      "hash": "fbd87d8c3099"
+    },
+    {
+      "id": "fact.CR.highest-point",
+      "status": "accepted",
+      "hash": "b4ef42d00f44"
+    },
+    {
+      "id": "fact.CU.area-vs-germany",
+      "status": "accepted",
+      "hash": "fef8a0b22c5d"
+    },
+    {
+      "id": "fact.CU.highest-point",
+      "status": "accepted",
+      "hash": "2d5d0792000d"
+    },
+    {
+      "id": "fact.CV.area-vs-germany",
+      "status": "accepted",
+      "hash": "b0e8a42baa84"
+    },
+    {
+      "id": "fact.CV.highest-point",
+      "status": "accepted",
+      "hash": "b2377bbbc68a"
+    },
+    {
+      "id": "fact.CV.lowest-point",
+      "status": "rejected",
+      "hash": "aeacf162292a",
+      "reason": "The -30 m elevation is unreferenced on Wikidata, and Wikipedia gives Cape Verde's lowest point as the Atlantic Ocean at 0 m, so the fact is unverifiable."
+    },
+    {
+      "id": "fact.CY.area-vs-germany",
+      "status": "accepted",
+      "hash": "91aadc6ab1b1"
+    },
+    {
+      "id": "fact.CY.currency-shared",
+      "status": "accepted",
+      "hash": "495c07a3fe1c"
+    },
+    {
+      "id": "fact.CY.driving-side",
+      "status": "accepted",
+      "hash": "ff641b1c07e0"
+    },
+    {
+      "id": "fact.CY.highest-point",
+      "status": "accepted",
+      "hash": "43cab9c5ba6f"
+    },
+    {
+      "id": "fact.CZ.highest-point",
+      "status": "accepted",
+      "hash": "b4f927c7a46a"
+    },
+    {
+      "id": "fact.CZ.landlocked",
+      "status": "accepted",
+      "hash": "efc63ba81f95"
+    },
+    {
+      "id": "fact.DE.currency-shared",
+      "status": "accepted",
+      "hash": "344072cec662"
+    },
+    {
       "id": "fact.DE.highest-point",
       "status": "accepted",
       "hash": "3793c7485c39"
+    },
+    {
+      "id": "fact.DJ.area-vs-germany",
+      "status": "accepted",
+      "hash": "57962dac52e9"
+    },
+    {
+      "id": "fact.DJ.highest-point",
+      "status": "rejected",
+      "hash": "d0b1f079dfef",
+      "reason": "Wikipedia gives Mousa Ali's higher summit as 2,021 m, not 2,028 m, and the number cannot be edited."
+    },
+    {
+      "id": "fact.DJ.lowest-point",
+      "status": "rejected",
+      "hash": "dd8ca580eb16",
+      "reason": "Unsettled: Wikidata gives -153 m without a reference, en Wikipedia 155 m and de Wikipedia 157 m below sea level, and the number cannot be edited."
+    },
+    {
+      "id": "fact.DK.highest-point",
+      "status": "accepted",
+      "hash": "919c0c934509"
+    },
+    {
+      "id": "fact.DM.area-vs-germany",
+      "status": "accepted",
+      "hash": "9dbfe928393f"
+    },
+    {
+      "id": "fact.DM.calling-code-shared",
+      "status": "accepted",
+      "hash": "3e4c381ebef9"
+    },
+    {
+      "id": "fact.DM.currency-shared",
+      "status": "accepted",
+      "hash": "b974269aa399"
+    },
+    {
+      "id": "fact.DM.driving-side",
+      "status": "accepted",
+      "hash": "623dea2be12b"
+    },
+    {
+      "id": "fact.DM.highest-point",
+      "status": "accepted",
+      "hash": "65c24b6e1c31"
+    },
+    {
+      "id": "fact.DO.area-vs-germany",
+      "status": "accepted",
+      "hash": "6c578204296c"
+    },
+    {
+      "id": "fact.DO.calling-code-shared",
+      "status": "accepted",
+      "hash": "f73558d18383"
+    },
+    {
+      "id": "fact.DO.highest-point",
+      "status": "accepted",
+      "hash": "ae73024f1c96"
+    },
+    {
+      "id": "fact.DO.lowest-point",
+      "status": "accepted",
+      "hash": "156b19008c45"
+    },
+    {
+      "id": "fact.DZ.area-vs-germany",
+      "status": "accepted",
+      "hash": "30b2c9cc251a"
+    },
+    {
+      "id": "fact.DZ.lowest-point",
+      "status": "rejected",
+      "hash": "0cb97066523d",
+      "reason": "en and de Wikipedia and the CIA Factbook put Chott Melrhir at -40 m, so the Wikidata -35 m teaches a wrong figure that an edit may not change."
+    },
+    {
+      "id": "fact.EC.currency-shared",
+      "status": "edited",
+      "hash": "f6e50915827d",
+      "text": {
+        "de": "Ecuador – Währung: dieselbe wie in den Vereinigten Staaten.",
+        "en": "Ecuador – currency: the same as in the United States."
+      },
+      "reason": "The count 12 mixes official US-dollar users with de facto ones (LB, VE, KH, BS) and omits Liberia; Wikipedia lists another set, so the number is arguable. The edit names the United States, which every list agrees on."
+    },
+    {
+      "id": "fact.EC.highest-point",
+      "status": "accepted",
+      "hash": "9d4dc7bbd06e"
+    },
+    {
+      "id": "fact.EE.area-vs-germany",
+      "status": "accepted",
+      "hash": "636d2332d1b0"
+    },
+    {
+      "id": "fact.EE.currency-shared",
+      "status": "accepted",
+      "hash": "626fe1b51da9"
+    },
+    {
+      "id": "fact.EE.highest-point",
+      "status": "accepted",
+      "hash": "00666c675c3e"
+    },
+    {
+      "id": "fact.EG.area-vs-germany",
+      "status": "accepted",
+      "hash": "a065ffe99c0a"
+    },
+    {
+      "id": "fact.EG.currency-shared",
+      "status": "rejected",
+      "hash": "8eae1a158d73",
+      "reason": "The only other holder is Palestine, where the Egyptian pound has merely unofficial, marginal use in Gaza; the fact misleads."
+    },
+    {
+      "id": "fact.EG.lowest-point",
+      "status": "rejected",
+      "hash": "7e1d83cbb3c6",
+      "reason": "en and de Wikipedia and the CIA Factbook put the Qattara Depression at -133 m, so the Wikidata -134 m is a wrong figure that an edit may not change."
+    },
+    {
+      "id": "fact.ER.area-vs-germany",
+      "status": "accepted",
+      "hash": "f0e7e25d9416"
+    },
+    {
+      "id": "fact.ER.lowest-point",
+      "status": "accepted",
+      "hash": "903230e0cc61"
+    },
+    {
+      "id": "fact.ES.currency-shared",
+      "status": "accepted",
+      "hash": "0750ff653fa2"
+    },
+    {
+      "id": "fact.ES.highest-point",
+      "status": "accepted",
+      "hash": "3d0be46cc85d"
+    },
+    {
+      "id": "fact.ET.area-vs-germany",
+      "status": "accepted",
+      "hash": "0fbcba9d9663"
+    },
+    {
+      "id": "fact.ET.highest-point",
+      "status": "rejected",
+      "hash": "0a9759f75dcc",
+      "reason": "Unsettled: published heights of Ras Dashen diverge; Wikipedia gives 4,550 m and treats 4,533 m as an older survey."
+    },
+    {
+      "id": "fact.ET.landlocked",
+      "status": "accepted",
+      "hash": "8355adc01e4d"
+    },
+    {
+      "id": "fact.ET.lowest-point",
+      "status": "accepted",
+      "hash": "f9fa0269b543"
+    },
+    {
+      "id": "fact.FI.currency-shared",
+      "status": "accepted",
+      "hash": "dd8fec1e1627"
+    },
+    {
+      "id": "fact.FI.highest-point",
+      "status": "rejected",
+      "hash": "48b5d259a6e3",
+      "reason": "Halti's 1,361 m summit lies in Norway; Finland's highest point is a 1,324 m shoulder on its slope."
+    },
+    {
+      "id": "fact.FJ.area-vs-germany",
+      "status": "accepted",
+      "hash": "a6494888973a"
+    },
+    {
+      "id": "fact.FJ.driving-side",
+      "status": "accepted",
+      "hash": "91d35f72d223"
+    },
+    {
+      "id": "fact.FJ.highest-point",
+      "status": "accepted",
+      "hash": "9df9b34c7b8f"
+    },
+    {
+      "id": "fact.FM.area-vs-germany",
+      "status": "accepted",
+      "hash": "47789e035998"
+    },
+    {
+      "id": "fact.FM.currency-shared",
+      "status": "edited",
+      "hash": "4e198bc974bb",
+      "text": {
+        "de": "Mikronesien – Währung: dieselbe wie in den Vereinigten Staaten.",
+        "en": "Micronesia – currency: the same as in the United States."
+      },
+      "reason": "The count 12 mixes official US-dollar users with de facto ones (LB, VE, KH, BS) and omits Liberia; Wikipedia lists another set, so the number is arguable. The edit names the United States, which every list agrees on."
+    },
+    {
+      "id": "fact.FM.highest-point",
+      "status": "rejected",
+      "hash": "76b6765813b0",
+      "reason": "Unsettled: major references name Nanlaud at 782 m, not Dolohmwar at 791 m."
+    },
+    {
+      "id": "fact.FR.currency-shared",
+      "status": "accepted",
+      "hash": "862a5e6f83d4"
+    },
+    {
+      "id": "fact.FR.highest-point",
+      "status": "accepted",
+      "hash": "e5f3a91662a0"
+    },
+    {
+      "id": "fact.FR.lowest-point",
+      "status": "accepted",
+      "hash": "6e7594be636d"
+    },
+    {
+      "id": "fact.GA.currency-shared",
+      "status": "accepted",
+      "hash": "13333bc00e21"
+    },
+    {
+      "id": "fact.GA.highest-point",
+      "status": "accepted",
+      "hash": "f14f9ceba4ec"
+    },
+    {
+      "id": "fact.GB.driving-side",
+      "status": "accepted",
+      "hash": "2a3777975228"
+    },
+    {
+      "id": "fact.GB.highest-point",
+      "status": "accepted",
+      "hash": "fb79f64d2369"
+    },
+    {
+      "id": "fact.GD.area-vs-germany",
+      "status": "accepted",
+      "hash": "79a85f038252"
+    },
+    {
+      "id": "fact.GD.calling-code-shared",
+      "status": "accepted",
+      "hash": "5d24c94eca40"
+    },
+    {
+      "id": "fact.GD.currency-shared",
+      "status": "accepted",
+      "hash": "0398fb6df291"
+    },
+    {
+      "id": "fact.GD.driving-side",
+      "status": "accepted",
+      "hash": "8df5c151271f"
+    },
+    {
+      "id": "fact.GD.highest-point",
+      "status": "accepted",
+      "hash": "c95c264b24f7"
+    },
+    {
+      "id": "fact.GE.area-vs-germany",
+      "status": "accepted",
+      "hash": "05642d41d12c"
+    },
+    {
+      "id": "fact.GE.highest-point",
+      "status": "rejected",
+      "hash": "ecdee69c3e9e",
+      "reason": "Unsettled: references give Shkhara as 5,193 m or 5,203 m."
+    },
+    {
+      "id": "fact.GM.area-vs-germany",
+      "status": "accepted",
+      "hash": "7a09ba7154bb"
+    },
+    {
+      "id": "fact.GN.highest-point",
+      "status": "edited",
+      "hash": "aa5877c0d8c1",
+      "text": {
+        "de": "Guinea – höchster Punkt: Mont Nimba, 1.752 m.",
+        "en": "Guinea – highest point: Mount Nimba, 1,752 m."
+      },
+      "reason": "English knows the peak as Mount Nimba; Richard-Molard is an obscure alternative name."
+    },
+    {
+      "id": "fact.GQ.area-vs-germany",
+      "status": "accepted",
+      "hash": "6dc0fc66d67d"
+    },
+    {
+      "id": "fact.GQ.currency-shared",
+      "status": "accepted",
+      "hash": "2d5933437d15"
+    },
+    {
+      "id": "fact.GQ.highest-point",
+      "status": "accepted",
+      "hash": "aa8dd00d80b2"
+    },
+    {
+      "id": "fact.GR.area-vs-germany",
+      "status": "accepted",
+      "hash": "4565d357197f"
+    },
+    {
+      "id": "fact.GR.currency-shared",
+      "status": "accepted",
+      "hash": "cca81ca21db1"
+    },
+    {
+      "id": "fact.GR.highest-point",
+      "status": "edited",
+      "hash": "1e16e1dd44d8",
+      "text": {
+        "de": "Griechenland – höchster Punkt: Olymp, 2.918 m.",
+        "en": "Greece – highest point: Mount Olympus, 2,918 m."
+      },
+      "reason": "German calls the mountain Olymp, without Berg."
+    },
+    {
+      "id": "fact.GT.area-vs-germany",
+      "status": "accepted",
+      "hash": "0a517696fa2b"
+    },
+    {
+      "id": "fact.GT.highest-point",
+      "status": "accepted",
+      "hash": "a67d9a177ba6"
+    },
+    {
+      "id": "fact.GW.area-vs-germany",
+      "status": "accepted",
+      "hash": "b3ff101db1ea"
+    },
+    {
+      "id": "fact.GW.currency-shared",
+      "status": "accepted",
+      "hash": "b53df3800602"
+    },
+    {
+      "id": "fact.GW.highest-point",
+      "status": "rejected",
+      "hash": "d127c1a859ed",
+      "reason": "Unverifiable: references disagree on Guinea-Bissau's highest point (Dongol Rondè 266 m, an unnamed 300 m point, Monte Torin 262 m)."
+    },
+    {
+      "id": "fact.GY.driving-side",
+      "status": "accepted",
+      "hash": "11c8c181618d"
+    },
+    {
+      "id": "fact.GY.highest-point",
+      "status": "rejected",
+      "hash": "c98d9930e3c3",
+      "reason": "Roraima's 2,810 m summit lies in Venezuela; Guyana's highest point on the massif is about 2,772 m."
+    },
+    {
+      "id": "fact.HN.area-vs-germany",
+      "status": "accepted",
+      "hash": "2c7f908fba06"
+    },
+    {
+      "id": "fact.HN.highest-point",
+      "status": "rejected",
+      "hash": "caba29ccc632",
+      "reason": "Unsettled: Wikipedia gives Cerro Las Minas as 2,870 m; 2,849 m is only the local map label."
+    },
+    {
+      "id": "fact.HR.area-vs-germany",
+      "status": "accepted",
+      "hash": "fff1eea6ccf0"
+    },
+    {
+      "id": "fact.HR.currency-shared",
+      "status": "accepted",
+      "hash": "25e02d216c11"
+    },
+    {
+      "id": "fact.HR.highest-point",
+      "status": "accepted",
+      "hash": "bceb8f1bae5f"
+    },
+    {
+      "id": "fact.HT.area-vs-germany",
+      "status": "accepted",
+      "hash": "87de5ce115fa"
+    },
+    {
+      "id": "fact.HT.highest-point",
+      "status": "rejected",
+      "hash": "7b5045b367f8",
+      "reason": "Unsettled: references give Pic la Selle as 2,574 m, 2,679 m or 2,680 m, none as 2,674 m."
+    },
+    {
+      "id": "fact.HU.area-vs-germany",
+      "status": "accepted",
+      "hash": "7d529e4dcd89"
+    },
+    {
+      "id": "fact.HU.highest-point",
+      "status": "accepted",
+      "hash": "0dac645236b1"
+    },
+    {
+      "id": "fact.HU.landlocked",
+      "status": "accepted",
+      "hash": "388a7dc171b3"
+    },
+    {
+      "id": "fact.ID.area-vs-germany",
+      "status": "accepted",
+      "hash": "3c8f39026a68"
+    },
+    {
+      "id": "fact.ID.driving-side",
+      "status": "accepted",
+      "hash": "dbc9a0a875b3"
+    },
+    {
+      "id": "fact.ID.highest-point",
+      "status": "accepted",
+      "hash": "1d25e783c585"
+    },
+    {
+      "id": "fact.IE.area-vs-germany",
+      "status": "accepted",
+      "hash": "df529cd1029c"
+    },
+    {
+      "id": "fact.IE.currency-shared",
+      "status": "accepted",
+      "hash": "1a5e81fb1a5a"
+    },
+    {
+      "id": "fact.IE.driving-side",
+      "status": "accepted",
+      "hash": "2dc09da531c5"
+    },
+    {
+      "id": "fact.IE.highest-point",
+      "status": "edited",
+      "hash": "5b9c119dc590",
+      "text": {
+        "de": "Irland – höchster Punkt: Carrauntoohil, 1.039 m.",
+        "en": "Ireland – highest point: Carrauntoohil, 1,039 m."
+      },
+      "reason": "The German label misspells Carrauntoohil."
+    },
+    {
+      "id": "fact.IL.area-vs-germany",
+      "status": "accepted",
+      "hash": "11cd51e1bf12"
+    },
+    {
+      "id": "fact.IL.currency-shared",
+      "status": "edited",
+      "hash": "6bd4fc349579",
+      "text": {
+        "de": "Israel – Währung: auch das wichtigste Zahlungsmittel in den palästinensischen Gebieten.",
+        "en": "Israel – currency: also the main currency in the Palestinian territories."
+      },
+      "reason": "The only other holder is Palestine, which Germany and Israel do not recognise, so \"one other country\" depends on recognition. The territories are named instead; the guard forbids naming Palestine or the shekel."
+    },
+    {
+      "id": "fact.IL.highest-point",
+      "status": "rejected",
+      "hash": "0c1d996cf432",
+      "reason": "Disputed: Mount Meron is the highest point within the Green Line, but Israel counts Mount Hermon in the Golan Heights, so the claim takes a side."
+    },
+    {
+      "id": "fact.IL.lowest-point",
+      "status": "edited",
+      "hash": "638482aea92a",
+      "text": {
+        "de": "Israel – tiefster Punkt: Ufer des Toten Meeres, die tiefste Landstelle der Erde.",
+        "en": "Israel – lowest point: Dead Sea shore, the lowest land on Earth."
+      },
+      "reason": "The Dead Sea falls by more than 1 m a year (en Wikipedia: 439.78 m in 2025, Wikidata 441.53 m), a fast-changing figure; the edit drops the number and keeps the stable claim."
+    },
+    {
+      "id": "fact.IN.area-vs-germany",
+      "status": "edited",
+      "hash": "920f319d1efc",
+      "text": {
+        "de": "Indien – Fläche: etwa 9-mal so groß wie Deutschland.",
+        "en": "India – area: about 9 times the size of Germany."
+      },
+      "reason": "India's 3,287,590 km² counts all of Kashmir including Pakistani- and Chinese-administered parts (ratio 8.8 without them); rounding to 9 stays true under either reading."
+    },
+    {
+      "id": "fact.IN.currency-shared",
+      "status": "rejected",
+      "hash": "df2636f0c0b6",
+      "reason": "Wikipedia lists Nepal, Zimbabwe and Sri Lanka as unofficial rupee users beside Bhutan, so \"one other country\" is arguable; the card-value guard forbids naming the neighbour Bhutan."
+    },
+    {
+      "id": "fact.IN.driving-side",
+      "status": "accepted",
+      "hash": "65da02fc718b"
+    },
+    {
+      "id": "fact.IN.highest-point",
+      "status": "rejected",
+      "hash": "8bfa2590516a",
+      "reason": "India officially lists K2 in Gilgit-Baltistan as its highest point, so naming Kangchenjunga takes a side in the Kashmir dispute, as the PK verdict does."
+    },
+    {
+      "id": "fact.IN.lowest-point",
+      "status": "accepted",
+      "hash": "d6df9e8e26ea"
+    },
+    {
+      "id": "fact.IQ.highest-point",
+      "status": "accepted",
+      "hash": "a8672010c2a0"
+    },
+    {
+      "id": "fact.IR.area-vs-germany",
+      "status": "accepted",
+      "hash": "557e7382c2e0"
+    },
+    {
+      "id": "fact.IR.lowest-point",
+      "status": "edited",
+      "hash": "741c4f4cfe3d",
+      "text": {
+        "de": "Iran – tiefster Punkt: Ufer des Kaspischen Meeres, unter dem Meeresspiegel.",
+        "en": "Iran – lowest point: Caspian Sea shore, below sea level."
+      },
+      "reason": "The Caspian Sea keeps falling and passed 29 m below sea level in July 2025 (en Wikipedia), so the source 28 m is outdated; the edit drops the fast-changing figure."
+    },
+    {
+      "id": "fact.IS.area-vs-germany",
+      "status": "accepted",
+      "hash": "6191c67ee533"
+    },
+    {
+      "id": "fact.IS.highest-point",
+      "status": "accepted",
+      "hash": "6dea13b8a809"
+    },
+    {
+      "id": "fact.IT.currency-shared",
+      "status": "accepted",
+      "hash": "0096408b8c6c"
+    },
+    {
+      "id": "fact.IT.highest-point",
+      "status": "rejected",
+      "hash": "b0df32e2a58f",
+      "reason": "France and Italy dispute whether the Mont Blanc summit lies on their border, so the claim takes Italy's side."
+    },
+    {
+      "id": "fact.IT.lowest-point",
+      "status": "accepted",
+      "hash": "a784d757e197"
+    },
+    {
+      "id": "fact.JM.area-vs-germany",
+      "status": "accepted",
+      "hash": "712c24e5c904"
+    },
+    {
+      "id": "fact.JM.calling-code-shared",
+      "status": "accepted",
+      "hash": "90afd37b1f51"
+    },
+    {
+      "id": "fact.JM.driving-side",
+      "status": "accepted",
+      "hash": "ede8e230fe48"
+    },
+    {
+      "id": "fact.JM.highest-point",
+      "status": "accepted",
+      "hash": "d7e65919641b"
+    },
+    {
+      "id": "fact.JO.area-vs-germany",
+      "status": "accepted",
+      "hash": "9dcaa4382198"
+    },
+    {
+      "id": "fact.JO.currency-shared",
+      "status": "edited",
+      "hash": "e90402ef22f0",
+      "text": {
+        "de": "Jordanien – Währung: ist auch im Westjordanland im Umlauf.",
+        "en": "Jordan – currency: also circulates in the West Bank."
+      },
+      "reason": "The only other holder is Palestine, which Germany does not recognise, so \"one other country\" depends on recognition. The dinar circulates in the West Bank, which the card names instead."
+    },
+    {
+      "id": "fact.JO.highest-point",
+      "status": "accepted",
+      "hash": "a8d732438502"
+    },
+    {
+      "id": "fact.JO.lowest-point",
+      "status": "edited",
+      "hash": "8901510e5525",
+      "text": {
+        "de": "Jordanien – tiefster Punkt: Ufer des Toten Meeres, die tiefste Landstelle der Erde.",
+        "en": "Jordan – lowest point: Dead Sea shore, the lowest land on Earth."
+      },
+      "reason": "The Dead Sea falls by more than 1 m a year (en Wikipedia: 439.78 m in 2025, Wikidata 441.53 m), a fast-changing figure; the edit drops the number and keeps the stable claim."
+    },
+    {
+      "id": "fact.JP.driving-side",
+      "status": "accepted",
+      "hash": "676ccd57e2e8"
+    },
+    {
+      "id": "fact.JP.highest-point",
+      "status": "rejected",
+      "hash": "0496781408de",
+      "reason": "Mount Fuji is 3,776 m; the source's 3,777.24 m is off by one metre and the number cannot be edited."
+    },
+    {
+      "id": "fact.JP.lowest-point",
+      "status": "rejected",
+      "hash": "0508d457ee81",
+      "reason": "Wikidata's -15 m was imported from dewiki without a source; en Wikipedia and the CIA Factbook give Hachirōgata as Japan's lowest point at -4 m."
+    },
+    {
+      "id": "fact.KE.driving-side",
+      "status": "accepted",
+      "hash": "de9600e802e8"
+    },
+    {
+      "id": "fact.KE.highest-point",
+      "status": "edited",
+      "hash": "ff9cdd0f1640",
+      "text": {
+        "de": "Kenia – höchster Punkt: Mount Kenya, 5.199 m.",
+        "en": "Kenya – highest point: Mount Kenya, 5,199 m."
+      },
+      "reason": "The German label names the massif; the peak is Mount Kenya."
+    },
+    {
+      "id": "fact.KG.highest-point",
+      "status": "accepted",
+      "hash": "b38296dca347"
+    },
+    {
+      "id": "fact.KG.landlocked",
+      "status": "accepted",
+      "hash": "68df2548c0c0"
+    },
+    {
+      "id": "fact.KH.highest-point",
+      "status": "accepted",
+      "hash": "cc3e82e976e0"
+    },
+    {
+      "id": "fact.KI.area-vs-germany",
+      "status": "accepted",
+      "hash": "4e531ee58e77"
+    },
+    {
+      "id": "fact.KI.currency-shared",
+      "status": "accepted",
+      "hash": "eff017d25c22"
+    },
+    {
+      "id": "fact.KI.driving-side",
+      "status": "accepted",
+      "hash": "d58a6c14d477"
+    },
+    {
+      "id": "fact.KI.highest-point",
+      "status": "accepted",
+      "hash": "2cc8cc3954ec"
+    },
+    {
+      "id": "fact.KM.area-vs-germany",
+      "status": "accepted",
+      "hash": "c0638b77dd93"
+    },
+    {
+      "id": "fact.KM.highest-point",
+      "status": "accepted",
+      "hash": "0054a53fbc4e"
+    },
+    {
+      "id": "fact.KN.area-rank",
+      "status": "accepted",
+      "hash": "0e77853faabb"
+    },
+    {
+      "id": "fact.KN.area-vs-germany",
+      "status": "accepted",
+      "hash": "4e50c1a3082c"
+    },
+    {
+      "id": "fact.KN.calling-code-shared",
+      "status": "accepted",
+      "hash": "137294fc25e0"
+    },
+    {
+      "id": "fact.KN.currency-shared",
+      "status": "accepted",
+      "hash": "ff1f9cc92a32"
+    },
+    {
+      "id": "fact.KN.driving-side",
+      "status": "accepted",
+      "hash": "7ed101c91604"
+    },
+    {
+      "id": "fact.KN.highest-point",
+      "status": "accepted",
+      "hash": "dd2f7602d965"
+    },
+    {
+      "id": "fact.KP.area-vs-germany",
+      "status": "accepted",
+      "hash": "f935e777fd0a"
+    },
+    {
+      "id": "fact.KP.highest-point",
+      "status": "edited",
+      "hash": "938ad672ee51",
+      "text": {
+        "de": "Nordkorea – höchster Punkt: Paektusan, 2.744 m.",
+        "en": "North Korea – highest point: Paektu Mountain, 2,744 m."
+      },
+      "reason": "The English label uses South Korean romanisation; English references name it Paektu Mountain."
+    },
+    {
+      "id": "fact.KR.area-vs-germany",
+      "status": "accepted",
+      "hash": "6fdfa80e8188"
+    },
+    {
+      "id": "fact.KR.highest-point",
+      "status": "accepted",
+      "hash": "2fc71c1d7cfa"
+    },
+    {
+      "id": "fact.KW.area-vs-germany",
+      "status": "accepted",
+      "hash": "9b4c841cbc02"
+    },
+    {
+      "id": "fact.KW.highest-point",
+      "status": "rejected",
+      "hash": "6babfb6f2ec6",
+      "reason": "Kuwait's highest point is an unnamed spot of about 291–306 m in the far west, not Mutla Ridge."
+    },
+    {
+      "id": "fact.KZ.area-vs-germany",
+      "status": "accepted",
+      "hash": "abafb3fe7678"
+    },
+    {
+      "id": "fact.KZ.highest-point",
+      "status": "accepted",
+      "hash": "47748918b6fb"
+    },
+    {
+      "id": "fact.KZ.landlocked",
+      "status": "accepted",
+      "hash": "69c65028b545"
+    },
+    {
+      "id": "fact.LA.highest-point",
+      "status": "rejected",
+      "hash": "98d7ded5ad57",
+      "reason": "Wikipedia gives Phou Bia as 2,830 m, not 2,819 m, and the number cannot be edited."
+    },
+    {
+      "id": "fact.LA.landlocked",
+      "status": "accepted",
+      "hash": "b489f5f3e0dc"
+    },
+    {
+      "id": "fact.LB.area-vs-germany",
+      "status": "accepted",
+      "hash": "1f028bd7eca5"
+    },
+    {
+      "id": "fact.LB.highest-point",
+      "status": "accepted",
+      "hash": "e08c46d2c222"
+    },
+    {
+      "id": "fact.LC.area-vs-germany",
+      "status": "accepted",
+      "hash": "205aa0ad2986"
+    },
+    {
+      "id": "fact.LC.calling-code-shared",
+      "status": "accepted",
+      "hash": "fb8c94389a4a"
+    },
+    {
+      "id": "fact.LC.currency-shared",
+      "status": "accepted",
+      "hash": "27cba8ab2f8d"
+    },
+    {
+      "id": "fact.LC.driving-side",
+      "status": "accepted",
+      "hash": "3dc2a5a3898a"
+    },
+    {
+      "id": "fact.LC.highest-point",
+      "status": "accepted",
+      "hash": "63facd7c861a"
+    },
+    {
+      "id": "fact.LI.area-rank",
+      "status": "accepted",
+      "hash": "d8cd7efa60db"
+    },
+    {
+      "id": "fact.LI.area-vs-germany",
+      "status": "accepted",
+      "hash": "db67a1a39b15"
+    },
+    {
+      "id": "fact.LI.currency-shared",
+      "status": "accepted",
+      "hash": "320ea8ec2454"
+    },
+    {
+      "id": "fact.LI.doubly-landlocked",
+      "status": "accepted",
+      "hash": "573c8638454a"
+    },
+    {
+      "id": "fact.LI.highest-point",
+      "status": "accepted",
+      "hash": "3f46a6954871"
+    },
+    {
+      "id": "fact.LI.landlocked",
+      "status": "accepted",
+      "hash": "850cd198013b"
+    },
+    {
+      "id": "fact.LK.area-vs-germany",
+      "status": "accepted",
+      "hash": "04fb6e14ce74"
+    },
+    {
+      "id": "fact.LK.driving-side",
+      "status": "accepted",
+      "hash": "cfa13a58082e"
+    },
+    {
+      "id": "fact.LK.highest-point",
+      "status": "accepted",
+      "hash": "3ce715d7df20"
+    },
+    {
+      "id": "fact.LR.area-vs-germany",
+      "status": "accepted",
+      "hash": "d6be6970d3e3"
+    },
+    {
+      "id": "fact.LR.highest-point",
+      "status": "rejected",
+      "hash": "dce4966aa36d",
+      "reason": "Wikipedia gives Mount Wuteve as 1,447 m, not 1,440 m, and the number cannot be edited."
+    },
+    {
+      "id": "fact.LS.area-vs-germany",
+      "status": "accepted",
+      "hash": "7720dee86b5f"
+    },
+    {
+      "id": "fact.LS.driving-side",
+      "status": "accepted",
+      "hash": "a34cc56946d8"
+    },
+    {
+      "id": "fact.LS.highest-point",
+      "status": "accepted",
+      "hash": "87dbc066778d"
+    },
+    {
+      "id": "fact.LS.landlocked",
+      "status": "accepted",
+      "hash": "c9e6dfefac36"
+    },
+    {
+      "id": "fact.LT.area-vs-germany",
+      "status": "accepted",
+      "hash": "4f220f231180"
+    },
+    {
+      "id": "fact.LT.currency-shared",
+      "status": "accepted",
+      "hash": "b59b4a208b1c"
+    },
+    {
+      "id": "fact.LT.highest-point",
+      "status": "accepted",
+      "hash": "dc326e394552"
+    },
+    {
+      "id": "fact.LU.currency-shared",
+      "status": "accepted",
+      "hash": "7eb0e6ced3b9"
+    },
+    {
+      "id": "fact.LU.highest-point",
+      "status": "accepted",
+      "hash": "d56ae1aae286"
+    },
+    {
+      "id": "fact.LU.landlocked",
+      "status": "accepted",
+      "hash": "6a0b40f415ae"
+    },
+    {
+      "id": "fact.LV.area-vs-germany",
+      "status": "accepted",
+      "hash": "6b9d627e9979"
+    },
+    {
+      "id": "fact.LV.currency-shared",
+      "status": "accepted",
+      "hash": "f75acd7f0d22"
+    },
+    {
+      "id": "fact.LV.highest-point",
+      "status": "accepted",
+      "hash": "ba4662b47649"
+    },
+    {
+      "id": "fact.LY.area-vs-germany",
+      "status": "accepted",
+      "hash": "caf828614213"
+    },
+    {
+      "id": "fact.LY.highest-point",
+      "status": "rejected",
+      "hash": "903c1ad1b5ae",
+      "reason": "Unsettled: Wikipedia gives Bikku Bitti as 2,266 m in its article and 2,267 m in its country list."
+    },
+    {
+      "id": "fact.LY.lowest-point",
+      "status": "accepted",
+      "hash": "1ce46e62da87"
+    },
+    {
+      "id": "fact.MA.highest-point",
+      "status": "edited",
+      "hash": "4898b8eeea86",
+      "text": {
+        "de": "Marokko – höchster Punkt: Toubkal, 4.167 m.",
+        "en": "Morocco – highest point: Jbel Toubkal, 4,167 m."
+      },
+      "reason": "German 'Tubqal' is unfamiliar; German readers know the mountain as Toubkal."
+    },
+    {
+      "id": "fact.MA.lowest-point",
+      "status": "accepted",
+      "hash": "9fff59ccd19a"
+    },
+    {
+      "id": "fact.MC.area-rank",
+      "status": "accepted",
+      "hash": "cbb9473bdbd3"
+    },
+    {
+      "id": "fact.MC.area-vs-germany",
+      "status": "accepted",
+      "hash": "a900cf654931"
+    },
+    {
+      "id": "fact.MC.currency-shared",
+      "status": "accepted",
+      "hash": "fe5b15ff6669"
+    },
+    {
+      "id": "fact.MC.highest-point",
+      "status": "accepted",
+      "hash": "3410dc9a5c97"
+    },
+    {
+      "id": "fact.MD.area-vs-germany",
+      "status": "accepted",
+      "hash": "8942696406f3"
+    },
+    {
+      "id": "fact.MD.highest-point",
+      "status": "accepted",
+      "hash": "df78b4c83c77"
+    },
+    {
+      "id": "fact.MD.landlocked",
+      "status": "accepted",
+      "hash": "37ce52397d3c"
+    },
+    {
+      "id": "fact.ME.area-vs-germany",
+      "status": "accepted",
+      "hash": "ef023cb4a190"
+    },
+    {
+      "id": "fact.ME.currency-shared",
+      "status": "accepted",
+      "hash": "d98ac6a57c6a"
+    },
+    {
+      "id": "fact.ME.highest-point",
+      "status": "accepted",
+      "hash": "925f8e630098"
+    },
+    {
+      "id": "fact.MG.highest-point",
+      "status": "accepted",
+      "hash": "4a601021ccc2"
+    },
+    {
+      "id": "fact.MH.area-rank",
+      "status": "accepted",
+      "hash": "2c7eb1d574af"
+    },
+    {
+      "id": "fact.MH.area-vs-germany",
+      "status": "accepted",
+      "hash": "66b01548f817"
+    },
+    {
+      "id": "fact.MH.currency-shared",
+      "status": "edited",
+      "hash": "468069f0b403",
+      "text": {
+        "de": "Marshallinseln – Währung: dieselbe wie in den Vereinigten Staaten.",
+        "en": "Marshall Islands – currency: the same as in the United States."
+      },
+      "reason": "The count 12 mixes official US-dollar users with de facto ones (LB, VE, KH, BS) and omits Liberia; Wikipedia lists another set, so the number is arguable. The edit names the United States, which every list agrees on."
+    },
+    {
+      "id": "fact.MH.highest-point",
+      "status": "edited",
+      "hash": "b079090e6b02",
+      "text": {
+        "de": "Marshallinseln – höchster Punkt: auf dem Likiep-Atoll, 10 m.",
+        "en": "Marshall Islands – highest point: on Likiep Atoll, 10 m."
+      },
+      "reason": "German text names 'Likiep' without saying it is an atoll; match the English."
+    },
+    {
+      "id": "fact.MK.area-vs-germany",
+      "status": "accepted",
+      "hash": "2382782e1aab"
+    },
+    {
+      "id": "fact.MK.highest-point",
+      "status": "accepted",
+      "hash": "60bdd4ff8dcb"
+    },
+    {
+      "id": "fact.MK.landlocked",
+      "status": "accepted",
+      "hash": "68e9833a93d1"
+    },
+    {
+      "id": "fact.ML.area-vs-germany",
+      "status": "accepted",
+      "hash": "2aeddf105b8a"
+    },
+    {
+      "id": "fact.ML.currency-shared",
+      "status": "accepted",
+      "hash": "3eccde0b7106"
+    },
+    {
+      "id": "fact.ML.highest-point",
+      "status": "rejected",
+      "hash": "7584ef06a9b1",
+      "reason": "Wikipedia gives Hombori Tondo as 1,155 m, not 1,153 m, and the number cannot be edited."
+    },
+    {
+      "id": "fact.ML.landlocked",
+      "status": "accepted",
+      "hash": "cf8d7fb8e798"
+    },
+    {
+      "id": "fact.MM.highest-point",
+      "status": "accepted",
+      "hash": "9fc6a81c7f07"
+    },
+    {
+      "id": "fact.MN.area-vs-germany",
+      "status": "accepted",
+      "hash": "c9832c5b97bf"
+    },
+    {
+      "id": "fact.MN.highest-point",
+      "status": "rejected",
+      "hash": "65f2835d60a7",
+      "reason": "Wikipedia gives Khüiten Peak as 4,356 m, not 4,374 m, and the number cannot be edited."
+    },
+    {
+      "id": "fact.MN.landlocked",
+      "status": "accepted",
+      "hash": "6e6675a7fa8c"
+    },
+    {
+      "id": "fact.MR.area-vs-germany",
+      "status": "accepted",
+      "hash": "686ea4580c32"
+    },
+    {
+      "id": "fact.MR.highest-point",
+      "status": "accepted",
+      "hash": "f28122fef173"
+    },
+    {
+      "id": "fact.MR.lowest-point",
+      "status": "accepted",
+      "hash": "4947ebbd2732"
+    },
+    {
+      "id": "fact.MT.area-rank",
+      "status": "rejected",
+      "hash": "5219d76e1b65",
+      "reason": "The Cook Islands (236 km²) and Niue (260 km²), which Germany recognises as states, are smaller; counting them, Malta (316 km²) ranks 12th, so the claim depends on recognition."
+    },
+    {
+      "id": "fact.MT.area-vs-germany",
+      "status": "accepted",
+      "hash": "4d32428ba28b"
+    },
+    {
+      "id": "fact.MT.currency-shared",
+      "status": "accepted",
+      "hash": "104a0205dfe3"
+    },
+    {
+      "id": "fact.MT.driving-side",
+      "status": "accepted",
+      "hash": "7c7bf8f7108c"
+    },
+    {
+      "id": "fact.MT.highest-point",
+      "status": "accepted",
+      "hash": "d5e0f6981b06"
+    },
+    {
+      "id": "fact.MU.area-vs-germany",
+      "status": "accepted",
+      "hash": "ec46f1a98ffd"
+    },
+    {
+      "id": "fact.MU.driving-side",
+      "status": "accepted",
+      "hash": "4e4a98f20a4c"
+    },
+    {
+      "id": "fact.MU.highest-point",
+      "status": "accepted",
+      "hash": "e12f02f0d975"
+    },
+    {
+      "id": "fact.MV.area-rank",
+      "status": "rejected",
+      "hash": "f421c15680bf",
+      "reason": "The Cook Islands (236 km²) and Niue (260 km²), which Germany recognises as states, are smaller; counting them, the Maldives (300 km²) rank 11th, so the claim depends on recognition."
+    },
+    {
+      "id": "fact.MV.area-vs-germany",
+      "status": "accepted",
+      "hash": "67d49bad6edf"
+    },
+    {
+      "id": "fact.MV.driving-side",
+      "status": "accepted",
+      "hash": "9d82ee6d6ed6"
+    },
+    {
+      "id": "fact.MW.area-vs-germany",
+      "status": "accepted",
+      "hash": "d383904dfa32"
+    },
+    {
+      "id": "fact.MW.driving-side",
+      "status": "accepted",
+      "hash": "35db1d27baa1"
+    },
+    {
+      "id": "fact.MW.highest-point",
+      "status": "edited",
+      "hash": "98d332fc545c",
+      "text": {
+        "de": "Malawi – höchster Punkt: Sapitwa im Mulanje-Massiv, 3.002 m.",
+        "en": "Malawi – highest point: Sapitwa Peak on the Mulanje Massif, 3,002 m."
+      },
+      "reason": "'Mulanje Massiv' lacks the German hyphen, and the point itself is Sapitwa Peak on the massif."
+    },
+    {
+      "id": "fact.MW.landlocked",
+      "status": "accepted",
+      "hash": "89ed99cc73ff"
+    },
+    {
+      "id": "fact.MX.area-vs-germany",
+      "status": "accepted",
+      "hash": "1962c26b6236"
+    },
+    {
+      "id": "fact.MX.highest-point",
+      "status": "edited",
+      "hash": "70c4f23b1363",
+      "text": {
+        "de": "Mexiko – höchster Punkt: Citlaltépetl (Pico de Orizaba), 5.636 m.",
+        "en": "Mexico – highest point: Pico de Orizaba (Citlaltépetl), 5,636 m."
+      },
+      "reason": "English drops the accent and uses the less familiar name; English readers know it as Pico de Orizaba."
+    },
+    {
+      "id": "fact.MX.lowest-point",
+      "status": "accepted",
+      "hash": "de80f36957ad"
+    },
+    {
+      "id": "fact.MY.driving-side",
+      "status": "accepted",
+      "hash": "bbbc02ec67be"
+    },
+    {
+      "id": "fact.MY.highest-point",
+      "status": "accepted",
+      "hash": "024fe59a8618"
+    },
+    {
+      "id": "fact.MZ.area-vs-germany",
+      "status": "accepted",
+      "hash": "4dae927e3b0d"
+    },
+    {
+      "id": "fact.MZ.driving-side",
+      "status": "accepted",
+      "hash": "b17f39da82ff"
+    },
+    {
+      "id": "fact.MZ.highest-point",
+      "status": "rejected",
+      "hash": "300b3dcc41cd",
+      "reason": "Wikipedia gives Monte Binga as 2,440 m, not 2,436 m, and the number cannot be edited."
+    },
+    {
+      "id": "fact.NA.area-vs-germany",
+      "status": "accepted",
+      "hash": "f849106d5e4f"
+    },
+    {
+      "id": "fact.NA.driving-side",
+      "status": "accepted",
+      "hash": "6781313292dc"
+    },
+    {
+      "id": "fact.NA.highest-point",
+      "status": "accepted",
+      "hash": "83cf6aa97075"
+    },
+    {
+      "id": "fact.NE.area-vs-germany",
+      "status": "accepted",
+      "hash": "409411a76d76"
+    },
+    {
+      "id": "fact.NE.currency-shared",
+      "status": "accepted",
+      "hash": "077dd51d702e"
+    },
+    {
+      "id": "fact.NE.highest-point",
+      "status": "rejected",
+      "hash": "f38a8fc587f9",
+      "reason": "Wikipedia gives Mont Idoukal-n-Taghès as 2,002 m, not 2,022 m, and the number cannot be edited."
+    },
+    {
+      "id": "fact.NE.landlocked",
+      "status": "accepted",
+      "hash": "18edc05d89b9"
+    },
+    {
+      "id": "fact.NG.area-vs-germany",
+      "status": "accepted",
+      "hash": "e16f696c7459"
+    },
+    {
+      "id": "fact.NG.highest-point",
+      "status": "accepted",
+      "hash": "2bece1c454a8"
+    },
+    {
+      "id": "fact.NI.area-vs-germany",
+      "status": "accepted",
+      "hash": "21db1dbffe78"
+    },
+    {
+      "id": "fact.NI.highest-point",
+      "status": "rejected",
+      "hash": "0ddce0e759ed",
+      "reason": "Wikipedia gives Mogotón as 2,085 m, not 2,107 m, and the number cannot be edited."
+    },
+    {
+      "id": "fact.NL.currency-shared",
+      "status": "accepted",
+      "hash": "fc177dee932a"
+    },
+    {
+      "id": "fact.NL.highest-point",
+      "status": "edited",
+      "hash": "69c032ea9402",
+      "text": {
+        "de": "Niederlande – höchster Punkt: Mount Scenery auf der Karibikinsel Saba, 870 m.",
+        "en": "Netherlands – highest point: Mount Scenery on the Caribbean island of Saba, 870 m."
+      },
+      "reason": "True but misleading without context: Mount Scenery is on Saba in the Caribbean, not in the European Netherlands."
+    },
+    {
+      "id": "fact.NO.highest-point",
+      "status": "accepted",
+      "hash": "1e39f0c029d4"
+    },
+    {
+      "id": "fact.NP.area-vs-germany",
+      "status": "accepted",
+      "hash": "03736d75ccc3"
+    },
+    {
+      "id": "fact.NP.driving-side",
+      "status": "accepted",
+      "hash": "9ce2cb1c3f11"
+    },
+    {
+      "id": "fact.NP.highest-point",
+      "status": "accepted",
+      "hash": "b596604dc8a1"
+    },
+    {
+      "id": "fact.NP.landlocked",
+      "status": "accepted",
+      "hash": "15b142cde0fc"
+    },
+    {
+      "id": "fact.NR.area-rank",
+      "status": "accepted",
+      "hash": "160bf50ba23a"
+    },
+    {
+      "id": "fact.NR.area-vs-germany",
+      "status": "accepted",
+      "hash": "f36154d9c35d"
+    },
+    {
+      "id": "fact.NR.currency-shared",
+      "status": "accepted",
+      "hash": "ec794612ec51"
+    },
+    {
+      "id": "fact.NR.driving-side",
+      "status": "accepted",
+      "hash": "7596fa5bf3d3"
+    },
+    {
+      "id": "fact.NR.highest-point",
+      "status": "rejected",
+      "hash": "4a8dde3f85e7",
+      "reason": "Wikipedia gives Command Ridge as 65 m, not 71 m, and the number cannot be edited."
+    },
+    {
+      "id": "fact.NZ.driving-side",
+      "status": "accepted",
+      "hash": "17c2d4b3b507"
+    },
+    {
+      "id": "fact.NZ.highest-point",
+      "status": "accepted",
+      "hash": "46b81b500df0"
+    },
+    {
+      "id": "fact.OM.highest-point",
+      "status": "accepted",
+      "hash": "449a86cb8874"
+    },
+    {
+      "id": "fact.PA.area-vs-germany",
+      "status": "accepted",
+      "hash": "c171d5d11c3b"
+    },
+    {
+      "id": "fact.PA.highest-point",
+      "status": "edited",
+      "hash": "4c9bb5c40cd1",
+      "text": {
+        "de": "Panama – höchster Punkt: Volcán Barú, 3.475 m.",
+        "en": "Panama – highest point: Volcán Barú, 3,475 m."
+      },
+      "reason": "English drops the accents of Volcán Barú."
+    },
+    {
+      "id": "fact.PE.area-vs-germany",
+      "status": "accepted",
+      "hash": "c25cf924bbcc"
+    },
+    {
+      "id": "fact.PE.highest-point",
+      "status": "accepted",
+      "hash": "8fc5529da69e"
+    },
+    {
+      "id": "fact.PG.driving-side",
+      "status": "accepted",
+      "hash": "eb98b11f4124"
+    },
+    {
+      "id": "fact.PG.highest-point",
+      "status": "accepted",
+      "hash": "a2ea7d55c8e6"
+    },
+    {
+      "id": "fact.PH.highest-point",
+      "status": "edited",
+      "hash": "e1fa4f3bc0bf",
+      "text": {
+        "de": "Philippinen – höchster Punkt: Mount Apo, 2.954 m.",
+        "en": "Philippines – highest point: Mount Apo, 2,954 m."
+      },
+      "reason": "German 'Apo' alone reads oddly; the mountain is known as Mount Apo."
+    },
+    {
+      "id": "fact.PK.area-vs-germany",
+      "status": "edited",
+      "hash": "a51a82953146",
+      "text": {
+        "de": "Pakistan – Fläche: mehr als doppelt so groß wie Deutschland.",
+        "en": "Pakistan – area: more than twice the size of Germany."
+      },
+      "reason": "Pakistan's 881,912 km² includes Azad Kashmir and Gilgit-Baltistan, which India claims (ratio 2.2 without them); \"more than twice\" holds under either reading."
+    },
+    {
+      "id": "fact.PK.driving-side",
+      "status": "accepted",
+      "hash": "dca2fd1da04a"
+    },
+    {
+      "id": "fact.PK.highest-point",
+      "status": "rejected",
+      "hash": "3dcb35d353c9",
+      "reason": "K2 lies in Gilgit-Baltistan, which India claims and officially lists as its own highest point, so the fact takes a side in the Kashmir dispute."
+    },
+    {
+      "id": "fact.PL.highest-point",
+      "status": "rejected",
+      "hash": "b62722fbc8c1",
+      "reason": "2,501 m is Rysy's middle summit in Slovakia; Poland's highest point is the north-western summit at about 2,500 m, and the number cannot be edited."
+    },
+    {
+      "id": "fact.PS.area-vs-germany",
+      "status": "rejected",
+      "hash": "c140b7fa8563",
+      "reason": "The 6,220 km² figure disagrees with the UN Statistics Division and Wikipedia (6,020 km², ratio 59, not 57); Palestine has no agreed borders, so its area is a claim a player could argue."
+    },
+    {
+      "id": "fact.PS.highest-point",
+      "status": "rejected",
+      "hash": "8388b4afb098",
+      "reason": "Wikipedia gives Mount Nabi Yunis as 1,030 m, not 1,026 m, and the number cannot be edited."
+    },
+    {
+      "id": "fact.PS.lowest-point",
+      "status": "edited",
+      "hash": "d68f74ec7e77",
+      "text": {
+        "de": "Palästina – tiefster Punkt: Ufer des Toten Meeres, die tiefste Landstelle der Erde.",
+        "en": "Palestine – lowest point: Dead Sea shore, the lowest land on Earth."
+      },
+      "reason": "The Dead Sea falls by more than 1 m a year (en Wikipedia: 439.78 m in 2025, Wikidata 441.53 m), a fast-changing figure; the edit drops the number and keeps the stable claim."
+    },
+    {
+      "id": "fact.PT.area-vs-germany",
+      "status": "accepted",
+      "hash": "56d650159fd7"
+    },
+    {
+      "id": "fact.PT.currency-shared",
+      "status": "accepted",
+      "hash": "6516f5a544c2"
+    },
+    {
+      "id": "fact.PT.highest-point",
+      "status": "edited",
+      "hash": "818da7c2190f",
+      "text": {
+        "de": "Portugal – höchster Punkt: Ponta do Pico auf den Azoren, 2.351 m.",
+        "en": "Portugal – highest point: Mount Pico in the Azores, 2,351 m."
+      },
+      "reason": "True but surprising without context: Pico lies in the Azores, not on the mainland."
+    },
+    {
+      "id": "fact.PW.area-vs-germany",
+      "status": "accepted",
+      "hash": "a6537504fee2"
+    },
+    {
+      "id": "fact.PW.currency-shared",
+      "status": "edited",
+      "hash": "8124d6f1e9d9",
+      "text": {
+        "de": "Palau – Währung: dieselbe wie in den Vereinigten Staaten.",
+        "en": "Palau – currency: the same as in the United States."
+      },
+      "reason": "The count 12 mixes official US-dollar users with de facto ones (LB, VE, KH, BS) and omits Liberia; Wikipedia lists another set, so the number is arguable. The edit names the United States, which every list agrees on."
+    },
+    {
+      "id": "fact.PW.highest-point",
+      "status": "accepted",
+      "hash": "53693181f7fa"
+    },
+    {
+      "id": "fact.PY.highest-point",
+      "status": "accepted",
+      "hash": "53f0d42ff148"
+    },
+    {
+      "id": "fact.PY.landlocked",
+      "status": "accepted",
+      "hash": "a917e2b9bdf1"
+    },
+    {
+      "id": "fact.QA.area-vs-germany",
+      "status": "accepted",
+      "hash": "44bdce992abf"
+    },
+    {
+      "id": "fact.QA.highest-point",
+      "status": "accepted",
+      "hash": "feda370a90b9"
+    },
+    {
+      "id": "fact.RO.highest-point",
+      "status": "rejected",
+      "hash": "328fc009d82d",
+      "reason": "Unsettled: Wikipedia gives Moldoveanu as 2,545 m, other references 2,544 m."
+    },
+    {
+      "id": "fact.RS.area-vs-germany",
+      "status": "rejected",
+      "hash": "d8ad192495ad",
+      "reason": "The 88,361 km² figure includes Kosovo, which the game lists as its own country; without it the ratio is 4.6, not 4, so the fact takes Serbia's side of a contested sovereignty."
+    },
+    {
+      "id": "fact.RS.highest-point",
+      "status": "rejected",
+      "hash": "78621b652ed6",
+      "reason": "Velika Rudoka lies in Kosovo, which the catalogue lists separately, so the fact counts Kosovo as Serbia; Serbia without Kosovo peaks at Midžor."
+    },
+    {
+      "id": "fact.RS.landlocked",
+      "status": "accepted",
+      "hash": "ddd4c544dce0"
+    },
+    {
+      "id": "fact.RU.area-rank",
+      "status": "accepted",
+      "hash": "a02a95dbdc13"
+    },
+    {
+      "id": "fact.RU.area-vs-germany",
+      "status": "accepted",
+      "hash": "c1b217415ec6"
+    },
+    {
+      "id": "fact.RU.highest-point",
+      "status": "accepted",
+      "hash": "10864be15d01"
+    },
+    {
+      "id": "fact.RU.lowest-point",
+      "status": "edited",
+      "hash": "49401b32198c",
+      "text": {
+        "de": "Russland – tiefster Punkt: Ufer des Kaspischen Meeres, unter dem Meeresspiegel.",
+        "en": "Russia – lowest point: Caspian Sea shore, below sea level."
+      },
+      "reason": "The Caspian Sea keeps falling and passed 29 m below sea level in July 2025 (en Wikipedia), so the source 28 m is outdated; the edit drops the fast-changing figure."
+    },
+    {
+      "id": "fact.RW.area-vs-germany",
+      "status": "accepted",
+      "hash": "0e231ca1cc70"
+    },
+    {
+      "id": "fact.RW.highest-point",
+      "status": "accepted",
+      "hash": "fc6d6189b5eb"
+    },
+    {
+      "id": "fact.RW.landlocked",
+      "status": "accepted",
+      "hash": "2817391820fc"
+    },
+    {
+      "id": "fact.SA.area-vs-germany",
+      "status": "accepted",
+      "hash": "09c227e7d471"
+    },
+    {
+      "id": "fact.SA.highest-point",
+      "status": "rejected",
+      "hash": "184ecf2c44d3",
+      "reason": "Unsettled: Wikipedia names Jabal Sawda officially but Jabal Ferwa by the most recent survey, and its heights diverge."
+    },
+    {
+      "id": "fact.SB.area-vs-germany",
+      "status": "accepted",
+      "hash": "624ab0d64aa0"
+    },
+    {
+      "id": "fact.SB.driving-side",
+      "status": "accepted",
+      "hash": "0b1225a27637"
+    },
+    {
+      "id": "fact.SB.highest-point",
+      "status": "accepted",
+      "hash": "48e794222331"
+    },
+    {
+      "id": "fact.SC.area-vs-germany",
+      "status": "accepted",
+      "hash": "28be265d3eb8"
+    },
+    {
+      "id": "fact.SC.driving-side",
+      "status": "accepted",
+      "hash": "f80efb7f5bba"
+    },
+    {
+      "id": "fact.SC.highest-point",
+      "status": "accepted",
+      "hash": "e9eaaa7beb6c"
+    },
+    {
+      "id": "fact.SD.area-vs-germany",
+      "status": "accepted",
+      "hash": "2e83ae4eb3c0"
+    },
+    {
+      "id": "fact.SD.highest-point",
+      "status": "accepted",
+      "hash": "8c22f87ede68"
+    },
+    {
+      "id": "fact.SE.highest-point",
+      "status": "accepted",
+      "hash": "1789de462da2"
+    },
+    {
+      "id": "fact.SG.area-vs-germany",
+      "status": "accepted",
+      "hash": "697f2438795b"
+    },
+    {
+      "id": "fact.SG.currency-shared",
+      "status": "accepted",
+      "hash": "fd098dc33d32"
+    },
+    {
+      "id": "fact.SG.driving-side",
+      "status": "accepted",
+      "hash": "5a94ba49690b"
+    },
+    {
+      "id": "fact.SG.highest-point",
+      "status": "accepted",
+      "hash": "e8de67864077"
+    },
+    {
+      "id": "fact.SI.area-vs-germany",
+      "status": "accepted",
+      "hash": "0d6950bd531c"
+    },
+    {
+      "id": "fact.SI.currency-shared",
+      "status": "accepted",
+      "hash": "7f877251bd03"
+    },
+    {
+      "id": "fact.SI.highest-point",
+      "status": "accepted",
+      "hash": "6e8a329645e8"
+    },
+    {
+      "id": "fact.SK.area-vs-germany",
+      "status": "accepted",
+      "hash": "b83b7a8e2f70"
+    },
+    {
+      "id": "fact.SK.currency-shared",
+      "status": "accepted",
+      "hash": "3cf3066cb001"
+    },
+    {
+      "id": "fact.SK.landlocked",
+      "status": "accepted",
+      "hash": "3423349dcfea"
+    },
+    {
+      "id": "fact.SL.area-vs-germany",
+      "status": "accepted",
+      "hash": "0b981e0a5d33"
+    },
+    {
+      "id": "fact.SL.highest-point",
+      "status": "accepted",
+      "hash": "c878dde9f7b8"
+    },
+    {
+      "id": "fact.SM.area-rank",
+      "status": "accepted",
+      "hash": "f11ec35a2104"
+    },
+    {
+      "id": "fact.SM.area-vs-germany",
+      "status": "accepted",
+      "hash": "91f25ad97315"
+    },
+    {
+      "id": "fact.SM.currency-shared",
+      "status": "accepted",
+      "hash": "ea8d583790dd"
+    },
+    {
+      "id": "fact.SM.landlocked",
+      "status": "accepted",
+      "hash": "d7c3e7affed0"
+    },
+    {
+      "id": "fact.SN.currency-shared",
+      "status": "accepted",
+      "hash": "88671610d698"
+    },
+    {
+      "id": "fact.SN.highest-point",
+      "status": "rejected",
+      "hash": "acefbcb15470",
+      "reason": "Unverifiable: references name Felo Barkere at 638 m or a ridge near Népen Diakha at 648 m, not Népin Cliff at 531 m."
+    },
+    {
+      "id": "fact.SO.highest-point",
+      "status": "rejected",
+      "hash": "caf07c894bb4",
+      "reason": "Shimbiris lies in Somaliland-held Sanaag, so whether it is Somalia's highest point depends on recognising Somalia's claim."
+    },
+    {
+      "id": "fact.SR.area-vs-germany",
+      "status": "accepted",
+      "hash": "3549f8e6abee"
+    },
+    {
+      "id": "fact.SR.driving-side",
+      "status": "accepted",
+      "hash": "ab0e10ff0a51"
+    },
+    {
+      "id": "fact.SR.highest-point",
+      "status": "accepted",
+      "hash": "185d01f6c402"
+    },
+    {
+      "id": "fact.SS.highest-point",
+      "status": "accepted",
+      "hash": "09834d5bebd3"
+    },
+    {
+      "id": "fact.SS.landlocked",
+      "status": "accepted",
+      "hash": "2bd0d2cc7391"
+    },
+    {
+      "id": "fact.ST.area-vs-germany",
+      "status": "accepted",
+      "hash": "cb7e628bef7b"
+    },
+    {
+      "id": "fact.ST.highest-point",
+      "status": "rejected",
+      "hash": "08943b6426bb",
+      "reason": "The peak's name Pico de São Tomé repeats the capital, which the card-value guard forbids; no wording avoids it."
+    },
+    {
+      "id": "fact.SV.area-vs-germany",
+      "status": "accepted",
+      "hash": "8a62daf791e7"
+    },
+    {
+      "id": "fact.SV.highest-point",
+      "status": "accepted",
+      "hash": "6733353a5bfa"
+    },
+    {
+      "id": "fact.SY.highest-point",
+      "status": "accepted",
+      "hash": "2e37c7c1d8be"
     },
     {
       "id": "fact.SY.lowest-point",
       "status": "rejected",
       "hash": "22a6fbe088ad",
       "reason": "The Sea of Galilee lies in Israel or Israel-controlled territory; listing it for Syria takes a side in a border dispute."
+    },
+    {
+      "id": "fact.SZ.area-vs-germany",
+      "status": "accepted",
+      "hash": "a3f98926a42a"
+    },
+    {
+      "id": "fact.SZ.driving-side",
+      "status": "accepted",
+      "hash": "bee6385aa275"
+    },
+    {
+      "id": "fact.SZ.highest-point",
+      "status": "accepted",
+      "hash": "17a7c02856b9"
+    },
+    {
+      "id": "fact.SZ.landlocked",
+      "status": "accepted",
+      "hash": "bb7c70721348"
+    },
+    {
+      "id": "fact.TD.area-vs-germany",
+      "status": "accepted",
+      "hash": "59f81b0fc63e"
+    },
+    {
+      "id": "fact.TD.currency-shared",
+      "status": "accepted",
+      "hash": "c15e25ca0b0c"
+    },
+    {
+      "id": "fact.TD.highest-point",
+      "status": "rejected",
+      "hash": "268111de960b",
+      "reason": "Wikipedia gives Emi Koussi as 3,447 m, not 3,445 m, and the number cannot be edited."
+    },
+    {
+      "id": "fact.TD.landlocked",
+      "status": "accepted",
+      "hash": "6b3824f4f7e8"
+    },
+    {
+      "id": "fact.TG.area-vs-germany",
+      "status": "accepted",
+      "hash": "a43a5399d36e"
+    },
+    {
+      "id": "fact.TG.currency-shared",
+      "status": "accepted",
+      "hash": "3f221af183bd"
+    },
+    {
+      "id": "fact.TG.highest-point",
+      "status": "accepted",
+      "hash": "cded549ef925"
+    },
+    {
+      "id": "fact.TH.driving-side",
+      "status": "accepted",
+      "hash": "5a37c601bb95"
+    },
+    {
+      "id": "fact.TH.highest-point",
+      "status": "accepted",
+      "hash": "bf6633ce90b3"
+    },
+    {
+      "id": "fact.TJ.area-vs-germany",
+      "status": "accepted",
+      "hash": "7f22951f2e7d"
+    },
+    {
+      "id": "fact.TJ.highest-point",
+      "status": "rejected",
+      "hash": "87499ba0220d",
+      "reason": "The peak's name Ismoil Somoni repeats the currency, which the card-value guard forbids; no wording avoids it."
+    },
+    {
+      "id": "fact.TJ.landlocked",
+      "status": "accepted",
+      "hash": "d235f7f73b1b"
+    },
+    {
+      "id": "fact.TL.area-vs-germany",
+      "status": "accepted",
+      "hash": "2a820781f473"
+    },
+    {
+      "id": "fact.TL.currency-shared",
+      "status": "edited",
+      "hash": "e9d7ee419be4",
+      "text": {
+        "de": "Timor-Leste – Währung: dieselbe wie in den Vereinigten Staaten.",
+        "en": "Timor-Leste – currency: the same as in the United States."
+      },
+      "reason": "The count 12 mixes official US-dollar users with de facto ones (LB, VE, KH, BS) and omits Liberia; Wikipedia lists another set, so the number is arguable. The edit names the United States, which every list agrees on."
+    },
+    {
+      "id": "fact.TL.driving-side",
+      "status": "accepted",
+      "hash": "0bb8b383dd86"
+    },
+    {
+      "id": "fact.TL.highest-point",
+      "status": "accepted",
+      "hash": "4bdd3597c932"
+    },
+    {
+      "id": "fact.TM.highest-point",
+      "status": "rejected",
+      "hash": "afa40570f9c0",
+      "reason": "Wikipedia gives Aýrybaba as 3,138 m, not 3,139 m, and the number cannot be edited."
+    },
+    {
+      "id": "fact.TM.landlocked",
+      "status": "accepted",
+      "hash": "1193a7921944"
+    },
+    {
+      "id": "fact.TN.area-vs-germany",
+      "status": "accepted",
+      "hash": "c92f95a0381e"
+    },
+    {
+      "id": "fact.TN.highest-point",
+      "status": "accepted",
+      "hash": "7f295e16b390"
+    },
+    {
+      "id": "fact.TN.lowest-point",
+      "status": "accepted",
+      "hash": "bd94110ec5ae"
+    },
+    {
+      "id": "fact.TO.area-vs-germany",
+      "status": "accepted",
+      "hash": "ab0d1ea8a48c"
+    },
+    {
+      "id": "fact.TO.driving-side",
+      "status": "accepted",
+      "hash": "fc96e864fcf3"
+    },
+    {
+      "id": "fact.TO.highest-point",
+      "status": "accepted",
+      "hash": "c0349620a50d"
+    },
+    {
+      "id": "fact.TR.area-vs-germany",
+      "status": "accepted",
+      "hash": "65b2e5b0a5f7"
+    },
+    {
+      "id": "fact.TR.highest-point",
+      "status": "accepted",
+      "hash": "d367102da320"
+    },
+    {
+      "id": "fact.TT.area-vs-germany",
+      "status": "accepted",
+      "hash": "b2ad2bf8444d"
+    },
+    {
+      "id": "fact.TT.calling-code-shared",
+      "status": "accepted",
+      "hash": "52079c48d79c"
+    },
+    {
+      "id": "fact.TT.driving-side",
+      "status": "accepted",
+      "hash": "3dd2ea135472"
+    },
+    {
+      "id": "fact.TT.highest-point",
+      "status": "accepted",
+      "hash": "9443c75d01df"
+    },
+    {
+      "id": "fact.TV.area-rank",
+      "status": "accepted",
+      "hash": "39409001c91b"
+    },
+    {
+      "id": "fact.TV.area-vs-germany",
+      "status": "accepted",
+      "hash": "1bb24332109f"
+    },
+    {
+      "id": "fact.TV.currency-shared",
+      "status": "accepted",
+      "hash": "ee69fe7c674c"
+    },
+    {
+      "id": "fact.TV.driving-side",
+      "status": "accepted",
+      "hash": "5dae7a0cfb79"
+    },
+    {
+      "id": "fact.TV.highest-point",
+      "status": "accepted",
+      "hash": "4f40cf93ad34"
+    },
+    {
+      "id": "fact.TW.area-vs-germany",
+      "status": "accepted",
+      "hash": "4e747fb6a817"
+    },
+    {
+      "id": "fact.TW.highest-point",
+      "status": "accepted",
+      "hash": "5831687ee4ba"
+    },
+    {
+      "id": "fact.TZ.area-vs-germany",
+      "status": "accepted",
+      "hash": "deb5a157ecc7"
+    },
+    {
+      "id": "fact.TZ.driving-side",
+      "status": "accepted",
+      "hash": "92f093e1584c"
+    },
+    {
+      "id": "fact.TZ.highest-point",
+      "status": "edited",
+      "hash": "9e6bf0d31b51",
+      "text": {
+        "de": "Tansania – höchster Punkt: Kibo am Kilimandscharo, 5.895 m.",
+        "en": "Tanzania – highest point: Kibo on Mount Kilimanjaro, 5,895 m."
+      },
+      "reason": "'Mount Kibo' is unnatural; Kibo is Kilimanjaro's summit cone, and players know the mountain as Kilimanjaro."
+    },
+    {
+      "id": "fact.UA.highest-point",
+      "status": "accepted",
+      "hash": "6268f7c6a3f4"
+    },
+    {
+      "id": "fact.UG.driving-side",
+      "status": "accepted",
+      "hash": "82f67394a850"
+    },
+    {
+      "id": "fact.UG.highest-point",
+      "status": "accepted",
+      "hash": "a1fcd25ed4a8"
+    },
+    {
+      "id": "fact.UG.landlocked",
+      "status": "accepted",
+      "hash": "b66d50097ba5"
+    },
+    {
+      "id": "fact.US.area-rank",
+      "status": "accepted",
+      "hash": "beafb306930c"
+    },
+    {
+      "id": "fact.US.area-vs-germany",
+      "status": "accepted",
+      "hash": "da7058ad0eb4"
+    },
+    {
+      "id": "fact.US.calling-code-shared",
+      "status": "accepted",
+      "hash": "e7a9f1e63bb1"
+    },
+    {
+      "id": "fact.US.currency-shared",
+      "status": "edited",
+      "hash": "e6b15d290750",
+      "text": {
+        "de": "Vereinigte Staaten – Währung: auch offizielle Währung in Ecuador, El Salvador und weiteren Ländern.",
+        "en": "United States – currency: also the official currency of Ecuador, El Salvador and other countries."
+      },
+      "reason": "The count 12 mixes official users with de facto ones (LB, VE, KH, BS) and omits Liberia, so the number is arguable. Ecuador and El Salvador use the dollar officially on every list."
+    },
+    {
+      "id": "fact.US.highest-point",
+      "status": "edited",
+      "hash": "18ffdcfcd696",
+      "text": {
+        "de": "Vereinigte Staaten – höchster Punkt: Denali (Mount McKinley), 6.190 m.",
+        "en": "United States – highest point: Denali (Mount McKinley), 6,190 m."
+      },
+      "reason": "The name is politically contested since the 2025 federal renaming to Mount McKinley; naming both stays neutral."
+    },
+    {
+      "id": "fact.US.lowest-point",
+      "status": "accepted",
+      "hash": "8a6809fc0db6"
+    },
+    {
+      "id": "fact.UY.highest-point",
+      "status": "accepted",
+      "hash": "4f0ce21e155a"
+    },
+    {
+      "id": "fact.UZ.doubly-landlocked",
+      "status": "accepted",
+      "hash": "73e79e221aea"
+    },
+    {
+      "id": "fact.UZ.highest-point",
+      "status": "accepted",
+      "hash": "b50844052f4b"
+    },
+    {
+      "id": "fact.UZ.landlocked",
+      "status": "accepted",
+      "hash": "13df2611e910"
+    },
+    {
+      "id": "fact.VA.area-rank",
+      "status": "accepted",
+      "hash": "837b19842644"
+    },
+    {
+      "id": "fact.VA.area-vs-germany",
+      "status": "accepted",
+      "hash": "21af97f4d6e6"
+    },
+    {
+      "id": "fact.VA.currency-shared",
+      "status": "accepted",
+      "hash": "c4968fbc39a2"
+    },
+    {
+      "id": "fact.VA.highest-point",
+      "status": "accepted",
+      "hash": "daf67e0ba9db"
+    },
+    {
+      "id": "fact.VA.landlocked",
+      "status": "accepted",
+      "hash": "9c3d3b4b6bd3"
+    },
+    {
+      "id": "fact.VC.area-vs-germany",
+      "status": "accepted",
+      "hash": "8b133cdbd179"
+    },
+    {
+      "id": "fact.VC.calling-code-shared",
+      "status": "accepted",
+      "hash": "a4560c556d34"
+    },
+    {
+      "id": "fact.VC.currency-shared",
+      "status": "accepted",
+      "hash": "dc3f3da9bc7e"
+    },
+    {
+      "id": "fact.VC.driving-side",
+      "status": "accepted",
+      "hash": "99cf8b415e80"
+    },
+    {
+      "id": "fact.VC.highest-point",
+      "status": "rejected",
+      "hash": "1c3b8b1dfaf1",
+      "reason": "Wikipedia gives La Soufrière as 1,235 m, not 1,220 m, and the number cannot be edited."
+    },
+    {
+      "id": "fact.VE.area-vs-germany",
+      "status": "accepted",
+      "hash": "107b3c7b6615"
+    },
+    {
+      "id": "fact.VE.highest-point",
+      "status": "rejected",
+      "hash": "33f0e1dedc81",
+      "reason": "The peak's name Pico Bolívar repeats the currency, which the card-value guard forbids; no wording avoids it."
+    },
+    {
+      "id": "fact.VU.area-vs-germany",
+      "status": "accepted",
+      "hash": "80feb9c4755a"
+    },
+    {
+      "id": "fact.VU.highest-point",
+      "status": "accepted",
+      "hash": "5edb9ab5ed3c"
+    },
+    {
+      "id": "fact.WS.area-vs-germany",
+      "status": "accepted",
+      "hash": "74000137a990"
+    },
+    {
+      "id": "fact.WS.driving-side",
+      "status": "accepted",
+      "hash": "37cdfd14cc2e"
+    },
+    {
+      "id": "fact.WS.highest-point",
+      "status": "accepted",
+      "hash": "bf6a90ad3555"
+    },
+    {
+      "id": "fact.XK.area-vs-germany",
+      "status": "accepted",
+      "hash": "4bc5b626f06e"
+    },
+    {
+      "id": "fact.XK.currency-shared",
+      "status": "accepted",
+      "hash": "a8a9c1a9623e"
+    },
+    {
+      "id": "fact.XK.highest-point",
+      "status": "rejected",
+      "hash": "01ff12f73585",
+      "reason": "Unsettled: Gjeravica is the official high point, but a 2015 survey puts Velika Rudoka higher at 2,660 m, which Wikipedia lists as Kosovo's."
+    },
+    {
+      "id": "fact.XK.landlocked",
+      "status": "accepted",
+      "hash": "2373419fa85d"
+    },
+    {
+      "id": "fact.YE.highest-point",
+      "status": "accepted",
+      "hash": "b1dadbcaa646"
+    },
+    {
+      "id": "fact.ZA.area-vs-germany",
+      "status": "accepted",
+      "hash": "6d29ad0ac454"
+    },
+    {
+      "id": "fact.ZA.currency-shared",
+      "status": "rejected",
+      "hash": "c8cd017385ba",
+      "reason": "Wikipedia calls the rand legal tender in the Zimbabwean multi-currency system and only circulating unofficially in Eswatini, so the count 3 is arguable; the guard forbids naming the neighbours."
+    },
+    {
+      "id": "fact.ZA.driving-side",
+      "status": "accepted",
+      "hash": "b75e514ee353"
+    },
+    {
+      "id": "fact.ZA.highest-point",
+      "status": "rejected",
+      "hash": "fba11582fdd9",
+      "reason": "Wikipedia gives Mafadi as 3,446 m, not 3,450 m, and the number cannot be edited."
+    },
+    {
+      "id": "fact.ZM.area-vs-germany",
+      "status": "accepted",
+      "hash": "6e0d6fabe789"
+    },
+    {
+      "id": "fact.ZM.driving-side",
+      "status": "accepted",
+      "hash": "ef1a680959fc"
+    },
+    {
+      "id": "fact.ZM.highest-point",
+      "status": "accepted",
+      "hash": "78b1cc9b3062"
+    },
+    {
+      "id": "fact.ZM.landlocked",
+      "status": "accepted",
+      "hash": "3fb74129b53a"
+    },
+    {
+      "id": "fact.ZW.driving-side",
+      "status": "accepted",
+      "hash": "d110133fcd63"
+    },
+    {
+      "id": "fact.ZW.highest-point",
+      "status": "accepted",
+      "hash": "d0e7d918c668"
+    },
+    {
+      "id": "fact.ZW.landlocked",
+      "status": "accepted",
+      "hash": "27ec2e4da59a"
     }
   ]
 }
