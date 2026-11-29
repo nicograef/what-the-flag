@@ -30,8 +30,8 @@ export const messages = defineMessages<{
         title: "Aufruf der Seite",
         paragraphs: [
           "Der Server steht bei der netcup GmbH, Daimlerstraße 25, 76185 Karlsruhe. Um die Seite auszuliefern, verarbeitet er deine IP-Adresse.",
-          "Die IP-Adresse begrenzt außerdem die Zahl der Anfragen pro Anschluss und schützt so vor Missbrauch. Sie bleibt dafür nur kurz im Arbeitsspeicher und steht in keinem Protokoll und keiner Datenbank.",
-          "Das Server-Protokoll hält je Anfrage Zeitpunkt, Methode, Pfad, Statuscode und Dauer fest. Es ist auf wenige Megabyte begrenzt und überschreibt sich laufend.",
+          "Die IP-Adresse begrenzt außerdem die Zahl der Anfragen pro Anschluss und schützt so vor Missbrauch. Sie bleibt dafür nur kurz im Arbeitsspeicher und steht in keiner Datenbank.",
+          "Das Server-Protokoll hält je Anfrage Zeitpunkt, Methode, Pfad, Statuscode und Dauer fest. Schlägt eine Anfrage am Server fehl, steht dort auch die IP-Adresse. Das Protokoll ist auf wenige Megabyte begrenzt und überschreibt sich laufend.",
           "Rechtsgrundlage ist das berechtigte Interesse an einem sicheren und stabilen Betrieb (Art. 6 Abs. 1 lit. f DSGVO).",
         ],
       },
@@ -40,7 +40,7 @@ export const messages = defineMessages<{
         paragraphs: [
           "Wenn du spielst, speichert der Server den Namen, den du eingibst, deine Fragen und Antworten mit ihren Zeitpunkten, die Punktzahl und das Ende des Laufs.",
           "Name und Punktzahl erscheinen öffentlich in der Rangliste und auf Seiten, deren Link du teilst. Wähle deshalb einen Namen, der dich nicht erkennbar macht.",
-          "Die Daten bleiben gespeichert, solange es die Rangliste gibt oder bis du die Löschung verlangst. Sicherungen der Datenbank werden nach 14 Tagen gelöscht.",
+          "Die Daten bleiben gespeichert, solange es die Rangliste gibt oder bis du die Löschung verlangst. Sicherungen der Datenbank werden nach spätestens 16 Tagen gelöscht.",
           "Rechtsgrundlage ist die Bereitstellung des Spiels, das du aufrufst (Art. 6 Abs. 1 lit. b DSGVO).",
         ],
       },
@@ -92,8 +92,8 @@ export const messages = defineMessages<{
         title: "Visiting the site",
         paragraphs: [
           "The server is hosted by netcup GmbH, Daimlerstraße 25, 76185 Karlsruhe, Germany. It processes your IP address to deliver the site.",
-          "The IP address also limits the number of requests per connection, which protects against abuse. For that it stays in memory for a short time and is written to no log and no database.",
-          "The server log records the time, method, path, status code and duration of each request. It is capped at a few megabytes and overwrites itself.",
+          "The IP address also limits the number of requests per connection, which protects against abuse. For that it stays in memory for a short time and is written to no database.",
+          "The server log records the time, method, path, status code and duration of each request. If a request fails on the server, the entry also holds the IP address. The log is capped at a few megabytes and overwrites itself.",
           "The legal basis is the legitimate interest in a secure and stable service (Art. 6(1)(f) GDPR).",
         ],
       },
@@ -102,7 +102,7 @@ export const messages = defineMessages<{
         paragraphs: [
           "When you play, the server stores the name you enter, your questions and answers with their times, the score and how the run ended.",
           "Name and score appear publicly on the leaderboard and on pages whose link you share. So choose a name that does not identify you.",
-          "The data stays stored as long as the leaderboard exists or until you ask for deletion. Database backups are deleted after 14 days.",
+          "The data stays stored as long as the leaderboard exists or until you ask for deletion. Database backups are deleted within 16 days.",
           "The legal basis is providing the game you open (Art. 6(1)(b) GDPR).",
         ],
       },
