@@ -27,7 +27,7 @@ The run id picks the card, so a reload shows the same one. A completed run, or a
   - One presenter struct `didYouKnow` with `omitempty` on the kind-specific fields. Item ids stay off the wire.
   - The frontend accepts only an `https` source URL, so no other scheme reaches the link's `href`.
 - **Frontend**: `frontend/src/features/play/did-you-know-card.tsx — DidYouKnowCard({ card, country })`, an `<aside>` named by its heading.
-  `result-head.ts` lists the section `didYouKnow` right after `learningCard` in every row that lists the learning card, so the gap bar follows it.
+  `result-head.ts` lists the section `didYouKnow` right after `learningCard` in every row that lists the learning card; on a tie or near miss the gap bar comes before both.
   The source link opens in the same tab, so Back returns to the same result.
 - **Goldens**: `run-finished` and `run-timeout` target DE, which has no phrase set (German is a UI language), so their card is a fact.
   Their edit hook `pinFactCard(t)` checks the card's shape, then replaces it with a fixed fact, as DE's pick varies with the run id.
@@ -197,10 +197,10 @@ Demo: replay misses on Hungary until a run shows the phrase grid; a screen reade
 
 ### Acceptance criteria
 
-- [ ] `out=$(cd backend && go test -count=1 -run TestPickDidYouKnow -v ./internal/quiz) && grep -q -- '--- PASS: TestPickDidYouKnow (' <<<"$out" && grep -q -- '--- PASS: TestPickDidYouKnow/one_fact_and_ten_phrase_sets_show_the_fact_35_to_65_times' <<<"$out"`
-- [ ] `make POSTGRES_DB="$POSTGRES_DB" be-integration TEST_ARGS='-count=1 -v -run=TestDidYouKnowPhrases' | grep -q -- '--- PASS: TestDidYouKnowPhrases'`
-- [ ] `jq -e '.result.didYouKnow | .kind == "phrases" and .lang == "hu" and (.words | length) == 5' backend/internal/contract/testdata/run-phrases.json`
-- [ ] `cd frontend && pnpm exec vitest run src/test/api-contract.test.ts -t 'run-phrases parses unchanged' --reporter=verbose | grep -q '✓.*run-phrases parses unchanged'`
-- [ ] `cd frontend && pnpm exec vitest run src/features/play/play.test.tsx -t 'shows a phrase grid with lang and dir on each word' --reporter=verbose | grep -q '✓.*shows a phrase grid with lang and dir on each word'`
-- [ ] `sed '/^## Terms of follow-up PRDs/q' docs/UBIQUITOUS_LANGUAGE.md | grep -q '^| Phrase set |' && ! sed -n '/^## Terms of follow-up PRDs/,$p' docs/UBIQUITOUS_LANGUAGE.md | grep -q prd-did-you-know && grep -qi 'phrase set' docs/game-rules.md && ! grep -q 'prd-did-you-know.md)\. It is absent until' docs/redesign/screens.md && grep -q 'info-surface-2' docs/redesign/design-system.md && ! grep -q '^| .DidYouKnowCard. | Ships with' docs/redesign/design-system.md && grep -q -- '--info-surface-2: #1e3550' frontend/src/index.css && ! sed -n '/^## Follow-ups/,$p' docs/redesign/copy.md | grep -q -e phrasesTitle -e phraseHello && ! sed -n '/^## Out of Scope/,$p' docs/prds/prd-redesign.md | grep -q prd-did-you-know && ! grep -q 'chooses with the selection function' docs/prds/prd-did-you-know.md && ! grep -q prd-did-you-know docs/redesign/README.md`
-- [ ] Final gate: `make check && make POSTGRES_DB="$POSTGRES_DB" be-integration TEST_ARGS=-count=1`
+- [x] `out=$(cd backend && go test -count=1 -run TestPickDidYouKnow -v ./internal/quiz) && grep -q -- '--- PASS: TestPickDidYouKnow (' <<<"$out" && grep -q -- '--- PASS: TestPickDidYouKnow/one_fact_and_ten_phrase_sets_show_the_fact_35_to_65_times' <<<"$out"`
+- [x] `make POSTGRES_DB="$POSTGRES_DB" be-integration TEST_ARGS='-count=1 -v -run=TestDidYouKnowPhrases' | grep -q -- '--- PASS: TestDidYouKnowPhrases'`
+- [x] `jq -e '.result.didYouKnow | .kind == "phrases" and .lang == "hu" and (.words | length) == 5' backend/internal/contract/testdata/run-phrases.json`
+- [x] `cd frontend && pnpm exec vitest run src/test/api-contract.test.ts -t 'run-phrases parses unchanged' --reporter=verbose | grep -q '✓.*run-phrases parses unchanged'`
+- [x] `cd frontend && pnpm exec vitest run src/features/play/play.test.tsx -t 'shows a phrase grid with lang and dir on each word' --reporter=verbose | grep -q '✓.*shows a phrase grid with lang and dir on each word'`
+- [x] `sed '/^## Terms of follow-up PRDs/q' docs/UBIQUITOUS_LANGUAGE.md | grep -q '^| Phrase set |' && ! sed -n '/^## Terms of follow-up PRDs/,$p' docs/UBIQUITOUS_LANGUAGE.md | grep -q prd-did-you-know && grep -qi 'phrase set' docs/game-rules.md && ! grep -q 'prd-did-you-know.md)\. It is absent until' docs/redesign/screens.md && grep -q 'info-surface-2' docs/redesign/design-system.md && ! grep -q '^| .DidYouKnowCard. | Ships with' docs/redesign/design-system.md && grep -q -- '--info-surface-2: #1e3550' frontend/src/index.css && ! sed -n '/^## Follow-ups/,$p' docs/redesign/copy.md | grep -q -e phrasesTitle -e phraseHello && ! sed -n '/^## Out of Scope/,$p' docs/prds/prd-redesign.md | grep -q prd-did-you-know && ! grep -q 'chooses with the selection function' docs/prds/prd-did-you-know.md && ! grep -q prd-did-you-know docs/redesign/README.md`
+- [x] Final gate: `make check && make POSTGRES_DB="$POSTGRES_DB" be-integration TEST_ARGS=-count=1`

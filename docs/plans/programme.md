@@ -82,4 +82,4 @@ The lead asks for each one when its wave comes up.
 | generated-content 5 | gc5 | landed | eb68c56 |
 | generated-content 6 | gc6 | landed | d1948e6; plan fully ticked |
 | did-you-know 1 | dyk1 | landed | 426fc21 |
-| did-you-know 2 | dyk2 | running | owner gate met: phrases.hu accepted |
+| did-you-know 2 | dyk2 | landed | 33d7dbe; programme complete |
