@@ -32,7 +32,7 @@ For the first 0.4 seconds of each question nothing can be pressed. The result sc
 Every five questions form a level, 1 to 10, each with a rank name. The player sees how far the personal best is.
 Passing the personal best during a run is celebrated on the spot.
 The result screen leads with what matters at that moment: the gap after a near miss, the celebration after a record.
-It then shows one learning card about the missed question.
+It then shows one learning card about the missed question, and a did-you-know card when the target has shipped content.
 
 Sharing opens a sheet that shows exactly what friends will receive: the name, the score, a dare and the link.
 The link opens a share page that names the sharer, shows the score and dares one more; one hold starts a fresh run.
@@ -96,6 +96,7 @@ Everyone:
 | Own leaderboard row | the `own` flag the server sets from the player key |
 | Level, 1 to 10 | `level` on every question, on the result, and on a correct answer's outcome as the next question's level |
 | Learning card | finished-run `fact`, as Learning card below |
+| Did-you-know card | finished-run `didYouKnow` |
 | Sharer's name and score | `GET /api/shares/{shareId}` → `{ name, score }`; 404 `share_not_found` for a link that names nobody |
 
 - The first-visit layout shows while `lastName` is null. A failing `/api/me` shows only a danger banner with a retry.
@@ -205,12 +206,12 @@ The result shows the first row whose condition holds.
 | # | Condition | Head | Subline | Sections, in order | Primary | Secondary |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | End reason `completed` | `headCompleted` | `scoreLine` | 197 gold squares | `shareCompleted` | `playAgain` |
-| 2 | `best.isNew` and `best.previous` null | `headFirst` | `scoreLine` | learning card | `shareRecord` | `playAgain` |
-| 3 | `best.isNew` | `headRecord` | `recordLine` | learning card | `shareRecord` | `playAgain` |
-| 4 | Score equals `best.previous` | `headTied` | `scoreLine` | gap bar, learning card | `playAgain` | `shareRun` |
-| 5 | Near | `headNearMiss` | `scoreLine` | gap bar, learning card | `playAgain` | `shareRun` |
-| 6 | End reason `timeout` | `headTimeout` | `scoreLine` | learning card | `playAgain` | `shareRun` |
-| 7 | Otherwise | `headOver` | `scoreLine` | learning card | `playAgain` | `shareRun` |
+| 2 | `best.isNew` and `best.previous` null | `headFirst` | `scoreLine` | learning card, did-you-know card | `shareRecord` | `playAgain` |
+| 3 | `best.isNew` | `headRecord` | `recordLine` | learning card, did-you-know card | `shareRecord` | `playAgain` |
+| 4 | Score equals `best.previous` | `headTied` | `scoreLine` | gap bar, learning card, did-you-know card | `playAgain` | `shareRun` |
+| 5 | Near | `headNearMiss` | `scoreLine` | gap bar, learning card, did-you-know card | `playAgain` | `shareRun` |
+| 6 | End reason `timeout` | `headTimeout` | `scoreLine` | learning card, did-you-know card | `playAgain` | `shareRun` |
+| 7 | Otherwise | `headOver` | `scoreLine` | learning card, did-you-know card | `playAgain` | `shareRun` |
 
 - The rows cover every run, a run started from a share link included.
 - `scoreLine` and `recordLine` always append the world rank, as every finished run has one.
@@ -339,7 +340,7 @@ Visual changes have no snapshot tests. The screens in `docs/redesign/screens/` a
 ## Out of Scope
 
 - Rule changes. A+ renders [game-rules.md](../game-rules.md).
-- Did-you-know facts and phrases, absent until their own PRD ships: [prd-did-you-know.md](prd-did-you-know.md).
+- Did-you-know phrases, absent until their own PRD ships: [prd-did-you-know.md](prd-did-you-know.md).
 - A light theme, sound effects, music and custom haptic patterns.
 - Accounts, friends lists, push or e-mail notifications.
 

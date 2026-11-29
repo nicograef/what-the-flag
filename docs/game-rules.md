@@ -101,6 +101,9 @@ A run ends with one of three end reasons:
 
 After a `wrong` or `timeout` end, the result shows one learning card: the correct option beside the pick, one sentence and the target's facts. A completed run has none. A finished run never changes.
 
+Under the learning card, a did-you-know card shows one shipped fact about the target with its source.
+The run id picks it, so the result does not change on reload. A completed run, or a target without shipped content, gets none.
+
 ## Sharing
 
 A finished run with a score above 0 can be shared as a share link.
