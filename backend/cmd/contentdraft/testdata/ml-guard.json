@@ -7,15 +7,24 @@
         "en": "Mali – traffic keeps to the right."
       },
       "refs": [{"subject": "Q912", "property": "P1622", "value": "Q14565199"}],
-      "lead": "de:Q912"
+      "lead": "en:Q9427"
     },
     {
       "anchor": "Q503823",
       "text": {
-        "de": "Mali – das Grabmal von Askia ist seit 2004 UNESCO-Welterbe.",
-        "en": "Mali – the Tomb of Askia has been a World Heritage Site since 2004."
+        "de": "Mali – ein Binnenstaat in Westafrika und grenzt an sieben Staaten.",
+        "en": "Mali – the Tomb of Askia is a UNESCO World Heritage Site."
       },
       "refs": [{"subject": "Q503823", "property": "P1435", "value": "Q9259"}],
+      "lead": ""
+    },
+    {
+      "anchor": "Q2001",
+      "text": {
+        "de": "Mali – die Altstadt von Djenné ist seit 2004 UNESCO-Welterbe.",
+        "en": "Mali – the Old Towns of Djenné have been a World Heritage Site since 2004."
+      },
+      "refs": [{"subject": "Q2001", "property": "P1435", "value": "Q9259"}],
       "lead": ""
     }
   ]

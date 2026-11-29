@@ -70,7 +70,7 @@ func planCalls(files content.Files, cat *country.Catalogue, scope []string) (cal
 			return nil, nil, fmt.Errorf("%s has no Wikidata item in %s", code, content.SitelinksPath)
 		}
 		seen[code] = true
-		leads := callLeads(files, code, items[code])
+		leads := content.CountryLeads(files, code)
 		cl := call{Code: code, Item: items[code], Statements: statements[code], Leads: leads, Covered: covered[code]}
 		user := renderInput(c, items[code], statements[code], cl.Covered, leads)
 		cl.Request = request{System: factPrompt(), User: user, Schema: factSchema(leadIDs(leads))}
@@ -134,28 +134,6 @@ func coveredAnchors(files content.Files, withDrafts bool) map[string][]string {
 		out[code] = slices.Sorted(maps.Keys(anchors))
 	}
 	return out
-}
-
-// callLeads returns the leads a country's call sends: its own article's, then those of its top heritage sites in
-// rank order, each de before en.
-func callLeads(files content.Files, code, item string) []content.Lead {
-	entities := []string{item}
-	for _, s := range content.TopSites(files.Heritage, code) {
-		entities = append(entities, s.Site)
-	}
-	byID := map[string]content.Lead{}
-	for _, l := range files.Leads {
-		byID[l.ID] = l
-	}
-	var leads []content.Lead
-	for _, e := range entities {
-		for _, lang := range []string{"de", "en"} {
-			if l, ok := byID[lang+":"+e]; ok {
-				leads = append(leads, l)
-			}
-		}
-	}
-	return leads
 }
 
 func leadIDs(leads []content.Lead) []string {

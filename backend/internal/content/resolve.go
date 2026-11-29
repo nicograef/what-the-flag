@@ -30,8 +30,8 @@ type Resolved struct {
 	Draft *DraftInputs
 }
 
-// DraftInputs are what a draft is checked against: its country's vendored statements for the fact check, and the
-// vendored leads of the article it cites for the copy guard.
+// DraftInputs are what a draft is checked against: its country's vendored statements for the fact check, and every
+// lead its country's call sends for the copy guard, as a draft may copy a lead it does not cite.
 type DraftInputs struct {
 	Statements []Statement
 	Leads      []Lead
@@ -52,7 +52,7 @@ type Resolution struct {
 func Resolve(files Files, cat *country.Catalogue) Resolution {
 	r := &resolver{
 		cat: cat, pool: map[string]country.Country{}, guard: NewCardValueGuard(cat),
-		drafts: map[string]Draft{}, statements: Statements(files), leads: files.Leads,
+		drafts: map[string]Draft{}, statements: Statements(files), files: files, leads: map[string][]Lead{},
 		res: Resolution{Facts: map[string][]country.Fact{}, PhraseSets: map[string][]country.PhraseSet{}},
 	}
 	for _, c := range cat.Pool() {
@@ -85,7 +85,9 @@ type resolver struct {
 	// drafts holds the drafted file's drafts by id, statements each country's vendored statements.
 	drafts     map[string]Draft
 	statements map[string][]Statement
-	leads      []Lead
+	files      Files
+	// leads caches each country's CountryLeads.
+	leads map[string][]Lead
 	// curated is the curated file of the kind being resolved.
 	curated string
 	// sets holds every shipped phrase set.
@@ -281,8 +283,13 @@ func (r *resolver) generatedForm(file string, it Item) (shipping, Resolved, bool
 		return shipping{}, Resolved{}, false
 	}
 	form := shipping{text: it.Text, country: c, source: it.Source}
-	if d, ok := r.drafts[it.ID]; ok {
-		rs.Draft = &DraftInputs{Statements: r.statements[c.Code], Leads: CitedLeads(r.leads, d.Lead)}
+	if _, ok := r.drafts[it.ID]; ok {
+		leads, ok := r.leads[c.Code]
+		if !ok {
+			leads = CountryLeads(r.files, c.Code)
+			r.leads[c.Code] = leads
+		}
+		rs.Draft = &DraftInputs{Statements: r.statements[c.Code], Leads: leads}
 		rs.Unverified = FactCheck(it.Text, it.Refs, rs.Draft.Statements)
 		form.leads = rs.Draft.Leads
 	}

@@ -126,7 +126,7 @@ func (c call) dropReason(i int, d replyDraft, seen, curated map[string]bool) str
 	case curated["fact."+c.Code+"."+d.Anchor]:
 		return "a curated entry holds the id"
 	}
-	if hits := content.CopyGuard(d.Text, content.CitedLeads(c.Leads, d.Lead)); len(hits) > 0 {
+	if hits := content.CopyGuard(d.Text, c.Leads); len(hits) > 0 {
 		return "copy guard: " + strings.Join(hits, "; ")
 	}
 	if bad := content.FactCheck(d.Text, d.Refs, c.Statements); len(bad) > 0 {

@@ -5,6 +5,7 @@ import (
 	"io/fs"
 	"path"
 	"regexp"
+	"slices"
 	"strings"
 )
 
@@ -71,18 +72,29 @@ func ReadLeads(fsys fs.FS) ([]Lead, error) {
 	return leads, nil
 }
 
-// CitedLeads returns the vendored leads, in either language, of the article a lead id names; none for an empty id.
-// A text is checked against the one in its own language.
-func CitedLeads(leads []Lead, id string) []Lead {
-	m := leadIDRe.FindStringSubmatch(id)
-	if m == nil {
+// CountryLeads returns the leads a country's draft call sends, and so the leads its drafts must not copy: its own
+// article's, then those of its top heritage sites in rank order, each de before en. A country without a sitelinks row
+// has none.
+func CountryLeads(f Files, code string) []Lead {
+	i := slices.IndexFunc(f.Sitelinks, func(s SitelinkRow) bool { return s.Code == code })
+	if i < 0 {
 		return nil
 	}
-	var cited []Lead
-	for _, l := range leads {
-		if l.Entity == m[2] {
-			cited = append(cited, l)
+	entities := []string{f.Sitelinks[i].Item}
+	for _, s := range TopSites(f.Heritage, code) {
+		entities = append(entities, s.Site)
+	}
+	byID := map[string]Lead{}
+	for _, l := range f.Leads {
+		byID[l.ID] = l
+	}
+	var leads []Lead
+	for _, e := range entities {
+		for _, lang := range []string{"de", "en"} {
+			if l, ok := byID[lang+":"+e]; ok {
+				leads = append(leads, l)
+			}
 		}
 	}
-	return cited
+	return leads
 }

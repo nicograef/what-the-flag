@@ -34,9 +34,12 @@ func (m *replayModel) draft(context.Context, request) (string, error) {
 	return string(raw), err
 }
 
-// batchFixture is planFixture with each lead's article URL and revision, and a German Mali lead long enough to copy.
+// batchFixture is planFixture with each lead's article URL and revision, a German Mali lead long enough to copy, and
+// a third heritage site without a lead.
 func batchFixture() (content.Files, *country.Catalogue) {
 	files, cat := planFixture()
+	files.Heritage = append(files.Heritage,
+		content.HeritageRow{Code: "ML", Site: "Q2001", Label: country.Names{De: "Altstädte von Djenné", En: "Old Towns of Djenné"}, Sitelinks: 30})
 	files.Leads[0].Text = "Mali ist ein Binnenstaat in Westafrika und grenzt an sieben andere Staaten der Region."
 	for i, l := range files.Leads {
 		files.Leads[i].Revision = "1"
@@ -128,8 +131,10 @@ func TestDraftBatch(t *testing.T) {
 		if _, ok := files.Calls["ML"]; !ok {
 			t.Error("the call is not recorded")
 		}
+		// P1622 cites another lead than the one it copies, Q503823 cites none.
 		for _, why := range []string{`anchor "P1622": copy guard: de shares 8 consecutive words with lead de:Q912`,
-			`anchor "Q503823": fact check: de "2004" equals no cited value`} {
+			`anchor "Q503823": copy guard: de shares 8 consecutive words with lead de:Q912`,
+			`anchor "Q2001": fact check: de "2004" equals no cited value`} {
 			if !strings.Contains(log, why) {
 				t.Errorf("the log lacks %q:\n%s", why, log)
 			}
