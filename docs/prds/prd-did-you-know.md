@@ -2,7 +2,7 @@
 
 Which fact or phrase set a missed run's result shows, and how.
 Its content comes from the pipeline of [prd-generated-content.md](prd-generated-content.md), which owns production, judgement, sources and licences.
-Screens: game over (06, 06b) and new record (07) in [screens.md](../redesign/screens.md).
+[prd-ui-refinement.md](prd-ui-refinement.md#did-you-know-card) owns the card's place on the result.
 
 ## Summary
 
@@ -67,17 +67,15 @@ Item ids stay off the wire.
 
 ## Frontend
 
-- `DidYouKnowCard` as in [design-system.md](../redesign/design-system.md): an `<aside>` on `info-surface`, heading and icon in `info`.
-- A globe icon marks a fact, a speech bubble a phrase set.
-- The result lists it right after the learning card.
-- The source is a link with a 44 px target. Back returns to the same result, because the pick is stable.
-- Phrases form a `<dl>`:
-  - each tile is a `<div>` holding a `<dt>` meaning, then a `<dd>` word; CSS shows the word above the meaning;
+- `DidYouKnowCard` is an `<aside>` on `surface`, named by its heading, right after the learning card.
+- A fact shows "Wusstest du?", the sentence and the source.
+- Phrases show the language behind the language glyph as heading, then one row per word: the word, its transliteration under it, the meaning on the right.
   - each word carries the set's `lang` and `dir`;
-  - the transliteration sits under the word, `aria-hidden`, so no screen reader reads it in the foreign voice.
-- Tiles wrap; a word never clips. A line under the grid names the language, then the source.
+  - the transliteration is `aria-hidden`, so no screen reader reads it in the foreign voice;
+  - a word wraps and never clips; the phrase word is weight 900, which non-Latin words take from the nearest Noto weight.
+- The source is a link with a 44 px target. Back returns to the same result, because the pick is stable.
 - Non-Latin words render in the self-hosted "WTF Scripts" Noto faces of `--font-sans` (D12, D16).
-- A fact's text is catalogue content, not a UI string, so it stays out of `messages.ts`. The card's copy is in [copy.md](../redesign/copy.md#result).
+- A fact's text is catalogue content, not a UI string, so it stays out of `messages.ts`.
 
 ## Editorial rules
 
@@ -97,7 +95,7 @@ The draft tool's prompt contract quotes these rules, and the curator applies the
 - A table test of the selection beside `chosen_test.go` pins the pick, its balance over fixed run ids and its stability.
 - The `run-finished`, `run-timeout` and `run-phrases` contract goldens pin both card shapes.
   The DE runs behind the fact goldens restart until the pick gives a fact, so a German phrase set cannot flip them.
-- `play.test.tsx` renders a fact card with its source link and a phrase grid with `lang` and `dir` on each word.
+- `play.test.tsx` renders a fact card with its source link and phrase rows with `lang` and `dir` on each word.
 
 ## Out of Scope
 

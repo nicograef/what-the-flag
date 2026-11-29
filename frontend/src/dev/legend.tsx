@@ -40,7 +40,7 @@ const swatches = [
   "record-ink",
 ];
 
-/** The shared parts and tokens in one column, for comparison with the handoff's legend and palette. */
+/** The shared parts and tokens in one column, for a visual check of both themes. */
 export function Legend(): ReactNode {
   return (
     <main className="mx-auto flex max-w-md flex-col gap-5 px-5 py-6">

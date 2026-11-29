@@ -1,307 +1,221 @@
-# PRD: UI refinement
+# PRD: UI
 
-> Replaces the look and the screen layouts of [prd-redesign.md](prd-redesign.md). Game rules, routes of play and the run model stay.
-> Handoff: [docs/ui-refinement/](../ui-refinement/README.md) holds the screens, the design system, the copy and the analysis.
+How the UI presents the game: look, screens, hold to answer, guard times, result, sharing and accessibility.
+Rules come from [game-rules.md](../game-rules.md); data from the API, pinned by the contract goldens in `backend/internal/contract/testdata/`.
 
-## Problem Statement
+## Summary
 
-A player has 15 seconds per question and loses the run on one miss.
-The play screen asks them to read a sentence of up to eleven words first.
-Its last words carry the mode: capital or currency, neighbour or not a neighbour.
+A player reads what to find from one glyph and one word above the options, such as "Währung?".
+Play holds the timer, the score with the record, the prompt, the ask and four options. A NOT question turns the screen violet.
+On a touch screen the player holds an option for 0.2 seconds to answer; a click or a key answers at once.
+A result shows the score, the record and the rank, then what to learn, then two actions. A new record turns it gold.
+The app is flat and follows the device: a dark and a light theme, no switch. It shows no level and no rank name.
 
-The screen holds eight elements, four of them text to read.
-The record is split over a pill, a gap line and a progress card on the result.
-A miss is explained by a card with a title, two chips, a sentence and six labelled rows.
+## Data sources
 
-The look does not come from the subject. Flags are flat colour fields with hard edges.
-The app wraps them in rounded cards, shadows, pills, a flame, a crown and confetti.
-It has one dark theme, whatever the device prefers.
-
-## Solution
-
-A player sees the mode before they read. Above the options sits one word with one glyph: "Währung?".
-Eight glyphs cover all 29 question types. A word prompt carries a small glyph that names what it is.
-A NOT question turns the whole screen violet.
-
-Play holds five things: the timer, the score with the record, the prompt, the ask and four options.
-The record is one number beside a trophy, everywhere.
-
-A result shows the score, the record and the rank, then what to learn, then two actions.
-The learning card shows the correct option and the pick, then the country's facts behind the same glyphs.
-A new record turns the result gold.
-
-The app is flat and follows the device: a dark theme and a light theme, no switch.
-One condensed typeface keeps long words large. Gold only sits where it has contrast.
-
-Home is one screen with two states. The data credits move to their own page.
-
-## User Stories
-
-- As a player under the clock, I want to see what to find without reading a sentence, so that I answer in time.
-- As a player, I want a NOT question to look different at once, so that I do not answer its opposite.
-- As a player, I want to tell a capital prompt from a country prompt, so that a two-step question is clear.
-- As a player, I want my score and my record side by side, so that I know how far the record is.
-- As a player who missed, I want to see my pick beside the correct option, so that I learn the difference.
-- As a player who missed, I want the country's facts at a glance, so that I remember it next time.
-- As a player who timed out or answered too fast, I want the screen to say so, so that I know why the run ended.
-- As a player who beat the record, I want the screen to celebrate it, so that the peak feels like one.
-- As a learner, I want five words of the country's language with their meaning, so that I take something away.
-- As a first-time visitor, I want one sentence of rules and one field, so that I can start within seconds.
-- As a returning player, I want my record, my rank and one button, so that I can play again at once.
-- As a friend with a share link, I want to see who dares me and what to beat, so that I accept.
-- As a player on the leaderboard, I want my own record and rank first, so that I need not search the list.
-- As a player in daylight, I want a light screen, and at night a dark one, so that the app fits my device.
-- As a low-vision or colour-blind player, I want outcomes marked by shape as well as colour, so that I can tell them apart.
-- As a screen reader user, I want the full question read out, so that the short ask loses me nothing.
-- As a visitor, I want to see where the data comes from and under which licence, so that I can trust and reuse it.
-- As the owner, I want my name and site in the footer, so that visitors can find who made the game.
-
-## Implementation Decisions
-
-### Approach
-
-How the change lands:
-
-| Approach | Effort | Risk | Reversibility | Pick |
-| --- | --- | --- | --- | --- |
-| In place, in phases: tokens and type first, then play, result, home and share, leaderboard, credits | Medium | Main shows a mixed look between phases | High per phase | **Yes**: releases are pinned by hand, so no mixed look ships |
-| One branch that restyles everything, merged once | Medium | A long-lived branch against a moving main; one large review | Low: all or nothing | No |
-| New components beside the old ones behind a runtime flag | High | Two UIs to keep alive; the flag outlives its purpose | High | No: nothing needs a gradual rollout to users |
-
-How a theme is applied:
-
-| Approach | Effort | Risk | Reversibility | Pick |
-| --- | --- | --- | --- | --- |
-| Semantic tokens as custom properties, switched by `prefers-color-scheme` | Low | None beyond the token rename | High | **Yes**: the app already styles through semantic tokens |
-| A theme variant on every utility class | High | Two values at every use; easy to miss one | Medium | No |
-| A stored theme choice with a switch | Medium | State, a control and a flash before hydration | High | No (owner ruling): the device setting decides |
-
-Where the mode of a question type comes from:
-
-| Approach | Effort | Risk | Reversibility | Pick |
-| --- | --- | --- | --- | --- |
-| A typed table in the play feature: each type id maps to prompt kind, answer kind and polarity | Low | A new type must add a row; the compiler enforces it | High | **Yes** |
-| Parsing the type id | Low | Ids such as `calling_code_not_neighbour` need a kind list anyway; errors show at run time | High | No |
-| New fields on the question from the API | Medium | A contract change for facts the id already carries | Medium | No |
-
-### Scope of change
-
-| Layer | Change |
+| Data | Source |
 | --- | --- |
-| Game rules, question engine, run model | None |
-| API | One field: `result.fact.chosenFlag` |
-| Database | None |
-| Frontend | Tokens, typeface, every screen's layout, one new route |
-| Service worker, install offer, sharing logic, story image logic | None; the story image takes the new colours and typeface |
+| Last name, record, world rank and score | `GET /api/me` → `{ lastName, best, worldRank, worldBest }`; all null without a known player |
+| New record and the record before the run | finished-run `best: { score, isNew, previous }` |
+| Rank of the run | finished-run `globalRank` |
+| Own leaderboard row | the `own` flag the server sets from the player key |
+| Learning card | finished-run `fact` ([prd-question-engine.md](prd-question-engine.md#learning-card-payload)) |
+| Did-you-know card | finished-run `didYouKnow` ([prd-did-you-know.md](prd-did-you-know.md)) |
+| Sharer's name and score | `GET /api/shares/{shareId}` → `{ name, score }`; 404 `share_not_found` for a link that names nobody |
 
-### Look and design system
+## Look
 
-- The tokens, type scale, components and states are those of [design-system.md](../ui-refinement/design-system.md).
-- The app follows `prefers-color-scheme`. The page's `color-scheme` and `theme-color` follow it too.
-- The web manifest's theme and background colour become the dark `background`.
-- The UI font becomes Archivo variable with its width axis, self-hosted like Baloo 2 today.
-  It ships the `latin`, `latin-ext` and `vietnamese` subsets. Baloo 2 and its fallback face leave the app.
-  "WTF Scripts", the Noto faces for other scripts, stays behind it in the font stack.
-  Decisions D15 (one dark theme) and D16 (the font) in [decisions.md](../decisions.md) change with it.
-- A metric-matched local fallback keeps the swap from shifting layout.
-- The token set shrinks. These tokens go:
-  - the three edge colours, `surface-2`, `foreground-soft` and both border tokens;
-  - `warning`, the negation pair, the three info tokens and the six medal tokens.
-- No shadow, gradient or glow remains. Radii are 0 or 4 px.
-- The eight kind glyphs, the podium and the too-fast mark are own SVGs from the handoff. Other icons stay with the icon library.
+- Two themes by `prefers-color-scheme` (D15). Semantic tokens and the type scale live in `frontend/src/index.css`.
+- `.theme-dark` re-declares the dark tokens for parts that stay dark in both themes: the record result's cards.
+- NOT questions and the record result paint a fixed full-viewport ground: violet NOT tokens, gold record tokens, in both themes.
+- No shadow, gradient or glow. Radii are 0 or 4 px; only a few discs are round.
+- Gold sits only where it has contrast: on dark grounds, or as the light theme's action ink on navy.
+- The focus ring is a 3 px outline in `emphasis`, offset 2 px; `not-foreground` on a NOT question, `record-ink` on the record result.
+- The typeface is Archivo variable with its width axis, then "WTF Scripts" for other scripts (D16). Google Fonts are never linked (D12).
+- Kind glyphs, the podium and the too-fast mark are own SVGs in `components/ui/glyphs.tsx`. Other icons are Lucide.
+- Flags are the flag-icons SVGs, 4:3, square corners, with a 1 px `flag-hairline` outline.
+- Shared components: `Button`, `HoldButton`, `Sheet`, `Banner`, `EmptyState`, `StatPair`, `Glyph`.
+- `Sheet` is a native `<dialog>` opened with `showModal()`. Radix Dialog injects a `<style>`, which the CSP's `style-src 'self'` blocks.
 
-### Kinds and the ask
+### Status band
 
-- A kind is one of flag, country, capital, continent, currency, language, calling code and neighbour.
-- The type table gives each of the 29 types its prompt kind, its answer kind and its polarity.
-- The ask shows the answer kind's glyph and one word, per [copy.md](../ui-refinement/copy.md#the-ask).
-- A NOT ask shows a pill and a rest. Two of its four phrases fill in the prompt's label.
-- A word prompt shows its kind's glyph above it. A flag prompt shows none.
-- The ask is the play page's heading. Its accessible name is the type's full question sentence.
+- `index.html` sets `apple-mobile-web-app-status-bar-style` to `black-translucent`, so the installed iOS app draws white status text.
+- `body::before` paints the top safe area in `--status-band`, dark in both themes, above every screen. Without an inset it has no height.
+- `color-scheme` is `dark light`; two `theme-color` metas name the dark and the light `background`. The manifest uses the dark one.
 
-### Layout and navigation
+## Layout and navigation
 
 | Route | Header | Footer |
 | --- | --- | --- |
-| `/` | Wordmark, leaderboard link, language switch | Owner link, credits link |
-| `/s/:shareId` | As `/` | As `/` |
+| `/`, `/s/:shareId` | Wordmark, leaderboard link, language switch | Owner link, credits link |
 | `/leaderboard` | Wordmark, language switch | None |
-| `/credits` | Wordmark, leaderboard link, language switch | None |
-| `/play/:runId` | None | None |
+| `/credits`, not found | Wordmark, leaderboard link, language switch | None |
+| `/play/:runId` | None; the play header respects the top inset | None |
 
-- `/credits` is new. The edge already serves the SPA for any path.
-- The data credit line leaves every footer. The credits page carries the sources.
+- One column, max 448 px, 20 px gutters. Primary actions sit in the bottom third.
 
-### Play
+## Home and share page
 
-- The header holds the score and, for a player with a record, a trophy and the record.
-- The timer is a bar on the top edge. It has no visible number and one colour.
-- The prompt is centred in the free space. The ask and the options sit at the bottom.
-- Text options and flag options take the same height, so the ask does not move between questions.
-- A NOT question uses the NOT tokens for ground, options, text and timer track.
-- Hold to answer, arming, the run hook, retries, the offline banner and the resume banner behave as shipped.
-- The hold hint goes. The slow-network line stays and shows under the options only when it has text.
-- No toast shows during play. A beaten record turns the score gold; the status region announces it.
+- Home is one screen. An unknown visitor sees the headline, the rule sentence, the name field and a hold button.
+- A known player sees the headline, the stat pair (record, rank linked to `/leaderboard`), the field with the last name and a plain button.
+  A known player without a record sees the rule sentence instead of the stat pair.
+- The name field is always visible. Its label row names it and says the name shows in the leaderboard.
+- The install row shows for a known player only, under the button ([prd-installable-app.md](prd-installable-app.md)).
+- A flag grid of eleven CSS-striped flags and a `?` tile tops the screen, `aria-hidden`. It hides below 700 px of height, so home fits 375×667.
+- A failing `/api/me` shows only a danger banner with a retry.
+- The share page has home's layout: `challengedBy` with the name in `emphasis`, a stat pair of the shared score and the dare target, the rules, a hold button labelled accept.
+- While the share loads, the head keeps its space empty and the button already works. The start sends `fromShare: true`.
+- A share that is not found, or any failed lookup, shows home unchanged, the start still sending `fromShare`.
 
-Reveal:
+## Play
+
+- Header: the score, and for a player with a record a trophy and the record. A beaten record turns the score gold; the status region announces it once.
+- The timer is a 10 px bar on the top edge, one colour, no number. It pauses while a lost answer retries and is empty on a timeout.
+- The prompt is centred in the free space: a 264 × 198 flag, or a word under its kind's glyph. A word shrinks with its length.
+- The ask and the options sit at the bottom. Text and flag options take the same 280 px block, so the ask never moves.
+- Below 640 px of height the flag prompt shrinks to the free space.
+- Offline and resume banners sit under the header. A failed run load shows a danger banner.
+- The slow-network line shows under the options only when it has text.
+
+### Kinds and the ask
+
+- A kind is flag, country, capital, continent, currency, official language, calling code or neighbour; a regional language is a prompt kind only.
+- `features/play/kinds.ts — typeKinds` maps each of the 29 question types to its prompt kind, answer kind and polarity. The compiler requires every row.
+- The ask is the answer kind's glyph and one word, such as "Hauptstadt?". It is the page's `h1`, named by the type's full question sentence, and takes focus on each question.
+- A word prompt shows its kind's glyph, named by the kind; a regional-language prompt draws the language glyph named "Sprache". A flag prompt shows none.
+- A NOT ask shows a pill and a rest: "KEIN Nachbar?", "NOT a neighbour?".
+  `currency_not_name` and `region_not_name` fill in the prompt's label: "KEIN Dollar-Land?", "NOT using the Dollar?", "NICHT in Afrika?".
+- A currency is always its bare unit name, as the catalogue labels it: "Dollar", never "Ostkaribischer Dollar".
+
+### Reveal
 
 | Outcome | Correct option | Pick | Others | Ask slot |
 | --- | --- | --- | --- | --- |
 | Correct | Success fill, check | The same option | Dimmed | Unchanged |
 | Wrong | Success fill, check | Danger outline and text, cross | Dimmed | Unchanged |
-| Timeout | Success fill, check | None | Dimmed | Danger tile with a clock, "Zeit abgelaufen" |
-| Too fast | Success fill, check | Not marked | Dimmed | Danger tile, "Zu schnell" |
+| Timeout | Success fill, check | None | Dimmed | Danger tile, clock, "Zeit abgelaufen" |
+| Too fast | Success fill, check | Not marked | Dimmed | Danger tile, too-fast mark, "Zu schnell" |
 
-Reveal times stay 650 ms after a correct answer and 1300 ms otherwise.
+- The reveal lasts 650 ms after a correct answer and 1300 ms otherwise. These are client delays.
+- Flag options carry their mark top right on a disc.
 
-### Result
+## Hold to answer
 
-The result has two layouts:
+- Touch and pen pointers hold: an option commits 200 ms after `pointerdown`, while the pointer is still down on it.
+- A mouse click, Enter and Space commit at once. So does a click no touch or pen `pointerdown` preceded, as screen readers and switch access send.
+- A hold cancels on release before 200 ms, on `pointercancel`, or on a `pointermove` more than 12 px outside the option.
+- A phase machine per question runs arming, ready, holding, committed; the run hook's commit latch backs it.
+- A hold running when the clock reaches 0 completes and commits; the server's 2 s grace accepts it.
+- Options suppress the long-press menu, image callouts and text selection. A 12 ms vibration confirms the commit where supported.
+- Holding fills the option in `emphasis` at 32 % with a 3 px inset line. `HoldButton` fills in `action-ink` at 32 %, as gold on the gold button would not show.
+- The first-visit start and the share page's accept are `HoldButton`s. Their label names the hold where the primary pointer is coarse.
 
-| Layout | When | Headline | Stat pair | Primary | Secondary |
+## Guard times
+
+- Arming: for 400 ms after a question renders, options are `aria-disabled` at 30 % opacity and stay in the tab order.
+- Result guard: for 1000 ms after a result renders, its buttons are `aria-disabled` and fade in. Their labels never change.
+- On touch, arming plus the hold use 0.6 s of the 15 s clock, so no touch answer arrives within the server's 300 ms.
+
+## Run hook
+
+`use-run.ts` holds the answer flow below the UI:
+
+- a commit latch keyed by position lets one answer per question through: a hold, a click, a key or the expiry;
+- an answer that fails with a network error retries with backoff until the deadline plus the 2 s grace, with `networkMode: 'always'`;
+- an `isRetrying` flag and an immediate-retry action feed the offline banner;
+- a retry whose earlier response was lost gets the stored outcome back and reveals as usual;
+- a 409 `not_current_question` refetches the state and shows it;
+- a resume flag holds when the first data after mount has `deadline − serverNow < limitMs`.
+
+## Result
+
+| Layout | When | Head | Stat pair | Primary | Secondary |
 | --- | --- | --- | --- | --- | --- |
-| Record | `best.isNew` | "Neuer Rekord" | Previous record, new rank | Share the record | Play again |
-| Plain | Otherwise | None | Record, rank | Play again | Share the run |
+| Record | `best.isNew` | "Neuer Rekord", then the score | Record before (absent on a first record), rank | Share the record | Play again |
+| Plain | Otherwise | The score | Record, rank | Play again | Share the run |
 
-- The record layout uses the record tokens in both themes and plays confetti once.
-- A first record has no previous record and shows the rank alone.
-- A score of 0 has nothing to share, so its share action drops, as shipped.
-- The result scrolls. The actions stick to the bottom from 600 px of height. The result guard stays.
-- The gap bar, the tie, near-miss, timeout and game-over headlines go.
+- The head is the `h1`, named by the spoken score, and takes focus. The rank links to `/leaderboard` in `emphasis`.
+- The record layout keeps its gold ground and dark cards in both themes and plays confetti once.
+- A score of 0 drops the share action.
+- Under the head: the learning card, then the did-you-know card where content exists. The actions stick to the bottom from 600 px of height.
 
 ### Learning card
 
-- It follows [design-system.md](../ui-refinement/design-system.md#learning-card): answer rows, target line, facts.
-- The API adds `chosenFlag` to `result.fact`: the flag key of `chosenCountry`, null where that is null.
-  A flag key of a finished run reveals nothing a player can use.
-- The emphasised fact is the answer's kind. For a country or flag answer it is the prompt's kind.
-- After a regional-language question the facts are one emphasised row: the language glyph and `spokenIn`.
-- The card has no title and no sentence. The learning sentences and their module leave the app.
-- The fact labels stay as accessible names of the glyphs.
+A `section` named "Die verpasste Frage". It has no title and no sentence.
+
+| Answer kind | Answer rows | Target line |
+| --- | --- | --- |
+| `flag` | Option flags, captioned with the target's name and `chosenCountry` | No |
+| `name` | Flag and option text; the pick's flag is `chosenFlag` | No |
+| `neighbour` | Option text only: the correct option is not the target, so no flag exists for it | Yes |
+| Others | Option text; the pick adds `chosenCountry`, small and muted, when not null | Yes |
+
+- The correct row comes first; the pick follows unless it is correct. A timeout or a too-fast answer shows the correct row only.
+- Facts sit in two columns, each behind its kind's glyph named by the kind; a fact without a value is left out. Neighbours span both columns.
+- The answer's kind is emphasised in `<strong>`; for a country or flag answer the prompt's kind. A regional-language question shows one emphasised row: the language glyph and `spokenIn`.
 
 ### Did-you-know card
 
-- It keeps its data, its pick and its rules from [prd-did-you-know.md](prd-did-you-know.md).
-- It takes the learning card's colours. The info tokens go.
-- A fact shows heading, sentence and source. Phrases show the language as heading, then one row per word.
-- The title sentence and the language line go. That PRD's frontend section and copy table change with this one.
+- An `aside` on `surface`. A fact: "Wusstest du?", the sentence, the source link with a 44 px target.
+- Phrases: the language as heading behind the language glyph, then one row per word with its meaning.
+  Each word carries the set's `lang` and `dir`; the transliteration is `aria-hidden`.
 
-### Home and share page
+## Sharing
 
-- Home is one screen. A visitor without a known name sees the rule sentence; a known player sees the stat pair.
-- The name field is always visible and holds the last name. The change-name control goes.
-- The start is a hold button for an unknown visitor and on the share page, as shipped. A known player gets a plain button.
-- The install row keeps its behaviour and sits between the button and the footer.
-- The share page is the home layout. Its heading names the sharer; its stat pair shows their score and the dare target.
-- A share that is not found shows home unchanged, as shipped.
+- A share button opens a sheet: the message as plain text, the link on one truncated line, then native share where the browser has one, copy and the story row.
+- Without native share, copy is the primary action. Copy confirms with "Kopiert!" in `success`.
+- One share text serves every share ([prd-rebuild.md](prd-rebuild.md#sharing)). The story image is [prd-story-share-image.md](prd-story-share-image.md).
 
-### Leaderboard
+## Leaderboard
 
-- A stat pair shows the player's `worldBest` and `worldRank` above the list. It replaces the pinned row.
-- Rows have one height. Ranks 1 to 3 sit on a square in the action colour. The podium and the subtitle go.
-- The own row inside the list keeps `aria-current` and its suffix and gains an outline.
-- One sticky button starts a run with the last name. Without one it links to home.
+- A stat pair shows the player's `worldBest` and `worldRank` above the list; none while `worldRank` is null.
+- The global top 100 in rows of one height. Ranks 1 to 3 sit on an `action` square.
+- The own row keeps `aria-current` and the "(du)" suffix and gains a 2 px `emphasis` outline.
+- A sticky button starts a run with the last name, or links home without one.
 
-### Share sheet and story image
+## Credits page
 
-- The sheet shows the message as plain text, then native share, copy and the story row.
-- The preview image and the explaining sentence go.
-- The story image keeps its layout and content. It takes the dark tokens and Archivo.
-- The link preview image keeps its file and is redrawn in the new look by the owner.
+- `/credits` lists the six data sources of NOTICE with what each provides and its licence, then the licences of data and code and a NOTICE link.
+- It reserves a legal heading for the imprint and privacy text the owner supplies.
 
-### Credits page
+## Edge cases
 
-- It lists the six sources of NOTICE with what each provides and its licence, per [copy.md](../ui-refinement/copy.md#footer-and-credits-page).
-- It states the licence of the game data and the code, and links to NOTICE.
-- It reserves a section for the imprint and privacy text, which the owner supplies before the public launch.
+- Reload during a run: the resume banner shows. A run whose open question expired loads as a timeout result, without the banner.
+- An answer that fails with a network error keeps the pick marked with a spinner and the options `aria-disabled`.
+  A banner offers an immediate retry. The UI shows a miss only when the server says so.
 
-### Accessibility
+## Accessibility
 
-- Text contrast is at least 4.5:1, and 3:1 from 24 px. The table in the design system lists every pair.
-- An outcome never rests on colour alone.
-- Every control has a 44 px target. The focus ring is a 3 px outline in the accent colour.
-- Reduced motion removes the question fade, the score pop and the confetti. The hold fill stays.
-- Forced colours keep options, the hold fill and the top-three squares visible.
+- Text contrast is at least 4.5:1, and 3:1 from 24 px. Every control has a 44 px target.
+- Layouts hold at 320 px width, 200 % zoom and 667×375 landscape.
+- An outcome never rests on colour alone: a check, a cross or a status word, and screen-reader text.
+- Options point `aria-describedby` at a static text naming every way to answer.
+- Outcomes go to one persistent `role=status` region. The score is `sr-only` text; the timer has `aria-valuetext` in seconds.
+- A new question focuses the ask, a result its head. The sheet returns focus to its trigger.
+- `prefers-contrast: more` raises muted text and option borders. Forced colours keep options, the hold fill, the timer and the top-three squares visible.
+- Reduced motion removes the question fade, the score pop, the sheet rise and the confetti. The hold fill stays as feedback.
+- Catalogue labels inherit the page language; phrase words carry their own `lang` and `dir`.
 
-### Copy and i18n
+## Testing
 
-- [copy.md](../ui-refinement/copy.md) lists every new, changed and removed string in German and English.
-- The 29 question sentences stay as accessible names.
+Feature tests with `FakeApi` and `renderRoute()` check what a player sees and can do:
 
-### Order of work
+- `play.test.tsx`: the ask and prompt kind of all 29 types, NOT asks, the ask slot, the play header, hold, arming, retries, resume, the result guard, result layouts, the learning card, the did-you-know card and the share sheet;
+- `home-page.test.tsx`: both home states, the name field, the error banner, the install row and the credits link;
+- `share-page.test.tsx`: the dare, the start from a share and home on a 404 for an unknown and a known player;
+- `leaderboard-page.test.tsx`: the own stat pair, the own row and the sticky action.
 
-1. Tokens for both themes, Archivo, the shared button, field, sheet and banner.
-2. Play: the type table, the ask, the header, the timer and the reveal.
-3. Result: the two layouts, the stat pair, the learning card with `chosenFlag`, the did-you-know card.
-4. Home and share page, with the header and footer.
-5. Leaderboard and the credits page.
-6. Share sheet and story image.
-7. Contract: unused tokens, strings, components and Baloo 2 go.
-   [prd-redesign.md](prd-redesign.md) and [docs/redesign/](../redesign/README.md) are deleted with every reference to them.
-   The handoff's specs take their place, and the glossary, the did-you-know PRD and D16 follow.
+Unit tests cover the share text and the story layout; `fonts.test.ts` the script faces' `unicode-range` and weight.
+Visual changes have no snapshot tests. The screenshot harness renders every screen in both themes at 375×667 and 390×844:
+`node frontend/scripts/shoot-screens.cjs <out-dir> [ids…]` needs a Playwright Chromium on `NODE_PATH` and its system libraries and fonts.
+`frontend/scripts/script-sample.html`, served with a build, shows one word per script, so a missing glyph shows as a box.
 
-Each phase leaves `make check` green. No release is pinned before the last phase.
-
-## Testing Decisions
-
-Tests check external behaviour only: what a player sees and can do, and what the API returns.
-
-Frontend feature tests with `FakeApi` and `renderRoute()`, extending the existing files:
-
-- Flow tests find the question by its accessible name, as today, and the ask by its visible word.
-- A parametrised test walks all 29 types: each shows its ask word, and each word prompt names its kind.
-- A NOT type shows its pill, and the two filled phrases carry the prompt's label.
-- The reveal marks the correct option and the pick. A timeout and a too-fast answer show their status word and mark no pick.
-- The play header shows the record from `/api/me` and none on a first run. A beaten record is announced once.
-- The hold, arming, retry, resume and result-guard tests stay as they are.
-- The result shows the record layout for `best.isNew` and the plain one otherwise, each with its two actions.
-  A score of 0 shows no share action.
-- The learning card shows the target line only when the correct option is not the target.
-  It emphasises the fact the table names for the type, and shows no pick after a timeout.
-- The did-you-know tests keep pinning `lang`, `dir`, meanings and the source link, on the new markup.
-- Home shows the rule sentence for an unknown visitor and the stat pair for a known player. The name field holds the last name.
-- The share page names the sharer and shows the dare target; a 404 shows home.
-- The leaderboard shows the own stat pair from `/api/me` and marks the own row inside the list.
-- The credits page lists six sources. Its link shows on home and the share page, and never on play.
-- Every string exists in both languages; the message typing covers this.
-
-Unit tests:
-
-- The result-layout selection, replacing the result-head table test.
-- The story image tests stay; their expected colours and font change.
-
-Backend:
-
-- None in the quiz core: its chosen-country function already returns the country, and its tests cover the pick.
-- The `run-finished` contract golden carries `chosenFlag`; the timeout golden carries it as null.
-
-Gate greps, in the last phase:
-
-- no `baloo` in the frontend's sources or lockfile;
-- no removed token class, such as `bg-surface-2`, `text-info` or `bg-negation`, in the frontend's sources;
-- no `fonts.googleapis` or `fonts.gstatic` in the built app.
-
-None, covered by existing tests: the run hook, hold to answer, the service worker, the install offer, the share text.
-
-`make e2e` and the smoke script stay as they are. Visual changes have no snapshot tests.
-The screens in the handoff are the reference for review, in both themes.
-
-A device check runs before release: iOS Safari and Android Chrome, each in light and dark, with VoiceOver and TalkBack.
+A device check runs before a release that changes interaction: iOS Safari and Android Chrome in both themes, with VoiceOver and TalkBack.
+It includes the installed iOS app in the light theme: status text legible on home, play, a NOT question and the record result.
 
 ## Out of Scope
 
-- Rule changes. The refinement renders [game-rules.md](../game-rules.md).
-- A theme switch, an account, settings of any kind.
-- New question types, new facts or phrase sets.
-- The imprint and privacy text. The owner writes it.
-- Redrawing the link preview image and the app icons.
-- Neighbours of the own row on the leaderboard. The API sends the top 100 and the own rank.
-
-## Further Notes
-
-- The handoff's prototypes are a reference, not code. Their inline values are exact.
-- [analysis.md](../ui-refinement/analysis.md) records why each decision fell, and which ones the designer took alone.
-- Risks and their mitigations are in [analysis.md](../ui-refinement/analysis.md#7-risks).
-- After release, watch two shares: first runs that end with score 0, and runs that end by timeout.
-  Both show whether the missing hold hint and the short ask cost anything.
-- The credits page must satisfy the ODbL attribution. The owner confirms it before release.
+- Rule changes, a theme switch, sound, music and custom haptic patterns.
+- Accounts, friends lists, push or e-mail notifications.
+- A "one tap" setting, unless the device check shows that assistive tech cannot answer on touch.
+- Neighbours of the own row on the leaderboard: the API sends the top 100 and the own rank.

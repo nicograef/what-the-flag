@@ -21,7 +21,7 @@ The interface speaks German and English and works on a phone first.
 | Database | PostgreSQL 19 |
 | Frontend | Vite, React, TypeScript 7, Tailwind, TanStack Query, React Router, Zod |
 | Edge | Caddy image with the SPA baked in; `/api/*` proxied to the backend on port 8080 |
-| Look | One dark theme in navy and gold with Baloo 2 (D15, D16); [prd-redesign.md](prd-redesign.md) owns it |
+| Look | A dark and a light theme by device setting, Archivo (D15, D16); [prd-ui-refinement.md](prd-ui-refinement.md) owns it |
 
 ## Data
 
@@ -97,9 +97,10 @@ The contract goldens in `backend/internal/contract/testdata/` pin every response
 | `/play/:runId` | The run, then its result |
 | `/leaderboard` | The global list |
 | `/s/:shareId` | The share page: the sharer's name, score and dare, then a start of a fresh run |
+| `/credits` | The data sources and their licences |
 
 - The language follows the browser, with a switch remembered on the device. A switch refetches nothing.
-- [prd-redesign.md](prd-redesign.md) owns screens, interaction and copy.
+- [prd-ui-refinement.md](prd-ui-refinement.md) owns screens, interaction and copy.
 
 ## Operations
 

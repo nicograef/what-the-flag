@@ -39,7 +39,7 @@ async function toEnd(page) {
   await page.waitForTimeout(100);
 }
 
-/** Each screen's steps before the shot; strings every phase keeps: option labels, playAgain, timedOut, shareRecord. */
+/** Each screen's steps before the shot, keyed on option labels and the result's button names. */
 const steps = {
   legend: async () => {},
   "home-first": async () => {},

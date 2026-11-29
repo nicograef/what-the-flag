@@ -110,10 +110,11 @@ Thresholds, as guesses to revise:
 
 ## Learning card payload
 
-- After a `wrong` or `timeout` end, the result carries `fact: { name, flag, capital, region, languages, currencies, callingCode, neighbours, chosenCountry, spokenIn }`.
+- After a `wrong` or `timeout` end, the result carries `fact: { name, flag, capital, region, languages, currencies, callingCode, neighbours, chosenCountry, chosenFlag, spokenIn }`.
 - `chosenCountry` names the country of the pick when exactly one pool country holds it. It is null for a shared value, a timeout and a too-fast correct pick.
+- `chosenFlag` is the flag key of `chosenCountry`, null where that is null. A finished run's flag key reveals nothing a player can use.
 - `spokenIn` exists only for `regional_language_name`: every country where the language is official or regional.
-- All text comes from the catalogue. [prd-redesign.md](prd-redesign.md#learning-card) owns the card's UI; [copy.md](../redesign/copy.md#learning-sentences) its sentences.
+- All text comes from the catalogue. [prd-ui-refinement.md](prd-ui-refinement.md#learning-card) owns the card's UI.
 
 ## Roadmap
 

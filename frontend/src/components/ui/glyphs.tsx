@@ -16,7 +16,7 @@ type GlyphName = Kind | "podium" | "too_fast";
 
 const language = <path d="M4 5h16v11H11l-5 4v-4H4z" />;
 
-/** The paths of each glyph on a 24 px grid, from the handoff's SVGs. */
+/** The paths of each glyph on a 24 px grid. */
 const paths: Record<GlyphName, ReactNode> = {
   flag: (
     <>

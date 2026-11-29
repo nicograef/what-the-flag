@@ -32,7 +32,7 @@ Builds on the player key (D14), the edge's Content-Security-Policy (D12) and the
 | `name`, `short_name` | What The Flag |
 | `description` | The description meta tag of `index.html` |
 | `display` | `standalone` |
-| `theme_color`, `background_color` | `#12142B`, the `theme-color` meta tag and the `background` token |
+| `theme_color`, `background_color` | `#0E1020`, the dark `theme-color` meta tag and the dark `background` token |
 | `icons` | 192 and 512 px with purpose `any`; 512 px with purpose `maskable` |
 
 - A manifest holds one language; the description copies the English meta description.
@@ -97,7 +97,7 @@ Builds on the player key (D14), the edge's Content-Security-Policy (D12) and the
 
 - Table tests of the request rule and of the staleness tracker with its reload rule.
 - Home feature tests dispatch a fake `beforeinstallprompt` through the listener: the row, `prompt()`, the iOS sheet, every case without a row, and the failing `/api/me` banner.
-- A manifest test checks every icon file and its PNG size, and that `theme_color` and `description` equal `index.html`'s meta tags.
+- A manifest test checks every icon file and its PNG size, and that `theme_color` and `description` equal `index.html`'s dark `theme-color` and description meta tags.
 - `scripts/smoke.sh`'s `pwa` and `sw` checks fetch the manifest type, `/sw.js` with `no-cache`, and every `/assets/` path the worker lists.
 - Registration, `update()` and install flows are device checks: jsdom has no service worker.
 
