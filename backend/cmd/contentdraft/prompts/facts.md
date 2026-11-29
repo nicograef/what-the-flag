@@ -30,7 +30,7 @@ For each fact give:
 ## Rules for each fact
 
 - Every claim is stated in the given statements or leads. Nothing comes from your own knowledge.
-- Each number in a text equals a value of a cited statement at the precision shown. A year equals the year of a cited date.
+- Each number in a text equals a value of a cited statement at the precision shown.
 - Facts only, in your own words. Do not keep a source sentence's structure.
   Never reuse a run of more than five words of a lead, except names.
 - Each text is at most 140 characters.
