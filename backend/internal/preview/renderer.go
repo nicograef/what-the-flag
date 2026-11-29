@@ -9,11 +9,11 @@ import (
 const (
 	// cacheSize is how many encoded previews the renderer keeps, least recently used out first.
 	cacheSize = 256
-	// renderSlots is how many renders run at once.
-	renderSlots = 2
+	// renderSlots is how many renders run at once: one, so a render storm leaves the host's second core free.
+	renderSlots = 1
 )
 
-// Renderer renders previews through a cache and at most two renders at a time.
+// Renderer renders previews through a cache, one render at a time.
 type Renderer struct {
 	mu      sync.Mutex
 	order   *list.List // of *entry, most recently used first

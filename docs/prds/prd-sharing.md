@@ -113,7 +113,7 @@ The story image hides as a 72×128 thumbnail at the bottom of the sheet and neve
 - A separate preview bucket per client key: a burst of 240, then one token every 250 ms, four times that per IPv6 /48. Crawlers cannot drain players' reads.
 - Each request first resolves the share through the `Share` port, so a hide takes effect at once.
 - The renderer caches encoded PNGs by card and locale, 256 entries, least recently used first.
-- At most two renders run at once; a third waits for a slot or its request's end.
+- One render runs at a time, so a render storm leaves the host's second core to Postgres and the game.
 - Inputs are bounded: a name of at most 20 runes, a fixed canvas, fixed fonts.
 - The image URL carries the renderer version, so a design change gets a new URL in every crawler cache.
 - Crawler and chat caches keep a fetched preview for up to an hour, Telegram longer. A posted image escapes a hide, as a sent text does.

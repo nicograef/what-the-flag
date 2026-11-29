@@ -7,6 +7,7 @@ import (
 	"image/color"
 	"image/draw"
 	"image/png"
+	"math"
 	"strconv"
 	"strings"
 
@@ -48,7 +49,7 @@ func Render(card Card, locale Locale) ([]byte, error) {
 
 	dst := image.NewRGBA(image.Rect(0, 0, Width, Height))
 	draw.Draw(dst, dst.Bounds(), image.NewUniform(background), image.Point{}, draw.Src)
-	z := vector.NewRasterizer(Width, Height)
+	z := vector.NewRasterizer(0, 0)
 
 	// The wordmark: the 40 px mark, a 12.5 px gap and the brand, as the story's 64 px and 20 px scaled.
 	const markScale = float32(wordmarkSize) / 32
@@ -173,25 +174,45 @@ func centred(dst draw.Image, ff font.Face, s string, b Box, ink color.RGBA) {
 
 // polygon fills the closed polygon pts, given in a mark unit of scale px, with its origin at (x, y).
 func polygon(z *vector.Rasterizer, dst *image.RGBA, ink color.RGBA, x, y, scale float32, pts [][2]float32) {
-	z.Reset(Width, Height)
-	z.MoveTo(x+pts[0][0]*scale, y+pts[0][1]*scale)
+	minX, minY, maxX, maxY := pts[0][0], pts[0][1], pts[0][0], pts[0][1]
 	for _, p := range pts[1:] {
-		z.LineTo(x+p[0]*scale, y+p[1]*scale)
+		minX, minY, maxX, maxY = min(minX, p[0]), min(minY, p[1]), max(maxX, p[0]), max(maxY, p[1])
+	}
+	ox, oy := frame(z, x+minX*scale, y+minY*scale, x+maxX*scale, y+maxY*scale)
+	z.MoveTo(x+pts[0][0]*scale-ox, y+pts[0][1]*scale-oy)
+	for _, p := range pts[1:] {
+		z.LineTo(x+p[0]*scale-ox, y+p[1]*scale-oy)
 	}
 	z.ClosePath()
-	z.Draw(dst, dst.Bounds(), image.NewUniform(ink), image.Point{})
+	paint(z, dst, ink, ox, oy)
 }
 
 // disc fills a circle of radius r around (cx, cy) from four cubic Béziers.
 func disc(z *vector.Rasterizer, dst *image.RGBA, ink color.RGBA, cx, cy, r float32) {
 	const k = 0.5522847498 // control distance of a quarter circle, per unit radius
 	c := k * r
-	z.Reset(Width, Height)
+	ox, oy := frame(z, cx-r, cy-r, cx+r, cy+r)
+	cx, cy = cx-ox, cy-oy
 	z.MoveTo(cx+r, cy)
 	z.CubeTo(cx+r, cy+c, cx+c, cy+r, cx, cy+r)
 	z.CubeTo(cx-c, cy+r, cx-r, cy+c, cx-r, cy)
 	z.CubeTo(cx-r, cy-c, cx-c, cy-r, cx, cy-r)
 	z.CubeTo(cx+c, cy-r, cx+r, cy-c, cx+r, cy)
 	z.ClosePath()
-	z.Draw(dst, dst.Bounds(), image.NewUniform(ink), image.Point{})
+	paint(z, dst, ink, ox, oy)
+}
+
+// frame sizes z to the whole pixels around the box from (x0, y0) to (x1, y1) and returns the box's integral
+// origin, which the path's points subtract. Rasterizing only that box, not the canvas, keeps a render cheap.
+func frame(z *vector.Rasterizer, x0, y0, x1, y1 float32) (ox, oy float32) {
+	ox, oy = float32(math.Floor(float64(x0))), float32(math.Floor(float64(y0)))
+	z.Reset(int(math.Ceil(float64(x1)))-int(ox), int(math.Ceil(float64(y1)))-int(oy))
+	return ox, oy
+}
+
+// paint paints z's path in ink onto dst, with z's origin at (ox, oy).
+func paint(z *vector.Rasterizer, dst *image.RGBA, ink color.RGBA, ox, oy float32) {
+	size := z.Size()
+	at := image.Pt(int(ox), int(oy))
+	z.Draw(dst, image.Rectangle{Min: at, Max: at.Add(size)}, image.NewUniform(ink), image.Point{})
 }
