@@ -26,7 +26,7 @@ Content comes from the sources in two layers. Both run at build time, and their 
 | Layer | Producer | Inputs | Spend | Content kinds |
 | --- | --- | --- | --- | --- |
 | Derived | The importer, in `make data` | Vendored structured data: mledoze, Wikidata, CLDR, Wiktionary translation tables | None; no model | Facts, phrase sets |
-| Drafted | The draft tool, in `make content-draft` | Vendored Wikidata statements and Wikipedia lead sections | Tokens per paid batch, approved by the owner | Facts |
+| Drafted | The draft tool, in `make content-draft`, or `make content-export` and `make content-ingest` | Vendored Wikidata statements and Wikipedia lead sections | Tokens per paid batch, approved by the owner, or none on the owner's Claude Code subscription | Facts |
 
 - Every generated item has a stable id and lands in a generated file.
 - A curator judges items by id in a curated file: accept, edit or reject. A curator may also write an item.
@@ -416,6 +416,12 @@ Batch, tokens and spend:
   - the worst-case output tokens, calls times `max_tokens`, thinking included.
 - The dry run prints tokens, not money. The owner reads the current price list.
 - `SPEND=1` runs the paid batch. A failed call stops it; finished calls stay recorded.
+- A batch may instead be drafted by Claude Code agents on the owner's subscription, with no API call:
+  - `make content-export` writes each planned call's request: the system prompt, user message and reply schema a paid call sends;
+  - an agent writes each call's reply to `<CC>.json` in the same directory;
+  - `make content-ingest` runs the replies through the paid batch's checks: the reply schema, every drop rule, the copy guard, the fact check and the `calls` entry;
+  - a missing reply, or one outside the schema, is a failed call;
+  - each draft and call records the agents' model, `CONTENT_MODEL`.
 - Estimates, before the dry run measures (inference from lead lengths):
 
   | Call | Input tokens | Worst-case output tokens |
@@ -486,7 +492,8 @@ The catalogue carries shipped items only. Status, basis and hash never reach it.
   - a second run with unchanged inputs makes no call, also for a call whose drafts were all dropped;
   - a changed lead redrafts only its country;
   - a judged draft is kept, and an id a curated entry holds is never emitted;
-  - a draft that fails the fact check is not written.
+  - a draft that fails the fact check is not written;
+  - an ingest of the recorded replies writes what the paid batch writes, and a missing reply stops it.
 - Prior art: `TestImporterRejects`, `chosen_test.go`, `make data-check`.
 - The review dump's content section and the fetch script: none. People read their output, and the derived file diff shows every fetch.
 - Template wording: none, covered by the curator's read before acceptance.
@@ -512,7 +519,7 @@ The catalogue carries shipped items only. Status, basis and hash never reach it.
 | --- | --- |
 | `docs/decisions.md` | D19: content comes from two committed build-time layers, derived and drafted. A curator judges each item by id and hash, and the judgement wins. Nothing is generated at runtime |
 | `docs/UBIQUITOUS_LANGUAGE.md` | The pipeline's follow-up rows move into the main table |
-| `AGENTS.md` | The `content-draft` and `content-judge` targets; the spend rule quoted above; the data row names generated content |
+| `AGENTS.md` | The `content-draft`, `content-export`, `content-ingest` and `content-judge` targets; the spend rule quoted above; the data row names generated content |
 | `data/SOURCES.md` | Rows for the leads, the Wiktionary entries and the new Wikidata queries; CLDR names likely subtags and script metadata; mledoze names `landlocked` and `area`; the curated files; the generated folder |
 | `NOTICE` | The generated folder and the curated files under the ODbL; the leads and the Wiktionary entries under CC BY-SA 4.0 |
 | `frontend/src/app/messages.ts` | `credits` gains Wikipedia and Wiktionary |
