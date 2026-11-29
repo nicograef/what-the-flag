@@ -47,7 +47,7 @@ Rules:
 ## Typography
 
 - Family: **Baloo 2** (SIL OFL), the variable font from `@fontsource-variable/baloo-2` (D16).
-  - It loads the latin and latin-ext subsets. Their `unicode-range` fetches latin-ext only when a page needs it.
+  - It loads the latin, latin-ext and vietnamese subsets. Their `unicode-range` fetches a subset only when a page needs it.
   - The `wght` axis covers the weights in use: 500, 600, 700, 800.
   - A fallback `@font-face` over `system-ui` sets `size-adjust` and `ascent-override` to Baloo 2's metrics, so the swap shifts no layout.
 - Numbers that change (score, timer, ranks) use `font-variant-numeric: tabular-nums`.

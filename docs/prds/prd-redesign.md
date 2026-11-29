@@ -122,7 +122,7 @@ The run hook holds the answer flow below the UI:
 - No alias layer maps the old shadcn token names. A gate grep keeps them out.
 - Text and control colours meet WCAG AA; controls use the 3:1 `border-strong` outline.
 - The typeface is Baloo 2 (SIL OFL), self-hosted from `@fontsource-variable/baloo-2` (D16).
-  - It loads the latin and latin-ext subsets, so names such as Chișinău and Złoty render in one font.
+  - It loads the latin, latin-ext and vietnamese subsets, so names such as Chișinău and Złoty and Vietnamese words render in one font.
   - The edge's CSP allows only same-origin fonts (D12), so Google Fonts are never linked.
 - Icons stay Lucide. Flags stay the flag-icons SVGs.
 - A small shared component set: `Button`, `HoldButton`, `Sheet`, `Banner`. Game components belong to their features.
