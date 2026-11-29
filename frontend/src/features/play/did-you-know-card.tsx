@@ -59,6 +59,8 @@ export function DidYouKnowCard({
                     {w.transliteration && (
                       <span
                         aria-hidden="true"
+                        lang={`${card.lang}-Latn`}
+                        dir="ltr"
                         className="block text-[13px] font-normal text-foreground-muted"
                       >
                         {w.transliteration}
