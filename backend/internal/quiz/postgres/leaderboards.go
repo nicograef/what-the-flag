@@ -36,7 +36,7 @@ func (l *Leaderboards) Global(ctx context.Context, now time.Time, own *quiz.Play
 	}
 	entries := make([]quiz.Entry, len(rows))
 	for i, r := range rows {
-		entries[i] = entry(r.PlayerID, r.Name, r.Score, r.Rank, own)
+		entries[i] = quiz.Entry{Rank: int(r.Rank), Name: r.Name, Score: int(r.Score), Own: own != nil && uuid.UUID(*own) == r.PlayerID}
 	}
 	return entries, nil
 }
@@ -104,12 +104,4 @@ func (l *Leaderboards) Share(ctx context.Context, id quiz.ShareID) (quiz.SharedR
 		return quiz.SharedRun{}, err
 	}
 	return quiz.SharedRun{Name: row.Name, Score: int(row.Score)}, nil
-}
-
-func entry(player uuid.UUID, name string, score int32, rank int64, own *quiz.PlayerID) quiz.Entry {
-	return quiz.Entry{Rank: int(rank), Name: name, Score: int(score), Own: isOwn(player, own)}
-}
-
-func isOwn(player uuid.UUID, own *quiz.PlayerID) bool {
-	return own != nil && uuid.UUID(*own) == player
 }

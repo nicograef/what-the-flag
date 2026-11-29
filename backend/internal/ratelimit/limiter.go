@@ -36,8 +36,8 @@ func New(burst int, every time.Duration, now func() time.Time) *Limiter {
 	return &Limiter{burst: burst, every: every, now: now, maxKeys: maxKeys, full: map[string]time.Time{}, pruned: now()}
 }
 
-// Allow takes a token from key's bucket. Without one it returns false and the wait until the next token.
-func (l *Limiter) Allow(key string) (ok bool, retryAfter time.Duration) {
+// allow takes a token from key's bucket. Without one it returns false and the wait until the next token.
+func (l *Limiter) allow(key string) (ok bool, retryAfter time.Duration) {
 	l.mu.Lock()
 	defer l.mu.Unlock()
 	now := l.now()
@@ -64,8 +64,8 @@ func (l *Limiter) Allow(key string) (ok bool, retryAfter time.Duration) {
 	return true, 0
 }
 
-// Refund returns the token Allow took from key's bucket.
-func (l *Limiter) Refund(key string) {
+// refund returns the token allow took from key's bucket.
+func (l *Limiter) refund(key string) {
 	l.mu.Lock()
 	defer l.mu.Unlock()
 	full, ok := l.full[key]
@@ -89,9 +89,9 @@ type Step struct {
 // so a request refused by one bucket costs no other.
 func AllowAll(steps ...Step) (ok bool, retryAfter time.Duration) {
 	for i, s := range steps {
-		if ok, wait := s.Limiter.Allow(s.Key); !ok {
+		if ok, wait := s.Limiter.allow(s.Key); !ok {
 			for _, taken := range steps[:i] {
-				taken.Limiter.Refund(taken.Key)
+				taken.Limiter.refund(taken.Key)
 			}
 			return false, wait
 		}

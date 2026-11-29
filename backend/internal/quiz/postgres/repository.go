@@ -5,6 +5,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"slices"
 	"time"
 
 	"github.com/google/uuid"
@@ -236,16 +237,11 @@ func toQuestion(typ, target string, prompt *string, options []string, correct in
 	if prompt != nil {
 		q.Prompt = *prompt
 	}
-	found := false
-	for _, t := range quiz.Types {
-		if t.ID() == typ {
-			q.Type, found = t, true
-			break
-		}
-	}
-	if !found {
+	i := slices.IndexFunc(quiz.Types, func(t quiz.QuestionType) bool { return t.ID() == typ })
+	if i < 0 {
 		return quiz.Question{}, fmt.Errorf("unknown question type %q", typ)
 	}
+	q.Type = quiz.Types[i]
 	if len(options) != len(q.Options) {
 		return quiz.Question{}, fmt.Errorf("question has %d options", len(options))
 	}
