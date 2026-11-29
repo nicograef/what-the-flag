@@ -79,7 +79,9 @@ const (
 	StatusRejected  Status = "rejected"
 	StatusWritten   Status = "written"
 	StatusStale     Status = "stale"
-	StatusInvalid   Status = "invalid"
+	// StatusUnverified is a draft whose fact check fails against the current vendored data.
+	StatusUnverified Status = "unverified"
+	StatusInvalid    Status = "invalid"
 )
 
 // Judgement is one curated entry: it accepts, edits or rejects a generated item, or writes one.
