@@ -40,6 +40,7 @@ const recordTokens = {
   "--action-ink": "var(--record-background)",
   "--outline": "var(--record-ink)",
   "--rule": "var(--record-ink)",
+  "--danger": "var(--record-ink)",
 } as CSSProperties;
 
 type ResultAction = "shareRecord" | "shareRun" | "playAgain";
