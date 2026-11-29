@@ -36,10 +36,22 @@ const flags = {
   IE: "2401dbfeeb",
   AT: "ce1cbf6d87",
   RU: "b5764cf4be",
+  HU: "a85bdb3771",
+  US: "ab56c8dd72",
+  EC: "45eaadb895",
+  PA: "f01128263a",
+  BY: "585622f44f",
+  UA: "12d335d348",
+  KZ: "d679a3be3d",
 };
 
 function flag(code: keyof typeof flags): Item {
   return { kind: "flag", flagKey: flags[code] };
+}
+
+/** A pool country as the fake run's `countries` lists it. */
+function country(code: keyof typeof flags, de: string, en: string) {
+  return { name: label(de, en), flag: flags[code] };
 }
 
 const europe = label("Europa", "Europe");
@@ -73,10 +85,10 @@ const flagName: Questions[number] = {
   correctOption: 1,
   fact: germany,
   countries: [
-    label("Frankreich", "France"),
-    label("Deutschland", "Germany"),
-    label("Italien", "Italy"),
-    label("Spanien", "Spain"),
+    country("FR", "Frankreich", "France"),
+    country("DE", "Deutschland", "Germany"),
+    country("IT", "Italien", "Italy"),
+    country("ES", "Spanien", "Spain"),
   ],
   didYouKnow: {
     kind: "fact",
@@ -108,7 +120,7 @@ const capitalCurrency: Questions[number] = {
     callingCode: "+43",
     neighbours: [label("Deutschland", "Germany"), label("Ungarn", "Hungary")],
   },
-  countries: [null, null, label("Ungarn", "Hungary"), null],
+  countries: [null, null, country("HU", "Ungarn", "Hungary"), null],
 };
 
 const capitalFlag: Questions[number] = {
@@ -127,10 +139,10 @@ const capitalFlag: Questions[number] = {
     neighbours: [label("Belgien", "Belgium"), label("Spanien", "Spain")],
   },
   countries: [
-    label("Belgien", "Belgium"),
-    label("Italien", "Italy"),
-    label("Frankreich", "France"),
-    label("Irland", "Ireland"),
+    country("BE", "Belgien", "Belgium"),
+    country("IT", "Italien", "Italy"),
+    country("FR", "Frankreich", "France"),
+    country("IE", "Irland", "Ireland"),
   ],
 };
 
@@ -146,14 +158,12 @@ const currencyNotName: Questions[number] = {
   correctOption: 2,
   fact: germany,
   countries: [
-    label("USA", "United States"),
-    label("Ecuador", "Ecuador"),
-    label("Deutschland", "Germany"),
-    label("Panama", "Panama"),
+    country("US", "USA", "United States"),
+    country("EC", "Ecuador", "Ecuador"),
+    country("DE", "Deutschland", "Germany"),
+    country("PA", "Panama", "Panama"),
   ],
 };
-
-const russia = label("Russland", "Russia");
 
 const phrases: Questions[number] = {
   type: "flag_name",
@@ -166,7 +176,7 @@ const phrases: Questions[number] = {
   ],
   correctOption: 1,
   fact: {
-    name: russia,
+    name: label("Russland", "Russia"),
     flag: flags.RU,
     capital: label("Moskau", "Moscow"),
     region: europe,
@@ -176,10 +186,10 @@ const phrases: Questions[number] = {
     neighbours: [label("Ukraine", "Ukraine"), label("Finnland", "Finland")],
   },
   countries: [
-    label("Belarus", "Belarus"),
-    russia,
-    label("Ukraine", "Ukraine"),
-    label("Kasachstan", "Kazakhstan"),
+    country("BY", "Belarus", "Belarus"),
+    country("RU", "Russland", "Russia"),
+    country("UA", "Ukraine", "Ukraine"),
+    country("KZ", "Kasachstan", "Kazakhstan"),
   ],
   didYouKnow: {
     kind: "phrases",

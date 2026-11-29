@@ -3,7 +3,10 @@ import { StatusReply, type FakeApi, type Json } from "@/test/fake-api";
 
 type Label = { de: string; en: string };
 
-/** The target's facts a miss sends, without `chosenCountry`, which the fake derives from the pick. */
+/** A pool country: its name and its flag key. */
+type FakeCountry = { name: Label; flag: string };
+
+/** The target's facts a miss sends, without `chosenCountry` and `chosenFlag`, which the fake derives from the pick. */
 interface FakeFact {
   name: Label;
   flag: string;
@@ -23,7 +26,12 @@ interface FakeQuestion {
   correctOption: number;
   fact: FakeFact;
   /** The one pool country that holds each option, null where none or several do. */
-  countries: [Label | null, Label | null, Label | null, Label | null];
+  countries: [
+    FakeCountry | null,
+    FakeCountry | null,
+    FakeCountry | null,
+    FakeCountry | null,
+  ];
   /** The did-you-know card a miss of this question sends; none by default. */
   didYouKnow?: Json;
 }
@@ -115,7 +123,7 @@ export function fakeRun(
     const missed = at(run.score);
     const chosen = run.ended.chosen;
     // As the server: no pick, or a too-fast pick of the correct option, names no country.
-    const chosenCountry =
+    const country =
       chosen === null || chosen === missed.correctOption
         ? null
         : missed.countries[chosen];
@@ -132,7 +140,11 @@ export function fakeRun(
           correctOption: missed.correctOption,
           chosenOption: run.ended.chosen,
         },
-        fact: { ...missed.fact, chosenCountry },
+        fact: {
+          ...missed.fact,
+          chosenCountry: country?.name ?? null,
+          chosenFlag: country?.flag ?? null,
+        },
         ...(missed.didYouKnow && { didYouKnow: missed.didYouKnow }),
         globalRank,
         best: options.best ?? {
@@ -221,6 +233,10 @@ function label(de: string, en: string): Label {
   return { de, en };
 }
 
+function country(de: string, en: string, flag: string): FakeCountry {
+  return { name: { de, en }, flag };
+}
+
 const europe = label("Europa", "Europe");
 const euro = label("Euro", "Euro");
 
@@ -247,10 +263,10 @@ export const sampleQuestions: FakeQuestion[] = [
       neighbours: [label("Polen", "Poland"), label("Österreich", "Austria")],
     },
     countries: [
-      label("Frankreich", "France"),
-      label("Deutschland", "Germany"),
-      label("Italien", "Italy"),
-      label("Spanien", "Spain"),
+      country("Frankreich", "France", "0000000004"),
+      country("Deutschland", "Germany", "0000000001"),
+      country("Italien", "Italy", "0000000003"),
+      country("Spanien", "Spain", "0000000007"),
     ],
   },
   {
@@ -274,10 +290,10 @@ export const sampleQuestions: FakeQuestion[] = [
       neighbours: [],
     },
     countries: [
-      label("Japan", "Japan"),
+      country("Japan", "Japan", "0000000006"),
       null,
       null,
-      label("Südkorea", "South Korea"),
+      country("Südkorea", "South Korea", "0000000008"),
     ],
   },
   {
@@ -301,10 +317,10 @@ export const sampleQuestions: FakeQuestion[] = [
       neighbours: [label("Belgien", "Belgium"), label("Spanien", "Spain")],
     },
     countries: [
-      label("Belgien", "Belgium"),
-      label("Italien", "Italy"),
-      label("Frankreich", "France"),
-      label("Irland", "Ireland"),
+      country("Belgien", "Belgium", "0000000002"),
+      country("Italien", "Italy", "0000000003"),
+      country("Frankreich", "France", "0000000004"),
+      country("Irland", "Ireland", "0000000005"),
     ],
   },
 ];
