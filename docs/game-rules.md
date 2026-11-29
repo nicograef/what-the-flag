@@ -95,7 +95,7 @@ A run ends with one of two end reasons:
 After the end, the result shows one learning card: the correct option beside the pick, one sentence and the target's facts. A finished run never changes.
 
 Under the learning card, a did-you-know card shows one shipped fact or one phrase set about the target, with its source.
-A phrase set is up to five basic words in an official language of the target other than German and English.
+A phrase set is up to five basic words in an official or regional language of the target.
 When the target has both, each kind shows half the time. The run id picks the card, so the result does not change on reload. A target without shipped content gets none.
 
 ## Sharing

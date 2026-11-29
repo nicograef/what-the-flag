@@ -10,7 +10,7 @@ Under the learning card, the result shows one "Wusstest du?" card about the miss
 It tells something the learning card does not, in one of two kinds, each half the time when the country has both:
 
 - a short fact with its source, such as "Mali – Binnenstaat: kein Zugang zum offenen Meer.";
-- five basic words in an official language of the country: hello, thank you, goodbye, yes, no.
+- five basic words in an official or regional language of the country: hello, thank you, goodbye, yes, no.
 
 Only judged items ship. This PRD picks, shows and words the card, and sets the rules a shipped item must meet.
 
@@ -25,18 +25,17 @@ Only judged items ship. This PRD picks, shows and words the card, and sets the r
 - A fact is the pipeline's fact item. The pool code in its id `fact.<CC>.<key>` is its subject.
 - A phrase set has:
   - an id `phrases.<lang>`, or `phrases.<lang>.<CC>` for a national variant limited to that pool country;
-  - the catalogue code of an official language;
+  - the catalogue code of a language official or regional in a pool country;
   - its BCP 47 tag `lang`: the language code, or that code plus subtags, such as `zh-Hant` for Taiwan;
   - its writing direction `dir`, `ltr` or `rtl`;
   - the words, keyed `hello`, `thanks`, `bye`, `yes`, `no`; a word with no plain equivalent may be left out;
   - a Latin transliteration for each word not written in Latin script, and none for a Latin word;
   - a source name and an https URL.
-- German and English get no phrase set; they are the UI languages.
-- The importer resolves each country's phrase sets: per official language, the set limited to that country, else the unlimited set.
+- The importer resolves each country's phrase sets: per official or regional language, the set limited to that country, else the unlimited set, sorted by id.
 - The importer fails when a shipped item:
   - is a fact whose pool code is unknown;
-  - is a phrase set of an unknown language, or limited to a country where its language is not official;
-  - is a phrase set for German or English, or with fewer than four words;
+  - is a phrase set of a language neither official nor regional in a pool country, or limited to a country where its language is neither;
+  - is a phrase set with fewer than four words;
   - has a `dir` other than `ltr` or `rtl`, or a `lang` that is not the set's language code or that code plus subtags;
   - has a non-Latin word without a transliteration, or a Latin word with one.
 - The importer's report lists the pool countries without a shipped fact and the languages without a shipped phrase set.
@@ -45,7 +44,7 @@ Only judged items ship. This PRD picks, shows and words the card, and sets the r
 ## Coverage
 
 - Goal: at least three shipped facts for each of the 197 pool countries; `make content-count` lists the gaps.
-- Goal: a shipped phrase set for each official language other than German and English.
+- Goal: a shipped phrase set for each of the catalogue's official and regional languages, German and English included.
 - Coverage is a goal, not a release gate. The card is absent for a target without shipped content.
 
 ## Selection
@@ -98,6 +97,7 @@ The draft tool's prompt contract quotes these rules, and the curator applies the
 - `TestCheckPhraseSet` and `TestResolve` hold this PRD's importer checks; `TestPhraseSetsFor` pins the resolution.
 - A table test of the selection beside `chosen_test.go` pins the pick, its balance over fixed run ids and its stability.
 - The `run-finished`, `run-timeout` and `run-phrases` contract goldens pin both card shapes.
+  The DE runs behind the fact goldens restart until the pick gives a fact, so a German phrase set cannot flip them.
 - `play.test.tsx` renders a fact card with its source link and a phrase grid with `lang` and `dir` on each word.
 
 ## Out of Scope
@@ -105,5 +105,5 @@ The draft tool's prompt contract quotes these rules, and the curator applies the
 - Audio pronunciation and a web font for non-Latin scripts.
 - Facts during the run or on correct answers.
 - Avoiding a card the player saw in an earlier run.
-- Facts and phrase sets about regional languages.
+- Facts about regional languages.
 - User-submitted facts or corrections in the app; GitHub issues suffice.

@@ -75,7 +75,7 @@
 | Learning card | The one card on the result screen after a miss: the correct option beside the pick, one sentence and a row of the target's key facts. | fact card, tip, info box |
 | Did-you-know card | The card under the learning card on a missed run's result, holding one did-you-know fact or one phrase set. The run id picks it, so a reload shows the same card. | fun fact card, trivia card |
 | Did-you-know fact | A shipped, sourced sentence about a country, derived, drafted or written, that names none of its learning-card values. | trivia; bare "fact", which is the learning card's `fact` |
-| Phrase set | Up to five basic words (hello, thank you, goodbye, yes, no) in an official language of a country, with their source. | phrasebook, vocabulary |
+| Phrase set | Up to five basic words (hello, thank you, goodbye, yes, no) in an official or regional language of a country, with their source. | phrasebook, vocabulary |
 | Installed app | What The Flag launched from its home-screen icon, in its own window without the browser bar (`display: standalone`). | PWA, native app |
 | Install row | The returning home's last element, a hideable offer to install the app that never shows inside the installed app. | install banner, install button |
 | Offline shell | The cached `/` the service worker serves when a navigation's network fetch fails; it shows the error banner. | offline mode, offline game |

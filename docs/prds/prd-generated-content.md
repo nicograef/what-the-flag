@@ -148,7 +148,7 @@ A refetch's value change shows up as follows:
 - Per language it takes the first listed translation and its rendered transliteration.
 - `wiktionaryCodes` in `phrase-sets.json` maps a catalogue code to Wiktionary's code and optionally a script, such as `zh` to `cmn`.
   Only differing codes get an entry. The gate fails on an entry that maps a code to itself, or to a code no vendored table holds.
-- It produces one set per pool official language other than German and English with at least one word.
+- It produces one set per official or regional language of the pool with at least one word.
 - `lang` is the language code. `dir` comes from the script metadata of the mapped script, else the language's likely script.
 - A national variant, such as `zh-Hant` for Taiwan, is a written set with its own id.
 - The card source is "Wiktionary" with the "hello" entry's URL. The basis lists all five entries and revisions.
@@ -241,6 +241,5 @@ Batches:
 
 - Generating at runtime, in CI or on deploy.
 - Whole Wikipedia articles.
-- Phrase sets for regional languages.
 - Images, audio and generated questions.
 - A curation UI. The curated files and git are the UI.
