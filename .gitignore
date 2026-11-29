@@ -6,7 +6,6 @@ Thumbs.db
 .idea/
 .vscode/*
 !.vscode/settings.json
-!.vscode/extensions.json
 
 # ── Environment ──────────────────────────────────────────────────────────────
 .env
@@ -16,20 +15,8 @@ Thumbs.db
 # ── Node ─────────────────────────────────────────────────────────────────────
 node_modules/
 
-# ── Go ───────────────────────────────────────────────────────────────────────
-/vendor/
-
-# ── Python ───────────────────────────────────────────────────────────────────
-.venv/
-__pycache__/
-*.py[cod]
-.pytest_cache/
-.ruff_cache/
-
 # ── Build artifacts ──────────────────────────────────────────────────────────
 dist/
-build/
-*.exe
 
 # ── Docker ───────────────────────────────────────────────────────────────────
 # Machine-local Compose overrides, e.g. a build CA for a TLS-intercepting proxy.

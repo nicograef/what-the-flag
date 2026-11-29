@@ -28,8 +28,7 @@ on:
   schedule:
     - cron: "0 4 * * 1"  # Mondays 04:00 UTC
 
-# Least-privilege token; a job that needs more (e.g. OIDC deploy) requests
-# its scopes at job level (id-token: write, contents: read).
+# Least-privilege token; a job that needs more requests its scopes at job level.
 permissions:
   contents: read
 
@@ -416,7 +415,6 @@ jobs:
         run: go mod download
       # <<< stack: go
 
-
       - name: Install golang-migrate
         working-directory: ${{ runner.temp }}
         run: |
@@ -432,7 +430,6 @@ jobs:
       - name: Run Go integration tests
         run: go test -tags=integration -v -race ./...
       # <<< stack: go
-
 
   # ── Upgrade Path and Restore Drill (PostgreSQL) ────────────────────────────
   # Migrations are forward-only: a database on the previous release must reach the

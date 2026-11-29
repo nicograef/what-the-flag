@@ -151,7 +151,7 @@ logs:          ## Follow logs
 
 .PHONY: prod-deploy prod-down prod-logs
 
-prod-deploy:   ## First deploy or update to the pinned tags (cert, backup, downgrade guard, health poll)
+prod-deploy:   ## First deploy or update to the pinned tags (downgrade guard, backup, health and HTTPS poll)
 	./scripts/prod-init.sh
 
 prod-down:     ## Stop production stack
@@ -178,7 +178,7 @@ prod-hide:     ## Hide every run of a run's or share's player from every leaderb
 
 # The tag goes only on origin/main's tip with a green CI push run, which release.yml checks again
 # before it builds; every gate job runs on a main push, so that run covers the whole tree.
-prod-release:  ## Push tag v$(VERSION); .github/workflows/release.yml builds the images (VERSION=X.Y.Z)
+prod-release:  ## Push tag vX.Y.Z; .github/workflows/release.yml builds the images (VERSION=X.Y.Z)
 	@echo "$(VERSION)" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$$' \
 	  || { echo "Error: set VERSION=X.Y.Z (got '$(VERSION)')" >&2; exit 1; }
 	@BRANCH=$$(git rev-parse --abbrev-ref HEAD); \

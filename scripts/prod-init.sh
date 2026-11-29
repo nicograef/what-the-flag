@@ -7,7 +7,7 @@
 #
 # What it does:
 #   1. Checks prerequisites, that every image carries a pinned tag, and that the app images share one vX.Y.Z tag.
-#   2. After an earlier deploy: refuses a downgrade unless ROLLBACK=1 and .env credentials the database refuses,
+#   2. After an earlier deploy: refuses a downgrade unless ROLLBACK=1, and .env credentials the database rejects;
 #      then takes a verified backup.
 #   3. Pulls the pinned images, starts the stack and polls every healthcheck.
 #   4. Polls https://DOMAIN, then records the tag as deployed; on a failure, prints the rollback path.
@@ -23,8 +23,7 @@ APP_SERVICE="${APP_SERVICE:-backend}"       # its image tag is the release versi
 HEALTH_TIMEOUT="${HEALTH_TIMEOUT:-180}"     # seconds `up --wait` polls the healthchecks
 
 PROD_FILE="docker-compose.prod.yml"
-# Last healthy tag, the tag of an unfinished attempt and the dump taken before it.
-# Written by this script only; gitignore it.
+# Last healthy tag, the tag of an unfinished attempt and the dump taken before it; written by this script only.
 STATE_FILE=".deploy-state"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

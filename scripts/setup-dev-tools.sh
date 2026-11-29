@@ -2,9 +2,6 @@
 # setup-dev-tools.sh – install project-specific dev tools (idempotent)
 #
 # Called by devcontainer.json postCreateCommand, or run manually.
-#
-# Each `# >>> stack: NAME` section hard-requires its runtime, so a leftover Go section fails the
-# postCreateCommand of a frontend-only repo.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -81,6 +78,5 @@ info "Installing frontend dependencies..."
 echo "  node:           $(node --version)"
 echo "  pnpm:           $(pnpm --version)"
 # <<< stack: frontend
-
 
 info "Setup complete. Next step: make check"

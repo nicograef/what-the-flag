@@ -49,7 +49,6 @@ updates:
           - "*"
   # <<< stack: frontend
 
-
   # ── Docker base images (reverse-proxy/Dockerfile: caddy, and node for the SPA build) ──
   - package-ecosystem: "docker"
     directory: "/reverse-proxy"

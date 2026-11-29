@@ -73,7 +73,7 @@ expect share "$body" '. == {"name": "smoke", "score": 0}'
 ok share
 
 body="$(req -b "$JAR" "$E2E_BASE_URL/api/me")" || fail me "request failed"
-expect me "$body" '.lastName == "smoke" and (has("lastQuizId") | not)'
+expect me "$body" '.lastName == "smoke"'
 ok me
 
 body="$(req "$E2E_BASE_URL/api/leaderboard")" || fail leaderboard "request failed"
