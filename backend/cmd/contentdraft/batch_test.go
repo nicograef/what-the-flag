@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"errors"
+	"io"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -55,7 +56,7 @@ func batchFixture() (content.Files, *country.Catalogue) {
 func batch(t *testing.T, files content.Files, cat *country.Catalogue, scope []string, replies ...string) (content.Files, *replayModel, string, error) {
 	t.Helper()
 	m := &replayModel{replies: replies}
-	saved, log, runErr := batchWith(t, files, cat, scope, m)
+	saved, log, runErr := batchWith(files, plan(t, files, cat, scope), m)
 	if saved != nil {
 		var err error
 		if files.Drafts, files.Calls, err = content.ReadDrafted(fstest.MapFS{content.DraftedFactsPath: {Data: saved}}); err != nil {
@@ -65,33 +66,50 @@ func batch(t *testing.T, files content.Files, cat *country.Catalogue, scope []st
 	return files, m, log, runErr
 }
 
-// batchWith plans the scope's calls and runs them over m. It returns the drafted file the batch saved last, the
-// batch's log and its error.
-func batchWith(t *testing.T, files content.Files, cat *country.Catalogue, scope []string, m model) ([]byte, string, error) {
+func plan(t *testing.T, files content.Files, cat *country.Catalogue, scope []string) []call {
 	t.Helper()
 	calls, _, err := planCalls(files, cat, scope)
 	if err != nil {
 		t.Fatal(err)
 	}
+	return calls
+}
+
+// batchWith runs the calls over m. It returns the drafted file the batch saved last, the batch's log and its error.
+func batchWith(files content.Files, calls []call, m model) ([]byte, string, error) {
 	var log strings.Builder
 	var saved []byte
-	err = runBatch(context.Background(), &log, m, "claude-opus-5-5", files, calls, func(raw []byte) error {
+	err := runBatch(context.Background(), &log, m, "claude-opus-5-5", files, calls, func(raw []byte) error {
 		saved = raw
 		return nil
 	})
 	return saved, log.String(), err
 }
 
-// replyDir writes each reply to <dir>/<CC>.json, as Claude Code agents write them, and returns dir.
-func replyDir(t *testing.T, replies map[string]string) string {
+// agentDir exports the calls to a new directory, as make content-export does, writes each reply to <dir>/<CC>.json,
+// as Claude Code agents write them, and returns dir.
+func agentDir(t *testing.T, calls []call, replies map[string]string) string {
 	t.Helper()
 	dir := t.TempDir()
+	if err := export(io.Discard, dir, calls, nil); err != nil {
+		t.Fatal(err)
+	}
 	for code, raw := range replies {
 		if err := os.WriteFile(filepath.Join(dir, code+".json"), []byte(raw), 0o600); err != nil {
 			t.Fatal(err)
 		}
 	}
 	return dir
+}
+
+// ingest binds the calls to the export in dir and runs them over its replies.
+func ingest(t *testing.T, files content.Files, calls []call, dir string) ([]byte, string, error) {
+	t.Helper()
+	m, err := newReplyFiles(dir, calls)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return batchWith(files, calls, m)
 }
 
 func recorded(t *testing.T, name string) string {
@@ -226,11 +244,12 @@ func TestDraftBatch(t *testing.T) {
 	t.Run("ingest matches recorded batch", func(t *testing.T) {
 		for _, reply := range []string{"ml-kept.json", "ml-dropped.json", "ml-judged.json", "ml-guard.json", "ml-bad-anchor.json", "ml-own-item.json"} {
 			files, cat := batchFixture()
-			wantSaved, wantLog, err := batchWith(t, files, cat, ml, &replayModel{replies: []string{reply}})
+			calls := plan(t, files, cat, ml)
+			wantSaved, wantLog, err := batchWith(files, calls, &replayModel{replies: []string{reply}})
 			if err != nil {
 				t.Fatal(err)
 			}
-			saved, log, err := batchWith(t, files, cat, ml, replyFiles{dir: replyDir(t, map[string]string{"ML": recorded(t, reply)})})
+			saved, log, err := ingest(t, files, calls, agentDir(t, calls, map[string]string{"ML": recorded(t, reply)}))
 			if err != nil {
 				t.Fatalf("%s: %v", reply, err)
 			}
@@ -240,47 +259,68 @@ func TestDraftBatch(t *testing.T) {
 		}
 	})
 
-	t.Run("bad reply file stops ingest", func(t *testing.T) {
-		draft := func(field string) string {
-			fields := map[string]string{
-				"anchor": `"anchor": "P1622"`, "text": `"text": {"de": "Deutschland – Rechtsverkehr.", "en": "Germany – traffic keeps right."}`,
-				"refs": `"refs": [{"subject": "Q183", "property": "P1622", "value": "Q14565199"}]`, "lead": `"lead": ""`,
-			}
-			if field != "" {
-				fields[field] = map[string]string{
-					"text": `"text": {"de": "", "en": "Germany – traffic keeps right."}`, "refs": `"refs": []`,
-					"lead": `"lead": "de:Q912"`, "anchor": `"anchor": "P1622", "note": "extra"`,
-				}[field]
-			}
-			return `{"drafts": [{` + fields["anchor"] + `, ` + fields["text"] + `, ` + fields["refs"] + `, ` + fields["lead"] + `}]}`
-		}
+	t.Run("ingest scope differs from export", func(t *testing.T) {
 		files, cat := batchFixture()
-		if _, _, err := batchWith(t, files, cat, []string{"DE"}, replyFiles{dir: replyDir(t, map[string]string{"DE": draft("")})}); err != nil {
+		dir := agentDir(t, plan(t, files, cat, []string{"ML", "DE"}), nil)
+		_, err := newReplyFiles(dir, plan(t, files, cat, ml))
+		if err == nil || !strings.Contains(err.Error(), "are not the exported countries [DE ML]") {
+			t.Errorf("error %v, want the scope refused", err)
+		}
+	})
+
+	t.Run("bad reply file stops ingest", func(t *testing.T) {
+		const valid = `{"drafts": [{"anchor": "P1622", "text": {"de": "Deutschland – Rechtsverkehr.", "en": "Germany – traffic keeps right."}, ` +
+			`"refs": [{"subject": "Q183", "property": "P1622", "value": "Q14565199"}], "lead": ""}]}`
+		files, cat := batchFixture()
+		de := plan(t, files, cat, []string{"DE"})
+		if _, _, err := ingest(t, files, de, agentDir(t, de, map[string]string{"DE": valid})); err != nil {
 			t.Fatalf("a reply in the schema failed: %v", err)
 		}
-		for name, de := range map[string]*string{
-			"missing reply": nil, "empty text": new(draft("text")), "no refs": new(draft("refs")),
-			"lead of another call": new(draft("lead")), "unknown key": new(draft("anchor")),
-			"missing lead": new(strings.Replace(draft(""), `, "lead": ""`, "", 1)),
+		for _, tt := range []struct {
+			name, reply, want string
+			changeAfterExport bool
+		}{
+			{name: "missing reply", want: "no such file"},
+			{name: "empty text", want: "reply.drafts[0].text.de is shorter than 1 characters",
+				reply: `{"drafts": [{"anchor": "P1622", "text": {"de": "", "en": "Germany – traffic keeps right."}, ` +
+					`"refs": [{"subject": "Q183", "property": "P1622", "value": "Q14565199"}], "lead": ""}]}`},
+			{name: "no refs", want: "reply.drafts[0].refs holds 0 items, fewer than 1",
+				reply: `{"drafts": [{"anchor": "P1622", "text": {"de": "Deutschland – Rechtsverkehr.", "en": "Germany – traffic keeps right."}, ` +
+					`"refs": [], "lead": ""}]}`},
+			{name: "lead of another call", want: `reply.drafts[0].lead is "de:Q912"`,
+				reply: `{"drafts": [{"anchor": "P1622", "text": {"de": "Deutschland – Rechtsverkehr.", "en": "Germany – traffic keeps right."}, ` +
+					`"refs": [{"subject": "Q183", "property": "P1622", "value": "Q14565199"}], "lead": "de:Q912"}]}`},
+			{name: "unknown key", want: `reply.drafts[0] holds the unknown key "note"`,
+				reply: `{"drafts": [{"anchor": "P1622", "note": "extra", "text": {"de": "Deutschland – Rechtsverkehr.", "en": "Germany – traffic keeps right."}, ` +
+					`"refs": [{"subject": "Q183", "property": "P1622", "value": "Q14565199"}], "lead": ""}]}`},
+			{name: "missing lead", want: `reply.drafts[0] lacks "lead"`,
+				reply: `{"drafts": [{"anchor": "P1622", "text": {"de": "Deutschland – Rechtsverkehr.", "en": "Germany – traffic keeps right."}, ` +
+					`"refs": [{"subject": "Q183", "property": "P1622", "value": "Q14565199"}]}]}`},
+			{name: "inputs changed since export", want: "inputs changed since export; re-export", reply: valid, changeAfterExport: true},
 		} {
-			replies := map[string]string{"ML": recorded(t, "ml-kept.json")}
-			if de != nil {
-				replies["DE"] = *de
-			}
 			files, cat := batchFixture()
-			saved, _, err := batchWith(t, files, cat, []string{"ML", "DE"}, replyFiles{dir: replyDir(t, replies)})
-			if err == nil || !strings.Contains(err.Error(), "the call for DE failed") {
-				t.Fatalf("%s: error %v, want DE's call failed", name, err)
+			replies := map[string]string{"ML": recorded(t, "ml-kept.json")}
+			if tt.reply != "" {
+				replies["DE"] = tt.reply
+			}
+			dir := agentDir(t, plan(t, files, cat, []string{"ML", "DE"}), replies)
+			if tt.changeAfterExport {
+				i := slices.IndexFunc(files.Leads, func(l content.Lead) bool { return l.ID == "en:Q183" })
+				files.Leads[i].Text = "Germany is a federal republic in Central Europe."
+			}
+			saved, _, err := ingest(t, files, plan(t, files, cat, []string{"ML", "DE"}), dir)
+			if err == nil || !strings.Contains(err.Error(), "the call for DE failed") || !strings.Contains(err.Error(), tt.want) {
+				t.Fatalf("%s: error %v, want DE's call failed: %s", tt.name, err, tt.want)
 			}
 			_, calls, err := content.ReadDrafted(fstest.MapFS{content.DraftedFactsPath: {Data: saved}})
 			if err != nil {
 				t.Fatal(err)
 			}
 			if _, ok := calls["ML"]; !ok {
-				t.Errorf("%s: the finished ML call is not recorded", name)
+				t.Errorf("%s: the finished ML call is not recorded", tt.name)
 			}
 			if _, ok := calls["DE"]; ok {
-				t.Errorf("%s: the failed DE call is recorded", name)
+				t.Errorf("%s: the failed DE call is recorded", tt.name)
 			}
 		}
 	})

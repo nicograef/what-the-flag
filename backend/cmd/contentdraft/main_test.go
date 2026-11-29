@@ -67,6 +67,9 @@ func TestExport(t *testing.T) {
 	if err := export(&out, dir, calls, []call{{Code: "FR"}}); err != nil {
 		t.Fatal(err)
 	}
+	if err := export(&out, dir, calls, nil); err == nil || !strings.Contains(err.Error(), "already holds files") {
+		t.Errorf("a second export into %s: error %v, want the directory refused", dir, err)
+	}
 	var index struct{ Countries []string }
 	readJSON(t, dir, "index.json", &index)
 	if want := []string{"ML", "DE"}; !reflect.DeepEqual(index.Countries, want) {

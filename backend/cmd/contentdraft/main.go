@@ -75,9 +75,11 @@ func run(ctx context.Context, args []string, w io.Writer) error {
 	if *exportDir != "" {
 		return export(w, *exportDir, calls, skipped)
 	}
-	var m model = replyFiles{dir: *repliesDir}
+	var m model
 	if *repliesDir == "" {
 		m = anthropicModel{client: anthropic.NewClient(), id: *modelID}
+	} else if m, err = newReplyFiles(*repliesDir, calls); err != nil {
+		return err
 	}
 	if !*spend && *repliesDir == "" {
 		return dryRun(ctx, w, *modelID, m, calls, skipped)

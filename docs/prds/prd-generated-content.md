@@ -417,10 +417,10 @@ Batch, tokens and spend:
 - The dry run prints tokens, not money. The owner reads the current price list.
 - `SPEND=1` runs the paid batch. A failed call stops it; finished calls stay recorded.
 - A batch may instead be drafted by Claude Code agents on the owner's subscription, with no API call:
-  - `make content-export` writes each planned call's request: the system prompt, user message and reply schema a paid call sends;
+  - `make content-export` writes each planned call's request into an empty directory: the system prompt, user message and reply schema a paid call sends, and the call's inputs hash;
   - an agent writes each call's reply to `<CC>.json` in the same directory;
-  - `make content-ingest` runs the replies through the paid batch's checks: the reply schema, every drop rule, the copy guard, the fact check and the `calls` entry;
-  - a missing reply, or one outside the schema, is a failed call;
+  - `make content-ingest` takes exactly the exported countries and runs the replies through the paid batch's checks: the reply schema, every drop rule, the copy guard, the fact check and the `calls` entry;
+  - a missing reply, one outside the schema, or one whose call's inputs changed since export, is a failed call;
   - each draft and call records the agents' model, `CONTENT_MODEL`.
 - Estimates, before the dry run measures (inference from lead lengths):
 
