@@ -16,6 +16,7 @@ Copy `.env.example` to `.env` and set a password.
 The server follows the handbook's [deploy guide](https://github.com/nicograef/handbook/blob/main/guides/deploy.md) and [backup and restore guide](https://github.com/nicograef/handbook/blob/main/guides/backup-restore.md).
 `make prod-release VERSION=X.Y.Z` tags a main commit whose CI passed, and the tag builds the images.
 `docker-compose.prod.yml` pins one tag for all three images.
+`make prod-ship VERSION=X.Y.Z DOMAIN=what-the-flag.de` runs the release, the pin and the deploy from `PROD_DIR` (default `/opt/what-the-flag`) in one go.
 
 | Command | Does |
 | --- | --- |

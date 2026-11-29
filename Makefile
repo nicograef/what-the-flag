@@ -174,7 +174,9 @@ prod-hide:     ## Hide every run of a run's or share's player from every leaderb
 
 # ── Release ──
 
-.PHONY: prod-release
+.PHONY: prod-release prod-ship
+
+PROD_DIR ?= /opt/what-the-flag
 
 # The tag goes only on origin/main's tip with a green CI push run, which release.yml checks again
 # before it builds; every gate job runs on a main push, so that run covers the whole tree.
@@ -189,6 +191,10 @@ prod-release:  ## Push tag vX.Y.Z; .github/workflows/release.yml builds the imag
 	CI=$$(gh run list --workflow ci.yml --branch main --event push --commit "$$SHA" --json conclusion --jq '.[0].conclusion'); \
 	if [ "$$CI" != "success" ]; then echo "Error: CI on $$SHA is '$$CI', not success" >&2; exit 1; fi
 	git tag -a v$(VERSION) -m "v$(VERSION)" && git push origin v$(VERSION)
+
+# VERSION, DOMAIN, PROD_DIR and DRY_RUN reach the script through the top-level `export`.
+prod-ship:     ## Release, pin and deploy in one go: tag, wait for the images, pin, deploy PROD_DIR, poll health (VERSION=X.Y.Z DOMAIN=<host>; DRY_RUN=1 prints the changes)
+	MAKE="$(MAKE)" ./scripts/prod-ship.sh
 
 # ── Utilities ──
 
@@ -236,7 +242,7 @@ hide:          ## Hide every run of a run's or share's player from every leaderb
 # Every documented target stands in exactly one CLASS_* list, and `make help` prints the
 # lists as its sections. A target in none prints under UNCLASSIFIED.
 CLASS_developer := db be fe be-check be-integration data data-check data-review content-judge content-draft content-export content-ingest content-count fe-check check e2e up down logs db-shell db-migrate stats hide help
-CLASS_production := prod-deploy prod-down prod-logs prod-migrate prod-stats prod-hide prod-release
+CLASS_production := prod-deploy prod-down prod-logs prod-migrate prod-stats prod-hide prod-release prod-ship
 
 HELP_WIDTH ?= 96
 
