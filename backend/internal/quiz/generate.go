@@ -33,11 +33,11 @@ const notSpan = 5
 // windowSpan is the most type tiers a level's window holds.
 const windowSpan = 5
 
-// window returns the types a level asks: the windowSpan tiers centred on the level, clipped at tier 1 so a
-// run starts easy, and shifted down at maxTier so the top levels keep windowSpan tiers.
+// window returns the types a level asks: the windowSpan tiers ending at the level, clipped at tier 1, so a tier
+// first appears at the level of its number.
 func window(level int) []QuestionType {
-	low := max(1, min(level-windowSpan/2, maxTier-windowSpan+1))
-	high := min(maxTier, level+windowSpan/2)
+	low := max(1, level-windowSpan+1)
+	high := min(maxTier, level)
 	var types []QuestionType
 	for _, t := range Types {
 		if t.Tier >= low && t.Tier <= high {
@@ -47,10 +47,9 @@ func window(level int) []QuestionType {
 	return types
 }
 
-// typeWeight is a type's draw weight at a level: 3 for the level's own tier, 2 one tier away, 1 further. A level
-// above maxTier weighs as maxTier.
+// typeWeight is a type's draw weight at a level: 3 for the level's own tier, 2 one tier away, 1 further.
 func typeWeight(t QuestionType, level int) int {
-	return max(1, 3-abs(t.Tier-min(level, maxTier)))
+	return max(1, 3-abs(t.Tier-level))
 }
 
 func abs(n int) int {

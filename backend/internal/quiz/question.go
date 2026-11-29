@@ -58,7 +58,7 @@ func (t QuestionType) valuePrompt() bool {
 func (t QuestionType) PromptStored() bool { return !t.Prompt.identifiesCountry() }
 
 // maxTier is the hardest type tier.
-const maxTier = 9
+const maxTier = 10
 
 // rank is how hard a subject is to know, from 1; a type's tier starts at the higher rank of its two attributes.
 var rank = map[Attr]int{
@@ -71,12 +71,12 @@ var rank = map[Attr]int{
 	AttrRegionalLanguage: 9,
 }
 
-// newType returns the type with its tier: the higher subject rank, plus 1 for a chain, whose prompt and answer
+// newType returns the type with its tier: the higher subject rank, plus 2 for a chain, whose prompt and answer
 // are both not the name, plus 1 for NOT.
 func newType(prompt, answer Attr, not bool) QuestionType {
 	tier := max(rank[prompt], rank[answer])
 	if prompt != AttrName && answer != AttrName {
-		tier++
+		tier += 2
 	}
 	if not {
 		tier++
@@ -91,30 +91,30 @@ var Types = []QuestionType{
 	newType(AttrName, AttrRegion, false),
 	newType(AttrName, AttrCapital, false),
 	newType(AttrCapital, AttrName, false),
-	newType(AttrFlag, AttrRegion, false),
 	newType(AttrRegion, AttrName, true),
+	newType(AttrName, AttrNeighbour, false),
+	newType(AttrFlag, AttrRegion, false),
+	newType(AttrName, AttrLanguage, false),
+	newType(AttrName, AttrNeighbour, true),
 	newType(AttrCapital, AttrRegion, false),
 	newType(AttrFlag, AttrCapital, false),
 	newType(AttrCapital, AttrFlag, false),
-	newType(AttrName, AttrNeighbour, false),
-	newType(AttrName, AttrLanguage, false),
-	newType(AttrCapital, AttrNeighbour, false),
-	newType(AttrName, AttrNeighbour, true),
 	newType(AttrName, AttrCurrency, false),
 	newType(AttrCurrency, AttrName, false),
+	newType(AttrName, AttrLanguage, true),
+	newType(AttrCapital, AttrNeighbour, false),
+	newType(AttrCurrency, AttrName, true),
 	newType(AttrFlag, AttrLanguage, false),
 	newType(AttrCapital, AttrLanguage, false),
-	newType(AttrName, AttrLanguage, true),
 	newType(AttrCapital, AttrNeighbour, true),
-	newType(AttrFlag, AttrCurrency, false),
-	newType(AttrCapital, AttrCurrency, false),
-	newType(AttrCurrency, AttrName, true),
 	newType(AttrName, AttrCallingCode, false),
 	newType(AttrCallingCode, AttrName, false),
+	newType(AttrFlag, AttrCurrency, false),
+	newType(AttrCapital, AttrCurrency, false),
+	newType(AttrRegionalLanguage, AttrName, false),
 	newType(AttrCallingCode, AttrCapital, false),
 	newType(AttrCallingCode, AttrNeighbour, false),
 	newType(AttrCallingCode, AttrNeighbour, true),
-	newType(AttrRegionalLanguage, AttrName, false),
 }
 
 // Question asks about Target, an alpha-2 code. Options are alpha-2 codes for a

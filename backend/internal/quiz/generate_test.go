@@ -81,31 +81,34 @@ func TestNotCap(t *testing.T) {
 }
 
 // TestFirstQuestion pins the draw of a run's first question over seeded runs. Every pool country is the first
-// target within 0.6 to 1.4 times its fair share, as the owner ruled. A tier-1 type is asked at about 9/19, its
-// weight among the level 1 window without its NOT type.
+// target within 0.6 to 1.4 times its fair share, as the owner ruled. The level 1 window holds the three tier-1
+// types at equal weight, so each is the first type in about 1/3 of runs.
 func TestFirstQuestion(t *testing.T) {
 	cat := realCatalogue(t)
 	const perCountry = 200
 	draws := perCountry * len(cat.pool)
 	counts := map[string]int{}
-	tierOne := 0
+	types := map[string]int{}
 	for seed := range uint64(draws) {
 		q, err := Generate(cat, nil, newRand(seed))
 		if err != nil {
 			t.Fatalf("seed %d: %v", seed, err)
 		}
 		counts[q.Target]++
-		if q.Type.Tier == 1 {
-			tierOne++
-		}
+		types[q.Type.ID()]++
 	}
 	for i := range cat.pool {
 		if code := cat.pool[i].Code; counts[code] < perCountry*6/10 || counts[code] > perCountry*14/10 {
 			t.Errorf("%s is the first target %d times in %d runs, want %d to %d", code, counts[code], draws, perCountry*6/10, perCountry*14/10)
 		}
 	}
-	if share := float64(tierOne) / float64(draws); share < 0.40 || share > 0.55 {
-		t.Errorf("a tier-1 type is the first type in %.3f of runs, want 0.40 to 0.55", share)
+	if len(types) != 3 {
+		t.Errorf("first types %v, want the three tier-1 types", types)
+	}
+	for id, n := range types {
+		if share := float64(n) / float64(draws); share < 0.30 || share > 0.37 {
+			t.Errorf("%s is the first type in %.3f of runs, want 0.30 to 0.37", id, share)
+		}
 	}
 }
 
@@ -118,7 +121,7 @@ func TestLevel(t *testing.T) {
 }
 
 // levelTiers holds, per level from 1, the lowest and highest type tier of its window.
-var levelTiers = [...][2]int{{1, 3}, {1, 4}, {1, 5}, {2, 6}, {3, 7}, {4, 8}, {5, 9}, {5, 9}, {5, 9}, {5, 9}}
+var levelTiers = [...][2]int{{1, 1}, {1, 2}, {1, 3}, {1, 4}, {1, 5}, {2, 6}, {3, 7}, {4, 8}, {5, 9}, {6, 10}}
 
 // TestWindow pins levelTiers to window: its lowest and highest tier per level, every type of those tiers included.
 func TestWindow(t *testing.T) {
@@ -136,31 +139,41 @@ func TestWindow(t *testing.T) {
 	}
 }
 
-// TestCallingCodesFromLevel5 pins the owner's ruling: players meet no calling-code type before level 5.
-func TestCallingCodesFromLevel5(t *testing.T) {
-	for level := 1; level <= 5; level++ {
-		asks := slices.ContainsFunc(window(level), func(ty QuestionType) bool {
-			return ty.Prompt == AttrCallingCode || ty.Answer == AttrCallingCode
-		})
-		if asks != (level == 5) {
-			t.Errorf("level %d: window asks a calling-code type = %t, want %t", level, asks, level == 5)
+// TestFirstLevels pins the owner's rulings on the level a kind of type first appears at.
+func TestFirstLevels(t *testing.T) {
+	has := func(a Attr) func(QuestionType) bool {
+		return func(ty QuestionType) bool { return ty.Prompt == a || ty.Answer == a }
+	}
+	for _, tt := range []struct {
+		kind  string
+		is    func(QuestionType) bool
+		first int
+	}{
+		{"chain", func(ty QuestionType) bool { return ty.Prompt != AttrName && ty.Answer != AttrName }, 3},
+		{"neighbour", has(AttrNeighbour), 3},
+		{"calling-code", has(AttrCallingCode), 7},
+		{"regional-language", has(AttrRegionalLanguage), 9},
+	} {
+		for level := 1; level <= maxLevel; level++ {
+			if asks := slices.ContainsFunc(window(level), tt.is); asks != (level >= tt.first) {
+				t.Errorf("level %d: window asks a %s type = %t, want %t", level, tt.kind, asks, level >= tt.first)
+			}
 		}
 	}
 }
 
-// TestTiers pins the tier table the owner approved: subject rank, plus 1 for a chain, plus 1 for NOT.
+// TestTiers pins the tier table the owner approved: subject rank, plus 2 for a chain, plus 1 for NOT.
 func TestTiers(t *testing.T) {
 	want := map[string]int{
 		"flag_name": 1, "name_flag": 1, "name_region": 1,
-		"name_capital": 2, "capital_name": 2, "flag_region": 2, "region_not_name": 2,
-		"capital_region": 3, "flag_capital": 3, "capital_flag": 3, "name_neighbour": 3,
-		"name_language": 4, "capital_neighbour": 4, "name_not_neighbour": 4,
-		"name_currency": 5, "currency_name": 5, "flag_language": 5, "capital_language": 5,
-		"name_not_language": 5, "capital_not_neighbour": 5,
-		"flag_currency": 6, "capital_currency": 6, "currency_not_name": 6,
-		"name_calling_code": 7, "calling_code_name": 7,
-		"calling_code_capital": 8, "calling_code_neighbour": 8,
-		"calling_code_not_neighbour": 9, "regional_language_name": 9,
+		"name_capital": 2, "capital_name": 2, "region_not_name": 2,
+		"name_neighbour": 3, "flag_region": 3,
+		"name_language": 4, "name_not_neighbour": 4, "capital_region": 4, "flag_capital": 4, "capital_flag": 4,
+		"name_currency": 5, "currency_name": 5, "name_not_language": 5, "capital_neighbour": 5,
+		"currency_not_name": 6, "flag_language": 6, "capital_language": 6, "capital_not_neighbour": 6,
+		"name_calling_code": 7, "calling_code_name": 7, "flag_currency": 7, "capital_currency": 7,
+		"regional_language_name": 9, "calling_code_capital": 9, "calling_code_neighbour": 9,
+		"calling_code_not_neighbour": 10,
 	}
 	got := map[string]int{}
 	for _, ty := range Types {
@@ -175,7 +188,7 @@ func TestTypeWeight(t *testing.T) {
 	for _, tt := range []struct{ level, tier, want int }{
 		{1, 1, 3}, {1, 2, 2}, {1, 3, 1}, {1, 5, 1},
 		{5, 3, 1}, {5, 4, 2}, {5, 5, 3}, {5, 6, 2}, {5, 7, 1},
-		{10, 9, 3}, {10, 8, 2}, {10, 7, 1}, {10, 5, 1},
+		{10, 10, 3}, {10, 9, 2}, {10, 8, 1}, {10, 6, 1},
 	} {
 		if got := typeWeight(QuestionType{Tier: tt.tier}, tt.level); got != tt.want {
 			t.Errorf("typeWeight(tier %d, level %d) = %d, want %d", tt.tier, tt.level, got, tt.want)
@@ -358,6 +371,7 @@ func fiveCountries(t *testing.T) {
 		return stored
 	}
 	others := asked("BB", "CC", "DD", "EE")
+	levelTwo := asked("BB", "CC", "DD", "EE", "BB")
 	// sparse has two continents, so no region type fits, gives AA's name and capital a shared word, so no
 	// name-capital type fits, and has no currency; AA's look-alikes rule out every flag type.
 	sparse := func() fakeCatalogue {
@@ -368,22 +382,17 @@ func fiveCountries(t *testing.T) {
 		}
 		return cat
 	}
-	// bordered leaves the level 1 window only name_neighbour; capital_neighbour fits beyond the window.
-	bordered := sparse()
-	for i := range bordered {
-		bordered[i].Languages = nil
-	}
-	bordered[0].Borders = []string{"BB"}
+	// repeated follows a name_region question; AA's look-alikes leave the level 1 window only name_region.
 	repeated := asked("BB", "CC", "DD", "EE")
-	repeated[3].Type = typeOf(t, "name_neighbour")
+	repeated[3].Type = typeOf(t, "name_region")
 	// regional keeps only AA's regional language, whose type lies beyond the level 1 window.
 	regional := sparse()
 	for i := range regional {
 		regional[i].Languages = nil
 	}
 	regional[0].RegionalLanguages = []string{"rAA"}
-	// notFirst leaves the level 1 window only region_not_name, as AA alone lies outside R1; regional_language_name
-	// fits beyond the window.
+	// notFirst leaves the level 2 window only region_not_name, as AA alone lies outside R1; regional_language_name
+	// fits beyond the window. levelTwo asks BB again, so AA stays the one unused target at position 5.
 	notFirst := slices.Clone(regional)
 	for i := range notFirst {
 		notFirst[i].Region = "R1"
@@ -405,11 +414,11 @@ func fiveCountries(t *testing.T) {
 			asked("AA", "BB", "CC", "DD", "EE", "BB", "DD", "AA", "EE"), func(q Question) bool { return q.Target == "CC" }, nil},
 		{"look-alike flags fall back to a type without a flag", fivePool("R1", "R2", "R3", "R4", "R5"), others,
 			func(q Question) bool { return !flagType(q.Type) }, nil},
-		{"no other window type fits, so the type repeats", bordered, repeated,
-			func(q Question) bool { return q.Type.ID() == "name_neighbour" }, nil},
+		{"no other window type fits, so the type repeats", fivePool("R1", "R2", "R3", "R4", "R5"), repeated,
+			func(q Question) bool { return q.Type.ID() == "name_region" }, nil},
 		{"no window type fits, so any type does", regional, others,
 			func(q Question) bool { return q.Type.ID() == "regional_language_name" }, nil},
-		{"a level without NOT questions asks beyond its window first", notFirst, others,
+		{"a level without NOT questions asks beyond its window first", notFirst, levelTwo,
 			func(q Question) bool { return q.Type.ID() == "regional_language_name" }, nil},
 		{"no type has three distractors", three, asked("BB", "CC"), nil, errPoolTooSmall},
 	}
