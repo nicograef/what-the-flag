@@ -54,7 +54,7 @@ var generic = mustExecute(pageData{
 	Lang:        "de",
 	Title:       brand,
 	Description: "Flags, countries and capitals: how many questions can you answer in a row?",
-	Alt:         "What The Flag: a red flag beside the name on a light background",
+	Alt:         "What The Flag: a gold flag beside the name on a navy background",
 	Link:        "https://what-the-flag.de/",
 	Image:       "https://what-the-flag.de/og.png",
 	Width:       1200,
