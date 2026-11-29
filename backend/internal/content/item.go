@@ -49,16 +49,19 @@ type Item struct {
 	Source   country.Source
 	// Basis holds what the item rests on; a derived item's literal inputs and the numbers its text shows.
 	Basis map[string]string
+	// Refs are the statement refs a draft cites, nil for any other item.
+	Refs []Ref
 }
 
-// Hash returns the first 12 hex characters of the SHA-256 over the item's canonical text, words and source.
+// Hash returns the first 12 hex characters of the SHA-256 over the item's canonical text, words, source and refs.
 // Basis, Lang and Dir stay out, so a changed input that leaves the text and words alone keeps every judgement.
 func (it Item) Hash() string {
 	raw, err := json.Marshal(struct {
 		Text   country.Names  `json:"text,omitzero"`
 		Words  []country.Word `json:"words,omitempty"`
 		Source country.Source `json:"source"`
-	}{it.Text, it.Words, it.Source})
+		Refs   []Ref          `json:"refs,omitempty"`
+	}{it.Text, it.Words, it.Source, it.Refs})
 	if err != nil {
 		panic(err) // string structs always marshal
 	}

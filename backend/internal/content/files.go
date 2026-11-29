@@ -19,6 +19,7 @@ const (
 	DerivedPhraseSetsPath = GeneratedDir + "/phrase-sets.derived.json"
 	CuratedFactsPath      = "data/facts.json"
 	CuratedPhraseSetsPath = "data/phrase-sets.json"
+	DraftedFactsPath      = "data/drafted/facts.drafted.json"
 )
 
 // CuratedPath returns the curated file of a content kind, empty for an unknown kind.
@@ -35,6 +36,29 @@ type Files struct {
 	// WiktionaryCodes maps a catalogue language code to the code, and optionally the script, Wiktionary lists it under.
 	WiktionaryCodes map[string]WiktionaryCode
 	Geography       []GeographyRow
+	// Drafts and Calls hold the drafted file, which only Load reads, as do the inputs below them.
+	Drafts    []Draft
+	Calls     map[string]CallRecord
+	Heritage  []HeritageRow
+	Sitelinks []SitelinkRow
+	Leads     []Lead
+}
+
+// Draft is a drafted fact: an item with its statement refs, the id of the lead it was drafted from, empty for none,
+// and the model and contract version that drafted it.
+type Draft struct {
+	Item
+	Lead     string
+	Model    string
+	Contract string
+}
+
+// CallRecord is a draft call's entry in the drafted file, keyed by country code; a call with the same inputs hash
+// is skipped.
+type CallRecord struct {
+	InputsHash string `json:"inputsHash"`
+	Contract   string `json:"contract"`
+	Model      string `json:"model"`
 }
 
 // WiktionaryCode is the Wiktionary language code and, where its table lists several, the script a catalogue code takes.
@@ -61,7 +85,7 @@ func (it itemJSON) item() Item {
 }
 
 // Load reads every content file from a file system rooted at the repository, for readers of the committed state.
-// An absent generated file reads as empty; the curated files and the vendored sources must exist.
+// An absent generated or drafted file reads as empty; the curated files and the vendored sources must exist.
 func Load(fsys fs.FS) (Files, error) {
 	f, err := LoadInputs(fsys)
 	if err != nil {
@@ -71,6 +95,18 @@ func Load(fsys fs.FS) (Files, error) {
 		return Files{}, err
 	}
 	if f.DerivedPhraseSets, err = readItems(fsys, DerivedPhraseSetsPath); err != nil {
+		return Files{}, err
+	}
+	if f.Drafts, f.Calls, err = readDrafted(fsys); err != nil {
+		return Files{}, err
+	}
+	if f.Heritage, err = ReadHeritage(fsys); err != nil {
+		return Files{}, err
+	}
+	if f.Sitelinks, err = ReadSitelinks(fsys); err != nil {
+		return Files{}, err
+	}
+	if f.Leads, err = ReadLeads(fsys); err != nil {
 		return Files{}, err
 	}
 	return f, nil
@@ -132,6 +168,41 @@ func readItems(fsys fs.FS, name string) ([]Item, error) {
 		}
 	}
 	return items, nil
+}
+
+// draftJSON is a draft as the drafted file holds it.
+type draftJSON struct {
+	itemJSON
+	Refs     []Ref  `json:"refs"`
+	Lead     string `json:"lead"`
+	Model    string `json:"model"`
+	Contract string `json:"contract"`
+}
+
+// readDrafted reads the drafted file's drafts, each checked against its hash, and its calls map.
+func readDrafted(fsys fs.FS) ([]Draft, map[string]CallRecord, error) {
+	var file struct {
+		Items []draftJSON           `json:"items"`
+		Calls map[string]CallRecord `json:"calls"`
+	}
+	if err := readStrict(fsys, DraftedFactsPath, &file); errors.Is(err, fs.ErrNotExist) {
+		return nil, map[string]CallRecord{}, nil
+	} else if err != nil {
+		return nil, nil, err
+	}
+	drafts := make([]Draft, len(file.Items))
+	for i, d := range file.Items {
+		it := d.item()
+		it.Refs = d.Refs
+		if h := it.Hash(); d.Hash != h {
+			return nil, nil, fmt.Errorf("%s: %s: hash %q is not the draft's hash %q", DraftedFactsPath, d.ID, d.Hash, h)
+		}
+		drafts[i] = Draft{Item: it, Lead: d.Lead, Model: d.Model, Contract: d.Contract}
+	}
+	if file.Calls == nil {
+		file.Calls = map[string]CallRecord{}
+	}
+	return drafts, file.Calls, nil
 }
 
 // readStrict decodes a JSON file into v and rejects unknown fields and trailing data.

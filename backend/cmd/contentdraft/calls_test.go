@@ -1,0 +1,123 @@
+package main
+
+import (
+	"fmt"
+	"slices"
+	"strings"
+	"testing"
+
+	"github.com/nicograef/what-the-flag/internal/content"
+	"github.com/nicograef/what-the-flag/internal/country"
+)
+
+func planFixture() (content.Files, *country.Catalogue) {
+	cat := country.NewCatalogue(country.Dataset{Countries: []country.Country{
+		{Code: "DE", Name: country.Names{De: "Deutschland", En: "Germany"}},
+		{Code: "ML", Name: country.Names{De: "Mali", En: "Mali"}},
+	}})
+	files := content.Files{
+		Sitelinks: []content.SitelinkRow{{Code: "DE", Item: "Q183"}, {Code: "ML", Item: "Q912"}},
+		Geography: []content.GeographyRow{
+			{Code: "ML", Property: content.PropHighestPoint, Item: "Q1454300",
+				Label: country.Names{De: "Hombori Tondo", En: "Mount Hombori"}, Elevation: "1153.0", Country: "Q912"},
+			{Code: "ML", Property: content.PropDrivingSide, Item: "Q14565199",
+				Label: country.Names{De: "rechts", En: "right"}, Country: "Q912"},
+		},
+		Heritage: []content.HeritageRow{
+			{Code: "ML", Site: "Q9427", Label: country.Names{De: "Timbuktu", En: "Timbuktu"}, Sitelinks: 90},
+			{Code: "ML", Site: "Q503823", Label: country.Names{De: "Grabmal von Askia", En: "Tomb of Askia"}, Sitelinks: 40},
+		},
+		DerivedFacts: []content.Item{{ID: "fact.ML.highest-point"}, {ID: "fact.ML.landlocked"}},
+		Drafts:       []content.Draft{{Item: content.Item{ID: "fact.ML.Q9427"}}, {Item: content.Item{ID: "fact.ML.Q503823"}}},
+		Facts:        []content.Judgement{{ID: "fact.ML.Q9427", Status: content.StatusAccepted, Hash: "0123456789ab"}},
+		Leads: []content.Lead{
+			{ID: "de:Q912", Lang: "de", Entity: "Q912", Title: "Mali", Text: "Mali ist ein Binnenstaat in Westafrika."},
+			{ID: "en:Q9427", Lang: "en", Entity: "Q9427", Title: "Timbuktu", Text: "Timbuktu is a city in Mali."},
+			{ID: "en:Q183", Lang: "en", Entity: "Q183", Title: "Germany", Text: "Germany is a country in Central Europe."},
+		},
+		Calls: map[string]content.CallRecord{},
+	}
+	return files, cat
+}
+
+func byCode(calls []call, code string) call {
+	i := slices.IndexFunc(calls, func(c call) bool { return c.Code == code })
+	if i < 0 {
+		panic(code + " has no call")
+	}
+	return calls[i]
+}
+
+func TestPlanCalls(t *testing.T) {
+	t.Run("scope over 200 calls fails", func(t *testing.T) {
+		files, cat := planFixture()
+		var scope []string
+		for i := range 201 {
+			scope = append(scope, fmt.Sprintf("%c%c", 'A'+i/26, 'A'+i%26))
+		}
+		_, _, err := planCalls(files, cat, scope)
+		if err == nil || !strings.Contains(err.Error(), "at most 200 calls") {
+			t.Fatalf("err = %v, want the 200-call cap", err)
+		}
+	})
+
+	t.Run("covered anchors reach the call", func(t *testing.T) {
+		files, cat := planFixture()
+		calls, _, err := planCalls(files, cat, []string{"ML"})
+		if err != nil {
+			t.Fatal(err)
+		}
+		ml := byCode(calls, "ML")
+		// The highest point's property and point, and the judged draft; neither the unjudged draft nor P1622,
+		// which has no derived fact.
+		if want := []string{"P610", "Q1454300", "Q9427"}; !slices.Equal(ml.Covered, want) {
+			t.Errorf("Covered = %v, want %v", ml.Covered, want)
+		}
+		if want := "<covered>P610 Q1454300 Q9427</covered>"; !strings.Contains(ml.Request.User, want) {
+			t.Errorf("the request lacks %q:\n%s", want, ml.Request.User)
+		}
+	})
+
+	t.Run("unchanged inputs hash skips", func(t *testing.T) {
+		files, cat := planFixture()
+		first, _, err := planCalls(files, cat, []string{"DE", "ML"})
+		if err != nil {
+			t.Fatal(err)
+		}
+		files.Calls["ML"] = content.CallRecord{InputsHash: byCode(first, "ML").InputsHash}
+		calls, skipped, err := planCalls(files, cat, []string{"DE", "ML"})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(calls) != 1 || calls[0].Code != "DE" || len(skipped) != 1 || skipped[0].Code != "ML" {
+			t.Errorf("calls %v, skipped %v; want a call for DE and ML skipped", codes(calls), codes(skipped))
+		}
+	})
+
+	t.Run("changed lead changes only its country's hash", func(t *testing.T) {
+		files, cat := planFixture()
+		before, _, err := planCalls(files, cat, []string{"DE", "ML"})
+		if err != nil {
+			t.Fatal(err)
+		}
+		files.Leads[1].Text = "Timbuktu is an ancient city in Mali."
+		after, _, err := planCalls(files, cat, []string{"DE", "ML"})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if byCode(before, "ML").InputsHash == byCode(after, "ML").InputsHash {
+			t.Error("ML's inputs hash ignores its heritage site's lead")
+		}
+		if byCode(before, "DE").InputsHash != byCode(after, "DE").InputsHash {
+			t.Error("DE's inputs hash changed with ML's lead")
+		}
+	})
+}
+
+func codes(calls []call) []string {
+	out := make([]string, len(calls))
+	for i, c := range calls {
+		out[i] = c.Code
+	}
+	return out
+}

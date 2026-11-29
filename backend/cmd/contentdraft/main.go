@@ -1,0 +1,85 @@
+// Command contentdraft plans the draft calls of a batch of countries and, as a dry run, counts their tokens.
+//
+// Usage: contentdraft -scope='ML DE' [-model=<id>] [-root=..]
+//
+// The dry run drafts nothing: it calls only the free token-counting endpoint, with the API key from the environment.
+package main
+
+import (
+	"context"
+	"errors"
+	"flag"
+	"fmt"
+	"io"
+	"os"
+	"strings"
+
+	"github.com/anthropics/anthropic-sdk-go/v2"
+	"github.com/nicograef/what-the-flag/internal/content"
+	"github.com/nicograef/what-the-flag/internal/country"
+)
+
+func main() {
+	if err := run(context.Background(), os.Args[1:], os.Stdout); err != nil {
+		fmt.Fprintln(os.Stderr, "contentdraft:", err)
+		os.Exit(1)
+	}
+}
+
+func run(ctx context.Context, args []string, w io.Writer) error {
+	fs := flag.NewFlagSet("contentdraft", flag.ContinueOnError)
+	scope := fs.String("scope", "", "the country codes of the batch, space-separated")
+	modelID := fs.String("model", "claude-opus-5-5", "the Claude model id")
+	spend := fs.Bool("spend", false, "run the paid batch instead of the dry run")
+	root := fs.String("root", "..", "the repository root")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	if *spend {
+		return errors.New("-spend: the paid batch is not built yet; run without it for the dry run")
+	}
+	files, err := content.Load(os.DirFS(*root))
+	if err != nil {
+		return err
+	}
+	cat, err := country.Load()
+	if err != nil {
+		return err
+	}
+	calls, skipped, err := planCalls(files, cat, strings.Fields(*scope))
+	if err != nil {
+		return err
+	}
+	return dryRun(ctx, w, anthropicModel{client: anthropic.NewClient(), id: *modelID}, calls, skipped)
+}
+
+// dryRun prints each call with its input tokens, each skipped call, the input-token total and the worst-case
+// output, calls × maxTokens with thinking included. It never drafts.
+func dryRun(ctx context.Context, w io.Writer, m model, calls, skipped []call) error {
+	var werr error
+	printf := func(format string, args ...any) {
+		if werr == nil {
+			_, werr = fmt.Fprintf(w, format, args...)
+		}
+	}
+	var total int64
+	for _, c := range calls {
+		n, err := m.countTokens(ctx, c.Request)
+		if err != nil {
+			return fmt.Errorf("count the tokens of %s: %w", c.Code, err)
+		}
+		total += n
+		covered := strings.Join(c.Covered, " ")
+		if covered == "" {
+			covered = "none"
+		}
+		printf("call %s: %d input tokens; covered: %s\n", c.Code, n, covered)
+	}
+	for _, c := range skipped {
+		printf("skip %s: inputs unchanged since its recorded call\n", c.Code)
+	}
+	printf("%d calls, %d skipped\n", len(calls), len(skipped))
+	printf("input tokens: %d\n", total)
+	printf("worst-case output tokens: %d (%d calls × %d, thinking included)\n", len(calls)*maxTokens, len(calls), maxTokens)
+	return werr
+}
