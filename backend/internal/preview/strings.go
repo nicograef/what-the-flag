@@ -1,0 +1,55 @@
+package preview
+
+import "fmt"
+
+// Locale is the language a preview speaks.
+type Locale string
+
+// The preview's locales; German is the default.
+const (
+	German  Locale = "de"
+	English Locale = "en"
+)
+
+// Texts are a locale's preview strings. Each takes the sharer's score; the dare target is one more.
+type Texts struct {
+	Title        func(name string, score int) string
+	Description  func(score int) string
+	Dare         func(name string) string
+	DareNameless string
+	InARow       string
+	Alt          func(name string, score int) string
+}
+
+var texts = map[Locale]Texts{
+	German: {
+		Title: func(name string, score int) string {
+			return fmt.Sprintf("%s fordert dich heraus: %d in Folge", name, score)
+		},
+		Description:  func(score int) string { return fmt.Sprintf("Eigenes Spiel, gleiche Regeln. Schaffst du %d?", score+1) },
+		Dare:         func(name string) string { return name + " fordert dich heraus" },
+		DareNameless: "Du wirst herausgefordert",
+		InARow:       "in Folge",
+		Alt: func(name string, score int) string {
+			return fmt.Sprintf("%s mit %d in Folge bei What The Flag", name, score)
+		},
+	},
+	English: {
+		Title:        func(name string, score int) string { return fmt.Sprintf("%s challenges you: %d in a row", name, score) },
+		Description:  func(score int) string { return fmt.Sprintf("Your own game, same rules. Can you get %d?", score+1) },
+		Dare:         func(name string) string { return name + " challenges you" },
+		DareNameless: "You are challenged",
+		InARow:       "in a row",
+		Alt: func(name string, score int) string {
+			return fmt.Sprintf("%s with %d in a row on What The Flag", name, score)
+		},
+	},
+}
+
+// Strings returns the locale's texts; an unknown locale gets German.
+func Strings(locale Locale) Texts {
+	if t, ok := texts[locale]; ok {
+		return t
+	}
+	return texts[German]
+}

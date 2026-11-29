@@ -49,3 +49,30 @@ func TestCovers(t *testing.T) {
 		}
 	}
 }
+
+func TestStrings(t *testing.T) {
+	for _, tt := range []struct {
+		locale                                       Locale
+		title, description, dare, nameless, row, alt string
+	}{
+		{
+			German,
+			"Mia fordert dich heraus: 7 in Folge", "Eigenes Spiel, gleiche Regeln. Schaffst du 8?",
+			"Mia fordert dich heraus", "Du wirst herausgefordert", "in Folge", "Mia mit 7 in Folge bei What The Flag",
+		},
+		{
+			English,
+			"Mia challenges you: 7 in a row", "Your own game, same rules. Can you get 8?",
+			"Mia challenges you", "You are challenged", "in a row", "Mia with 7 in a row on What The Flag",
+		},
+	} {
+		s := Strings(tt.locale)
+		got := []string{s.Title("Mia", 7), s.Description(7), s.Dare("Mia"), s.DareNameless, s.InARow, s.Alt("Mia", 7)}
+		want := []string{tt.title, tt.description, tt.dare, tt.nameless, tt.row, tt.alt}
+		for i := range want {
+			if got[i] != want[i] {
+				t.Errorf("%s string %d = %q, want %q", tt.locale, i, got[i], want[i])
+			}
+		}
+	}
+}
