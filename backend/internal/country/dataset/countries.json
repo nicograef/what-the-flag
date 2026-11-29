@@ -6074,34 +6074,6 @@
           }
         },
         {
-          "id": "phrases.hmn",
-          "language": "hmn",
-          "lang": "hmn",
-          "dir": "ltr",
-          "words": [
-            {
-              "key": "hello",
-              "word": "nyob zoo"
-            },
-            {
-              "key": "thanks",
-              "word": "ua tsaug"
-            },
-            {
-              "key": "bye",
-              "word": "sib ntsib dua"
-            },
-            {
-              "key": "yes",
-              "word": "yog"
-            }
-          ],
-          "source": {
-            "name": "Wiktionary: nyob zoo (White Hmong)",
-            "url": "https://en.wiktionary.org/wiki/nyob_zoo"
-          }
-        },
-        {
           "id": "phrases.mn",
           "language": "mn",
           "lang": "mn",
@@ -15980,7 +15952,7 @@
       ],
       "phraseSets": [
         {
-          "id": "phrases.hmn",
+          "id": "phrases.hmn.LA",
           "language": "hmn",
           "lang": "hmn",
           "dir": "ltr",
@@ -18697,7 +18669,7 @@
       ],
       "phraseSets": [
         {
-          "id": "phrases.hmn",
+          "id": "phrases.hmn.MM",
           "language": "hmn",
           "lang": "hmn",
           "dir": "ltr",
@@ -27327,7 +27299,7 @@
       ],
       "phraseSets": [
         {
-          "id": "phrases.hmn",
+          "id": "phrases.hmn.TH",
           "language": "hmn",
           "lang": "hmn",
           "dir": "ltr",
@@ -30407,7 +30379,7 @@
       ],
       "phraseSets": [
         {
-          "id": "phrases.hmn",
+          "id": "phrases.hmn.VN",
           "language": "hmn",
           "lang": "hmn",
           "dir": "ltr",

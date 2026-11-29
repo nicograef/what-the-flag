@@ -1188,7 +1188,91 @@
       "hash": "9a614bac3aab"
     },
     {
-      "id": "phrases.hmn",
+      "id": "phrases.hmn.LA",
+      "status": "written",
+      "words": [
+        {
+          "key": "hello",
+          "word": "nyob zoo"
+        },
+        {
+          "key": "thanks",
+          "word": "ua tsaug"
+        },
+        {
+          "key": "bye",
+          "word": "sib ntsib dua"
+        },
+        {
+          "key": "yes",
+          "word": "yog"
+        }
+      ],
+      "lang": "hmn",
+      "dir": "ltr",
+      "source": {
+        "name": "Wiktionary: nyob zoo (White Hmong)",
+        "url": "https://en.wiktionary.org/wiki/nyob_zoo"
+      }
+    },
+    {
+      "id": "phrases.hmn.MM",
+      "status": "written",
+      "words": [
+        {
+          "key": "hello",
+          "word": "nyob zoo"
+        },
+        {
+          "key": "thanks",
+          "word": "ua tsaug"
+        },
+        {
+          "key": "bye",
+          "word": "sib ntsib dua"
+        },
+        {
+          "key": "yes",
+          "word": "yog"
+        }
+      ],
+      "lang": "hmn",
+      "dir": "ltr",
+      "source": {
+        "name": "Wiktionary: nyob zoo (White Hmong)",
+        "url": "https://en.wiktionary.org/wiki/nyob_zoo"
+      }
+    },
+    {
+      "id": "phrases.hmn.TH",
+      "status": "written",
+      "words": [
+        {
+          "key": "hello",
+          "word": "nyob zoo"
+        },
+        {
+          "key": "thanks",
+          "word": "ua tsaug"
+        },
+        {
+          "key": "bye",
+          "word": "sib ntsib dua"
+        },
+        {
+          "key": "yes",
+          "word": "yog"
+        }
+      ],
+      "lang": "hmn",
+      "dir": "ltr",
+      "source": {
+        "name": "Wiktionary: nyob zoo (White Hmong)",
+        "url": "https://en.wiktionary.org/wiki/nyob_zoo"
+      }
+    },
+    {
+      "id": "phrases.hmn.VN",
       "status": "written",
       "words": [
         {
