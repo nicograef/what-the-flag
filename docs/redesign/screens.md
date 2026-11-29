@@ -7,7 +7,7 @@ Every screen of the final design (A+). Each entry links the annotated screenshot
 - Names, scores and ranks are sample data. Real share ids are UUIDs.
 - Learning cards on the images show sample sentences. The app shows the template sentences of [copy.md](copy.md#learning-sentences).
 - Images show a header per screen. The PRD's header table wins, and the data credit line closes every route except play.
-- Images show a level label on play screens and a level in the result's score line. The app shows nothing about levels.
+- Images and their callouts show a level label, level dots, a level-up toast and a level in the result's score line. The app shows nothing about levels.
 
 Flows:
 
