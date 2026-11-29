@@ -38,7 +38,7 @@ type Limits struct {
 // NewLimits returns the limits. Run starts: 60 per client and one more every 5 s, four times that per IPv6 /48,
 // 600 in all and one more every 100 ms. Reads: 120 per client and one more every 500 ms,
 // four times that per IPv6 /48. Link previews: 240 per client and one more every 250 ms, four times that per
-// IPv6 /48, so crawlers cannot drain players' reads.
+// IPv6 /48.
 func NewLimits(now func() time.Time) Limits {
 	return Limits{
 		Start:          ratelimit.New(60, 5*time.Second, now),
