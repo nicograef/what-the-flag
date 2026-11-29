@@ -102,14 +102,35 @@ const sourceSchema = z.object({
   url: z.url({ protocol: /^https$/ }),
 });
 
-/** The did-you-know card: one shipped fact about the missed question's target. */
 const factCardSchema = z.object({
   kind: z.literal("fact"),
   text: labelSchema,
   source: sourceSchema,
 });
 
-export type DidYouKnowCardData = z.infer<typeof factCardSchema>;
+/** Up to five everyday words in one official language; `lang` is a BCP 47 tag. */
+const phrasesCardSchema = z.object({
+  kind: z.literal("phrases"),
+  language: labelSchema,
+  lang: z.string(),
+  dir: z.enum(["ltr", "rtl"]),
+  words: z.array(
+    z.object({
+      key: z.enum(["hello", "thanks", "bye", "yes", "no"]),
+      word: z.string(),
+      transliteration: z.optional(z.string()),
+    }),
+  ),
+  source: sourceSchema,
+});
+
+/** The did-you-know card about the missed question's target: one shipped fact or one phrase set. */
+const didYouKnowSchema = z.discriminatedUnion("kind", [
+  factCardSchema,
+  phrasesCardSchema,
+]);
+
+export type DidYouKnowCardData = z.infer<typeof didYouKnowSchema>;
 
 const resultSchema = z.object({
   score: z.int().check(z.minimum(0)),
@@ -119,7 +140,7 @@ const resultSchema = z.object({
   /** Present after a miss only. */
   fact: z.optional(factSchema),
   /** Present after a miss whose target has shipped content. */
-  didYouKnow: z.optional(factCardSchema),
+  didYouKnow: z.optional(didYouKnowSchema),
   globalRank: z.int().check(z.minimum(1)),
   best: bestSchema,
   /** The run's public id, which its share link carries. */

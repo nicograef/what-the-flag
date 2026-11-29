@@ -116,6 +116,13 @@ export const messages = defineMessages<{
   runStripCompleted: (n: number) => string;
   dykTitle: string;
   source: (source: string) => string;
+  phrasesTitle: (country: string) => string;
+  phraseHello: string;
+  phraseThanks: string;
+  phraseBye: string;
+  phraseYes: string;
+  phraseNo: string;
+  phrasesLanguage: (language: string) => string;
   playAgain: string;
   shareRun: (n: number) => string;
   shareRecord: string;
@@ -387,6 +394,13 @@ export const messages = defineMessages<{
     runStripCompleted: (n) => `Dein Lauf: alle ${n} richtig`,
     dykTitle: "Wusstest du?",
     source: (source) => `Quelle: ${source}`,
+    phrasesTitle: (country) => `Wusstest du? So spricht man in: ${country}`,
+    phraseHello: "Hallo",
+    phraseThanks: "Danke",
+    phraseBye: "Tschüss",
+    phraseYes: "Ja",
+    phraseNo: "Nein",
+    phrasesLanguage: (language) => `Sprache: ${language}`,
     playAgain: "Nochmal",
     shareRun: (n) => `Wer schafft mehr als ${n}?`,
     shareRecord: "Rekord teilen",
@@ -665,6 +679,14 @@ export const messages = defineMessages<{
     runStripCompleted: (n) => `Your run: all ${n} correct`,
     dykTitle: "Did you know?",
     source: (source) => `Source: ${source}`,
+    phrasesTitle: (country) =>
+      `Did you know? This is how they talk in: ${country}`,
+    phraseHello: "Hello",
+    phraseThanks: "Thank you",
+    phraseBye: "Goodbye",
+    phraseYes: "Yes",
+    phraseNo: "No",
+    phrasesLanguage: (language) => `Language: ${language}`,
     playAgain: "Play again",
     shareRun: (n) => `Who can beat ${n}?`,
     shareRecord: "Share your record",

@@ -36,6 +36,7 @@ const calls: [string, (api: ApiClient) => Promise<unknown>][] = [
   ["run-playing", (api) => getRun(api, "id")],
   ["run-finished", (api) => getRun(api, "id")],
   ["run-timeout", (api) => getRun(api, "id")],
+  ["run-phrases", (api) => getRun(api, "id")],
   [
     "outcome-correct",
     (api) => answerQuestion(api, "id", { position: 0, option: 0 }),

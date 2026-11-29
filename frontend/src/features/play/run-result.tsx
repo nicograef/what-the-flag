@@ -283,8 +283,13 @@ export function RunResult({
             );
           case "didYouKnow":
             return (
-              result.didYouKnow && (
-                <DidYouKnowCard key={section} card={result.didYouKnow} />
+              result.didYouKnow &&
+              result.fact && (
+                <DidYouKnowCard
+                  key={section}
+                  card={result.didYouKnow}
+                  country={result.fact.name[locale]}
+                />
               )
             );
           case "gapBar":

@@ -65,6 +65,7 @@
   --color-negation-ink: var(--negation-ink);
   --color-info: var(--info);
   --color-info-surface: var(--info-surface);
+  --color-info-surface-2: var(--info-surface-2);
   --color-medal-1: var(--medal-1);
   --color-medal-1-ink: var(--medal-1-ink);
   --color-medal-2: var(--medal-2);
@@ -199,6 +200,7 @@
   --negation-ink: #1f0b4d;
   --info: #7dd3fc;
   --info-surface: #16263a;
+  --info-surface-2: #1e3550;
   --medal-1: #ffd54a;
   --medal-1-ink: #3a2a00;
   --medal-2: #cbd5e1;
