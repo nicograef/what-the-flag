@@ -49,8 +49,12 @@ describe("manifest", () => {
   });
 
   it("colours and description match index.html", () => {
-    expect(manifest.theme_color).toBe(meta("theme-color"));
-    expect(manifest.background_color).toBe(meta("theme-color"));
+    const dark = shell
+      .querySelector('meta[name="theme-color"][media*="dark"]')
+      ?.getAttribute("content");
+    expect(dark).toBe("#0E1020");
+    expect(manifest.theme_color).toBe(dark);
+    expect(manifest.background_color).toBe(dark);
     expect(manifest.description).toBe(meta("description"));
   });
 });
