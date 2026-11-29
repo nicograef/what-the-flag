@@ -69,7 +69,11 @@ function AnswerRow({
           <span className="text-base font-stretch-[100%]">{country}</span>
         )}
       </span>
-      <span role="img" aria-label={correct ? t.learnCorrect : t.learnPick}>
+      <span
+        role="img"
+        aria-label={correct ? t.learnCorrect : t.learnPick}
+        className="shrink-0"
+      >
         <Icon
           aria-hidden="true"
           className={cn(
