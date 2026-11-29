@@ -779,6 +779,14 @@ func TestSharePreviewImage(t *testing.T) {
 			}
 		}
 	})
+	t.Run("not_found", func(t *testing.T) {
+		c := newClient(t, srv)
+		hidden := finishedShare(t, c, "hidden", 1)
+		hideSharer(t, hidden)
+		for _, id := range []string{"nope", "00000000-0000-4000-8000-000000000000", playingShare(t, srv), hidden} {
+			expectError(t, c.get("/api/shares/"+id+"/preview.png"), http.StatusNotFound, "share_not_found")
+		}
+	})
 }
 
 // expectPreview checks a preview image answer: 200, a 1200×630 PNG under 300 000 bytes, cacheable for an hour.
