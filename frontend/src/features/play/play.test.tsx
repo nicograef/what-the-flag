@@ -500,57 +500,64 @@ it("did-you-know fact: shows the sentence and its source link", async () => {
   ).toHaveAttribute("href", "https://www.wikidata.org/wiki/Q3375");
 });
 
-it("did-you-know phrases: one row per word with lang, dir and meaning", async () => {
-  const { user } = await playOn([
-    {
-      ...germanyFirst,
-      didYouKnow: {
-        kind: "phrases",
-        language: { de: "Russisch", en: "Russian" },
-        lang: "ru",
-        dir: "ltr",
-        words: [
-          { key: "hello", word: "Привет", transliteration: "Privet" },
-          { key: "thanks", word: "Спасибо", transliteration: "Spasibo" },
-          { key: "yes", word: "Да", transliteration: "Da" },
-          { key: "no", word: "Нет", transliteration: "Net" },
-        ],
-        source: {
-          name: "Wiktionary",
-          url: "https://en.wiktionary.org/wiki/hello",
+it.each([
+  { lang: "ru", latin: "ru-Latn" },
+  { lang: "zh-Hant", latin: "zh-Latn" },
+])(
+  "did-you-know phrases: one row per word with lang, dir and meaning ($lang)",
+  async ({ lang, latin }) => {
+    const { user } = await playOn([
+      {
+        ...germanyFirst,
+        didYouKnow: {
+          kind: "phrases",
+          language: { de: "Russisch", en: "Russian" },
+          lang,
+          dir: "ltr",
+          words: [
+            { key: "hello", word: "Привет", transliteration: "Privet" },
+            { key: "thanks", word: "Спасибо", transliteration: "Spasibo" },
+            { key: "yes", word: "Да", transliteration: "Da" },
+            { key: "no", word: "Нет", transliteration: "Net" },
+          ],
+          source: {
+            name: "Wiktionary",
+            url: "https://en.wiktionary.org/wiki/hello",
+          },
         },
       },
-    },
-  ]);
+    ]);
 
-  await answer(user, "Frankreich");
+    await answer(user, "Frankreich");
 
-  const card = await screen.findByRole(
-    "complementary",
-    { name: "Wörter auf Russisch" },
-    slow,
-  );
-  const words = within(card).getAllByRole("definition");
-  expect(words.map((dd) => dd.textContent)).toEqual([
-    "ПриветPrivet",
-    "СпасибоSpasibo",
-    "ДаDa",
-    "НетNet",
-  ]);
-  for (const dd of words) {
-    expect(dd).toHaveAttribute("lang", "ru");
-    expect(dd).toHaveAttribute("dir", "ltr");
-    expect(dd.lastElementChild).toHaveAttribute("aria-hidden", "true");
-  }
-  expect(
-    within(card)
-      .getAllByRole("term")
-      .map((dt) => dt.textContent),
-  ).toEqual(["Hallo", "Danke", "Ja", "Nein"]);
-  expect(
-    within(card).getByRole("link", { name: "Quelle: Wiktionary" }),
-  ).toHaveAttribute("href", "https://en.wiktionary.org/wiki/hello");
-});
+    const card = await screen.findByRole(
+      "complementary",
+      { name: "Wörter auf Russisch" },
+      slow,
+    );
+    const words = within(card).getAllByRole("definition");
+    expect(words.map((dd) => dd.textContent)).toEqual([
+      "ПриветPrivet",
+      "СпасибоSpasibo",
+      "ДаDa",
+      "НетNet",
+    ]);
+    for (const dd of words) {
+      expect(dd).toHaveAttribute("lang", lang);
+      expect(dd).toHaveAttribute("dir", "ltr");
+      expect(dd.lastElementChild).toHaveAttribute("aria-hidden", "true");
+      expect(dd.lastElementChild).toHaveAttribute("lang", latin);
+    }
+    expect(
+      within(card)
+        .getAllByRole("term")
+        .map((dt) => dt.textContent),
+    ).toEqual(["Hallo", "Danke", "Ja", "Nein"]);
+    expect(
+      within(card).getByRole("link", { name: "Quelle: Wiktionary" }),
+    ).toHaveAttribute("href", "https://en.wiktionary.org/wiki/hello");
+  },
+);
 
 describe("ask and prompt kind", () => {
   // A word prompt reads "Dollar"; a flag prompt has no kind glyph, so its only image is the flag.

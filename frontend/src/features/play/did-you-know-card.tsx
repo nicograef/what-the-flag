@@ -71,7 +71,7 @@ export function DidYouKnowCard({
                   {w.transliteration && (
                     <span
                       aria-hidden="true"
-                      lang={`${card.lang}-Latn`}
+                      lang={`${card.lang.split("-")[0]}-Latn`}
                       dir="ltr"
                       className="text-sm leading-[1.2] font-medium font-stretch-[100%] text-foreground-muted"
                     >
