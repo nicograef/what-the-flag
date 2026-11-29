@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "cn";
+import { Button } from "@/components/ui/button";
 
 /**
  * An inline notice with an icon and at most one action, which wraps to its own line when narrow.
@@ -14,7 +15,8 @@ export function Banner({
   tone: "warning" | "danger";
   icon: ReactNode;
   children: ReactNode;
-  action?: { label: string; onClick: () => void };
+  /** A guarded action ignores activation, such as a retry while its request runs. */
+  action?: { label: string; onClick: () => void; guarded?: boolean };
 }): ReactNode {
   return (
     <div
@@ -29,13 +31,13 @@ export function Banner({
         {children}
       </span>
       {action && (
-        <button
-          type="button"
+        <Button
+          guarded={action.guarded}
           onClick={action.onClick}
-          className="ml-auto min-h-11 shrink-0 rounded bg-action px-3 text-[15px] font-extrabold text-action-ink"
+          className="ml-auto min-h-11 shrink-0 border-0 px-3 text-[15px] font-extrabold font-stretch-[100%]"
         >
           {action.label}
-        </button>
+        </Button>
       )}
     </div>
   );

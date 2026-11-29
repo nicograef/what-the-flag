@@ -110,7 +110,7 @@ function RunError({
     <Banner
       tone="danger"
       icon={<CircleAlert aria-hidden="true" />}
-      action={{ label: app.retry, onClick: onRetry }}
+      action={{ label: app.retry, onClick: onRetry, guarded: retrying }}
     >
       {playError(error, locale)}
     </Banner>

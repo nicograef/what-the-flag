@@ -107,15 +107,22 @@ it("keeps the question under a failed refetch and retries it", async () => {
   expect(
     screen.getByRole("heading", { name: "Welches Land hat diese Flagge?" }),
   ).toBeInTheDocument();
+  // The query's own retries end before the banner's retry takes a tap.
+  await advance(4000);
   const reads = api.calls.length;
+  api.delayOnce(`GET /api/runs/${ids.runId}`, 1000);
 
   await answer(user, "Erneut versuchen");
+  // Taps while the refetch runs start no second one.
+  fireEvent.click(screen.getByRole("button", { name: "Erneut versuchen" }));
+  await advance(500);
 
-  await waitFor(() => {
-    expect(api.calls.slice(reads).map((c) => c.route)).toContain(
-      `GET /api/runs/${ids.runId}`,
-    );
-  });
+  expect(
+    screen.getByRole("button", { name: "Erneut versuchen" }),
+  ).toHaveAttribute("aria-disabled", "true");
+  expect(api.calls.slice(reads).map((c) => c.route)).toEqual([
+    `GET /api/runs/${ids.runId}`,
+  ]);
 });
 
 /** Lets the promises a click set off settle without moving the fake clock. */
