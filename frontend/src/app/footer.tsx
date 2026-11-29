@@ -10,7 +10,7 @@ export function Footer(): ReactNode {
   const t = useMessages(messages);
 
   return (
-    <footer className="mx-auto flex w-full max-w-md justify-center gap-6 px-5 pt-1 pb-[max(0.5rem,env(safe-area-inset-bottom))] text-sm text-foreground-muted">
+    <footer className="mx-auto flex w-full max-w-md justify-center gap-6 px-5 pb-[env(safe-area-inset-bottom)] text-sm text-foreground-muted">
       <a href="https://nicograef.de" className={link}>
         {t.owner}
       </a>

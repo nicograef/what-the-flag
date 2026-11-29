@@ -105,7 +105,7 @@ export function NameForm({
           ref={playRef}
           type="submit"
           guarded={start.isPending}
-          className="mt-1 w-full"
+          className="w-full"
         >
           {t.play}
         </Button>
@@ -114,7 +114,7 @@ export function NameForm({
           label={action === "accept" ? t.accept : t.start}
           holdLabel={action === "accept" ? t.holdToAccept : t.holdToStart}
           guarded={start.isPending}
-          className="mt-1 w-full"
+          className="w-full"
           onCommit={(button) => button.form?.requestSubmit()}
         />
       )}

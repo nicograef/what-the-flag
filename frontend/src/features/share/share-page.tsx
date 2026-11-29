@@ -62,9 +62,9 @@ export function SharePage(): ReactNode {
   }
 
   return (
-    <section className="flex flex-1 flex-col gap-4">
+    <section className="flex flex-1 flex-col gap-3">
       <FlagGrid />
-      <div className="flex flex-1 flex-col justify-center gap-3">
+      <div className="flex flex-1 flex-col justify-center gap-2.5">
         {head}
         <p className="text-base leading-[1.35] text-foreground-muted">
           {play.rules}

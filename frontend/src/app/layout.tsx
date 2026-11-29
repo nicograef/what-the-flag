@@ -19,7 +19,7 @@ export function Layout(): ReactNode {
           playing
             ? "min-h-0 overflow-y-auto overscroll-y-contain pt-[max(1rem,env(safe-area-inset-top))]"
             : home || share
-              ? "pt-2 pb-1"
+              ? "pt-2"
               : "pt-2 pb-6",
         )}
       >
