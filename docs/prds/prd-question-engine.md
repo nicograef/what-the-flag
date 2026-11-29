@@ -239,9 +239,9 @@ A NOT maximum of 0 keeps the NOT types of the window out of levels 1 to 4 while 
 
 1. Build the window: the tiers L−2 to L+2, cut off below tier 1 and shifted down to stay within tier 9.
 2. Order the window by a weighted draw without replacement, weight 3 for a type of tier L, 2 for tiers L±1 and 1 further, L capped at 9, and drop the types a soft rule skips.
-3. Take the first type with an unused target it can ask about.
+3. Take the first type with a target unused in the current cycle that it can ask about. A cycle ends once every pool country was a target; the next one's first target is never the previous question's.
 4. Pick the target uniformly among those, then its case uniformly. Every eligible country is equally likely at every level.
-5. If no type fits, retry with any type, under the same weights. `flag_name` fits every target, so the `completed` end stays reachable.
+5. If no type fits, retry with any type, under the same weights. `flag_name` fits every target, so every cycle reaches each pool country.
 
 Further rules:
 
@@ -434,7 +434,7 @@ Each phase ships alone. E1 to E4 need no new question type.
 - `checkRun` keeps the sampling properties over seeded runs:
   - while more than 20 targets remain unused, each type lies in its level's window;
   - over seeded runs, level 10 asks every type of its window;
-  - no repeated target; the variety rules; the NOT cap and no two NOT questions in a row;
+  - over one cycle, no repeated target, and the next cycle starts with another target; the variety rules; the NOT cap and no two NOT questions in a row;
   - at levels 1 to 3, country distractors come from the target's continent whenever that group holds three;
 - `TestFirstTargetUniform` pins uniform targets: over seeded runs, each pool country is the first target between half and twice its fair share.
   - each correct index from 0 to 3 lands between 20 % and 30 % of the time.

@@ -136,7 +136,6 @@ Options suppress the touch callout, text selection, image dragging and the conte
 In `@media (forced-colors: active)` backgrounds and shadows drop, so:
 
 - options and buttons show their 2 px transparent border, which becomes visible;
-- the completed run's squares get a 1 px `CanvasText` border;
 - the hold fill uses `Highlight`.
 
 ## Iconography

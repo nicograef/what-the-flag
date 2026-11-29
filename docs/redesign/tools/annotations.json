@@ -109,7 +109,7 @@
       "summary": "Route /s/:shareId. Who dares and with what score, then name and hold to accept a fresh run of one's own.",
       "notes": [
         { "at": "text:fordert dich heraus", "text": "Who dares, the name in gold, from the share lookup. A link that names nobody shows home's headline instead." },
-        { "at": "text:Schaffst du 28?", "text": "The dare: score + 1, at most 197. Own game, same rules." },
+        { "at": "text:Schaffst du 28?", "text": "The dare: score + 1. Own game, same rules." },
         { "at": "text:Halten zum Annehmen", "text": "HoldButton. A returning player sees the stored name instead of the field, as on home. The start never waits for the lookup." }
       ]
     },
@@ -140,16 +140,6 @@
         { "at": "text:Keine Verbindung", "text": "Alert banner with an immediate retry button; automatic retries run in the background." },
         { "at": "text:Ottawa", "text": "The held pick stays marked (gold outline, spinner) and all options are disabled." },
         { "at": "text:Achtung", "text": "Honest about the clock: the server keeps counting; the 2 s grace covers short drops only." }
-      ]
-    },
-    "F-Completed": {
-      "title": "16 · All 197 countries done",
-      "w": 390, "h": 844,
-      "summary": "End reason 'completed': every country of the quiz pool was a target. Rare, so it gets the biggest celebration.",
-      "notes": [
-        { "at": "text:Du hast die Welt", "text": "Headline and 197 in gold." },
-        { "at": "sel:[role=img][aria-label^='197']", "text": "197 gold squares, one per country." },
-        { "at": "text:Das muss jeder wissen", "text": "Share leads." }
       ]
     }
   },

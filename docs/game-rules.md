@@ -38,10 +38,10 @@ A run climbs one level every five questions. The level stays on the server; the 
 | 10 | 46+ | 5–9 | the subregion | 2 |
 
 - A level asks the five tiers centred on its number, cut off below tier 1 and shifted down to stay within tier 9, so a run starts with fewer, easier types and the top levels keep five tiers.
-- The type is drawn from the window with weight 3 for a type of the level's own tier, 2 one tier away and 1 further, levels above 9 weighing as 9, then a target among the unused countries the type can ask about, each equally likely at every level. When none fits, the window goes.
+- The type is drawn from the window with weight 3 for a type of the level's own tier, 2 one tier away and 1 further, levels above 9 weighing as 9, then a target among the countries of the current cycle not yet asked that the type can ask about, each equally likely at every level. When none fits, the window goes.
 - No question type comes twice in a row. No language or currency is the correct answer twice within eight consecutive questions.
 - A question and the four before it hold at most the level's NOT maximum of NOT questions, and no NOT question follows another. These rules yield only when no other type or target fits.
-- No country is the target twice in one run.
+- A run is endless and moves through the pool in cycles. No country is the target twice in one cycle. A cycle ends once every pool country was the target; the next starts with all countries open again, but never with the previous question's target. The rules above run on across a cycle's end.
 - A NOT question draws its three options that hold the relation through the same groups, at random within a group.
 - A continent NOT question asks about a continent the target lies in by no count, such as Japan and Africa.
 - Wrong options are drawn group by group. At levels 1 to 3 the groups are the target's continent, then the rest of the pool. From level 4 they are the target's subregion, such as Western Europe or the Caribbean, the rest of the continent, then the rest of the pool.
@@ -85,19 +85,18 @@ A run is one player's pass through freshly drawn questions. It starts with a nam
 - A correct answer adds one point to the score. The next question follows.
 - A reload shows the same open question; its clock keeps running.
 
-A run ends with one of three end reasons:
+A run ends with one of two end reasons:
 
 | End reason | When |
 | --- | --- |
 | `wrong` | The player picks a wrong option, or answers within 300 ms |
 | `timeout` | The clock runs out before an answer arrives |
-| `completed` | Every country of the pool was a target, so no question is left |
 
-After a `wrong` or `timeout` end, the result shows one learning card: the correct option beside the pick, one sentence and the target's facts. A completed run has none. A finished run never changes.
+After the end, the result shows one learning card: the correct option beside the pick, one sentence and the target's facts. A finished run never changes.
 
 Under the learning card, a did-you-know card shows one shipped fact or one phrase set about the target, with its source.
 A phrase set is up to five basic words in an official language of the target other than German and English.
-When the target has both, each kind shows half the time. The run id picks the card, so the result does not change on reload. A completed run, or a target without shipped content, gets none.
+When the target has both, each kind shows half the time. The run id picks the card, so the result does not change on reload. A target without shipped content gets none.
 
 ## Sharing
 

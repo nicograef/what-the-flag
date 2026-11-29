@@ -162,7 +162,6 @@ It stands before a dash or after a colon, as in "Schweiz – Hauptstadt: Bern". 
 
 | Key | de | en |
 | --- | --- | --- |
-| headCompleted | Du hast die Welt durchgespielt | You've played the whole world |
 | headFirst | Dein erster Rekord! | Your first record! |
 | headRecord | Neuer Rekord! | New record! |
 | headTied | Rekord eingestellt! | Record tied! |
@@ -174,7 +173,6 @@ It stands before a dash or after a colon, as in "Schweiz – Hauptstadt: Bern". 
 | scoreBestRank | bester Platz {rank} | best rank {rank} |
 | recordLine | vorher {old} | before {old} |
 | gapToRecord | Noch {n} bis zum neuen Rekord | {n} more for a new record |
-| runStripCompleted (sr) | Dein Lauf: alle {n} richtig | Your run: all {n} correct |
 | dykTitle | Wusstest du? | Did you know? |
 | source | Quelle: {source} | Source: {source} |
 | phrasesTitle | Wusstest du? So spricht man in: {country} | Did you know? This is how they talk in: {country} |
@@ -187,7 +185,6 @@ It stands before a dash or after a colon, as in "Schweiz – Hauptstadt: Bern". 
 | playAgain | Nochmal | Play again |
 | shareRun | Wer schafft mehr als {n}? | Who can beat {n}? |
 | shareRecord | Rekord teilen | Share your record |
-| shareCompleted | Das muss jeder wissen | Everyone needs to see this |
 
 `recordLine` and `scoreLine` always append " · " and `scoreWorldRank` or `scoreBestRank`.
 
@@ -216,7 +213,7 @@ It stands before a dash or after a colon, as in "Schweiz – Hauptstadt: Bern". 
 | inARow (under the medallion score) | in Folge | in a row |
 | target | Eigenes Spiel, gleiche Regeln. Schaffst du {n}? | Your own game, same rules. Can you get {n}? |
 
-- `target`'s `{n}` is min(score + 1, 197).
+- `target`'s `{n}` is score + 1.
 - The page reuses `headline`, `namePublic`, `playingAs`, `changeName`, `holdToAccept`, `accept`, `holdToStart` and `start`.
 - `share_not_found` gets no user text: a link that names nobody shows `headline`.
 

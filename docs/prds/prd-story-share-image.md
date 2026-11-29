@@ -57,10 +57,9 @@ The image follows that ruling and mirrors the share page.
 | Wordmark | The navbar's flag mark and `brand` | Always |
 | Dare | `challengedBy` with the run's `name` in `accent` | Always |
 | Score | `result.score` with `inARow` | Always, inside the medallion |
-| Target | `target` with n = min(score + 1, 197) | Always |
+| Target | `target` with n = score + 1 | Always |
 | Share link | The page's host and `/s/<shareId>`, without the scheme | Always |
 
-- No run scores more than the 197 pool countries, so a completed run dares 197, not 198.
 - The image holds only facts a finished run never changes. So it omits the level, the world rank and the personal best.
 - It never shows the learning card. The share text follows the same rule: no question, option or country.
 - The share id is public, as in the share text. The run id never appears.
@@ -166,7 +165,7 @@ The full link wins because a viewer can copy it from a screenshot with Live Text
 - A pure test of the layout, beside the share text test. Every box stays inside 1080×1920 and between y 250 and 1670:
   - a score of 7 with a one-line dare and a two-line target;
   - two dare lines and two target lines together still fit the band;
-  - a completed run of 197 dares 197.
+  - a run of 197 dares 198.
 - Copy: none, covered by the message typing that requires both locales.
 - Painter and share branch: none in CI.
   jsdom has no font loading API, so the painter stops before the canvas. The existing sheet tests pass unchanged and log nothing.
@@ -181,7 +180,7 @@ The full link wins because a viewer can copy it from a screenshot with Live Text
 
 - A server-rendered story image and a story route.
 - Levels, world ranks and personal bests on the image: the ruling limits a share to name, score and dare.
-- Record or completed variants of the head; one layout serves every run.
+- Record variants of the head; one layout serves every run.
 - Feed formats other than 9:16, video and animated images.
 - Automating Instagram's link sticker. The player can add it by hand.
 

@@ -263,11 +263,6 @@ const screens = {
       await page.getByRole("alert").waitFor();
     },
   },
-  "F-Completed": {
-    path: `/play/${runId}`, me: nico,
-    run: [finished({ score: 197, endReason: "completed", best: { score: 197, isNew: true, previous: 64 }, globalRank: 1 })],
-    drive: (page) => page.waitForTimeout(2000),
-  },
 };
 
 function json(route, body, status = 200) {

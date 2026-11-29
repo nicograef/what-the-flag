@@ -17,7 +17,7 @@ Start here, then read the PRD.
 
 | Path | Holds |
 | --- | --- |
-| `screens/*.png` | Clean screenshots of the 14 final screens, 2× |
+| `screens/*.png` | Clean screenshots of the 13 final screens, 2× |
 | `screens/annotated/*.png` | The same screens with numbered callouts and notes |
 | `screens/explorations/*.png` | The 14 screens of the three explored variants |
 | `prototypes/*.dc.html` | Source of every final screen; the question screen is interactive, and links between screens work |

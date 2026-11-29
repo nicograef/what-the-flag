@@ -14,7 +14,7 @@ Flows:
 - **First run:** 01 → 03 → 04/05 → 06 or 07 → 08
 - **Returning player:** 02 → 03 → …
 - **Friend with a share link:** link → 10 → 03 → result
-- **Edge cases:** 14 (reload), 15 (connection lost), 16 (every country done)
+- **Edge cases:** 14 (reload), 15 (connection lost)
 
 ## 01 · Home, first visit
 
@@ -154,7 +154,7 @@ Clean: [screens/F-SharePage.png](screens/F-SharePage.png) · Prototype: [prototy
 Route /s/:shareId. Who dares and with what score, then name and hold to accept a fresh run of one's own.
 
 1. Who dares, the name in gold, from `GET /api/shares/{shareId}`. A link that names nobody shows home's headline instead, and the hold reads Starten.
-2. The score in the medallion, then the dare: score + 1, at most 197.
+2. The score in the medallion, then the dare: score + 1.
 3. HoldButton. A returning player sees `lastName` instead of the field, as on home. The start never waits for the share lookup.
 
 ## 13 · Leaderboard
@@ -191,18 +191,6 @@ The answer request failed with a network error. The pick is kept and retried; th
 1. Alert banner under the timer with an immediate retry button; automatic retries run until the deadline plus the 2 s grace.
 2. The held pick stays marked (gold outline, spinner) and all options are `aria-disabled`.
 3. Honest about the clock: the timer keeps running undimmed, as the server keeps counting; the 2 s grace covers short drops only.
-
-## 16 · All 197 countries done
-
-![16 · All 197 countries done](screens/annotated/F-Completed.png)
-
-Clean: [screens/F-Completed.png](screens/F-Completed.png) · Prototype: [prototypes/F-Completed.dc.html](prototypes/F-Completed.dc.html)
-
-End reason `completed`: every country of the quiz pool was a target. Rare, so it gets the biggest celebration.
-
-1. Headline and 197 in gold.
-2. 197 gold squares, one per country.
-3. Share leads.
 
 ## Explorations
 

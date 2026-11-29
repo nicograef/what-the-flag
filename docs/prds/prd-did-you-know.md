@@ -106,7 +106,7 @@ The importer writes shipped items only into `Country.Facts` and `Country.PhraseS
 
 ### Selection
 
-- Only for a finished run with a missed question (end reason `wrong` or `timeout`). A completed run gets none.
+- Only for a finished run, which always ends on a missed question (end reason `wrong` or `timeout`).
 - Candidates: the target's shipped facts and resolved phrase sets, each in id order.
 - Derived, drafted and written facts form one list, so the draw treats them alike.
 - The seed first draws the kind, fact or phrases, each half when both have candidates.
@@ -188,7 +188,6 @@ The draft tool's prompt contract quotes these rules, and the curator applies the
   - over a fixed set of run ids, every candidate of a two-candidate target is picked at least once;
   - over 100 fixed run ids, one fact and ten phrase sets show the fact 35 to 65 times;
   - the same run id gives the same non-nil pick twice;
-  - a completed run gets no card, though its last target has a fact.
 - Contract:
   - the `run-finished` and `run-timeout` goldens carry `didYouKnow`;
   - both pin a question about DE, so the goldens need one shipped DE fact;
@@ -224,7 +223,7 @@ The draft tool's prompt contract quotes these rules, and the curator applies the
 | --- | --- |
 | `docs/UBIQUITOUS_LANGUAGE.md` | Did-you-know card, Did-you-know fact and Phrase set move from the follow-up table into the main table |
 | `docs/game-rules.md` | The result paragraph adds the did-you-know card after the learning card |
-| `docs/prds/prd-redesign.md` | Result rows 2–7 list the card after the learning card; Out of Scope drops it |
+| `docs/prds/prd-redesign.md` | Result rows 1–6 list the card after the learning card; Out of Scope drops it |
 | `docs/redesign/screens.md` | Screens 06, 06b and 07 describe the card instead of "absent until that PRD ships" |
 | `docs/redesign/design-system.md` | The `info-surface-2` token; the `DidYouKnowCard` row's `<dl>` tiles and transliteration |
 | `docs/redesign/copy.md` | The "Did you know" rows move from Follow-ups into the result section |

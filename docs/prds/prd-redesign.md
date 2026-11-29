@@ -62,7 +62,6 @@ Player:
 - As a player, I want my share message to show my score without spoiling questions, so that friends can't cheat.
 - As a player who reloads mid-run, I want to be told that the clock kept running, so that a short timer doesn't feel like a bug.
 - As a player whose connection drops while answering, I want my answer kept and retried, so that a hiccup doesn't count as a miss.
-- As a player who answers all 197 countries, I want a celebration worth a screenshot, so that the rarest result feels like it.
 
 Friend with a share link:
 
@@ -199,25 +198,24 @@ The result shows the first row whose condition holds.
 
 | # | Condition | Head | Subline | Sections, in order | Primary | Secondary |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | End reason `completed` | `headCompleted` | `scoreLine` | 197 gold squares | `shareCompleted` | `playAgain` |
-| 2 | `best.isNew` and `best.previous` null | `headFirst` | `scoreLine` | learning card, did-you-know card | `shareRecord` | `playAgain` |
-| 3 | `best.isNew` | `headRecord` | `recordLine` | learning card, did-you-know card | `shareRecord` | `playAgain` |
-| 4 | Score equals `best.previous` | `headTied` | `scoreLine` | gap bar, learning card, did-you-know card | `playAgain` | `shareRun` |
-| 5 | Near | `headNearMiss` | `scoreLine` | gap bar, learning card, did-you-know card | `playAgain` | `shareRun` |
-| 6 | End reason `timeout` | `headTimeout` | `scoreLine` | learning card, did-you-know card | `playAgain` | `shareRun` |
-| 7 | Otherwise | `headOver` | `scoreLine` | learning card, did-you-know card | `playAgain` | `shareRun` |
+| 1 | `best.isNew` and `best.previous` null | `headFirst` | `scoreLine` | learning card, did-you-know card | `shareRecord` | `playAgain` |
+| 2 | `best.isNew` | `headRecord` | `recordLine` | learning card, did-you-know card | `shareRecord` | `playAgain` |
+| 3 | Score equals `best.previous` | `headTied` | `scoreLine` | gap bar, learning card, did-you-know card | `playAgain` | `shareRun` |
+| 4 | Near | `headNearMiss` | `scoreLine` | gap bar, learning card, did-you-know card | `playAgain` | `shareRun` |
+| 5 | End reason `timeout` | `headTimeout` | `scoreLine` | learning card, did-you-know card | `playAgain` | `shareRun` |
+| 6 | Otherwise | `headOver` | `scoreLine` | learning card, did-you-know card | `playAgain` | `shareRun` |
 
 - The rows cover every run, a run started from a share link included.
 - `scoreLine` and `recordLine` always append the world rank, as every finished run has one.
 - The world rank names "Platz {rank} weltweit" when `best.isNew`. Otherwise it names "dein bester Platz", the rank the server reports.
-- Rows 4 and 5 need `best.previous`. A first run (`best.previous` null) shows no "vorher" line and had no gap pill.
+- Rows 3 and 4 need `best.previous`. A first run (`best.previous` null) shows no "vorher" line and had no gap pill.
 - A score of 0 shows no share action.
 - The two actions sit in a sticky bottom bar with the safe-area inset. The sections scroll above it.
 - The result renders on the run state alone.
 
 ### Learning card
 
-- Exactly one per run, after a `wrong` or `timeout` end, on every head that lists it. A completed run has none.
+- Exactly one per run, on every head that lists it.
 - It renders `result.fact`:
   - the correct option beside the pick: flags side by side with country captions, otherwise two chips;
   - one sentence per question type, from the table in [copy.md](../redesign/copy.md#learning-sentences);
@@ -243,7 +241,7 @@ The result shows the first row whose condition holds.
 - With a found share it shows, from top:
   - `challengedBy` with the name in `accent`;
   - the score medallion with `inARow`;
-  - `target` with min(score + 1, 197);
+  - `target` with score + 1;
   - the name form, then one `HoldButton` labelled `holdToAccept` or `accept`.
 - A known `lastName` replaces the field with `playingAs` and `changeName`, as on home.
 - Without a found share it shows home's `headline` and the button labelled `holdToStart` or `start`.
@@ -304,11 +302,11 @@ Frontend feature tests with `FakeApi` and `renderRoute()`:
 - During arming, options ignore activation and stay reachable by Tab.
 - Result buttons ignore activation for 1000 ms and keep their labels.
 - The gap pill and the record toast follow `/api/me` `best`.
-- Each row of the result table shows its head and its two actions. That covers completed, first run, record, tie, near, timeout and far.
-- The learning card shows the correct option, the pick and the sentence. It shows the correct option only for a too-fast pick. A completed run shows none.
+- Each row of the result table shows its head and its two actions. That covers first run, record, tie, near, timeout and far.
+- The learning card shows the correct option, the pick and the sentence. It shows the correct option only for a too-fast pick.
 - The share text holds name, score, dare and share link and no option text. The clipboard path shows "Kopiert!".
 - The first-visit layout shows for a null `lastName`; a failing `/api/me` shows the danger banner.
-- The share page names the sharer and dares one more; a share of 197 dares 197; a 404 shows the headline and a start; the start posts `fromShare: true` and opens the play route.
+- The share page names the sharer and dares one more; a 404 shows the headline and a start; the start posts `fromShare: true` and opens the play route.
 - The leaderboard pins the own row from `/api/me` when it is outside the list.
 - The resume banner shows on a reload mid-question. An expired open run shows the timeout result.
 - A network error while answering keeps the pick and retries; a later success continues the run. A retry after a lost response shows the stored outcome; a 409 shows the next state without an alert.

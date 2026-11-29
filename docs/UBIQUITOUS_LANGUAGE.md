@@ -54,6 +54,7 @@
 | Unverified draft | A stored draft whose fact check fails against the current vendored data after a refetch; it ships only as an edit with its own source. | blocked fact |
 | Paid batch | One `make content-draft SPEND=1` invocation, run after the owner approved its dry run. | job; run, which is a game term |
 | Run | One visitor's pass through freshly drawn questions, until the first wrong or late answer; its id is private. | game, round, session, attempt |
+| Cycle | A stretch of a run in which each pool country is the target at most once; it ends once every pool country was a target. | lap, pass |
 | Share id | A run's public id, which a share link carries instead of the private run id. | public run id, quiz id |
 | Share link | The public link `/s/<shareId>` that a share sends. | challenge link, invite |
 | Share page | The page a share link opens: the sharer's name and score, then a start of a fresh run. | challenge page, lobby |
@@ -63,7 +64,7 @@
 | Player key | The random key in the HttpOnly cookie `wtf_player` that identifies a player; the server stores only its hash. | session, token, user id |
 | Answer | The option a visitor picked for one question of a run, or a timeout. | result, guess |
 | Score | The number of correct answers of a run. | points, high score |
-| End reason | Why a run ended: `wrong`, `timeout` or `completed`. | status, outcome |
+| End reason | Why a run ended: `wrong` or `timeout`. | status, outcome |
 | Global leaderboard | The top 100 players of all time, each with their best visible ended run. | ranking, high-score list |
 | Hidden run | A run the owner removed from every leaderboard and share link. | banned, deleted |
 | Level | The difficulty step of a run position, 1 to 10: one per five questions, level 10 from question 46 on. It sets the question types a question can have; it stays on the server, and the UI never shows it. | stage, band, round; tier (a tier is a question type's difficulty) |

@@ -80,7 +80,7 @@ How a run holds its questions:
 - Questions are still drawn when the run first reaches a position, then stored.
   A reload shows the same question, and `make stats` still reads misses per question.
 - The locked run row serialises its questions. The insert race between two runs of one quiz is gone, and so is its handling.
-- "No country is the target twice" now holds per run.
+- The target cycle, each pool country at most once before any repeats, now holds per run.
 - A run gains a share id: a random UUID, unique, drawn at start like the run id.
 - A run gains `from_share`: true for a run started from a share page. Only `make stats` reads it.
 - A run loses its quiz id and its creator flag. The global index covers every visible run, not only creator runs.
@@ -161,7 +161,7 @@ Format of the share id:
 - With a found share it shows, from top:
   - `challengedBy` with the name in `accent`;
   - the score medallion with `inARow`;
-  - `target` with min(score + 1, 197);
+  - `target` with score + 1;
   - the name form, then one button that starts a run.
 - The button is a `HoldButton` labelled `holdToAccept` or `accept`, as screen 10's accept.
   A known `lastName` replaces the field with `playingAs` and `changeName`, as on home.
@@ -178,13 +178,12 @@ The result shows the first row whose condition holds. `gap` and "near" keep thei
 
 | # | Condition | Head | Subline | Sections, in order | Primary | Secondary |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | End reason `completed` | `headCompleted` | `scoreLine` | 197 gold squares | `shareCompleted` | `playAgain` |
-| 2 | `best.isNew` and `best.previous` null | `headFirst` | `scoreLine` | learning card | `shareRecord` | `playAgain` |
-| 3 | `best.isNew` | `headRecord` | `recordLine` | learning card | `shareRecord` | `playAgain` |
-| 4 | Score equals `best.previous` | `headTied` | `scoreLine` | learning card, gap bar | `playAgain` | `shareRun` |
-| 5 | Near | `headNearMiss` | `scoreLine` | learning card, gap bar | `playAgain` | `shareRun` |
-| 6 | End reason `timeout` | `headTimeout` | `scoreLine` | learning card | `playAgain` | `shareRun` |
-| 7 | Otherwise | `headOver` | `scoreLine` | learning card | `playAgain` | `shareRun` |
+| 1 | `best.isNew` and `best.previous` null | `headFirst` | `scoreLine` | learning card | `shareRecord` | `playAgain` |
+| 2 | `best.isNew` | `headRecord` | `recordLine` | learning card | `shareRecord` | `playAgain` |
+| 3 | Score equals `best.previous` | `headTied` | `scoreLine` | learning card, gap bar | `playAgain` | `shareRun` |
+| 4 | Near | `headNearMiss` | `scoreLine` | learning card, gap bar | `playAgain` | `shareRun` |
+| 5 | End reason `timeout` | `headTimeout` | `scoreLine` | learning card | `playAgain` | `shareRun` |
+| 6 | Otherwise | `headOver` | `scoreLine` | learning card | `playAgain` | `shareRun` |
 
 - These are today's own-run rows. They now cover every run, a run from a share page included.
 - `scoreLine` and `recordLine` always append the world rank, as every finished run has one.
@@ -204,7 +203,7 @@ Alternatives for a run started from a share page:
 - The sheet keeps its layout, its static `og.png` preview and its two actions.
 - `sheetBody` says what the link shows and that a friend plays a game of their own.
 - The share text is the name, the score, the daring line and the link. It names no question, option, country, level or strip.
-- One text serves every share action. A completed run's 197 says enough.
+- One text serves every share action.
 - The run strip goes entirely, as the share text is the only place that shows it.
 
 ### Copy
@@ -221,7 +220,7 @@ New or changed keys:
 | subWorld | Bestes Spiel je Spieler, aller Zeiten | Each player's best game, all time |
 
 - `challengedBy` and `inARow` keep their text. They move with the share page.
-- `target`'s `{n}` is min(score + 1, 197). No run scores more than the 197 pool countries.
+- `target`'s `{n}` is score + 1.
 - The share page reuses `headline`, `namePublic`, `playingAs`, `changeName`, `holdToAccept`, `accept`, `holdToStart` and `start`.
 - `sheetTitle` "Fordere jemanden heraus" and `shareRun` "Wer schafft mehr als {n}?" stay.
 
@@ -284,10 +283,9 @@ What a hide covers:
   Before the deploy, it runs once on a dev database with runs from both start routes; `make stats` must still list their misses.
 - Frontend feature tests with `FakeApi` and `renderRoute()`:
   - the share page with a found share shows name, score and the score plus one;
-  - a found share of 197 dares 197;
   - a 404 shows the headline and a start;
   - the start posts `fromShare: true` and opens the play route.
-- The result-head unit table shrinks to the seven rows. The share text unit test pins name, score and link, and no option text.
+- The result-head unit table shrinks to the six rows. The share text unit test pins name, score and link, and no option text.
 - The frontend's golden contract test parses the share golden with the share schema.
 - Fixtures follow the contract, with no test of their own:
   - the fake run and `FakeApi` defaults lose `quizId`, `quizRank` and `lastQuizId`;
