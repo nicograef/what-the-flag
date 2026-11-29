@@ -490,12 +490,12 @@ copy.md is followed, with these fixes:
 
 ### Acceptance criteria
 
-- [ ] Home states and the error banner: `cd frontend && pnpm vitest run src/features/play/home-page.test.tsx`.
-- [ ] The rule sentence and the stat pair are pinned: `cd frontend && pnpm vitest run src/features/play/home-page.test.tsx -t "rule sentence|stat pair|last name" | grep -E "Tests +[0-9]+ passed"`.
-- [ ] Share page: `cd frontend && pnpm vitest run src/features/share/share-page.test.tsx`.
-- [ ] Screens render: `cd frontend && flock /tmp/wtf-gate.lock env LD_LIBRARY_PATH=/tmp/wtf-ux/libs/usr/lib/x86_64-linux-gnu FONTCONFIG_FILE=/tmp/wtf-ux/fc/fonts.conf NODE_PATH=/tmp/wtf-ui-pw/node_modules node scripts/shoot-screens.cjs phase-4 home-first home-returning share not-found`.
+- [x] Home states and the error banner: `cd frontend && pnpm vitest run src/features/play/home-page.test.tsx`.
+- [x] The rule sentence and the stat pair are pinned: `cd frontend && pnpm vitest run src/features/play/home-page.test.tsx -t "rule sentence|stat pair|last name" | grep -E "Tests +[0-9]+ passed"`.
+- [x] Share page: `cd frontend && pnpm vitest run src/features/share/share-page.test.tsx`.
+- [x] Screens render: `cd frontend && flock /tmp/wtf-gate.lock env LD_LIBRARY_PATH=/tmp/wtf-ux/libs/usr/lib/x86_64-linux-gnu FONTCONFIG_FILE=/tmp/wtf-ux/fc/fonts.conf NODE_PATH=/tmp/wtf-ui-pw/node_modules node scripts/shoot-screens.cjs phase-4 home-first home-returning share not-found`.
   The lead compares with `Home-first`, `Home-returning`, `Share`, `Light-home` and `Light-returning`.
-- [ ] The full gate passes: `flock /tmp/wtf-gate.lock make check`.
+- [x] The full gate passes: `flock /tmp/wtf-gate.lock make check`.
 
 ## Phase 5: Leaderboard and the credits page
 
@@ -552,12 +552,12 @@ copy.md is followed, with these fixes:
 
 ### Acceptance criteria
 
-- [ ] Sheet behaviour: `cd frontend && pnpm vitest run src/features/play/play.test.tsx -t "share|copies" | grep -E "Tests +[0-9]+ passed"`.
-- [ ] Story layout unchanged: `cd frontend && pnpm vitest run src/features/play/story-image.test.ts`.
-- [ ] The painter reads no live tokens: `! grep -n getPropertyValue frontend/src/features/play/story-image.ts`.
-- [ ] Screens render: `cd frontend && flock /tmp/wtf-gate.lock env LD_LIBRARY_PATH=/tmp/wtf-ux/libs/usr/lib/x86_64-linux-gnu FONTCONFIG_FILE=/tmp/wtf-ux/fc/fonts.conf NODE_PATH=/tmp/wtf-ui-pw/node_modules node scripts/shoot-screens.cjs phase-6 share-sheet`.
+- [x] Sheet behaviour: `cd frontend && pnpm vitest run src/features/play/play.test.tsx -t "share|copies" | grep -E "Tests +[0-9]+ passed"`.
+- [x] Story layout unchanged: `cd frontend && pnpm vitest run src/features/play/story-image.test.ts`.
+- [x] The painter reads no live tokens: `! grep -n getPropertyValue frontend/src/features/play/story-image.ts`.
+- [x] Screens render: `cd frontend && flock /tmp/wtf-gate.lock env LD_LIBRARY_PATH=/tmp/wtf-ux/libs/usr/lib/x86_64-linux-gnu FONTCONFIG_FILE=/tmp/wtf-ux/fc/fonts.conf NODE_PATH=/tmp/wtf-ui-pw/node_modules node scripts/shoot-screens.cjs phase-6 share-sheet`.
   The lead compares with `Share-sheet`.
-- [ ] The full gate passes: `flock /tmp/wtf-gate.lock make check`.
+- [x] The full gate passes: `flock /tmp/wtf-gate.lock make check`.
 
 ## Phase 7: Contract: remove the old look and its docs
 
