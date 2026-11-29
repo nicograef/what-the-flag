@@ -30,10 +30,11 @@ func TestDryRun(t *testing.T) {
 		{Code: "DE", Request: request{User: "de input"}},
 	}
 	var out strings.Builder
-	if err := dryRun(context.Background(), &out, m, calls, []call{{Code: "FR"}}); err != nil {
+	if err := dryRun(context.Background(), &out, "claude-opus-5-5", m, calls, []call{{Code: "FR"}}); err != nil {
 		t.Fatal(err)
 	}
-	want := `call ML: 8123 input tokens; covered: P610 Q1454300
+	want := `model: claude-opus-5-5
+call ML: 8123 input tokens; covered: P610 Q1454300
 call DE: 9000 input tokens; covered: none
 skip FR: inputs unchanged since its recorded call
 2 calls, 1 skipped
