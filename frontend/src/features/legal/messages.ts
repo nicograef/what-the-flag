@@ -1,0 +1,141 @@
+import { defineMessages } from "@/lib/i18n/messages";
+
+/** The contact address for privacy requests, the same in both languages. */
+export const contactEmail = "graef.nico@gmail.com";
+
+export interface PrivacySection {
+  title: string;
+  paragraphs: string[];
+}
+
+export const messages = defineMessages<{
+  title: string;
+  intro: string;
+  contactLabel: string;
+  sections: PrivacySection[];
+}>({
+  de: {
+    title: "Datenschutz",
+    intro:
+      "What The Flag kommt ohne Konto, ohne Werbung und ohne Tracking aus. Hier steht, welche Daten trotzdem anfallen.",
+    contactLabel: "Kontakt",
+    sections: [
+      {
+        title: "Verantwortlich",
+        paragraphs: [
+          "Verantwortlich für diese Seite ist Nico Gräf. Fragen und Anträge zum Datenschutz gehen an die Adresse unter Kontakt.",
+        ],
+      },
+      {
+        title: "Aufruf der Seite",
+        paragraphs: [
+          "Der Server steht bei der netcup GmbH, Daimlerstraße 25, 76185 Karlsruhe. Um die Seite auszuliefern, verarbeitet er deine IP-Adresse.",
+          "Die IP-Adresse begrenzt außerdem die Zahl der Anfragen pro Anschluss und schützt so vor Missbrauch. Sie bleibt dafür nur kurz im Arbeitsspeicher und steht in keinem Protokoll und keiner Datenbank.",
+          "Das Server-Protokoll hält je Anfrage Zeitpunkt, Methode, Pfad, Statuscode und Dauer fest. Es ist auf wenige Megabyte begrenzt und überschreibt sich laufend.",
+          "Rechtsgrundlage ist das berechtigte Interesse an einem sicheren und stabilen Betrieb (Art. 6 Abs. 1 lit. f DSGVO).",
+        ],
+      },
+      {
+        title: "Spiel und Rangliste",
+        paragraphs: [
+          "Wenn du spielst, speichert der Server den Namen, den du eingibst, deine Fragen und Antworten mit ihren Zeitpunkten, die Punktzahl und das Ende des Laufs.",
+          "Name und Punktzahl erscheinen öffentlich in der Rangliste und auf Seiten, deren Link du teilst. Wähle deshalb einen Namen, der dich nicht erkennbar macht.",
+          "Die Daten bleiben gespeichert, solange es die Rangliste gibt oder bis du die Löschung verlangst. Sicherungen der Datenbank werden nach 14 Tagen gelöscht.",
+          "Rechtsgrundlage ist die Bereitstellung des Spiels, das du aufrufst (Art. 6 Abs. 1 lit. b DSGVO).",
+        ],
+      },
+      {
+        title: "Cookie",
+        paragraphs: [
+          "Beim ersten Lauf setzt der Server das Cookie „wtf_player“. Es enthält einen zufälligen Schlüssel und sonst nichts. Der Server speichert davon nur einen Hashwert.",
+          "Das Cookie ordnet deine Läufe deinem Browser zu: für deinen Rekord und deinen Platz in der Rangliste. Es gilt 400 Tage ab deinem letzten Besuch, und Skripte können es nicht lesen.",
+          "Es ist für diese Funktion unbedingt erforderlich und braucht deshalb keine Einwilligung (§ 25 Abs. 2 Nr. 2 TDDDG). Löschst du es, beginnst du als neue Spielerin oder neuer Spieler.",
+        ],
+      },
+      {
+        title: "Speicher im Browser",
+        paragraphs: [
+          "Dein Browser merkt sich die gewählte Sprache und ob du den Installationshinweis ausgeblendet hast. Für den schnellen Start legt er außerdem die Dateien der App ab.",
+          "Diese Daten bleiben auf deinem Gerät und werden nicht an den Server gesendet.",
+        ],
+      },
+      {
+        title: "Teilen und Links",
+        paragraphs: [
+          "Teilen öffnet das Teilen-Menü deines Geräts. Bild, Text und Link gehen an die App, die du dort auswählst; für sie gelten deren Regeln.",
+          "Die Seite bindet keine Inhalte Dritter ein: keine Analyse, keine Werbung, keine externen Schriften. Links zu anderen Seiten übertragen erst beim Anklicken Daten dorthin.",
+        ],
+      },
+      {
+        title: "Deine Rechte",
+        paragraphs: [
+          "Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch.",
+          "Schreib dafür an die Adresse unter Kontakt und nenne Namen und Punktzahl oder einen geteilten Link, damit sich dein Lauf finden lässt.",
+          "Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren, etwa an deinem Wohnort.",
+        ],
+      },
+    ],
+  },
+  en: {
+    title: "Privacy",
+    intro:
+      "What The Flag works without an account, without ads and without tracking. This page says which data it still handles.",
+    contactLabel: "Contact",
+    sections: [
+      {
+        title: "Controller",
+        paragraphs: [
+          "Nico Gräf is responsible for this site. Privacy questions and requests go to the address under Contact.",
+        ],
+      },
+      {
+        title: "Visiting the site",
+        paragraphs: [
+          "The server is hosted by netcup GmbH, Daimlerstraße 25, 76185 Karlsruhe, Germany. It processes your IP address to deliver the site.",
+          "The IP address also limits the number of requests per connection, which protects against abuse. For that it stays in memory for a short time and is written to no log and no database.",
+          "The server log records the time, method, path, status code and duration of each request. It is capped at a few megabytes and overwrites itself.",
+          "The legal basis is the legitimate interest in a secure and stable service (Art. 6(1)(f) GDPR).",
+        ],
+      },
+      {
+        title: "Game and leaderboard",
+        paragraphs: [
+          "When you play, the server stores the name you enter, your questions and answers with their times, the score and how the run ended.",
+          "Name and score appear publicly on the leaderboard and on pages whose link you share. So choose a name that does not identify you.",
+          "The data stays stored as long as the leaderboard exists or until you ask for deletion. Database backups are deleted after 14 days.",
+          "The legal basis is providing the game you open (Art. 6(1)(b) GDPR).",
+        ],
+      },
+      {
+        title: "Cookie",
+        paragraphs: [
+          "On your first run the server sets the cookie “wtf_player”. It holds a random key and nothing else. The server stores only a hash of it.",
+          "The cookie links your runs to your browser: for your record and your place on the leaderboard. It lasts 400 days from your last visit, and scripts cannot read it.",
+          "It is strictly necessary for this feature and therefore needs no consent (Section 25(2) no. 2 TDDDG). If you delete it, you start as a new player.",
+        ],
+      },
+      {
+        title: "Browser storage",
+        paragraphs: [
+          "Your browser remembers the chosen language and whether you hid the install hint. For a fast start it also keeps the app's files.",
+          "This data stays on your device and is not sent to the server.",
+        ],
+      },
+      {
+        title: "Sharing and links",
+        paragraphs: [
+          "Sharing opens your device's share menu. Image, text and link go to the app you pick there; its rules apply.",
+          "The site embeds no third-party content: no analytics, no ads, no external fonts. Links to other sites send data there only when you follow them.",
+        ],
+      },
+      {
+        title: "Your rights",
+        paragraphs: [
+          "You have the right to access, rectification, erasure, restriction of processing, data portability and objection.",
+          "Write to the address under Contact and name your name and score or a shared link, so your run can be found.",
+          "You may also complain to a data protection authority, for example where you live.",
+        ],
+      },
+    ],
+  },
+});

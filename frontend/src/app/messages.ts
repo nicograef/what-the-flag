@@ -58,7 +58,7 @@ export const messages = defineMessages({
     licenceText:
       "Die Spieldaten stehen unter der ODbL 1.0, der Code unter der MIT-Lizenz.",
     noticeLink: "Alle Angaben im Detail",
-    legalTitle: "Impressum und Datenschutz",
+    privacyLink: "Datenschutz",
     sources: sources({
       "mledoze/countries": "Länderdaten",
       Wikidata: "Hauptstädte und Geografie",
@@ -87,7 +87,7 @@ export const messages = defineMessages({
     licenceText:
       "The game data is under the ODbL 1.0, the code under the MIT licence.",
     noticeLink: "All details",
-    legalTitle: "Imprint and privacy",
+    privacyLink: "Privacy",
     sources: sources({
       "mledoze/countries": "Country data",
       Wikidata: "Capitals and geography",

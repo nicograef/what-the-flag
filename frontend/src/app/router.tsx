@@ -2,6 +2,7 @@ import { createBrowserRouter, type RouteObject } from "react-router";
 import { CreditsPage } from "@/app/credits-page";
 import { Layout } from "@/app/layout";
 import { NotFoundPage } from "@/app/not-found-page";
+import { PrivacyPage } from "@/features/legal/privacy-page";
 import { LeaderboardPage } from "@/features/leaderboard/leaderboard-page";
 import { HomePage } from "@/features/play/home-page";
 import { PlayPage } from "@/features/play/play-page";
@@ -16,6 +17,7 @@ export const routes: RouteObject[] = [
       { path: "leaderboard", element: <LeaderboardPage /> },
       { path: "s/:shareId", element: <SharePage /> },
       { path: "credits", element: <CreditsPage /> },
+      { path: "privacy", element: <PrivacyPage /> },
       { path: "*", element: <NotFoundPage /> },
     ],
   },

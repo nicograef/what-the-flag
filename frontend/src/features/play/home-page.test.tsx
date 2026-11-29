@@ -227,7 +227,7 @@ it("credits: the page lists the six data sources", async () => {
   ).toHaveAttribute("href", expect.stringMatching(/\/NOTICE$/));
 });
 
-it("credits: the link shows on home and the share page only", async () => {
+it("credits and privacy: the links show on home and the share page only", async () => {
   const api = server()
     .respond("GET /api/leaderboard", { top: [] })
     .fail("GET /api/shares/x", 404, "share_not_found");
@@ -238,9 +238,13 @@ it("credits: the link shows on home and the share page only", async () => {
     expect(
       screen.getByRole("link", { name: "Daten & Lizenzen" }),
     ).toHaveAttribute("href", "/credits");
+    expect(screen.getByRole("link", { name: "Datenschutz" })).toHaveAttribute(
+      "href",
+      "/privacy",
+    );
     unmount();
   }
-  for (const path of ["/leaderboard", "/nope", "/credits"]) {
+  for (const path of ["/leaderboard", "/nope", "/credits", "/privacy"]) {
     const { unmount } = renderRoute(path, { api });
     expect(
       screen.queryByRole("link", { name: "Daten & Lizenzen" }),

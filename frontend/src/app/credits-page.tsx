@@ -7,7 +7,7 @@ const noticeUrl = "https://github.com/nicograef/what-the-flag/blob/main/NOTICE";
 
 const sectionTitle = "text-[15px] font-extrabold text-emphasis";
 
-/** The data sources and licences the data licence requires, and the reserved legal section. */
+/** The data sources and licences the data licence requires. */
 export function CreditsPage(): ReactNode {
   const t = useMessages(messages);
 
@@ -61,11 +61,6 @@ export function CreditsPage(): ReactNode {
           {t.noticeLink}
           <ArrowUpRight aria-hidden="true" className="size-4" strokeWidth={3} />
         </a>
-      </section>
-      <section aria-labelledby="legal">
-        <h2 id="legal" className={sectionTitle}>
-          {t.legalTitle}
-        </h2>
       </section>
     </div>
   );

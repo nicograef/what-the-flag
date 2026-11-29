@@ -129,6 +129,7 @@ const steps = {
   },
   leaderboard: async () => {},
   credits: async () => {},
+  privacy: async () => {},
 };
 
 async function main() {

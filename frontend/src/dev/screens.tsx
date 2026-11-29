@@ -321,6 +321,10 @@ const screens: Record<string, (api: FakeApi) => string> = {
     api.respond("GET /api/me", returning);
     return "/credits";
   },
+  privacy: (api) => {
+    api.respond("GET /api/me", returning);
+    return "/privacy";
+  },
 };
 
 const id = new URLSearchParams(location.search).get("screen") ?? "legend";
