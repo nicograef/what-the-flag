@@ -182,18 +182,46 @@ it("shows the not-found page on an unknown path", async () => {
   ).toBeInTheDocument();
 });
 
-it("shows the credit line on every route but play", async () => {
+it("credits: the page lists the six data sources", async () => {
+  renderRoute("/credits", { api: server() });
+
+  expect(
+    screen.getByRole("heading", { level: 1, name: "Daten & Lizenzen" }),
+  ).toBeInTheDocument();
+  const sources = within(
+    screen.getByRole("region", { name: "Quellen" }),
+  ).getAllByRole("listitem");
+  expect(sources.map((li) => li.textContent)).toEqual([
+    "mledoze/countriesLänderdatenODbL 1.0",
+    "WikidataHauptstädte und GeografieCC0 1.0",
+    "Unicode CLDRNamen von Ländern und SprachenUnicode 3.0",
+    "WikipediaFaktenCC BY-SA 4.0",
+    "WiktionaryWörterCC BY-SA 4.0",
+    "flag-iconsFlaggenMIT",
+  ]);
+  expect(
+    screen.getByRole("link", { name: "Alle Angaben im Detail" }),
+  ).toHaveAttribute("href", expect.stringMatching(/\/NOTICE$/));
+});
+
+it("credits: the link shows on home and the share page only", async () => {
   const api = server()
     .respond("GET /api/leaderboard", { top: [] })
     .fail("GET /api/shares/x", 404, "share_not_found");
   const { runId } = fakeRun(api, sampleQuestions);
 
-  for (const path of ["/", "/s/x", "/leaderboard", "/nope"]) {
+  for (const path of ["/", "/s/x"]) {
     const { unmount } = renderRoute(path, { api });
-    expect(screen.getByRole("link", { name: /Länderdaten/ })).toHaveAttribute(
-      "href",
-      expect.stringMatching(/\/NOTICE$/),
-    );
+    expect(
+      screen.getByRole("link", { name: "Daten & Lizenzen" }),
+    ).toHaveAttribute("href", "/credits");
+    unmount();
+  }
+  for (const path of ["/leaderboard", "/nope", "/credits"]) {
+    const { unmount } = renderRoute(path, { api });
+    expect(
+      screen.queryByRole("link", { name: "Daten & Lizenzen" }),
+    ).not.toBeInTheDocument();
     unmount();
   }
 
@@ -202,7 +230,7 @@ it("shows the credit line on every route but play", async () => {
     name: "Welches Land hat diese Flagge?",
   });
   expect(
-    screen.queryByRole("link", { name: /Länderdaten/ }),
+    screen.queryByRole("link", { name: "Daten & Lizenzen" }),
   ).not.toBeInTheDocument();
 });
 

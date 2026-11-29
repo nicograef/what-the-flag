@@ -4,9 +4,11 @@ import { Outlet, useMatch } from "react-router";
 import { Footer } from "@/app/footer";
 import { Navbar } from "@/app/navbar";
 
-/** The play route has no site header and no credit line; its own header takes the top inset. */
+/** The play route has no site header; its own header takes the top inset. Only home and the share page have the footer. */
 export function Layout(): ReactNode {
   const playing = useMatch("/play/:runId") !== null;
+  const home = useMatch("/") !== null;
+  const share = useMatch("/s/:shareId") !== null;
 
   return (
     <div className={cn("flex flex-col", playing ? "h-dvh" : "min-h-svh")}>
@@ -21,7 +23,7 @@ export function Layout(): ReactNode {
       >
         <Outlet />
       </main>
-      {!playing && <Footer />}
+      {(home || share) && <Footer />}
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { createBrowserRouter, type RouteObject } from "react-router";
+import { CreditsPage } from "@/app/credits-page";
 import { Layout } from "@/app/layout";
 import { NotFoundPage } from "@/app/not-found-page";
 import { LeaderboardPage } from "@/features/leaderboard/leaderboard-page";
@@ -14,6 +15,7 @@ export const routes: RouteObject[] = [
       { path: "play/:runId", element: <PlayPage /> },
       { path: "leaderboard", element: <LeaderboardPage /> },
       { path: "s/:shareId", element: <SharePage /> },
+      { path: "credits", element: <CreditsPage /> },
       { path: "*", element: <NotFoundPage /> },
     ],
   },
