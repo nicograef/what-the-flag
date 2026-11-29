@@ -16,14 +16,17 @@ const copiedMs = 2000;
  */
 export function ShareSheet({
   opener,
-  text,
+  message,
+  url,
   story,
   onClose,
 }: {
   /** The share button that opened the sheet; null while it is closed. */
   opener: HTMLElement | null;
-  /** The whole message, link included. */
-  text: string;
+  /** The daring line, without the link. */
+  message: string;
+  /** The share link. */
+  url: string;
   story: StoryRun;
   onClose: () => void;
 }): ReactNode {
@@ -31,9 +34,7 @@ export function ShareSheet({
   const app = useMessages(appMessages);
   const [copied, setCopied] = useState(false);
   const native = typeof navigator.share === "function";
-  const cut = text.lastIndexOf("\n");
-  const message = text.slice(0, cut);
-  const link = text.slice(cut + 1);
+  const text = `${message}\n${url}`;
 
   useEffect(() => {
     if (!copied) return;
@@ -67,8 +68,7 @@ export function ShareSheet({
     >
       <p className="rounded bg-background px-4 py-3.5 text-[17px] leading-[1.4] font-semibold [overflow-wrap:anywhere]">
         {message}
-        <br />
-        <span className="text-foreground-muted">{link}</span>
+        <span className="block truncate text-foreground-muted">{url}</span>
       </p>
       {native && (
         <Button onClick={() => void share()} className="w-full">

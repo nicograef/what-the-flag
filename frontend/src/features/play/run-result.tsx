@@ -200,7 +200,7 @@ export function RunResult({
       </div>
       <ShareSheet
         opener={opener}
-        text={buildShareText(locale, {
+        {...buildShareText(locale, {
           name: run.name,
           score,
           shareId: result.shareId,

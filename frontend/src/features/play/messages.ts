@@ -70,7 +70,7 @@ export const messages = defineMessages<{
   shareNative: string;
   copy: string;
   copied: string;
-  shareText: (name: string, n: number, url: string) => string;
+  shareText: (name: string, n: number) => string;
   storyShare: string;
   storySave: string;
   storyAlt: (name: string, n: number) => string;
@@ -201,8 +201,8 @@ export const messages = defineMessages<{
     shareNative: "Teilen",
     copy: "Text und Link kopieren",
     copied: "Kopiert!",
-    shareText: (name, n, url) =>
-      `${name} schafft ${n} in Folge bei What The Flag. Und du?\n${url}`,
+    shareText: (name, n) =>
+      `${name} schafft ${n} in Folge bei What The Flag. Und du?`,
     storyShare: "Als Story teilen",
     storySave: "Story-Bild speichern",
     storyAlt: (name, n) => `Story-Bild: ${name} mit ${n} in Folge`,
@@ -344,8 +344,8 @@ export const messages = defineMessages<{
     shareNative: "Share",
     copy: "Copy text and link",
     copied: "Copied!",
-    shareText: (name, n, url) =>
-      `${name} got ${n} in a row on What The Flag. Can you beat that?\n${url}`,
+    shareText: (name, n) =>
+      `${name} got ${n} in a row on What The Flag. Can you beat that?`,
     storyShare: "Share to your story",
     storySave: "Save story image",
     storyAlt: (name, n) => `Story image: ${name} with ${n} in a row`,
