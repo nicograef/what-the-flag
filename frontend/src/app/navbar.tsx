@@ -7,7 +7,7 @@ import { useLocale } from "@/lib/i18n/locale";
 import { useMessages } from "@/lib/i18n/messages";
 
 const control =
-  "flex h-11 min-w-11 items-center justify-center rounded-chip px-2 font-extrabold text-foreground hover:bg-surface";
+  "flex size-11 items-center justify-center rounded text-base font-extrabold text-foreground";
 
 /** The site header: the wordmark, the leaderboard link (except on the leaderboard) and the language switch. */
 export function Navbar(): ReactNode {
@@ -18,18 +18,23 @@ export function Navbar(): ReactNode {
 
   return (
     <header className="pt-[env(safe-area-inset-top)]">
-      <nav className="mx-auto flex h-14 max-w-md items-center justify-between px-4">
+      <nav className="mx-auto flex h-14 max-w-md items-center justify-between pr-3 pl-5">
         <Link
           to="/"
-          className="-ml-1 flex h-11 items-center gap-2 rounded-chip px-1 text-xl font-extrabold whitespace-nowrap"
+          className="flex min-h-11 items-center gap-2 rounded text-xl font-black whitespace-nowrap font-stretch-[75%]"
         >
-          <svg aria-hidden="true" viewBox="0 0 32 32" className="size-[26px]">
-            <path className="fill-foreground-muted" d={brandMark.pole} />
-            <path className="fill-accent" d={brandMark.pennant} />
+          <svg aria-hidden="true" viewBox="0 0 32 32" className="size-6">
+            <path className="fill-outline" d={brandMark.pole} />
+            {/* The stroke is gold on gold in dark and the navy edge the light ground needs. */}
+            <path
+              className="fill-accent stroke-action"
+              strokeWidth={1.5}
+              d={brandMark.pennant}
+            />
           </svg>
           {t.brand}
         </Link>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center">
           {!onLeaderboard && (
             <Link
               to="/leaderboard"

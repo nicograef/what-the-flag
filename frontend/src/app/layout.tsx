@@ -18,7 +18,9 @@ export function Layout(): ReactNode {
           "mx-auto flex w-full max-w-md flex-1 flex-col px-5",
           playing
             ? "min-h-0 overflow-y-auto overscroll-y-contain pt-[max(1rem,env(safe-area-inset-top))]"
-            : "pt-2 pb-6",
+            : home || share
+              ? "pt-2 pb-1"
+              : "pt-2 pb-6",
         )}
       >
         <Outlet />

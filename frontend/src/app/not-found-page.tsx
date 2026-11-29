@@ -11,7 +11,9 @@ export function NotFoundPage(): ReactNode {
 
   return (
     <EmptyState icon={<Flag />}>
-      <h1 className="text-3xl font-extrabold">{t.notFound}</h1>
+      <h1 className="text-[32px] leading-none font-black text-balance font-stretch-[75%]">
+        {t.notFound}
+      </h1>
       <Link to="/" className={`${buttonClass()} w-full`}>
         {t.backHome}
       </Link>

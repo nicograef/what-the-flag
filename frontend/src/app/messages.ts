@@ -49,6 +49,7 @@ export const messages = defineMessages({
     leaderboard: "Rangliste",
     switchLocale: "English",
     switchLocaleShort: "EN",
+    owner: "Nico Gräf",
     creditsLink: "Daten & Lizenzen",
     creditsIntro:
       "What The Flag baut auf offenen Daten auf. Danke an alle, die sie pflegen.",
@@ -77,6 +78,7 @@ export const messages = defineMessages({
     leaderboard: "Leaderboard",
     switchLocale: "Deutsch",
     switchLocaleShort: "DE",
+    owner: "Nico Gräf",
     creditsLink: "Data & licences",
     creditsIntro:
       "What The Flag is built on open data. Thanks to everyone who maintains it.",
