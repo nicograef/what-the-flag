@@ -75,6 +75,8 @@
   --color-action-ink: var(--action-ink);
   --color-outline: var(--outline);
   --color-timer-track: var(--timer-track);
+  /* The home flag grid's question-mark tile shares the timer track's two values. */
+  --color-tile: var(--timer-track);
   --color-timer-fill: var(--timer-fill);
   --color-success: var(--success);
   --color-success-ink: var(--success-ink);

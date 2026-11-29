@@ -59,7 +59,7 @@ export function FlagGrid(): ReactNode {
           )}
         </div>
       ))}
-      <div className="theme-dark flex aspect-[4/3] items-center justify-center bg-option">
+      <div className="flex aspect-[4/3] items-center justify-center bg-tile">
         <span className="text-[44px] font-black text-accent font-stretch-[75%]">
           ?
         </span>
