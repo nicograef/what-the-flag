@@ -1,7 +1,5 @@
-/* "WTF Scripts" covers every non-Latin script of the phrase words; each face loads only when a word needs it.
-   The service worker leaves out every noto- file, so none of them weighs on the first load.
-   Every face declares weight 700: a browser joins only one weight's faces into a family's lookup, and the
-   Vai and Tifinagh files, which exist only at 400, would otherwise drop out for bold words. */
+/* "WTF Scripts" covers every non-Latin script of the phrase words; unicode-range keeps each face off the first load.
+   The service worker leaves out every noto- file, so no face enters the offline cache. */
 
 /* Japanese, Chinese and Korean share Han code points, so the word's lang picks their family.
    noto-cjk.css declares the families and loads with the first card that needs them. */
@@ -278,6 +276,7 @@
   unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
 }
 
+/* Tifinagh and Vai exist only at 400; they declare 700 because a family's lookup joins one weight's faces only. */
 @font-face {
   font-family: "WTF Scripts";
   font-style: normal;
