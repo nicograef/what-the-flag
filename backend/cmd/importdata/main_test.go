@@ -171,7 +171,7 @@ func clearJudgements(t *testing.T, root string, names ...string) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer r.Close()
+	defer func() { _ = r.Close() }()
 	for _, name := range names {
 		var file map[string]json.RawMessage
 		raw, err := r.ReadFile(name)
