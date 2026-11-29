@@ -22,7 +22,7 @@ export function InstallRow({ onGone }: { onGone: () => void }): ReactNode {
     <div className="flex items-center">
       <button
         type="button"
-        className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded text-[15px] text-foreground"
+        className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded text-[15px] text-foreground-muted"
         onClick={(event) => {
           if (offer === "steps") {
             setOpener(event.currentTarget);
