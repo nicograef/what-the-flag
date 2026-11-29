@@ -68,7 +68,7 @@ var rank = map[Attr]int{
 	AttrLanguage:         4,
 	AttrCurrency:         5,
 	AttrCallingCode:      7,
-	AttrRegionalLanguage: 9,
+	AttrRegionalLanguage: 8,
 }
 
 // newType returns the type with its tier: the higher subject rank, plus 2 for a chain, whose prompt and answer

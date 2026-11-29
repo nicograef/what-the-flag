@@ -8,7 +8,7 @@ Terms are defined in [UBIQUITOUS_LANGUAGE.md](UBIQUITOUS_LANGUAGE.md).
 
 A question asks about one target country and shows four options; exactly one is correct.
 A NOT question shows three options that hold the relation; the correct option is the one that does not. Its sentence and a NICHT/NOT pill on the prompt mark it.
-It pairs a prompt attribute with an answer attribute. Each question type has a difficulty tier. Each subject has a rank: flag, name and continent 1, capital 2, neighbour 3, official language 4, currency 5, calling code 7, regional language 9. A type's tier is the higher rank of its two subjects, plus 2 for a chain, where neither side is the name, plus 1 for NOT. Tier 8 holds no type:
+It pairs a prompt attribute with an answer attribute. Each question type has a difficulty tier. Each subject has a rank: flag, name and continent 1, capital 2, neighbour 3, official language 4, currency 5, calling code 7, regional language 8. A type's tier is the higher rank of its two subjects, plus 2 for a chain, where neither side is the name, plus 1 for NOT:
 
 | Tier | Question types (prompt → answer) |
 | --- | --- |
@@ -19,7 +19,8 @@ It pairs a prompt attribute with an answer attribute. Each question type has a d
 | 5 | name → currency, currency → name, name → NOT official language, capital → neighbour |
 | 6 | currency → NOT name, flag → official language, capital → official language, capital → NOT neighbour |
 | 7 | name → calling code, calling code → name, flag → currency, capital → currency |
-| 9 | regional language → name, calling code → capital, calling code → neighbour |
+| 8 | regional language → name |
+| 9 | calling code → capital, calling code → neighbour |
 | 10 | calling code → NOT neighbour |
 
 A run climbs one level every five questions. The level stays on the server; the player never sees it.

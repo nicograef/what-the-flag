@@ -184,7 +184,7 @@ func TestFirstLevels(t *testing.T) {
 		{"chain", func(ty QuestionType) bool { return ty.Prompt != AttrName && ty.Answer != AttrName }, 3},
 		{"neighbour", has(AttrNeighbour), 3},
 		{"calling-code", has(AttrCallingCode), 7},
-		{"regional-language", has(AttrRegionalLanguage), 9},
+		{"regional-language", has(AttrRegionalLanguage), 8},
 	} {
 		for level := 1; level <= maxLevel; level++ {
 			if asks := slices.ContainsFunc(window(level), tt.is); asks != (level >= tt.first) {
@@ -204,7 +204,7 @@ func TestTiers(t *testing.T) {
 		"name_currency": 5, "currency_name": 5, "name_not_language": 5, "capital_neighbour": 5,
 		"currency_not_name": 6, "flag_language": 6, "capital_language": 6, "capital_not_neighbour": 6,
 		"name_calling_code": 7, "calling_code_name": 7, "flag_currency": 7, "capital_currency": 7,
-		"regional_language_name": 9, "calling_code_capital": 9, "calling_code_neighbour": 9,
+		"regional_language_name": 8, "calling_code_capital": 9, "calling_code_neighbour": 9,
 		"calling_code_not_neighbour": 10,
 	}
 	got := map[string]int{}
