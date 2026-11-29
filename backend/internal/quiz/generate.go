@@ -99,6 +99,7 @@ type varietyStep struct {
 // target and one of its cases, each uniformly. When nothing fits it retries with every type. Each pass relaxes the variety
 // rules in steps: no type twice in a row, no language or currency the correct answer twice within varietyWindow
 // positions, and the NOT cap: no NOT question after a NOT question nor beyond the level's notMax within notSpan positions.
+// A level whose notMax is 0 never relaxes the NOT cap within its window.
 // It returns errQuizExhausted when every pool country was a target.
 func Generate(cat Catalogue, stored []Question, rnd Rand) (Question, error) {
 	pool := cat.Pool()
@@ -148,8 +149,12 @@ func Generate(cat Catalogue, stored []Question, rnd Rand) (Question, error) {
 		steps = append(steps, varietyStep{})
 	}
 	targets := make([]*country.Country, 0, len(unused))
-	for _, pass := range passes {
+	for p, pass := range passes {
 		for _, step := range steps {
+			// A level without NOT questions keeps them out of its window; only the pass over every type may ask one.
+			if p == 0 && notMax(level) == 0 && !step.skipNot {
+				continue
+			}
 			for _, t := range weightedOrder(pass, level, rnd) {
 				if t == step.skip || (step.skipNot && t.Not) {
 					continue

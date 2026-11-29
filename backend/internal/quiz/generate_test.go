@@ -332,6 +332,13 @@ func fiveCountries(t *testing.T) {
 		regional[i].Languages = nil
 	}
 	regional[0].RegionalLanguages = []string{"rAA"}
+	// notFirst leaves the level 1 window only region_not_name, as AA alone lies outside R1; regional_language_name
+	// fits beyond the window.
+	notFirst := slices.Clone(regional)
+	for i := range notFirst {
+		notFirst[i].Region = "R1"
+	}
+	notFirst[0].Region = "R2"
 	three := fivePool("R1", "R2", "R3", "R4", "R5")[:3]
 	// AA's look-alikes must stay inside the pool, as the importer guarantees; DD and EE are cut off.
 	three[0].Lookalikes = []string{"BB", "CC"}
@@ -348,6 +355,8 @@ func fiveCountries(t *testing.T) {
 		{"no other type fits, so the type repeats", sparse(), repeated,
 			func(q Question) bool { return q.Type.ID() == "name_language" }, nil},
 		{"no window type fits, so any type does", regional, others,
+			func(q Question) bool { return q.Type.ID() == "regional_language_name" }, nil},
+		{"a level without NOT questions asks beyond its window first", notFirst, others,
 			func(q Question) bool { return q.Type.ID() == "regional_language_name" }, nil},
 		{"no type has three distractors", three, asked("BB", "CC"), nil, errPoolTooSmall},
 	}
