@@ -1,5 +1,4 @@
-// Screenshots every harness screen in both themes at two phone sizes.
-// Usage: node scripts/shoot-screens.cjs <out-dir> [ids…]; writes /tmp/wtf-ui/<out-dir>/<id>-<theme>-<w>x<h>.png.
+// Usage: node scripts/shoot-screens.cjs <out-dir> [ids…]; writes /tmp/wtf-ui/<out-dir>/<id>-<theme>-<w>x<h>.png per theme and phone size.
 // Playwright comes through NODE_PATH, which only CommonJS honours.
 const fs = require("node:fs");
 const path = require("node:path");
