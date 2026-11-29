@@ -57,7 +57,8 @@ The interface speaks German and English and works on a phone first.
 ## Sharing
 
 - The share text holds the name, the score, a dare and the share link `/s/<shareId>`. It names no question, option or country.
-- `index.html` carries fixed Open Graph tags and the static `og.png`; there is no personal link preview.
+- A known link-preview crawler on a share link gets a personal link preview: the sharer's name, score and target.
+  Every other page keeps the fixed Open Graph tags of `index.html` and the static `og.png`.
 - The share sheet, the story image and the link preview are in [prd-sharing.md](prd-sharing.md).
 - `GET /api/shares/{id}` answers an unparsable, unknown, hidden or unfinished share alike, with 404 `share_not_found`.
 - `fromShare` on a run start is a client claim. It feeds one statistic and changes no rule.
@@ -65,7 +66,7 @@ The interface speaks German and English and works on a phone first.
 ## Abuse protection and owner tools
 
 - Run starts are rate limited per client address, generous enough for a school class behind one address, plus one global bucket.
-- Leaderboard and share reads share one per-address bucket.
+- Leaderboard and share reads share one per-address bucket. The two preview routes take a separate preview bucket.
 - The client key is the last `X-Forwarded-For` hop, IPv6 per /64 (D10). Each IPv6 /48 has four times the per-client limit.
 - Client addresses live only in process memory.
 - An answer within 300 ms counts as wrong. A determined bot with a lookup table can still post a high score.
@@ -88,6 +89,8 @@ The contract goldens in `backend/internal/contract/testdata/` pin every response
 | `GET /leaderboard` | The global top 100 players; rate limited |
 | `GET /me` | The requester's player: `{ lastName, best, worldRank, worldBest }` |
 | `GET /shares/{id}` | `{ name, score }` of an ended, visible run; never reads or sets the player cookie; rate limited |
+| `GET /shares/{id}/preview` | The link preview page a crawler gets for a share link; never reads or sets the player cookie; rate limited |
+| `GET /shares/{id}/preview.png` | The link preview's 1200×630 image; never reads or sets the player cookie; rate limited |
 
 ## Frontend
 

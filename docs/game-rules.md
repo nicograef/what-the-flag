@@ -105,6 +105,7 @@ A finished run with a score above 0 can be shared as a share link.
 
 - A share link shows the name and score of an ended, visible run, and starts a fresh, independent run.
 - A hidden, unknown or unfinished run's link names nobody; its page still starts a run.
+- In chats, a share link of an ended, visible run previews the sharer's name, score and target.
 
 ## Leaderboard
 
