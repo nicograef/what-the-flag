@@ -16,9 +16,9 @@ It pairs a prompt attribute with an answer attribute. Each question type has a d
 | 2 | name → capital, capital → name, flag → continent |
 | 3 | name → currency, capital → continent, name → neighbour |
 | 4 | flag → capital, capital → flag, name → official language |
-| 5 | name → calling code, calling code → name, continent → NOT name |
-| 6 | flag → currency, name → NOT neighbour, currency → name |
-| 7 | capital → currency, capital → neighbour, currency → NOT name |
+| 5 | continent → NOT name, flag → currency |
+| 6 | currency → name, name → NOT neighbour, capital → currency |
+| 7 | name → calling code, calling code → name, capital → neighbour, currency → NOT name |
 | 8 | flag → official language, capital → official language, calling code → capital, name → NOT official language |
 | 9 | regional language → name, capital → NOT neighbour, calling code → neighbour |
 | 10 | calling code → NOT neighbour |

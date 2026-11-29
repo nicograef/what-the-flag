@@ -201,16 +201,16 @@ Besides the window, each level changes at most one lever.
 
 | Level | Questions | Type tiers | Types | Groups | NOT max in 5 | NOT types in the window | Referring prompts |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 1–5 | 1–5 | 15 | continent | 0 | `region_not_name` | flag, capital |
-| 2 | 6–10 | 1–5 | 15 | continent | 0 | `region_not_name` | flag, capital |
-| 3 | 11–15 | 1–5 | 15 | continent | 0 | `region_not_name` | flag, capital |
-| 4 | 16–20 | 2–6 | 15 | subregion | 0 | `region_not_name`, `name_not_neighbour` | flag, capital |
+| 1 | 1–5 | 1–5 | 14 | continent | 0 | `region_not_name` | flag, capital |
+| 2 | 6–10 | 1–5 | 14 | continent | 0 | `region_not_name` | flag, capital |
+| 3 | 11–15 | 1–5 | 14 | continent | 0 | `region_not_name` | flag, capital |
+| 4 | 16–20 | 2–6 | 14 | subregion | 0 | `region_not_name`, `name_not_neighbour` | flag, capital |
 | 5 | 21–25 | 3–7 | 15 | subregion | 1 | `region_not_name`, `name_not_neighbour`, `currency_not_name` | flag, capital |
 | 6 | 26–30 | 4–8 | 16 | subregion | 1 | `region_not_name`, `name_not_neighbour`, `currency_not_name`, `name_not_language` | flag, capital, calling code |
 | 7 | 31–35 | 5–9 | 16 | subregion | 1 | `region_not_name`, `name_not_neighbour`, `currency_not_name`, `name_not_language`, `capital_not_neighbour` | flag, capital, calling code; capital with NOT |
-| 8 | 36–40 | 6–10 | 14 | subregion | 1 | `name_not_neighbour`, `currency_not_name`, `name_not_language`, `capital_not_neighbour`, `calling_code_not_neighbour` | flag, capital, calling code; capital and calling code with NOT |
-| 9 | 41–45 | 6–10 | 14 | subregion | 1 | as level 8 | as level 8 |
-| 10 | 46+ | 6–10 | 14 | subregion | 2 | as level 8 | as level 8 |
+| 8 | 36–40 | 6–10 | 15 | subregion | 1 | `name_not_neighbour`, `currency_not_name`, `name_not_language`, `capital_not_neighbour`, `calling_code_not_neighbour` | flag, capital, calling code; capital and calling code with NOT |
+| 9 | 41–45 | 6–10 | 15 | subregion | 1 | as level 8 | as level 8 |
+| 10 | 46+ | 6–10 | 15 | subregion | 2 | as level 8 | as level 8 |
 
 A NOT maximum of 0 keeps the NOT types of the window out of levels 1 to 4 while another type fits.
 
@@ -223,12 +223,12 @@ A NOT maximum of 0 keeps the NOT types of the window out of levels 1 to 4 while 
 | 3 | `name_currency`, `capital_region` | Today |
 | 3 | `name_neighbour` | E12 |
 | 4 | `flag_capital`, `capital_flag`, `name_language` | Today |
-| 5 | `name_calling_code`, `calling_code_name` | E10 |
 | 5 | `region_not_name` | E11 |
-| 6 | `flag_currency` | Today |
+| 5 | `flag_currency` | Today |
 | 6 | `currency_name` | E14 |
 | 6 | `name_not_neighbour` | E12 |
-| 7 | `capital_currency` | Today |
+| 6 | `capital_currency` | Today |
+| 7 | `name_calling_code`, `calling_code_name` | E10 |
 | 7 | `capital_neighbour` | E12 |
 | 7 | `currency_not_name` | E14 |
 | 8 | `flag_language`, `capital_language` | Today |

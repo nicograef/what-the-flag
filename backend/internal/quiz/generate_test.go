@@ -136,6 +136,18 @@ func TestWindow(t *testing.T) {
 	}
 }
 
+// TestCallingCodesFromLevel5 pins the owner's ruling: players meet no calling-code type before level 5.
+func TestCallingCodesFromLevel5(t *testing.T) {
+	for level := 1; level <= 5; level++ {
+		asks := slices.ContainsFunc(window(level), func(ty QuestionType) bool {
+			return ty.Prompt == AttrCallingCode || ty.Answer == AttrCallingCode
+		})
+		if asks != (level == 5) {
+			t.Errorf("level %d: window asks a calling-code type = %t, want %t", level, asks, level == 5)
+		}
+	}
+}
+
 func TestTypeWeight(t *testing.T) {
 	for _, tt := range []struct{ level, tier, want int }{
 		{1, 1, 3}, {1, 2, 2}, {1, 3, 1}, {1, 5, 1},
