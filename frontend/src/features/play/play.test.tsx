@@ -5,7 +5,15 @@ import {
   waitFor,
   within,
 } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+  type Mock,
+} from "vitest";
 import {
   fakeRun,
   sampleQuestions,
@@ -761,23 +769,35 @@ async function shareAfterOne(
 const sharedText = (shareId: string): string =>
   `Ada schafft 1 in Folge bei What The Flag. Und du?\n${window.location.origin}/s/${shareId}`;
 
-it("shares the run through the system share sheet", async () => {
-  const share = vi.fn<(data: ShareData) => Promise<void>>();
-  share.mockResolvedValue(undefined);
+/** Installs a system share sheet that settles with `outcome`, for the length of `body`. */
+async function withShare(
+  outcome: () => Promise<void>,
+  body: (share: Mock<(data: ShareData) => Promise<void>>) => Promise<void>,
+): Promise<void> {
+  const share = vi.fn<(data: ShareData) => Promise<void>>(outcome);
   Object.defineProperty(navigator, "share", {
     value: share,
     configurable: true,
   });
   try {
-    const { ids, user } = await startPlaying();
-    await shareAfterOne(user);
-
-    await user.click(screen.getByRole("button", { name: "Teilen" }));
-
-    expect(share).toHaveBeenCalledWith({ text: sharedText(ids.shareId) });
+    await body(share);
   } finally {
     Reflect.deleteProperty(navigator, "share");
   }
+}
+
+it("shares the run through the system share sheet", async () => {
+  await withShare(
+    () => Promise.resolve(),
+    async (share) => {
+      const { ids, user } = await startPlaying();
+      await shareAfterOne(user);
+
+      await user.click(screen.getByRole("button", { name: "Teilen" }));
+
+      expect(share).toHaveBeenCalledWith({ text: sharedText(ids.shareId) });
+    },
+  );
 });
 
 it("copies text and link without a system share sheet", async () => {
@@ -789,12 +809,57 @@ it("copies text and link without a system share sheet", async () => {
   expect(
     screen.queryByRole("button", { name: "Teilen" }),
   ).not.toBeInTheDocument();
-  await user.click(
-    screen.getByRole("button", { name: "Text und Link kopieren" }),
-  );
+  await user.click(screen.getByRole("button", { name: "Text kopieren" }));
 
   expect(write).toHaveBeenCalledWith(sharedText(ids.shareId));
   expect(await screen.findByText("Kopiert!")).toBeInTheDocument();
+});
+
+it("share feedback: a failed share shows the error", async () => {
+  await withShare(
+    () => Promise.reject(new DOMException("denied", "NotAllowedError")),
+    async () => {
+      const { user } = await startPlaying();
+      await shareAfterOne(user);
+
+      await user.click(screen.getByRole("button", { name: "Teilen" }));
+
+      expect(
+        await screen.findByText("Teilen hat nicht geklappt. Kopiere den Text."),
+      ).toHaveAttribute("role", "status");
+    },
+  );
+});
+
+it("share feedback: a cancelled share shows nothing", async () => {
+  await withShare(
+    () => Promise.reject(new DOMException("cancelled", "AbortError")),
+    async (share) => {
+      const { user } = await startPlaying();
+      await shareAfterOne(user);
+
+      await user.click(screen.getByRole("button", { name: "Teilen" }));
+      expect(share).toHaveBeenCalledOnce();
+      // Lets the rejection settle before the status is read.
+      await act(async () => {});
+
+      expect(screen.getByRole("status")).toBeEmptyDOMElement();
+    },
+  );
+});
+
+it("share feedback: a failed copy shows the error", async () => {
+  const { user } = await startPlaying();
+  vi.spyOn(navigator.clipboard, "writeText").mockRejectedValue(
+    new DOMException("denied", "NotAllowedError"),
+  );
+  await shareAfterOne(user);
+
+  await user.click(screen.getByRole("button", { name: "Text kopieren" }));
+
+  expect(
+    await screen.findByText("Kopieren hat nicht geklappt."),
+  ).toHaveAttribute("role", "status");
 });
 
 it("closes the share sheet on Escape and returns focus to its trigger", async () => {

@@ -70,9 +70,11 @@ export const messages = defineMessages<{
   shareNative: string;
   copy: string;
   copied: string;
+  copyFailed: string;
+  shareFailed: string;
   shareText: (name: string, n: number) => string;
-  storyShare: string;
   storySave: string;
+  storyPainting: string;
   storyAlt: (name: string, n: number) => string;
   errors: Record<
     "invalid_name" | "run_not_found" | "not_current_question",
@@ -199,12 +201,14 @@ export const messages = defineMessages<{
     shareRecord: "Rekord teilen",
     sheetTitle: "Fordere jemanden heraus",
     shareNative: "Teilen",
-    copy: "Text und Link kopieren",
+    copy: "Text kopieren",
     copied: "Kopiert!",
+    copyFailed: "Kopieren hat nicht geklappt.",
+    shareFailed: "Teilen hat nicht geklappt. Kopiere den Text.",
     shareText: (name, n) =>
       `${name} schafft ${n} in Folge bei What The Flag. Und du?`,
-    storyShare: "Als Story teilen",
-    storySave: "Story-Bild speichern",
+    storySave: "Bild speichern",
+    storyPainting: "Bild entsteht",
     storyAlt: (name, n) => `Story-Bild: ${name} mit ${n} in Folge`,
     errors: {
       invalid_name:
@@ -342,12 +346,14 @@ export const messages = defineMessages<{
     shareRecord: "Share your record",
     sheetTitle: "Challenge someone",
     shareNative: "Share",
-    copy: "Copy text and link",
+    copy: "Copy text",
     copied: "Copied!",
+    copyFailed: "Copying failed.",
+    shareFailed: "Sharing failed. Copy the text instead.",
     shareText: (name, n) =>
       `${name} got ${n} in a row on What The Flag. Can you beat that?`,
-    storyShare: "Share to your story",
-    storySave: "Save story image",
+    storySave: "Save image",
+    storyPainting: "Drawing the image",
     storyAlt: (name, n) => `Story image: ${name} with ${n} in a row`,
     errors: {
       invalid_name:
