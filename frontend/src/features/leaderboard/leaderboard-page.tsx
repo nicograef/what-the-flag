@@ -1,11 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { CircleAlert, Trophy } from "lucide-react";
 import type { ReactNode } from "react";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { cn } from "cn";
 import { messages as appMessages } from "@/app/messages";
-import { Button } from "@/components/ui/button";
+import { Button, buttonClass } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
+import { StatPair } from "@/components/ui/stat-pair";
 import { getLeaderboard, type Entry } from "@/features/leaderboard/api";
 import { messages } from "@/features/leaderboard/messages";
 import { meKey, meQuery, startRun, type Me } from "@/features/play/api";
@@ -15,95 +16,48 @@ import { errorMessage } from "@/lib/i18n/error-messages";
 import { useLocale } from "@/lib/i18n/locale";
 import { useMessages } from "@/lib/i18n/messages";
 
-/** Short viewports trade podium height for list rows. */
-const podiumHeights = [
-  "h-32 short:h-24",
-  "h-[92px] short:h-[72px]",
-  "h-[72px] short:h-14",
-];
-/** The podium shows 2-1-3 from left to right; the list keeps rank order. */
-const podiumOrder = ["order-2", "order-1", "order-3"];
-const medals: Record<number, string> = {
-  1: "bg-medal-1 text-medal-1-ink",
-  2: "bg-medal-2 text-medal-2-ink",
-  3: "bg-medal-3 text-medal-3-ink",
-};
-
-function Podium({ entries }: { entries: Entry[] }): ReactNode {
-  const t = useMessages(messages);
-  return (
-    <ol className="mt-2.5 grid grid-cols-3 items-end gap-2">
-      {entries.map((entry, i) => (
-        <li
-          // Names repeat and ranks tie; the position is the entry's identity.
-          key={i}
-          aria-current={entry.own ? "true" : undefined}
-          className={cn(
-            "flex min-w-0 flex-col items-center gap-1",
-            podiumOrder[i],
-          )}
-        >
-          <span className="max-w-full truncate text-base font-bold">
-            {entry.name}
-            {entry.own && (
-              <span className="text-sm font-medium text-foreground-muted">
-                {" "}
-                {t.youSuffix}
-              </span>
-            )}
-          </span>
-          <span
-            className={cn(
-              "flex w-full flex-col items-center justify-center rounded-t-[14px]",
-              podiumHeights[i],
-              medals[entry.rank] ?? "bg-surface-2",
-            )}
-          >
-            <span className="text-[30px] leading-none font-extrabold tabular-nums">
-              {entry.score}
-            </span>
-            <span className="text-sm font-bold">{t.rank(entry.rank)}</span>
-          </span>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-/** A ranked player below the podium: rank badge, name and score; the own row is highlighted and current. */
+/** A ranked player: rank, name and score; ranks 1 to 3 sit on a square, the own row is outlined and current. */
 function RankRow({ entry }: { entry: Entry }): ReactNode {
   const t = useMessages(messages);
+  const topThree = entry.rank <= 3;
   return (
     <li
       aria-current={entry.own ? "true" : undefined}
       className={cn(
-        "flex min-h-[50px] items-center gap-3 rounded-chip px-3.5 text-[17px]",
-        entry.own && "bg-surface-2",
+        "flex min-h-[46px] items-center gap-3 border-b px-4 last:border-b-0",
+        entry.own && "outline-2 -outline-offset-2 outline-emphasis",
       )}
     >
       <span
+        data-top-three={topThree ? "" : undefined}
         className={cn(
-          "flex size-[26px] shrink-0 items-center justify-center rounded-full text-sm font-extrabold tabular-nums",
-          // A tie can push a medal rank below the podium.
-          medals[entry.rank] ?? "text-foreground-muted",
+          "flex w-7 shrink-0 items-center justify-center text-[17px] tabular-nums",
+          topThree
+            ? "size-7 bg-action font-black text-action-ink"
+            : "font-extrabold text-foreground-muted",
         )}
       >
         {entry.rank}
       </span>
       <span className="flex min-w-0 flex-1 items-center gap-1.5">
-        <span className="truncate font-semibold">{entry.name}</span>
+        <span
+          className={cn("truncate", topThree ? "font-extrabold" : "font-semibold")}
+        >
+          {entry.name}
+        </span>
         {entry.own && (
           <span className="shrink-0 text-[15px] font-medium text-foreground-muted">
             {t.youSuffix}
           </span>
         )}
       </span>
-      <span className="font-extrabold tabular-nums">{entry.score}</span>
+      <span className="text-2xl font-black font-stretch-[75%] tabular-nums">
+        {entry.score}
+      </span>
     </li>
   );
 }
 
-/** A board: the podium for the first three, then one row per further player. */
 function Board({ entries }: { entries: Entry[] }): ReactNode {
   const t = useMessages(messages);
   if (entries.length === 0) {
@@ -114,29 +68,25 @@ function Board({ entries }: { entries: Entry[] }): ReactNode {
     );
   }
   return (
-    <>
-      <Podium entries={entries.slice(0, 3)} />
-      {entries.length > 3 && (
-        <ol className="flex flex-col gap-1 border-t-2 border-surface-2 pt-1.5">
-          {entries.slice(3).map((entry, i) => (
-            <RankRow key={i} entry={entry} />
-          ))}
-        </ol>
-      )}
-    </>
+    <ol className="-mx-4 mt-3.5 flex flex-col border-t-2 text-[19px]">
+      {entries.map((entry, i) => (
+        // Names repeat and ranks tie; the position is the entry's identity.
+        <RankRow key={i} entry={entry} />
+      ))}
+    </ol>
   );
 }
 
-/** The own world rank from `/api/me`, pinned under a list that does not reach it. */
-function PinnedRow({ me }: { me: Me & { worldRank: number } }): ReactNode {
-  const t = useMessages(messages);
+/** The sticky action: a run under the last name, or home to pick one. */
+function PlayAction({ me }: { me: Me | undefined }): ReactNode {
   const play = useMessages(playMessages);
   const { locale } = useLocale();
   const api = useApiClient();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const lastName = me?.lastName ?? null;
   const start = useMutation({
-    mutationFn: () => startRun(api, { name: me.lastName ?? "" }),
+    mutationFn: (name: string) => startRun(api, { name }),
     onSuccess: async ({ runId }) => {
       void queryClient.invalidateQueries({
         queryKey: meKey,
@@ -147,26 +97,25 @@ function PinnedRow({ me }: { me: Me & { worldRank: number } }): ReactNode {
   });
 
   return (
-    <div className="sticky bottom-0 -mx-4 mt-auto flex flex-col gap-2 border-t-2 border-accent bg-surface px-4 pt-3.5 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+    <div className="sticky bottom-0 -mx-4 mt-auto -mb-6 flex flex-col gap-2 border-t-2 bg-background px-4 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
       {start.isError && (
         <p role="alert" className="text-[15px] text-danger">
           {playError(start.error, locale)}
         </p>
       )}
-      <div aria-current="true" className="flex items-center gap-3.5 text-lg">
-        <span className="w-8 text-center font-extrabold text-emphasis tabular-nums">
-          {me.worldRank}
-        </span>
-        <span className="flex-1 font-bold">{t.pinnedYou}</span>
-        <strong className="tabular-nums">{me.worldBest}</strong>
+      {lastName === null ? (
+        <Link to="/" className={cn(buttonClass(), "w-full")}>
+          {play.play}
+        </Link>
+      ) : (
         <Button
           guarded={start.isPending}
-          className="min-h-11 rounded-[14px] px-4 text-base shadow-none active:translate-y-0"
-          onClick={() => start.mutate()}
+          className="w-full"
+          onClick={() => start.mutate(lastName)}
         >
           {play.play}
         </Button>
-      </div>
+      )}
     </div>
   );
 }
@@ -201,7 +150,7 @@ function Loading(): ReactNode {
   );
 }
 
-/** The world board, with the own rank pinned when the list does not reach it. */
+/** The world board under the own record and rank, with one action to play. */
 export function LeaderboardPage(): ReactNode {
   const t = useMessages(messages);
   const app = useMessages(appMessages);
@@ -213,26 +162,29 @@ export function LeaderboardPage(): ReactNode {
   });
 
   let body: ReactNode;
-  let pinned: ReactNode = null;
   if (world.isPending) body = <Loading />;
   else if (world.isError) {
     body = <Failure error={world.error} onRetry={() => void world.refetch()} />;
-  } else {
-    body = <Board entries={world.data.top} />;
-    const worldRank = me.data?.worldRank ?? null;
-    if (me.data && worldRank !== null && !world.data.top.some((e) => e.own)) {
-      pinned = <PinnedRow me={{ ...me.data, worldRank }} />;
-    }
-  }
+  } else body = <Board entries={world.data.top} />;
 
+  const own = me.data;
   return (
-    <section className="flex flex-1 flex-col gap-2">
-      <h1 className="text-2xl font-extrabold">{app.leaderboard}</h1>
-      <p className="mt-0.5 text-center text-sm text-foreground-muted">
-        {t.subWorld}
-      </p>
+    <section className="flex flex-1 flex-col">
+      <div className="flex flex-col gap-3 pt-1">
+        <h1 className="text-5xl leading-none font-black font-stretch-[70%]">
+          {app.leaderboard}
+        </h1>
+        {own && own.worldRank !== null && own.worldBest !== null && (
+          <StatPair
+            cells={[
+              { label: t.yourRecord, value: own.worldBest, glyph: "trophy" },
+              { label: t.yourRank, value: own.worldRank, glyph: "podium" },
+            ]}
+          />
+        )}
+      </div>
       {body}
-      {pinned}
+      {!me.isPending && <PlayAction me={own} />}
     </section>
   );
 }
