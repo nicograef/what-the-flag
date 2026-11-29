@@ -1,49 +1,10 @@
 # PRD: Question engine
 
-## Problem Statement
+How questions and options are chosen, and which question types come next.
+[game-rules.md](../game-rules.md) states the player-facing rules: the tier and level tables, the window, the candidate groups, the variety rules and every option rule.
+This file adds the model behind them, the reasons and the roadmap.
 
-Players judge What The Flag by its questions. Random options fail them in several ways:
-
-- A famous target sits among obscure options, so players answer by recognition, not knowledge.
-- West African flags meet East African ones, so the hard trap never forms.
-- Difficulty stops rising early in a run.
-- Some questions give the answer away: "Hauptstadt von Singapur?" offers "Singapur".
-- A run asks for the Euro three times, or repeats one type back to back.
-
-A miss teaches nothing unless the result names the country the question was about.
-Every answer is stored, but only a query over them shows which wrong options lure players.
-Replays need new kinds of questions, each fair by the same rules.
-
-## Solution
-
-State the option rules once, as one defensible set per question, used by the generator and by the question-space check.
-Draw distractors group by group: the same continent first early in a run, the same subregion late.
-Add two variety rules, a learning card on the miss screen, and statistics that measure question quality.
-Add new question types in order of fun per cost, each only when its data and rules exist.
-Keep difficulty explainable. One table of ten levels sets, per level, a window of type tiers, candidate groups and a NOT cap. There is no hidden score.
-
-## User Stories
-
-Player:
-
-- As a player, I see wrong options I could plausibly believe, so that I need knowledge, not elimination.
-- As a player, the quiz climbs one level every five questions, from level 1 to level 10, so that a long run gets harder while each level still mixes easier and harder types.
-- As a player, from question 16 the wrong options come from the target's own subregion, so that a long run ends on a challenge, not on luck.
-- As a player, I never get a question whose prompt contains its answer, so that every point is earned.
-- As a player, I do not get the same kind of question twice in a row, so that the game feels varied.
-- As a player, a NOT question is marked where I look, so that I lose to my knowledge, not to a misread.
-- As a player, the miss screen tells me which country the question was about and its key facts, so that I learn something.
-- As a player, I later meet new kinds of questions, such as calling codes, neighbours, capital traps and former names, so that replays stay fresh.
-
-Owner:
-
-- As the owner, I read the option rules in one table, so that I can judge fairness without reading Go.
-- As the owner, `make prod-stats` shows which distractors lure players and how fast players answer, so that I tune with evidence.
-- As the owner, a new value-prompt type costs a table row and its copy, so that adding one stays cheap.
-
-## Implementation Decisions
-
-### Option rules, stated once
+## Option sets
 
 Every case splits its option codes into three disjoint sets:
 
@@ -51,8 +12,7 @@ Every case splits its option codes into three disjoint sets:
 - **Contested set:** codes a player could argue either way. They are never an option.
 - **False set:** every other code. Options from it are drawn through the candidate groups.
 
-The defensible set is the true set plus the contested set.
-One function, `candidates()`, computes this split. `Generate`, the question-space check and the review dump all call it.
+One function, `candidates()`, computes the split. `Draw`, the question-space check and the review dump all call it.
 
 | Answer | True set | Contested set |
 | --- | --- | --- |
@@ -60,62 +20,35 @@ One function, `candidates()`, computes this split. `Generate`, the question-spac
 | Continent | `region` | `otherRegions` |
 | Official language | `languages` | `regionalLanguages`, `blockedLanguages`, and every language sharing a family with a true or contested one |
 | Currency | `currencies` | Every currency sharing a family with a true one |
-| Calling code (K10) | `callingCode` | — |
-| Neighbour (K11) | `borders` | `blockedBorders`; the target; countries sharing a name word with the target |
+| Calling code | `callingCode` | — |
+| Neighbour | `borders` | `blockedBorders`; the target; countries sharing a name word with the target |
 | Country, regional-language prompt | Countries with the language in `regionalLanguages` | Countries with it in `languages` or `blockedLanguages` |
 | Country, calling-code prompt | Countries holding the code | Countries whose `blockedCallingCodes` hold it; every country without a code |
 | Country, continent prompt | Countries whose `region` is the prompt | Countries whose `otherRegions` hold it |
 | Country, currency prompt | Countries whose every currency carries the prompt's unit label in de and en | Other holders of a currency in the prompt's family |
 
-These rules apply to every question:
+A flag prompt also makes every true value of the target's look-alikes contested.
 
-- A flag prompt also makes every true value of the target's look-alikes contested.
-- A flag question never shows two look-alikes.
-- No two options show the same text in de or en, nor share a language or currency family.
+## Question model
 
-### Question model
-
-- An **attribute** is one kind of fact about a country.
-  The attributes: name, flag, capital, continent, official language, currency, regional language, calling code (K10), neighbour (K11), former name (K6).
-- A **question type** has five parts:
-  - a prompt attribute and an answer attribute;
-  - a polarity, positive or NOT;
-  - a tier from 1 to 9: the higher subject rank of its two attributes, plus 1 for a chain and 1 for NOT.
+- A **question type** has a prompt attribute, an answer attribute, a polarity (positive or NOT) and a tier.
+  Its id is `<prompt>_<answer>`, or `<prompt>_not_<answer>` for NOT.
 - **Prompt kinds:**
-  - A subject prompt shows the target by name, flag or capital.
-  - A value prompt shows a value whose answer is a country: a regional language, calling code, continent, currency or former name.
-  - A referring prompt names the target by flag, capital or calling code and asks a further fact, such as flag → currency. It has one referent and one relation, never more.
-- **Case:** `Case{Type, Target, Prompt}`.
-  - The target is the country the question is about. The learning card shows it, and it is a target at most once per cycle.
-  - The prompt is the shown code ("+49", "EUR", "Africa", a language code) for value prompts and calling-code referents. Otherwise it is empty.
-- `candidates(cat, case, level)` returns the split into true, contested and false sets. Only the order of the false groups depends on the level.
-- `Draw(cat, case, level, rnd)` builds the question:
-  - **Positive:** the correct option is the target when the true set holds it, else a uniform draw from the true set. The three distractors are the first fitting false codes over the shuffled groups.
-  - **NOT:** the three wrong options come from the true set, through the level's candidate groups relative to the target. The correct option is the target for a value prompt, else the first fitting false code over the groups.
-  - The rules between pairs of options do not depend on polarity.
-- **Case eligibility** follows from the set sizes:
-  - a positive case needs one true code and three fitting false codes;
-  - a NOT case needs three fitting true codes and one fitting false code.
-
+  - a subject prompt shows the target by name, flag or capital;
+  - a value prompt shows a value whose answer is a country: a regional language, calling code, continent or currency;
+  - a referring prompt names the target by flag, capital or calling code and asks a further fact. It has one referent and one relation.
+- A **case** is `Case{Type, Target, Prompt}`. A pool country is the target at most once per cycle. The prompt is the shown code for a value prompt or a calling-code referent, else empty.
+- `Draw` builds the question:
+  - **positive:** the correct option is the target when the true set holds it, else a uniform draw from the true set. The three distractors are the first fitting false codes over the shuffled groups;
+  - **NOT:** the three wrong options come from the true set through the level's groups. The correct option is the target for a value prompt, else the first fitting false code.
+- A positive case needs one true code and three fitting false codes; a NOT case three fitting true codes and one false code.
   Named rules come on top: the giveaway rule, referent uniqueness and the currency-NOT rule.
-- **Storage** is unchanged: `Question{Type, Target, Prompt, Options[4], Correct}`.
-  - `Correct` is the option to pick. In a NOT question it is the option that does not hold the relation.
-  - `Prompt` stores the shown code even when it can be derived, so a data edit never changes a stored question.
-  - There is no new column. Each batch of types rewrites the type CHECK and the prompt CHECK `(prompt IS NOT NULL) = (type IN (<value-prompt and calling-code-referent types>))`.
-- **Type ids:** `<prompt>_<answer>`. A NOT type is `<prompt>_not_<answer>`.
-- **Presenter:**
-  - A non-empty prompt shows the label for the prompt attribute's kind. A calling code is its own label in de and en.
-  - Neighbour options show country names.
-  - The wire does not change.
-- **Value prompts:** the prompt attribute (`Type.Prompt`) names the kind of a value prompt, so no typed prompt reference exists. `calling_code_name` (E10), the second value-prompt type, lands this rule; former names (E6) reuse it.
+- A stored question is `{Type, Target, Prompt, Options[4], Correct}`. `Prompt` stores the shown code even when it can be derived, so a data edit never changes a stored question.
+- A new type needs a migration that rewrites the run question table's type CHECK and, for a stored prompt, its prompt CHECK.
 
-### Polarity
+## Polarity
 
-Polarity is a generation axis of the type table, not a coin flip per question.
-A NOT type is its own row, with its own tier and sentence.
-A NOT form reads slower, so it sits 1 tier above its positive form.
-The generator draws it by weight like any type in the level's window, under the NOT cap of the variety rules.
-
+Polarity is a row of the type table, not a coin flip per question. A NOT type has its own tier and sentence.
 A type gets a NOT variant only when all three hold:
 
 1. **Many-valued:** for some targets, the true set holds at least three members.
@@ -124,147 +57,46 @@ A type gets a NOT variant only when all three hold:
 
 | Types | NOT variant | Reason |
 | --- | --- | --- |
-| `flag_name`, `name_flag`, `name_capital`, `capital_name`, `flag_capital`, `capital_flag` | No | The true set is the target alone |
-| `name_region`, `flag_region`, `capital_region` | No | One continent is true |
-| `name_currency`, `flag_currency`, `capital_currency` | No | 186 of 197 countries have one currency (fact) |
-| `name_language` | `name_not_language`: tier 5 | 22 countries have at least 3 official languages (fact); the family rule thins them further |
-| `flag_language`, `capital_language` | No | A referent plus NOT over 22 subjects is too little volume |
+| Name, flag and capital to one another | No | The true set is the target alone |
+| Name, flag or capital → continent | No | One continent is true |
+| Name, flag or capital → currency | No | Nearly every country has one currency |
+| `name_language` | `name_not_language` | Some countries have three official languages of distinct families |
+| `flag_language`, `capital_language` | No | A referent plus NOT over so few subjects is too little volume |
 | `regional_language_name` | No | Fails rule 2: players cannot verify three "spoken in" facts |
-| `name_calling_code`, `calling_code_name`, `calling_code_capital` | No | One code per country; only +1 has three holders |
-| `name_neighbour`, `capital_neighbour`, `calling_code_neighbour` | `name_not_neighbour` (tier 4), `capital_not_neighbour` (tier 5), `calling_code_not_neighbour` (tier 9) | 109 subjects keep at least 3 unblocked neighbours (explorer count over a draft of the blocked pairs) |
-| Continent prompt → country | `region_not_name` only, tier 2 | The positive form repeats `name_region` |
-| `currency_name` | `currency_not_name`: tier 6 | 11 currency families have at least 3 pure holders (fact) |
-| `former_name_name`, largest by area | No | One-to-one; a superlative |
+| Calling code types | No | One code per country |
+| Neighbour types | `name_not_neighbour`, `capital_not_neighbour`, `calling_code_not_neighbour` | Many countries have three unblocked neighbours |
+| Continent prompt → country | `region_not_name` only | The positive form repeats `name_region` |
+| `currency_name` | `currency_not_name` | Several currency families have three pure holders |
 | Landlocked | No | Fails rule 3: NOT landlocked means "has a coast" |
 
-Referring prompts:
+- NOT negates the relation, never the referent. A question holds at most one NOT, and a flag never refers in a NOT type.
+- German says NICHT, never KEIN or KEINE; English says NOT. Both are uppercase in the `messages.ts` sentence.
+- The NICHT/NOT pill sits on the prompt card in the `negation` token. The frontend marks a type as NOT when its id contains `_not_`.
 
-- NOT negates the relation, never the referent. A question holds at most one NOT.
-- A flag never refers in a NOT type.
+## Selection
 
-Wording and UI:
+`Generate` receives the run's stored questions and draws type first:
 
-- German uses NICHT, never KEIN or KEINE. English uses NOT. Both are uppercase in the `messages.ts` sentence.
-- The question card shows a NICHT/NOT pill attached to the prompt card.
-  - Its colour is the redesign's `negation` token, neither the error red nor the success colour.
-  - The frontend marks a type as negated when its id contains `_not_`.
-- Landlocked copy says "Binnenstaat", never "keinen Meerzugang".
+1. Build the level's window and drop the types a variety rule skips.
+2. Order the window by a weighted draw without replacement (weights in game-rules.md).
+3. Take the first type with a target unused in the current cycle that it can ask about.
+   A cycle ends once every pool country was a target; the next cycle's first target is never the previous question's.
+4. Pick the target uniformly among those, then its case uniformly.
+5. If no type fits, retry over every type under the same weights. `flag_name` fits every target, so every cycle reaches each pool country.
 
-### Candidate groups
+- Type-first keeps the type shares stable: NOT and neighbour types fit only some targets.
+- Moving a type to another tier changes the subject ranks or the type table and game-rules.md. Stored rows hold type ids, so no migration is needed.
+- For a multi-valued answer, the correct value is a uniform draw.
 
-Distractors are drawn group by group. Each group is shuffled, and within a group no candidate is preferred, except on a NOT question's true side.
-
-| Levels | Groups in order |
-| --- | --- |
-| 1–3, "continent" | 1. Same continent. 2. Rest of the pool |
-| 4–10, "subregion" | 1. Same subregion. 2. Same continent. 3. Rest of the pool |
-| Every level, neighbour answers | 1. Two-hop: neighbours of the target's neighbours. 2. Same subregion. 3. Same continent. 4. Rest of the pool |
-
-- A value candidate, such as a language, currency or calling code, belongs to the best group of any country holding it.
-- The continent groups apply only when the continent holds at least eight countries. Today every continent does.
-- Subregions hold 2 to 17 countries. A small one falls through to the continent, which is intended.
-- In a NOT question, the true side uses the same groups relative to the target, at random within a group.
-
-Examples (inference):
-
-- Question 3, flag → name, Germany: options from Europe, such as France, Liechtenstein and Poland.
-- Question 20, capital → name, Bamako: Senegal, Guinea and Burkina Faso (Western Africa), not Lesotho.
-- Question 28, `name_not_neighbour`, Germany: Austria, Poland, France and Liechtenstein. Liechtenstein is correct and comes from the two-hop group.
-
-### Giveaway rule
-
-- name → capital and capital → name skip a target whose name and capital share a word, split at spaces and hyphens, in de or en.
-  This hits 17 targets (fact, from the dataset): AD, CD, CG, CL, DJ, GT, GW, KW, LU, MC, MX, PA, SG, SM, ST, SV, VA.
-- SV (El Salvador, San Salvador) shares a word without one name containing the other. So the rule compares words, not containment.
-- CD, CG and CL leak only in German. One quiz serves both locales, so one language is enough to skip.
-- A regional-language label that names a country is already rejected by the importer.
-- There is no generic stem detector. It would also drop fair easy items, such as France → French.
-- In a neighbour question, a country that shares a name word with the target is contested, such as CG/CD, SD/SS and GN/GW/GQ.
-
-### Variety rules
-
-- No question type twice in a row.
-- No language or currency is the correct answer twice within 8 positions. This removes the Euro streak (fact: EUR is correct for 27 pool countries).
-- The NOT cap: at most the level's NOT maximum among a position and the four before it, and never two NOT questions in a row.
-- All rules are soft: they skip a type only when another type fits.
-- `Generate` receives the stored questions so far instead of the set of used targets.
-
-### Difficulty
-
-There is one ladder: `level = min(10, 1 + position/5)` over the 0-based position. Level 10 starts at question 46.
-The level stays on the server: the wire carries no `level`, and the UI shows none.
-Each level sets three levers: a window of type tiers, the candidate groups and the NOT cap.
-Besides the window, each level changes at most one lever.
-
-**Level table.** "Types" counts the window over the 29 types of the type tier table.
-
-| Level | Questions | Type tiers | Types | Groups | NOT max in 5 | NOT types in the window | Referring prompts |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 1–5 | 1–3 | 11 | continent | 0 | `region_not_name` | flag, capital |
-| 2 | 6–10 | 1–4 | 14 | continent | 0 | `region_not_name`, `name_not_neighbour` | flag, capital |
-| 3 | 11–15 | 1–5 | 20 | continent | 0 | `region_not_name`, `name_not_neighbour`, `name_not_language`, `capital_not_neighbour` | flag, capital; capital with NOT |
-| 4 | 16–20 | 2–6 | 20 | subregion | 0 | `region_not_name`, `name_not_neighbour`, `name_not_language`, `capital_not_neighbour`, `currency_not_name` | flag, capital; capital with NOT |
-| 5 | 21–25 | 3–7 | 18 | subregion | 1 | `name_not_neighbour`, `name_not_language`, `capital_not_neighbour`, `currency_not_name` | flag, capital; capital with NOT |
-| 6 | 26–30 | 4–8 | 16 | subregion | 1 | `name_not_neighbour`, `name_not_language`, `capital_not_neighbour`, `currency_not_name` | flag, capital, calling code; capital with NOT |
-| 7 | 31–35 | 5–9 | 15 | subregion | 1 | `name_not_language`, `capital_not_neighbour`, `currency_not_name`, `calling_code_not_neighbour` | flag, capital, calling code; capital and calling code with NOT |
-| 8 | 36–40 | 5–9 | 15 | subregion | 1 | as level 7 | as level 7 |
-| 9 | 41–45 | 5–9 | 15 | subregion | 1 | as level 7 | as level 7 |
-| 10 | 46+ | 5–9 | 15 | subregion | 2 | as level 7 | as level 7 |
-
-A NOT maximum of 0 keeps the NOT types of the window out of levels 1 to 4 while another type fits.
-
-**Type tiers.** Subject ranks: flag, name and continent 1, capital 2, neighbour 3, official language 4, currency 5, calling code 7, regional language 9. A type's tier is the higher rank of its two attributes, plus 1 for a chain, where neither side is the name, plus 1 for NOT.
-
-| Tier | Types | Phase |
-| --- | --- | --- |
-| 1 | `flag_name`, `name_flag`, `name_region` | Today |
-| 2 | `name_capital`, `capital_name`, `flag_region` | Today |
-| 2 | `region_not_name` | E11 |
-| 3 | `capital_region`, `flag_capital`, `capital_flag` | Today |
-| 3 | `name_neighbour` | E12 |
-| 4 | `name_language` | Today |
-| 4 | `capital_neighbour`, `name_not_neighbour` | E12 |
-| 5 | `name_currency`, `flag_language`, `capital_language` | Today |
-| 5 | `currency_name` | E14 |
-| 5 | `name_not_language` | E15 |
-| 5 | `capital_not_neighbour` | E12 |
-| 6 | `flag_currency`, `capital_currency` | Today |
-| 6 | `currency_not_name` | E14 |
-| 7 | `name_calling_code`, `calling_code_name` | E10 |
-| 8 | `calling_code_capital`, `calling_code_neighbour` | E13 |
-| 9 | `regional_language_name` | Today |
-| 9 | `calling_code_not_neighbour` | E13 |
-
-**Selection** is type-first:
-
-1. Build the window: the tiers L−2 to L+2, cut off below tier 1 and shifted down to stay within tier 9.
-2. Order the window by a weighted draw without replacement, weight 3 for a type of tier L, 2 for tiers L±1 and 1 further, L capped at 9, and drop the types a soft rule skips.
-3. Take the first type with a target unused in the current cycle that it can ask about. A cycle ends once every pool country was a target; the next one's first target is never the previous question's.
-4. Pick the target uniformly among those, then its case uniformly. Every eligible country is equally likely at every level.
-5. If no type fits, retry with any type, under the same weights. `flag_name` fits every target, so every cycle reaches each pool country.
-
-Further rules:
-
-- Type-first selection keeps the stated shares true. NOT and neighbour types fit only some targets.
-- Moving a type to another tier changes only the subject ranks or `Types`, and game-rules.md. Stored rows hold type ids, so no migration is needed.
-- There is no item difficulty score. Each coefficient would be a guess at beta volume, and the owner could not reason about its output.
-- For a multi-valued answer, the correct value stays a uniform draw. Romansh for Switzerland is hard but fair, because it is a national language.
-
-Examples (inference):
-
-- Question 3, level 1: "Welche Flagge hat dieses Land? [Frankreich]".
-- Question 22, level 5: "Welche Landesvorwahl hat dieses Land? [Polen]" offers +48, +420, +421 and +36. `flag_name` has left the window.
-- Question 47, level 10: "Welches Land grenzt NICHT an das Land mit dieser Landesvorwahl? [+49]" offers Österreich, Frankreich, Polen and Liechtenstein, which is correct.
-
-### Measuring question quality
+## Measuring question quality
 
 `database/stats.sql` holds three question-quality queries:
 
-- Per (type, level): answers, miss share, timeout share, and the median response time of correct answers. The level is computed from the stored position, as in Difficulty.
-- Per (type, target, option): the pick share of each distractor, with n.
-- Per (type, target) with n ≥ 10: answers, misses and miss share, so the pairs players miss most show first.
+- per (type, level): answers, miss share, timeout share and the median response time of correct answers;
+- per (type, target, option): the lure share of each distractor, with n;
+- per (type, target) with n ≥ 10: the pairs players miss most.
 
-What a good question is, as guesses to revise:
+Thresholds, as guesses to revise:
 
 | Measure | Healthy | Review when |
 | --- | --- | --- |
@@ -272,210 +104,77 @@ What a good question is, as guesses to revise:
 | Lure share of one distractor | ≤ 40 % | > 50 % with n ≥ 10: check defensibility or add a look-alike |
 | Dead distractors of a (type, target) | Some picks | 0 picks with n ≥ 30: the candidate pool is too easy |
 
-Later positions are reached only by strong players, so raw miss shares mix item and player.
-Response time on correct answers is less biased. A skill-adjusted model waits until volume allows it.
+- Later positions are reached only by strong players, so raw miss shares mix item and player. Response time on correct answers is less biased.
+- Every type has 15 seconds. A per-type budget lands only when a type's timeout share is at least twice the median type's at the same level.
 
-Time budget:
+## Learning card payload
 
-- Every type has 15 seconds.
-- A per-type budget lands only when E4 shows a type's timeout share at least twice the median type's at the same level.
-- The budget change would be backend-only (explorer finding: the wire carries the limit per question).
-- Hold to answer ([prd-redesign.md](prd-redesign.md)) adds response time, so E4 reads only runs started after the redesign release.
+- After a `wrong` or `timeout` end, the result carries `fact: { name, flag, capital, region, languages, currencies, callingCode, neighbours, chosenCountry, spokenIn }`.
+- `chosenCountry` names the country of the pick when exactly one pool country holds it. It is null for a shared value, a timeout and a too-fast correct pick.
+- `spokenIn` exists only for `regional_language_name`: every country where the language is official or regional.
+- All text comes from the catalogue. [prd-redesign.md](prd-redesign.md#learning-card) owns the card's UI; [copy.md](../redesign/copy.md#learning-sentences) its sentences.
 
-### Learning card
+## Roadmap
 
-- After a `wrong` or `timeout` end, the finished-run payload carries `fact: { name, flag, capital, region, languages, currencies, chosenCountry, spokenIn }`.
-  - `region` is the target's continent; `languages` are its official languages; `currencies` are its currency units.
-  - The calling code joins with E10; the neighbours join with E12.
-- `chosenCountry` names the country of the picked option when exactly one pool country holds it. A country answer always has one.
-  - It is null for a value several pool countries hold, on a timeout, and on a too-fast pick of the correct option.
-- `spokenIn` exists only for `regional_language_name`: the countries where the language is official or regional.
-- [prd-redesign.md](prd-redesign.md#learning-card) owns the card's UI and copy.
-- A miss on a referring prompt needs no extra line: the target line resolves the referent ("+49" → Deutschland).
-- After a NOT miss, the target's facts show why the three wrong options held the relation.
-- All text comes from the catalogue. No Wikipedia prose is shown, so no CC BY-SA obligation arises.
-- Did-you-know facts are a separate field: [prd-did-you-know.md](prd-did-you-know.md).
-
-### Question types and modes, ranked by fun per cost
-
-| # | Item | Tier | Fun | Cost | Needs | Phase |
-| --- | --- | --- | --- | --- | --- |
-| 1 | Learning card | — | High | S | — | Shipped (E3) |
-| 2 | Same-continent and same-subregion options; the level ladder | — | High | S | K1, K4 | Shipped (E1, E2) |
-| 3 | Calling codes: "Welche Landesvorwahl hat Polen?", "Aus welchem Land kommt ein Anruf mit dieser Landesvorwahl? [+43]" | 7 | High in Europe | S | K10 | Next (E10) |
-| 4 | First NOT type: "Welches Land liegt NICHT auf diesem Kontinent? [Afrika]". It is easy by design and teaches the format | 2 | Medium | S | E1, E2 | Next (E11) |
-| 5 | Neighbours and NOT neighbours, by name and by capital | 3–5 | Highest | M | K11, E11 | Next (E12) |
-| 6 | Calling-code referents: capital, neighbour, NOT neighbour of "+49" | 8–9 | High at levels 6–10 | S | E10, E12 | Next (E13) |
-| 7 | Currency prompts: "In welchem Land zahlt man mit dieser Währung? [Peso]", "… NICHT … [Euro]" | 5, 6 | High | S | E11 | Next (E14) |
-| 8 | Capital traps | From level 3 | High | M | K6 | Next (E5) |
-| 9 | Former names: "Welches Land hieß früher Ceylon?" | — | High | S | K6, E10 | Next (E6) |
-| 10 | "Welche Sprache ist NICHT Amtssprache dieses Landes? [Schweiz]" | 5 | Medium; few subjects | S | E11 | Next (E15) |
-| 11 | Largest by area | — | Medium | S | K7 | Later (E8) |
-| 12 | Landlocked: "Welches Land ist ein Binnenstaat?" | — | Medium | S plus a Caspian rule | K8 | Later (E9) |
-| 13 | Borders-both: "Welches Land grenzt an Frankreich UND an Österreich?" | — | High | S plus a two-country prompt | E12 | Later (E9) |
-| 14 | EU membership, driving side | — | Medium | M | K8 | Later (E9) |
-| 15 | Flag property; flag odd-one-out by continent | — | Medium | M–L | Flag features, E11 | Later (E9) |
-| 16 | Themed run, such as one continent | Mode | Medium | M | — | Later (E9) |
-
-Copy for the new types (de / en):
-
-| Type | de | en |
+| Item | Ships | Needs |
 | --- | --- | --- |
-| `name_calling_code` | Welche Landesvorwahl hat dieses Land? | Which country calling code does this country have? |
-| `calling_code_name` | Aus welchem Land kommt ein Anruf mit dieser Landesvorwahl? | Which country does a call with this country calling code come from? |
-| `calling_code_capital` | Welche Hauptstadt hat das Land mit dieser Landesvorwahl? | What is the capital of the country with this country calling code? |
-| `name_neighbour` / `capital_neighbour` / `calling_code_neighbour` | Welches Land grenzt an dieses Land? / … an das Land mit dieser Hauptstadt? / … an das Land mit dieser Landesvorwahl? | Which country borders this country? / … the country with this capital? / … the country with this country calling code? |
-| `*_not_neighbour` | Welches Land grenzt NICHT an … | Which country does NOT border … |
-| `region_not_name` | Welches Land liegt NICHT auf diesem Kontinent? | Which country is NOT on this continent? |
-| `currency_name` / `currency_not_name` | In welchem Land zahlt man (NICHT) mit dieser Währung? | In which country do people (NOT) pay with this currency? |
-| `name_not_language` | Welche Sprache ist NICHT Amtssprache dieses Landes? | Which language is NOT an official language of this country? |
+| Capital traps | A curated famous city of the target offered as a distractor, from level 3, on every capital-answer type | Knowledge K6 |
+| Former names | `former_name_name`: "Welches Land hieß früher Ceylon?" as a value prompt | Knowledge K6 |
+| Evidence-driven tuning | New look-alike pairs, primary currencies, tier moves, the step size, from the stats queries | Beta data |
+| Largest by area | "Which is largest?" | Knowledge K7 |
+| New formats | Landlocked; borders-both ("grenzt an Frankreich UND an Österreich"); EU membership and driving side; flag properties; a themed run | Knowledge K8; flag features |
 
-Rules per new form:
+Capital trap rules:
 
-- **Calling code** (E10):
-  - A target needs a code.
-  - For a +1 prompt, no other NANP country is ever an option.
-  - The copy always says "Landesvorwahl", because "Vorwahl von Berlin" means 030.
-- **Calling-code referent** (E13):
-  - A code refers only when exactly one country holds it and no country blocks it. This excludes +1, +7, +39, +377, +381, +386 and +972.
-  - There is no calling code → continent type: the zone digit gives it away.
-- **Neighbour** (E12):
-  - "grenzt an" means a land border.
-  - A positive case needs one unblocked neighbour; a NOT case needs three.
-  - XK and PS have only blocked borders, so they are never subjects. TW has no land border.
-  - The correct option of a positive question is a uniform draw.
-- **Continent NOT** (E11):
-  - The target is the odd one out, and the prompt is a continent outside its `region` and `otherRegions`.
-  - The three true options come from the rest group, at random.
-- **Currency prompt** (E14):
-  - A positive target holds the prompt currency.
-  - A NOT target lies outside the defensible set, and its continent holds at least three true members. Denmark meets Finland, Ireland and Estonia for the Euro; Japan never does.
-- **Language NOT** (E15):
-  - The subject has at least three official languages with distinct families.
-  - The odd one out comes from the value groups, such as Luxemburgisch for Switzerland.
+- A trap is a curated city of the target only, never a correct answer and never a pool country's primary capital. The importer checks both.
+- A seat of government, such as La Paz for Bolivia, is defensible and never a trap.
+- A question shows at most one trap. It is stored as a synthetic option code such as `city:AU`.
+
+How a themed run ranks is decided when it ships.
 
 Not planned:
 
 | Item | Why |
 | --- | --- |
-| Practice mode | L cost; the learning card gives most of its learning value |
+| Practice mode | The learning card gives most of its learning value |
 | Either-or and estimate | A 50 % guess or a tolerance clashes with sudden death |
 | Map tap | Needs Natural Earth shapes and a new UI; microstates are untappable |
 | Speed run | Fights the 300 ms rule and network fairness |
-| World Heritage sites, peaks, rivers | A new entity kind with L cost |
-| Flag or capital → calling code | One memorised fact on top of another, with no reasoning. Calling-code referents give the same depth better |
-| Same calling code, same currency, same language as X | Only US-CA and RU-KZ share a code; the Euro and English make the rest trivial |
+| World Heritage sites, peaks, rivers as questions | A new entity kind at large cost |
+| Flag or capital → calling code | One memorised fact on another; calling-code referents give the same depth |
+| Same calling code, currency or language as X | Only +1 has several holders; the Euro and English make the rest trivial |
 | Neighbour count | Blocked pairs make the count disputable |
-| Calling code → currency or language | No player value beyond the neighbour and capital referents |
-| Subregion odd-one-out | Players do not know mledoze subregion names |
+| Calling code → currency or language, or → continent | No value beyond the existing referents; the zone digit gives the continent away |
+| Subregion odd-one-out | Players do not know the subregion names |
 
-Capital trap rules (E5):
+## Decisions
 
-- A trap is a curated city of the target only, never of another country.
-- A trap is never a correct answer and never a pool country's primary capital. The importer checks both.
-- A seat of government, such as La Paz for Bolivia, is defensible and never a trap. The importer rejects a trap that equals a validated secondary capital.
-- A question shows at most one trap, whenever the target has one. It appears from level 3 (question 11), on every capital-answer type, name → capital included.
-- A trap is stored as a synthetic option code such as `city:AU`, resolved through the curated labels.
-
-### Decisions taken
-
-| Decision | Alternatives weighed | Why this one |
+| Decision | Alternatives weighed | Why |
 | --- | --- | --- |
-| Ordered candidate groups | Weighted similarity sampling with a position-dependent sharpness; three closeness levels L1 to L3 | S cost, explainable, testable. The alternatives rest on about seven guessed weights or on deferred data |
-| One ladder of ten levels, a level every five questions, each a window of up to five tiers centred on the level and weighted toward its own tier | Cumulative tiers; a window of three tiers up to the level; a table of knobs per level; rating a case by type plus target fame | Owner ruling (D21): level 10 still asks many types, and easier and harder types still get in. A case rating needs guessed coefficients |
-| A window is cut off at tier 1 and shifted down at tier 9 | A shift at both ends; a cut at both ends | Owner ruling (D22): a run starts with easy types only, and the top levels keep five tiers |
-| A type's tier is its higher subject rank, plus 1 for a chain and 1 for NOT | Hand-set tiers; chain and NOT at plus 2 each | Owner ruling (D22): the subject drives difficulty; a chain or a NOT over an easy subject stays easy |
-| Targets drawn uniformly from the eligible pool at every level | Fame tiers with a ceiling per level and a cap per type | Owner ruling (D21): players met the same famous countries at the start of every run. Difficulty grows only through question types |
-| Type-first selection | Target-first | NOT and neighbour types fit only some targets. With target-first, their share would depend on chance |
-| Polarity as a property of each type | A NOT coin flip over every type; no NOT | 11 of 16 types have one true member. A coin flip makes the share uncontrollable. Each NOT form needs its own sentence and tier |
-| An explicit NOT cap per level; never two NOT in a row | A share derived from the window | Under sudden death a NOT miss is usually a misread. The share players feel must not move when tiers move |
-| True, contested and false sets from K1 on | One defensible set, split at the first NOT type | The case and the check change once, not twice. `valueOptions` already separates own and blocked values |
-| Two-hop neighbours first for neighbour answers | Subregion only | It is the natural closeness of a border relation and costs one set union. It yields the Liechtenstein trap for Germany |
-| Referring prompts of depth one; NOT only on the relation | Deeper chains; a negated referent | Readable in 15 seconds. One negation per question |
-| NICHT in uppercase plus a pill on the prompt card, in a non-error accent | Uppercase only; a red frame | Players look at the prompt card. Red already means "wrong" after an answer |
-| 15 seconds for every type | Budgets per type | Raised only by the E4 timeout trigger |
-| A shared-word check for the two capital–name types and neighbour options | A five-letter stem detector over all types; word containment; no rule | A filter over every type drops fair items, such as France → French. This rule is one word comparison, deterministic, with a list the check pins. Containment would miss SV and LK |
-| Two soft variety rules plus the NOT cap | Breathers every sixth question; type weights favouring the top tier | Each alternative is a second difficulty mechanism without evidence |
-| Grow look-alikes by hand from lure shares | Rasterised flag similarity; curated flag features with a closed-world list | The beta shows real confusions at no build cost |
-| A curated list of about 25 capital traps | Wikidata largest-city and former-capital batches; a city entity keyed by QID | Population ranks produce dull traps, such as Pointe-Noire. A hand list picks famous ones |
-| Value prompts generalise at `calling_code_name`, the second value-prompt type; no typed prompt reference | A typed reference with a kind | The prompt attribute already names the kind |
-| A uniform correct value for multi-valued answers | Weights from CLDR speaker shares; a primary subset | Shares are noisy. A primary subset waits for player reports (knowledge PRD) |
-| Owner-requested forms (E10–E15) start after the "now" programme, with no wait for E4. E8 and E9 wait four weeks for E4 statistics | Wait for run-length data first | Owner decision. E4 then tunes the step size of 5 and the caps |
-| How a themed run ranks is decided at E9 | Its own board per theme; the global board; no board | Themed runs ship at E9, and the player base then sets the choice |
+| Ordered candidate groups | Weighted similarity sampling; three closeness levels | Explainable and testable; the alternatives rest on guessed weights |
+| Levels, windows and tiers (D21, D22) | Cumulative tiers; hand-set tiers; a case rating by type and target fame | Owner rulings; a case rating needs guessed coefficients |
+| Uniform targets at every level (D21) | Fame tiers per level | Players met the same famous countries at the start of every run |
+| An explicit NOT cap per level; never two NOT in a row | A share derived from the window | Under sudden death a NOT miss is usually a misread |
+| Two-hop neighbours first for neighbour answers | Subregion only | The natural closeness of a border; it yields Liechtenstein for Germany |
+| Referring prompts of depth one; NOT only on the relation | Deeper chains; a negated referent | Readable in 15 seconds |
+| NICHT pill in a non-error accent | Uppercase only; a red frame | Players look at the prompt card; red already means "wrong" |
+| A shared-word giveaway check, in de or en | A stem detector over all types; word containment | A stem filter drops fair items such as France → French; containment misses El Salvador and San Salvador |
+| Look-alikes grown by hand from lure shares | Rasterised flag similarity | The beta shows real confusions at no build cost |
+| A uniform correct value for multi-valued answers | Weights from CLDR speaker shares | Shares are noisy; a primary subset waits for player reports |
 
-### Roadmap
+## Testing
 
-Each phase ships alone. E1 to E4 need no new question type.
-
-| Phase | Horizon | Ships | Depends on | Cost |
-| --- | --- | --- | --- | --- |
-| E1 Fair options and the level ladder | Shipped | True, contested and false sets; the level table; today's 16 types on tiers 1–9; type-first selection; continent groups; the giveaway rule | K1 | S |
-| E2 Subregion groups and variety | Shipped | Subregion groups from level 4; the two variety rules | K4 | S |
-| E3 Learning card | Shipped | The `result.fact` payload and its presenter; the card's UI and copy ship with [prd-redesign.md](prd-redesign.md) | — | S |
-| E4 Measurement | Shipped | Two `stats.sql` queries: per (type, level), with timeout share, and per (type, target, option) | — | S |
-| E5 Capital traps | Next | Trap option kind and its rules | K6 | M |
-| E6 Former names | Next | `former_name_name` on the value-prompt rule | K6, E10 | S |
-| E7 Evidence-driven tuning | Next | New look-alike pairs, primary currencies, tier moves, the step size | E4 data | S each |
-| E8 Largest by area | Later | Ranked type 11 | K7 | S |
-| E9 New formats | Later | Ranked types 12 to 16 | K8 for 12 and 14; E12 for 13; flag features for 15 | M each |
-| E10 Calling codes | Next | `name_calling_code`, `calling_code_name`; the value-prompt rule; the code on the learning card | K10, E1 | S |
-| E11 Negation | Next | NOT types, Draw's NOT branch, the NOT cap, the NICHT/NOT pill; `region_not_name` | E1, E2 | S |
-| E12 Neighbours | Next | `name_neighbour`, `name_not_neighbour`, `capital_neighbour`, `capital_not_neighbour`; two-hop groups; neighbours on the learning card | K11, E11 | M |
-| E13 Calling-code referents | Next | `calling_code_capital`, `calling_code_neighbour`, `calling_code_not_neighbour`; the referent uniqueness rule | E10, E12 | S |
-| E14 Currency prompts | Next | `currency_name`, `currency_not_name` | E11 | S |
-| E15 Language NOT | Next | `name_not_language` | E11 | S |
-
-## Testing Decisions
-
-- The question-space check ([knowledge](prd-quiz-knowledge.md) K1 and its Testing Decisions) tests every case against the raw catalogue lists, not through `candidates()`. True plus contested must equal the raw defensible set.
-- It draws each case once with a fixed seed, at the level equal to its type's tier, and checks the rules between options.
-  - In a NOT case, the three wrong options hold the relation beyond dispute, and the correct option lies outside the defensible set.
-  - It also checks the giveaway skip, calling-code referent uniqueness, and that traps and seats are never correct.
-- `checkRun` keeps the sampling properties over seeded runs:
-  - while more than 20 targets remain unused, each type lies in its level's window;
-  - over seeded runs, level 10 asks every type of its window;
-  - over one cycle, no repeated target, and the next cycle starts with another target; the variety rules; the NOT cap and no two NOT questions in a row;
-  - at levels 1 to 3, country distractors come from the target's continent whenever that group holds three;
-- `TestFirstTargetUniform` pins uniform targets: over seeded runs, each pool country is the first target between half and twice its fair share.
-  - each correct index from 0 to 3 lands between 20 % and 30 % of the time.
-- The learning-card payload extends the `run-finished` contract golden. A unit test pins the `chosenCountry` rule. The redesign's feature tests render the card through `FakeApi`.
-- From E11 on, one play test finds the NICHT pill on a NOT question through `FakeApi`.
+- The question-space check (`TestQuestionSpace`) enumerates every case over the real catalogue. It tests each against the raw catalogue lists, never through `candidates()`.
+  [prd-quiz-knowledge.md](prd-quiz-knowledge.md#testing) lists its rules.
+- `checkRun` keeps the sampling properties over seeded runs: windows, no repeated target within a cycle, a new cycle never opening on the previous target, the variety rules and the NOT cap.
+- `TestFirstQuestion` pins uniform first targets: each pool country within 0.6 to 1.4 times its fair share.
 - `stats.sql` gets no test: it is a report.
 
 ## Out of Scope
 
 - A difficulty model, calibration from answers and generate-and-rank selection.
 - Weighted similarity sampling and a language-family proximity map.
-- Practice mode, either-or, estimate, map tap, speed run.
-- Breather questions and type weights.
-- A generic eponymy or stem detector.
-- A question report button. It is a scope change, revisited before the public launch.
-- A NOT coin flip per question, double negation, a negated referent, and referring prompts deeper than one referent.
+- Breather questions and type weights beyond the window.
+- A question report button; it is revisited before the public launch.
+- Double negation, a negated referent, and referring prompts deeper than one referent.
 - Maritime neighbours.
-- Time budgets per type, until the E4 timeout trigger fires.
-
-## Further Notes
-
-Doc changes this PRD owes:
-
-- `docs/game-rules.md`:
-  - The type-drawing line gains the NOT cap (E11).
-  - A capital question from level 3 may offer the target's trap city (E5).
-  - "A calling code is the ITU country code, such as +49; the NANP countries share +1" (E10).
-  - "A NOT question shows three options that hold the relation; the correct option is the one that does not" (E11).
-  - "Neighbours share a land border both states agree on; a border a player could argue either way is never asked" (E12).
-- `docs/prds/prd-rebuild.md`: a themed run (E9) adds a mode to the game.
-- `docs/UBIQUITOUS_LANGUAGE.md` gains the terms below.
-
-New and changed terms for `docs/UBIQUITOUS_LANGUAGE.md`:
-
-| Term | Definition | Avoid |
-| --- | --- | --- |
-| Question type (changed) | A prompt attribute, an answer attribute, a polarity and a difficulty tier, e.g. flag to capital. | mode, quiz mode |
-| Difficulty tier (changed) | How hard a question type is, 1 to 9; a level asks the tiers of its type window. | level |
-| NOT question | A question whose correct option is the one that does not hold the relation; its type id contains `_not_`. | negative question, inverse question |
-| Referring prompt | A prompt that names the target by flag, capital or calling code and asks a further fact about it. | chain |
-| Giveaway (changed) | A question whose prompt gives the answer away through a shared name word; it is never asked, and in neighbour questions such a country is never an option. | eponym |
-| Capital trap | A famous city of the target that players take for its capital; offered only as a distractor. | decoy city |
-| Former name | A name a country had before, used as a prompt whose answer is the country. | old name |
-| Value prompt | A prompt that shows an attribute value whose answer is a country, such as a regional language or a calling code. | reverse question |

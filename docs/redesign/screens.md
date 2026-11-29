@@ -1,13 +1,12 @@
 # Screens
 
-Every screen of the final design (A+). Each entry links the annotated screenshot, the clean screenshot and the prototype source.
+Every screen of the final design (A+) with its screenshot.
 
-- The numbered notes below are the spec. The callouts drawn into the annotated images come from `tools/annotations.json`.
-- Where an image differs from a note or from [prd-redesign.md](../prds/prd-redesign.md), the note and the PRD win.
+- The numbered notes are the spec. Where an image differs from a note or from [prd-redesign.md](../prds/prd-redesign.md), the note and the PRD win.
 - Names, scores and ranks are sample data. Real share ids are UUIDs.
 - Learning cards on the images show sample sentences. The app shows the template sentences of [copy.md](copy.md#learning-sentences).
 - Images show a header per screen. The PRD's header table wins, and the data credit line closes every route except play.
-- Images and their callouts show a level label, level dots, a level-up toast and a level in the result's score line. The app shows nothing about levels.
+- Images show a level label, level dots, a level-up toast and a level in the result's score line. The app shows nothing about levels.
 
 Flows:
 
@@ -18,9 +17,7 @@ Flows:
 
 ## 01 · Home, first visit
 
-![01 · Home, first visit](screens/annotated/F-HomeFirst.png)
-
-Clean: [screens/F-HomeFirst.png](screens/F-HomeFirst.png) · Prototype: [prototypes/F-HomeFirst.dc.html](prototypes/F-HomeFirst.dc.html)
+![01 · Home, first visit](screens/F-HomeFirst.png)
 
 Route /. Shown while `/api/me` has no `lastName`. The only job: get a name and start.
 
@@ -32,9 +29,7 @@ Route /. Shown while `/api/me` has no `lastName`. The only job: get a name and s
 
 ## 02 · Home, returning player
 
-![02 · Home, returning player](screens/annotated/F-Home.png)
-
-Clean: [screens/F-Home.png](screens/F-Home.png) · Prototype: [prototypes/F-Home.dc.html](prototypes/F-Home.dc.html)
+![02 · Home, returning player](screens/F-Home.png)
 
 Route /. Shown when `/api/me` has a `lastName`. Record first, then the ways in.
 
@@ -44,18 +39,16 @@ Route /. Shown when `/api/me` has a `lastName`. Record first, then the ways in.
 4. Install row: below the playing-as line, 44 px, a phone icon and a hide button. Absent in the installed app and on a first visit. Not in the image.
 5. Error banner: while `/api/me` fails, only the danger banner with the generic error text and "Erneut versuchen" shows, in place of either layout. Not in the image.
 
-## 03 · Question (playable)
+## 03 · Question
 
-![03 · Question (playable)](screens/annotated/F-Question.png)
+![03 · Question](screens/F-Question.png)
 
-Clean: [screens/F-Question.png](screens/F-Question.png) · Prototype: [prototypes/F-Question.dc.html](prototypes/F-Question.dc.html)
-
-Route /play/:runId. The core screen. No site header. Play header: streak and gap; then the timer; then the prompt; answers in the thumb zone. Playable in tools/preview.html.
+Route /play/:runId. The core screen. No site header. Play header: streak and gap; then the timer; then the prompt; answers in the thumb zone.
 
 1. The image shows a level label and five pips, which the app does not show.
 2. Streak pill with flame: the current score. "+1" pops on each correct answer.
 3. Gap pill: "Rekord in N", "Rekord eingestellt", then "Neuer Rekord" in gold. N counts to beating `best`. A first run shows none.
-4. Timer bar from the server deadline (existing Countdown logic). Gold, orange at 5 s, red at 3 s, plus the number.
+4. Timer bar from the server deadline. Gold, orange at 5 s, red at 3 s, plus the number.
 5. Prompt: question text, then a flag (232×174) or a word (28–46 px, gold, at most two lines). A NOT question adds the NICHT pill.
 6. AnswerOption: full width, at least 64 px, 12 px gap for text; 2×2 grid, at least 124 px for flags.
    At most 640 px of height the flag shrinks to 20 % of the height, text options to 52 px, flag options to 96 px and the gap to 8 px, so all four options fit on a 320×568 screen.
@@ -65,9 +58,7 @@ Route /play/:runId. The core screen. No site header. Play header: streak and gap
 
 ## 04 · Correct, record passed live
 
-![04 · Correct, record passed live](screens/annotated/F-Correct.png)
-
-Clean: [screens/F-Correct.png](screens/F-Correct.png) · Prototype: [prototypes/F-Correct.dc.html](prototypes/F-Correct.dc.html)
+![04 · Correct, record passed live](screens/F-Correct.png)
 
 The reveal after a correct answer, in the moment the run passes the personal best. Normal correct reveals are the same without the toast and confetti.
 
@@ -78,9 +69,7 @@ The reveal after a correct answer, in the moment the run passes the personal bes
 
 ## 05 · Wrong, the reveal
 
-![05 · Wrong, the reveal](screens/annotated/F-Wrong.png)
-
-Clean: [screens/F-Wrong.png](screens/F-Wrong.png) · Prototype: [prototypes/F-Wrong.dc.html](prototypes/F-Wrong.dc.html)
+![05 · Wrong, the reveal](screens/F-Wrong.png)
 
 The 1.3 s reveal after a wrong answer, before the result screen. It only marks; the explanation waits for the result screen.
 
@@ -91,9 +80,7 @@ The 1.3 s reveal after a wrong answer, before the result screen. It only marks; 
 
 ## 06 · Game over, near miss
 
-![06 · Game over, near miss](screens/annotated/F-GameOver.png)
-
-Clean: [screens/F-GameOver.png](screens/F-GameOver.png) · Prototype: [prototypes/F-GameOver.dc.html](prototypes/F-GameOver.dc.html)
+![06 · Game over, near miss](screens/F-GameOver.png)
 
 Route /play/:runId when the run ended near the personal best. Order: head, score line, gap bar, learning card, did-you-know card, then the sticky action bar.
 
@@ -108,9 +95,7 @@ Route /play/:runId when the run ended near the personal best. Order: head, score
 
 ## 06b · Game over, text question
 
-![06b · Game over, text question](screens/annotated/F-GameOverPhrases.png)
-
-Clean: [screens/F-GameOverPhrases.png](screens/F-GameOverPhrases.png) · Prototype: [prototypes/F-GameOverPhrases.dc.html](prototypes/F-GameOverPhrases.dc.html)
+![06b · Game over, text question](screens/F-GameOverPhrases.png)
 
 The same result screen after a text question.
 
@@ -120,9 +105,7 @@ The same result screen after a text question.
 
 ## 07 · Game over, new record
 
-![07 · Game over, new record](screens/annotated/F-Record.png)
-
-Clean: [screens/F-Record.png](screens/F-Record.png) · Prototype: [prototypes/F-Record.dc.html](prototypes/F-Record.dc.html)
+![07 · Game over, new record](screens/F-Record.png)
 
 The result screen when `best.isNew` holds. At this peak, Share leads.
 
@@ -133,9 +116,7 @@ The result screen when `best.isNew` holds. At this peak, Share leads.
 
 ## 08 · Share sheet
 
-![08 · Share sheet](screens/annotated/F-Share.png)
-
-Clean: [screens/F-Share.png](screens/F-Share.png) · Prototype: [prototypes/F-Share.dc.html](prototypes/F-Share.dc.html)
+![08 · Share sheet](screens/F-Share.png)
 
 Opened from any share button. Shows what friends will receive, then hands off to the system share sheet or the clipboard.
 
@@ -147,9 +128,7 @@ Opened from any share button. Shows what friends will receive, then hands off to
 
 ## 10 · Share link opened
 
-![10 · Share link opened](screens/annotated/F-SharePage.png)
-
-Clean: [screens/F-SharePage.png](screens/F-SharePage.png) · Prototype: [prototypes/F-SharePage.dc.html](prototypes/F-SharePage.dc.html)
+![10 · Share link opened](screens/F-SharePage.png)
 
 Route /s/:shareId. Who dares and with what score, then name and hold to accept a fresh run of one's own.
 
@@ -159,9 +138,7 @@ Route /s/:shareId. Who dares and with what score, then name and hold to accept a
 
 ## 13 · Leaderboard
 
-![13 · Leaderboard](screens/annotated/F-Leaderboard.png)
-
-Clean: [screens/F-Leaderboard.png](screens/F-Leaderboard.png) · Prototype: [prototypes/F-Leaderboard.dc.html](prototypes/F-Leaderboard.dc.html)
+![13 · Leaderboard](screens/F-Leaderboard.png)
 
 Route /leaderboard. One board: the global top 100, without tabs.
 
@@ -171,9 +148,7 @@ Route /leaderboard. One board: the global top 100, without tabs.
 
 ## 14 · Reload mid-run
 
-![14 · Reload mid-run](screens/annotated/F-Resume.png)
-
-Clean: [screens/F-Resume.png](screens/F-Resume.png) · Prototype: [prototypes/F-Resume.dc.html](prototypes/F-Resume.dc.html)
+![14 · Reload mid-run](screens/F-Resume.png)
 
 A reload shows the same open question, and its clock keeps running (server rule). The screen says so.
 
@@ -182,25 +157,10 @@ A reload shows the same open question, and its clock keeps running (server rule)
 
 ## 15 · Connection lost while answering
 
-![15 · Connection lost while answering](screens/annotated/F-Offline.png)
-
-Clean: [screens/F-Offline.png](screens/F-Offline.png) · Prototype: [prototypes/F-Offline.dc.html](prototypes/F-Offline.dc.html)
+![15 · Connection lost while answering](screens/F-Offline.png)
 
 The answer request failed with a network error. The pick is kept and retried; the UI never counts it as wrong before the server answers.
 
 1. Alert banner under the timer with an immediate retry button; automatic retries run until the deadline plus the 2 s grace.
 2. The held pick stays marked (gold outline, spinner) and all options are `aria-disabled`.
 3. Honest about the clock: the timer keeps running undimmed, as the server keeps counting; the 2 s grace covers short drops only.
-
-## Explorations
-
-The three variants that led to A+ (see [analysis.md](analysis.md#3-variants-explored)). Prototypes in `prototypes/explorations/`.
-
-| A · Arcade | B · Atlas | C · Thumb |
-| --- | --- | --- |
-| ![A-Home](screens/explorations/A-Home.png) | ![B-Home](screens/explorations/B-Home.png) | ![C-Home](screens/explorations/C-Home.png) |
-| ![A-Question](screens/explorations/A-Question.png) | ![B-Question](screens/explorations/B-Question.png) | ![C-Question](screens/explorations/C-Question.png) |
-| ![A-Correct](screens/explorations/A-Correct.png) | ![B-Result](screens/explorations/B-Result.png) | ![C-Result](screens/explorations/C-Result.png) |
-| ![A-GameOver](screens/explorations/A-GameOver.png) | ![B-Leaderboard](screens/explorations/B-Leaderboard.png) | ![C-Challenge](screens/explorations/C-Challenge.png) |
-| ![A-Challenge](screens/explorations/A-Challenge.png) |  |  |
-| ![A-Leaderboard](screens/explorations/A-Leaderboard.png) |  |  |

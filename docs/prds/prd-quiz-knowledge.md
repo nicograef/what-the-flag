@@ -1,171 +1,80 @@
 # PRD: Quiz knowledge
 
-## Problem Statement
+Which facts the quiz knows, how they are built and protected, and which data comes next.
+Curated country facts and the rules that turn them into fair options are the game's edge; the database, API and UI are their environment.
 
-Curated country facts are What The Flag's only edge over other quizzes. So are the rules that turn them into fair options.
-The database, the API and the UI are only the environment they run in.
+## Summary
 
-The owner curates alone, so a data edit can create an unfair question unless a check catches it.
-A relation spread over overlapping lists, or a fact without a source, cannot be audited.
-Vendored data that would make options more plausible, such as calling codes and borders, sits unused.
-The owner wants to know which data to add next, and in which shape, before the schema grows by accident.
+- The knowledge is one embedded, validated artefact, `backend/internal/country/dataset/countries.json` (D13).
+- The importer builds it from vendored sources plus curated files; [data/SOURCES.md](../../data/SOURCES.md) lists both.
+- Three gates protect it: the importer as the only way in, the committed artefact diff, and a check over every question the artefact can produce.
+- Each (country, language) pair has exactly one status, held as three disjoint lists.
+- Every curated fact carries an https source. CLDR flags likely gaps, and the curator decides on each.
+- Data is added only when a consumer exists: a question rule, an option rule or a content kind of [generated content](prd-generated-content.md).
 
-## Solution
+## Contexts
 
-The knowledge stays one embedded, validated artefact. It is built from vendored sources plus small curated overlays.
-Three gates protect it:
-
-- the importer as the only way in;
-- the committed artefact diff;
-- an exhaustive check over every question the artefact can produce.
-
-Each (country, language) pair gets exactly one status, held as three disjoint lists.
-Every curated fact carries a URL. CLDR flags likely gaps, and the curator decides on each.
-Data is added only when a consumer exists, in roadmap order.
-A consumer is a question rule, an option rule or a content kind of [generated content](prd-generated-content.md).
-
-| Owner question | Answered in |
-| --- | --- |
-| Where is data missing? What do we have but not use? | Data inventory; Sources and licences |
-| How do we structure and protect the core? | Domain architecture; Protections |
-| What does a simple, flexible schema look like? | Schema |
-| What is a good pipeline from sources to the database? | Ingestion pipeline |
-| Which questions, modes, options and difficulty rules? | [prd-question-engine.md](prd-question-engine.md) |
-
-## User Stories
-
-Player:
-
-- As a player, I never lose a run on an answer I can defend, so that a miss feels like my own mistake.
-- As a player, the first questions ask about countries I know, so that I get into the game.
-- As a player, I read names and languages the way German speakers know them, so that no label puzzles or offends me.
-
-Curator (the owner):
-
-- As the curator, I review a data edit through `git diff` of `countries.json` and, on demand, the review dump, so that I see the questions behind the JSON.
-- As the curator, a data edit that makes any question unfair or unplayable fails `make check`, so that I cannot ship it by mistake.
-- As the curator, I know where every curated fact came from, so that I can re-check it when a player disputes it.
-- As the curator, CLDR lists the spoken-in countries I probably missed, so that completeness does not rest on memory.
-- As the curator, a new attribute costs a source, an importer step and a rule, so that the schema needs no rewrite.
-
-## Implementation Decisions
-
-### Current state
-
-- K1, K2, K4, K9, K10 and K11 have shipped.
-- The only entity is Country, with 197 in the pool. Schema lists its fields; its Change column marks what later phases add.
-- The importer builds the embedded artefact from vendored mledoze, CLDR, Wikidata, Wiktionary and flag-icons data plus three curated files.
-- The three language lists are disjoint, and every regional-language entry cites an https source.
-- Every pool country is an equally likely target; there is no fame signal (D21). There are 3 look-alike pairs.
-- The value prompt is a one-off patch: a presenter branch and a `prompt` column tied to one type id.
-  It generalises when `calling_code_name`, the second value-prompt type, lands ([engine](prd-question-engine.md) E10).
-
-### Data inventory
-
-Vendored but unused. Counts are facts over the pool.
-
-| Data | Source | Value | Decision |
-| --- | --- | --- | --- |
-| Validated secondary capitals | Wikidata, dropped after validation | Seats such as La Paz, kept out of capital traps | Next (K6) |
-| Calling codes: 183 distinct, 181 with one holder; +1 shared by 13 NANP members, +7 by RU and KZ (fact, explorer script) | mledoze `idd` | Calling-code questions and referents | Next (K10) |
-| Land borders: 158 countries have some, 111 have at least 3 (fact); LK→IN is the only asymmetric entry | mledoze `borders` | Neighbour and NOT-neighbour questions, two-hop distractors | Next (K11), with a blocked-pair overlay |
-| Area | mledoze | "Which is largest?" | Later (K7), an S step of its own. Derived facts of [generated content](prd-generated-content.md) read it |
-| Landlocked: 45 countries | mledoze | "Welches Land ist ein Binnenstaat?" | Later (K8). Needs a Caspian rule. Derived facts of [generated content](prd-generated-content.md) read it |
-| Organisation flags (EU, UN, ASEAN …) | flag-icons | Membership questions | Later (K8) |
-| `tld`, `cioc`, official names, `latlng`, demonyms (no German) | mledoze | Niche or leaking | Rejected |
-
-Missing data, to curate or fetch:
-
-| Data | Source | Value | Phase |
-| --- | --- | --- | --- |
-| Capital traps, about 25 rows | Curated with sources | The Sydney-for-Canberra moment | Next (K6) |
-| Former country names, about 15 rows | Curated; Wikidata P1448/P1365 as a draft | A value-prompt question type | Next (K6) |
-| More look-alike pairs | Curated from beta pick rates | Fair flag questions | Next, on evidence |
-| Primary currency for the 11 multi-currency countries (BN, BS, BT, KH, LS, NA, PA, PS, SV, SZ, ZW) | Curated | Undisputed correct answers, such as PS and KH | Next, on player reports |
-| Driving side, memberships, population, highest point | Wikidata P1622, P463, P1082, P610 | Predicate questions | Later (K8). Driving side and highest and lowest points are fetched for derived facts of [generated content](prd-generated-content.md) |
-
-### Sources and licences
-
-| Source | Licence | Status |
-| --- | --- | --- |
-| mledoze/countries | ODbL-1.0 | Vendored; `subregion` read; `idd` (K10) and `borders` (K11) next |
-| Unicode CLDR `cldr-core`, `cldr-localenames-full` | Unicode-3.0 | Vendored, `territoryInfo.json` included; likely subtags and script metadata vendored for phrase sets ([generated content](prd-generated-content.md)) |
-| Wikidata SPARQL | CC0-1.0 | Capitals and geography vendored; heritage sites and de/en sitelinks vendored for [generated content](prd-generated-content.md) |
-| lipis/flag-icons | MIT | Vendored |
-| Wikipedia article text | CC BY-SA 4.0 | Vendored: the de and en leads the draft tool reads, never shipped ([generated content](prd-generated-content.md)). Never copied: facts only, in own words, cited by URL |
-| Wiktionary translation tables | CC BY-SA 4.0 | Five entries vendored at pinned revisions. Only single words ship, in derived phrase sets ([generated content](prd-generated-content.md)) |
-
-A new source updates `data/SOURCES.md`, `NOTICE` and the footer credit in one change.
-
-### Domain architecture
-
-There are three contexts, and each rule lives in exactly one of them.
+Each rule lives in exactly one context.
 
 | Context | Code | Owns | Never holds |
 | --- | --- | --- | --- |
-| Knowledge | `data/`, `cmd/importdata`, `internal/country` | Facts, labels, curated judgements, source interpretation | Question rules |
-| Question engine | `internal/quiz` `question.go`, `options.go`, `generate.go` | Types, tiers, levels, true and contested sets, candidates, option rules | Timing, storage |
+| Knowledge | `data/`, `cmd/importdata`, `internal/country`, `internal/content` | Facts, labels, curated judgements, source interpretation | Question rules |
+| Question engine | `internal/quiz` `question.go`, `options.go`, `generate.go` | Types, tiers, levels, true and contested sets, option rules | Timing, storage |
 | Game | `internal/quiz` run, service, leaderboards | Runs, clock, scores | Facts, option rules |
 
-Adapters (Postgres, HTTP presenter, frontend) only map. Each known duplication gets a decision:
+Adapters (Postgres, HTTP presenter, frontend) only map. Known duplications stay:
 
-| Duplication | Decision |
+| Duplication | Why it stays |
 | --- | --- |
-| Type ids in the SQL CHECK and the zod enum | Keep. The repo rule asks for a CHECK, and both ship in one release (D05) |
-| One question sentence per type in `messages.ts` | Keep, because UI strings live there. The review dump prints the type id beside each question, so the curator checks each sentence once |
-| Attribute-to-label mapping in `present.go` | Keep until the second value-prompt type lands (engine E10) |
-| `quiz.Catalogue` returns `[]country.Country` | Keep. It has one implementation, so a view layer would be ceremony |
+| Type ids in the SQL CHECK and the zod enum | The repo rule asks for a CHECK, and both ship in one release (D05) |
+| One question sentence per type in `messages.ts` | UI strings live there; the review dump prints the type id beside each question |
+| `quiz.Catalogue` returns `[]country.Country` | It has one implementation, so a view layer would be ceremony |
 
-Refactor triggers, so the model grows only when a consumer exists:
+Refactor triggers:
 
-- No generic relation model. A relation with a status keeps a true list and a blocked list:
-  - `languages`/`blockedLanguages` (with `regionalLanguages`);
-  - `callingCode`/`blockedCallingCodes`;
-  - `borders`/`blockedBorders`.
-
+- No generic relation model. A relation with a status keeps a true list and a blocked list: `languages`/`blockedLanguages` (with `regionalLanguages`), `callingCode`/`blockedCallingCodes`, `borders`/`blockedBorders`.
   The engine's true and contested sets are the one reader of statuses. Revisit when a relation needs a status beyond true, regional and blocked.
-- A separate `internal/question` package: when `quiz` grows several times beyond its roughly 1,300 non-test lines.
+- A separate `internal/question` package, once `quiz` grows several times beyond its size.
 
-### Protections
+## Protections
 
 | Gate | Catches | Where |
 | --- | --- | --- |
 | Vendored sources, pinned where the source has revisions | Upstream drift and vandalism between fetches | `scripts/fetch-data-sources.sh` |
 | Strict decoding and CSV header checks; a reason on every override; no-op overrides rejected | Typos, changed upstream shapes, stale overrides | Importer |
-| https source on every curated fact entry | Unauditable facts | Importer (K2) |
-| Invariants: unique names and capitals, symmetric look-alikes, disjoint language lists, de and en labels, no label naming a country; borders symmetric and disjoint from blocked borders; +1 the only calling code with several holders; a blocked calling code never the country's own | Corrupt or ambiguous artefact | Importer `validate` |
-| Artefact equals importer output | Hand edits, bad merges | `make check` (`data-check`) |
+| https source on every curated fact entry | Unauditable facts | Importer |
+| Invariants: unique names and capitals, symmetric look-alikes, disjoint language lists, de and en labels, no label naming a country, symmetric borders disjoint from blocked ones, +1 the only shared calling code, no blocked calling code a country's own | Corrupt or ambiguous artefact | Importer `validate` |
+| Artefact equals importer output | Hand edits, bad merges | `make data-check` in `make check` |
 | Committed artefact diff | Unintended fact changes | `git diff` of `countries.json` |
-| Question-space check over every (type, target, prompt) | Unfair, unplayable or unlabelled questions | `make check` (K1) |
-| Review dump | Odd questions no rule describes | `make data-review`, on demand (K1) |
+| Question-space check over every (type, target, prompt) | Unfair, unplayable or unlabelled questions | `make check` |
+| Review dump | Odd questions no rule describes | `make data-review`, on demand |
 | Copy guard, fact check, card-value guard, stale judgements | Copied prose, unsupported numbers, card values in content, changed items shipping unread | Importer ([generated content](prd-generated-content.md)) |
 | depguard on the domain cores | HTTP or SQL inside rules | `backend/.golangci.yml` |
 
-### Schema
+## Schema
 
-The artefact stays typed structs plus label maps. There is no graph and no EAV.
+The artefact is typed structs plus label maps; there is no graph and no EAV.
 
-Country after this PRD:
+| Field | Cardinality | Meaning |
+| --- | --- | --- |
+| code | 1 | ISO alpha-2 |
+| name, capital | 1 | `{de, en}` |
+| region | 1 | Main continent |
+| otherRegions | 0..n | Continents it also counts in; never a wrong option |
+| subregion | 1 | mledoze subregion, an opaque grouping key |
+| languages | 1..n | Official at national level |
+| officialUseOnly | 1 | The listed languages are only in official use, so no language NOT asks about the country |
+| regionalLanguages | 0..n | Regional, minority, indigenous or creole languages established here and not official here |
+| blockedLanguages | 0..n | Languages with a lesser status or a community here; never asked, never a wrong option |
+| currencies | 1..n | ISO 4217 |
+| callingCode | 0..1 | ITU country code such as "+49"; empty for an excluded country |
+| blockedCallingCodes | 0..n | Codes an excluded country uses in practice; never a referent |
+| borders | 0..n | Pool countries sharing an undisputed land border; sorted, symmetric |
+| blockedBorders | 0..n | Pool countries whose land border with this one a player could argue; symmetric, disjoint from `borders` |
+| flagKey, lookalikes | 1, 0..n | Opaque flag file name; flags a player cannot tell apart |
+| facts, phraseSets | 0..n | Shipped did-you-know content ([prd-did-you-know.md](prd-did-you-know.md)) |
 
-| Field | Cardinality | Meaning | Change |
-| --- | --- | --- | --- |
-| code | 1 | ISO alpha-2 | — |
-| name, capital | 1 | `{de, en}` | — |
-| region | 1 | Main continent | — |
-| otherRegions | 0..n | Continents it also counts in; never a wrong option | — |
-| subregion | 1 | mledoze subregion, an opaque grouping key | — |
-| area | 1 | km², from mledoze | New (K7) |
-| languages | 1..n | Official at national level | — |
-| regionalLanguages | 0..n | Regional, minority, indigenous or creole languages established here and not official here | — |
-| blockedLanguages | 0..n | Languages with a lesser status or a community here; never asked, never a wrong option | — |
-| currencies | 1..n | ISO 4217 | — |
-| callingCode | 0..1 | ITU country code such as "+49"; empty for an excluded country | New (K10) |
-| blockedCallingCodes | 0..n | Codes an excluded country uses in practice; never a referent, and the country is never an option for them | New (K10) |
-| borders | 0..n | Pool countries sharing an undisputed land border; sorted, symmetric | New (K11) |
-| blockedBorders | 0..n | Pool countries whose land border with this one a player could argue either way; symmetric, disjoint from `borders` | New (K11) |
-| flagKey, lookalikes | 1, 0..n | — | — |
-
-The three language lists are disjoint. A pair's list is its status:
+A language's list is its status:
 
 | Status | List | Correct answer of | Never a distractor in |
 | --- | --- | --- | --- |
@@ -173,210 +82,119 @@ The three language lists are disjoint. A pair's list is its status:
 | Regional | `regionalLanguages` | Regional-language questions, where the country is the answer | Both |
 | Blocked | `blockedLanguages` | Nothing | Both |
 
-Labels stay as they are: languages and currencies `{de, en, family}`, regions `{de, en}`.
+Each curated entry needs:
 
-Curated files:
-
-| File | Holds | Each entry needs |
-| --- | --- | --- |
-| `overrides.json` | Corrections to sources and editorial judgements, including the `callingCodes` and `borders` sections | `reason`, citing a statute or source where it states a fact |
-| `currency-units.json` | Unit labels and families | Non-empty de, en and family |
-| `regional-languages.json` | Per language: `spokenIn`, `blockedIn`, `source` | An https `source` |
-| `capital-traps.json` (K6) | Per country: one or two trap cities `{de, en}` | `source`, `reason` |
-| `former-names.json` (K6) | Per entry: former name `{de, en}`, country, last year in use | `source` |
-| `facts.json`, `phrase-sets.json` | Judgements and written content items ([generated content](prd-generated-content.md)) | A hash per judgement; a `reason` on edits and rejections; an https `source` on written items |
-
-Rules for `regional-languages.json`:
-
-- `spokenIn` lists countries where the language is established and not official. Listing an official country is an error, because the dataset already knows it.
-- `blockedIn` lists countries with a diaspora or a small community.
-- Neither list has a cap. K1's check fails any case with fewer than three wrong countries.
-- An entry needs at least one `spokenIn` country, so every entry is prompt-eligible.
-- Completeness rule: every pool country with an established community appears in `spokenIn` or `blockedIn`, or has the language as official.
-
-`overrides.blockedLanguages` stays for other countries' official languages with a lesser status, such as Arabic in Israel. Both inputs feed `blockedLanguages`.
-
-The generator follows the disjoint lists:
-
-- A country counts as spoken-in for a prompt when the language is in its `languages`, `regionalLanguages` or `blockedLanguages`.
-  So Andorra is never a wrong option for Catalan, Bolivia and Ecuador for Quechua, or Argentina for Welsh.
-- Prompts come from `regionalLanguages` alone.
-- `values()` for the regional attribute serves no answer type and keeps `regionalLanguages`.
-
-Calling codes (K10):
-
-- The importer reads mledoze `idd`:
-  - root "+1" gives "+1"; root "+7" gives "+7";
-  - exactly one suffix gives root plus suffix;
-  - anything else fails the import unless an override covers it.
-- NANP area codes, such as +1-876, are never shown.
-- `overrides.callingCodes` excludes four countries. Each entry has a reason and an https source. Excluding is always fair, so these need no web research.
-
-| Country | Code | Blocked | Reason |
-| --- | --- | --- | --- |
-| VA | — | +39 | Dialled through Italy's +39 06 698; +379 is assigned but unused |
-| XK | — | +381, +377, +386 | +383 since 2017; the Serbian landline code and the Monaco and Slovenia mobile codes were in use before |
-| PS | — | +972 | Israeli networks also serve the territories (inference; the curator confirms the source) |
-| KZ | — | +7 | Shares +7 with Russia; a move to +997 is announced (guess) |
-
-- A country without a code is contested in every calling-code question.
-- +7 then has one holder. RU still cannot be a calling-code referent, because KZ blocks +7.
-
-Borders (K11):
-
-- The importer maps mledoze `borders` from cca3 to alpha-2 and drops non-pool partners: GF, GI, EH, HK, MO.
-- It fails on any asymmetry that no `remove` entry fixes.
-- `overrides.borders` holds two lists:
-  - `remove`: mledoze errors. The only one is LK-IN, a shoal chain with no land border.
-  - `blocked`: pairs a player could argue either way. A blocked pair leaves `borders`.
-
-  Each entry has a reason and an https source. An entry that changes nothing fails.
-- Every mledoze border of XK or PS becomes blocked by an importer rule that cites the recognition rule. No pair-by-pair entries.
-
-Blocked pairs, a draft for the curator:
-
-| Kind | Pairs |
+| File | Each entry needs |
 | --- | --- |
-| Overseas or exclave territory | FR-BR, FR-SR (French Guiana); FR-NL (Saint Martin); GB-ES (Gibraltar); GB-CY (sovereign base areas); ES-MA (Ceuta, Melilla); US-CU (Guantánamo) |
-| Recently settled or occupied land | DK-CA (Hans Island, 2022); MA-MR (Western Sahara) |
-| Fixed links | GB-FR, DK-SE, MY-SG, BH-SA |
-| Caspian shore only | AZ-KZ, AZ-TM, IR-KZ, IR-RU, RU-TM |
-| Narrow straits | RU-US, RU-JP |
-| Claims and recognition | IN-AF (Gilgit-Baltistan claim); AL-RS (through Kosovo) |
+| `overrides.json` | A `reason`, citing a statute or source where it states a fact |
+| `currency-units.json` | Non-empty de, en and family |
+| `regional-languages.json` | An https `source` and at least one `spokenIn` country |
+| `facts.json`, `phrase-sets.json` | A hash per judgement; a `reason` on edits and rejections; an https `source` on written items |
 
-- Surprising but undisputed borders stay true: AZ-TR, RU-PL, RU-LT, BW-ZM, CN-AF, AO-CG.
-- Explorer count for its slightly different draft: 155 subjects keep one or more unblocked borders, and 109 keep three or more.
+Regional languages:
 
-### Ingestion pipeline
+- `spokenIn` lists countries where the language is established and not official. Listing an official country is an error.
+- `blockedIn` lists countries with a diaspora or a small community. Neither list has a cap.
+- Every pool country with an established community appears in `spokenIn` or `blockedIn`, or has the language as official.
+- `overrides.blockedLanguages` adds other countries' official languages with a lesser status, such as Arabic in Israel.
+- A country holds a prompted language when it is in any of its three lists. Prompts come from `regionalLanguages` alone.
 
-The pipeline ends at the embedded artefact, not at Postgres. Postgres stores what play produces: runs, the questions they were served and their answers (D13).
+Calling codes:
+
+- The importer reads mledoze `idd`: root "+1" and "+7" stand alone; exactly one suffix gives root plus suffix; anything else fails unless an override covers it.
+- `overrides.callingCodes` excludes VA, XK, PS and KZ and names the codes they use, each with a reason and source.
+
+Borders:
+
+- The importer maps mledoze `borders` to alpha-2, drops non-pool partners and fails on any asymmetry no `remove` entry fixes.
+- `overrides.borders.remove` holds mledoze errors; `overrides.borders.blocked` holds pairs a player could argue, which leave `borders`.
+- Every mledoze border of XK or PS becomes blocked by an importer rule, with no pair-by-pair entries.
+
+## Ingestion pipeline
+
+The pipeline ends at the embedded artefact. Postgres stores only what play produces (D13).
 
 | # | Stage | Does | Fails when |
 | --- | --- | --- | --- |
-| 1 | Fetch | Pins revisions where the source has them, copies files unchanged. Wikidata has no pin | A download or checkout fails |
+| 1 | Fetch | Pins revisions where the source has them, copies files unchanged | A download or checkout fails |
 | 2 | Read | Decodes each source strictly, checks CSV headers, applies CLDR aliases | A field, header or file is unknown or missing |
 | 3 | Pool | Joins on alpha-2; applies `unMember` and `poolAdditions` | Not 193 members or not 197 countries |
 | 4 | Overlay | Applies the curated files | A reason or source is missing, an override changes nothing, a code is unknown |
 | 5 | Derive | Subregion, disjoint language lists, labels | A label is missing |
 | 6 | Validate | Checks every invariant and reports all violations at once | Any violation |
 | 6a | Derive content | Renders derived facts and phrase sets ([generated content](prd-generated-content.md)) | A rule of that PRD |
-| 6b | Judge | Resolves judgements, runs the content guards ([generated content](prd-generated-content.md)) | A gate rule of that PRD |
+| 6b | Judge | Resolves judgements, runs the content guards | A gate rule of that PRD |
 | 7 | Emit | Writes `countries.json`, flags and LICENSE; wipes stray files | `-check` finds a difference |
-| 8 | Report | Prints the CLDR diff; `make data-review` prints the review dump | Never; reports only |
-| 9 | Check | Runs the question-space check in `make check` | A question is unfair or unplayable |
+| 8 | Report | Prints the CLDR diff | Never; reports only |
 
 A data change flows: edit `data/` → `make data` → read the CLDR diff and `make data-review` → commit → deploy.
 Until K5, a data edit that removes a code also resets the staging database.
 
-### Editorial rules
+## Editorial rules
 
 - A fact needs a source URL; a judgement, such as a look-alike, needs a reason.
-- Where the Auswärtiges Amt Länderverzeichnis names a different capital city, it wins (owner ruling, K9): GQ Malabo, KI Bairiki, LK Colombo. Israel keeps Jerusalem, which the list leaves out.
-- The capital rule goes into game-rules.md: "The primary capital is the city the country's constitution or law names. Where law names several, it is the seat of the executive. Where the state has never controlled the named city, it is the seat of government."
-  Inference: this rule reproduces the other five `primaryCapitals` choices and NL Amsterdam:
-  - BO Sucre, NL Amsterdam: the named capital.
-  - SZ Mbabane, ZA Pretoria: law names several; the seat of the executive.
-  - PS Ramallah: the state has never controlled East Jerusalem.
-  - YE Sanaa: the state controlled it before 2014, so Aden's temporary seat does not count.
-  The curator confirms each against its source.
-- Labels follow CLDR unless they name a country (already enforced), or are pejorative or archaic.
+- German country and capital names follow the Auswärtiges Amt list where it has an entry, else CLDR; `nameExceptions` keeps a familiar form ([data/SOURCES.md](../../data/SOURCES.md)).
+- Where the Auswärtiges Amt list names a different capital, it wins: GQ Malabo, KI Bairiki, LK Colombo. Israel keeps Jerusalem, which the list leaves out.
+- Labels follow CLDR unless they name a country, or are pejorative or archaic.
 - A spoken-in list is complete for established communities. CLDR is evidence, not truth.
 - A look-alike pair is two flags a player cannot tell apart at card size, including under red–green colour blindness.
 - No attribute's truth may depend on recognition, such as UN membership.
-- A land border counts when both states agree it exists. A border a player could argue either way is blocked, never asked in either direction. Disputed alignments of an agreed border (CN-IN, IN-PK, VE-GY) stay true.
-- A calling code is the ITU country code. A country whose code a player could argue is excluded from calling-code questions.
+- A land border counts when both states agree it exists. Disputed alignments of an agreed border, such as CN-IN, stay true.
+- A country whose calling code a player could argue is excluded from calling-code questions.
 - No religion, ethnicity, heads of state or fast-changing figures.
 
-### Decisions taken
+## Decisions
 
-| Decision | Alternatives weighed | Why this one |
+| Decision | Alternatives weighed | Why |
 | --- | --- | --- |
-| Embedded artefact; no catalogue tables in Postgres (D13) | Catalogue tables seeded each deploy; a read-only snapshot table for SQL joins | Tables add a seed path, migrations per data edit and a second source of truth. Either way is reversible |
-| Typed structs; each relation a true list plus a blocked list; language status as three disjoint lists | A fact graph with relation and status vocabularies; a relations array; a six-value status enum per pair; a relation model with a status per fact | The graph is an M-cost rewrite. Each relation's contested rule differs. The lists cost S, change no consumer, and the engine reads them in one place. The refactor trigger revisits it |
-| The importer is the anti-corruption layer; no validation at `Load` | `country.Validate` at import and at `Load` | `data-check` already rejects any artefact the importer did not build |
-| CLDR `territoryInfo` as a warn-only oracle | Derive statuses from CLDR; a failing lint with exception maps | CLDR shares include diaspora and immigrant languages. A failing lint would grow a third curated file |
-| No fame signal: every pool country is an equally likely target (D21) | Fame tiers from the 12-month dewiki pageview rank; a blend with area and population; a calibrated difficulty model | Owner ruling: players met the same famous countries at the start of every run. Difficulty grows through question types |
-| Subregion as mledoze's string key | An M49 code with CLDR labels | No label is shown yet. The mapping waits for a consumer that displays it |
-| No cap on spoken-in lists; `blockedIn` holds diaspora | Keeping the build cap; the cap as a prompt filter; a heartland and also-spoken rewrite of 155 entries | The build cap caused truncation. As a prompt filter it would disable Quechua once Chile is added, and 11 languages sit at exactly five today. The generator's pool fallback already guarantees three wrong countries. `blockedIn` is additive |
-| An https URL on curated fact entries; no dates | URL plus a checked date and a staleness report on every entry | In-scope facts rarely change, so dates are bookkeeping |
-| Stored questions keep codes and reset with breaking data edits during the beta; at the public launch, after one final reset, each stored question also stores its displayed texts (K5) | Snapshot texts now; the importer refuses to drop referenced codes | Data still changes weekly, so a snapshot now costs a migration per change. Refusing drops blocks every cleanup. Changes prd-rebuild's "The database stores country codes and attribute values only" at K5 and extends D09 |
-| German country and capital names follow the Auswärtiges Amt list of state names where it has an entry, else CLDR, through the existing override sections (K9). Named exceptions in `nameExceptions` keep the source form where the AA form is unfamiliar to German players: Nauru, Bratislava, Tokio | CLDR as is; Duden | Official, consistent and neutral. Duden is no list of state names. An unfamiliar official form would make a question unfair |
-| Calling codes in scope from mledoze `idd`, with four excluded countries and their blocked codes | Keep `idd` rejected; VA on +39; include KZ after research | Owner request. The "leaking" argument fits TLDs, not calling codes. Excluding is always fair |
-| Borders from mledoze with a blocked-pair overlay in `overrides.json` | A separate `contested-borders.json`; dropping disputed pairs at import; Wikidata P47 | A dropped pair would become "false", and NOT-neighbour would make it the correct answer. One file keeps the curation in one place. P47 mixes maritime and historical borders |
+| Embedded artefact (D13) | Catalogue tables seeded each deploy | Tables add a seed path, a migration per data edit and a second source of truth |
+| Typed structs; each relation a true list plus a blocked list; language status as three disjoint lists | A fact graph; a status enum per pair | The graph is a rewrite, and each relation's contested rule differs |
+| The importer is the anti-corruption layer; no validation at `Load` | Validation at import and at `Load` | `data-check` rejects any artefact the importer did not build |
+| CLDR `territoryInfo` as a warn-only oracle | Statuses derived from CLDR; a failing lint | CLDR shares include diaspora and immigrant languages |
+| No fame signal (D21) | Fame tiers from pageviews | Players met the same famous countries at the start of every run |
+| Subregion as mledoze's string key | An M49 code with CLDR labels | No label is shown |
+| No cap on spoken-in lists; `blockedIn` holds diaspora | A build cap; a prompt filter | A cap truncated lists; the pool fallback already guarantees three wrong countries |
+| An https URL on curated facts, no dates | A checked date and a staleness report | In-scope facts rarely change |
+| Calling codes from mledoze `idd`, four countries excluded | `idd` rejected; research per country | Owner request; excluding is always fair |
+| Borders from mledoze with a blocked-pair overlay | Dropping disputed pairs; Wikidata P47 | A dropped pair would become false, and NOT-neighbour would make it correct. P47 mixes maritime and historical borders |
 
-### Roadmap
+## Roadmap
 
-Each phase ships alone. K1 goes first because it guards the rest. K2 depends on K1, because it changes what the generator reads. K4 and K9 are independent.
+| Phase | When | Ships |
+| --- | --- | --- |
+| K5 Stable stored questions | Before the public launch | One final reset, then each stored question also stores its displayed texts |
+| K6 Traps and former names | With the engine's capital traps and former names | `capital-traps.json` (one or two cities per country, with `source` and `reason`) and `former-names.json` (former name, country, last year in use, `source`), with importer checks; validated secondary capitals keep seats out of traps |
+| K7 Area | With the engine's largest-by-area type | `area` on Country, from mledoze |
+| K8 More attributes | When the beta shows a need for variety | Landlocked, memberships (Wikidata P463, flag-icons organisation flags), driving side; each with its question type |
 
-| Phase | Horizon | Ships | Depends on | Cost |
-| --- | --- | --- | --- | --- |
-| K1 Question-space check | Shipped | One deterministic function returning each case's true, contested and false sets, shared by `Generate`, the check and the dump. The check runs in `make check`. `make data-review` prints one fixed-seed question per (type, target, prompt) as Markdown to stdout | — | M |
-| K2 Honest language relation | Shipped | Disjoint lists, `blockedIn`, the build cap deleted, `kind` deleted, four label fixes, the 7 official-only entries deleted. The generator reads spoken-in from all three lists and prompts from `regionalLanguages`. `territoryInfo` is vendored and its diff printed. Gaps found are fixed, Quechua in Chile first. The 65 sources are backfilled: a `nico:web-researcher` agent drafts, the owner spot-checks 10% | K1 | M |
-| K4 Subregion | Shipped | `subregion` on Country, read from mledoze | — | S |
-| K5 Stable stored questions | Before the public launch | One final reset, then each stored question also stores its displayed texts | — | S–M |
-| K6 Trap and former-name data | Next | `capital-traps.json`, `former-names.json` and their importer checks, shipped with engine E5 and E6 | K1 | S each |
-| K7 Area | Later | `area` on Country, read from mledoze, for engine E8 | — | S |
-| K8 More attributes | Later | Landlocked and memberships, each with its question type, once the beta shows a need for variety | — | M each |
-| K9 German names | Shipped | A curation pass of German country and capital names against the Auswärtiges Amt list; differences land as `countryNames` and `capitalLabels` overrides with the list as source, except named `nameExceptions` | — | S |
-| K10 Calling codes | Next | `callingCode`, `blockedCallingCodes`, the `callingCodes` overrides, the invariants; shipped with engine E10 | K1 | S |
-| K11 Borders | Next | `borders`, `blockedBorders`, the `borders` overrides, the XK/PS rule, the symmetry invariant; shipped with engine E12 | K1 | M |
+- More look-alike pairs land on lure-share evidence. A primary currency for multi-currency countries lands on player reports.
+- Data a content kind consumes lands in the generated content files, not in `Country`'s attributes.
+- K6 also writes the capital rule into game-rules.md once the curator confirms it: "The primary capital is the city the country's constitution or law names. Where law names several, it is the seat of the executive. Where the state has never controlled the named city, it is the seat of government."
+- Rejected fields: `tld`, `cioc`, official names, `latlng` and demonyms. They are niche, leak the answer or lack German.
 
-## Testing Decisions
+## Testing
 
-- The question-space check is a Go test in `internal/quiz` over the real embedded catalogue.
-  - It enumerates every type × target × prompt, a few thousand cases in milliseconds (inference).
-  - It tests each case's true, contested and false sets against the raw catalogue lists, never through the shared function:
-    - every true code holds the relation;
-    - at least three candidates remain, or a named rule makes the case ineligible;
-    - no wrong language or currency is in the target's `languages`, `regionalLanguages`, `blockedLanguages` or `currencies`, nor shares a family with one;
-    - no wrong country holds the prompt language in any of its three lists;
-    - no wrong continent is the target's `region` or in its `otherRegions`;
-    - under a flag prompt, no wrong option is a value of a look-alike, and no two options are look-alikes;
-    - no two options share a family or a de or en text;
-    - every option code has de and en labels;
-    - no false country is in the target's `borders` or `blockedBorders`;
-    - no false country holds or blocks the prompt calling code.
-- Thin pools, fewer than six candidates, go to `t.Log` as a report.
-- It is the feasibility guard. `checkRun` keeps the sampling properties.
-- An importer table test loads the real sources once. Its six rows each mutate one fact:
-  - a `spokenIn` country where the language is official;
-  - an asymmetric look-alike;
-  - a non-URL source;
-  - an asymmetric border;
-  - a blocked pair that is also a border after the overlay;
-  - a second shared calling code besides +1.
-- The CLDR diff and the review dump are reports, not tests.
+The question-space check (`TestQuestionSpace`) runs over the real catalogue in `make check`.
+It enumerates every type × target × prompt and checks each case against the raw catalogue lists:
+
+- every true code holds the relation;
+- at least three candidates remain, or a named rule makes the case ineligible;
+- no wrong language or currency is in the target's three language lists or `currencies`, nor shares a family with one;
+- no wrong country holds the prompt language in any of its three lists;
+- no wrong continent is the target's `region` or in its `otherRegions`;
+- under a flag prompt, no wrong option is a value of a look-alike, and no two options are look-alikes;
+- no two options share a family or a de or en text, and every option has de and en labels;
+- no false country is in the target's `borders` or `blockedBorders`, or holds or blocks the prompt calling code.
+
+Thin pools of fewer than six candidates go to `t.Log` as a report.
+`TestImporterRejects` loads the real sources once and mutates one fact per row. The CLDR diff and the review dump are reports, not tests.
 
 ## Out of Scope
 
-- Catalogue tables in Postgres, a knowledge graph, EAV, and validation at `Load`.
+- Catalogue tables in Postgres, a knowledge graph, EAV and validation at `Load`.
 - A calibrated difficulty model.
 - A flag rasteriser and flag feature tags.
 - New entity kinds: World Heritage sites, peaks, rivers, cities as entities.
-- Demonyms, IOC codes, TLDs, official names, religion, heads of state, maritime borders.
+- Religion, heads of state and maritime borders.
 - Checked dates and a freshness report.
 - Applying play statistics to data automatically. The curator copies an accepted finding into a curated file.
-
-## Further Notes
-
-Doc changes this PRD owes:
-
-| Doc | Change | Phase |
-| --- | --- | --- |
-| `docs/game-rules.md` | The capital rule, once the curator has confirmed each choice against its source | K6 |
-| `data/SOURCES.md`, the curated-file list in `NOTICE`, the `AGENTS.md` layout | `capital-traps.json` and `former-names.json` | K6 |
-| `data/SOURCES.md` | The mledoze row names `idd`; the overrides row names the `callingCodes` section | K10 |
-| `data/SOURCES.md` | The mledoze row names `borders`; the overrides row names the `borders` section | K11 |
-| `docs/prds/prd-rebuild.md` | The Data table gains each new curated set and attribute | K6, K10, K11 |
-| `docs/prds/prd-rebuild.md` | "The database stores country codes and attribute values only" gains the stored texts | K5 |
-| `docs/UBIQUITOUS_LANGUAGE.md` | The glossary terms below | With each term's phase |
-
-New glossary terms for `docs/UBIQUITOUS_LANGUAGE.md`:
-
-| Term | Definition | Avoid |
-| --- | --- | --- |
-| Calling code | A country's ITU country code, such as +49; German copy says "Landesvorwahl". | phone code, Vorwahl |
-| Blocked calling code | A code an excluded country uses in practice; it never refers to a country. | alias code |
-| Neighbour | A pool country sharing an undisputed land border with another. | adjacent country |
-| Blocked border | A land border a player could argue either way; never asked in either direction. | disputed border |
-| Two-hop neighbour | A neighbour of a country's neighbour that is not its own neighbour; the first distractor group of neighbour questions. | ring 2 |

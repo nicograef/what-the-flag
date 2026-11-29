@@ -1,6 +1,6 @@
 # Decisions
 
-Durable architecture decisions the PRD does not state. A replaced line gets `replaced by DNN`.
+Durable architecture decisions. A replaced line gets `replaced by DNN`.
 
 - D01: The Origin check compares the `Origin` host and port with the `Host` header; there is no allow-list. Caddy and the Vite proxy keep `Host`, so no setting is needed.
 - D02: The flag key is a reversible hash of the country code, obfuscation only. The server clock is the anti-cheat, so a cheap scheme suffices.
@@ -9,7 +9,7 @@ Durable architecture decisions the PRD does not state. A replaced line gets `rep
 - D05: Contract tests are Go HTTP tests on the real handler chain; there is no OpenAPI document. The only client ships in the same release, so a document has no reader.
 - D06: Each domain has its own sqlc package inside its internal tree. Go's internal rule stops one module from calling another module's queries.
 - D07: A store that opens transactions takes sqlc's DBTX plus Begin, a read-only store only DBTX, never a pool; integration tests never truncate. Aggregate tests run in a rolled-back transaction, so parallel packages share one database.
-- D08: A method that takes a transaction rejects a nil one. A silent second transaction would break the caller's atomicity.
+- D08: A method that takes a transaction rejects a nil one. A silent second transaction would break the caller's atomicity. replaced by D23
 - D09: Questions are generated when first served and stored per quiz. A shared quiz stays identical, and stored questions show where people fail. replaced by D17
 - D10: The client key is the last `X-Forwarded-For` hop, IPv6 per /64. Caddy sets that hop from the client connection, and one home or school network holds one /64.
 - D11: The e2e stack runs `docker-compose.prod.yml` with Caddy local certificates, not the dev stack. It tests the real site blocks and the Origin check with a port.
@@ -24,3 +24,4 @@ Durable architecture decisions the PRD does not state. A replaced line gets `rep
 - D20: The service worker answers navigations network first and caches only the shell `/` and the build's `/assets/` files, never `/api` or `public/`. A deploy reaches every client at once, and the player cookie and every answer stay live.
 - D21: Targets are drawn uniformly from the eligible pool at every level; difficulty grows only through question types. A level asks up to five tiers centred on it, weighted toward its own tier. Players met the same famous countries at the start of every run, and a window up to the level left level 10 with only its hardest types.
 - D22: A question type's tier is the higher difficulty rank of its two subjects, plus 1 for a chain and 1 for NOT; the type window is cut off at tier 1 and shifted down at the top. The subject drives difficulty: calling codes are hard in any form, a capital or continent stays easy as a chain or a NOT. Players met calling codes and other hard types from the first question.
+- D23: The repository opens, commits and rolls back every transaction itself; no method takes one from its caller. The core sees a transaction only as the unit of work `InRun` hands it.

@@ -1,13 +1,12 @@
 # Design system
 
-The visual and interaction rules of the redesign. Values come from the prototypes in `prototypes/`; where a prototype and this file disagree, this file wins.
+The visual and interaction rules of the UI.
 
 ## Theme
 
 One dark theme (D15). The game look is part of the identity.
 
 - All colours are CSS variables on `:root` in `frontend/src/index.css`, mapped to Tailwind theme colours.
-- They replace the shadcn tokens in one commit. No alias layer maps old names to new ones.
 - `html` sets `color-scheme: dark`. `frontend/index.html` declares `color-scheme: dark` and one `theme-color` of `#12142B`.
 - `prefers-contrast: more` outlines options with `border-strong` and draws `foreground-muted` text in `foreground-soft`.
 
@@ -36,7 +35,7 @@ One dark theme (D15). The game look is part of the identity.
 | `info-surface-2` | `#1E3550` | Phrase tiles on the did-you-know card | words `foreground` 11.6:1, meanings `foreground-muted` 5.7:1 |
 | `medal-1/2/3` | `#FFD54A` / `#CBD5E1` / `#F0A36B` | Podium, top-three badges | inks `#3A2A00` / `#1E293B` / `#3B1A05`: 9.8:1, 9.9:1, 7.6:1 |
 
-Ratios use the WCAG 2.x formula. The prototypes draw input and secondary-button outlines in `border`; the implementation uses `border-strong`.
+Ratios use the WCAG 2.x formula.
 
 Rules:
 
@@ -49,7 +48,7 @@ Rules:
 - Family: **Baloo 2** (SIL OFL), the variable font from `@fontsource-variable/baloo-2` (D16).
   - It loads the latin, latin-ext and vietnamese subsets. Their `unicode-range` limits the first page load to the subsets it needs; the service worker then precaches all three.
   - The `wght` axis covers the weights in use: 500, 600, 700, 800.
-  - A fallback `@font-face` over `system-ui` sets `size-adjust` and `ascent-override` to Baloo 2's metrics, so the swap shifts no layout.
+  - A fallback `@font-face` over local Segoe UI, Roboto, Helvetica Neue or Arial sets `size-adjust` and the metric overrides to Baloo 2's, so the swap shifts no layout.
 - Numbers that change (score, timer, ranks) use `font-variant-numeric: tabular-nums`.
 
 | Style | Size / line height | Weight | Use |
@@ -94,7 +93,7 @@ Each maps to one React component.
 | `NotPill` | Pill on the top edge of the prompt card: "NICHT" / "NOT", `negation` fill, `negation-ink` text, 13 px, weight 800 | — | `aria-hidden`: the question sentence carries NICHT/NOT for screen readers |
 | `StreakPill` | 40 px pill, flame icon + score 22 px; turns `accent` after passing the gap target | default, passed, "+1" pop | the score is sr-only text ("N richtig"), not an `aria-label` on a span |
 | `GapPill` | 13 px line under the streak pill: "Rekord in N" / "Rekord eingestellt" / "Neuer Rekord" | `foreground-muted` → `accent` | plain text |
-| `TimerBar` | 12 px `surface` track, `accent` fill by remaining time, number right | `accent` > 5 s, `warning` ≤ 5 s, `danger` ≤ 3 s; dimmed while paused, but not while a lost answer retries | `role=progressbar` with `aria-valuetext` in seconds, as today |
+| `TimerBar` | 12 px `surface` track, `accent` fill by remaining time, number right | `accent` > 5 s, `warning` ≤ 5 s, `danger` ≤ 3 s; dimmed while paused, but not while a lost answer retries | `role=progressbar` with `aria-valuetext` in seconds |
 | `Toast` | Gold pill with star icon, scales in | record | text goes to the persistent `role=status` region |
 | `LearningCard` | `surface`, "Merk dir das" with gold bulb icon; correct vs pick (flags 112×84 with captions, or 44 px chips that sit side by side and stack only when their names do not fit, labelled by colour and icon, their words sr-only); one sentence, none for a flag pick the captions already name; a fact row (`<dl>`) of name and flag, capital, continent, languages, currencies | — | `<section aria-labelledby>`; flags as `role=img` with country names |
 | `DidYouKnowCard` | `info-surface`. Fact: globe icon beside "Wusstest du?" in `info`, one fact in the reader's locale. Phrases: speech-bubble icon beside "Wusstest du? So spricht man in: {country}", a wrapping grid of `info-surface-2` tiles, each word over its meaning, then the language line. Both end in a 44 px source link in Caption `foreground-muted` | fact; phrases | `<aside aria-labelledby>`; phrases in a `<dl>`, `lang` and `dir` on each word's `<dd>`, the transliteration under the word `aria-hidden` |
@@ -119,7 +118,7 @@ Focus ring: 3 px with a 2 px offset. It is `accent` on dark surfaces and `foregr
 | Reveal, correct | 650 ms; 1100 ms with a toast | Long enough to see the result, short enough to keep the flow |
 | Reveal, wrong | 1300 ms, then the result screen | Time to see the correct answer |
 | Result guard | 1000 ms after the result renders; buttons `aria-disabled`, fading in | A late tap from the last question cannot restart or share |
-| Timer colours | `warning` at ≤ 5 s, `danger` at ≤ 3 s | As today |
+| Timer colours | `warning` at ≤ 5 s, `danger` at ≤ 3 s | The last seconds stand out |
 | Haptics | `navigator.vibrate(12)` on a hold commit, where supported | Confirms the hold without looking |
 
 Options suppress the touch callout, text selection, image dragging and the context menu.
@@ -129,7 +128,7 @@ Options suppress the touch callout, text selection, image dragging and the conte
 - Allowed: option fade-in after arming, hold fill, "+1" pop (0.7 s), toast scale-in, sheet rise (0.3 s), wrong shake (0.32 s), confetti on a record.
 - The hold fill is a CSS animation, not state updated per frame.
 - `prefers-reduced-motion: reduce` turns off the pop, shake, toast, sheet and confetti animations.
-  The hold fill stays because it is feedback; only its press-down transform goes.
+  The hold fill stays because it is feedback. Pressed buttons stay in place.
 
 ## Forced colors
 
@@ -145,5 +144,5 @@ Decorative icons are `aria-hidden`; icon-only buttons carry `aria-label`.
 
 ## Flags
 
-The prototypes draw flags as CSS stripes. The app keeps its flag-icons SVGs (`/flags/<flagKey>.svg`), 4:3, with a 1 px dark ring and 6–12 px radius by size.
+Flags are the flag-icons SVGs (`/flags/<flagKey>.svg`), 4:3, with a 1 px dark ring and 6–12 px radius by size.
 Flag images are `draggable=false` and ignore pointer events, so a long press opens no image menu.

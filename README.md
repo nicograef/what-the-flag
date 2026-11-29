@@ -8,18 +8,8 @@ Enter a name, answer until the first miss, and land on the leaderboard.
 
 The repository follows the handbook's [new-project guide](https://github.com/nicograef/handbook/blob/main/guides/new-project.md), Go + React row.
 Copy `.env.example` to `.env` and set a password.
-
-| Command | Does |
-| --- | --- |
-| `make db` | Starts the Postgres container |
-| `make db-migrate` | Applies pending migrations to it |
-| `make be` | Starts the backend on :8080 |
-| `make fe` | Starts the Vite dev server, which proxies `/api` to :8080 |
-| `make check` | Runs the steps of CI's backend and frontend jobs |
-| `make be-integration` | Runs CI's integration tests against the `make db` database |
-| `make e2e` | Runs CI's e2e job: builds the production stack, serves it with local TLS and smoke-tests it |
-
-`make help` lists every target.
+`make db`, `make db-migrate`, `make be` and `make fe` start the local stack; `make check` runs CI's gate.
+[AGENTS.md](AGENTS.md#make-targets) describes the targets, and `make help` lists every one.
 
 ## Deploy
 
@@ -29,7 +19,7 @@ The server follows the handbook's [deploy guide](https://github.com/nicograef/ha
 
 | Command | Does |
 | --- | --- |
-| `DOMAIN=what-the-flag.de make prod-deploy` | Backs up, pulls the pinned images, migrates and starts the stack |
+| `DOMAIN=what-the-flag.de make prod-deploy` | Refuses a downgrade, backs up, pulls the pinned images, migrates, starts the stack and polls its health and HTTPS |
 | `make prod-migrate ARGS=version` | Prints the production migration version; without `ARGS` it applies pending migrations |
 | `make prod-stats` | Prints the owner statistics |
 | `make prod-hide RUN=<run or share id>` | Hides every run of that run's player from every leaderboard and share link |

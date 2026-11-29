@@ -1,19 +1,16 @@
 # Copy
 
-Every user-facing string of the redesign in German and English.
-Strings go into the feature `messages.ts` files built with `defineMessages` (AGENTS.md). Generic error codes stay in `src/lib/i18n/error-messages.ts`.
-`{n}`, `{name}` and similar are parameters. "(sr)" marks screen-reader-only text.
-
-## Keys that stay
-
-These keys keep their current text. Everything else in these files is replaced by the tables below.
+Every UI string in German and English. "(sr)" marks screen-reader-only text; `{n}`, `{name}` and similar are parameters.
+The tables group keys by screen. The files hold them as follows:
 
 | File | Keys |
 | --- | --- |
-| `src/app/messages.ts` | `brand`, `leaderboard`, `switchLocale`, `switchLocaleShort`, `credits`, `notFound`, `backHome` |
-| `src/features/play/messages.ts` | `nameLabel`, `questions` (one sentence per type id), `flag`, `flagOption`, `timeLeft`, `seconds`, `secondsShort`, `correct`, `tooFast`, `correctAnswer`, `yourAnswer`, `loading`, `retry`, `errors` |
-| `src/features/leaderboard/messages.ts` | `empty`, `loading`, `retry` |
-| `src/lib/i18n/error-messages.ts` | every key |
+| `src/app/messages.ts` | `brand`, `leaderboard`, `switchLocale`, `switchLocaleShort`, `credits`, `notFound`, `backHome`, `loading`, `retry`, `close` |
+| `src/features/play/messages.ts` | The Shared, Home, Play, Learning card, Result and Share keys below, except the install keys; also `nameLabel`, `questions` (one sentence per type id), `flag`, `flagOption`, `timeLeft`, `seconds`, `secondsShort`, `correct`, `tooFast`, `correctAnswer`, `yourAnswer` and `errors` |
+| `src/features/install/messages.ts` | The `install*` keys under Home |
+| `src/features/share/messages.ts` | The Share page keys |
+| `src/features/leaderboard/messages.ts` | The Leaderboard keys and `empty` |
+| `src/lib/i18n/error-messages.ts` | The generic error codes |
 
 - `errors.invalid_name` is the name validation message.
 - `credits` is the data credit line. `switchLocaleShort` is the visible switch label, `switchLocale` its accessible name.
@@ -51,7 +48,7 @@ These keys keep their current text. Everything else in these files is replaced b
 | installStep2 | Wähle „Zum Home-Bildschirm“. | Choose "Add to Home Screen". |
 | installStep3 | Tippe auf „Hinzufügen“. | Tap "Add". |
 
-- A failing `/api/me` shows the generic error text with play's `retry`.
+- A failing `/api/me` shows the generic error text with app's `retry`.
 
 ## Play
 
@@ -197,12 +194,12 @@ It stands before a dash or after a colon, as in "Schweiz – Hauptstadt: Bern". 
 | shareNative | Teilen … | Share … |
 | copy | Text und Link kopieren | Copy text and link |
 | copied | Kopiert! | Copied! |
-| close (sr) | Schließen | Close |
 | shareText | {name} schafft {n} in Folge bei What The Flag. Und du?\n{url} | {name} got {n} in a row on What The Flag. Can you beat that?\n{url} |
 | storyShare | Als Story teilen | Share to your story |
 | storySave | Story-Bild speichern | Save story image |
 | storyAlt | Story-Bild: {name} mit {n} in Folge | Story image: {name} with {n} in a row |
 
+- The sheet's close button uses app's `close` (sr).
 - The story image reads `challengedBy`, `inARow` and `target` from the share page's keys.
 
 ## Share page
@@ -221,14 +218,14 @@ It stands before a dash or after a colon, as in "Schweiz – Hauptstadt: Bern". 
 
 | Key | de | en |
 | --- | --- | --- |
-| title | Rangliste | Leaderboard |
 | subWorld | Bestes Spiel je Spieler, aller Zeiten | Each player's best game, all time |
 | rank | Platz {n} | Rank {n} |
 | youSuffix | (du) | (you) |
 | pinnedYou | Du | You |
 
+- The heading uses app's `leaderboard`.
+
 ## Formats
 
 - Plurals: a key marked (1) and (n) has a singular and a plural form, chosen by the message function.
-- Dates: `Intl.DateTimeFormat(locale, { day: "numeric", month: "short", timeZone: "UTC" })` over the plain date. That gives "28. Nov." and "Nov 28".
-- Lists: `Intl.ListFormat(locale, { type: "conjunction" })`.
+- Lists: `Intl.ListFormat(locale, { type: "conjunction" })`; neighbours are sorted with `Intl.Collator` first.
