@@ -260,6 +260,9 @@ copy.md is followed, with these fixes:
 
 - `animate-score-pop` (defined 1, used 2), `.theme-dark` (defined 1, used 3), `data-top-three` (defined 1, used 5), the too-fast glyph (2).
 
+- **Focus and hold (phase 1 review).** The focus ring is `emphasis`, not `accent`: gold has 1.4:1 on the light ground. It is `not-foreground` on a NOT question and `record-ink` on the record result.
+  The HoldButton's fill and line use `action-ink` at 32 %, since gold on the gold button shows nothing. Options hold and send in `emphasis`.
+
 ## Inventory
 
 - `frontend/src/index.css` — tokens, Baloo faces, fallback face, keyframes, base layer, contrast and forced-colours rules.
@@ -395,15 +398,15 @@ copy.md is followed, with these fixes:
 
 ### Acceptance criteria
 
-- [ ] All 29 types show their ask and prompt kind: `cd frontend && pnpm vitest run src/features/play/play.test.tsx -t "ask and prompt kind" | grep -E "Tests +[0-9]+ passed"`.
-- [ ] NOT asks show pill and filled rest: `cd frontend && pnpm vitest run src/features/play/play.test.tsx -t "NOT ask" | grep -E "Tests +[0-9]+ passed"`.
-- [ ] Timeout and too-fast fill the ask slot: `cd frontend && pnpm vitest run src/features/play/play.test.tsx -t "ask slot" | grep -E "Tests +[0-9]+ passed"`.
-- [ ] Header record and its single announcement: `cd frontend && pnpm vitest run src/features/play/play.test.tsx -t "play header" | grep -E "Tests +[0-9]+ passed"`.
-- [ ] Reveal, hold, arming, retry, resume and guard tests pass: `cd frontend && pnpm vitest run src/features/play/play.test.tsx -t "reveal|hold|arming|retr|resume|slowly|ignores result buttons" | grep -E "Tests +[0-9]+ passed"`.
-- [ ] The replaced components are gone: `cd frontend/src/features/play && test ! -e streak-pill.tsx -a ! -e gap-pill.tsx -a ! -e toast.tsx -a ! -e not-pill.tsx -a ! -e gap.ts`.
-- [ ] Play screens render: `cd frontend && flock /tmp/wtf-gate.lock env LD_LIBRARY_PATH=/tmp/wtf-ux/libs/usr/lib/x86_64-linux-gnu FONTCONFIG_FILE=/tmp/wtf-ux/fc/fonts.conf NODE_PATH=/tmp/wtf-ui-pw/node_modules node scripts/shoot-screens.cjs phase-2 play-flag play-capital play-flags play-not play-reveal play-timeout play-toofast`.
+- [x] All 29 types show their ask and prompt kind: `cd frontend && pnpm vitest run src/features/play/play.test.tsx -t "ask and prompt kind" | grep -E "Tests +[0-9]+ passed"`.
+- [x] NOT asks show pill and filled rest: `cd frontend && pnpm vitest run src/features/play/play.test.tsx -t "NOT ask" | grep -E "Tests +[0-9]+ passed"`.
+- [x] Timeout and too-fast fill the ask slot: `cd frontend && pnpm vitest run src/features/play/play.test.tsx -t "ask slot" | grep -E "Tests +[0-9]+ passed"`.
+- [x] Header record and its single announcement: `cd frontend && pnpm vitest run src/features/play/play.test.tsx -t "play header" | grep -E "Tests +[0-9]+ passed"`.
+- [x] Reveal, hold, arming, retry, resume and guard tests pass: `cd frontend && pnpm vitest run src/features/play/play.test.tsx -t "reveal|hold|arming|retr|resume|slowly|ignores result buttons" | grep -E "Tests +[0-9]+ passed"`.
+- [x] The replaced components are gone: `cd frontend/src/features/play && test ! -e streak-pill.tsx -a ! -e gap-pill.tsx -a ! -e toast.tsx -a ! -e not-pill.tsx -a ! -e gap.ts`.
+- [x] Play screens render: `cd frontend && flock /tmp/wtf-gate.lock env LD_LIBRARY_PATH=/tmp/wtf-ux/libs/usr/lib/x86_64-linux-gnu FONTCONFIG_FILE=/tmp/wtf-ux/fc/fonts.conf NODE_PATH=/tmp/wtf-ui-pw/node_modules node scripts/shoot-screens.cjs phase-2 play-flag play-capital play-flags play-not play-reveal play-timeout play-toofast`.
   The lead compares with `Main`, `Play-capital`, `Play-flags`, `Play-not`, `Play-reveal`, `Play-timeout`, `Play-toofast` and the `Light-*` play screens.
-- [ ] The full gate passes: `flock /tmp/wtf-gate.lock make check`.
+- [x] The full gate passes: `flock /tmp/wtf-gate.lock make check`.
 
 ## Phase 3: Result, learning card with `chosenFlag`, did-you-know card
 
@@ -521,11 +524,11 @@ copy.md is followed, with these fixes:
 
 ### Acceptance criteria
 
-- [ ] Leaderboard behaviour: `cd frontend && pnpm vitest run src/features/leaderboard/leaderboard-page.test.tsx`.
-- [ ] Credits page and its link: `cd frontend && pnpm vitest run src/features/play/home-page.test.tsx -t "credits" | grep -E "Tests +[0-9]+ passed"`.
-- [ ] Screens render: `cd frontend && flock /tmp/wtf-gate.lock env LD_LIBRARY_PATH=/tmp/wtf-ux/libs/usr/lib/x86_64-linux-gnu FONTCONFIG_FILE=/tmp/wtf-ux/fc/fonts.conf NODE_PATH=/tmp/wtf-ui-pw/node_modules node scripts/shoot-screens.cjs phase-5 leaderboard credits`.
+- [x] Leaderboard behaviour: `cd frontend && pnpm vitest run src/features/leaderboard/leaderboard-page.test.tsx`.
+- [x] Credits page and its link: `cd frontend && pnpm vitest run src/features/play/home-page.test.tsx -t "credits" | grep -E "Tests +[0-9]+ passed"`.
+- [x] Screens render: `cd frontend && flock /tmp/wtf-gate.lock env LD_LIBRARY_PATH=/tmp/wtf-ux/libs/usr/lib/x86_64-linux-gnu FONTCONFIG_FILE=/tmp/wtf-ux/fc/fonts.conf NODE_PATH=/tmp/wtf-ui-pw/node_modules node scripts/shoot-screens.cjs phase-5 leaderboard credits`.
   The lead compares with `Leaderboard`, `Light-leaderboard` and `Credits`.
-- [ ] The full gate passes: `flock /tmp/wtf-gate.lock make check`.
+- [x] The full gate passes: `flock /tmp/wtf-gate.lock make check`.
 
 ## Phase 6: Share sheet and story image
 
