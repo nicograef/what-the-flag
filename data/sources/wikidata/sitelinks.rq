@@ -1,0 +1,6 @@
+SELECT DISTINCT ?iso2 ?item ?articleDe ?articleEn WHERE {
+  ?item wdt:P297 ?iso2 ; wdt:P31/wdt:P279* wd:Q3624078 .
+  OPTIONAL { ?dePage schema:about ?item ; schema:isPartOf <https://de.wikipedia.org/> ; schema:name ?articleDe }
+  OPTIONAL { ?enPage schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?articleEn }
+}
+ORDER BY ?iso2 ?item

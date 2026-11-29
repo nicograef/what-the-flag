@@ -11,7 +11,8 @@
 #      the de and en language names, the language aliases, the territory languages, the likely subtags,
 #      the script metadata), flag-icons at
 #      FLAG_ICONS_TAG, and the Wikidata capitals.csv and geography.csv by POSTing
-#      data/sources/wikidata/capitals.rq and geography.rq to the SPARQL endpoint. The wikimedia
+#      data/sources/wikidata/capitals.rq and geography.rq to the SPARQL endpoint, and heritage.csv and
+#      sitelinks.csv from heritage.rq and sitelinks.rq. The wikimedia
 #      source POSTs data/sources/wikidata/articles.rq for each country's German Wikipedia article,
 #      then sums each article's monthly user pageviews over the 12 full months ending at
 #      PAGEVIEWS_END, one request at a time as the API's access policy asks. The wiktionary source
@@ -19,8 +20,9 @@
 #      its English part of speech at that revision
 #   2. Only after every download succeeded, replaces each named data/sources/<source>/ with the
 #      files the importer reads plus the source's LICENSE, writes capitals.csv and geography.csv
-#      as served (CRLF), and writes wikidata/articles.csv and wikimedia/pageviews.csv, and the
-#      wiktionary source's <entry>.html files, manifest.csv and the CC BY-SA 4.0 LICENSE
+#      as served (CRLF), and writes wikidata/heritage.csv, sitelinks.csv, articles.csv and
+#      wikimedia/pageviews.csv, and the wiktionary source's <entry>.html files, manifest.csv and the
+#      CC BY-SA 4.0 LICENSE
 #
 # It writes nothing outside DATA_DIR/sources and nothing of an unnamed source.
 # A pin change also updates data/SOURCES.md by hand.
@@ -39,6 +41,8 @@ SOURCES_DIR="$DATA_DIR/sources"
 QUERY_FILE="$SOURCES_DIR/wikidata/capitals.rq"
 ARTICLES_QUERY="$SOURCES_DIR/wikidata/articles.rq"
 GEOGRAPHY_QUERY="$SOURCES_DIR/wikidata/geography.rq"
+HERITAGE_QUERY="$SOURCES_DIR/wikidata/heritage.rq"
+SITELINKS_QUERY="$SOURCES_DIR/wikidata/sitelinks.rq"
 CLDR_NAMES="cldr-json/cldr-localenames-full"
 CLDR_CORE="cldr-json/cldr-core"
 CLDR_LOCALES=(de en)
@@ -130,13 +134,22 @@ fi
 
 if selected wikidata; then
   # Wikidata rate-limits to 1 request per minute during outages, hence the 65-second retry delay.
-  info "Wikidata capitals and geography"
+  info "Wikidata capitals, geography, heritage sites and sitelinks"
   mkdir -p "$STAGE/wikidata"
   for query in "$QUERY_FILE" "$GEOGRAPHY_QUERY"; do
     curl --silent --show-error --fail --retry 3 --retry-delay 65 \
       --header 'Accept: text/csv' --user-agent "$USER_AGENT" \
       --data-urlencode "query@$query" --output "$STAGE/wikidata/$(basename "$query" .rq).csv" \
       "$SPARQL_ENDPOINT"
+  done
+  for query in "$HERITAGE_QUERY" "$SITELINKS_QUERY"; do
+    name="$(basename "$query" .rq)"
+    curl --silent --show-error --fail --retry 3 --retry-delay 65 \
+      --header 'Accept: application/sparql-results+json' --user-agent "$USER_AGENT" \
+      --data-urlencode "query@$query" --output "$WORK_DIR/$name.json" "$SPARQL_ENDPOINT"
+    jq -r '.head.vars as $vars | ($vars | join(",")),
+      (.results.bindings[] as $row | [$vars[] | $row[.].value // ""] | @csv)' \
+      "$WORK_DIR/$name.json" > "$STAGE/wikidata/$name.csv"
   done
 fi
 
@@ -197,7 +210,8 @@ for source in mledoze-countries cldr wiktionary flag-icons; do
   cp -R "$STAGE/$source" "$SOURCES_DIR/$source"
 done
 if [[ -d "$STAGE/wikidata" ]]; then
-  cp "$STAGE/wikidata/capitals.csv" "$STAGE/wikidata/geography.csv" "$SOURCES_DIR/wikidata/"
+  cp "$STAGE/wikidata/capitals.csv" "$STAGE/wikidata/geography.csv" "$STAGE/wikidata/heritage.csv" \
+    "$STAGE/wikidata/sitelinks.csv" "$SOURCES_DIR/wikidata/"
 fi
 if [[ -d "$STAGE/wikimedia" ]]; then
   cp "$STAGE/wikimedia/articles.csv" "$SOURCES_DIR/wikidata/articles.csv"

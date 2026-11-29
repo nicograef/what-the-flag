@@ -1,0 +1,15 @@
+# The written join order starts from the ~3,400 designated items; the optimizer's order times out.
+SELECT DISTINCT ?iso2 ?site ?labelEn ?labelDe ?articleDe ?articleEn ?sitelinks WHERE {
+  hint:Query hint:optimizer "None" .
+  ?site wdt:P1435 wd:Q9259 ; wdt:P17 ?country .
+  ?country wdt:P297 ?iso2 ; wdt:P31/wdt:P279* wd:Q3624078 .
+  ?site wikibase:sitelinks ?sitelinks .
+  OPTIONAL { ?dePage schema:about ?site ; schema:isPartOf <https://de.wikipedia.org/> ; schema:name ?articleDe }
+  OPTIONAL { ?enPage schema:about ?site ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?articleEn }
+  OPTIONAL { ?site rdfs:label ?en FILTER(LANG(?en) = "en") }
+  OPTIONAL { ?site rdfs:label ?mul FILTER(LANG(?mul) = "mul") }
+  OPTIONAL { ?site rdfs:label ?de FILTER(LANG(?de) = "de") }
+  BIND(COALESCE(?en, ?mul) AS ?labelEn)
+  BIND(COALESCE(?de, ?mul, ?en) AS ?labelDe)
+}
+ORDER BY ?iso2 ?site
