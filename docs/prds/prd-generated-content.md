@@ -338,7 +338,8 @@ Inputs, all vendored and pinned:
 - Wikipedia: the plain-text lead of each pool country's de and en article.
   - Also the leads of at most three of its heritage sites: those with the most sitelinks, ties by id.
 - A manifest lists each lead's id, title, language, revision id and article URL.
-  A re-pin takes the last revision before an as-of date, like `PAGEVIEWS_END`.
+  A fetch takes each lead and its revision id from one TextExtracts request at the current revision.
+  SOURCES.md and NOTICE record the fetch date, as for Wikidata.
 - A statement ref is subject entity, property and value.
 
 Prompt contract, versioned; a change bumps its version:
@@ -431,10 +432,9 @@ Batch, tokens and spend:
 - Drafted and written items are own text stating facts. They take the ODbL too (owner ruling in the did-you-know PRD).
 - The copy guard keeps CC BY-SA prose out. Each item cites its source URL on its card.
 - The vendored Wikipedia leads and Wiktionary pages stay under CC BY-SA 4.0.
-  - Their folder carries the licence text and the manifest, whose revision URLs lead to the authors.
+  - Their folder carries the licence text and the manifest, whose article URLs and revision ids lead to the authors.
   - The importer reads the leads for the copy guard and the Wiktionary pages for the derive stage. The catalogue never holds either.
-- The footer credit gains Wikipedia and Wiktionary, under the knowledge PRD's rule that a new source updates it.
-  The new text is in [copy.md](../redesign/copy.md#follow-ups).
+- The footer credit `credits` gains Wikipedia and Wiktionary, under the knowledge PRD's rule that a new source updates it.
 
 ### Consumers
 
@@ -514,5 +514,5 @@ The catalogue carries shipped items only. Status, basis and hash never reach it.
 | `AGENTS.md` | The `content-draft` and `content-judge` targets; the spend rule quoted above; the data row names generated content |
 | `data/SOURCES.md` | Rows for the leads, the Wiktionary entries and the new Wikidata queries; CLDR names likely subtags and script metadata; mledoze names `landlocked` and `area`; the curated files; the generated folder |
 | `NOTICE` | The generated folder and the curated files under the ODbL; the leads and the Wiktionary entries under CC BY-SA 4.0 |
-| `frontend/src/app/messages.ts` | `credits` takes the text in copy.md's Follow-ups |
+| `frontend/src/app/messages.ts` | `credits` gains Wikipedia and Wiktionary |
 | `backend/.golangci.yml` | The content package joins depguard's file list |

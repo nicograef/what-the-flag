@@ -92,10 +92,10 @@ Missing data, to curate or fetch:
 | --- | --- | --- |
 | mledoze/countries | ODbL-1.0 | Vendored; `subregion` read; `idd` (K10) and `borders` (K11) next |
 | Unicode CLDR `cldr-core`, `cldr-localenames-full` | Unicode-3.0 | Vendored, `territoryInfo.json` included; likely subtags and script metadata vendored for phrase sets ([generated content](prd-generated-content.md)) |
-| Wikidata SPARQL | CC0-1.0 | Capitals, dewiki sitelinks and geography vendored; heritage and de/en sitelink queries for [generated content](prd-generated-content.md) |
+| Wikidata SPARQL | CC0-1.0 | Capitals, dewiki sitelinks and geography vendored; heritage sites and de/en sitelinks vendored for [generated content](prd-generated-content.md) |
 | lipis/flag-icons | MIT | Vendored |
 | Wikimedia pageviews | CC0-1.0 | Vendored |
-| Wikipedia article text | CC BY-SA 4.0 | Never copied. Facts only, in own words, cited by URL. Leads are vendored for drafting and never shipped ([generated content](prd-generated-content.md)) |
+| Wikipedia article text | CC BY-SA 4.0 | Vendored: the de and en leads the draft tool reads, never shipped ([generated content](prd-generated-content.md)). Never copied: facts only, in own words, cited by URL |
 | Wiktionary translation tables | CC BY-SA 4.0 | Five entries vendored at pinned revisions. Only single words ship, in derived phrase sets ([generated content](prd-generated-content.md)) |
 
 A new source updates `data/SOURCES.md`, `NOTICE` and the footer credit in one change.
