@@ -31,9 +31,11 @@ function passedTarget(record: number | null, score: number): boolean {
 
 /** A NOT question repaints the dark tokens violet, so it looks the same in both themes. */
 const notTokens = {
+  "--surface": "var(--not-ink)",
   "--option": "var(--not-option)",
   "--foreground": "var(--not-foreground)",
   "--foreground-muted": "var(--not-muted)",
+  "--outline": "var(--not-muted)",
   "--emphasis": "var(--accent)",
   "--action": "var(--not-foreground)",
   "--action-ink": "var(--not-ink)",
