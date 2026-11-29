@@ -79,24 +79,32 @@ func TestNotCap(t *testing.T) {
 	}
 }
 
-// TestFirstTargetUniform pins the owner's ruling that every country is equally likely as a target from the first
-// question on: over seeded runs, each pool country is the first target between half and twice its fair share.
-func TestFirstTargetUniform(t *testing.T) {
+// TestFirstQuestion pins the draw of a run's first question over seeded runs. Every pool country is the first
+// target within 0.6 to 1.4 times its fair share, as the owner ruled. A tier-1 type is asked at about 9/23, its
+// weight among the level 1 window without its NOT type.
+func TestFirstQuestion(t *testing.T) {
 	cat := realCatalogue(t)
-	const perCountry = 200
+	const perCountry = 100
 	draws := perCountry * len(cat.pool)
 	counts := map[string]int{}
+	tierOne := 0
 	for seed := range uint64(draws) {
 		q, err := Generate(cat, nil, newRand(seed))
 		if err != nil {
 			t.Fatalf("seed %d: %v", seed, err)
 		}
 		counts[q.Target]++
+		if q.Type.Tier == 1 {
+			tierOne++
+		}
 	}
 	for i := range cat.pool {
-		if code := cat.pool[i].Code; counts[code] < perCountry/2 || counts[code] > 2*perCountry {
-			t.Errorf("%s is the first target %d times in %d runs, want %d to %d", code, counts[code], draws, perCountry/2, 2*perCountry)
+		if code := cat.pool[i].Code; counts[code] < perCountry*6/10 || counts[code] > perCountry*14/10 {
+			t.Errorf("%s is the first target %d times in %d runs, want %d to %d", code, counts[code], draws, perCountry*6/10, perCountry*14/10)
 		}
+	}
+	if share := float64(tierOne) / float64(draws); share < 0.30 || share > 0.48 {
+		t.Errorf("a tier-1 type is the first type in %.3f of runs, want 0.30 to 0.48", share)
 	}
 }
 
