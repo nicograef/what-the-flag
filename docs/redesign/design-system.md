@@ -33,6 +33,7 @@ One dark theme (D15). The game look is part of the identity.
 | `warning` | `#FF9F43` | Timer at 5 s and below, flame | 8.9:1 on `background` |
 | `negation` | `#C4A8FF` | The NICHT/NOT pill | 7.6:1 on `surface`, 9.0:1 on `background`; ink `negation-ink` `#1F0B4D`, 8.6:1 |
 | `info` | `#7DD3FC` | Did-you-know heading and icon | on `info-surface` `#16263A`, 9:1 |
+| `info-surface-2` | `#1E3550` | Phrase tiles on the did-you-know card | words `foreground` 11.6:1, meanings `foreground-muted` 5.7:1 |
 | `medal-1/2/3` | `#FFD54A` / `#CBD5E1` / `#F0A36B` | Podium, top-three badges | inks `#3A2A00` / `#1E293B` / `#3B1A05`: 9.8:1, 9.9:1, 7.6:1 |
 
 Ratios use the WCAG 2.x formula. The prototypes draw input and secondary-button outlines in `border`; the implementation uses `border-strong`.
@@ -98,7 +99,7 @@ Each maps to one React component.
 | `TimerBar` | 12 px `surface` track, `accent` fill by remaining time, number right | `accent` > 5 s, `warning` ≤ 5 s, `danger` ≤ 3 s; dimmed while paused, but not while a lost answer retries | `role=progressbar` with `aria-valuetext` in seconds, as today |
 | `Toast` | Gold pill with star icon, scales in | level-up, record | text goes to the persistent `role=status` region |
 | `LearningCard` | `surface`, "Merk dir das" with gold bulb icon; correct vs pick (flags 112×84 with captions, or 44 px chips that sit side by side and stack only when their names do not fit, labelled by colour and icon, their words sr-only); one sentence, none for a flag pick the captions already name; a fact row (`<dl>`) of name and flag, capital, continent, languages, currencies | — | `<section aria-labelledby>`; flags as `role=img` with country names |
-| `DidYouKnowCard` | `info-surface`, globe icon beside "Wusstest du?" in `info`, one fact in the reader's locale, a 44 px source link in Caption `foreground-muted`; the phrase grid ships with [prd-did-you-know.md](../prds/prd-did-you-know.md) | fact; phrases (wrapping grid of tiles) to come | `<aside aria-labelledby>`; phrases in a `<dl>` with `lang` and `dir` on each foreign word |
+| `DidYouKnowCard` | `info-surface`. Fact: globe icon beside "Wusstest du?" in `info`, one fact in the reader's locale. Phrases: speech-bubble icon beside "Wusstest du? So spricht man in: {country}", a wrapping grid of `info-surface-2` tiles, each word over its meaning, then the language line. Both end in a 44 px source link in Caption `foreground-muted` | fact; phrases | `<aside aria-labelledby>`; phrases in a `<dl>`, `lang` and `dir` on each word's `<dd>`, the transliteration under the word `aria-hidden` |
 | `Sheet` | Native `<dialog>` opened with `showModal()`, bottom-aligned, `surface`, 28 px top radius; `::backdrop` 60–72 % | open | focus moves in; Escape, the close button and a backdrop tap close it; focus returns to the trigger; the background is inert |
 | `InstallRow` | 44 px row: a full-width button with a `Smartphone` icon and a `foreground-soft` 15 px label, then a 44 px hide icon button | shown, hidden | the row is a `<button>`; the icon `aria-hidden`; the hide button labelled "Ausblenden" |
 | `RankRow` | 50 px row: rank, name (ellipsis), score | default, own (`surface-2`, "(du)"), pinned own row with Play button | `<ol>`; own row `aria-current="true"` |

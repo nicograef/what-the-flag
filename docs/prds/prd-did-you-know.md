@@ -145,7 +145,7 @@ The importer writes shipped items only into `Country.Facts` and `Country.PhraseS
 - Limiting coverage to scripts Baloo 2 covers was rejected.
   It drops the phrases of Arabic, Amharic, Georgian, Khmer and every other non-Latin script.
 - A line under the grid names the language with its label, then the source.
-- Copy, from the "Did you know" rows of [copy.md](../redesign/copy.md#follow-ups):
+- Copy, from the "Did you know" rows of [copy.md](../redesign/copy.md#result):
 
   | Key | de | en |
   | --- | --- | --- |
@@ -196,8 +196,8 @@ The draft tool's prompt contract quotes these rules, and the curator applies the
   - DE has no phrase set, as German is a UI language, so its card is always a fact;
   - the pick varies with the run id. The golden's edit hook fixes it after checking its shape, as the leaderboard golden fixes its first row;
   - `pinQuestion` gains a target;
-  - a `run-phrases` golden pins a miss whose target the test chooses with the selection function and this run's id.
-    The served card is then a phrase set;
+  - a `run-phrases` golden pins a miss on HU, whose one phrase set is `phrases.hu`;
+    the test retries the run until the selection function gives that run phrases;
   - the frontend contract test gains its row.
 - Frontend, in `play.test.tsx` with `FakeApi`:
   - a fact card with its source link;

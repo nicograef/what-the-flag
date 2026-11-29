@@ -6,7 +6,6 @@ Every screen of the final design (A+). Each entry links the annotated screenshot
 - Where an image differs from a note or from [prd-redesign.md](../prds/prd-redesign.md), the note and the PRD win.
 - Names, scores and ranks are sample data. Real share ids are UUIDs.
 - Learning cards on the images show sample sentences. The app shows the template sentences of [copy.md](copy.md#learning-sentences).
-- Images show a follow-up feature, the phrase card. It is absent until its PRD ships; the notes link the PRD.
 - Images show a header per screen. The PRD's header table wins, and the data credit line closes every route except play.
 
 Flows:
@@ -102,7 +101,7 @@ Route /play/:runId when the run ended near the personal best. Order: head, score
 3. Gap bar: the questions to a new record. It shows only on a tie or a near miss.
 4. Learning card, exactly one per run: the correct answer beside the pick, one template sentence and a fact row.
    The image shows a curated hook in place of the sentence. The learning card shows no hook; it shows the template sentence.
-5. Did-you-know card, under the learning card: one shipped fact about the missed question's country and a "Quelle: …" link to its source.
+5. Did-you-know card, under the learning card: one shipped fact or phrase set about the missed question's country and a "Quelle: …" link to its source.
    The run id picks the fact, so a reload shows the same one. A target without shipped content shows no card.
 6. After a near miss, Play again leads and Share follows. Both are guarded for 1 s, so a late tap from the last question does nothing.
 
@@ -115,8 +114,8 @@ Clean: [screens/F-GameOverPhrases.png](screens/F-GameOverPhrases.png) · Prototy
 The same result screen after a text question.
 
 1. Learning card for a text question: the correct option and the pick as chips. When one pool country holds the pick, the sentence names it: "Polen – Währung: Złoty."
-2. The image shows a phrase card from [prd-did-you-know.md](../prds/prd-did-you-know.md). It is absent until that PRD ships.
-3. The source line belongs to that card.
+2. Did-you-know card as a phrase card: "So spricht man in: Ungarn", then up to five words in the target's language, each over its meaning. Each word carries `lang` and `dir`; a transliteration sits under it, hidden from screen readers.
+3. Under the tiles, the language line "Sprache: Ungarisch" and the "Quelle: …" link to the phrase set's source.
 
 ## 07 · Game over, new record
 

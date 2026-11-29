@@ -12,7 +12,6 @@ Start here, then read the PRD.
 | 3 | [design-system.md](design-system.md) | Tokens, type, components, timings, motion, accessibility |
 | 4 | [copy.md](copy.md) | Every string in German and English |
 | 5 | [analysis.md](analysis.md) | Why: review of the old UI, UX principles, variants, mechanics review |
-| 6 | Follow-up PRDs | [prd-did-you-know.md](../prds/prd-did-you-know.md) |
 
 ## What's in the folder
 
@@ -75,7 +74,7 @@ Where the new pieces go:
 | Share page: `SharePage`, `Medallion` | `frontend/src/features/share/` |
 | Header per route, credit line, no header while playing | `frontend/src/app/layout.tsx` |
 
-`NotPill` marks NOT questions. Each follow-up's components land with its PRD.
+`NotPill` marks NOT questions.
 
 ## Status
 

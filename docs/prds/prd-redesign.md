@@ -340,7 +340,6 @@ Visual changes have no snapshot tests. The screens in `docs/redesign/screens/` a
 ## Out of Scope
 
 - Rule changes. A+ renders [game-rules.md](../game-rules.md).
-- Did-you-know phrases, absent until their own PRD ships: [prd-did-you-know.md](prd-did-you-know.md).
 - A light theme, sound effects, music and custom haptic patterns.
 - Accounts, friends lists, push or e-mail notifications.
 

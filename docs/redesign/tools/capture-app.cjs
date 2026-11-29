@@ -117,6 +117,21 @@ const didYouKnow = {
     text: L("In Bhutans Hauptstadt gibt es keine Ampel. Den Verkehr an der Hauptkreuzung regelt ein Polizist von Hand.", "Bhutan's capital has no traffic lights. A police officer directs the traffic at its main junction by hand."),
     source: { name: "Wikipedia", url: "https://de.wikipedia.org/wiki/Thimphu" },
   },
+  // The shipped phrases.hu.
+  hungary: {
+    kind: "phrases",
+    language: L("Ungarisch", "Hungarian"),
+    lang: "hu",
+    dir: "ltr",
+    words: [
+      { key: "hello", word: "szia" },
+      { key: "thanks", word: "köszönöm" },
+      { key: "bye", word: "viszlát" },
+      { key: "yes", word: "igen" },
+      { key: "no", word: "nem" },
+    ],
+    source: { name: "Wiktionary", url: "https://en.wiktionary.org/wiki/hello" },
+  },
 };
 
 function level(position) {
@@ -208,7 +223,7 @@ const screens = {
   },
   "F-GameOverPhrases": {
     path: `/play/${runId}`, me: nico,
-    run: [finished({ score: 18, question: questions.hungary, chosen: 1, fact: facts.hungary, best: { score: 23, isNew: false, previous: 23 }, globalRank: 412 })],
+    run: [finished({ score: 18, question: questions.hungary, chosen: 1, fact: facts.hungary, card: didYouKnow.hungary, best: { score: 23, isNew: false, previous: 23 }, globalRank: 412 })],
     drive: (page) => page.waitForTimeout(1300),
   },
   "F-Record": {
