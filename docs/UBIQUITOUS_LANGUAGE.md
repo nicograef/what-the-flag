@@ -52,7 +52,7 @@
 | Card-value guard | The check that a shipped fact names none of its country's learning-card labels. Code: `content.CardValueGuard`. | spoiler check |
 | Draft | A content item the draft tool writes with a Claude model from vendored statements and leads. Code: `content.Draft`, in `data/drafted/facts.drafted.json`. | AI fact, LLM fact |
 | Anchor | The Wikidata entity or property a drafted fact rests on; the last part of its id, such as `fact.ML.Q9427`. | key, topic |
-| Copy guard | The check that fails a text sharing 8 consecutive normalised words with its same-language source text. Code: `content.CopyGuard`. | plagiarism check |
+| Copy guard | The check that fails a text sharing 8 consecutive normalised words with a same-language lead its country's draft call sends. Code: `content.CopyGuard`. | plagiarism check |
 | Fact check | The check that a draft's refs exist in the vendored statements and each number in its text equals a cited value, a year a cited date's year. Code: `content.FactCheck`. | verification |
 | Unverified draft | A stored draft whose fact check fails against the current vendored data after a refetch; it ships only as an edit with its own source. | blocked fact |
 | Paid batch | One `make content-draft SPEND=1` invocation, run after the owner approved its dry run. | job; run, which is a game term |
