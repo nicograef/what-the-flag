@@ -18,6 +18,18 @@ what-the-flag.de {
 		-Server
 	}
 
+	# A known link-preview crawler on a share link gets the backend's preview page; everyone else gets the SPA.
+	# iMessage sends facebookexternalhit and Twitterbot, Signal sends WhatsApp; no entry matches an in-app browser.
+	@preview {
+		path_regexp share ^/s/([0-9a-f-]{36})$
+		header_regexp User-Agent (?i)(facebookexternalhit|Facebot|WhatsApp|Twitterbot|TelegramBot|Slackbot|Discordbot|LinkedInBot|SkypeUriPreview|redditbot|Applebot|vkShare|Mastodon|Bluesky|Iframely|Embedly)
+	}
+	header /s/* Vary User-Agent
+	handle @preview {
+		rewrite * /api/shares/{re.share.1}/preview
+		reverse_proxy backend:8080
+	}
+
 	# Caddy is the edge: it replaces a client-sent X-Forwarded-For with the real peer.
 	handle /api/* {
 		reverse_proxy backend:8080
