@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { useParams } from "react-router";
 import { StatPair } from "@/components/ui/stat-pair";
 import { meQuery } from "@/features/play/api";
-import { FlagGrid, HomeHeadline } from "@/features/play/home-page";
+import { FlagGrid, HomePage } from "@/features/play/home-page";
 import { messages as playMessages } from "@/features/play/messages";
 import { NameForm } from "@/features/play/name-form";
 import { shareQuery } from "@/features/share/api";
@@ -26,7 +26,7 @@ function ChallengedBy({ name }: { name: string }): ReactNode {
 }
 
 /**
- * `/s/:shareId`: the sharer's name, score and target, or home's headline when the lookup fails in any way.
+ * `/s/:shareId`: the sharer's name, score and target, or home unchanged when the lookup fails in any way.
  * The start works at once and never waits for the share.
  */
 export function SharePage(): ReactNode {
@@ -38,28 +38,25 @@ export function SharePage(): ReactNode {
   const share = useQuery(shareQuery(api, shareId));
   const found = share.data;
 
-  let head: ReactNode;
-  if (share.isPending) {
-    head = <div aria-hidden="true" className="h-[180px]" />;
-  } else if (found) {
-    head = (
-      <>
-        <ChallengedBy name={found.name} />
-        <StatPair
-          cells={[
-            { label: t.sharedScore, value: found.score, glyph: "trophy" },
-            {
-              label: t.yourTarget,
-              value: dareTarget(found.score),
-              emphasis: true,
-            },
-          ]}
-        />
-      </>
-    );
-  } else {
-    head = <HomeHeadline />;
-  }
+  if (share.isError) return <HomePage fromShare />;
+
+  const head = found ? (
+    <>
+      <ChallengedBy name={found.name} />
+      <StatPair
+        cells={[
+          { label: t.sharedScore, value: found.score, glyph: "trophy" },
+          {
+            label: t.yourTarget,
+            value: dareTarget(found.score),
+            emphasis: true,
+          },
+        ]}
+      />
+    </>
+  ) : (
+    <div aria-hidden="true" className="h-[180px]" />
+  );
 
   return (
     <section className="flex flex-1 flex-col gap-3">

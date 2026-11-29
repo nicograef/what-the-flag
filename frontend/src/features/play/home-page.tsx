@@ -72,7 +72,7 @@ const headline =
   "text-[60px] leading-[0.95] font-black text-balance font-stretch-[70%]";
 
 /** The one home screen: a rule sentence for an unknown player, record and rank for a known one. */
-function Home({ me }: { me: Me }): ReactNode {
+function Home({ me, fromShare }: { me: Me; fromShare: boolean }): ReactNode {
   const t = useMessages(messages);
   const playRef = useRef<HTMLButtonElement>(null);
   const known = me.lastName !== null;
@@ -107,23 +107,22 @@ function Home({ me }: { me: Me }): ReactNode {
         lastName={me.lastName}
         action={known ? "play" : "start"}
         playRef={playRef}
+        fromShare={fromShare}
       />
       {known && <InstallRow onGone={() => playRef.current?.focus()} />}
     </section>
   );
 }
 
-/** Home's headline, for the share page when its lookup fails. */
-export function HomeHeadline(): ReactNode {
-  const t = useMessages(messages);
-  return <h1 className={headline}>{t.headline}</h1>;
-}
-
 /**
  * The start page: a danger banner while `/api/me` fails, else the home screen in the state the
- * player's last name picks.
+ * player's last name picks. The share page renders it for a share it cannot find.
  */
-export function HomePage(): ReactNode {
+export function HomePage({
+  fromShare = false,
+}: {
+  fromShare?: boolean;
+}): ReactNode {
   const api = useApiClient();
   const me = useQuery(meQuery(api));
   const app = useMessages(appMessages);
@@ -141,5 +140,5 @@ export function HomePage(): ReactNode {
       </Banner>
     );
   }
-  return <Home me={me.data} />;
+  return <Home me={me.data} fromShare={fromShare} />;
 }

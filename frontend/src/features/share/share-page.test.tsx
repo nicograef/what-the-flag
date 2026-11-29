@@ -39,22 +39,43 @@ it("share page names the sharer and shows score and target", async () => {
   expect(screen.getByRole("button", { name: "Annehmen" })).toBeInTheDocument();
 });
 
-it("share page shows home when the share is not found", async () => {
-  const api = server().fail(
-    `GET /api/shares/${shareId}`,
-    404,
-    "share_not_found",
-  );
+it.each([
+  {
+    player: "an unknown visitor",
+    me: unknownPlayer,
+    terms: [],
+    values: [],
+    button: "Starten",
+  },
+  {
+    player: "a known player",
+    me: { lastName: "Ada", best: 24, worldRank: 38, worldBest: 24 },
+    terms: ["Rekord", "Platz"],
+    values: ["24", "38"],
+    button: "Spielen",
+  },
+])(
+  "share page shows home unchanged to $player when the share is not found",
+  async ({ me, terms, values, button }) => {
+    const api = new FakeApi()
+      .respond("GET /api/me", me)
+      .fail(`GET /api/shares/${shareId}`, 404, "share_not_found");
 
-  renderRoute(`/s/${shareId}`, { api });
+    renderRoute(`/s/${shareId}`, { api });
 
-  expect(
-    await screen.findByRole("heading", { name: "Wie weit kommst du?" }),
-  ).toBeInTheDocument();
-  expect(screen.getByRole("button", { name: "Starten" })).toBeInTheDocument();
-  expect(screen.queryByRole("term")).not.toBeInTheDocument();
-  expect(screen.queryByRole("alert")).not.toBeInTheDocument();
-});
+    expect(
+      await screen.findByRole("heading", { name: "Wie weit kommst du?" }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: button })).toBeInTheDocument();
+    expect(screen.queryAllByRole("term").map((dt) => dt.textContent)).toEqual(
+      terms,
+    );
+    expect(
+      screen.queryAllByRole("definition").map((dd) => dd.textContent),
+    ).toEqual(values);
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  },
+);
 
 it("share page starts a fresh run from the share", async () => {
   const api = new FakeApi().respond(`GET /api/shares/${shareId}`, {
