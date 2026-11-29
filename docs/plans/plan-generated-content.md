@@ -400,9 +400,9 @@ With the owner's approval, `make content-draft SCOPE='ML' SPEND=1` drafts up to 
 
 ### Acceptance criteria
 
-- [ ] `cd backend && go test ./internal/content -count=1 -run '^TestCopyGuard$' -v | grep -q -- '--- PASS: TestCopyGuard '`
-- [ ] `cd backend && go test ./internal/content -count=1 -run '^TestFactCheck$' -v | grep -q -- '--- PASS: TestFactCheck '`
-- [ ] `cd backend && go test ./cmd/contentdraft -count=1 -run '^TestDraftBatch$' -v | grep -cE -- '--- PASS: TestDraftBatch/(unchanged_inputs_make_no_call|judged_draft_kept|guard_failure_not_written|failed_call_stops_batch|bad_anchor_dropped) ' | grep -qx 5`
-- [ ] `cd backend && go test ./internal/content -count=1 -run '^(TestResolve|TestStamp)$' -v | grep -cE -- '--- PASS: (TestResolve/accepted_unverified_draft|TestStamp/refuses_unverified) ' | grep -qx 2`
-- [ ] `grep -Eq '^\| Paid batch \| [^|]+ \| [^|]+ \|$' docs/UBIQUITOUS_LANGUAGE.md && grep -Eq '^\| Copy guard \| [^|]+ \| [^|]+ \|$' docs/UBIQUITOUS_LANGUAGE.md`
-- [ ] `make check && make POSTGRES_DB="$POSTGRES_DB" be-integration TEST_ARGS=-count=1`
+- [x] `cd backend && go test ./internal/content -count=1 -run '^TestCopyGuard$' -v | grep -q -- '--- PASS: TestCopyGuard '`
+- [x] `cd backend && go test ./internal/content -count=1 -run '^TestFactCheck$' -v | grep -q -- '--- PASS: TestFactCheck '`
+- [x] `cd backend && go test ./cmd/contentdraft -count=1 -run '^TestDraftBatch$' -v | grep -cE -- '--- PASS: TestDraftBatch/(unchanged_inputs_make_no_call|judged_draft_kept|guard_failure_not_written|failed_call_stops_batch|bad_anchor_dropped) ' | grep -qx 5`
+- [x] `cd backend && go test ./internal/content -count=1 -run '^(TestResolve|TestStamp)$' -v | grep -cE -- '--- PASS: (TestResolve/accepted_unverified_draft|TestStamp/refuses_unverified) ' | grep -qx 2`
+- [x] `grep -Eq '^\| Paid batch \| [^|]+ \| [^|]+ \|$' docs/UBIQUITOUS_LANGUAGE.md && grep -Eq '^\| Copy guard \| [^|]+ \| [^|]+ \|$' docs/UBIQUITOUS_LANGUAGE.md`
+- [x] `make check && make POSTGRES_DB="$POSTGRES_DB" be-integration TEST_ARGS=-count=1`

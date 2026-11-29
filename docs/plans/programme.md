@@ -80,6 +80,6 @@ The lead asks for each one when its wave comes up.
 | installable-app 2 | inst2 | landed | ce00b68 |
 | installable-app 3 | inst3 | landed | 455207a; plan fully ticked |
 | generated-content 5 | gc5 | landed | eb68c56 |
-| generated-content 6 | gc6 | running | |
-| did-you-know 1 | dyk1 | waiting | wave 8 lands |
+| generated-content 6 | gc6 | landed | d1948e6; plan fully ticked |
+| did-you-know 1 | dyk1 | running | |
 | did-you-know 2 | dyk2 | waiting | wave 9 lands; owner gate |
