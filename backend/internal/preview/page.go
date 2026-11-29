@@ -11,6 +11,7 @@ var page = template.Must(template.New("page").Parse(`<!doctype html>
 <html lang="{{.Lang}}">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex">
 <title>{{.Title}}</title>
 <meta name="description" content="{{.Description}}">
 {{with .URL}}<link rel="canonical" href="{{.}}">

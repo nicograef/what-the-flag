@@ -860,8 +860,8 @@ func TestSharePreviewPage(t *testing.T) {
 	})
 }
 
-// expectPage checks a preview page answer's status and headers. It returns the page's lang and its metas by
-// property or name, with the canonical link's href as "canonical".
+// expectPage checks a preview page answer's status, headers and noindex. It returns the page's lang and
+// its metas by property or name, with the canonical link's href as "canonical".
 func expectPage(t *testing.T, resp *http.Response, status int) (string, map[string]string) {
 	t.Helper()
 	defer func() { _ = resp.Body.Close() }()
@@ -897,6 +897,9 @@ func expectPage(t *testing.T, resp *http.Response, status int) (string, map[stri
 		case n.DataAtom == atom.Link && attr["rel"] == "canonical":
 			metas["canonical"] = attr["href"]
 		}
+	}
+	if metas["robots"] != "noindex" {
+		t.Fatalf("robots = %q, want noindex", metas["robots"])
 	}
 	return lang, metas
 }
