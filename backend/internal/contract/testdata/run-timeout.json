@@ -28,6 +28,7 @@
       },
       "chosenCountry": null,
       "chosenFlag": null,
+      "correctFlag": null,
       "currencies": [
         {
           "de": "Euro",

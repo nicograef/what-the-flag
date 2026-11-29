@@ -29,3 +29,13 @@ func ChosenCountry(pool []country.Country, q Question, chosen *int) *country.Cou
 	}
 	return holder
 }
+
+// CorrectCountry returns the pool country of a question's correct option when that option is a country other than
+// the target, as a neighbour answer's is, and nil otherwise.
+func CorrectCountry(pool []country.Country, q Question) *country.Country {
+	option := q.Options[q.Correct]
+	if !q.Type.Answer.countryOption() || option == q.Target {
+		return nil
+	}
+	return countryOf(pool, option)
+}

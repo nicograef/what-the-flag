@@ -94,6 +94,8 @@ type fact struct {
 	// ChosenCountry is the picked option's country and ChosenFlag its flag key, both null where quiz.ChosenCountry finds none.
 	ChosenCountry *country.Names `json:"chosenCountry"`
 	ChosenFlag    *string        `json:"chosenFlag"`
+	// CorrectFlag is the correct option's flag key where that option is a country other than the target, else null.
+	CorrectFlag *string `json:"correctFlag"`
 	// SpokenIn, only for a regional-language prompt, lists the countries where its language is official or regional.
 	SpokenIn []country.Names `json:"spokenIn,omitempty"`
 }
@@ -246,6 +248,9 @@ func (p *presenter) fact(last *quiz.Missed) (*fact, error) {
 	if c := quiz.ChosenCountry(p.pool, q, last.Chosen); c != nil {
 		f.ChosenCountry = &c.Name
 		f.ChosenFlag = &c.FlagKey
+	}
+	if c := quiz.CorrectCountry(p.pool, q); c != nil {
+		f.CorrectFlag = &c.FlagKey
 	}
 	if q.Type.Prompt == quiz.AttrRegionalLanguage {
 		f.SpokenIn = []country.Names{}

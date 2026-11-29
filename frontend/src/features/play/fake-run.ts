@@ -6,7 +6,10 @@ type Label = { de: string; en: string };
 /** A pool country: its name and its flag key. */
 type FakeCountry = { name: Label; flag: string };
 
-/** The target's facts a miss sends, without `chosenCountry` and `chosenFlag`, which the fake derives from the pick. */
+/**
+ * The target's facts a miss sends, without `chosenCountry`, `chosenFlag` and `correctFlag`, which the fake derives
+ * from the pick and the correct option.
+ */
 interface FakeFact {
   name: Label;
   flag: string;
@@ -144,6 +147,10 @@ export function fakeRun(
           ...missed.fact,
           chosenCountry: country?.name ?? null,
           chosenFlag: country?.flag ?? null,
+          // As the server: only a neighbour answer's correct option is a country other than the target.
+          correctFlag: missed.type.endsWith("neighbour")
+            ? (missed.countries[missed.correctOption]?.flag ?? null)
+            : null,
         },
         ...(missed.didYouKnow && { didYouKnow: missed.didYouKnow }),
         globalRank,

@@ -78,7 +78,8 @@ const bestSchema = z.object({
  * The learning card's facts about a missed question's target. `callingCode` is null for a country
  * excluded from calling-code questions; `neighbours` are its land neighbours. `chosenCountry` is
  * the country of the picked option and `chosenFlag` its flag key, both null when no single country
- * holds it; `spokenIn` comes with a regional-language prompt only.
+ * holds it. `correctFlag` is the correct option's flag key where that option is a country other than
+ * the target, as a neighbour answer is, else null; `spokenIn` comes with a regional-language prompt only.
  */
 const factSchema = z.object({
   name: labelSchema,
@@ -91,6 +92,7 @@ const factSchema = z.object({
   neighbours: z.array(labelSchema),
   chosenCountry: z.nullable(labelSchema),
   chosenFlag: z.nullable(z.string()),
+  correctFlag: z.nullable(z.string()),
   spokenIn: z.optional(z.array(labelSchema)),
 });
 
