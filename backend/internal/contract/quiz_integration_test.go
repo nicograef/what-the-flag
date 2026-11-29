@@ -815,6 +815,8 @@ func TestSharePreviewPage(t *testing.T) {
 	}{
 		{"de", "de-DE,de;q=0.9", "de", "Zoë fordert dich heraus: 4 in Folge", "Eigenes Spiel, gleiche Regeln. Schaffst du 5?",
 			"Zoë mit 4 in Folge bei What The Flag", "de_DE", "de"},
+		{"en", "en-GB", "en", "Zoë challenges you: 4 in a row", "Your own game, same rules. Can you get 5?",
+			"Zoë with 4 in a row on What The Flag", "en_US", "en"},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			c := newClient(t, srv)
