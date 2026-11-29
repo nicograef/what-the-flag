@@ -19,7 +19,11 @@ it.each([
   { row: "image and canShare false", file, canShare: false, files: undefined },
   { row: "no image", file: null, canShare: true, files: undefined },
 ])("share data: $row", ({ file, canShare, files }) => {
-  const data = buildShareData(text, file, () => canShare);
+  const data = buildShareData(
+    text,
+    file,
+    (probe) => canShare && probe.text === text && probe.files?.[0] === file,
+  );
 
   expect(data).toEqual(files ? { files, text } : { text });
 });
