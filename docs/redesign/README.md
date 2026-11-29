@@ -68,19 +68,19 @@ Where the new pieces go:
 | Tokens and font | `frontend/src/index.css`, `@fontsource-variable/baloo-2` in `frontend/package.json` |
 | `color-scheme: dark` and one `theme-color` | `frontend/index.html` |
 | `Button`, `HoldButton`, `Sheet`, `Banner` | `frontend/src/components/ui/` |
-| `AnswerOption`, `LevelPips`, `StreakPill`, `GapPill`, `TimerBar`, `Toast`, `LearningCard` | `frontend/src/features/play/` |
+| `AnswerOption`, `LevelPips`, `StreakPill`, `GapPill`, `TimerBar`, `Toast`, `LearningCard`, `DidYouKnowCard` | `frontend/src/features/play/` |
 | Reveal timings, commit latch, answer retry, resume flag | `frontend/src/features/play/use-run.ts` |
 | Share sheet and share text | `frontend/src/features/play/` (replaces `share-button.tsx`) |
 | `Podium`, `RankRow` | `frontend/src/features/leaderboard/` |
 | Share page: `SharePage`, `Medallion` | `frontend/src/features/share/` |
 | Header per route, credit line, no header while playing | `frontend/src/app/layout.tsx` |
 
-`NotPill` marks NOT questions. Each follow-up's components land with its PRD, such as `DidYouKnowCard` with [prd-did-you-know.md](../prds/prd-did-you-know.md).
+`NotPill` marks NOT questions. Each follow-up's components land with its PRD.
 
 ## Status
 
 - Design: final for v1 (A+). The PRD, `screens.md`, `design-system.md` and `copy.md` are the spec.
 - Where a screenshot differs from them, they win. `screens.md` lists the differences per screen.
 - Sample data: names, scores and ranks in the screens are invented. Flags are CSS stripes standing in for the real flag-icons SVGs.
-- Facts on the screens (Djenné, Thimphu, the Hungarian words) are examples. They must be checked against their sources before they go into a data file.
+- Facts on the screens (Djenné, Thimphu, the Hungarian words) are examples. They ship only as judged items.
 - The design canvas the prototypes came from is private to the owner; this folder does not depend on it.

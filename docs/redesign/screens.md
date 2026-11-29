@@ -6,7 +6,7 @@ Every screen of the final design (A+). Each entry links the annotated screenshot
 - Where an image differs from a note or from [prd-redesign.md](../prds/prd-redesign.md), the note and the PRD win.
 - Names, scores and ranks are sample data. Real share ids are UUIDs.
 - Learning cards on the images show sample sentences. The app shows the template sentences of [copy.md](copy.md#learning-sentences).
-- Images show a follow-up feature, the did-you-know card. It is absent until its PRD ships; the notes link the PRD.
+- Images show a follow-up feature, the phrase card. It is absent until its PRD ships; the notes link the PRD.
 - Images show a header per screen. The PRD's header table wins, and the data credit line closes every route except play.
 
 Flows:
@@ -95,14 +95,15 @@ The 1.3 s reveal after a wrong answer, before the result screen. It only marks; 
 
 Clean: [screens/F-GameOver.png](screens/F-GameOver.png) · Prototype: [prototypes/F-GameOver.dc.html](prototypes/F-GameOver.dc.html)
 
-Route /play/:runId when the run ended near the personal best. Order: head, score line, gap bar, learning card, then the sticky action bar.
+Route /play/:runId when the run ended near the personal best. Order: head, score line, gap bar, learning card, did-you-know card, then the sticky action bar.
 
 1. The head follows the PRD's result table. "So knapp!" needs a gap of at most 3, or at most 15 % of the best. A far miss reads "Vorbei!" or "Zeit abgelaufen".
 2. The image shows a run strip, which the app does not build.
 3. Gap bar: the questions to a new record. It shows only on a tie or a near miss.
 4. Learning card, exactly one per run: the correct answer beside the pick, one template sentence and a fact row.
    The image shows a curated hook in place of the sentence. The learning card shows no hook; it shows the template sentence.
-5. The image shows a did-you-know card, specified in [prd-did-you-know.md](../prds/prd-did-you-know.md). It is absent until that PRD ships.
+5. Did-you-know card, under the learning card: one shipped fact about the missed question's country and a "Quelle: …" link to its source.
+   The run id picks the fact, so a reload shows the same one. A target without shipped content shows no card.
 6. After a near miss, Play again leads and Share follows. Both are guarded for 1 s, so a late tap from the last question does nothing.
 
 ## 06b · Game over, text question
@@ -127,7 +128,7 @@ The result screen when `best.isNew` holds. At this peak, Share leads.
 
 1. Crown, gold headline and a soft glow. The line reads "vorher {old}" from `best.previous`, then the world rank. A first run reads "Dein erster Rekord!" without "vorher".
 2. The same learning card as on the near-miss screen.
-3. The image shows a did-you-know card, specified in [prd-did-you-know.md](../prds/prd-did-you-know.md). It is absent until that PRD ships.
+3. The same did-you-know card under the learning card, about the missed question's country.
 4. Share leads at a peak (first record, record, all done). Play again leads otherwise.
 
 ## 08 · Share sheet

@@ -79,7 +79,7 @@ Mouse and keyboard answers skip the hold, because they don't suffer thumb slips.
 | Restart | One tap; risk of a mistaken restart | One tap, armed after 1 s |
 | Visible progress | Score only | Levels with pips, streak flame, live gap to the record |
 | Peak moments | New-best pill after the run | Live record toast and confetti; level-up toast |
-| Misses | Missed question as two rows | One learning card; a did-you-know fact as a follow-up ([prd-did-you-know.md](../prds/prd-did-you-know.md)) |
+| Misses | Missed question as two rows | One learning card and a did-you-know card |
 
 ### Virality
 

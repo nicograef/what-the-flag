@@ -195,6 +195,8 @@ It stands before a dash or after a colon, as in "Schweiz – Hauptstadt: Bern". 
 | recordLine | vorher {old} · Level {level} | before {old} · level {level} |
 | gapToRecord | Noch {n} bis zum neuen Rekord | {n} more for a new record |
 | runStripCompleted (sr) | Dein Lauf: alle {n} richtig | Your run: all {n} correct |
+| dykTitle | Wusstest du? | Did you know? |
+| source | Quelle: {source} | Source: {source} |
 | playAgain | Nochmal | Play again |
 | shareRun | Wer schafft mehr als {n}? | Who can beat {n}? |
 | shareRecord | Rekord teilen | Share your record |
@@ -247,15 +249,13 @@ These strings ship with their PRD and stay out of `messages.ts` until then.
 
 | PRD | Key | de | en |
 | --- | --- | --- | --- |
-| [Did you know](../prds/prd-did-you-know.md) | dykTitle | Wusstest du? | Did you know? |
-| Did you know | phrasesTitle | Wusstest du? So spricht man in: {country} | Did you know? This is how they talk in: {country} |
+| [Did you know](../prds/prd-did-you-know.md) | phrasesTitle | Wusstest du? So spricht man in: {country} | Did you know? This is how they talk in: {country} |
 | Did you know | phraseHello | Hallo | Hello |
 | Did you know | phraseThanks | Danke | Thank you |
 | Did you know | phraseBye | Tschüss | Goodbye |
 | Did you know | phraseYes | Ja | Yes |
 | Did you know | phraseNo | Nein | No |
 | Did you know | phrasesLanguage | Sprache: {language} | Language: {language} |
-| Did you know | source | Quelle: {source} | Source: {source} |
 
 ## Formats
 
