@@ -127,7 +127,8 @@ func TestFirstQuestion(t *testing.T) {
 		code := cat.pool[i].Code
 		low, high := perCountry*6/10, perCountry*14/10
 		if _, ok := partialFirst[code]; ok {
-			// Two of three types fit: expected 200·2/3 ≈ 133 with sd about 11.5, so 0.45 to 0.90 of fair.
+			// France's expected share is 2/3 of fair, below the 0.6 floor the others keep, as the continent question
+			// cannot ask about it: expected 200·2/3 ≈ 133 with sd about 11.5.
 			low, high = perCountry*45/100, perCountry*90/100
 		}
 		if counts[code] < low || counts[code] > high {
