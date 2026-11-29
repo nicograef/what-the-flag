@@ -7,8 +7,8 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"io/fs"
 	"os"
-	"path/filepath"
 	"slices"
 	"unicode/utf8"
 )
@@ -28,9 +28,14 @@ type exportedRequest struct {
 // export writes each call's request to <dir>/<CC>.request.json and the calls' country codes to <dir>/index.json.
 // It makes no call.
 func export(w io.Writer, dir string, calls, skipped []call) error {
-	if err := os.MkdirAll(dir, 0o755); err != nil {
+	if err := os.MkdirAll(dir, 0o750); err != nil {
 		return err
 	}
+	root, err := os.OpenRoot(dir)
+	if err != nil {
+		return err
+	}
+	defer func() { _ = root.Close() }()
 	countries := make([]string, len(calls))
 	for i, c := range calls {
 		countries[i] = c.Code
@@ -41,7 +46,7 @@ func export(w io.Writer, dir string, calls, skipped []call) error {
 		if err != nil {
 			return err
 		}
-		if err := os.WriteFile(filepath.Join(dir, c.Code+".request.json"), raw, 0o644); err != nil {
+		if err := root.WriteFile(c.Code+".request.json", raw, 0o600); err != nil {
 			return err
 		}
 		if _, err := fmt.Fprintf(w, "export %s\n", c.Code); err != nil {
@@ -52,7 +57,7 @@ func export(w io.Writer, dir string, calls, skipped []call) error {
 	if err != nil {
 		return err
 	}
-	if err := os.WriteFile(filepath.Join(dir, "index.json"), raw, 0o644); err != nil {
+	if err := root.WriteFile("index.json", raw, 0o600); err != nil {
 		return err
 	}
 	for _, c := range skipped {
@@ -88,7 +93,7 @@ func (replyFiles) countTokens(context.Context, request) (int64, error) {
 // draft returns the call's reply file. A missing file or a reply outside the request's schema fails the call, as the
 // API enforces the schema on a paid call and an agent's reply has no such guarantee.
 func (m replyFiles) draft(_ context.Context, req request) (string, error) {
-	raw, err := os.ReadFile(filepath.Join(m.dir, req.Code+".json"))
+	raw, err := fs.ReadFile(os.DirFS(m.dir), req.Code+".json")
 	if err != nil {
 		return "", err
 	}

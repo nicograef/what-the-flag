@@ -3,8 +3,8 @@ package main
 import (
 	"context"
 	"encoding/json"
+	"io/fs"
 	"os"
-	"path/filepath"
 	"reflect"
 	"strings"
 	"testing"
@@ -68,7 +68,7 @@ func TestExport(t *testing.T) {
 		t.Fatal(err)
 	}
 	var index struct{ Countries []string }
-	readJSON(t, filepath.Join(dir, "index.json"), &index)
+	readJSON(t, dir, "index.json", &index)
 	if want := []string{"ML", "DE"}; !reflect.DeepEqual(index.Countries, want) {
 		t.Errorf("index countries %v, want %v", index.Countries, want)
 	}
@@ -81,7 +81,7 @@ func TestExport(t *testing.T) {
 			Schema       any
 			MaxTokens    int
 		}
-		readJSON(t, filepath.Join(dir, c.Code+".request.json"), &got)
+		readJSON(t, dir, c.Code+".request.json", &got)
 		paid, err := json.Marshal(messageParams("claude-opus-5-5", c.Request))
 		if err != nil {
 			t.Fatal(err)
@@ -90,7 +90,7 @@ func TestExport(t *testing.T) {
 			System       []struct{ Text string }
 			Messages     []struct{ Content []struct{ Text string } }
 			OutputConfig struct{ Format struct{ Schema any } } `json:"output_config"`
-			MaxTokens    int                                    `json:"max_tokens"`
+			MaxTokens    int                                   `json:"max_tokens"`
 		}
 		if err := json.Unmarshal(paid, &sent); err != nil {
 			t.Fatal(err)
@@ -105,9 +105,9 @@ func TestExport(t *testing.T) {
 	}
 }
 
-func readJSON(t *testing.T, name string, v any) {
+func readJSON(t *testing.T, dir, name string, v any) {
 	t.Helper()
-	raw, err := os.ReadFile(name)
+	raw, err := fs.ReadFile(os.DirFS(dir), name)
 	if err != nil {
 		t.Fatal(err)
 	}

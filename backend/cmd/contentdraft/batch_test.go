@@ -1,8 +1,10 @@
 package main
 
 import (
+	"bytes"
 	"context"
 	"errors"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -85,7 +87,7 @@ func replyDir(t *testing.T, replies map[string]string) string {
 	t.Helper()
 	dir := t.TempDir()
 	for code, raw := range replies {
-		if err := os.WriteFile(filepath.Join(dir, code+".json"), []byte(raw), 0o644); err != nil {
+		if err := os.WriteFile(filepath.Join(dir, code+".json"), []byte(raw), 0o600); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -94,7 +96,7 @@ func replyDir(t *testing.T, replies map[string]string) string {
 
 func recorded(t *testing.T, name string) string {
 	t.Helper()
-	raw, err := os.ReadFile(filepath.Join("testdata", name))
+	raw, err := fs.ReadFile(os.DirFS("testdata"), name)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -232,7 +234,7 @@ func TestDraftBatch(t *testing.T) {
 			if err != nil {
 				t.Fatalf("%s: %v", reply, err)
 			}
-			if string(saved) != string(wantSaved) || log != wantLog {
+			if !bytes.Equal(saved, wantSaved) || log != wantLog {
 				t.Errorf("%s: the ingest saved\n%s\nlogging\n%s\nwant\n%s\nlogging\n%s", reply, saved, log, wantSaved, wantLog)
 			}
 		}
