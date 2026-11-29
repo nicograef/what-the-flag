@@ -5,6 +5,7 @@ import (
 	"net/http"
 
 	"github.com/nicograef/what-the-flag/internal/httpx"
+	"github.com/nicograef/what-the-flag/internal/preview"
 	"github.com/nicograef/what-the-flag/internal/quiz"
 )
 
@@ -22,4 +23,5 @@ var errorTable = []httpx.ErrorCode{
 	{Err: quiz.ErrInvalidOption, Status: http.StatusBadRequest, Code: "invalid_option", Field: "option"},
 	{Err: quiz.ErrShareNotFound, Status: http.StatusNotFound, Code: "share_not_found"},
 	{Err: errUnparsableShare, Status: http.StatusNotFound, Code: "share_not_found"},
+	{Err: preview.ErrBusy, Status: http.StatusServiceUnavailable, Code: "preview_busy"},
 }

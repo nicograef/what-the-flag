@@ -1,6 +1,7 @@
 package httpapi
 
 import (
+	"errors"
 	"net/http"
 	"strconv"
 
@@ -34,7 +35,10 @@ func (h *Handler) previewImage(w http.ResponseWriter, r *http.Request) {
 	}
 	png, err := h.preview.PNG(r.Context(), preview.Card{Name: shared.Name, Score: shared.Score, Host: r.Host}, locale)
 	if err != nil {
-		httpx.WriteError(w, r, err)
+		if errors.Is(err, preview.ErrBusy) {
+			w.Header().Set("Retry-After", "1")
+		}
+		httpx.MapError(w, r, err, errorTable)
 		return
 	}
 	w.Header().Set("Content-Type", "image/png")
