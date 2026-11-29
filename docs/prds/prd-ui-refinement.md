@@ -147,7 +147,7 @@ A `section` named "Die verpasste Frage". It has no title and no sentence.
 | --- | --- | --- |
 | `flag` | Option flags, captioned with the target's name and `chosenCountry` | No |
 | `name` | Flag and option text; the pick's flag is `chosenFlag` | No |
-| `neighbour` | Option text only: the correct option is not the target, so no flag exists for it | Yes |
+| `neighbour` | Flag and option text; the correct option's flag is `correctFlag`, the pick's `chosenFlag` | Yes |
 | Others | Option text; the pick adds `chosenCountry`, small and muted, when not null | Yes |
 
 - The correct row comes first; the pick follows unless it is correct. A timeout or a too-fast answer shows the correct row only.

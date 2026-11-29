@@ -73,6 +73,10 @@ const steps = {
     await result(page, "Belarus");
     await toEnd(page);
   },
+  "result-neighbour": async (page) => {
+    await result(page, "Italien");
+    await toEnd(page);
+  },
   "result-record": (page) => result(page, "Forint"),
   "share-sheet": async (page) => {
     await result(page, "Forint");

@@ -100,6 +100,25 @@ const flagName: Questions[number] = {
   },
 };
 
+const nameNeighbour: Questions[number] = {
+  type: "name_neighbour",
+  prompt: text("Deutschland", "Germany"),
+  options: [
+    text("Spanien", "Spain"),
+    text("Österreich", "Austria"),
+    text("Italien", "Italy"),
+    text("Irland", "Ireland"),
+  ],
+  correctOption: 1,
+  fact: germany,
+  countries: [
+    country("ES", "Spanien", "Spain"),
+    country("AT", "Österreich", "Austria"),
+    country("IT", "Italien", "Italy"),
+    country("IE", "Irland", "Ireland"),
+  ],
+};
+
 const capitalCurrency: Questions[number] = {
   type: "capital_currency",
   prompt: text("Wien", "Vienna"),
@@ -275,6 +294,7 @@ const screens: Record<string, (api: FakeApi) => string> = {
   "play-toofast": run([flagName], { tooFast: true }),
   "result-miss": run([flagName], { score: 12 }),
   "result-phrases": run([phrases], { score: 12 }),
+  "result-neighbour": run([nameNeighbour], { score: 12 }),
   "result-record": record,
   "share-sheet": record,
   leaderboard: (api) => {

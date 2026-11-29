@@ -169,12 +169,13 @@ export function LearningCard({
       );
     }
     const text = item.text[locale];
-    if (answer === "name") {
+    if (answer === "name" || answer === "neighbour") {
+      const correctFlag = answer === "name" ? fact.flag : fact.correctFlag;
       return (
         <AnswerRow
           key={option}
           correct={correct}
-          flagKey={correct ? fact.flag : fact.chosenFlag}
+          flagKey={correct ? correctFlag : fact.chosenFlag}
           text={text}
         />
       );
@@ -185,11 +186,7 @@ export function LearningCard({
         correct={correct}
         flagKey={null}
         text={text}
-        country={
-          correct || answer === "neighbour"
-            ? null
-            : fact.chosenCountry?.[locale]
-        }
+        country={correct ? null : fact.chosenCountry?.[locale]}
       />
     );
   }

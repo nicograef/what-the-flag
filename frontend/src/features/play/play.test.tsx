@@ -367,6 +367,25 @@ function variant(
         type,
         prompt: { kind: "text", text: { de: "Frankreich", en: "France" } },
       };
+    case "name_neighbour":
+      return {
+        ...germanyFirst,
+        type,
+        prompt: { kind: "text", text: { de: "Deutschland", en: "Germany" } },
+        options: [
+          { kind: "text", text: { de: "Spanien", en: "Spain" } },
+          { kind: "text", text: { de: "Polen", en: "Poland" } },
+          { kind: "text", text: { de: "Italien", en: "Italy" } },
+          { kind: "text", text: { de: "Portugal", en: "Portugal" } },
+        ],
+        correctOption: 1,
+        countries: [
+          { name: { de: "Spanien", en: "Spain" }, flag: "0000000007" },
+          { name: { de: "Polen", en: "Poland" }, flag: "0000000008" },
+          { name: { de: "Italien", en: "Italy" }, flag: "0000000003" },
+          { name: { de: "Portugal", en: "Portugal" }, flag: "0000000009" },
+        ],
+      };
     case "regional_language_name":
       return {
         ...germanyFirst,
@@ -438,6 +457,22 @@ it("learning card pick flag: shows the pick's flag from chosenFlag", async () =>
     [...card.querySelectorAll("img")].map((img) => img.getAttribute("src")),
   ).toEqual(["/flags/0000000001.svg", "/flags/0000000004.svg"]);
   expect(within(card).getByRole("img", { name: "Deine Wahl" })).toBeVisible();
+});
+
+it("learning card neighbour flags: shows the correct option's and the pick's flag", async () => {
+  const { user } = await playOn([variant("name_neighbour")]);
+
+  await answer(user, "Italien");
+
+  const card = await learningCard();
+  expect(
+    [...card.querySelectorAll("img")].map((img) => img.getAttribute("src")),
+  ).toEqual([
+    "/flags/0000000008.svg",
+    "/flags/0000000003.svg",
+    "/flags/0000000001.svg",
+  ]);
+  expect(card.textContent).toMatch(/^PolenItalienDeutschland/);
 });
 
 describe("learning card after a timeout", () => {
