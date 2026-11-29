@@ -52,23 +52,53 @@ func batchFixture() (content.Files, *country.Catalogue) {
 // the batch saved last, read back, the model, the batch's log and its error.
 func batch(t *testing.T, files content.Files, cat *country.Catalogue, scope []string, replies ...string) (content.Files, *replayModel, string, error) {
 	t.Helper()
-	calls, _, err := planCalls(files, cat, scope)
-	if err != nil {
-		t.Fatal(err)
-	}
 	m := &replayModel{replies: replies}
-	var log strings.Builder
-	var saved []byte
-	runErr := runBatch(context.Background(), &log, m, "claude-opus-5-5", files, calls, func(raw []byte) error {
-		saved = raw
-		return nil
-	})
+	saved, log, runErr := batchWith(t, files, cat, scope, m)
 	if saved != nil {
+		var err error
 		if files.Drafts, files.Calls, err = content.ReadDrafted(fstest.MapFS{content.DraftedFactsPath: {Data: saved}}); err != nil {
 			t.Fatal(err)
 		}
 	}
-	return files, m, log.String(), runErr
+	return files, m, log, runErr
+}
+
+// batchWith plans the scope's calls and runs them over m. It returns the drafted file the batch saved last, the
+// batch's log and its error.
+func batchWith(t *testing.T, files content.Files, cat *country.Catalogue, scope []string, m model) ([]byte, string, error) {
+	t.Helper()
+	calls, _, err := planCalls(files, cat, scope)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var log strings.Builder
+	var saved []byte
+	err = runBatch(context.Background(), &log, m, "claude-opus-5-5", files, calls, func(raw []byte) error {
+		saved = raw
+		return nil
+	})
+	return saved, log.String(), err
+}
+
+// replyDir writes each reply to <dir>/<CC>.json, as Claude Code agents write them, and returns dir.
+func replyDir(t *testing.T, replies map[string]string) string {
+	t.Helper()
+	dir := t.TempDir()
+	for code, raw := range replies {
+		if err := os.WriteFile(filepath.Join(dir, code+".json"), []byte(raw), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	return dir
+}
+
+func recorded(t *testing.T, name string) string {
+	t.Helper()
+	raw, err := os.ReadFile(filepath.Join("testdata", name))
+	if err != nil {
+		t.Fatal(err)
+	}
+	return string(raw)
 }
 
 func draftIDs(files content.Files) []string {
@@ -188,6 +218,67 @@ func TestDraftBatch(t *testing.T) {
 			`anchor "Q912": the anchor is the country's own item`} {
 			if !strings.Contains(log, why) {
 				t.Errorf("the log lacks %q:\n%s", why, log)
+			}
+		}
+	})
+	t.Run("ingest matches recorded batch", func(t *testing.T) {
+		for _, reply := range []string{"ml-kept.json", "ml-dropped.json", "ml-judged.json", "ml-guard.json", "ml-bad-anchor.json", "ml-own-item.json"} {
+			files, cat := batchFixture()
+			wantSaved, wantLog, err := batchWith(t, files, cat, ml, &replayModel{replies: []string{reply}})
+			if err != nil {
+				t.Fatal(err)
+			}
+			saved, log, err := batchWith(t, files, cat, ml, replyFiles{dir: replyDir(t, map[string]string{"ML": recorded(t, reply)})})
+			if err != nil {
+				t.Fatalf("%s: %v", reply, err)
+			}
+			if string(saved) != string(wantSaved) || log != wantLog {
+				t.Errorf("%s: the ingest saved\n%s\nlogging\n%s\nwant\n%s\nlogging\n%s", reply, saved, log, wantSaved, wantLog)
+			}
+		}
+	})
+
+	t.Run("bad reply file stops ingest", func(t *testing.T) {
+		draft := func(field string) string {
+			fields := map[string]string{
+				"anchor": `"anchor": "P1622"`, "text": `"text": {"de": "Deutschland – Rechtsverkehr.", "en": "Germany – traffic keeps right."}`,
+				"refs": `"refs": [{"subject": "Q183", "property": "P1622", "value": "Q14565199"}]`, "lead": `"lead": ""`,
+			}
+			if field != "" {
+				fields[field] = map[string]string{
+					"text": `"text": {"de": "", "en": "Germany – traffic keeps right."}`, "refs": `"refs": []`,
+					"lead": `"lead": "de:Q912"`, "anchor": `"anchor": "P1622", "note": "extra"`,
+				}[field]
+			}
+			return `{"drafts": [{` + fields["anchor"] + `, ` + fields["text"] + `, ` + fields["refs"] + `, ` + fields["lead"] + `}]}`
+		}
+		files, cat := batchFixture()
+		if _, _, err := batchWith(t, files, cat, []string{"DE"}, replyFiles{dir: replyDir(t, map[string]string{"DE": draft("")})}); err != nil {
+			t.Fatalf("a reply in the schema failed: %v", err)
+		}
+		for name, de := range map[string]*string{
+			"missing reply": nil, "empty text": new(draft("text")), "no refs": new(draft("refs")),
+			"lead of another call": new(draft("lead")), "unknown key": new(draft("anchor")),
+			"missing lead": new(strings.Replace(draft(""), `, "lead": ""`, "", 1)),
+		} {
+			replies := map[string]string{"ML": recorded(t, "ml-kept.json")}
+			if de != nil {
+				replies["DE"] = *de
+			}
+			files, cat := batchFixture()
+			saved, _, err := batchWith(t, files, cat, []string{"ML", "DE"}, replyFiles{dir: replyDir(t, replies)})
+			if err == nil || !strings.Contains(err.Error(), "the call for DE failed") {
+				t.Fatalf("%s: error %v, want DE's call failed", name, err)
+			}
+			_, calls, err := content.ReadDrafted(fstest.MapFS{content.DraftedFactsPath: {Data: saved}})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if _, ok := calls["ML"]; !ok {
+				t.Errorf("%s: the finished ML call is not recorded", name)
+			}
+			if _, ok := calls["DE"]; ok {
+				t.Errorf("%s: the failed DE call is recorded", name)
 			}
 		}
 	})

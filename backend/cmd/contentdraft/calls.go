@@ -73,7 +73,7 @@ func planCalls(files content.Files, cat *country.Catalogue, scope []string) (cal
 		leads := content.CountryLeads(files, code)
 		cl := call{Code: code, Item: items[code], Statements: statements[code], Leads: leads, Covered: covered[code]}
 		user := renderInput(c, items[code], statements[code], cl.Covered, leads)
-		cl.Request = request{System: factPrompt(), User: user, Schema: factSchema(leadIDs(leads))}
+		cl.Request = request{Code: code, System: factPrompt(), User: user, Schema: factSchema(leadIDs(leads))}
 		hashed := renderInput(c, items[code], statements[code], derivedCovered[code], leads)
 		sum := sha256.Sum256([]byte(contractVersion() + "\x00" + hashed))
 		cl.InputsHash = hex.EncodeToString(sum[:])

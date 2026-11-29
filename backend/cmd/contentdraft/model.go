@@ -15,8 +15,9 @@ const (
 	effort    = anthropic.OutputConfigEffortMedium
 )
 
-// request is one fact call as the model receives it.
+// request is one fact call as the model receives it, and the country it drafts for, which the model never receives.
 type request struct {
+	Code   string
 	System string
 	User   string
 	Schema map[string]any

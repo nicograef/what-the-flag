@@ -1,13 +1,14 @@
 // Command contentdraft plans the draft calls of a batch of countries and, as a dry run, counts their tokens.
 // With -spend it makes the calls and writes the kept drafts to the drafted file.
-// With -export it writes each call's request for Claude Code agents.
+// With -export it writes each call's request for Claude Code agents; with -replies it runs their replies through the
+// batch as -spend runs the API's.
 //
-// Usage: contentdraft -scope='ML DE' -model=<id> [-spend] [-root=..]
+// Usage: contentdraft -scope='ML DE' -model=<id> [-spend | -replies=<dir>] [-root=..]
 //
 //	contentdraft -scope='ML DE' -export=<dir> [-root=..]
 //
 // The dry run drafts nothing: it calls only the free token-counting endpoint. The API key comes from the environment.
-// Export calls no API.
+// Export and ingest call no API.
 package main
 
 import (
@@ -41,13 +42,16 @@ func run(ctx context.Context, args []string, w io.Writer) error {
 	modelID := fs.String("model", "", "the Claude model id; make content-draft passes CONTENT_MODEL")
 	spend := fs.Bool("spend", false, "run the paid batch instead of the dry run")
 	exportDir := fs.String("export", "", "write each call's request to this directory for Claude Code agents")
+	repliesDir := fs.String("replies", "", "run the agents' replies in this directory, one <CC>.json per call, through the batch")
 	root := fs.String("root", "..", "the repository root")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
 	switch {
-	case *exportDir != "" && *spend:
-		return errors.New("-export makes no call, so it takes no -spend")
+	case *exportDir != "" && (*spend || *repliesDir != ""):
+		return errors.New("-export makes no call, so it takes neither -spend nor -replies")
+	case *spend && *repliesDir != "":
+		return errors.New("-replies drafts from files, so it takes no -spend")
 	case *exportDir == "" && *modelID == "":
 		return errors.New("-model: no model id")
 	}
@@ -71,8 +75,11 @@ func run(ctx context.Context, args []string, w io.Writer) error {
 	if *exportDir != "" {
 		return export(w, *exportDir, calls, skipped)
 	}
-	m := anthropicModel{client: anthropic.NewClient(), id: *modelID}
-	if !*spend {
+	var m model = replyFiles{dir: *repliesDir}
+	if *repliesDir == "" {
+		m = anthropicModel{client: anthropic.NewClient(), id: *modelID}
+	}
+	if !*spend && *repliesDir == "" {
 		return dryRun(ctx, w, *modelID, m, calls, skipped)
 	}
 	for _, c := range skipped {
