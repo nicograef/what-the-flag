@@ -256,9 +256,6 @@ These strings ship with their PRD and stay out of `messages.ts` until then.
 | Did you know | phraseNo | Nein | No |
 | Did you know | phrasesLanguage | Sprache: {language} | Language: {language} |
 | Did you know | source | Quelle: {source} | Source: {source} |
-| [Generated content](../prds/prd-generated-content.md) | credits | Länderdaten: mledoze/countries (ODbL 1.0), Wikidata, Unicode CLDR, Wikimedia Pageviews, Wikipedia, Wiktionary; Flaggen: flag-icons (MIT) | Country data: mledoze/countries (ODbL 1.0), Wikidata, Unicode CLDR, Wikimedia pageviews, Wikipedia, Wiktionary; Flags: flag-icons (MIT) |
-
-- `credits` is a kept key. Its new text replaces the current one when the generated-content PRD ships.
 
 ## Formats
 

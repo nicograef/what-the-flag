@@ -9,6 +9,7 @@ Data: ODbL-1.0, full text in data/LICENSE. These paths are ODbL-1.0:
   data/facts.json
   data/phrase-sets.json
   data/generated/
+  data/drafted/
   backend/internal/country/dataset/
 
 The data is built from the sources below. Each vendored LICENSE keeps governing its files.
@@ -32,7 +33,9 @@ Wikidata
   URL:       https://www.wikidata.org
   Pin:       query data/sources/wikidata/capitals.rq, fetched 2026-11-26;
              query data/sources/wikidata/articles.rq, fetched 2026-11-28;
-             query data/sources/wikidata/geography.rq, fetched 2026-11-28
+             query data/sources/wikidata/geography.rq, fetched 2026-11-28;
+             query data/sources/wikidata/heritage.rq, fetched 2026-11-29;
+             query data/sources/wikidata/sitelinks.rq, fetched 2026-11-29
   Licence:   CC0-1.0
   Copyright: none; CC0 waives it
   Full text: https://creativecommons.org/publicdomain/zero/1.0/legalcode
@@ -52,6 +55,14 @@ Wiktionary
   Licence:   CC BY-SA 4.0
   Copyright: the Wiktionary contributors, listed in each page's history
   Full text: data/sources/wiktionary/LICENSE
+
+Wikipedia
+  URL:       https://de.wikipedia.org, https://en.wikipedia.org
+  Pin:       the plain-text lead of each article at the revision data/sources/wikipedia/manifest.csv
+             records; fetched 2026-11-29
+  Licence:   CC BY-SA 4.0
+  Copyright: the Wikipedia contributors, listed in each article's history
+  Full text: data/sources/wikipedia/LICENSE
 
 lipis/flag-icons
   URL:       https://github.com/lipis/flag-icons
