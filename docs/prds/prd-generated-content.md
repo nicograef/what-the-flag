@@ -350,6 +350,7 @@ Prompt contract, versioned; a change bumps its version:
   Per draft: anchor, `text {de, en}`, its cited refs, and the id of the lead it used.
   The lead id comes from the closed list the call sends.
 - The tool, not the model, sets `source`: the manifest's article URL of the cited lead, else the anchor's Wikidata page.
+  A property anchor's is the country's item page at the property's section, such as `https://www.wikidata.org/wiki/Q912#P1622`.
 - Facts only, in own words. No source sentence structure, and no run of more than five source words except names.
 - Each text is at most 140 characters, written for its language rather than translated word by word.
 - The editorial rules of the knowledge PRD and of the did-you-know PRD apply. The contract quotes them.
@@ -357,8 +358,8 @@ Prompt contract, versioned; a change bumps its version:
 
 Copy guard:
 
-- Both texts are normalised: NFKC, lower case, punctuation as spaces, whitespace collapsed.
-- A text fails when any 8 consecutive words also occur in the same-language source text it was drafted from.
+- Both texts are normalised: NFKD with diacritics dropped, lower case, every character but letters and digits as a space, whitespace collapsed.
+- A text fails when any 8 consecutive words also occur in a same-language lead its country's call sends, cited or not.
 - The draft tool runs it on each draft and never retries a dropped one, as a retry would spend.
 - The importer reruns the guard over every shipped text with a vendored source, edits included.
 - A written item's source is not vendored, so the guard cannot check it. The curator's read covers it.
