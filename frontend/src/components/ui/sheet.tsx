@@ -60,7 +60,7 @@ export function Sheet({
           event.clientY <= box.bottom;
         if (!inside) onClose();
       }}
-      className="fixed inset-x-0 top-auto bottom-0 mx-auto mb-0 w-full max-w-md rounded-t bg-surface px-4 pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-foreground backdrop:bg-[rgb(8_9_22/0.68)] open:motion-safe:animate-rise"
+      className="fixed inset-x-0 top-auto bottom-0 mx-auto mb-0 w-full max-w-md rounded-t bg-surface px-5 pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-foreground backdrop:bg-[rgb(8_9_22/0.68)] open:motion-safe:animate-rise"
     >
       {open && (
         <div className="flex flex-col gap-3.5">

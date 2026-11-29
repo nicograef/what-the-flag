@@ -15,7 +15,7 @@ export function Layout(): ReactNode {
       {!playing && <Navbar />}
       <main
         className={cn(
-          "mx-auto flex w-full max-w-md flex-1 flex-col px-4",
+          "mx-auto flex w-full max-w-md flex-1 flex-col px-5",
           playing
             ? "min-h-0 overflow-y-auto overscroll-y-contain pt-[max(1rem,env(safe-area-inset-top))]"
             : "pt-2 pb-6",
