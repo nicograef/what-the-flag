@@ -770,10 +770,10 @@ func TestSharePreviewImage(t *testing.T) {
 				t.Fatalf("%s: the preview image set cookies %v", tt.file, cookies)
 			}
 			if dir := os.Getenv("PREVIEW_DIR"); dir != "" {
-				if err := os.MkdirAll(dir, 0o750); err != nil {
+				if err := os.MkdirAll(dir, 0o750); err != nil { //nolint:gosec // G703: PREVIEW_DIR is the developer's output directory.
 					t.Fatalf("create %s: %v", dir, err)
 				}
-				if err := os.WriteFile(filepath.Join(dir, tt.file), png, 0o600); err != nil {
+				if err := os.WriteFile(filepath.Join(dir, tt.file), png, 0o600); err != nil { //nolint:gosec // G703: as MkdirAll.
 					t.Fatalf("write %s: %v", tt.file, err)
 				}
 			}
