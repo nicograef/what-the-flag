@@ -2066,31 +2066,9 @@
     },
     {
       "id": "phrases.ltg",
-      "status": "edited",
+      "status": "rejected",
       "hash": "f4b20cea87c7",
-      "words": [
-        {
-          "key": "hello",
-          "word": "vasaļs"
-        },
-        {
-          "key": "bye",
-          "word": "vysa loba"
-        },
-        {
-          "key": "yes",
-          "word": "nui"
-        },
-        {
-          "key": "no",
-          "word": "nā"
-        }
-      ],
-      "reason": "The derived set holds only 2 words; the words come from the cited source.",
-      "source": {
-        "name": "Omniglot: Hello in many languages",
-        "url": "https://www.omniglot.com/language/phrases/hello.htm"
-      }
+      "reason": "Only nui (yes) and nā (no) are confirmed, by Wiktionary; the cited Omniglot hello page cannot hold bye, yes or no, and no opened source confirms vasaļs or vysa loba."
     },
     {
       "id": "phrases.luo",

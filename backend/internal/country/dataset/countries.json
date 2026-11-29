@@ -17243,34 +17243,6 @@
       ],
       "phraseSets": [
         {
-          "id": "phrases.ltg",
-          "language": "ltg",
-          "lang": "ltg",
-          "dir": "ltr",
-          "words": [
-            {
-              "key": "hello",
-              "word": "vasaļs"
-            },
-            {
-              "key": "bye",
-              "word": "vysa loba"
-            },
-            {
-              "key": "yes",
-              "word": "nui"
-            },
-            {
-              "key": "no",
-              "word": "nā"
-            }
-          ],
-          "source": {
-            "name": "Omniglot: Hello in many languages",
-            "url": "https://www.omniglot.com/language/phrases/hello.htm"
-          }
-        },
-        {
           "id": "phrases.lv",
           "language": "lv",
           "lang": "lv",
