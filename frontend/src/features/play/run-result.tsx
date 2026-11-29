@@ -160,14 +160,14 @@ export function RunResult({
   if (layout.subline === "recordLine" && best.previous !== null) {
     subline = (
       <>
-        {t.recordLine(best.previous, result.level)}
+        {t.recordLine(best.previous)}
         {worldRank}
       </>
     );
   } else {
     subline = (
       <>
-        {t.scoreLine(result.level)}
+        {t.scoreLine}
         {worldRank}
       </>
     );

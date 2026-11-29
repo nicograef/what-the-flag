@@ -13,11 +13,10 @@ import { Banner } from "@/components/ui/banner";
 import { Button, buttonClass } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { useCoarsePointer } from "@/components/ui/hold-button";
-import { isTooFast, meQuery, type Outcome } from "@/features/play/api";
+import { isTooFast, meQuery } from "@/features/play/api";
 import { passedTarget } from "@/features/play/gap";
 import { Confetti } from "@/features/play/confetti";
 import { GapPill } from "@/features/play/gap-pill";
-import { LevelPips } from "@/features/play/level-pips";
 import { messages, playError } from "@/features/play/messages";
 import { QuestionCard } from "@/features/play/question-card";
 import { RunResult } from "@/features/play/run-result";
@@ -29,14 +28,7 @@ import { ApiError, useApiClient } from "@/lib/api";
 import { useLocale } from "@/lib/i18n/locale";
 import { useMessages } from "@/lib/i18n/messages";
 
-/** Whether a correct answer leads to a question of a higher level than the answered one's. */
-function levelsUp(current: number | null, outcome: Outcome): boolean {
-  return (
-    current !== null && outcome.level !== undefined && outcome.level > current
-  );
-}
-
-/** How long an outcome shows: a correct answer, one with a toast, a miss. */
+/** How long an outcome shows: a correct answer, one with the record toast, a miss. */
 const revealMs = 650;
 const toastRevealMs = 1100;
 const missRevealMs = 1300;
@@ -50,8 +42,7 @@ function RunLoading(): ReactNode {
         {t.loading}
       </p>
       <div aria-hidden="true" className="flex flex-1 flex-col">
-        <div className="flex h-12 items-center justify-between">
-          <div className={`h-2 w-[180px] ${block}`} />
+        <div className="flex h-12 items-center justify-end">
           <div className={`h-10 w-20 rounded-full ${block}`} />
         </div>
         <div className={`mt-2.5 h-3 rounded-full ${block}`} />
@@ -141,9 +132,8 @@ function Run({ runId }: { runId: string }): ReactNode {
   });
   const best = me.data?.best ?? null;
   const [holding, setHolding] = useState(false);
-  /** The record and the question's level as the last render saw them; the reveal delay reads them. */
+  /** The record as the last render saw it; the reveal delay reads it. */
   const bestRef = useRef<number | null>(null);
-  const levelRef = useRef<number | null>(null);
   const {
     query,
     reveal,
@@ -159,17 +149,12 @@ function Run({ runId }: { runId: string }): ReactNode {
     holdChange,
   } = useRun(runId, (outcome) => {
     if (!outcome.correct) return missRevealMs;
-    const toasted =
-      passedTarget(bestRef.current, outcome.score) ||
-      levelsUp(levelRef.current, outcome);
-    return toasted ? toastRevealMs : revealMs;
+    return passedTarget(bestRef.current, outcome.score)
+      ? toastRevealMs
+      : revealMs;
   });
   useLayoutEffect(() => {
     bestRef.current = best;
-  });
-  const served = query.data?.state.question ?? null;
-  useLayoutEffect(() => {
-    levelRef.current = served?.level ?? null;
   });
   // The confetti of a live record pass outlives its reveal, so it is keyed to the pass, not the reveal.
   const [celebrated, setCelebrated] = useState<number | null>(null);
@@ -210,17 +195,11 @@ function Run({ runId }: { runId: string }): ReactNode {
   const firstRun = !me.isPending && best === null;
 
   const resumedHere = resumed?.position === question.position && !shown;
-  const rank = (level: number): string => t.ranks[level - 1] ?? "";
   let outcome: ReactNode = null;
   let hint = "";
   let toast: string | null = null;
   if (shown?.correct) {
-    // One toast at a time, so two never cover a flag prompt; passing the record outranks a level up.
-    if (passedTarget(best, shown.score)) {
-      toast = t.toastRecord;
-    } else if (shown.level !== undefined && levelsUp(question.level, shown)) {
-      toast = t.toastLevel(shown.level, rank(shown.level));
-    }
+    if (passedTarget(best, shown.score)) toast = t.toastRecord;
     outcome = (
       <>
         <span className="sr-only">{t.correct}</span>
@@ -251,20 +230,7 @@ function Run({ runId }: { runId: string }): ReactNode {
     <section className="flex min-h-full flex-1 flex-col pb-[max(1.25rem,env(safe-area-inset-bottom))]">
       {celebrated !== null && <Confetti key={celebrated} />}
       <h1 className="sr-only">{state.name}</h1>
-      <div className="flex min-h-12 items-center justify-between gap-3 pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]">
-        <div className="flex flex-col gap-1">
-          <p className="text-sm font-bold text-foreground-muted">
-            {t.level(question.level, rank(question.level))}
-            <span className="sr-only">
-              , {t.levelPosition((question.position % 5) + 1)}
-            </span>
-          </p>
-          <LevelPips
-            position={question.position}
-            answered={shown?.correct ?? false}
-            missed={shown !== null && !shown.correct}
-          />
-        </div>
+      <div className="flex min-h-12 items-center justify-end gap-3 pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]">
         <div className="flex flex-col items-end gap-0.5">
           <StreakPill
             score={score}

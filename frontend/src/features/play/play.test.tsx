@@ -65,10 +65,10 @@ it("says the next question is coming only when it loads slowly", async () => {
 
   await answer(user, "Deutschland");
   expect(await screen.findByText("Richtig!")).toBeInTheDocument();
-  // The level-up reveal lasts 1100 ms; the hint waits 500 ms more of loading.
-  await advance(1400);
+  // The reveal lasts 650 ms; the hint waits 500 ms more of loading.
+  await advance(1100);
   expect(screen.queryByText("Nächste Frage kommt …")).not.toBeInTheDocument();
-  await advance(400);
+  await advance(100);
   expect(screen.getByText("Nächste Frage kommt …")).toBeInTheDocument();
 });
 
@@ -237,7 +237,7 @@ it("shows the result head after a wrong answer", async () => {
     await screen.findByRole("heading", { name: "Vorbei!" }, slow),
   ).toHaveFocus();
   expect(screen.getByText(/^richtig in Folge/)).toHaveTextContent(
-    "richtig in Folge · Level 1 · bester Platz 12",
+    "richtig in Folge · bester Platz 12",
   );
   expect(
     screen.queryByRole("button", { name: /Wer schafft mehr/ }),
@@ -484,9 +484,9 @@ it("shows the record head with the previous best", async () => {
   expect(
     await screen.findByRole("heading", { name: "Neuer Rekord!" }, slow),
   ).toHaveFocus();
-  expect(
-    screen.getByText("vorher 1 · Level 2", { exact: false }),
-  ).toHaveTextContent("vorher 1 · Level 2 · Platz 1 weltweit");
+  expect(screen.getByText("vorher 1", { exact: false })).toHaveTextContent(
+    "vorher 1 · Platz 1 weltweit",
+  );
   expect(
     screen.getByRole("button", { name: "Rekord teilen" }),
   ).toBeInTheDocument();
@@ -627,46 +627,6 @@ it("keeps the share sheet open when a selection ends on its backdrop", async () 
   expect(sheet).toHaveAttribute("open");
 });
 
-it("labels the level with its rank name from the server", async () => {
-  const { user } = await startPlaying();
-
-  expect(screen.getByText(/^Level 1 ·/)).toHaveTextContent(
-    "Level 1 · Neuling, Frage 1 von 5",
-  );
-  await answer(user, "Deutschland");
-  await screen.findByRole(
-    "heading",
-    { name: "Was ist die Hauptstadt dieses Landes?" },
-    slow,
-  );
-
-  expect(screen.getByText(/^Level 2 ·/)).toHaveTextContent(
-    "Level 2 · Tourist:in, Frage 2 von 5",
-  );
-});
-
-it("toasts a level up only when the level rises", async () => {
-  const { user } = await startPlaying();
-  const toast = "Level 2 erreicht: Tourist:in";
-
-  await answer(user, "Deutschland");
-  // The reveal of the answer before the higher level carries the toast.
-  expect(await screen.findByText(toast)).toBeInTheDocument();
-  expect(
-    screen.getByRole("heading", { name: "Welches Land hat diese Flagge?" }),
-  ).toBeInTheDocument();
-  await screen.findByRole(
-    "heading",
-    { name: "Was ist die Hauptstadt dieses Landes?" },
-    slow,
-  );
-  expect(screen.queryByText(/erreicht/)).not.toBeInTheDocument();
-
-  await answer(user, "Tokio");
-  expect(await screen.findByText("Richtig!")).toBeInTheDocument();
-  expect(screen.queryByText(/erreicht/)).not.toBeInTheDocument();
-});
-
 it("counts the gap pill to the record from /api/me", async () => {
   const { user } = await startPlaying({ me: { ...unknownPlayer, best: 1 } });
 
@@ -709,15 +669,6 @@ it("toasts a new record when the score passes the best", async () => {
 
   expect(await screen.findByText("Neuer Rekord!")).toBeInTheDocument();
   expect(outcome()).toHaveTextContent("Richtig!Neuer Rekord!");
-});
-
-it("shows only the record toast when a level up comes with it", async () => {
-  const { user } = await startPlaying({ me: { ...unknownPlayer, best: 0 } });
-
-  await answer(user, "Deutschland");
-
-  expect(await screen.findByText("Neuer Rekord!")).toBeInTheDocument();
-  expect(screen.queryByText(/erreicht/)).not.toBeInTheDocument();
 });
 
 /** Moves the fake timers by `ms` and lets React render what they set off. */
@@ -899,7 +850,6 @@ it("sends the timeout when a hold that outlived the clock is released", async ()
 });
 
 it("holds the reveal 650 ms after a correct answer and 1300 ms after a wrong one", async () => {
-  // Positions 1 and 2 share level 2, so no level toast lengthens the correct reveal.
   const api = new FakeApi();
   const ids = fakeRun(api, sampleQuestions, { score: 1 });
   renderRoute(`/play/${ids.runId}`, { api });
@@ -927,38 +877,6 @@ it("holds the reveal 650 ms after a correct answer and 1300 ms after a wrong one
   expect(reads()).toBe(afterWrong);
   await advance(200);
   expect(reads()).toBe(afterWrong + 1);
-});
-
-it("fills the pips by the position in the block of five", async () => {
-  const api = new FakeApi();
-  const ids = fakeRun(
-    api,
-    [...sampleQuestions, ...sampleQuestions, ...sampleQuestions],
-    { score: 5 },
-  );
-  const { container, user } = renderRoute(`/play/${ids.runId}`, { api });
-  const pips = (): (string | null)[] =>
-    [...container.querySelectorAll("[data-pip]")].map((p) =>
-      p.getAttribute("data-pip"),
-    );
-  await screen.findByRole("heading", {
-    name: "Welche Flagge hat das Land mit dieser Hauptstadt?",
-  });
-
-  expect(pips()).toEqual(["current", "open", "open", "open", "open"]);
-  await answer(user, "Flagge 3");
-  await screen.findByText("Richtig!");
-  expect(pips()).toEqual(["done", "open", "open", "open", "open"]);
-
-  await screen.findByRole(
-    "heading",
-    { name: "Welches Land hat diese Flagge?" },
-    slow,
-  );
-  expect(pips()).toEqual(["done", "current", "open", "open", "open"]);
-  await answer(user, "Frankreich");
-  await screen.findByText("Leider falsch");
-  expect(pips()).toEqual(["done", "miss", "open", "open", "open"]);
 });
 
 it("ignores result buttons for 1000 ms and keeps their labels", async () => {

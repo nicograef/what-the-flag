@@ -51,22 +51,6 @@ export const messages = defineMessages<{
   wrong: string;
   timedOut: string;
   tooFast: string;
-  /** The rank name of each level, 1 to 10. */
-  ranks: readonly [
-    string,
-    string,
-    string,
-    string,
-    string,
-    string,
-    string,
-    string,
-    string,
-    string,
-  ];
-  level: (n: number, rank: string) => string;
-  levelPosition: (k: number) => string;
-  toastLevel: (n: number, rank: string) => string;
   streak: (n: number) => string;
   recordIn: (n: number) => string;
   recordTied: string;
@@ -108,10 +92,10 @@ export const messages = defineMessages<{
   headNearMiss: string;
   headTimeout: string;
   headOver: string;
-  scoreLine: (level: number) => string;
+  scoreLine: string;
   scoreWorldRank: (rank: number) => string;
   scoreBestRank: (rank: number) => string;
-  recordLine: (old: number, level: number) => string;
+  recordLine: (old: number) => string;
   gapToRecord: (n: number) => string;
   runStripCompleted: (n: number) => string;
   dykTitle: string;
@@ -212,21 +196,6 @@ export const messages = defineMessages<{
     wrong: "Leider falsch",
     timedOut: "Zeit abgelaufen",
     tooFast: "Zu schnell geantwortet.",
-    ranks: [
-      "Neuling",
-      "Tourist:in",
-      "Wanderer:in",
-      "Pfadfinder:in",
-      "Entdecker:in",
-      "Abenteurer:in",
-      "Weltenbummler:in",
-      "Navigator:in",
-      "Kartograf:in",
-      "Legende",
-    ],
-    level: (n, rank) => `Level ${n} · ${rank}`,
-    levelPosition: (k) => `Frage ${k} von 5`,
-    toastLevel: (n, rank) => `Level ${n} erreicht: ${rank}`,
     streak: (n) => `${n} richtig`,
     recordIn: (n) => `Rekord in ${n}`,
     recordTied: "Rekord eingestellt",
@@ -386,10 +355,10 @@ export const messages = defineMessages<{
     headNearMiss: "So knapp!",
     headTimeout: "Zeit abgelaufen",
     headOver: "Vorbei!",
-    scoreLine: (level) => `richtig in Folge · Level ${level}`,
+    scoreLine: "richtig in Folge",
     scoreWorldRank: (rank) => `Platz ${rank} weltweit`,
     scoreBestRank: (rank) => `bester Platz ${rank}`,
-    recordLine: (old, level) => `vorher ${old} · Level ${level}`,
+    recordLine: (old) => `vorher ${old}`,
     gapToRecord: (n) => `Noch ${n} bis zum neuen Rekord`,
     runStripCompleted: (n) => `Dein Lauf: alle ${n} richtig`,
     dykTitle: "Wusstest du?",
@@ -496,21 +465,6 @@ export const messages = defineMessages<{
     wrong: "Not quite",
     timedOut: "Time's up",
     tooFast: "Answered too fast.",
-    ranks: [
-      "Newcomer",
-      "Tourist",
-      "Wanderer",
-      "Pathfinder",
-      "Explorer",
-      "Adventurer",
-      "Globetrotter",
-      "Navigator",
-      "Cartographer",
-      "Legend",
-    ],
-    level: (n, rank) => `Level ${n} · ${rank}`,
-    levelPosition: (k) => `Question ${k} of 5`,
-    toastLevel: (n, rank) => `Level ${n} reached: ${rank}`,
     streak: (n) => `${n} correct`,
     recordIn: (n) => `Record in ${n}`,
     recordTied: "Record tied",
@@ -671,10 +625,10 @@ export const messages = defineMessages<{
     headNearMiss: "So close!",
     headTimeout: "Time's up",
     headOver: "Game over",
-    scoreLine: (level) => `in a row · level ${level}`,
+    scoreLine: "in a row",
     scoreWorldRank: (rank) => `rank ${rank} worldwide`,
     scoreBestRank: (rank) => `best rank ${rank}`,
-    recordLine: (old, level) => `before ${old} · level ${level}`,
+    recordLine: (old) => `before ${old}`,
     gapToRecord: (n) => `${n} more for a new record`,
     runStripCompleted: (n) => `Your run: all ${n} correct`,
     dykTitle: "Did you know?",
