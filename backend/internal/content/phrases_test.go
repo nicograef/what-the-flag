@@ -42,6 +42,8 @@ func TestCheckPhraseSet(t *testing.T) {
 		{"passes in another script", func(*country.PhraseSet) {}, arabic, ""},
 		{"limited to a country where it is official", func(s *country.PhraseSet) { s.ID = "phrases.ar.DJ" }, arabic, ""},
 		{"lang with a subtag", func(s *country.PhraseSet) { s.Lang = "uz-Latn" }, uzbek, ""},
+		{"modifier letters are Latin", func(s *country.PhraseSet) { s.Words[3].Word = "yoʻq" }, uzbek, ""},
+		{"modifier letters in a transliteration", func(s *country.PhraseSet) { s.Words[0].Transliteration = "naʿam" }, arabic, ""},
 		{"language unknown", func(s *country.PhraseSet) { s.ID, s.Language, s.Lang = "phrases.xx", "xx", "xx" }, uzbek,
 			`language "xx" is no official language of a pool country`},
 		{"limited to a country where it is not official", func(s *country.PhraseSet) { s.ID = "phrases.ar.UZ" }, arabic,

@@ -110,10 +110,11 @@ func validLang(lang, code string) bool {
 	return true
 }
 
-// latin reports whether every letter of s is in Latin script; marks, digits and punctuation take no side.
+// latin reports whether every letter of s is in Latin script. Marks, digits, punctuation and letters of no
+// script take no side, such as the ʻ of Uzbek yoʻq or the ʿ of a romanised naʿam.
 func latin(s string) bool {
 	for _, r := range s {
-		if unicode.IsLetter(r) && !unicode.Is(unicode.Latin, r) {
+		if unicode.IsLetter(r) && !unicode.In(r, unicode.Latin, unicode.Common, unicode.Inherited) {
 			return false
 		}
 	}
