@@ -50,6 +50,12 @@
 | Stale judgement | A judgement whose hash no longer matches its item; it fails the gate until re-judged. | outdated judgement |
 | Shipped item | An accepted, edited or written item; the only kind the catalogue carries. | published item, live item |
 | Card-value guard | The check that a shipped fact names none of its country's learning-card labels. Code: `content.CardValueGuard`. | spoiler check |
+| Draft | A content item the draft tool writes with a Claude model from vendored statements and leads. Code: `content.Draft`, in `data/drafted/facts.drafted.json`. | AI fact, LLM fact |
+| Anchor | The Wikidata entity or property a drafted fact rests on; the last part of its id, such as `fact.ML.Q9427`. | key, topic |
+| Copy guard | The check that fails a text sharing 8 consecutive normalised words with its same-language source text. Code: `content.CopyGuard`. | plagiarism check |
+| Fact check | The check that a draft's refs exist in the vendored statements and each number in its text equals a cited value, a year a cited date's year. Code: `content.FactCheck`. | verification |
+| Unverified draft | A stored draft whose fact check fails against the current vendored data after a refetch; it ships only as an edit with its own source. | blocked fact |
+| Paid batch | One `make content-draft SPEND=1` invocation, run after the owner approved its dry run. | job; run, which is a game term |
 | Run | One visitor's pass through freshly drawn questions, until the first wrong or late answer; its id is private. | game, round, session, attempt |
 | Share id | A run's public id, which a share link carries instead of the private run id. | public run id, quiz id |
 | Share link | The public link `/s/<shareId>` that a share sends. | challenge link, invite |
@@ -84,9 +90,3 @@ These terms belong to features not yet built. Each row moves into the table abov
 | Did-you-know card | The card under the learning card on a missed run's result, holding one did-you-know fact or one phrase set. | fun fact card, trivia card | [did you know](prds/prd-did-you-know.md) |
 | Did-you-know fact | A shipped, sourced sentence about a country, derived, drafted or written, that names none of its learning-card values. | trivia; bare "fact", which is the learning card's `fact` | [did you know](prds/prd-did-you-know.md) |
 | Phrase set | Up to five basic words (hello, thank you, goodbye, yes, no) in an official language of a country, with their source. | phrasebook, vocabulary | [did you know](prds/prd-did-you-know.md) |
-| Draft | A content item the draft tool writes with a Claude model from vendored statements and leads. | AI fact, LLM fact | [generated content](prds/prd-generated-content.md) |
-| Anchor | The Wikidata entity or property a drafted fact rests on; the last part of its id. | key, topic | [generated content](prds/prd-generated-content.md) |
-| Copy guard | The check that fails a text sharing 8 consecutive normalised words with its same-language source text. | plagiarism check | [generated content](prds/prd-generated-content.md) |
-| Fact check | The check that a draft's refs exist in the vendored statements and each number in its text equals a cited value. | verification | [generated content](prds/prd-generated-content.md) |
-| Unverified draft | A stored draft whose fact check fails against the current vendored data after a refetch; it ships only as an edit. | blocked fact | [generated content](prds/prd-generated-content.md) |
-| Paid batch | One draft-tool invocation with spend enabled, run after the owner approved its dry run. | job; run, which is a game term | [generated content](prds/prd-generated-content.md) |
