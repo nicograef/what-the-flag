@@ -8,49 +8,44 @@ Terms are defined in [UBIQUITOUS_LANGUAGE.md](UBIQUITOUS_LANGUAGE.md).
 
 A question asks about one target country and shows four options; exactly one is correct.
 A NOT question shows three options that hold the relation; the correct option is the one that does not. Its sentence and a NICHT/NOT pill on the prompt mark it.
-It pairs a prompt attribute with an answer attribute. Each question type has a difficulty tier and a fame cap, the least famous fame tier it asks about at any level:
+It pairs a prompt attribute with an answer attribute. Each question type has a difficulty tier:
 
-| Tier | Question types (prompt → answer) | Fame cap |
-| --- | --- | --- |
-| 1 | flag → name, name → flag, name → continent | 3 |
-| 2 | name → capital, capital → name, flag → continent | 3 |
-| 3 | name → currency, capital → continent, name → neighbour | 3 |
-| 4 | flag → capital, capital → flag, name → official language | 3 |
-| 5 | name → calling code, calling code → name | 1 |
-| 5 | continent → NOT name | 3 |
-| 6 | flag → currency, name → NOT neighbour, currency → name | 3 |
-| 7 | capital → currency, capital → neighbour, currency → NOT name | 3 |
-| 8 | flag → official language, capital → official language | 3 |
-| 8 | calling code → capital, name → NOT official language | 1 |
-| 9 | regional language → name | 3 |
-| 9 | capital → NOT neighbour | 2 |
-| 9 | calling code → neighbour | 1 |
-| 10 | calling code → NOT neighbour | 1 |
+| Tier | Question types (prompt → answer) |
+| --- | --- |
+| 1 | flag → name, name → flag, name → continent |
+| 2 | name → capital, capital → name, flag → continent |
+| 3 | name → currency, capital → continent, name → neighbour |
+| 4 | flag → capital, capital → flag, name → official language |
+| 5 | name → calling code, calling code → name, continent → NOT name |
+| 6 | flag → currency, name → NOT neighbour, currency → name |
+| 7 | capital → currency, capital → neighbour, currency → NOT name |
+| 8 | flag → official language, capital → official language, calling code → capital, name → NOT official language |
+| 9 | regional language → name, capital → NOT neighbour, calling code → neighbour |
+| 10 | calling code → NOT neighbour |
 
 A run climbs one level every five questions; the server sends the level with every question and the result.
 
-| Level | Questions | Type tiers | Fame ceiling | Wrong options first from | NOT maximum in five |
-| --- | --- | --- | --- | --- | --- |
-| 1 | 1–5 | 1 | 1 | famous countries of the continent | 0 |
-| 2 | 6–10 | 1–2 | 1 | famous countries of the continent | 0 |
-| 3 | 11–15 | 1–3 | 2 | famous countries of the continent | 0 |
-| 4 | 16–20 | 2–4 | 2 | the subregion | 0 |
-| 5 | 21–25 | 3–5 | 2 | the subregion | 1 |
-| 6 | 26–30 | 4–6 | 3 | the subregion | 1 |
-| 7 | 31–35 | 5–7 | 3 | the subregion | 1 |
-| 8 | 36–40 | 6–8 | 3 | the subregion | 1 |
-| 9 | 41–45 | 7–9 | 3 | the subregion | 1 |
-| 10 | 46+ | 8–10 | 3 | the subregion | 2 |
+| Level | Questions | Type tiers | Wrong options first from | NOT maximum in five |
+| --- | --- | --- | --- | --- |
+| 1 | 1–5 | 1 | the continent | 0 |
+| 2 | 6–10 | 1–2 | the continent | 0 |
+| 3 | 11–15 | 1–3 | the continent | 0 |
+| 4 | 16–20 | 2–4 | the subregion | 0 |
+| 5 | 21–25 | 3–5 | the subregion | 1 |
+| 6 | 26–30 | 4–6 | the subregion | 1 |
+| 7 | 31–35 | 5–7 | the subregion | 1 |
+| 8 | 36–40 | 6–8 | the subregion | 1 |
+| 9 | 41–45 | 7–9 | the subregion | 1 |
+| 10 | 46+ | 8–10 | the subregion | 2 |
 
 - A level asks the tiers from two below its number up to its number, extended one tier down while that window holds fewer than four types.
-- The type is drawn at random from the window, then a target among the unused countries within the level's fame ceiling and the type's fame cap. When none fits, the ceiling goes, then the window; the fame cap always holds.
+- The type is drawn at random from the window, then a target among the unused countries the type can ask about, each equally likely at every level. When none fits, the window goes.
 - No question type comes twice in a row. No language or currency is the correct answer twice within eight consecutive questions.
 - A question and the four before it hold at most the level's NOT maximum of NOT questions, and no NOT question follows another. These rules yield only when no other type or target fits.
-- Each country has a fame tier: the 50 most-viewed on German Wikipedia over 12 months are tier 1, ranks 51 to 120 tier 2, the rest tier 3. A curated list adjusts some.
 - No country is the target twice in one run.
-- A NOT question draws its three options that hold the relation through the same groups, the more famous countries first within a group.
+- A NOT question draws its three options that hold the relation through the same groups, at random within a group.
 - A continent NOT question asks about a continent the target lies in by no count, such as Japan and Africa.
-- Wrong options are drawn group by group. At levels 1 to 3 the groups are the target's continent within the fame ceiling, the rest of the continent, then the rest of the pool. From level 4 they are the target's subregion, such as Western Europe or the Caribbean, the rest of the continent, then the rest of the pool.
+- Wrong options are drawn group by group. At levels 1 to 3 the groups are the target's continent, then the rest of the pool. From level 4 they are the target's subregion, such as Western Europe or the Caribbean, the rest of the continent, then the rest of the pool.
 - A continent of fewer than eight countries counts as the rest of the pool. A continent, language or currency option belongs to the best group of any country holding it.
 - No wrong option is one a player could defend as correct, such as a second continent of the target or a language it holds with any status.
 - A name → capital or capital → name question skips a target whose name and capital share a word in German or English, such as Guatemala and Guatemala-Stadt.
@@ -64,7 +59,7 @@ A run climbs one level every five questions; the server sends the level with eve
 - A regional language is a regional, minority, creole or indigenous language of a curated list, established in a country where it is not official.
 - A blocked language has a lesser status or a community in a country, such as Arabic in Israel. A country with a diaspora, such as Argentina for Welsh, blocks the language.
 - No wrong option of a language question is a regional or blocked language of the target.
-- A NOT language question asks about a fame tier 1 country with three official languages of distinct families. Its odd one out is no language the country holds with any status. Montenegro is never asked: its constitution makes Montenegrin, which the quiz has no German name for, the one official language, and the four it lists are only in official use.
+- A NOT language question asks about a country with three official languages of distinct families. Its odd one out is no language the country holds with any status. Montenegro is never asked: its constitution makes Montenegrin, which the quiz has no German name for, the one official language, and the four it lists are only in official use.
 - A regional-language question shows a regional language of the target; a target without one gets another type. No wrong option holds the language in any status.
 - A currency option shows the unit name without the country, such as Peso or Dollar.
 - No two options of a currency question share a currency family, such as Rupee and Rupiah.
@@ -76,7 +71,7 @@ A run climbs one level every five questions; the server sends the level with eve
 - A neighbour whose name shares a word with the target's, such as Sudan and South Sudan, is never an option.
 - A calling code is the ITU country code, such as +49; the NANP countries share +1.
 - A calling code names a country only when exactly one country holds it and no country uses it in practice. So +1, +7 and the codes the excluded countries use never prompt for a capital or a neighbour.
-- Calling-code questions ask only about fame tier 1 countries. VA, XK, PS and KZ have no calling code in the quiz: a player could argue theirs, so no calling-code question offers them, and a code they use never names a country.
+- VA, XK, PS and KZ have no calling code in the quiz: a player could argue theirs, so no calling-code question offers them, and a code they use never names a country.
 
 ## Runs
 
