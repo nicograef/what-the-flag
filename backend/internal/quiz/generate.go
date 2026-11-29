@@ -49,6 +49,10 @@ func window(level int) []QuestionType {
 
 // typeWeight is a type's draw weight at a level: 3 for the level's own tier, 2 one tier away, 1 further.
 func typeWeight(t QuestionType, level int) int {
+	// The endless last level weighs every type 1, so its hardest tiers do not crowd out the rest of its window.
+	if level == maxLevel {
+		return 1
+	}
 	return max(1, 3-abs(t.Tier-level))
 }
 

@@ -39,7 +39,7 @@ A run climbs one level every five questions. The level stays on the server; the 
 | 10 | 46+ | 6–10 | the subregion | 2 |
 
 - A level asks the five tiers ending at its number, cut off below tier 1, so a tier first appears at the level of its number. Chains and neighbours start at level 3, calling codes at level 7.
-- The type is drawn from the window with weight 3 for a type of the level's own tier, 2 one tier away and 1 further, then a target among the countries of the current cycle not yet asked that the type can ask about, each equally likely at every level. When none fits, the window goes.
+- The type is drawn from the window with weight 3 for a type of the level's own tier, 2 one tier away and 1 further; level 10, which never ends, weighs every window type 1. Then a target among the countries of the current cycle not yet asked that the type can ask about, each equally likely at every level. When none fits, the window goes.
 - No question type comes twice in a row. No language or currency is the correct answer twice within eight consecutive questions.
 - A question and the four before it hold at most the level's NOT maximum of NOT questions, and no NOT question follows another. These rules yield only when no other type or target fits.
 - A run is endless and moves through the pool in cycles. No country is the target twice in one cycle. A cycle ends once every pool country was the target; the next starts with all countries open again, but never with the previous question's target. The rules above run on across a cycle's end.
