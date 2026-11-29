@@ -8,7 +8,10 @@ const read = (path: string) =>
 
 interface Dataset {
   countries: {
-    phraseSets: { words: { word: string; transliteration?: string }[] }[];
+    phraseSets: {
+      lang: string;
+      words: { word: string; transliteration?: string }[];
+    }[];
   }[];
 }
 
@@ -25,27 +28,43 @@ function ranges(css: string): [number, number][] {
   );
 }
 
+/** The ranges of the faces css declares itself and through its Fontsource imports. */
+function declaredRanges(...files: string[]): [number, number][] {
+  return files
+    .map(read)
+    .flatMap((css) => [
+      ...ranges(css),
+      ...[...css.matchAll(/@import "(@fontsource\/[^"]+)";/g)].flatMap((m) =>
+        ranges(read(`../node_modules/${m[1]}`)),
+      ),
+    ]);
+}
+
+// No Fontsource Latin subset holds the combining ring above (dv) or cedilla (mh), so the system font draws them.
+const systemRendered = new Set([0x030a, 0x0327]);
+
 it("declares a font face for every code point of every phrase word", () => {
-  const css = ["./index.css", "./fonts.css", "./noto-cjk.css"].map(read);
-  const packageCss = css.flatMap((file) =>
-    [...file.matchAll(/@import "(@fontsource\/[^"]+)";/g)].map((m) =>
-      read(`../node_modules/${m[1]}`),
-    ),
-  );
-  const declared = [...css, ...packageCss].flatMap(ranges);
+  const base = declaredRanges("./index.css", "./fonts.css");
+  // noto-cjk.css loads only with a Japanese, Chinese or Korean card.
+  const cjk = [...base, ...declaredRanges("./noto-cjk.css")];
   const { countries } = JSON.parse(
     read("../../backend/internal/country/dataset/countries.json"),
   ) as Dataset;
-  const texts = countries.flatMap((c) =>
-    c.phraseSets.flatMap((s) =>
-      s.words.flatMap((w) => [w.word, w.transliteration ?? ""]),
-    ),
-  );
   const uncovered = new Set<string>();
-  for (const text of texts) {
-    for (const char of text.replace(/\s/g, "")) {
+  for (const set of countries.flatMap((c) => c.phraseSets)) {
+    const declared = ["ja", "zh", "ko"].includes(set.lang.split("-")[0]!)
+      ? cjk
+      : base;
+    const text = set.words
+      .map((w) => w.word + (w.transliteration ?? ""))
+      .join("")
+      .replace(/\s/g, "");
+    for (const char of text) {
       const point = char.codePointAt(0)!;
-      if (!declared.some(([from, to]) => from <= point && point <= to))
+      if (
+        !systemRendered.has(point) &&
+        !declared.some(([from, to]) => from <= point && point <= to)
+      )
         uncovered.add(`U+${point.toString(16).toUpperCase()} ${char}`);
     }
   }
