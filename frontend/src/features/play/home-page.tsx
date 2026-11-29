@@ -1,8 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { WifiOff } from "lucide-react";
 import { useRef, type ReactNode } from "react";
+import { cn } from "cn";
 import { messages as appMessages } from "@/app/messages";
 import { Banner } from "@/components/ui/banner";
+import { StatPair, type StatCell } from "@/components/ui/stat-pair";
 import { InstallRow } from "@/features/install/install-row";
 import { meQuery, type Me } from "@/features/play/api";
 import { messages } from "@/features/play/messages";
@@ -12,92 +14,114 @@ import { errorMessage } from "@/lib/i18n/error-messages";
 import { useLocale } from "@/lib/i18n/locale";
 import { useMessages } from "@/lib/i18n/messages";
 
-/** Three tilted flags in CSS stripes; decoration only. */
-function FlagCollage(): ReactNode {
-  const card =
-    "absolute flex overflow-hidden rounded-lg shadow-[0_8px_24px_rgb(0_0_0/0.4)]";
+/** Stripe colours, top to bottom or left to right; "disc" is Japan's red disc on white. */
+const gridFlags: { stripes: string[]; vertical?: boolean; disc?: string }[] = [
+  { stripes: ["#000000", "#DD0000", "#FFCE00"] },
+  { stripes: ["#0055A4", "#FFFFFF", "#EF4135"], vertical: true },
+  { stripes: ["#FFFFFF"], disc: "#BC002D" },
+  { stripes: ["#0057B7", "#FFD700"] },
+  { stripes: ["#009246", "#FFFFFF", "#CE2B37"], vertical: true },
+  { stripes: ["#0072CE", "#000000", "#FFFFFF"] },
+  { stripes: ["#C8102E", "#FFFFFF", "#C8102E"] },
+  { stripes: ["#008751", "#FFFFFF", "#008751"], vertical: true },
+  { stripes: ["#FDB913", "#006A44", "#C1272D"] },
+  { stripes: ["#000000", "#FAE042", "#ED2939"], vertical: true },
+  { stripes: ["#FFFFFF", "#DC143C"] },
+];
+
+/** Eleven CSS-striped flags and a question mark; decoration only, hidden on short screens. */
+export function FlagGrid(): ReactNode {
   return (
     <div
       aria-hidden="true"
-      className="relative h-[140px] w-[240px] short:hidden"
+      className="mt-2 grid grid-cols-4 outline-flag-hairline short:hidden [@media(prefers-color-scheme:light)]:outline-1"
     >
-      <div className={`${card} top-6 left-0 h-[84px] w-28 -rotate-12 flex-col`}>
-        <div className="flex-1 bg-black" />
-        <div className="flex-1 bg-[#DD0000]" />
-        <div className="flex-1 bg-[#FFCE00]" />
-      </div>
-      <div className={`${card} top-6 right-0 h-[84px] w-28 rotate-12`}>
-        <div className="flex-1 bg-[#002B7F]" />
-        <div className="flex-1 bg-[#FCD116]" />
-        <div className="flex-1 bg-[#CE1126]" />
-      </div>
-      <div
-        className={`${card} top-0 left-[54px] h-[99px] w-[132px] shadow-[0_12px_32px_rgb(0_0_0/0.5)] outline-3 outline-foreground`}
-      >
-        <div className="flex-1 bg-[#169B62]" />
-        <div className="flex-1 bg-white" />
-        <div className="flex-1 bg-[#FF883E]" />
+      {gridFlags.map((flag, i) => (
+        <div
+          key={i}
+          className={cn(
+            "relative flex aspect-[4/3] items-center justify-center",
+            !flag.vertical && "flex-col",
+          )}
+        >
+          {flag.stripes.map((colour, j) => (
+            <div
+              key={j}
+              className="self-stretch"
+              style={{ background: colour, flex: 1 }}
+            />
+          ))}
+          {flag.disc && (
+            <div
+              className="absolute aspect-square h-[58%] rounded-full"
+              style={{ background: flag.disc }}
+            />
+          )}
+        </div>
+      ))}
+      <div className="theme-dark flex aspect-[4/3] items-center justify-center bg-option">
+        <span className="text-[44px] font-black text-accent font-stretch-[75%]">
+          ?
+        </span>
       </div>
     </div>
   );
 }
 
-function FirstVisit(): ReactNode {
-  const t = useMessages(messages);
-  const rules = [t.rule1, t.rule2, t.rule3];
+const headline =
+  "text-[60px] leading-[0.95] font-black text-balance font-stretch-[70%]";
 
-  return (
-    <section className="flex flex-1 flex-col gap-6 short:gap-4">
-      <div className="flex flex-1 flex-col items-center justify-center gap-[18px] text-center">
-        <FlagCollage />
-        <h1 className="max-w-[11ch] text-[44px] leading-none font-extrabold text-balance short:text-[34px]">
-          {t.headline}
-        </h1>
-        <ul className="flex flex-col gap-1 text-[17px] text-foreground-soft">
-          {rules.map((rule) => (
-            <li key={rule}>{rule}</li>
-          ))}
-        </ul>
-      </div>
-      <NameForm lastName={null} action="start" />
-    </section>
-  );
-}
-
-function Returning({ me }: { me: Me }): ReactNode {
+/** The one home screen: a rule sentence for an unknown player, record and rank for a known one. */
+function Home({ me }: { me: Me }): ReactNode {
   const t = useMessages(messages);
   const playRef = useRef<HTMLButtonElement>(null);
+  const known = me.lastName !== null;
+  const cells: StatCell[] = [];
+  if (me.best !== null) {
+    cells.push({ label: t.record, value: me.best, glyph: "trophy" });
+    if (me.worldRank !== null) {
+      cells.push({
+        label: t.rank,
+        value: me.worldRank,
+        glyph: "podium",
+        to: "/leaderboard",
+        emphasis: true,
+      });
+    }
+  }
 
   return (
-    <section className="flex flex-1 flex-col gap-3.5">
-      <div className="flex flex-1 flex-col items-center justify-center gap-1 text-center">
-        {me.best === null ? (
-          <h1 className="sr-only">{t.headline}</h1>
+    <section className="flex flex-1 flex-col gap-4">
+      <FlagGrid />
+      <div className="flex flex-1 flex-col justify-center gap-3.5">
+        <h1 className={headline}>{t.headline}</h1>
+        {known && cells.length > 0 ? (
+          <StatPair cells={cells} />
         ) : (
-          <>
-            <h1 className="text-[17px] text-foreground-muted">
-              {t.yourRecord}
-            </h1>
-            <p className="text-[96px] leading-[0.9] font-extrabold tabular-nums">
-              {me.best}
-            </p>
-          </>
-        )}
-        {me.worldRank !== null && (
-          <p className="mt-1.5 text-[15px] text-foreground-soft">
-            {t.worldRankMeta(me.worldRank)}
+          <p className="text-lg leading-[1.35] text-foreground-muted">
+            {t.rules}
           </p>
         )}
       </div>
-      <NameForm lastName={me.lastName} action="play" playRef={playRef} />
-      <InstallRow onGone={() => playRef.current?.focus()} />
+      <NameForm
+        lastName={me.lastName}
+        action={known ? "play" : "start"}
+        playRef={playRef}
+      />
+      {known && <InstallRow onGone={() => playRef.current?.focus()} />}
     </section>
   );
 }
 
+/** Home's headline, for the share page when its lookup fails. */
+export function HomeHeadline(): ReactNode {
+  const t = useMessages(messages);
+  return <h1 className={headline}>{t.headline}</h1>;
+}
+
 /**
- * The start page: the first-visit layout while the server knows no name, a danger banner while
- * `/api/me` fails, and the returning layout with the record and a one-press Play otherwise.
+ * The start page: a danger banner while `/api/me` fails, else the home screen in the state the
+ * player's last name picks.
  */
 export function HomePage(): ReactNode {
   const api = useApiClient();
@@ -117,6 +141,5 @@ export function HomePage(): ReactNode {
       </Banner>
     );
   }
-  if (!me.data.lastName) return <FirstVisit />;
-  return <Returning me={me.data} />;
+  return <Home me={me.data} />;
 }

@@ -8,18 +8,11 @@ import { defineMessages } from "@/lib/i18n/messages";
 
 export const messages = defineMessages<{
   headline: string;
-  rule1: string;
-  rule2: string;
-  rule3: string;
-  yourRecord: string;
-  worldRankMeta: (rank: number) => string;
+  rules: string;
   play: string;
   nameLabel: string;
   namePublic: string;
   namePlaceholder: string;
-  changeName: string;
-  playingAs: (name: string) => string;
-  holdHintStart: string;
   holdToStart: string;
   start: string;
   holdToAccept: string;
@@ -89,18 +82,11 @@ export const messages = defineMessages<{
 }>({
   de: {
     headline: "Wie weit kommst du?",
-    rule1: "15 Sekunden pro Frage",
-    rule2: "Alle 5 Fragen wird es schwerer",
-    rule3: "Ein Fehler und es ist vorbei",
-    yourRecord: "Dein Rekord",
-    worldRankMeta: (rank) => `Dein bester Platz: ${rank} weltweit`,
+    rules: "15 Sekunden pro Frage. Ein Fehler beendet das Spiel.",
     play: "Spielen",
-    nameLabel: "Dein Name",
-    namePublic: "Erscheint öffentlich in der Rangliste.",
+    nameLabel: "Name",
+    namePublic: "steht öffentlich in der Rangliste",
     namePlaceholder: "z. B. Kim",
-    changeName: "Name ändern",
-    playingAs: (name) => `als ${name}`,
-    holdHintStart: "So antwortest du auch: halten, bis der Balken voll ist.",
     holdToStart: "Halten zum Starten",
     start: "Starten",
     holdToAccept: "Halten zum Annehmen",
@@ -232,18 +218,11 @@ export const messages = defineMessages<{
   },
   en: {
     headline: "How far can you get?",
-    rule1: "15 seconds per question",
-    rule2: "Harder every 5 questions",
-    rule3: "One miss and it's over",
-    yourRecord: "Your record",
-    worldRankMeta: (rank) => `Your best rank: ${rank} worldwide`,
+    rules: "15 seconds per question. One miss ends the game.",
     play: "Play",
-    nameLabel: "Your name",
-    namePublic: "Appears publicly on the leaderboard.",
+    nameLabel: "Name",
+    namePublic: "shows publicly on the leaderboard",
     namePlaceholder: "e.g. Kim",
-    changeName: "Change name",
-    playingAs: (name) => `as ${name}`,
-    holdHintStart: "That's how you answer too: hold until the bar fills.",
     holdToStart: "Hold to start",
     start: "Start",
     holdToAccept: "Hold to accept",

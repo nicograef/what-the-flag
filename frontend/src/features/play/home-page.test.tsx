@@ -33,29 +33,25 @@ const returning = {
   worldBest: 24,
 };
 
-async function expectFirstVisit(): Promise<void> {
-  expect(
-    await screen.findByRole("heading", { name: "Wie weit kommst du?" }),
-  ).toBeInTheDocument();
-  expect(screen.getAllByRole("listitem").map((li) => li.textContent)).toEqual([
-    "15 Sekunden pro Frage",
-    "Alle 5 Fragen wird es schwerer",
-    "Ein Fehler und es ist vorbei",
-  ]);
-  expect(screen.getByLabelText("Dein Name")).toHaveAccessibleDescription(
-    "Erscheint öffentlich in der Rangliste.",
-  );
-  expect(screen.queryByText("Dein Rekord")).not.toBeInTheDocument();
-}
-
-it("shows the first-visit layout for an unknown player", async () => {
+it("rule sentence: an unknown visitor sees the rules and an empty field", async () => {
   const api = server();
   fakeRun(api, sampleQuestions);
   const { user } = renderRoute("/", { api });
 
-  await expectFirstVisit();
+  expect(
+    await screen.findByRole("heading", { name: "Wie weit kommst du?" }),
+  ).toBeInTheDocument();
+  expect(
+    screen.getByText("15 Sekunden pro Frage. Ein Fehler beendet das Spiel."),
+  ).toBeInTheDocument();
+  expect(screen.queryByRole("term")).not.toBeInTheDocument();
+  const field = screen.getByLabelText("Name");
+  expect(field).toHaveValue("");
+  expect(field).toHaveAccessibleDescription(
+    "steht öffentlich in der Rangliste",
+  );
 
-  await user.type(screen.getByLabelText("Dein Name"), "Bea");
+  await user.type(field, "Bea");
   await user.click(screen.getByRole("button", { name: "Starten" }));
 
   expect(
@@ -84,30 +80,67 @@ it("shows the error banner while /api/me fails", async () => {
   expect(await screen.findByRole("alert")).toHaveTextContent(
     "Der Server ist nicht erreichbar. Prüfe deine Verbindung.",
   );
-  expect(screen.queryByLabelText("Dein Name")).not.toBeInTheDocument();
+  expect(screen.queryByLabelText("Name")).not.toBeInTheDocument();
 
   await user.click(screen.getByRole("button", { name: "Erneut versuchen" }));
 
   expect(
-    await screen.findByRole("heading", { name: "Dein Rekord" }),
-  ).toBeInTheDocument();
+    (await screen.findAllByRole("term")).map((dt) => dt.textContent),
+  ).toEqual(["Rekord", "Platz"]);
   expect(screen.queryByRole("alert")).not.toBeInTheDocument();
 });
 
-it("shows the record and world rank of a returning player", async () => {
+it("stat pair: a known player sees record and rank, the rank linked", async () => {
   renderRoute("/", { api: new FakeApi().respond("GET /api/me", returning) });
 
+  const terms = await screen.findAllByRole("term");
+  expect(terms.map((dt) => dt.textContent)).toEqual(["Rekord", "Platz"]);
+  expect(screen.getAllByRole("definition").map((dd) => dd.textContent)).toEqual(
+    ["24", "38"],
+  );
+  expect(screen.getByRole("link", { name: "38" })).toHaveAttribute(
+    "href",
+    "/leaderboard",
+  );
   expect(
-    await screen.findByRole("heading", { name: "Dein Rekord" }),
+    screen.queryByText("15 Sekunden pro Frage. Ein Fehler beendet das Spiel."),
+  ).not.toBeInTheDocument();
+});
+
+it("stat pair: a known player without an ended run sees the rules", async () => {
+  renderRoute("/", {
+    api: new FakeApi().respond("GET /api/me", {
+      lastName: "Ada",
+      best: null,
+      worldRank: null,
+      worldBest: null,
+    }),
+  });
+
+  expect(
+    await screen.findByText(
+      "15 Sekunden pro Frage. Ein Fehler beendet das Spiel.",
+    ),
   ).toBeInTheDocument();
-  expect(screen.getByText("24")).toBeInTheDocument();
-  expect(
-    screen.getByText("Dein bester Platz: 38 weltweit"),
-  ).toBeInTheDocument();
-  expect(
-    screen.getByText("Ada", { selector: "strong" }).parentElement,
-  ).toHaveTextContent("als Ada");
-  expect(screen.queryByLabelText("Dein Name")).not.toBeInTheDocument();
+  expect(screen.queryByRole("term")).not.toBeInTheDocument();
+});
+
+it("name field holds the last name, and a new name starts the run", async () => {
+  const api = new FakeApi();
+  fakeRun(api, sampleQuestions, { me: returning });
+  const { user } = renderRoute("/", { api });
+
+  const field = await screen.findByLabelText("Name");
+  expect(field).toHaveValue("Ada");
+  await user.clear(field);
+  await user.type(field, "Ben");
+  await user.click(screen.getByRole("button", { name: "Spielen" }));
+
+  await screen.findByRole("heading", {
+    name: "Welches Land hat diese Flagge?",
+  });
+  const start = api.calls.find((c) => c.route === "POST /api/runs");
+  expect(start?.body).toEqual({ name: "Ben" });
 });
 
 it("starts a returning player's run with one press", async () => {
@@ -124,26 +157,6 @@ it("starts a returning player's run with one press", async () => {
   ).toBeInTheDocument();
   const start = api.calls.find((c) => c.route === "POST /api/runs");
   expect(start?.body).toEqual({ name: "Ada" });
-});
-
-it("swaps the name line for the field on Change name", async () => {
-  const api = new FakeApi();
-  fakeRun(api, sampleQuestions, { me: returning });
-  const { user } = renderRoute("/", { api });
-
-  await user.click(await screen.findByRole("button", { name: "Name ändern" }));
-  const field = screen.getByLabelText("Dein Name");
-  expect(field).toHaveFocus();
-  expect(field).toHaveValue("Ada");
-  await user.clear(field);
-  await user.type(field, "Ben");
-  await user.click(screen.getByRole("button", { name: "Spielen" }));
-
-  await screen.findByRole("heading", {
-    name: "Welches Land hat diese Flagge?",
-  });
-  const start = api.calls.find((c) => c.route === "POST /api/runs");
-  expect(start?.body).toEqual({ name: "Ben" });
 });
 
 it.each([
@@ -164,7 +177,7 @@ it.each([
 ])("shows $code", async ({ code, status, field, text, invalid }) => {
   const api = server().fail("POST /api/runs", status, code, field);
   const { user } = renderRoute("/", { api });
-  const input = await screen.findByLabelText("Dein Name");
+  const input = await screen.findByLabelText("Name");
 
   await user.type(input, "Bea");
   await user.click(screen.getByRole("button", { name: "Starten" }));
@@ -247,12 +260,14 @@ it("credits: the link shows on home and the share page only", async () => {
 it("switches the language without a request", async () => {
   const api = server();
   const { user } = renderRoute("/", { api });
-  await screen.findByLabelText("Dein Name");
+  await screen.findByLabelText("Name");
   const requests = api.calls.length;
 
   await user.click(screen.getByRole("button", { name: "English" }));
 
-  expect(screen.getByLabelText("Your name")).toBeInTheDocument();
+  expect(
+    screen.getByText("shows publicly on the leaderboard"),
+  ).toBeInTheDocument();
   expect(document.documentElement.lang).toBe("en");
   expect(api.calls).toHaveLength(requests);
 });
@@ -329,7 +344,7 @@ it("hides the install row for good", async () => {
   renderRoute("/", { api });
   offerInstall();
 
-  await screen.findByRole("heading", { name: "Dein Rekord" });
+  await screen.findAllByRole("term");
   expect(
     screen.queryByRole("button", { name: "Als App installieren" }),
   ).not.toBeInTheDocument();
