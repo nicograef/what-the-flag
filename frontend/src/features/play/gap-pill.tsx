@@ -20,7 +20,7 @@ export function GapPill({
     <p
       className={cn(
         "text-[13px] font-bold",
-        n <= 0 ? "text-accent" : "text-foreground-muted",
+        n <= 0 ? "text-emphasis" : "text-foreground-muted",
       )}
     >
       {text}

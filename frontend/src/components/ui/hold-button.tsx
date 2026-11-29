@@ -258,7 +258,7 @@ export function HoldButton({
       {...handlers}
       {...props}
     >
-      {holding && <HoldFill className="bg-accent-edge/60" />}
+      {holding && <HoldFill className="bg-accent/32" />}
       <span className="relative inline-flex items-center gap-2.5">
         {/* Guarded, the hand hides but keeps its room, so the label stays put. */}
         {coarse && (

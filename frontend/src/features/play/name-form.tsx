@@ -174,7 +174,7 @@ export function NameForm({
             <span aria-hidden="true">·</span>
             <button
               type="button"
-              className="min-h-11 rounded-chip px-2 font-semibold text-accent underline underline-offset-2"
+              className="min-h-11 rounded-chip px-2 font-semibold text-emphasis underline underline-offset-2"
               onClick={() => setEditing(true)}
             >
               {t.changeName}

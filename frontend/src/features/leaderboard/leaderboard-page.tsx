@@ -154,7 +154,7 @@ function PinnedRow({ me }: { me: Me & { worldRank: number } }): ReactNode {
         </p>
       )}
       <div aria-current="true" className="flex items-center gap-3.5 text-lg">
-        <span className="w-8 text-center font-extrabold text-accent tabular-nums">
+        <span className="w-8 text-center font-extrabold text-emphasis tabular-nums">
           {me.worldRank}
         </span>
         <span className="flex-1 font-bold">{t.pinnedYou}</span>

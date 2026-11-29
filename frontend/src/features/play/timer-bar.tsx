@@ -6,7 +6,7 @@ import { useMessages } from "@/lib/i18n/messages";
 const tickMs = 100;
 
 const tones = {
-  normal: { bar: "bg-accent", text: "text-accent" },
+  normal: { bar: "bg-accent", text: "text-emphasis" },
   warning: { bar: "bg-warning", text: "text-warning" },
   danger: { bar: "bg-danger", text: "text-danger" },
 };
@@ -91,7 +91,7 @@ export function TimerBar({
       <span
         aria-hidden="true"
         className={cn(
-          "w-10 text-right text-xl font-extrabold tabular-nums",
+          "w-12 text-right text-xl font-extrabold whitespace-nowrap tabular-nums",
           tones[tone].text,
         )}
       >

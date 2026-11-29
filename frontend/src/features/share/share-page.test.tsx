@@ -25,7 +25,7 @@ it("share page names the sharer and dares one more", async () => {
   expect(
     await screen.findByRole("heading", { name: "Nico fordert dich heraus" }),
   ).toBeInTheDocument();
-  expect(screen.getByText("Nico")).toHaveClass("text-accent");
+  expect(screen.getByText("Nico")).toHaveClass("text-emphasis");
   expect(screen.getByText("27")).toBeInTheDocument();
   expect(
     screen.getByText("Eigenes Spiel, gleiche Regeln. Schaffst du 28?"),

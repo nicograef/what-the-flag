@@ -127,7 +127,7 @@ export function RunResult({
       {" · "}
       <Link
         to="/leaderboard"
-        className="font-bold text-accent underline underline-offset-2"
+        className="font-bold text-emphasis underline underline-offset-2"
       >
         {best.isNew
           ? t.scoreWorldRank(result.globalRank)
@@ -207,7 +207,7 @@ export function RunResult({
         {record && (
           <Crown
             aria-hidden="true"
-            className="size-11 fill-accent text-accent"
+            className="size-11 fill-accent text-emphasis"
           />
         )}
         <h1
@@ -216,7 +216,7 @@ export function RunResult({
           className={cn(
             "outline-none",
             record
-              ? "text-[26px] font-extrabold text-accent"
+              ? "text-[26px] font-extrabold text-emphasis"
               : "text-xl font-bold text-foreground-muted",
           )}
         >

@@ -117,7 +117,7 @@ export function AnswerOption({
         <>
           <LoaderCircle
             aria-hidden="true"
-            className="size-6 shrink-0 text-accent motion-safe:animate-spin"
+            className="size-6 shrink-0 text-emphasis motion-safe:animate-spin"
             strokeWidth={3}
           />
           <span className="sr-only">, {t.sending}</span>

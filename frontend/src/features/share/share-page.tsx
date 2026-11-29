@@ -14,7 +14,7 @@ import { useMessages } from "@/lib/i18n/messages";
 function Medallion({ score }: { score: number }): ReactNode {
   const t = useMessages(messages);
   return (
-    <p className="my-3.5 flex size-[148px] flex-col items-center justify-center rounded-full bg-accent text-accent-ink shadow-[0_0_0_10px_var(--color-surface),0_0_0_12px_var(--color-border)]">
+    <p className="my-3.5 flex size-[148px] flex-col items-center justify-center rounded-full bg-action text-action-ink shadow-[0_0_0_10px_var(--color-surface),0_0_0_12px_var(--color-border)]">
       <span className="text-[72px] leading-[0.85] font-extrabold tabular-nums">
         {score}
       </span>
@@ -30,7 +30,7 @@ function ChallengedBy({ name }: { name: string }): ReactNode {
   return (
     <h1 className="text-[26px] font-extrabold">
       {before}
-      <span className="text-accent">{name}</span>
+      <span className="text-emphasis">{name}</span>
       {after}
     </h1>
   );

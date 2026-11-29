@@ -20,10 +20,8 @@ export function Banner({
     <div
       role={tone === "danger" ? "alert" : "status"}
       className={cn(
-        "flex flex-wrap items-center gap-2.5 rounded-[14px] border-2 py-2.5 pr-2.5 pl-3.5 [&>svg]:size-[22px] [&>svg]:shrink-0",
-        tone === "danger"
-          ? "border-danger bg-[#3A1621] [&>svg]:text-[#FF8A96]"
-          : "border-warning bg-surface [&>svg]:text-warning",
+        "flex flex-wrap items-center gap-2.5 rounded bg-surface py-2.5 pr-2.5 pl-3.5 [&>svg]:size-[22px] [&>svg]:shrink-0",
+        tone === "danger" ? "[&>svg]:text-danger" : "[&>svg]:text-emphasis",
       )}
     >
       {icon}
@@ -34,7 +32,7 @@ export function Banner({
         <button
           type="button"
           onClick={action.onClick}
-          className="ml-auto min-h-11 shrink-0 rounded-chip bg-danger px-3 text-[15px] font-extrabold text-danger-ink focus-visible:outline-foreground"
+          className="ml-auto min-h-11 shrink-0 rounded bg-action px-3 text-[15px] font-extrabold text-action-ink"
         >
           {action.label}
         </button>

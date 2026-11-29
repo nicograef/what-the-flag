@@ -136,7 +136,7 @@ export function LearningCard({
     >
       <h2
         id={titleId}
-        className="flex items-center gap-2 text-[15px] font-extrabold text-accent"
+        className="flex items-center gap-2 text-[15px] font-extrabold text-emphasis"
       >
         <Lightbulb aria-hidden="true" className="size-5" />
         {t.learnTitle}

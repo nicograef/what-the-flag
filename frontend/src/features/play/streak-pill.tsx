@@ -20,7 +20,7 @@ export function StreakPill({
     <p
       className={cn(
         "relative flex h-10 items-center gap-1.5 rounded-full pr-3.5 pl-2.5",
-        passed ? "bg-accent text-accent-ink" : "bg-surface",
+        passed ? "bg-action text-action-ink" : "bg-surface",
       )}
     >
       <Flame

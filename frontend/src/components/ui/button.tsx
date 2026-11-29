@@ -5,17 +5,17 @@ type Variant = "primary" | "secondary";
 
 const variants: Record<Variant, string> = {
   primary:
-    "min-h-[68px] rounded-card border-transparent bg-accent px-5 text-2xl font-extrabold text-accent-ink shadow-[0_6px_0_var(--color-accent-edge)] focus-visible:outline-foreground active:translate-y-[3px] active:shadow-[0_3px_0_var(--color-accent-edge)] aria-disabled:active:translate-y-0 aria-disabled:active:shadow-[0_6px_0_var(--color-accent-edge)]",
+    "min-h-[72px] border-transparent bg-action px-5 text-[28px] font-black font-stretch-[80%] text-action-ink",
   secondary:
-    "min-h-14 rounded-card border-border-strong px-4 text-lg font-bold text-foreground active:translate-y-[2px] aria-disabled:active:translate-y-0",
+    "min-h-14 border-outline bg-transparent px-4 text-[22px] font-extrabold font-stretch-[80%] text-foreground",
 };
 
 /** The classes of a button, for a link that looks like one. */
 export function buttonClass(variant: Variant = "primary"): string {
   return cn(
-    "relative inline-flex items-center justify-center gap-2 border-2 text-center leading-tight select-none [&_svg]:size-6 [&_svg]:shrink-0",
-    "[transition:transform_100ms,box-shadow_100ms,opacity_300ms] motion-reduce:transition-none",
-    "aria-disabled:cursor-default aria-disabled:opacity-40",
+    "relative inline-flex items-center justify-center gap-2 rounded border-2 text-center leading-tight select-none [&_svg]:size-6 [&_svg]:shrink-0",
+    "transition-opacity duration-100 active:opacity-90 motion-reduce:transition-none",
+    "aria-disabled:cursor-default aria-disabled:opacity-40 aria-disabled:active:opacity-40",
     variants[variant],
   );
 }

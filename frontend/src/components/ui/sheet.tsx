@@ -60,18 +60,21 @@ export function Sheet({
           event.clientY <= box.bottom;
         if (!inside) onClose();
       }}
-      className="fixed inset-x-0 top-auto bottom-0 mx-auto mb-0 w-full max-w-md rounded-t-sheet bg-surface px-4 pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-foreground backdrop:bg-[rgb(8_9_22/0.68)] open:motion-safe:animate-rise"
+      className="fixed inset-x-0 top-auto bottom-0 mx-auto mb-0 w-full max-w-md rounded-t bg-surface px-4 pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-foreground backdrop:bg-[rgb(8_9_22/0.68)] open:motion-safe:animate-rise"
     >
       {open && (
         <div className="flex flex-col gap-3.5">
           <div className="flex items-center justify-between gap-3">
-            <h2 id={titleId} className="text-[22px] font-extrabold">
+            <h2
+              id={titleId}
+              className="text-[22px] font-extrabold font-stretch-[80%]"
+            >
               {title}
             </h2>
             <button
               type="button"
               aria-label={closeLabel}
-              className="-mr-2 flex size-11 shrink-0 items-center justify-center rounded-chip"
+              className="-mr-2 flex size-11 shrink-0 items-center justify-center rounded"
               onClick={onClose}
             >
               <X aria-hidden="true" className="size-[22px]" strokeWidth={2.4} />
