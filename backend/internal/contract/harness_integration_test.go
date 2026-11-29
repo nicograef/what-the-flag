@@ -87,6 +87,22 @@ func (c *client) do(method, path string, body any) *http.Response {
 
 func (c *client) get(path string) *http.Response { return c.do(http.MethodGet, path, nil) }
 
+// getLang sends a GET with Accept-Language lang, as a crawler names its language.
+func (c *client) getLang(path, lang string) *http.Response {
+	c.t.Helper()
+	req, err := http.NewRequest(http.MethodGet, c.base+path, nil)
+	if err != nil {
+		c.t.Fatalf("new request: %v", err)
+	}
+	req.Header.Set("X-Forwarded-For", c.ip)
+	req.Header.Set("Accept-Language", lang)
+	resp, err := c.http.Do(req)
+	if err != nil {
+		c.t.Fatalf("GET %s: %v", path, err)
+	}
+	return resp
+}
+
 func (c *client) post(path string, body any) *http.Response {
 	return c.do(http.MethodPost, path, body)
 }

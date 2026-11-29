@@ -7,6 +7,7 @@ import (
 	"strconv"
 
 	"github.com/google/uuid"
+	"golang.org/x/text/language"
 
 	"github.com/nicograef/what-the-flag/internal/httpx"
 	"github.com/nicograef/what-the-flag/internal/preview"
@@ -52,6 +53,58 @@ func (h *Handler) previewImage(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Cache-Control", "public, max-age=3600")
 	w.WriteHeader(http.StatusOK)
 	_, _ = w.Write(png)
+}
+
+// pageLocales are the preview page's locales, German first as the fallback.
+var pageLocales = language.NewMatcher([]language.Tag{language.German, language.English})
+
+// previewPage answers a crawler's request for a share link, which the edge rewrites here: the share's preview
+// page in the Accept-Language's first supported locale, German otherwise. A share id that names no visible
+// finished run gets the generic page with 404. It neither reads nor sets the player cookie.
+func (h *Handler) previewPage(w http.ResponseWriter, r *http.Request) {
+	if !h.allowPreview(w, r) {
+		return
+	}
+	id, err := uuid.Parse(r.PathValue("id"))
+	if err != nil {
+		writePage(w, http.StatusNotFound, preview.GenericPage())
+		return
+	}
+	shared, err := h.svc.Share(r.Context(), quiz.ShareID(id))
+	if errors.Is(err, quiz.ErrShareNotFound) {
+		writePage(w, http.StatusNotFound, preview.GenericPage())
+		return
+	}
+	if err != nil {
+		httpx.WriteError(w, r, err)
+		return
+	}
+	host, name, err := requestHost(r)
+	if err != nil {
+		httpx.MapError(w, r, err, errorTable)
+		return
+	}
+	locale := preview.German
+	if _, i := language.MatchStrings(pageLocales, r.Header.Get("Accept-Language")); i == 1 {
+		locale = preview.English
+	}
+	origin := "https://" + host
+	page, err := preview.Page(preview.Card{Name: shared.Name, Score: shared.Score, Host: name}, locale,
+		origin+"/s/"+id.String(),
+		origin+"/api/shares/"+id.String()+"/preview.png?l="+string(locale)+"&v="+strconv.Itoa(preview.Version))
+	if err != nil {
+		httpx.WriteError(w, r, err)
+		return
+	}
+	writePage(w, http.StatusOK, page)
+}
+
+func writePage(w http.ResponseWriter, status int, page []byte) {
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	w.Header().Set("Content-Length", strconv.Itoa(len(page)))
+	w.Header().Set("Cache-Control", "no-cache")
+	w.WriteHeader(status)
+	_, _ = w.Write(page)
 }
 
 // requestHost returns the request's host and its name without a port, which the image paints and caches by.

@@ -21,6 +21,8 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	"golang.org/x/net/html"
+	"golang.org/x/net/html/atom"
 
 	"github.com/nicograef/what-the-flag/internal/country"
 	"github.com/nicograef/what-the-flag/internal/postgres"
@@ -803,6 +805,87 @@ func TestSharePreviewImage(t *testing.T) {
 		hideSharer(t, shareID)
 		expectError(t, c.get(path), http.StatusNotFound, "share_not_found")
 	})
+}
+
+func TestSharePreviewPage(t *testing.T) {
+	srv := newServer(t)
+	origin := "https://" + strings.TrimPrefix(srv.URL, "http://")
+	for _, tt := range []struct {
+		name, lang, html, title, description, alt, locale, l string
+	}{
+		{"de", "de-DE,de;q=0.9", "de", "Zoë fordert dich heraus: 4 in Folge", "Eigenes Spiel, gleiche Regeln. Schaffst du 5?",
+			"Zoë mit 4 in Folge bei What The Flag", "de_DE", "de"},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			c := newClient(t, srv)
+			shareID := finishedShare(t, c, "Zoë", 4)
+			t.Cleanup(func() { hideSharer(t, shareID) })
+			resp := c.getLang("/api/shares/"+shareID+"/preview", tt.lang)
+			if cookies := resp.Header.Values("Set-Cookie"); len(cookies) != 0 {
+				t.Fatalf("the preview page set cookies %v", cookies)
+			}
+			lang, metas := expectPage(t, resp, http.StatusOK)
+			shareURL := origin + "/s/" + shareID
+			image := origin + "/api/shares/" + shareID + "/preview.png?l=" + tt.l + "&v=1"
+			want := map[string]string{
+				"og:type": "website", "og:site_name": "What The Flag", "og:title": tt.title, "og:url": shareURL,
+				"og:locale": tt.locale, "og:image": image, "og:image:type": "image/png", "og:image:width": "1200",
+				"og:image:height": "630", "twitter:card": "summary_large_image", "twitter:title": tt.title,
+				"twitter:image": image, "canonical": shareURL, "og:description": tt.description,
+				"twitter:description": tt.description, "description": tt.description, "og:image:alt": tt.alt,
+			}
+			if lang != tt.html {
+				t.Fatalf("lang = %q, want %q", lang, tt.html)
+			}
+			for k, v := range want {
+				if metas[k] != v {
+					t.Fatalf("%s = %q, want %q", k, metas[k], v)
+				}
+			}
+			expectPreview(t, c.get(strings.TrimPrefix(image, origin)))
+		})
+	}
+}
+
+// expectPage checks a preview page answer's status and headers. It returns the page's lang and its metas by
+// property or name, with the canonical link's href as "canonical".
+func expectPage(t *testing.T, resp *http.Response, status int) (string, map[string]string) {
+	t.Helper()
+	defer func() { _ = resp.Body.Close() }()
+	if resp.StatusCode != status {
+		t.Fatalf("status = %d, want %d", resp.StatusCode, status)
+	}
+	if got := resp.Header.Get("Content-Type"); got != "text/html; charset=utf-8" {
+		t.Fatalf("Content-Type = %q, want text/html; charset=utf-8", got)
+	}
+	if got := resp.Header.Get("Cache-Control"); got != "no-cache" {
+		t.Fatalf("Cache-Control = %q, want no-cache", got)
+	}
+	doc, err := html.Parse(resp.Body)
+	if err != nil {
+		t.Fatalf("parse page: %v", err)
+	}
+	lang, metas := "", map[string]string{}
+	for n := range doc.Descendants() {
+		if n.Type != html.ElementNode {
+			continue
+		}
+		attr := map[string]string{}
+		for _, a := range n.Attr {
+			attr[a.Key] = a.Val
+		}
+		switch {
+		case n.DataAtom == atom.Html:
+			lang = attr["lang"]
+		case n.DataAtom == atom.Meta && attr["property"] != "":
+			metas[attr["property"]] = attr["content"]
+		case n.DataAtom == atom.Meta && attr["name"] != "":
+			metas[attr["name"]] = attr["content"]
+		case n.DataAtom == atom.Link && attr["rel"] == "canonical":
+			metas["canonical"] = attr["href"]
+		}
+	}
+	return lang, metas
 }
 
 // expectPreview checks a preview image answer: 200, a 1200×630 PNG under 300 000 bytes, cacheable for an hour.

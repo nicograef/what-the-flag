@@ -65,6 +65,7 @@ func (h *Handler) Register(mux *http.ServeMux) {
 	mux.HandleFunc("GET /api/leaderboard", h.leaderboard)
 	mux.HandleFunc("GET /api/me", h.me)
 	mux.HandleFunc("GET /api/shares/{id}", h.share)
+	mux.HandleFunc("GET /api/shares/{id}/preview", h.previewPage)
 	mux.HandleFunc("GET /api/shares/{id}/preview.png", h.previewImage)
 }
 
