@@ -23,6 +23,18 @@ type Resolved struct {
 	Item *Item
 	// Invalid holds why the generated text cannot ship, so only an edit ships it.
 	Invalid []string
+	// Unverified holds why a draft's fact check fails against the current vendored data, so only an edit with its own
+	// source ships it.
+	Unverified []string
+	// Draft holds what a draft is checked against, nil for any other item.
+	Draft *DraftInputs
+}
+
+// DraftInputs are what a draft is checked against: its country's vendored statements for the fact check, and the
+// vendored leads of the article it cites for the copy guard.
+type DraftInputs struct {
+	Statements []Statement
+	Leads      []Lead
 }
 
 // Resolution is the judged state of every content item.
@@ -36,16 +48,22 @@ type Resolution struct {
 	Problems []string
 }
 
-// Resolve judges every generated item by its curated judgement and checks the shipped ones.
+// Resolve judges every generated item, derived or drafted, by its curated judgement and checks the shipped ones.
 func Resolve(files Files, cat *country.Catalogue) Resolution {
 	r := &resolver{
 		cat: cat, pool: map[string]country.Country{}, guard: NewCardValueGuard(cat),
+		drafts: map[string]Draft{}, statements: Statements(files), leads: files.Leads,
 		res: Resolution{Facts: map[string][]country.Fact{}, PhraseSets: map[string][]country.PhraseSet{}},
 	}
 	for _, c := range cat.Pool() {
 		r.pool[c.Code] = c
 	}
-	r.resolveKind(KindFact, DerivedFactsPath, files.DerivedFacts, files.Facts)
+	drafted := make([]Item, len(files.Drafts))
+	for i, d := range files.Drafts {
+		r.drafts[d.ID] = d
+		drafted[i] = d.Item
+	}
+	r.resolveKind(KindFact, DerivedFactsPath, slices.Concat(files.DerivedFacts, drafted), files.Facts)
 	r.resolveKind(KindPhrases, DerivedPhraseSetsPath, files.DerivedPhraseSets, files.PhraseSets)
 	slices.SortFunc(r.res.Items, func(a, b Resolved) int { return strings.Compare(a.ID, b.ID) })
 	for code, facts := range r.res.Facts {
@@ -64,6 +82,10 @@ type resolver struct {
 	cat   *country.Catalogue
 	pool  map[string]country.Country
 	guard *CardValueGuard
+	// drafts holds the drafted file's drafts by id, statements each country's vendored statements.
+	drafts     map[string]Draft
+	statements map[string][]Statement
+	leads      []Lead
 	// curated is the curated file of the kind being resolved.
 	curated string
 	// sets holds every shipped phrase set.
@@ -71,13 +93,13 @@ type resolver struct {
 	res  Resolution
 }
 
-// resolveKind judges one kind's generated items by the judgements of its curated file.
+// resolveKind judges one kind's generated items, derived or drafted, by the judgements of its curated file.
 func (r *resolver) resolveKind(kind, derived string, generated []Item, curated []Judgement) {
 	r.curated = CuratedPath(kind)
 	items := map[string]Item{}
 	for _, it := range generated {
 		if _, dup := items[it.ID]; dup {
-			r.problem(derived, it.ID, "the id occurs twice")
+			r.problem(r.file(derived, it.ID), it.ID, "the id occurs twice")
 			continue
 		}
 		items[it.ID] = it
@@ -96,13 +118,21 @@ func (r *resolver) resolveKind(kind, derived string, generated []Item, curated [
 	}
 	for _, id := range slices.Sorted(maps.Keys(items)) {
 		j, judged := judgements[id]
-		r.judge(derived, items[id], j, judged)
+		r.judge(r.file(derived, id), items[id], j, judged)
 	}
 	for _, id := range slices.Sorted(maps.Keys(judgements)) {
 		if _, ok := items[id]; !ok {
 			r.write(judgements[id])
 		}
 	}
+}
+
+// file returns the generated file an item comes from: the drafted file for a draft, else derived.
+func (r *resolver) file(derived, id string) string {
+	if _, ok := r.drafts[id]; ok {
+		return DraftedFactsPath
+	}
+	return derived
 }
 
 func (r *resolver) problem(file, id, format string, args ...any) {
@@ -150,6 +180,8 @@ type shipping struct {
 	country country.Country
 	set     country.PhraseSet
 	source  country.Source
+	// leads are the vendored leads a draft's text must not copy.
+	leads []Lead
 }
 
 // check returns why the form could not ship.
@@ -157,7 +189,7 @@ func (r *resolver) check(s shipping) []string {
 	if s.set.ID != "" {
 		return CheckPhraseSet(s.set, r.cat)
 	}
-	return checkShipped(r.guard, s.text, s.country)
+	return append(checkShipped(r.guard, s.text, s.country), CopyGuard(s.text, s.leads)...)
 }
 
 func (r *resolver) ship(id string, s shipping) {
@@ -173,9 +205,10 @@ func (r *resolver) status(id string, s Status, reasons ...string) {
 	r.res.Items = append(r.res.Items, Resolved{ID: id, Status: s, Reasons: reasons})
 }
 
-// itemStatus records a generated item's status with the item and why its generated form cannot ship.
-func (r *resolver) itemStatus(it Item, invalid []string, s Status, reasons ...string) {
-	r.res.Items = append(r.res.Items, Resolved{ID: it.ID, Status: s, Reasons: reasons, Item: &it, Invalid: invalid})
+// itemStatus records a generated item's status and reasons on the item's resolved form.
+func (r *resolver) itemStatus(rs Resolved, s Status, reasons ...string) {
+	rs.Status, rs.Reasons = s, reasons
+	r.res.Items = append(r.res.Items, rs)
 }
 
 // fieldRule names the fields a judgement status needs and those it takes. A fact's body is its text,
@@ -197,7 +230,7 @@ func fieldRule(kind string, s Status) (needs, takes []string, ok bool) {
 			return []string{"words", "lang", "dir", "source"}, nil, true
 		}
 		return []string{"text", "source"}, nil, true
-	case StatusGenerated, StatusStale, StatusInvalid:
+	case StatusGenerated, StatusStale, StatusUnverified, StatusInvalid:
 	}
 	return nil, nil, false
 }
@@ -234,17 +267,31 @@ func (r *resolver) checkFields(kind string, j Judgement) bool {
 	return good
 }
 
-// generatedForm returns the form a generated item ships in, false after reporting an id that names no pool country.
-func (r *resolver) generatedForm(derived string, it Item) (shipping, bool) {
+// generatedForm returns the form a generated item ships in and its resolved form with what it is checked against,
+// false after reporting an id that names no pool country.
+func (r *resolver) generatedForm(file string, it Item) (shipping, Resolved, bool) {
+	rs := Resolved{ID: it.ID, Item: &it}
 	if pid, err := ParseID(it.ID); err == nil && pid.Kind == KindPhrases {
-		return shipping{set: it.phraseSet(), source: it.Source}, true
+		form := shipping{set: it.phraseSet(), source: it.Source}
+		rs.Invalid = r.check(form)
+		return form, rs, true
 	}
-	c, err := r.target(derived, it.ID)
-	return shipping{text: it.Text, country: c, source: it.Source}, err == nil
+	c, err := r.target(file, it.ID)
+	if err != nil {
+		return shipping{}, Resolved{}, false
+	}
+	form := shipping{text: it.Text, country: c, source: it.Source}
+	if d, ok := r.drafts[it.ID]; ok {
+		rs.Draft = &DraftInputs{Statements: r.statements[c.Code], Leads: CitedLeads(r.leads, d.Lead)}
+		rs.Unverified = FactCheck(it.Text, it.Refs, rs.Draft.Statements)
+		form.leads = rs.Draft.Leads
+	}
+	rs.Invalid = r.check(form)
+	return form, rs, true
 }
 
 // edit returns the form an edited judgement ships in, and why it cannot ship.
-func (r *resolver) edit(form shipping, it Item, j Judgement) (shipping, []string) {
+func (r *resolver) edit(form shipping, rs Resolved, j Judgement) (shipping, []string) {
 	if j.Source != nil {
 		form.source = *j.Source
 	}
@@ -253,17 +300,34 @@ func (r *resolver) edit(form shipping, it Item, j Judgement) (shipping, []string
 		return form, r.check(form)
 	}
 	form.text = *j.Text
-	reasons := r.check(form)
-	if j.Source == nil {
-		// An edit with its own source is checked like a written item; one without keeps to the basis.
-		reasons = append(reasons, NumberCheck(*j.Text, it.Basis)...)
+	return form, editReasons(r.guard, form.country, j, rs)
+}
+
+// editReasons returns why a fact's edited text cannot ship: the shipped checks, and the copy guard on a draft's cited
+// leads. An edit with its own source is checked like a written item. One without keeps to the item: a draft's edit
+// to its refs, which an unverified draft has lost, and a derived item's edit to its basis.
+func editReasons(guard *CardValueGuard, c country.Country, j Judgement, rs Resolved) []string {
+	reasons := checkShipped(guard, *j.Text, c)
+	if rs.Draft == nil {
+		if j.Source == nil {
+			reasons = append(reasons, NumberCheck(*j.Text, rs.Item.Basis)...)
+		}
+		return reasons
 	}
-	return form, reasons
+	reasons = append(reasons, CopyGuard(*j.Text, rs.Draft.Leads)...)
+	switch {
+	case j.Source != nil:
+	case len(rs.Unverified) > 0:
+		reasons = append(reasons, "an edit of an unverified draft needs its own https source")
+	default:
+		reasons = append(reasons, FactCheck(*j.Text, rs.Item.Refs, rs.Draft.Statements)...)
+	}
+	return reasons
 }
 
 // judge resolves a generated item under its judgement, if it has one.
-func (r *resolver) judge(derived string, it Item, j Judgement, judged bool) {
-	form, ok := r.generatedForm(derived, it)
+func (r *resolver) judge(file string, it Item, j Judgement, judged bool) {
+	form, rs, ok := r.generatedForm(file, it)
 	if !ok {
 		return
 	}
@@ -271,48 +335,56 @@ func (r *resolver) judge(derived string, it Item, j Judgement, judged bool) {
 	if form.set.ID != "" {
 		kind = KindPhrases
 	}
-	invalid := r.check(form)
 	if !judged {
-		if len(invalid) > 0 {
-			r.itemStatus(it, invalid, StatusInvalid, invalid...)
-		} else {
-			r.itemStatus(it, invalid, StatusGenerated)
+		switch {
+		case len(rs.Unverified) > 0:
+			r.itemStatus(rs, StatusUnverified, slices.Concat(rs.Unverified, rs.Invalid)...)
+		case len(rs.Invalid) > 0:
+			r.itemStatus(rs, StatusInvalid, rs.Invalid...)
+		default:
+			r.itemStatus(rs, StatusGenerated)
 		}
 		return
 	}
 	if j.Status == StatusWritten {
 		r.problem(r.curated, j.ID, "a written id must be one no generator holds; judge the generated item instead")
-		r.itemStatus(it, invalid, StatusInvalid, "written over a generated id")
+		r.itemStatus(rs, StatusInvalid, "written over a generated id")
 		return
 	}
 	if !r.checkFields(kind, j) {
-		r.itemStatus(it, invalid, StatusInvalid, "the judgement breaks its status rule")
+		r.itemStatus(rs, StatusInvalid, "the judgement breaks its status rule")
 		return
 	}
 	if h := it.Hash(); j.Hash != h {
 		r.problem(r.curated, j.ID, "stale: judged hash %s, item hash %s; re-judge it", j.Hash, h)
-		r.itemStatus(it, invalid, StatusStale, "judged hash "+j.Hash+", item hash "+h)
+		r.itemStatus(rs, StatusStale, "judged hash "+j.Hash+", item hash "+h)
 		return
 	}
 	switch j.Status {
 	case StatusAccepted:
-		if len(invalid) > 0 {
-			r.problem(r.curated, j.ID, "an invalid item cannot be accepted, only edited: %s", strings.Join(invalid, "; "))
-			r.itemStatus(it, invalid, StatusInvalid, invalid...)
+		if len(rs.Unverified) > 0 {
+			r.problem(r.curated, j.ID, "an unverified draft cannot be accepted, only edited with its own https source: %s",
+				strings.Join(rs.Unverified, "; "))
+			r.itemStatus(rs, StatusUnverified, rs.Unverified...)
+			return
+		}
+		if len(rs.Invalid) > 0 {
+			r.problem(r.curated, j.ID, "an invalid item cannot be accepted, only edited: %s", strings.Join(rs.Invalid, "; "))
+			r.itemStatus(rs, StatusInvalid, rs.Invalid...)
 			return
 		}
 		r.ship(it.ID, form)
 	case StatusEdited:
-		edited, reasons := r.edit(form, it, j)
+		edited, reasons := r.edit(form, rs, j)
 		if len(reasons) > 0 {
 			r.problem(r.curated, j.ID, "the edited %s cannot ship: %s", map[string]string{KindFact: "text", KindPhrases: "set"}[kind], strings.Join(reasons, "; "))
-			r.itemStatus(it, invalid, StatusInvalid, reasons...)
+			r.itemStatus(rs, StatusInvalid, reasons...)
 			return
 		}
 		r.ship(it.ID, edited)
-	case StatusRejected, StatusWritten, StatusGenerated, StatusStale, StatusInvalid:
+	case StatusRejected, StatusWritten, StatusGenerated, StatusStale, StatusUnverified, StatusInvalid:
 	}
-	r.itemStatus(it, invalid, j.Status)
+	r.itemStatus(rs, j.Status)
 }
 
 // write resolves a judgement whose id no generated file holds: only a written item may have one.

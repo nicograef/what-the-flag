@@ -36,7 +36,7 @@ type Files struct {
 	// WiktionaryCodes maps a catalogue language code to the code, and optionally the script, Wiktionary lists it under.
 	WiktionaryCodes map[string]WiktionaryCode
 	Geography       []GeographyRow
-	// Drafts and Calls hold the drafted file, which only Load reads, as do the inputs below them.
+	// Drafts and Calls hold the drafted file.
 	Drafts    []Draft
 	Calls     map[string]CallRecord
 	Heritage  []HeritageRow
@@ -97,22 +97,11 @@ func Load(fsys fs.FS) (Files, error) {
 	if f.DerivedPhraseSets, err = readItems(fsys, DerivedPhraseSetsPath); err != nil {
 		return Files{}, err
 	}
-	if f.Drafts, f.Calls, err = readDrafted(fsys); err != nil {
-		return Files{}, err
-	}
-	if f.Heritage, err = ReadHeritage(fsys); err != nil {
-		return Files{}, err
-	}
-	if f.Sitelinks, err = ReadSitelinks(fsys); err != nil {
-		return Files{}, err
-	}
-	if f.Leads, err = ReadLeads(fsys); err != nil {
-		return Files{}, err
-	}
 	return f, nil
 }
 
-// LoadInputs reads the curated files and the vendored sources, for the importer, which renders the generated files itself.
+// LoadInputs reads the curated and drafted files and the vendored sources, for the importer, which renders the
+// generated files itself.
 func LoadInputs(fsys fs.FS) (Files, error) {
 	var f Files
 	var facts struct {
@@ -135,6 +124,18 @@ func LoadInputs(fsys fs.FS) (Files, error) {
 	f.PhraseSets, f.WiktionaryCodes = phrases.Judgements, phrases.WiktionaryCodes
 	var err error
 	if f.Geography, err = ReadGeography(fsys); err != nil {
+		return Files{}, err
+	}
+	if f.Drafts, f.Calls, err = ReadDrafted(fsys); err != nil {
+		return Files{}, err
+	}
+	if f.Heritage, err = ReadHeritage(fsys); err != nil {
+		return Files{}, err
+	}
+	if f.Sitelinks, err = ReadSitelinks(fsys); err != nil {
+		return Files{}, err
+	}
+	if f.Leads, err = ReadLeads(fsys); err != nil {
 		return Files{}, err
 	}
 	return f, nil
@@ -179,8 +180,8 @@ type draftJSON struct {
 	Contract string `json:"contract"`
 }
 
-// readDrafted reads the drafted file's drafts, each checked against its hash, and its calls map.
-func readDrafted(fsys fs.FS) ([]Draft, map[string]CallRecord, error) {
+// ReadDrafted reads the drafted file's drafts, each checked against its hash, and its calls map; an absent file reads as empty.
+func ReadDrafted(fsys fs.FS) ([]Draft, map[string]CallRecord, error) {
 	var file struct {
 		Items []draftJSON           `json:"items"`
 		Calls map[string]CallRecord `json:"calls"`

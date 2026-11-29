@@ -70,3 +70,19 @@ func ReadLeads(fsys fs.FS) ([]Lead, error) {
 	}
 	return leads, nil
 }
+
+// CitedLeads returns the vendored leads, in either language, of the article a lead id names; none for an empty id.
+// A text is checked against the one in its own language.
+func CitedLeads(leads []Lead, id string) []Lead {
+	m := leadIDRe.FindStringSubmatch(id)
+	if m == nil {
+		return nil
+	}
+	var cited []Lead
+	for _, l := range leads {
+		if l.Entity == m[2] {
+			cited = append(cited, l)
+		}
+	}
+	return cited
+}

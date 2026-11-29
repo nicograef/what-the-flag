@@ -97,4 +97,14 @@ func TestStamp(t *testing.T) {
 			}
 		})
 	}
+
+	t.Run("refuses unverified", func(t *testing.T) {
+		files, draft := zugspitze()
+		draft.Refs = []Ref{{"Q3375", PropElevation, "2963"}}
+		files.Drafts = []Draft{draft}
+		_, _, err := Stamp(nil, Resolve(files, cat), cat, StatusAccepted, "fact.DE.*")
+		if want := "fact.DE.Q3375 is an unverified draft"; err == nil || !strings.Contains(err.Error(), want) {
+			t.Fatalf("error %v, want one with %q", err, want)
+		}
+	})
 }

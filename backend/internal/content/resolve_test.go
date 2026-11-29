@@ -37,6 +37,18 @@ func TestResolve(t *testing.T) {
 		return Files{DerivedPhraseSets: []Item{phrases}, PhraseSets: js}
 	}
 	limited := arabic()
+	vendored, verified := zugspitze()
+	unverified := verified
+	unverified.Refs = []Ref{{"Q3375", PropElevation, "2963"}}
+	unverified.Text = country.Names{De: "Deutschland – die Zugspitze ragt 2.963 m auf.", En: "Germany – the Zugspitze rises 2,963 m."}
+	copied := verified
+	copied.Text = country.Names{De: "Deutschland – mit 2962 Metern über dem Meeresspiegel der höchste Gipfel.", En: "Germany – the Zugspitze rises 2,962 m."}
+	draftFiles := func(d Draft, js ...Judgement) Files {
+		f := vendored
+		f.Drafts, f.Facts = []Draft{d}, js
+		return f
+	}
+	dav := &country.Source{Name: "Deutscher Alpenverein", URL: "https://www.alpenverein.de"}
 
 	tests := []struct {
 		name  string
@@ -81,6 +93,18 @@ func TestResolve(t *testing.T) {
 			ratio.ID, StatusInvalid, `de "13" equals no basis value`, ""},
 		{"missing field", files(Judgement{ID: ratio.ID, Status: StatusRejected, Hash: ratio.Hash()}),
 			ratio.ID, StatusInvalid, "a rejected judgement needs a reason", ""},
+
+		{"status unverified", draftFiles(unverified), unverified.ID, StatusUnverified, "", ""},
+		{"accepted draft", draftFiles(verified, Judgement{ID: verified.ID, Status: StatusAccepted, Hash: verified.Hash()}),
+			verified.ID, StatusAccepted, "", verified.Text.De},
+		{"accepted unverified draft", draftFiles(unverified, Judgement{ID: unverified.ID, Status: StatusAccepted, Hash: unverified.Hash()}),
+			unverified.ID, StatusUnverified, "an unverified draft cannot be accepted", ""},
+		{"edit of unverified draft needs a source", draftFiles(unverified, Judgement{ID: unverified.ID, Status: StatusEdited, Hash: unverified.Hash(),
+			Text: &verified.Text, Reason: "refetched elevation"}), unverified.ID, StatusInvalid, "an edit of an unverified draft needs its own https source", ""},
+		{"edit of unverified draft with a source", draftFiles(unverified, Judgement{ID: unverified.ID, Status: StatusEdited, Hash: unverified.Hash(),
+			Text: &verified.Text, Source: dav, Reason: "refetched elevation"}), unverified.ID, StatusEdited, "", verified.Text.De},
+		{"accepted draft copies its lead", draftFiles(copied, Judgement{ID: copied.ID, Status: StatusAccepted, Hash: copied.Hash()}),
+			copied.ID, StatusInvalid, "de shares 8 consecutive words with lead de:Q3375", ""},
 
 		{"id of another kind", files(Judgement{ID: phrases.ID, Status: StatusAccepted, Hash: phrases.Hash()}),
 			phrases.ID, "", "data/facts.json: phrases.ar: a phrases id in the fact file; move it to data/phrase-sets.json", ""},
@@ -137,4 +161,24 @@ func TestResolve(t *testing.T) {
 			}
 		})
 	}
+}
+
+// zugspitze returns vendored inputs that state the Zugspitze's elevation, with its German lead, and a draft resting on them.
+func zugspitze() (Files, Draft) {
+	files := Files{
+		Sitelinks: []SitelinkRow{{Code: "DE", Item: "Q183"}},
+		Geography: []GeographyRow{{Code: "DE", Property: PropHighestPoint, Item: "Q3375",
+			Label: country.Names{De: "Zugspitze", En: "Zugspitze"}, Elevation: "2962", Country: "Q183"}},
+		Leads: []Lead{{ID: "de:Q3375", Lang: "de", Entity: "Q3375", Revision: "1",
+			URL:  "https://de.wikipedia.org/wiki/Zugspitze",
+			Text: "Die Zugspitze ist mit 2962 Metern über dem Meeresspiegel der höchste Gipfel des Wettersteingebirges."}},
+	}
+	draft := Draft{Item: Item{
+		ID:     "fact.DE.Q3375",
+		Text:   country.Names{De: "Deutschland – die Zugspitze ragt 2.962 m auf.", En: "Germany – the Zugspitze rises 2,962 m."},
+		Source: country.Source{Name: "Wikipedia", URL: "https://de.wikipedia.org/wiki/Zugspitze"},
+		Basis:  map[string]string{"Q3375 P2044": "2962", "lead": "de:Q3375", "leadRevision": "1"},
+		Refs:   []Ref{{"Q3375", PropElevation, "2962"}},
+	}, Lead: "de:Q3375"}
+	return files, draft
 }

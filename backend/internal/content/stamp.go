@@ -17,6 +17,7 @@ import (
 // A glob stamps unjudged items and re-stamps judgements of its own status; it never overrides another
 // judgement and never stamps an edited one. An exact id may turn an accepted item rejected or back, and
 // re-stamps an edited judgement under status edited when its text passes the shipped checks against cat.
+// It refuses to accept an unverified draft or an invalid item.
 func Stamp(judgements []Judgement, res Resolution, cat *country.Catalogue, status Status, pattern string) ([]Judgement, []string, error) {
 	if status != StatusAccepted && status != StatusRejected && status != StatusEdited {
 		return nil, nil, fmt.Errorf("status %q is not accepted, rejected or edited", status)
@@ -56,7 +57,7 @@ func Stamp(judgements []Judgement, res Resolution, cat *country.Catalogue, statu
 				skipped = append(skipped, rs.ID+" is edited")
 				continue
 			}
-			if reasons := checkEdit(old, *rs.Item, cat); len(reasons) > 0 {
+			if reasons := checkEdit(old, rs, cat); len(reasons) > 0 {
 				refused = append(refused, rs.ID+": the edited text cannot ship: "+strings.Join(reasons, "; "))
 				continue
 			}
@@ -67,6 +68,10 @@ func Stamp(judgements []Judgement, res Resolution, cat *country.Catalogue, statu
 			continue
 		case judged && old.Status != status && !exact:
 			skipped = append(skipped, fmt.Sprintf("%s is %s", rs.ID, old.Status))
+			continue
+		case status == StatusAccepted && len(rs.Unverified) > 0:
+			refused = append(refused, rs.ID+" is an unverified draft, so only an edit with its own https source ships it: "+
+				strings.Join(rs.Unverified, "; "))
 			continue
 		case status == StatusAccepted && len(rs.Invalid) > 0:
 			refused = append(refused, rs.ID+" is invalid, so only an edit ships it: "+strings.Join(rs.Invalid, "; "))
@@ -96,9 +101,9 @@ func Stamp(judgements []Judgement, res Resolution, cat *country.Catalogue, statu
 	return out, stamped, nil
 }
 
-// checkEdit returns why an edit could not ship. A fact's edit runs the shipped checks, and the number check when it keeps
-// the item's source; a phrase set's runs CheckPhraseSet on the edited set.
-func checkEdit(j Judgement, it Item, cat *country.Catalogue) []string {
+// checkEdit returns why an edit could not ship: a fact's runs editReasons, a phrase set's CheckPhraseSet on the edited set.
+func checkEdit(j Judgement, rs Resolved, cat *country.Catalogue) []string {
+	it := *rs.Item
 	pid, err := ParseID(it.ID)
 	if err != nil {
 		return []string{err.Error()}
@@ -119,11 +124,7 @@ func checkEdit(j Judgement, it Item, cat *country.Catalogue) []string {
 	if i < 0 {
 		return []string{"unknown pool code " + pid.Code}
 	}
-	reasons := checkShipped(NewCardValueGuard(cat), *j.Text, pool[i])
-	if j.Source == nil {
-		reasons = append(reasons, NumberCheck(*j.Text, it.Basis)...)
-	}
-	return reasons
+	return editReasons(NewCardValueGuard(cat), pool[i], j, rs)
 }
 
 // MarshalCurated renders a curated file from its current content: the judgements replaced and sorted by id, every other
