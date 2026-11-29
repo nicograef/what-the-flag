@@ -112,7 +112,7 @@ A player misses a question about Germany and sees, under the learning card, "Wus
   - `prd-redesign.md`: every result row with the learning card reads "learning card, did-you-know card".
     The data table gains `| Did-you-know card | finished-run didYouKnow |`; Out of Scope reads "did-you-know phrases".
   - `screens.md`:
-    - 06's order line reads "head, score line, learning card, did-you-know card, gap bar, then the sticky action bar";
+    - 06's order line reads "head, score line, gap bar, learning card, did-you-know card, then the sticky action bar";
     - 06 note 5 and 07 note 3 describe the card under the learning card, before the gap bar;
     - the intro's follow-up list names "the phrase card" instead of "the did-you-know card".
   - `copy.md`: `dykTitle` and `source` move from Follow-ups into Result.
@@ -129,16 +129,16 @@ Demo: `make db`, `make be`, `make fe`; miss a question about Germany; the card s
 
 ### Acceptance criteria
 
-- [ ] `cd backend && go test -count=1 -run TestPickDidYouKnow -v ./internal/quiz | grep -q -- '--- PASS: TestPickDidYouKnow ('`
-- [ ] `make POSTGRES_DB="$POSTGRES_DB" be-integration TEST_ARGS='-count=1 -v -run=TestRun' | grep -q -- '--- PASS: TestRun ('`
-- [ ] `make POSTGRES_DB="$POSTGRES_DB" be-integration TEST_ARGS='-count=1 -v -run=TestTimeout' | grep -q -- '--- PASS: TestTimeout ('`
-- [ ] `jq -s -e 'length == 2 and all(.[]; .result.didYouKnow.kind == "fact" and (.result.didYouKnow.source.url | startswith("https://")))' backend/internal/contract/testdata/run-finished.json backend/internal/contract/testdata/run-timeout.json`
-- [ ] `jq -e '.result.didYouKnow.kind == "fact"' backend/internal/contract/testdata/run-finished.json >/dev/null && cd frontend && pnpm exec vitest run src/test/api-contract.test.ts -t 'run-finished parses unchanged' --reporter=verbose | grep -q '✓.*run-finished parses unchanged'`
-- [ ] `cd frontend && pnpm exec vitest run src/features/play/play.test.tsx -t 'shows a did-you-know fact with its source link' --reporter=verbose | grep -q '✓.*shows a did-you-know fact with its source link'`
-- [ ] `sed '/^## Terms of follow-up PRDs/q' docs/UBIQUITOUS_LANGUAGE.md | grep -q '^| Did-you-know card |' && ! grep -q '^| Did-you-know fact .*prd-did-you-know' docs/UBIQUITOUS_LANGUAGE.md && grep -qi 'did-you-know card' docs/game-rules.md && grep -q 'learning card, did-you-know card' docs/prds/prd-redesign.md`
-- [ ] `test "$(grep -c 'prd-did-you-know.md)\. It is absent until that PRD ships' docs/redesign/screens.md)" -eq 1 && grep -q 'learning card, did-you-know card, gap bar' docs/redesign/screens.md && grep -q '^| dykTitle | Wusstest du? | Did you know? |' docs/redesign/copy.md && ! sed -n '/^## Follow-ups/,$p' docs/redesign/copy.md | grep -q dykTitle && grep -q 'ship only as judged items' docs/redesign/README.md`
-- [ ] `grep -q 'In Bhutans Hauptstadt gibt es keine Ampel' docs/redesign/prototypes/F-Record.dc.html && ! grep -q 'In Thimphu' docs/redesign/prototypes/F-Record.dc.html && ! grep -q 'here Thimphu' docs/redesign/tools/annotations.json && grep -q didYouKnow docs/redesign/tools/capture-app.cjs && test docs/redesign/screens/annotated/F-Record.png -nt docs/redesign/tools/annotations.json && test docs/redesign/screens/F-Record.png -nt docs/redesign/prototypes/F-Record.dc.html`
-- [ ] Final gate: `make check && make POSTGRES_DB="$POSTGRES_DB" be-integration TEST_ARGS=-count=1`
+- [x] `cd backend && go test -count=1 -run TestPickDidYouKnow -v ./internal/quiz | grep -q -- '--- PASS: TestPickDidYouKnow ('`
+- [x] `make POSTGRES_DB="$POSTGRES_DB" be-integration TEST_ARGS='-count=1 -v -run=TestRun' | grep -q -- '--- PASS: TestRun ('`
+- [x] `make POSTGRES_DB="$POSTGRES_DB" be-integration TEST_ARGS='-count=1 -v -run=TestTimeout' | grep -q -- '--- PASS: TestTimeout ('`
+- [x] `jq -s -e 'length == 2 and all(.[]; .result.didYouKnow.kind == "fact" and (.result.didYouKnow.source.url | startswith("https://")))' backend/internal/contract/testdata/run-finished.json backend/internal/contract/testdata/run-timeout.json`
+- [x] `jq -e '.result.didYouKnow.kind == "fact"' backend/internal/contract/testdata/run-finished.json >/dev/null && cd frontend && pnpm exec vitest run src/test/api-contract.test.ts -t 'run-finished parses unchanged' --reporter=verbose | grep -q '✓.*run-finished parses unchanged'`
+- [x] `cd frontend && pnpm exec vitest run src/features/play/play.test.tsx -t 'shows a did-you-know fact with its source link' --reporter=verbose | grep -q '✓.*shows a did-you-know fact with its source link'`
+- [x] `sed '/^## Terms of follow-up PRDs/q' docs/UBIQUITOUS_LANGUAGE.md | grep -q '^| Did-you-know card |' && ! grep -q '^| Did-you-know fact .*prd-did-you-know' docs/UBIQUITOUS_LANGUAGE.md && grep -qi 'did-you-know card' docs/game-rules.md && grep -q 'learning card, did-you-know card' docs/prds/prd-redesign.md`
+- [x] `test "$(grep -c 'prd-did-you-know.md)\. It is absent until that PRD ships' docs/redesign/screens.md)" -eq 1 && grep -q 'gap bar, learning card, did-you-know card' docs/redesign/screens.md && grep -q '^| dykTitle | Wusstest du? | Did you know? |' docs/redesign/copy.md && ! sed -n '/^## Follow-ups/,$p' docs/redesign/copy.md | grep -q dykTitle && grep -q 'ship only as judged items' docs/redesign/README.md`
+- [x] `grep -q 'In Bhutans Hauptstadt gibt es keine Ampel' docs/redesign/prototypes/F-Record.dc.html && ! grep -q 'In Thimphu' docs/redesign/prototypes/F-Record.dc.html && ! grep -q 'here Thimphu' docs/redesign/tools/annotations.json && grep -q didYouKnow docs/redesign/tools/capture-app.cjs && test docs/redesign/screens/annotated/F-Record.png -nt docs/redesign/tools/annotations.json && test docs/redesign/screens/F-Record.png -nt docs/redesign/prototypes/F-Record.dc.html`
+- [x] Final gate: `make check && make POSTGRES_DB="$POSTGRES_DB" be-integration TEST_ARGS=-count=1`
 
 ## Phase 2: Phrase card
 
