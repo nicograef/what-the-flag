@@ -84,7 +84,7 @@ func TestNotCap(t *testing.T) {
 // weight among the level 1 window without its NOT type.
 func TestFirstQuestion(t *testing.T) {
 	cat := realCatalogue(t)
-	const perCountry = 100
+	const perCountry = 200
 	draws := perCountry * len(cat.pool)
 	counts := map[string]int{}
 	tierOne := 0
