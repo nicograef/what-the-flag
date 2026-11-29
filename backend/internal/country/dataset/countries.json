@@ -5150,6 +5150,17 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.DJ.P1622",
+          "text": {
+            "de": "Dschibuti – das Gebiet gilt als Teil des antiken Landes Punt, mit dem schon die Pharaonen Ägyptens Handel trieben.",
+            "en": "Djibouti – its territory is thought to have been part of the ancient Land of Punt, which traded with the pharaohs of Egypt."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Djibouti"
+          }
+        },
+        {
           "id": "fact.DJ.area-vs-germany",
           "text": {
             "de": "Dschibuti – Fläche: Deutschland ist etwa 15-mal so groß.",
@@ -7367,6 +7378,28 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.GH.P1589",
+          "text": {
+            "de": "Ghana – als britische Kolonie am Golf von Guinea hieß das Land „Goldküste“; Gold ist bis heute sein wichtigstes Exportgut.",
+            "en": "Ghana – as a British colony on the Gulf of Guinea it was called the Gold Coast, and gold is still its top export."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Ghana"
+          }
+        },
+        {
+          "id": "fact.GH.P1622",
+          "text": {
+            "de": "Ghana – der Volta-Stausee ist nach seiner Fläche der größte künstliche See der Erde.",
+            "en": "Ghana – Lake Volta is the largest artificial lake on Earth by surface area."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Ghana"
+          }
+        },
+        {
           "id": "fact.GH.Q1141003",
           "text": {
             "de": "Ghana – die Traditionellen Bauten der Aschanti bei Kumasi sind aus Erde, Holz und Stroh errichtet und UNESCO-Welterbe.",
@@ -7508,6 +7541,17 @@
       "flagKey": "1c7d6e24f9",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.GN.P1589",
+          "text": {
+            "de": "Guinea – von der Atlantikküste reicht das Land über das Hochland Fouta Djallon bis in Savanne und tropische Wälder.",
+            "en": "Guinea – it stretches from its Atlantic coast across the Fouta Djallon highlands to savanna and tropical forest."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Guinea"
+          }
+        },
         {
           "id": "fact.GN.Q924276",
           "text": {
@@ -8008,6 +8052,17 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.GW.P1589",
+          "text": {
+            "de": "Guinea-Bissau – der Küstenstaat am Atlantik ist Mitglied der Allianz der kleinen Inselstaaten.",
+            "en": "Guinea-Bissau – this Atlantic coastal state is a member of the Alliance of Small Island States."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Guinea-Bissau"
+          }
+        },
+        {
           "id": "fact.GW.area-vs-germany",
           "text": {
             "de": "Guinea-Bissau – Fläche: Deutschland ist etwa 9,9-mal so groß.",
@@ -8098,6 +8153,28 @@
       "flagKey": "e3e6584c3f",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.GY.P1589",
+          "text": {
+            "de": "Guyana – als Kolonie hieß es Britisch-Guayana; östlich davon lagen Niederländisch- und Französisch-Guayana.",
+            "en": "Guyana – as a colony it was British Guiana; to its east lay Dutch and French Guiana."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Guyana"
+          }
+        },
+        {
+          "id": "fact.GY.Q97",
+          "text": {
+            "de": "Guyana – vor seiner Atlantikküste fand man so viel Erdöl, dass die Weltreserven so stark wuchsen wie seit Jahrzehnten nicht.",
+            "en": "Guyana – the oil found off its Atlantic coast is the biggest boost to the world's known reserves in decades."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Guyana"
+          }
+        },
         {
           "id": "fact.GY.driving-side",
           "text": {
@@ -11712,6 +11789,28 @@
       "lookalikes": [],
       "facts": [
         {
+          "id": "fact.LR.P1589",
+          "text": {
+            "de": "Liberia – an der Atlantikküste ließen sich Afroamerikaner nieder, die mit der American Colonization Society aus den USA kamen.",
+            "en": "Liberia – its Atlantic coast was settled by African Americans who left the US with the American Colonization Society."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Liberia"
+          }
+        },
+        {
+          "id": "fact.LR.Q97",
+          "text": {
+            "de": "Liberia – im Zeitalter des Imperialismus blieb es neben Äthiopien der einzige Staat seines Kontinents ohne europäische Kolonialherrschaft.",
+            "en": "Liberia – in the age of imperialism, it and Ethiopia were the only states on their continent to escape European colonial rule."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Liberia"
+          }
+        },
+        {
           "id": "fact.LR.area-vs-germany",
           "text": {
             "de": "Liberia – Fläche: Deutschland ist etwa 3,2-mal so groß.",
@@ -14740,6 +14839,17 @@
       ],
       "facts": [
         {
+          "id": "fact.NI.P1589",
+          "text": {
+            "de": "Nicaragua – die Karibikküste, die Mosquitia, war lange ein eigenes Königreich unter britischem Schutz.",
+            "en": "Nicaragua – its Caribbean coast, the Mosquitia, was long a kingdom of its own under British protection."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Nicaragua"
+          }
+        },
+        {
           "id": "fact.NI.Q1422898",
           "text": {
             "de": "León Viejo wurde nach schweren Erdbeben aufgegeben und verschwand nach und nach unter der Asche des Vulkans Momotombo.",
@@ -16806,6 +16916,28 @@
       ],
       "facts": [
         {
+          "id": "fact.RO.P1589",
+          "text": {
+            "de": "Rumänien – der Donau-Schwarzmeer-Kanal mündet bei Constanța und erspart Schiffen einen langen Umweg zum Meer.",
+            "en": "Romania – the Danube–Black Sea Canal reaches the coast at Constanța, sparing ships a long detour to the sea."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Donaudelta"
+          }
+        },
+        {
+          "id": "fact.RO.Q156011",
+          "text": {
+            "de": "Rumänien – viele Buchenwälder der Karpaten wachsen seit der letzten Eiszeit ungestört und sind Teil eines grenzübergreifenden Welterbes.",
+            "en": "Romania – many Carpathian beech forests have grown undisturbed since the last ice age and form part of a cross-border World Heritage Site."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Ancient_and_Primeval_Beech_Forests_of_the_Carpathians_and_Other_Regions_of_Europe"
+          }
+        },
+        {
           "id": "fact.RO.Q184429",
           "text": {
             "de": "Rumänien – im Donaudelta wächst das größte zusammenhängende Schilfgebiet der Welt.",
@@ -18543,6 +18675,28 @@
             "name": "Wikipedia",
             "url": "https://en.wikipedia.org/wiki/Somalia"
           }
+        },
+        {
+          "id": "fact.SO.P1622",
+          "text": {
+            "de": "Somalia – der Staat entstand aus dem Zusammenschluss von Britisch- und Italienisch-Somaliland.",
+            "en": "Somalia – the state was formed when British Somaliland and Italian Somaliland united."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Somalia"
+          }
+        },
+        {
+          "id": "fact.SO.Q1239",
+          "text": {
+            "de": "Somalia – kein Staat auf dem Festland seines Kontinents liegt weiter östlich; im Osten trifft seine Küste auf den Indischen Ozean.",
+            "en": "Somalia – no country on its continent's mainland lies farther east; there its coast meets the Indian Ocean."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Somalia"
+          }
         }
       ],
       "phraseSets": [
@@ -18840,6 +18994,17 @@
       "flagKey": "0e13cfbb52",
       "lookalikes": [],
       "facts": [
+        {
+          "id": "fact.ST.P1589",
+          "text": {
+            "de": "São Tomé und Príncipe – die Atlantikinseln waren unbewohnt, bis europäische Seefahrer sie entdeckten.",
+            "en": "São Tomé and Príncipe – these Atlantic islands lay uninhabited until European seafarers discovered them."
+          },
+          "source": {
+            "name": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/São_Tomé_and_Príncipe"
+          }
+        },
         {
           "id": "fact.ST.Q140698922",
           "text": {

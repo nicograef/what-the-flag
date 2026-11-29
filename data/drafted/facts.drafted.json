@@ -1636,6 +1636,33 @@
       "contract": "edf10f5695bb"
     },
     {
+      "id": "fact.DJ.P1622",
+      "text": {
+        "de": "Dschibuti – in der Antike gehörte das heutige Staatsgebiet zum Land Punt; auf den Straßen gilt Rechtsverkehr.",
+        "en": "Djibouti – in antiquity its territory belonged to the Land of Punt; today traffic there keeps to the right."
+      },
+      "source": {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Djibouti"
+      },
+      "basis": {
+        "Q977 P1622": "Q14565199",
+        "lead": "en:Q977",
+        "leadRevision": "1386521185"
+      },
+      "hash": "f115d2453430",
+      "refs": [
+        {
+          "subject": "Q977",
+          "property": "P1622",
+          "value": "Q14565199"
+        }
+      ],
+      "lead": "en:Q977",
+      "model": "claude-opus-5-5",
+      "contract": "edf10f5695bb"
+    },
+    {
       "id": "fact.DK.Q189358",
       "text": {
         "de": "Dänemark – Shakespeare ließ „Hamlet“ auf Schloss Kronborg in Helsingør spielen, daher heißt es auch Hamletschloss.",
@@ -2390,6 +2417,60 @@
       "contract": "edf10f5695bb"
     },
     {
+      "id": "fact.GH.P1589",
+      "text": {
+        "de": "Ghana – als britische Kolonie am Golf von Guinea hieß das Land „Goldküste“; Gold ist bis heute sein wichtigstes Exportgut.",
+        "en": "Ghana – as a British colony on the Gulf of Guinea it was called the Gold Coast, and gold is still its top export."
+      },
+      "source": {
+        "name": "Wikipedia",
+        "url": "https://de.wikipedia.org/wiki/Ghana"
+      },
+      "basis": {
+        "Q117 P1589": "Q41430",
+        "lead": "de:Q117",
+        "leadRevision": "272134199"
+      },
+      "hash": "08535c62bd95",
+      "refs": [
+        {
+          "subject": "Q117",
+          "property": "P1589",
+          "value": "Q41430"
+        }
+      ],
+      "lead": "de:Q117",
+      "model": "claude-opus-5-5",
+      "contract": "edf10f5695bb"
+    },
+    {
+      "id": "fact.GH.P1622",
+      "text": {
+        "de": "Ghana – der Volta-Stausee bedeckt mehr Fläche als jeder andere künstliche See der Welt; auf den Straßen gilt Rechtsverkehr.",
+        "en": "Ghana – Lake Volta covers more surface than any other artificial lake on Earth; on the roads, traffic keeps right."
+      },
+      "source": {
+        "name": "Wikipedia",
+        "url": "https://de.wikipedia.org/wiki/Ghana"
+      },
+      "basis": {
+        "Q117 P1622": "Q14565199",
+        "lead": "de:Q117",
+        "leadRevision": "272134199"
+      },
+      "hash": "f1c04a1fe1d5",
+      "refs": [
+        {
+          "subject": "Q117",
+          "property": "P1622",
+          "value": "Q14565199"
+        }
+      ],
+      "lead": "de:Q117",
+      "model": "claude-opus-5-5",
+      "contract": "edf10f5695bb"
+    },
+    {
       "id": "fact.GH.P610",
       "text": {
         "de": "Ghana – der höchste Berg des Landes, der Afadjato, ragt nur 885 Meter auf.",
@@ -2529,6 +2610,33 @@
       "contract": "edf10f5695bb"
     },
     {
+      "id": "fact.GN.P1589",
+      "text": {
+        "de": "Guinea – von der Atlantikküste reicht das Land über das Hochland Fouta Djallon bis in Savanne und tropische Wälder.",
+        "en": "Guinea – it stretches from its Atlantic coast across the Fouta Djallon highlands to savanna and tropical forest."
+      },
+      "source": {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Guinea"
+      },
+      "basis": {
+        "Q1006 P1589": "Q97",
+        "lead": "en:Q1006",
+        "leadRevision": "1387485321"
+      },
+      "hash": "8ed666f4c4a4",
+      "refs": [
+        {
+          "subject": "Q1006",
+          "property": "P1589",
+          "value": "Q97"
+        }
+      ],
+      "lead": "en:Q1006",
+      "model": "claude-opus-5-5",
+      "contract": "edf10f5695bb"
+    },
+    {
       "id": "fact.GN.Q924276",
       "text": {
         "de": "Im Totalreservat Berg Nimba leben Arten, die es nirgends sonst gibt – etwa die Nimba-Otterspitzmaus und lebendgebärende Kröten.",
@@ -2637,6 +2745,33 @@
       "contract": "edf10f5695bb"
     },
     {
+      "id": "fact.GW.P1589",
+      "text": {
+        "de": "Guinea-Bissau – der Küstenstaat am Atlantik ist Mitglied der Allianz der kleinen Inselstaaten.",
+        "en": "Guinea-Bissau – this Atlantic coastal state is a member of the Alliance of Small Island States."
+      },
+      "source": {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Guinea-Bissau"
+      },
+      "basis": {
+        "Q1007 P1589": "Q97",
+        "lead": "en:Q1007",
+        "leadRevision": "1388524335"
+      },
+      "hash": "4539fbf00e5d",
+      "refs": [
+        {
+          "subject": "Q1007",
+          "property": "P1589",
+          "value": "Q97"
+        }
+      ],
+      "lead": "en:Q1007",
+      "model": "claude-opus-5-5",
+      "contract": "edf10f5695bb"
+    },
+    {
       "id": "fact.GW.Q63353195",
       "text": {
         "de": "Guinea-Bissau – Das Biosphärenreservat im Bijagos-Archipel zählt zum UNESCO-Welterbe.",
@@ -2658,6 +2793,66 @@
         }
       ],
       "lead": "",
+      "model": "claude-opus-5-5",
+      "contract": "edf10f5695bb"
+    },
+    {
+      "id": "fact.GY.P1589",
+      "text": {
+        "de": "Guyana – das frühere Britisch-Guayana an der Atlantikküste ist das westlichste von drei Ländern mit „Guayana“ im einstigen Namen.",
+        "en": "Guyana – once British Guiana, this Atlantic-coast state is the westernmost of three lands whose names carry or carried “Guiana”."
+      },
+      "source": {
+        "name": "Wikipedia",
+        "url": "https://de.wikipedia.org/wiki/Guyana"
+      },
+      "basis": {
+        "Q734 P1589": "Q97",
+        "lead": "de:Q734",
+        "leadRevision": "271179536"
+      },
+      "hash": "bfb22f1ee8a0",
+      "refs": [
+        {
+          "subject": "Q734",
+          "property": "P1589",
+          "value": "Q97"
+        }
+      ],
+      "lead": "de:Q734",
+      "model": "claude-opus-5-5",
+      "contract": "edf10f5695bb"
+    },
+    {
+      "id": "fact.GY.Q97",
+      "text": {
+        "de": "Guyana – vor seiner Atlantikküste fand man so viel Erdöl, dass die Weltreserven so stark wuchsen wie seit Jahrzehnten nicht.",
+        "en": "Guyana – the oil found off its Atlantic coast is the biggest boost to the world's known reserves in decades."
+      },
+      "source": {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Guyana"
+      },
+      "basis": {
+        "Q734 P1589": "Q97",
+        "Q97 P2044": "0.0",
+        "lead": "en:Q734",
+        "leadRevision": "1387996326"
+      },
+      "hash": "c8598189dc77",
+      "refs": [
+        {
+          "subject": "Q734",
+          "property": "P1589",
+          "value": "Q97"
+        },
+        {
+          "subject": "Q97",
+          "property": "P2044",
+          "value": "0.0"
+        }
+      ],
+      "lead": "en:Q734",
       "model": "claude-opus-5-5",
       "contract": "edf10f5695bb"
     },
@@ -3605,6 +3800,33 @@
       "contract": "edf10f5695bb"
     },
     {
+      "id": "fact.KW.P1622",
+      "text": {
+        "de": "Kuwait – nahe der Mündung von Euphrat und Tigris ist das Gebiet seit der Antike besiedelt; heute gilt dort Rechtsverkehr.",
+        "en": "Kuwait – close to where the Tigris and Euphrates end, its land has been settled since antiquity; traffic keeps right."
+      },
+      "source": {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Kuwait"
+      },
+      "basis": {
+        "Q817 P1622": "Q14565199",
+        "lead": "en:Q817",
+        "leadRevision": "1386540550"
+      },
+      "hash": "9144e2703de4",
+      "refs": [
+        {
+          "subject": "Q817",
+          "property": "P1622",
+          "value": "Q14565199"
+        }
+      ],
+      "lead": "en:Q817",
+      "model": "claude-opus-5-5",
+      "contract": "edf10f5695bb"
+    },
+    {
       "id": "fact.LA.Q190165",
       "text": {
         "de": "Luang Prabang war einst Hauptstadt des Königreichs Lan Xang und blieb bis zum Ende der Monarchie die Königsstadt.",
@@ -3736,6 +3958,66 @@
         }
       ],
       "lead": "en:Q60977",
+      "model": "claude-opus-5-5",
+      "contract": "edf10f5695bb"
+    },
+    {
+      "id": "fact.LR.P1589",
+      "text": {
+        "de": "Liberia – an der Atlantikküste ließen sich Afroamerikaner nieder, die mit der American Colonization Society aus den USA kamen.",
+        "en": "Liberia – its Atlantic coast was settled by African Americans who left the US with the American Colonization Society."
+      },
+      "source": {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Liberia"
+      },
+      "basis": {
+        "Q1014 P1589": "Q97",
+        "lead": "en:Q1014",
+        "leadRevision": "1387699207"
+      },
+      "hash": "5d0222732c0b",
+      "refs": [
+        {
+          "subject": "Q1014",
+          "property": "P1589",
+          "value": "Q97"
+        }
+      ],
+      "lead": "en:Q1014",
+      "model": "claude-opus-5-5",
+      "contract": "edf10f5695bb"
+    },
+    {
+      "id": "fact.LR.Q97",
+      "text": {
+        "de": "Liberia – der Staat an der Atlantikküste entging im Zeitalter des Imperialismus wie sonst nur Äthiopien der europäischen Kolonisierung.",
+        "en": "Liberia – this Atlantic-coast state and Ethiopia were the only ones on their continent that European imperialism did not colonise."
+      },
+      "source": {
+        "name": "Wikipedia",
+        "url": "https://de.wikipedia.org/wiki/Liberia"
+      },
+      "basis": {
+        "Q1014 P1589": "Q97",
+        "Q97 P2044": "0.0",
+        "lead": "de:Q1014",
+        "leadRevision": "270409433"
+      },
+      "hash": "6261b5a19657",
+      "refs": [
+        {
+          "subject": "Q1014",
+          "property": "P1589",
+          "value": "Q97"
+        },
+        {
+          "subject": "Q97",
+          "property": "P2044",
+          "value": "0.0"
+        }
+      ],
+      "lead": "de:Q1014",
       "model": "claude-opus-5-5",
       "contract": "edf10f5695bb"
     },
@@ -4390,6 +4672,33 @@
         }
       ],
       "lead": "de:Q621498",
+      "model": "claude-opus-5-5",
+      "contract": "edf10f5695bb"
+    },
+    {
+      "id": "fact.NI.P1589",
+      "text": {
+        "de": "Nicaragua – die Karibikküste, die Mosquitia, war lange ein eigenes Königreich unter britischem Schutz.",
+        "en": "Nicaragua – its Caribbean coast, the Mosquitia, was long a kingdom of its own under British protection."
+      },
+      "source": {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Nicaragua"
+      },
+      "basis": {
+        "Q811 P1589": "Q1247",
+        "lead": "en:Q811",
+        "leadRevision": "1386603292"
+      },
+      "hash": "8001c1105d8e",
+      "refs": [
+        {
+          "subject": "Q811",
+          "property": "P1589",
+          "value": "Q1247"
+        }
+      ],
+      "lead": "en:Q811",
       "model": "claude-opus-5-5",
       "contract": "edf10f5695bb"
     },
@@ -5341,6 +5650,60 @@
       "contract": "edf10f5695bb"
     },
     {
+      "id": "fact.RO.P1589",
+      "text": {
+        "de": "Rumänien – der Donau-Schwarzmeer-Kanal mündet bei Constanța und erspart Schiffen einen langen Umweg zum Meer.",
+        "en": "Romania – the Danube–Black Sea Canal reaches the coast at Constanța, sparing ships a long detour to the sea."
+      },
+      "source": {
+        "name": "Wikipedia",
+        "url": "https://de.wikipedia.org/wiki/Donaudelta"
+      },
+      "basis": {
+        "Q218 P1589": "Q166",
+        "lead": "de:Q184429",
+        "leadRevision": "271465567"
+      },
+      "hash": "60ccf4437d74",
+      "refs": [
+        {
+          "subject": "Q218",
+          "property": "P1589",
+          "value": "Q166"
+        }
+      ],
+      "lead": "de:Q184429",
+      "model": "claude-opus-5-5",
+      "contract": "edf10f5695bb"
+    },
+    {
+      "id": "fact.RO.Q156011",
+      "text": {
+        "de": "Rumänien – viele Buchenwälder der Karpaten wachsen seit der letzten Eiszeit ungestört und sind Teil eines grenzübergreifenden Welterbes.",
+        "en": "Romania – many Carpathian beech forests have grown undisturbed since the Ice Age and form part of a cross-border World Heritage Site."
+      },
+      "source": {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Ancient_and_Primeval_Beech_Forests_of_the_Carpathians_and_Other_Regions_of_Europe"
+      },
+      "basis": {
+        "Q156011 P1435": "Q9259",
+        "lead": "en:Q156011",
+        "leadRevision": "1366152265"
+      },
+      "hash": "6dfd52277889",
+      "refs": [
+        {
+          "subject": "Q156011",
+          "property": "P1435",
+          "value": "Q9259"
+        }
+      ],
+      "lead": "en:Q156011",
+      "model": "claude-opus-5-5",
+      "contract": "edf10f5695bb"
+    },
+    {
       "id": "fact.RO.Q184429",
       "text": {
         "de": "Rumänien – im Donaudelta wächst das größte zusammenhängende Schilfgebiet der Welt.",
@@ -5844,6 +6207,66 @@
       "contract": "edf10f5695bb"
     },
     {
+      "id": "fact.SO.P1622",
+      "text": {
+        "de": "Somalia – der Staat entstand, als sich eine britische und eine italienische Kolonie vereinten; heute gilt Rechtsverkehr.",
+        "en": "Somalia – the state was born when a British and an Italian colony joined together; today traffic keeps to the right."
+      },
+      "source": {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Somalia"
+      },
+      "basis": {
+        "Q1045 P1622": "Q14565199",
+        "lead": "en:Q1045",
+        "leadRevision": "1387204125"
+      },
+      "hash": "61a0af27968c",
+      "refs": [
+        {
+          "subject": "Q1045",
+          "property": "P1622",
+          "value": "Q14565199"
+        }
+      ],
+      "lead": "en:Q1045",
+      "model": "claude-opus-5-5",
+      "contract": "edf10f5695bb"
+    },
+    {
+      "id": "fact.SO.Q1239",
+      "text": {
+        "de": "Somalia – kein Staat auf dem Festland seines Kontinents liegt weiter östlich; im Osten trifft seine Küste auf den Indischen Ozean.",
+        "en": "Somalia – no country on its continent's mainland lies farther east; there its coast meets the Indian Ocean."
+      },
+      "source": {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Somalia"
+      },
+      "basis": {
+        "Q1045 P1589": "Q1239",
+        "Q1239 P2044": "0.0",
+        "lead": "en:Q1045",
+        "leadRevision": "1387204125"
+      },
+      "hash": "b965b3f5b3f6",
+      "refs": [
+        {
+          "subject": "Q1045",
+          "property": "P1589",
+          "value": "Q1239"
+        },
+        {
+          "subject": "Q1239",
+          "property": "P2044",
+          "value": "0.0"
+        }
+      ],
+      "lead": "en:Q1045",
+      "model": "claude-opus-5-5",
+      "contract": "edf10f5695bb"
+    },
+    {
       "id": "fact.SS.P1589",
       "text": {
         "de": "Südsudan – der tiefste Punkt liegt am Weißen Nil; das Nilsystem durchquert das Land von Süden nach Norden durch den Sumpf Sudd.",
@@ -5894,6 +6317,33 @@
         }
       ],
       "lead": "en:Q60848196",
+      "model": "claude-opus-5-5",
+      "contract": "edf10f5695bb"
+    },
+    {
+      "id": "fact.ST.P1589",
+      "text": {
+        "de": "São Tomé und Príncipe – die Atlantikinseln waren unbewohnt, bis europäische Seefahrer sie entdeckten.",
+        "en": "São Tomé and Príncipe – these Atlantic islands lay uninhabited until European seafarers discovered them."
+      },
+      "source": {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/São_Tomé_and_Príncipe"
+      },
+      "basis": {
+        "Q1039 P1589": "Q97",
+        "lead": "en:Q1039",
+        "leadRevision": "1387091944"
+      },
+      "hash": "8324ebcb24e3",
+      "refs": [
+        {
+          "subject": "Q1039",
+          "property": "P1589",
+          "value": "Q97"
+        }
+      ],
+      "lead": "en:Q1039",
       "model": "claude-opus-5-5",
       "contract": "edf10f5695bb"
     },

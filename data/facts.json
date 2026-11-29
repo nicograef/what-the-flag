@@ -1071,6 +1071,16 @@
       "hash": "3793c7485c39"
     },
     {
+      "id": "fact.DJ.P1622",
+      "status": "edited",
+      "hash": "f115d2453430",
+      "text": {
+        "de": "Dschibuti – das Gebiet gilt als Teil des antiken Landes Punt, mit dem schon die Pharaonen Ägyptens Handel trieben.",
+        "en": "Djibouti – its territory is thought to have been part of the ancient Land of Punt, which traded with the pharaohs of Egypt."
+      },
+      "reason": "Right-hand traffic is the norm and adds nothing; the edit keeps Punt, hedged as scholars place it, and says why it matters."
+    },
+    {
       "id": "fact.DJ.area-vs-germany",
       "status": "accepted",
       "hash": "57962dac52e9"
@@ -1525,6 +1535,21 @@
       "reason": "Unsettled: references give Shkhara as 5,193 m or 5,203 m."
     },
     {
+      "id": "fact.GH.P1589",
+      "status": "accepted",
+      "hash": "08535c62bd95"
+    },
+    {
+      "id": "fact.GH.P1622",
+      "status": "edited",
+      "hash": "f1c04a1fe1d5",
+      "text": {
+        "de": "Ghana – der Volta-Stausee ist nach seiner Fläche der größte künstliche See der Erde.",
+        "en": "Ghana – Lake Volta is the largest artificial lake on Earth by surface area."
+      },
+      "reason": "Right-hand traffic is the norm and adds nothing; the edit keeps the Lake Volta record alone."
+    },
+    {
       "id": "fact.GH.P610",
       "status": "rejected",
       "hash": "e199beaf19ab",
@@ -1554,6 +1579,11 @@
       "id": "fact.GM.area-vs-germany",
       "status": "accepted",
       "hash": "7a09ba7154bb"
+    },
+    {
+      "id": "fact.GN.P1589",
+      "status": "accepted",
+      "hash": "8ed666f4c4a4"
     },
     {
       "id": "fact.GN.Q924276",
@@ -1636,6 +1666,11 @@
       "hash": "a67d9a177ba6"
     },
     {
+      "id": "fact.GW.P1589",
+      "status": "accepted",
+      "hash": "4539fbf00e5d"
+    },
+    {
       "id": "fact.GW.Q63353195",
       "status": "rejected",
       "hash": "db035ddc2547",
@@ -1656,6 +1691,21 @@
       "status": "rejected",
       "hash": "d127c1a859ed",
       "reason": "Unverifiable: references disagree on Guinea-Bissau's highest point (Dongol Rondè 266 m, an unnamed 300 m point, Monte Torin 262 m)."
+    },
+    {
+      "id": "fact.GY.P1589",
+      "status": "edited",
+      "hash": "bfb22f1ee8a0",
+      "text": {
+        "de": "Guyana – als Kolonie hieß es Britisch-Guayana; östlich davon lagen Niederländisch- und Französisch-Guayana.",
+        "en": "Guyana – as a colony it was British Guiana; to its east lay Dutch and French Guiana."
+      },
+      "reason": "The German \"im einstigen Namen\" is false for French Guiana, which still carries the name, and Guyana's name does not contain \"Guayana\"; the edit names the three colonies instead."
+    },
+    {
+      "id": "fact.GY.Q97",
+      "status": "accepted",
+      "hash": "c8598189dc77"
     },
     {
       "id": "fact.GY.driving-side",
@@ -2289,6 +2339,12 @@
       "reason": "Trivial: the sea is the lowest point of nearly every coastal country."
     },
     {
+      "id": "fact.KW.P1622",
+      "status": "rejected",
+      "hash": "9144e2703de4",
+      "reason": "Trivial: settlement since antiquity holds for most of the region and right-hand traffic is the norm, so the card teaches nothing."
+    },
+    {
       "id": "fact.KW.area-vs-germany",
       "status": "accepted",
       "hash": "9b4c841cbc02"
@@ -2434,6 +2490,21 @@
       "id": "fact.LK.highest-point",
       "status": "accepted",
       "hash": "3ce715d7df20"
+    },
+    {
+      "id": "fact.LR.P1589",
+      "status": "accepted",
+      "hash": "5d0222732c0b"
+    },
+    {
+      "id": "fact.LR.Q97",
+      "status": "edited",
+      "hash": "6261b5a19657",
+      "text": {
+        "de": "Liberia – im Zeitalter des Imperialismus blieb es neben Äthiopien der einzige Staat seines Kontinents ohne europäische Kolonialherrschaft.",
+        "en": "Liberia – in the age of imperialism, it and Ethiopia were the only states on their continent to escape European colonial rule."
+      },
+      "reason": "The German says only Liberia and Ethiopia escaped European colonisation worldwide, which is false; both texts now limit the claim to their continent."
     },
     {
       "id": "fact.LR.area-vs-germany",
@@ -3036,6 +3107,11 @@
       "hash": "2bece1c454a8"
     },
     {
+      "id": "fact.NI.P1589",
+      "status": "accepted",
+      "hash": "8001c1105d8e"
+    },
+    {
       "id": "fact.NI.Q1422898",
       "status": "accepted",
       "hash": "7e5d7f031d5f"
@@ -3505,6 +3581,21 @@
       "hash": "feda370a90b9"
     },
     {
+      "id": "fact.RO.P1589",
+      "status": "accepted",
+      "hash": "60ccf4437d74"
+    },
+    {
+      "id": "fact.RO.Q156011",
+      "status": "edited",
+      "hash": "6dfd52277889",
+      "text": {
+        "de": "Rumänien – viele Buchenwälder der Karpaten wachsen seit der letzten Eiszeit ungestört und sind Teil eines grenzübergreifenden Welterbes.",
+        "en": "Romania – many Carpathian beech forests have grown undisturbed since the last ice age and form part of a cross-border World Heritage Site."
+      },
+      "reason": "The English \"since the Ice Age\" is vague and differs from the German \"seit der letzten Eiszeit\"; the lead says since the last ice age."
+    },
+    {
       "id": "fact.RO.Q184429",
       "status": "accepted",
       "hash": "d70efb8ca52f"
@@ -3846,6 +3937,21 @@
       "reason": "\"which runs along the Indian Ocean\" omits the Gulf of Aden coast, and the English negation reads awkwardly."
     },
     {
+      "id": "fact.SO.P1622",
+      "status": "edited",
+      "hash": "61a0af27968c",
+      "text": {
+        "de": "Somalia – der Staat entstand aus dem Zusammenschluss von Britisch- und Italienisch-Somaliland.",
+        "en": "Somalia – the state was formed when British Somaliland and Italian Somaliland united."
+      },
+      "reason": "Right-hand traffic adds nothing, and in 1960 Italian Somaliland was a UN trust territory, not a colony; the edit names both territories."
+    },
+    {
+      "id": "fact.SO.Q1239",
+      "status": "accepted",
+      "hash": "b965b3f5b3f6"
+    },
+    {
       "id": "fact.SO.highest-point",
       "status": "rejected",
       "hash": "caf07c894bb4",
@@ -3885,6 +3991,11 @@
       "id": "fact.SS.landlocked",
       "status": "accepted",
       "hash": "2bd0d2cc7391"
+    },
+    {
+      "id": "fact.ST.P1589",
+      "status": "accepted",
+      "hash": "8324ebcb24e3"
     },
     {
       "id": "fact.ST.Q140698922",
