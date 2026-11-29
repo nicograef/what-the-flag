@@ -237,6 +237,8 @@
 }
 
 :root {
+  /* The installed iOS app draws white status text, so the top safe area stays dark in both themes. */
+  --status-band: #0e1020;
   --accent: #ffc93c;
   --accent-ink: #0e1020;
   --timer-fill: #ffc93c;
@@ -316,6 +318,16 @@
     outline-width: 3px;
     outline-style: solid;
     outline-offset: 2px;
+  }
+  /* The status band: paints the top safe area; zero-height in a browser tab. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top);
+    background: var(--status-band);
+    z-index: 100;
+    pointer-events: none;
   }
 }
 
