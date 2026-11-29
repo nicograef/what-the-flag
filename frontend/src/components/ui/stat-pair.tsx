@@ -69,10 +69,7 @@ export function StatPair({
               {cell.to === undefined ? (
                 <span className={valueClass}>{value}</span>
               ) : (
-                <Link
-                  to={cell.to}
-                  className={cn(valueClass, "w-fit")}
-                >
+                <Link to={cell.to} className={cn(valueClass, "w-fit")}>
                   {value}
                   <ChevronRight
                     aria-hidden="true"
