@@ -39,6 +39,31 @@ async function toEnd(page) {
   await page.waitForTimeout(100);
 }
 
+/** A page function that installs a system share sheet settling as `outcome` says. */
+function nativeShare(outcome) {
+  return outcome === "resolve"
+    ? () => {
+        Object.defineProperty(navigator, "share", { value: async () => {} });
+        Object.defineProperty(navigator, "canShare", { value: () => true });
+      }
+    : () => {
+        Object.defineProperty(navigator, "share", {
+          value: async () => {
+            throw new DOMException("denied", "NotAllowedError");
+          },
+        });
+        Object.defineProperty(navigator, "canShare", { value: () => true });
+      };
+}
+
+/** Opens the record's share sheet after `prepare` ran in the page, past the paint and the rise. */
+async function shareSheet(page, prepare) {
+  await result(page, "Forint");
+  if (prepare) await page.evaluate(prepare);
+  await page.getByRole("button", { name: "Rekord teilen" }).click();
+  await page.waitForTimeout(600);
+}
+
 /** Each screen's steps before the shot, keyed on option labels and the result's button names. */
 const steps = {
   legend: async () => {},
@@ -78,10 +103,29 @@ const steps = {
     await toEnd(page);
   },
   "result-record": (page) => result(page, "Forint"),
-  "share-sheet": async (page) => {
-    await result(page, "Forint");
-    await page.getByRole("button", { name: "Rekord teilen" }).click();
-    await page.waitForTimeout(600);
+  "share-sheet": (page) => shareSheet(page),
+  "share-sheet-native": (page) => shareSheet(page, nativeShare("resolve")),
+  "share-sheet-painting": (page) =>
+    shareSheet(page, () => {
+      document.fonts.load = () => new Promise(() => {});
+    }),
+  "share-sheet-paint-failed": (page) =>
+    shareSheet(page, () => {
+      HTMLCanvasElement.prototype.toBlob = (done) => done(null);
+    }),
+  "share-sheet-copied": async (page) => {
+    await shareSheet(page, () => {
+      Object.defineProperty(navigator.clipboard, "writeText", {
+        value: async () => {},
+      });
+    });
+    await page.getByRole("button", { name: "Text kopieren" }).click();
+    await page.waitForTimeout(200);
+  },
+  "share-sheet-failed": async (page) => {
+    await shareSheet(page, nativeShare("reject"));
+    await page.getByRole("button", { name: "Teilen", exact: true }).click();
+    await page.waitForTimeout(200);
   },
   leaderboard: async () => {},
   credits: async () => {},

@@ -127,8 +127,9 @@ function ShareBody({
             ref={(element) => {
               if (image.state === "ready") element?.append(image.image.canvas);
             }}
+            // theme-dark: the placeholder takes the image's fixed dark palette, so no light box flashes dark.
             className={cn(
-              "aspect-[9/16] h-[min(17rem,36svh)] self-center overflow-hidden rounded bg-background ring-2 ring-rule [&>canvas]:size-full",
+              "theme-dark aspect-[9/16] h-[min(17rem,36svh)] self-center overflow-hidden rounded bg-background ring-2 ring-rule [&>canvas]:size-full",
               image.state === "painting" && "motion-safe:animate-pulse",
             )}
           />

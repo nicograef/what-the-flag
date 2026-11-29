@@ -297,6 +297,11 @@ const screens: Record<string, (api: FakeApi) => string> = {
   "result-neighbour": run([nameNeighbour], { score: 12 }),
   "result-record": record,
   "share-sheet": record,
+  "share-sheet-native": record,
+  "share-sheet-painting": record,
+  "share-sheet-paint-failed": record,
+  "share-sheet-copied": record,
+  "share-sheet-failed": record,
   leaderboard: (api) => {
     api.respond("GET /api/me", { ...returning, worldRank: 8 });
     const names = ["Mia", "Jonas", "Lea", "Ben", "Emma", "Paul", "Lina"];
