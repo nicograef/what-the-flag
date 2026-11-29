@@ -11,6 +11,7 @@ import {
   type RunState,
 } from "@/features/play/api";
 import { Confetti } from "@/features/play/confetti";
+import { DidYouKnowCard } from "@/features/play/did-you-know-card";
 import { LearningCard } from "@/features/play/learning-card";
 import { messages, playError } from "@/features/play/messages";
 import {
@@ -278,6 +279,12 @@ export function RunResult({
                   fact={result.fact}
                   end={result.endReason === "timeout" ? "timeout" : "wrong"}
                 />
+              )
+            );
+          case "didYouKnow":
+            return (
+              result.didYouKnow && (
+                <DidYouKnowCard key={section} card={result.didYouKnow} />
               )
             );
           case "gapBar":

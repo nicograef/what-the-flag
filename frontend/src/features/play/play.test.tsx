@@ -279,6 +279,44 @@ it("shows the learning card with the correct option, the pick and the sentence",
   );
 });
 
+it("shows a did-you-know fact with its source link", async () => {
+  const api = new FakeApi();
+  const ids = fakeRun(api, [
+    {
+      ...sampleQuestions[0],
+      didYouKnow: {
+        kind: "fact",
+        text: {
+          de: "Deutschland – höchster Punkt: Zugspitze, 2.962 m.",
+          en: "Germany – highest point: Zugspitze, 2,962 m.",
+        },
+        source: {
+          name: "Wikidata",
+          url: "https://www.wikidata.org/wiki/Q3375",
+        },
+      },
+    },
+  ]);
+  const { user } = renderRoute(`/play/${ids.runId}`, { api });
+  await screen.findByRole("heading", {
+    name: "Welches Land hat diese Flagge?",
+  });
+
+  await answer(user, "Frankreich");
+
+  const learning = await learningCard();
+  const card = screen.getByRole("complementary", { name: "Wusstest du?" });
+  expect(
+    learning.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING,
+  ).toBeTruthy();
+  expect(card).toHaveTextContent(
+    "Deutschland – höchster Punkt: Zugspitze, 2.962 m.",
+  );
+  expect(
+    within(card).getByRole("link", { name: "Quelle: Wikidata" }),
+  ).toHaveAttribute("href", "https://www.wikidata.org/wiki/Q3375");
+});
+
 it("shows the NICHT pill on a NOT question", async () => {
   const api = new FakeApi();
   const ids = fakeRun(api, [

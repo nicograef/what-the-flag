@@ -114,6 +114,8 @@ export const messages = defineMessages<{
   recordLine: (old: number, level: number) => string;
   gapToRecord: (n: number) => string;
   runStripCompleted: (n: number) => string;
+  dykTitle: string;
+  source: (source: string) => string;
   playAgain: string;
   shareRun: (n: number) => string;
   shareRecord: string;
@@ -383,6 +385,8 @@ export const messages = defineMessages<{
     recordLine: (old, level) => `vorher ${old} · Level ${level}`,
     gapToRecord: (n) => `Noch ${n} bis zum neuen Rekord`,
     runStripCompleted: (n) => `Dein Lauf: alle ${n} richtig`,
+    dykTitle: "Wusstest du?",
+    source: (source) => `Quelle: ${source}`,
     playAgain: "Nochmal",
     shareRun: (n) => `Wer schafft mehr als ${n}?`,
     shareRecord: "Rekord teilen",
@@ -659,6 +663,8 @@ export const messages = defineMessages<{
     recordLine: (old, level) => `before ${old} · level ${level}`,
     gapToRecord: (n) => `${n} more for a new record`,
     runStripCompleted: (n) => `Your run: all ${n} correct`,
+    dykTitle: "Did you know?",
+    source: (source) => `Source: ${source}`,
     playAgain: "Play again",
     shareRun: (n) => `Who can beat ${n}?`,
     shareRecord: "Share your record",

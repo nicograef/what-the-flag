@@ -11,7 +11,8 @@ export type HeadKey =
 
 export type SublineKey = "scoreLine" | "recordLine";
 
-export type Section = "completedSquares" | "learningCard" | "gapBar";
+export type Section =
+  "completedSquares" | "learningCard" | "didYouKnow" | "gapBar";
 
 export type ResultAction =
   "shareCompleted" | "shareRecord" | "shareRun" | "playAgain";
@@ -53,7 +54,7 @@ function firstMatch(
   result: Pick<RunResultData, "endReason" | "score" | "best">,
 ): ResultHead {
   const { endReason, score, best } = result;
-  const learned: Section[] = ["learningCard"];
+  const learned: Section[] = ["learningCard", "didYouKnow"];
 
   if (endReason === "completed") {
     return row(

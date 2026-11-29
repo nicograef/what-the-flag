@@ -26,6 +26,8 @@ interface FakeQuestion {
   fact: FakeFact;
   /** The one pool country that holds each option, null where none or several do. */
   countries: [Label | null, Label | null, Label | null, Label | null];
+  /** The did-you-know card a miss of this question sends; none by default. */
+  didYouKnow?: Json;
 }
 
 interface FakeRunOptions {
@@ -141,7 +143,10 @@ export function fakeRun(
               },
         ...(run.ended.reason === "completed" || !missed
           ? {}
-          : { fact: { ...missed.fact, chosenCountry } }),
+          : {
+              fact: { ...missed.fact, chosenCountry },
+              ...(missed.didYouKnow && { didYouKnow: missed.didYouKnow }),
+            }),
         globalRank,
         best: options.best ?? {
           score: run.score,
