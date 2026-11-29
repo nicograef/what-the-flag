@@ -104,7 +104,7 @@ func writePage(w http.ResponseWriter, status int, page []byte) {
 	w.Header().Set("Content-Length", strconv.Itoa(len(page)))
 	w.Header().Set("Cache-Control", "no-cache")
 	w.WriteHeader(status)
-	_, _ = w.Write(page)
+	_, _ = w.Write(page) //nolint:gosec // G705: html/template escaped every field of page.
 }
 
 // requestHost returns the request's host and its name without a port, which the image paints and caches by.
