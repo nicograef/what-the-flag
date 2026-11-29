@@ -1,0 +1,54 @@
+/* The colour tokens of docs/ui-refinement/design-system.md as custom properties. */
+:root {
+  color-scheme: dark light;
+
+  --background: #0e1020;
+  --surface: #171a2e;
+  --option: #1f2238;
+  --rule: #1f2238;
+  --foreground: #ffffff;
+  --foreground-muted: #a6aac0;
+  --emphasis: #ffc93c;
+  --action: #ffc93c;
+  --action-ink: #0e1020;
+  --outline: #a6aac0;
+  --timer-track: #1f2238;
+  --success: #34d399;
+  --success-ink: #0e1020;
+  --danger: #ff6b7a;
+  --danger-ink: #0e1020;
+  --flag-hairline: rgb(255 255 255 / 0.35);
+
+  /* The same in both themes. */
+  --accent: #ffc93c;
+  --accent-ink: #0e1020;
+  --timer-fill: #ffc93c;
+  --not-background: #5b3fd6;
+  --not-option: #4530b0;
+  --not-foreground: #ffffff;
+  --not-muted: #e1dbff;
+  --not-ink: #2e1f8a;
+  --record-background: #ffc93c;
+  --record-ink: #0e1020;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --background: #f3f4f2;
+    --surface: #ffffff;
+    --option: #ffffff;
+    --rule: #d0d2d0;
+    --foreground: #0e1020;
+    --foreground-muted: #585c68;
+    --emphasis: #0e1020;
+    --action: #0e1020;
+    --action-ink: #ffc93c;
+    --outline: #0e1020;
+    --timer-track: #0e1020;
+    --success: #0b7a4b;
+    --success-ink: #ffffff;
+    --danger: #b3261e;
+    --danger-ink: #ffffff;
+    --flag-hairline: rgb(14 16 32 / 0.3);
+  }
+}
