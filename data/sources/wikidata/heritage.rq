@@ -9,7 +9,7 @@ SELECT DISTINCT ?iso2 ?site ?labelEn ?labelDe ?articleDe ?articleEn ?sitelinks W
   OPTIONAL { ?site rdfs:label ?en FILTER(LANG(?en) = "en") }
   OPTIONAL { ?site rdfs:label ?mul FILTER(LANG(?mul) = "mul") }
   OPTIONAL { ?site rdfs:label ?de FILTER(LANG(?de) = "de") }
-  BIND(COALESCE(?en, ?mul) AS ?labelEn)
+  BIND(COALESCE(?en, ?mul, ?de) AS ?labelEn)
   BIND(COALESCE(?de, ?mul, ?en) AS ?labelDe)
 }
 ORDER BY ?iso2 ?site
