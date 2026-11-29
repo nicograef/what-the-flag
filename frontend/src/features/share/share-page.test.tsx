@@ -14,7 +14,7 @@ function server(): FakeApi {
   return new FakeApi().respond("GET /api/me", unknownPlayer);
 }
 
-it("share page names the sharer and dares one more", async () => {
+it("share page names the sharer and shows score and target", async () => {
   const api = server().respond(`GET /api/shares/${shareId}`, {
     name: "Nico",
     score: 27,
@@ -26,14 +26,20 @@ it("share page names the sharer and dares one more", async () => {
     await screen.findByRole("heading", { name: "Nico fordert dich heraus" }),
   ).toBeInTheDocument();
   expect(screen.getByText("Nico")).toHaveClass("text-emphasis");
-  expect(screen.getByText("27")).toBeInTheDocument();
+  expect(screen.getAllByRole("term").map((dt) => dt.textContent)).toEqual([
+    "Geschafft",
+    "Dein Ziel",
+  ]);
+  expect(screen.getAllByRole("definition").map((dd) => dd.textContent)).toEqual(
+    ["27", "28"],
+  );
   expect(
-    screen.getByText("Eigenes Spiel, gleiche Regeln. Schaffst du 28?"),
+    screen.getByText("15 Sekunden pro Frage. Ein Fehler beendet das Spiel."),
   ).toBeInTheDocument();
   expect(screen.getByRole("button", { name: "Annehmen" })).toBeInTheDocument();
 });
 
-it("share page without a found share offers a start", async () => {
+it("share page shows home when the share is not found", async () => {
   const api = server().fail(
     `GET /api/shares/${shareId}`,
     404,
@@ -46,6 +52,7 @@ it("share page without a found share offers a start", async () => {
     await screen.findByRole("heading", { name: "Wie weit kommst du?" }),
   ).toBeInTheDocument();
   expect(screen.getByRole("button", { name: "Starten" })).toBeInTheDocument();
+  expect(screen.queryByRole("term")).not.toBeInTheDocument();
   expect(screen.queryByRole("alert")).not.toBeInTheDocument();
 });
 
@@ -58,7 +65,7 @@ it("share page starts a fresh run from the share", async () => {
   const { user } = renderRoute(`/s/${shareId}`, { api });
 
   await screen.findByRole("heading", { name: "Nico fordert dich heraus" });
-  await user.type(screen.getByLabelText("Dein Name"), "Kim");
+  await user.type(screen.getByLabelText("Name"), "Kim");
   await user.click(screen.getByRole("button", { name: "Annehmen" }));
 
   expect(
@@ -77,7 +84,7 @@ it("a start never waits for the share lookup", async () => {
   fakeRun(api, sampleQuestions);
   const { user } = renderRoute(`/s/${shareId}`, { api });
 
-  await user.type(await screen.findByLabelText("Dein Name"), "Kim");
+  await user.type(await screen.findByLabelText("Name"), "Kim");
   await user.click(screen.getByRole("button", { name: "Starten" }));
 
   expect(

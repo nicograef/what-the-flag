@@ -1,7 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { useParams } from "react-router";
+import { StatPair } from "@/components/ui/stat-pair";
 import { meQuery } from "@/features/play/api";
+import { FlagGrid, HomeHeadline } from "@/features/play/home-page";
 import { messages as playMessages } from "@/features/play/messages";
 import { NameForm } from "@/features/play/name-form";
 import { shareQuery } from "@/features/share/api";
@@ -10,25 +12,12 @@ import { messages } from "@/features/share/messages";
 import { useApiClient } from "@/lib/api";
 import { useMessages } from "@/lib/i18n/messages";
 
-/** A score in a gold medallion. */
-function Medallion({ score }: { score: number }): ReactNode {
-  const t = useMessages(messages);
-  return (
-    <p className="my-3.5 flex size-[148px] flex-col items-center justify-center rounded-full bg-action text-action-ink shadow-[0_0_0_10px_var(--color-surface),0_0_0_12px_var(--color-border)]">
-      <span className="text-[72px] leading-[0.85] font-extrabold tabular-nums">
-        {score}
-      </span>
-      <span className="text-[15px] font-bold">{t.inARow}</span>
-    </p>
-  );
-}
-
-/** "{name} fordert dich heraus" with the name in accent, wherever the locale puts it. */
+/** "{name} fordert dich heraus" with the name in emphasis, wherever the locale puts it. */
 function ChallengedBy({ name }: { name: string }): ReactNode {
   const t = useMessages(messages);
   const [before = "", after = ""] = t.challengedBy("\u0000").split("\u0000");
   return (
-    <h1 className="text-[26px] font-extrabold">
+    <h1 className="text-[44px] leading-none font-black font-stretch-[70%]">
       {before}
       <span className="text-emphasis">{name}</span>
       {after}
@@ -37,7 +26,7 @@ function ChallengedBy({ name }: { name: string }): ReactNode {
 }
 
 /**
- * `/s/:shareId`: the sharer's name, score and dare, or home's headline when the lookup fails in any way.
+ * `/s/:shareId`: the sharer's name, score and target, or home's headline when the lookup fails in any way.
  * The start works at once and never waits for the share.
  */
 export function SharePage(): ReactNode {
@@ -51,29 +40,35 @@ export function SharePage(): ReactNode {
 
   let head: ReactNode;
   if (share.isPending) {
-    head = <div aria-hidden="true" className="h-[242px]" />;
+    head = <div aria-hidden="true" className="h-[180px]" />;
   } else if (found) {
     head = (
       <>
         <ChallengedBy name={found.name} />
-        <Medallion score={found.score} />
-        <p className="text-[17px] text-foreground-soft">
-          {t.target(dareTarget(found.score))}
-        </p>
+        <StatPair
+          cells={[
+            { label: t.sharedScore, value: found.score, glyph: "trophy" },
+            {
+              label: t.yourTarget,
+              value: dareTarget(found.score),
+              emphasis: true,
+            },
+          ]}
+        />
       </>
     );
   } else {
-    head = (
-      <h1 className="max-w-[11ch] text-[44px] leading-none font-extrabold text-balance short:text-[34px]">
-        {play.headline}
-      </h1>
-    );
+    head = <HomeHeadline />;
   }
 
   return (
-    <section className="flex flex-1 flex-col gap-3.5">
-      <div className="flex flex-1 flex-col items-center justify-center gap-1 text-center">
+    <section className="flex flex-1 flex-col gap-4">
+      <FlagGrid />
+      <div className="flex flex-1 flex-col justify-center gap-3">
         {head}
+        <p className="text-base leading-[1.35] text-foreground-muted">
+          {play.rules}
+        </p>
       </div>
       <NameForm
         lastName={me.data?.lastName ?? null}
