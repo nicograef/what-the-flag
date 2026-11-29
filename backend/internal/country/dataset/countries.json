@@ -474,7 +474,40 @@
           }
         }
       ],
-      "phraseSets": []
+      "phraseSets": [
+        {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        }
+      ]
     },
     {
       "code": "AL",
@@ -712,6 +745,38 @@
             "name": "Wiktionary",
             "url": "https://en.wiktionary.org/wiki/hello"
           }
+        },
+        {
+          "id": "phrases.ku",
+          "language": "ku",
+          "lang": "ku",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "silav"
+            },
+            {
+              "key": "thanks",
+              "word": "spas"
+            },
+            {
+              "key": "bye",
+              "word": "bi xatirê te"
+            },
+            {
+              "key": "yes",
+              "word": "erê"
+            },
+            {
+              "key": "no",
+              "word": "na"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary: bi xatirê te (Northern Kurdish)",
+            "url": "https://en.wiktionary.org/wiki/bi_xatir%C3%AA_te"
+          }
         }
       ]
     },
@@ -791,6 +856,66 @@
         }
       ],
       "phraseSets": [
+        {
+          "id": "phrases.kj",
+          "language": "kj",
+          "lang": "kj",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "ongiini"
+            },
+            {
+              "key": "thanks",
+              "word": "tangi"
+            },
+            {
+              "key": "bye",
+              "word": "kala po nawa"
+            },
+            {
+              "key": "yes",
+              "word": "ee"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful phrases in Oshiwambo (Oshikwanyama)",
+            "url": "https://www.omniglot.com/language/phrases/oshiwambo.htm"
+          }
+        },
+        {
+          "id": "phrases.ln",
+          "language": "ln",
+          "lang": "ln",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "mbote"
+            },
+            {
+              "key": "thanks",
+              "word": "melesi"
+            },
+            {
+              "key": "bye",
+              "word": "kende malamu"
+            },
+            {
+              "key": "yes",
+              "word": "ee"
+            },
+            {
+              "key": "no",
+              "word": "te"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Lingala phrases",
+            "url": "https://www.omniglot.com/language/phrases/lingala.htm"
+          }
+        },
         {
           "id": "phrases.pt",
           "language": "pt",
@@ -1096,7 +1221,40 @@
           }
         }
       ],
-      "phraseSets": []
+      "phraseSets": [
+        {
+          "id": "phrases.de",
+          "language": "de",
+          "lang": "de",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hallo"
+            },
+            {
+              "key": "thanks",
+              "word": "danke"
+            },
+            {
+              "key": "bye",
+              "word": "auf Wiedersehen"
+            },
+            {
+              "key": "yes",
+              "word": "ja"
+            },
+            {
+              "key": "no",
+              "word": "nein"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        }
+      ]
     },
     {
       "code": "AU",
@@ -1183,7 +1341,40 @@
           }
         }
       ],
-      "phraseSets": []
+      "phraseSets": [
+        {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        }
+      ]
     },
     {
       "code": "AZ",
@@ -1567,7 +1758,40 @@
           }
         }
       ],
-      "phraseSets": []
+      "phraseSets": [
+        {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        }
+      ]
     },
     {
       "code": "BD",
@@ -1784,6 +2008,38 @@
       ],
       "phraseSets": [
         {
+          "id": "phrases.de",
+          "language": "de",
+          "lang": "de",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hallo"
+            },
+            {
+              "key": "thanks",
+              "word": "danke"
+            },
+            {
+              "key": "bye",
+              "word": "auf Wiedersehen"
+            },
+            {
+              "key": "yes",
+              "word": "ja"
+            },
+            {
+              "key": "no",
+              "word": "nein"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
           "id": "phrases.fr",
           "language": "fr",
           "lang": "fr",
@@ -1816,6 +2072,38 @@
           }
         },
         {
+          "id": "phrases.li",
+          "language": "li",
+          "lang": "li",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hallo"
+            },
+            {
+              "key": "thanks",
+              "word": "merci"
+            },
+            {
+              "key": "bye",
+              "word": "adieje"
+            },
+            {
+              "key": "yes",
+              "word": "jao"
+            },
+            {
+              "key": "no",
+              "word": "nae"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful phrases in Limburgish",
+            "url": "https://www.omniglot.com/language/phrases/limburgish.htm"
+          }
+        },
+        {
           "id": "phrases.nl",
           "language": "nl",
           "lang": "nl",
@@ -1840,6 +2128,62 @@
             {
               "key": "no",
               "word": "nee"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.pcd",
+          "language": "pcd",
+          "lang": "pcd",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "bojour"
+            },
+            {
+              "key": "thanks",
+              "word": "marci"
+            },
+            {
+              "key": "bye",
+              "word": "adè"
+            },
+            {
+              "key": "yes",
+              "word": "oui"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful phrases in Picard",
+            "url": "https://www.omniglot.com/language/phrases/picard.htm"
+          }
+        },
+        {
+          "id": "phrases.wa",
+          "language": "wa",
+          "lang": "wa",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "bondjoû"
+            },
+            {
+              "key": "thanks",
+              "word": "merci"
+            },
+            {
+              "key": "bye",
+              "word": "årvey"
+            },
+            {
+              "key": "yes",
+              "word": "oyi"
             }
           ],
           "source": {
@@ -2303,6 +2647,38 @@
       ],
       "phraseSets": [
         {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
           "id": "phrases.fr",
           "language": "fr",
           "lang": "fr",
@@ -2332,6 +2708,34 @@
           "source": {
             "name": "Wiktionary",
             "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.rn",
+          "language": "rn",
+          "lang": "rn",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "thanks",
+              "word": "urakoze"
+            },
+            {
+              "key": "bye",
+              "word": "n'agasaga"
+            },
+            {
+              "key": "yes",
+              "word": "ego"
+            },
+            {
+              "key": "no",
+              "word": "oya"
+            }
+          ],
+          "source": {
+            "name": "Foreign Service Institute: Kirundi Basic Course",
+            "url": "https://fsi-language-courses-media.nyc3.cdn.digitaloceanspaces.com/languages/Kirundi/Basic/FSI%20-%20Kirundi%20Basic%20Course%20-%20Student%20Text.pdf"
           }
         }
       ]
@@ -2411,6 +2815,34 @@
       ],
       "phraseSets": [
         {
+          "id": "phrases.ee",
+          "language": "ee",
+          "lang": "ee",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "thanks",
+              "word": "akpe"
+            },
+            {
+              "key": "bye",
+              "word": "hede nyuie"
+            },
+            {
+              "key": "yes",
+              "word": "e"
+            },
+            {
+              "key": "no",
+              "word": "ao"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Ewe phrases",
+            "url": "https://www.omniglot.com/language/phrases/ewe.php"
+          }
+        },
+        {
           "id": "phrases.fr",
           "language": "fr",
           "lang": "fr",
@@ -2435,6 +2867,34 @@
             {
               "key": "no",
               "word": "non"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.yo",
+          "language": "yo",
+          "lang": "yo",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "ẹ pẹ̀lẹ́"
+            },
+            {
+              "key": "thanks",
+              "word": "ẹ ṣé"
+            },
+            {
+              "key": "yes",
+              "word": "bẹ́ẹ̀ ni"
+            },
+            {
+              "key": "no",
+              "word": "rárá"
             }
           ],
           "source": {
@@ -2981,6 +3441,38 @@
       ],
       "phraseSets": [
         {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
           "id": "phrases.ht",
           "language": "ht",
           "lang": "ht",
@@ -3303,6 +3795,94 @@
           }
         },
         {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.naq",
+          "language": "naq",
+          "lang": "naq",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "thanks",
+              "word": "gangans"
+            },
+            {
+              "key": "bye",
+              "word": "ǃgâise ǃgûre"
+            },
+            {
+              "key": "yes",
+              "word": "î"
+            },
+            {
+              "key": "no",
+              "word": "hî-î"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Khoekhoe (Nama) phrases",
+            "url": "https://www.omniglot.com/language/phrases/khoekhoe.htm"
+          }
+        },
+        {
+          "id": "phrases.nd",
+          "language": "nd",
+          "lang": "nd",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "salibonani"
+            },
+            {
+              "key": "thanks",
+              "word": "ngiyabonga"
+            },
+            {
+              "key": "bye",
+              "word": "lisale kuhle"
+            },
+            {
+              "key": "yes",
+              "word": "ye"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Northern Ndebele (Zimbabwe) phrases",
+            "url": "https://www.omniglot.com/language/phrases/sindebele.php"
+          }
+        },
+        {
           "id": "phrases.tn",
           "language": "tn",
           "lang": "tn",
@@ -3605,7 +4185,68 @@
           }
         }
       ],
-      "phraseSets": []
+      "phraseSets": [
+        {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.pdc",
+          "language": "pdc",
+          "lang": "pdc",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "guder Daag"
+            },
+            {
+              "key": "thanks",
+              "word": "danki"
+            },
+            {
+              "key": "yes",
+              "word": "ya"
+            },
+            {
+              "key": "no",
+              "word": "nee"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful phrases in Pennsylvania German",
+            "url": "https://www.omniglot.com/language/phrases/pennsylvaniagerman.htm"
+          }
+        }
+      ]
     },
     {
       "code": "CA",
@@ -3701,6 +4342,70 @@
       ],
       "phraseSets": [
         {
+          "id": "phrases.cr",
+          "language": "cr",
+          "lang": "cr",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "ᑖᓂᓯ",
+              "transliteration": "tânisi"
+            },
+            {
+              "key": "thanks",
+              "word": "ᑭᓇᓈᐢᑯᒥᑎᐣ",
+              "transliteration": "kinanâskomitin"
+            },
+            {
+              "key": "yes",
+              "word": "ᐁᐦᐊ",
+              "transliteration": "êha"
+            },
+            {
+              "key": "no",
+              "word": "ᓇᒨᔭ",
+              "transliteration": "namôya"
+            }
+          ],
+          "source": {
+            "name": "itwêwina Plains Cree Dictionary (University of Alberta ALTLab)",
+            "url": "https://itwewina.altlab.app/search?q=t%C3%A2nisi"
+          }
+        },
+        {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
           "id": "phrases.fr",
           "language": "fr",
           "lang": "fr",
@@ -3730,6 +4435,90 @@
           "source": {
             "name": "Wiktionary",
             "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.lkt",
+          "language": "lkt",
+          "lang": "lkt",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "thanks",
+              "word": "philámayaye"
+            },
+            {
+              "key": "bye",
+              "word": "tókša akhé"
+            },
+            {
+              "key": "yes",
+              "word": "háŋ"
+            },
+            {
+              "key": "no",
+              "word": "hiyá"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary: philámayaye (Lakota)",
+            "url": "https://en.wiktionary.org/wiki/phil%C3%A1mayaye"
+          }
+        },
+        {
+          "id": "phrases.oj",
+          "language": "oj",
+          "lang": "oj",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "boozhoo"
+            },
+            {
+              "key": "thanks",
+              "word": "miigwech"
+            },
+            {
+              "key": "bye",
+              "word": "giga-waabamin"
+            },
+            {
+              "key": "no",
+              "word": "gaawiin"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.pdc",
+          "language": "pdc",
+          "lang": "pdc",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "guder Daag"
+            },
+            {
+              "key": "thanks",
+              "word": "danki"
+            },
+            {
+              "key": "yes",
+              "word": "ya"
+            },
+            {
+              "key": "no",
+              "word": "nee"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful phrases in Pennsylvania German",
+            "url": "https://www.omniglot.com/language/phrases/pennsylvaniagerman.htm"
           }
         }
       ]
@@ -3839,6 +4628,38 @@
       ],
       "phraseSets": [
         {
+          "id": "phrases.bem",
+          "language": "bem",
+          "lang": "bem",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "mwapoleni"
+            },
+            {
+              "key": "thanks",
+              "word": "natotela"
+            },
+            {
+              "key": "bye",
+              "word": "shaleenipo"
+            },
+            {
+              "key": "yes",
+              "word": "ee"
+            },
+            {
+              "key": "no",
+              "word": "awe"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful phrases in Bemba",
+            "url": "https://www.omniglot.com/language/phrases/bemba.htm"
+          }
+        },
+        {
           "id": "phrases.fr",
           "language": "fr",
           "lang": "fr",
@@ -3868,6 +4689,38 @@
           "source": {
             "name": "Wiktionary",
             "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.ln",
+          "language": "ln",
+          "lang": "ln",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "mbote"
+            },
+            {
+              "key": "thanks",
+              "word": "melesi"
+            },
+            {
+              "key": "bye",
+              "word": "kende malamu"
+            },
+            {
+              "key": "yes",
+              "word": "ee"
+            },
+            {
+              "key": "no",
+              "word": "te"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Lingala phrases",
+            "url": "https://www.omniglot.com/language/phrases/lingala.htm"
           }
         },
         {
@@ -4077,6 +4930,38 @@
           }
         },
         {
+          "id": "phrases.ln",
+          "language": "ln",
+          "lang": "ln",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "mbote"
+            },
+            {
+              "key": "thanks",
+              "word": "melesi"
+            },
+            {
+              "key": "bye",
+              "word": "kende malamu"
+            },
+            {
+              "key": "yes",
+              "word": "ee"
+            },
+            {
+              "key": "no",
+              "word": "te"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Lingala phrases",
+            "url": "https://www.omniglot.com/language/phrases/lingala.htm"
+          }
+        },
+        {
           "id": "phrases.sg",
           "language": "sg",
           "lang": "sg",
@@ -4226,6 +5111,38 @@
             "name": "Wiktionary",
             "url": "https://en.wiktionary.org/wiki/hello"
           }
+        },
+        {
+          "id": "phrases.ln",
+          "language": "ln",
+          "lang": "ln",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "mbote"
+            },
+            {
+              "key": "thanks",
+              "word": "melesi"
+            },
+            {
+              "key": "bye",
+              "word": "kende malamu"
+            },
+            {
+              "key": "yes",
+              "word": "ee"
+            },
+            {
+              "key": "no",
+              "word": "te"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Lingala phrases",
+            "url": "https://www.omniglot.com/language/phrases/lingala.htm"
+          }
         }
       ]
     },
@@ -4305,6 +5222,38 @@
       ],
       "phraseSets": [
         {
+          "id": "phrases.de",
+          "language": "de",
+          "lang": "de",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hallo"
+            },
+            {
+              "key": "thanks",
+              "word": "danke"
+            },
+            {
+              "key": "bye",
+              "word": "auf Wiedersehen"
+            },
+            {
+              "key": "yes",
+              "word": "ja"
+            },
+            {
+              "key": "no",
+              "word": "nein"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
           "id": "phrases.fr",
           "language": "fr",
           "lang": "fr",
@@ -4334,6 +5283,38 @@
           "source": {
             "name": "Wiktionary",
             "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.frp",
+          "language": "frp",
+          "lang": "frp",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "bonjorn"
+            },
+            {
+              "key": "thanks",
+              "word": "marci"
+            },
+            {
+              "key": "bye",
+              "word": "a revêre"
+            },
+            {
+              "key": "yes",
+              "word": "ouè"
+            },
+            {
+              "key": "no",
+              "word": "nan"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary: Franco-Provençal interjections",
+            "url": "https://en.wiktionary.org/wiki/Category:Franco-Provençal_interjections"
           }
         },
         {
@@ -4778,6 +5759,38 @@
       ],
       "phraseSets": [
         {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
           "id": "phrases.fr",
           "language": "fr",
           "lang": "fr",
@@ -4839,6 +5852,62 @@
           "source": {
             "name": "Omniglot: Useful Hausa phrases",
             "url": "https://www.omniglot.com/language/phrases/hausa.php"
+          }
+        },
+        {
+          "id": "phrases.ig",
+          "language": "ig",
+          "lang": "ig",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "kedu"
+            },
+            {
+              "key": "thanks",
+              "word": "daalụ"
+            },
+            {
+              "key": "yes",
+              "word": "ee"
+            },
+            {
+              "key": "no",
+              "word": "mba"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.tiv",
+          "language": "tiv",
+          "lang": "tiv",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "m sugh u"
+            },
+            {
+              "key": "bye",
+              "word": "saa shie u gen"
+            },
+            {
+              "key": "yes",
+              "word": "een"
+            },
+            {
+              "key": "no",
+              "word": "ei"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful phrases in Tiv",
+            "url": "https://www.omniglot.com/language/phrases/tiv.htm"
           }
         }
       ]
@@ -4941,6 +6010,98 @@
       ],
       "phraseSets": [
         {
+          "id": "phrases.bo",
+          "language": "bo",
+          "lang": "bo",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "བཀྲ་ཤིས་བདེ་ལེགས",
+              "transliteration": "bkra shis bde legs"
+            },
+            {
+              "key": "thanks",
+              "word": "ཐུགས་རྗེ་ཆེ",
+              "transliteration": "thugs rje che"
+            },
+            {
+              "key": "bye",
+              "word": "ག་ལེ་ཕེབས",
+              "transliteration": "ga le phebs"
+            },
+            {
+              "key": "no",
+              "word": "ལགས་མ་རེད",
+              "transliteration": "lags ma red"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.bua",
+          "language": "bua",
+          "lang": "bua",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "thanks",
+              "word": "баярлаа",
+              "transliteration": "bayarlaa"
+            },
+            {
+              "key": "bye",
+              "word": "баяртай",
+              "transliteration": "bayartai"
+            },
+            {
+              "key": "yes",
+              "word": "тиимэ",
+              "transliteration": "tiime"
+            },
+            {
+              "key": "no",
+              "word": "үгы",
+              "transliteration": "ügy"
+            }
+          ],
+          "source": {
+            "name": "Folkways Today: Talking Buryat phrasebook",
+            "url": "https://folkways.today/talking-buryat-phrasebook/"
+          }
+        },
+        {
+          "id": "phrases.hmn",
+          "language": "hmn",
+          "lang": "hmn",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "nyob zoo"
+            },
+            {
+              "key": "thanks",
+              "word": "ua tsaug"
+            },
+            {
+              "key": "bye",
+              "word": "sib ntsib dua"
+            },
+            {
+              "key": "yes",
+              "word": "yog"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary: nyob zoo (White Hmong)",
+            "url": "https://en.wiktionary.org/wiki/nyob_zoo"
+          }
+        },
+        {
           "id": "phrases.mn",
           "language": "mn",
           "lang": "mn",
@@ -4970,6 +6131,43 @@
               "key": "no",
               "word": "үгүй",
               "transliteration": "ügüi"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.ug",
+          "language": "ug",
+          "lang": "ug",
+          "dir": "rtl",
+          "words": [
+            {
+              "key": "hello",
+              "word": "سالام",
+              "transliteration": "salam"
+            },
+            {
+              "key": "thanks",
+              "word": "رەھمەت",
+              "transliteration": "rehmet"
+            },
+            {
+              "key": "bye",
+              "word": "خوش",
+              "transliteration": "xosh"
+            },
+            {
+              "key": "yes",
+              "word": "ھەئە",
+              "transliteration": "he'e"
+            },
+            {
+              "key": "no",
+              "word": "ياق",
+              "transliteration": "yaq"
             }
           ],
           "source": {
@@ -5497,6 +6695,34 @@
       ],
       "phraseSets": [
         {
+          "id": "phrases.kea",
+          "language": "kea",
+          "lang": "kea",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "oi"
+            },
+            {
+              "key": "thanks",
+              "word": "obrigadu"
+            },
+            {
+              "key": "yes",
+              "word": "sin"
+            },
+            {
+              "key": "no",
+              "word": "nau"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful phrases in Cape Verdean Creole",
+            "url": "https://www.omniglot.com/language/phrases/capeverdeancreole.htm"
+          }
+        },
+        {
           "id": "phrases.pt",
           "language": "pt",
           "lang": "pt",
@@ -5805,6 +7031,34 @@
             "name": "Wiktionary",
             "url": "https://en.wiktionary.org/wiki/hello"
           }
+        },
+        {
+          "id": "phrases.szl",
+          "language": "szl",
+          "lang": "szl",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "thanks",
+              "word": "dziynki"
+            },
+            {
+              "key": "bye",
+              "word": "pyrsk"
+            },
+            {
+              "key": "yes",
+              "word": "ja"
+            },
+            {
+              "key": "no",
+              "word": "niy"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary: dziynki",
+            "url": "https://en.wiktionary.org/wiki/dziynki"
+          }
         }
       ]
     },
@@ -5910,7 +7164,132 @@
           }
         }
       ],
-      "phraseSets": []
+      "phraseSets": [
+        {
+          "id": "phrases.de",
+          "language": "de",
+          "lang": "de",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hallo"
+            },
+            {
+              "key": "thanks",
+              "word": "danke"
+            },
+            {
+              "key": "bye",
+              "word": "auf Wiedersehen"
+            },
+            {
+              "key": "yes",
+              "word": "ja"
+            },
+            {
+              "key": "no",
+              "word": "nein"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.hsb",
+          "language": "hsb",
+          "lang": "hsb",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "dobry dźeń"
+            },
+            {
+              "key": "thanks",
+              "word": "dźakuju so"
+            },
+            {
+              "key": "bye",
+              "word": "božemje"
+            },
+            {
+              "key": "yes",
+              "word": "haj"
+            },
+            {
+              "key": "no",
+              "word": "ně"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary: haj (Upper Sorbian)",
+            "url": "https://en.wiktionary.org/wiki/haj"
+          }
+        },
+        {
+          "id": "phrases.li",
+          "language": "li",
+          "lang": "li",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hallo"
+            },
+            {
+              "key": "thanks",
+              "word": "merci"
+            },
+            {
+              "key": "bye",
+              "word": "adieje"
+            },
+            {
+              "key": "yes",
+              "word": "jao"
+            },
+            {
+              "key": "no",
+              "word": "nae"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful phrases in Limburgish",
+            "url": "https://www.omniglot.com/language/phrases/limburgish.htm"
+          }
+        },
+        {
+          "id": "phrases.nds",
+          "language": "nds",
+          "lang": "nds",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "moin"
+            },
+            {
+              "key": "thanks",
+              "word": "dank di"
+            },
+            {
+              "key": "bye",
+              "word": "tschüüs"
+            },
+            {
+              "key": "yes",
+              "word": "jo"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Low Saxon phrases",
+            "url": "https://www.omniglot.com/language/phrases/lowsaxon.php"
+          }
+        }
+      ]
     },
     {
       "code": "DJ",
@@ -6193,6 +7572,62 @@
             "name": "Wiktionary",
             "url": "https://en.wiktionary.org/wiki/hello"
           }
+        },
+        {
+          "id": "phrases.kl",
+          "language": "kl",
+          "lang": "kl",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "aluu"
+            },
+            {
+              "key": "thanks",
+              "word": "qujanaq"
+            },
+            {
+              "key": "bye",
+              "word": "baj"
+            },
+            {
+              "key": "yes",
+              "word": "aap"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.nds",
+          "language": "nds",
+          "lang": "nds",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "moin"
+            },
+            {
+              "key": "thanks",
+              "word": "dank di"
+            },
+            {
+              "key": "bye",
+              "word": "tschüüs"
+            },
+            {
+              "key": "yes",
+              "word": "jo"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Low Saxon phrases",
+            "url": "https://www.omniglot.com/language/phrases/lowsaxon.php"
+          }
         }
       ]
     },
@@ -6281,7 +7716,40 @@
           }
         }
       ],
-      "phraseSets": []
+      "phraseSets": [
+        {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        }
+      ]
     },
     {
       "code": "DO",
@@ -6838,6 +8306,34 @@
             "name": "Wiktionary",
             "url": "https://en.wiktionary.org/wiki/hello"
           }
+        },
+        {
+          "id": "phrases.vro",
+          "language": "vro",
+          "lang": "vro",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "tereq"
+            },
+            {
+              "key": "thanks",
+              "word": "aiteh"
+            },
+            {
+              "key": "bye",
+              "word": "hääd aigo"
+            },
+            {
+              "key": "yes",
+              "word": "jah"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful phrases in Võro",
+            "url": "https://www.omniglot.com/language/phrases/voro.php"
+          }
         }
       ]
     },
@@ -7085,6 +8581,38 @@
           }
         },
         {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
           "id": "phrases.ti",
           "language": "ti",
           "lang": "ti",
@@ -7221,6 +8749,38 @@
       ],
       "phraseSets": [
         {
+          "id": "phrases.ast",
+          "language": "ast",
+          "lang": "ast",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hola"
+            },
+            {
+              "key": "thanks",
+              "word": "gracies"
+            },
+            {
+              "key": "bye",
+              "word": "adiós"
+            },
+            {
+              "key": "yes",
+              "word": "sí"
+            },
+            {
+              "key": "no",
+              "word": "non"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
           "id": "phrases.ca",
           "language": "ca",
           "lang": "ca",
@@ -7277,6 +8837,102 @@
             {
               "key": "no",
               "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.eu",
+          "language": "eu",
+          "lang": "eu",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "kaixo"
+            },
+            {
+              "key": "thanks",
+              "word": "eskerrik asko"
+            },
+            {
+              "key": "bye",
+              "word": "agur"
+            },
+            {
+              "key": "yes",
+              "word": "bai"
+            },
+            {
+              "key": "no",
+              "word": "ez"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.gl",
+          "language": "gl",
+          "lang": "gl",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "ola"
+            },
+            {
+              "key": "thanks",
+              "word": "grazas"
+            },
+            {
+              "key": "bye",
+              "word": "adeus"
+            },
+            {
+              "key": "yes",
+              "word": "si"
+            },
+            {
+              "key": "no",
+              "word": "non"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.oc",
+          "language": "oc",
+          "lang": "oc",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "bonjorn"
+            },
+            {
+              "key": "thanks",
+              "word": "mercé"
+            },
+            {
+              "key": "bye",
+              "word": "al reveire"
+            },
+            {
+              "key": "yes",
+              "word": "òc"
+            },
+            {
+              "key": "no",
+              "word": "non"
             }
           ],
           "source": {
@@ -7398,6 +9054,34 @@
           "source": {
             "name": "Wiktionary",
             "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.om",
+          "language": "om",
+          "lang": "om",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "akkam"
+            },
+            {
+              "key": "thanks",
+              "word": "galatoomi"
+            },
+            {
+              "key": "bye",
+              "word": "nagaatti"
+            },
+            {
+              "key": "no",
+              "word": "lakkii"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful phrases in Oromo",
+            "url": "https://www.omniglot.com/language/phrases/oromo.htm"
           }
         },
         {
@@ -7712,6 +9396,38 @@
       ],
       "phraseSets": [
         {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
           "id": "phrases.fj",
           "language": "fj",
           "lang": "fj",
@@ -7840,7 +9556,40 @@
           }
         }
       ],
-      "phraseSets": []
+      "phraseSets": [
+        {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        }
+      ]
     },
     {
       "code": "FR",
@@ -7934,6 +9683,34 @@
       ],
       "phraseSets": [
         {
+          "id": "phrases.br",
+          "language": "br",
+          "lang": "br",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "thanks",
+              "word": "trugarez"
+            },
+            {
+              "key": "bye",
+              "word": "kenavo"
+            },
+            {
+              "key": "yes",
+              "word": "ya"
+            },
+            {
+              "key": "no",
+              "word": "nann"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
           "id": "phrases.ca",
           "language": "ca",
           "lang": "ca",
@@ -7966,6 +9743,66 @@
           }
         },
         {
+          "id": "phrases.co",
+          "language": "co",
+          "lang": "co",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "bonghjornu"
+            },
+            {
+              "key": "thanks",
+              "word": "grazie"
+            },
+            {
+              "key": "bye",
+              "word": "avvedeci"
+            },
+            {
+              "key": "yes",
+              "word": "iè"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Corsican phrases",
+            "url": "https://www.omniglot.com/language/phrases/corsican.php"
+          }
+        },
+        {
+          "id": "phrases.eu",
+          "language": "eu",
+          "lang": "eu",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "kaixo"
+            },
+            {
+              "key": "thanks",
+              "word": "eskerrik asko"
+            },
+            {
+              "key": "bye",
+              "word": "agur"
+            },
+            {
+              "key": "yes",
+              "word": "bai"
+            },
+            {
+              "key": "no",
+              "word": "ez"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
           "id": "phrases.fr",
           "language": "fr",
           "lang": "fr",
@@ -7990,6 +9827,126 @@
             {
               "key": "no",
               "word": "non"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.frp",
+          "language": "frp",
+          "lang": "frp",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "bonjorn"
+            },
+            {
+              "key": "thanks",
+              "word": "marci"
+            },
+            {
+              "key": "bye",
+              "word": "a revêre"
+            },
+            {
+              "key": "yes",
+              "word": "ouè"
+            },
+            {
+              "key": "no",
+              "word": "nan"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary: Franco-Provençal interjections",
+            "url": "https://en.wiktionary.org/wiki/Category:Franco-Provençal_interjections"
+          }
+        },
+        {
+          "id": "phrases.oc",
+          "language": "oc",
+          "lang": "oc",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "bonjorn"
+            },
+            {
+              "key": "thanks",
+              "word": "mercé"
+            },
+            {
+              "key": "bye",
+              "word": "al reveire"
+            },
+            {
+              "key": "yes",
+              "word": "òc"
+            },
+            {
+              "key": "no",
+              "word": "non"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.pcd",
+          "language": "pcd",
+          "lang": "pcd",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "bojour"
+            },
+            {
+              "key": "thanks",
+              "word": "marci"
+            },
+            {
+              "key": "bye",
+              "word": "adè"
+            },
+            {
+              "key": "yes",
+              "word": "oui"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful phrases in Picard",
+            "url": "https://www.omniglot.com/language/phrases/picard.htm"
+          }
+        },
+        {
+          "id": "phrases.wa",
+          "language": "wa",
+          "lang": "wa",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "bondjoû"
+            },
+            {
+              "key": "thanks",
+              "word": "merci"
+            },
+            {
+              "key": "bye",
+              "word": "årvey"
+            },
+            {
+              "key": "yes",
+              "word": "oyi"
             }
           ],
           "source": {
@@ -8220,6 +10177,70 @@
       ],
       "phraseSets": [
         {
+          "id": "phrases.cy",
+          "language": "cy",
+          "lang": "cy",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "helo"
+            },
+            {
+              "key": "thanks",
+              "word": "diolch"
+            },
+            {
+              "key": "bye",
+              "word": "hwyl fawr"
+            },
+            {
+              "key": "yes",
+              "word": "ie"
+            },
+            {
+              "key": "no",
+              "word": "na"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
           "id": "phrases.ga",
           "language": "ga",
           "lang": "ga",
@@ -8245,6 +10266,38 @@
           "source": {
             "name": "Wiktionary",
             "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.sco",
+          "language": "sco",
+          "lang": "sco",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hullo"
+            },
+            {
+              "key": "thanks",
+              "word": "thank ye"
+            },
+            {
+              "key": "bye",
+              "word": "guidbye"
+            },
+            {
+              "key": "yes",
+              "word": "aye"
+            },
+            {
+              "key": "no",
+              "word": "naw"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Scots phrases",
+            "url": "https://www.omniglot.com/language/phrases/scots.php"
           }
         }
       ]
@@ -8334,7 +10387,40 @@
           }
         }
       ],
-      "phraseSets": []
+      "phraseSets": [
+        {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        }
+      ]
     },
     {
       "code": "GE",
@@ -8459,6 +10545,38 @@
             "name": "Wiktionary",
             "url": "https://en.wiktionary.org/wiki/hello"
           }
+        },
+        {
+          "id": "phrases.os",
+          "language": "os",
+          "lang": "os",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "салам",
+              "transliteration": "salam"
+            },
+            {
+              "key": "thanks",
+              "word": "бузныг",
+              "transliteration": "buznyg"
+            },
+            {
+              "key": "yes",
+              "word": "о",
+              "transliteration": "o"
+            },
+            {
+              "key": "no",
+              "word": "нӕ",
+              "transliteration": "næ"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
         }
       ]
     },
@@ -8547,6 +10665,66 @@
         }
       ],
       "phraseSets": [
+        {
+          "id": "phrases.ee",
+          "language": "ee",
+          "lang": "ee",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "thanks",
+              "word": "akpe"
+            },
+            {
+              "key": "bye",
+              "word": "hede nyuie"
+            },
+            {
+              "key": "yes",
+              "word": "e"
+            },
+            {
+              "key": "no",
+              "word": "ao"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Ewe phrases",
+            "url": "https://www.omniglot.com/language/phrases/ewe.php"
+          }
+        },
+        {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
         {
           "id": "phrases.ha",
           "language": "ha",
@@ -8654,7 +10832,100 @@
           }
         }
       ],
-      "phraseSets": []
+      "phraseSets": [
+        {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.kri",
+          "language": "kri",
+          "lang": "kri",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "kushɛ"
+            },
+            {
+              "key": "thanks",
+              "word": "tɛnki"
+            },
+            {
+              "key": "bye",
+              "word": "a de go"
+            },
+            {
+              "key": "yes",
+              "word": "yɛs"
+            },
+            {
+              "key": "no",
+              "word": "nɔ"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful phrases in Krio",
+            "url": "https://www.omniglot.com/language/phrases/krio.htm"
+          }
+        },
+        {
+          "id": "phrases.wo",
+          "language": "wo",
+          "lang": "wo",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "na nga def"
+            },
+            {
+              "key": "bye",
+              "word": "ba beneen"
+            },
+            {
+              "key": "yes",
+              "word": "waaw"
+            },
+            {
+              "key": "no",
+              "word": "déedéet"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful phrases in Wolof",
+            "url": "https://www.omniglot.com/language/phrases/wolof.php"
+          }
+        }
+      ]
     },
     {
       "code": "GN",
@@ -8896,6 +11167,34 @@
             {
               "key": "no",
               "word": "non"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.ig",
+          "language": "ig",
+          "lang": "ig",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "kedu"
+            },
+            {
+              "key": "thanks",
+              "word": "daalụ"
+            },
+            {
+              "key": "yes",
+              "word": "ee"
+            },
+            {
+              "key": "no",
+              "word": "mba"
             }
           ],
           "source": {
@@ -9169,6 +11468,34 @@
             "name": "Wiktionary",
             "url": "https://en.wiktionary.org/wiki/hello"
           }
+        },
+        {
+          "id": "phrases.quc",
+          "language": "quc",
+          "lang": "quc",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "thanks",
+              "word": "maltyox"
+            },
+            {
+              "key": "bye",
+              "word": "jeb'a'"
+            },
+            {
+              "key": "yes",
+              "word": "je'"
+            },
+            {
+              "key": "no",
+              "word": "maj"
+            }
+          ],
+          "source": {
+            "name": "UT Austin COERLL, Chqeta'maj le qach'ab'al K'iche': Greetings",
+            "url": "https://tzij.coerll.utexas.edu/?p=24"
+          }
         }
       ]
     },
@@ -9344,7 +11671,40 @@
           }
         }
       ],
-      "phraseSets": []
+      "phraseSets": [
+        {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        }
+      ]
     },
     {
       "code": "HN",
@@ -9869,6 +12229,34 @@
       ],
       "phraseSets": [
         {
+          "id": "phrases.ban",
+          "language": "ban",
+          "lang": "ban",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "om swastiastu"
+            },
+            {
+              "key": "thanks",
+              "word": "suksma"
+            },
+            {
+              "key": "yes",
+              "word": "nggih"
+            },
+            {
+              "key": "no",
+              "word": "ten"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Balinese phrases",
+            "url": "https://www.omniglot.com/language/phrases/balinese.htm"
+          }
+        },
+        {
           "id": "phrases.id",
           "language": "id",
           "lang": "id",
@@ -9898,6 +12286,62 @@
           "source": {
             "name": "Wiktionary",
             "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.jv",
+          "language": "jv",
+          "lang": "jv",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "halo"
+            },
+            {
+              "key": "thanks",
+              "word": "matur nuwun"
+            },
+            {
+              "key": "yes",
+              "word": "iya"
+            },
+            {
+              "key": "no",
+              "word": "ora"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary: matur nuwun (Javanese)",
+            "url": "https://en.wiktionary.org/wiki/matur_nuwun"
+          }
+        },
+        {
+          "id": "phrases.su",
+          "language": "su",
+          "lang": "su",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "sampurasun"
+            },
+            {
+              "key": "thanks",
+              "word": "nuhun"
+            },
+            {
+              "key": "yes",
+              "word": "enya"
+            },
+            {
+              "key": "no",
+              "word": "henteu"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Sundanese phrases",
+            "url": "https://www.omniglot.com/language/phrases/sundanese.php"
           }
         },
         {
@@ -10011,6 +12455,38 @@
       ],
       "phraseSets": [
         {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
           "id": "phrases.ga",
           "language": "ga",
           "lang": "ga",
@@ -10036,6 +12512,38 @@
           "source": {
             "name": "Wiktionary",
             "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.sco",
+          "language": "sco",
+          "lang": "sco",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hullo"
+            },
+            {
+              "key": "thanks",
+              "word": "thank ye"
+            },
+            {
+              "key": "bye",
+              "word": "guidbye"
+            },
+            {
+              "key": "yes",
+              "word": "aye"
+            },
+            {
+              "key": "no",
+              "word": "naw"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Scots phrases",
+            "url": "https://www.omniglot.com/language/phrases/scots.php"
           }
         }
       ]
@@ -10277,6 +12785,70 @@
           }
         },
         {
+          "id": "phrases.bo",
+          "language": "bo",
+          "lang": "bo",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "བཀྲ་ཤིས་བདེ་ལེགས",
+              "transliteration": "bkra shis bde legs"
+            },
+            {
+              "key": "thanks",
+              "word": "ཐུགས་རྗེ་ཆེ",
+              "transliteration": "thugs rje che"
+            },
+            {
+              "key": "bye",
+              "word": "ག་ལེ་ཕེབས",
+              "transliteration": "ga le phebs"
+            },
+            {
+              "key": "no",
+              "word": "ལགས་མ་རེད",
+              "transliteration": "lags ma red"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
           "id": "phrases.hi",
           "language": "hi",
           "lang": "hi",
@@ -10311,6 +12883,43 @@
           "source": {
             "name": "Wiktionary",
             "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.mr",
+          "language": "mr",
+          "lang": "mr",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "नमस्कार",
+              "transliteration": "namaskār"
+            },
+            {
+              "key": "thanks",
+              "word": "धन्यवाद",
+              "transliteration": "dhanyavād"
+            },
+            {
+              "key": "bye",
+              "word": "पुन्हा भेटू",
+              "transliteration": "punhā bheṭū"
+            },
+            {
+              "key": "yes",
+              "word": "हो",
+              "transliteration": "ho"
+            },
+            {
+              "key": "no",
+              "word": "नाही",
+              "transliteration": "nāhī"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Marathi phrases",
+            "url": "https://www.omniglot.com/language/phrases/marathi.php"
           }
         },
         {
@@ -10351,6 +12960,75 @@
           }
         },
         {
+          "id": "phrases.pa",
+          "language": "pa",
+          "lang": "pa",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ",
+              "transliteration": "sat srī akāl"
+            },
+            {
+              "key": "thanks",
+              "word": "ਸ਼ੁਕਰੀਆ",
+              "transliteration": "śukrīā"
+            },
+            {
+              "key": "bye",
+              "word": "ਰੱਬ ਰਾਖਾ",
+              "transliteration": "rabb rākhā"
+            },
+            {
+              "key": "yes",
+              "word": "ਹਾਂ",
+              "transliteration": "hā̃"
+            },
+            {
+              "key": "no",
+              "word": "ਨਹੀਂ",
+              "transliteration": "nahī̃"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.sd",
+          "language": "sd",
+          "lang": "sd",
+          "dir": "rtl",
+          "words": [
+            {
+              "key": "hello",
+              "word": "سلام",
+              "transliteration": "salāmu"
+            },
+            {
+              "key": "thanks",
+              "word": "مهرباني",
+              "transliteration": "mahirbānī"
+            },
+            {
+              "key": "bye",
+              "word": "چڱو",
+              "transliteration": "chango"
+            },
+            {
+              "key": "no",
+              "word": "نه",
+              "transliteration": "na"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Sindhi phrases",
+            "url": "https://www.omniglot.com/language/phrases/sindhi.htm"
+          }
+        },
+        {
           "id": "phrases.ta",
           "language": "ta",
           "lang": "ta",
@@ -10380,6 +13058,38 @@
               "key": "no",
               "word": "இல்லை",
               "transliteration": "illai"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.te",
+          "language": "te",
+          "lang": "te",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "నమస్కారం",
+              "transliteration": "namaskāraṁ"
+            },
+            {
+              "key": "thanks",
+              "word": "ధన్యవాదాలు",
+              "transliteration": "dhanyavādālu"
+            },
+            {
+              "key": "yes",
+              "word": "అవును",
+              "transliteration": "avunu"
+            },
+            {
+              "key": "no",
+              "word": "కాదు",
+              "transliteration": "kādu"
             }
           ],
           "source": {
@@ -10584,6 +13294,38 @@
             "name": "Wiktionary",
             "url": "https://en.wiktionary.org/wiki/hello"
           }
+        },
+        {
+          "id": "phrases.ku",
+          "language": "ku",
+          "lang": "ku",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "silav"
+            },
+            {
+              "key": "thanks",
+              "word": "spas"
+            },
+            {
+              "key": "bye",
+              "word": "bi xatirê te"
+            },
+            {
+              "key": "yes",
+              "word": "erê"
+            },
+            {
+              "key": "no",
+              "word": "na"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary: bi xatirê te (Northern Kurdish)",
+            "url": "https://en.wiktionary.org/wiki/bi_xatir%C3%AA_te"
+          }
         }
       ]
     },
@@ -10723,6 +13465,38 @@
           "source": {
             "name": "Wiktionary",
             "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.ku",
+          "language": "ku",
+          "lang": "ku",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "silav"
+            },
+            {
+              "key": "thanks",
+              "word": "spas"
+            },
+            {
+              "key": "bye",
+              "word": "bi xatirê te"
+            },
+            {
+              "key": "yes",
+              "word": "erê"
+            },
+            {
+              "key": "no",
+              "word": "na"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary: bi xatirê te (Northern Kurdish)",
+            "url": "https://en.wiktionary.org/wiki/bi_xatir%C3%AA_te"
           }
         }
       ]
@@ -10986,6 +13760,98 @@
           }
         },
         {
+          "id": "phrases.co",
+          "language": "co",
+          "lang": "co",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "bonghjornu"
+            },
+            {
+              "key": "thanks",
+              "word": "grazie"
+            },
+            {
+              "key": "bye",
+              "word": "avvedeci"
+            },
+            {
+              "key": "yes",
+              "word": "iè"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Corsican phrases",
+            "url": "https://www.omniglot.com/language/phrases/corsican.php"
+          }
+        },
+        {
+          "id": "phrases.frp",
+          "language": "frp",
+          "lang": "frp",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "bonjorn"
+            },
+            {
+              "key": "thanks",
+              "word": "marci"
+            },
+            {
+              "key": "bye",
+              "word": "a revêre"
+            },
+            {
+              "key": "yes",
+              "word": "ouè"
+            },
+            {
+              "key": "no",
+              "word": "nan"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary: Franco-Provençal interjections",
+            "url": "https://en.wiktionary.org/wiki/Category:Franco-Provençal_interjections"
+          }
+        },
+        {
+          "id": "phrases.fur",
+          "language": "fur",
+          "lang": "fur",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "mandi"
+            },
+            {
+              "key": "thanks",
+              "word": "graciis"
+            },
+            {
+              "key": "bye",
+              "word": "ariviodisi"
+            },
+            {
+              "key": "yes",
+              "word": "sì"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Friulian phrases",
+            "url": "https://www.omniglot.com/language/phrases/friulian.php"
+          }
+        },
+        {
           "id": "phrases.it",
           "language": "it",
           "lang": "it",
@@ -11006,6 +13872,126 @@
             {
               "key": "yes",
               "word": "sì"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.nap",
+          "language": "nap",
+          "lang": "nap",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "uè"
+            },
+            {
+              "key": "bye",
+              "word": "ce verimmo"
+            },
+            {
+              "key": "yes",
+              "word": "eine"
+            },
+            {
+              "key": "no",
+              "word": "none"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.oc",
+          "language": "oc",
+          "lang": "oc",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "bonjorn"
+            },
+            {
+              "key": "thanks",
+              "word": "mercé"
+            },
+            {
+              "key": "bye",
+              "word": "al reveire"
+            },
+            {
+              "key": "yes",
+              "word": "òc"
+            },
+            {
+              "key": "no",
+              "word": "non"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.sc",
+          "language": "sc",
+          "lang": "sc",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "salude"
+            },
+            {
+              "key": "thanks",
+              "word": "gratzias"
+            },
+            {
+              "key": "bye",
+              "word": "adiosu"
+            },
+            {
+              "key": "yes",
+              "word": "eja"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful phrases in Sardinian",
+            "url": "https://www.omniglot.com/language/phrases/sardinian.php"
+          }
+        },
+        {
+          "id": "phrases.scn",
+          "language": "scn",
+          "lang": "scn",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "salutamu"
+            },
+            {
+              "key": "thanks",
+              "word": "grazzi"
+            },
+            {
+              "key": "yes",
+              "word": "se"
             },
             {
               "key": "no",
@@ -11093,7 +14079,40 @@
           }
         }
       ],
-      "phraseSets": []
+      "phraseSets": [
+        {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        }
+      ]
     },
     {
       "code": "JO",
@@ -11425,6 +14444,154 @@
       ],
       "phraseSets": [
         {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.ki",
+          "language": "ki",
+          "lang": "ki",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "wĩ mwega"
+            },
+            {
+              "key": "thanks",
+              "word": "nĩ wega"
+            },
+            {
+              "key": "yes",
+              "word": "ĩĩ"
+            },
+            {
+              "key": "no",
+              "word": "aca"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary: nĩ wega (Kikuyu)",
+            "url": "https://en.wiktionary.org/wiki/n%C4%A9_wega"
+          }
+        },
+        {
+          "id": "phrases.luo",
+          "language": "luo",
+          "lang": "luo",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "misawa"
+            },
+            {
+              "key": "thanks",
+              "word": "erokamano"
+            },
+            {
+              "key": "bye",
+              "word": "oriti"
+            },
+            {
+              "key": "yes",
+              "word": "ee"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Dholuo phrases",
+            "url": "https://www.omniglot.com/language/phrases/dholuo.htm"
+          }
+        },
+        {
+          "id": "phrases.mas",
+          "language": "mas",
+          "lang": "mas",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "sʉ́pa"
+            },
+            {
+              "key": "thanks",
+              "word": "ashê"
+            },
+            {
+              "key": "bye",
+              "word": "olesére"
+            },
+            {
+              "key": "yes",
+              "word": "eé"
+            },
+            {
+              "key": "no",
+              "word": "á'ā"
+            }
+          ],
+          "source": {
+            "name": "University of Oregon: Maa (Maasai) Lexicon",
+            "url": "https://pages.uoregon.edu/maasai/Maa%20Lexicon/lexicon/main.htm"
+          }
+        },
+        {
+          "id": "phrases.om",
+          "language": "om",
+          "lang": "om",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "akkam"
+            },
+            {
+              "key": "thanks",
+              "word": "galatoomi"
+            },
+            {
+              "key": "bye",
+              "word": "nagaatti"
+            },
+            {
+              "key": "no",
+              "word": "lakkii"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful phrases in Oromo",
+            "url": "https://www.omniglot.com/language/phrases/oromo.htm"
+          }
+        },
+        {
           "id": "phrases.so",
           "language": "so",
           "lang": "so",
@@ -11640,6 +14807,43 @@
               "key": "no",
               "word": "нет",
               "transliteration": "net"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.ug",
+          "language": "ug",
+          "lang": "ug",
+          "dir": "rtl",
+          "words": [
+            {
+              "key": "hello",
+              "word": "سالام",
+              "transliteration": "salam"
+            },
+            {
+              "key": "thanks",
+              "word": "رەھمەت",
+              "transliteration": "rehmet"
+            },
+            {
+              "key": "bye",
+              "word": "خوش",
+              "transliteration": "xosh"
+            },
+            {
+              "key": "yes",
+              "word": "ھەئە",
+              "transliteration": "he'e"
+            },
+            {
+              "key": "no",
+              "word": "ياق",
+              "transliteration": "yaq"
             }
           ],
           "source": {
@@ -11878,6 +15082,38 @@
         }
       ],
       "phraseSets": [
+        {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
         {
           "id": "phrases.gil",
           "language": "gil",
@@ -12145,7 +15381,40 @@
           }
         }
       ],
-      "phraseSets": []
+      "phraseSets": [
+        {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        }
+      ]
     },
     {
       "code": "KP",
@@ -12662,6 +15931,43 @@
             "name": "Wiktionary",
             "url": "https://en.wiktionary.org/wiki/hello"
           }
+        },
+        {
+          "id": "phrases.ug",
+          "language": "ug",
+          "lang": "ug",
+          "dir": "rtl",
+          "words": [
+            {
+              "key": "hello",
+              "word": "سالام",
+              "transliteration": "salam"
+            },
+            {
+              "key": "thanks",
+              "word": "رەھمەت",
+              "transliteration": "rehmet"
+            },
+            {
+              "key": "bye",
+              "word": "خوش",
+              "transliteration": "xosh"
+            },
+            {
+              "key": "yes",
+              "word": "ھەئە",
+              "transliteration": "he'e"
+            },
+            {
+              "key": "no",
+              "word": "ياق",
+              "transliteration": "yaq"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
         }
       ]
     },
@@ -12737,6 +16043,34 @@
         }
       ],
       "phraseSets": [
+        {
+          "id": "phrases.hmn",
+          "language": "hmn",
+          "lang": "hmn",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "nyob zoo"
+            },
+            {
+              "key": "thanks",
+              "word": "ua tsaug"
+            },
+            {
+              "key": "bye",
+              "word": "sib ntsib dua"
+            },
+            {
+              "key": "yes",
+              "word": "yog"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary: nyob zoo (White Hmong)",
+            "url": "https://en.wiktionary.org/wiki/nyob_zoo"
+          }
+        },
         {
           "id": "phrases.lo",
           "language": "lo",
@@ -12992,7 +16326,40 @@
           }
         }
       ],
-      "phraseSets": []
+      "phraseSets": [
+        {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        }
+      ]
     },
     {
       "code": "LI",
@@ -13093,7 +16460,40 @@
           }
         }
       ],
-      "phraseSets": []
+      "phraseSets": [
+        {
+          "id": "phrases.de",
+          "language": "de",
+          "lang": "de",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hallo"
+            },
+            {
+              "key": "thanks",
+              "word": "danke"
+            },
+            {
+              "key": "bye",
+              "word": "auf Wiedersehen"
+            },
+            {
+              "key": "yes",
+              "word": "ja"
+            },
+            {
+              "key": "no",
+              "word": "nein"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        }
+      ]
     },
     {
       "code": "LK",
@@ -13311,7 +16711,77 @@
           }
         }
       ],
-      "phraseSets": []
+      "phraseSets": [
+        {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.vai",
+          "language": "vai",
+          "lang": "vai",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "ꘋꕯ ꖬꕎ ꘃꗡ ꗪ ꔤ ꕮ",
+              "transliteration": "ŋna suwa kɛɛ ɓɛ i ma"
+            },
+            {
+              "key": "thanks",
+              "word": "ꔤ ꕒꔤꕪ",
+              "transliteration": "i ɓaika"
+            },
+            {
+              "key": "bye",
+              "word": "ꘀꗡ ꕮ",
+              "transliteration": "jɛɛ ma"
+            },
+            {
+              "key": "yes",
+              "word": "ꗡꗥ",
+              "transliteration": "ɛhɛ̃"
+            },
+            {
+              "key": "no",
+              "word": "ꔉꔒ",
+              "transliteration": "kpele"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful phrases in Vai",
+            "url": "https://www.omniglot.com/language/phrases/vai.htm"
+          }
+        }
+      ]
     },
     {
       "code": "LS",
@@ -13394,6 +16864,38 @@
         }
       ],
       "phraseSets": [
+        {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
         {
           "id": "phrases.st",
           "language": "st",
@@ -13558,6 +17060,38 @@
             "name": "Wiktionary",
             "url": "https://en.wiktionary.org/wiki/hello"
           }
+        },
+        {
+          "id": "phrases.sgs",
+          "language": "sgs",
+          "lang": "sgs",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "svēks"
+            },
+            {
+              "key": "thanks",
+              "word": "diēkou"
+            },
+            {
+              "key": "bye",
+              "word": "sudėivo"
+            },
+            {
+              "key": "yes",
+              "word": "je"
+            },
+            {
+              "key": "no",
+              "word": "ne"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Samogitian phrases",
+            "url": "https://www.omniglot.com/language/phrases/samogitian.htm"
+          }
         }
       ]
     },
@@ -13631,6 +17165,38 @@
         }
       ],
       "phraseSets": [
+        {
+          "id": "phrases.de",
+          "language": "de",
+          "lang": "de",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hallo"
+            },
+            {
+              "key": "thanks",
+              "word": "danke"
+            },
+            {
+              "key": "bye",
+              "word": "auf Wiedersehen"
+            },
+            {
+              "key": "yes",
+              "word": "ja"
+            },
+            {
+              "key": "no",
+              "word": "nein"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
         {
           "id": "phrases.fr",
           "language": "fr",
@@ -13768,6 +17334,34 @@
         }
       ],
       "phraseSets": [
+        {
+          "id": "phrases.ltg",
+          "language": "ltg",
+          "lang": "ltg",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "vasaļs"
+            },
+            {
+              "key": "bye",
+              "word": "vysa loba"
+            },
+            {
+              "key": "yes",
+              "word": "nui"
+            },
+            {
+              "key": "no",
+              "word": "nā"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Hello in many languages",
+            "url": "https://www.omniglot.com/language/phrases/hello.htm"
+          }
+        },
         {
           "id": "phrases.lv",
           "language": "lv",
@@ -14172,6 +17766,38 @@
             {
               "key": "yes",
               "word": "oui"
+            },
+            {
+              "key": "no",
+              "word": "non"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.oc",
+          "language": "oc",
+          "lang": "oc",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "bonjorn"
+            },
+            {
+              "key": "thanks",
+              "word": "mercé"
+            },
+            {
+              "key": "bye",
+              "word": "al reveire"
+            },
+            {
+              "key": "yes",
+              "word": "òc"
             },
             {
               "key": "no",
@@ -14716,6 +18342,38 @@
       ],
       "phraseSets": [
         {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
           "id": "phrases.mh",
           "language": "mh",
           "lang": "mh",
@@ -15103,6 +18761,34 @@
       ],
       "phraseSets": [
         {
+          "id": "phrases.hmn",
+          "language": "hmn",
+          "lang": "hmn",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "nyob zoo"
+            },
+            {
+              "key": "thanks",
+              "word": "ua tsaug"
+            },
+            {
+              "key": "bye",
+              "word": "sib ntsib dua"
+            },
+            {
+              "key": "yes",
+              "word": "yog"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary: nyob zoo (White Hmong)",
+            "url": "https://en.wiktionary.org/wiki/nyob_zoo"
+          }
+        },
+        {
           "id": "phrases.my",
           "language": "my",
           "lang": "my",
@@ -15272,6 +18958,38 @@
       ],
       "phraseSets": [
         {
+          "id": "phrases.bua",
+          "language": "bua",
+          "lang": "bua",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "thanks",
+              "word": "баярлаа",
+              "transliteration": "bayarlaa"
+            },
+            {
+              "key": "bye",
+              "word": "баяртай",
+              "transliteration": "bayartai"
+            },
+            {
+              "key": "yes",
+              "word": "тиимэ",
+              "transliteration": "tiime"
+            },
+            {
+              "key": "no",
+              "word": "үгы",
+              "transliteration": "ügy"
+            }
+          ],
+          "source": {
+            "name": "Folkways Today: Talking Buryat phrasebook",
+            "url": "https://folkways.today/talking-buryat-phrasebook/"
+          }
+        },
+        {
           "id": "phrases.mn",
           "language": "mn",
           "lang": "mn",
@@ -15421,6 +19139,34 @@
             "name": "Wiktionary",
             "url": "https://en.wiktionary.org/wiki/hello"
           }
+        },
+        {
+          "id": "phrases.wo",
+          "language": "wo",
+          "lang": "wo",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "na nga def"
+            },
+            {
+              "key": "bye",
+              "word": "ba beneen"
+            },
+            {
+              "key": "yes",
+              "word": "waaw"
+            },
+            {
+              "key": "no",
+              "word": "déedéet"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful phrases in Wolof",
+            "url": "https://www.omniglot.com/language/phrases/wolof.php"
+          }
         }
       ]
     },
@@ -15500,6 +19246,38 @@
         }
       ],
       "phraseSets": [
+        {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
         {
           "id": "phrases.mt",
           "language": "mt",
@@ -15603,6 +19381,38 @@
         }
       ],
       "phraseSets": [
+        {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
         {
           "id": "phrases.fr",
           "language": "fr",
@@ -15868,6 +19678,38 @@
       ],
       "phraseSets": [
         {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
           "id": "phrases.ny",
           "language": "ny",
           "lang": "ny",
@@ -15893,6 +19735,38 @@
           "source": {
             "name": "Wiktionary",
             "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.tum",
+          "language": "tum",
+          "lang": "tum",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "monile"
+            },
+            {
+              "key": "thanks",
+              "word": "yewo"
+            },
+            {
+              "key": "bye",
+              "word": "paweme"
+            },
+            {
+              "key": "yes",
+              "word": "enya"
+            },
+            {
+              "key": "no",
+              "word": "yayi"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful phrases in Tumbuka",
+            "url": "https://www.omniglot.com/language/phrases/tumbuka.php"
           }
         }
       ]
@@ -16098,6 +19972,34 @@
         }
       ],
       "phraseSets": [
+        {
+          "id": "phrases.jv",
+          "language": "jv",
+          "lang": "jv",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "halo"
+            },
+            {
+              "key": "thanks",
+              "word": "matur nuwun"
+            },
+            {
+              "key": "yes",
+              "word": "iya"
+            },
+            {
+              "key": "no",
+              "word": "ora"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary: matur nuwun (Javanese)",
+            "url": "https://en.wiktionary.org/wiki/matur_nuwun"
+          }
+        },
         {
           "id": "phrases.ms",
           "language": "ms",
@@ -16485,6 +20387,94 @@
           }
         },
         {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.kj",
+          "language": "kj",
+          "lang": "kj",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "ongiini"
+            },
+            {
+              "key": "thanks",
+              "word": "tangi"
+            },
+            {
+              "key": "bye",
+              "word": "kala po nawa"
+            },
+            {
+              "key": "yes",
+              "word": "ee"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful phrases in Oshiwambo (Oshikwanyama)",
+            "url": "https://www.omniglot.com/language/phrases/oshiwambo.htm"
+          }
+        },
+        {
+          "id": "phrases.naq",
+          "language": "naq",
+          "lang": "naq",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "thanks",
+              "word": "gangans"
+            },
+            {
+              "key": "bye",
+              "word": "ǃgâise ǃgûre"
+            },
+            {
+              "key": "yes",
+              "word": "î"
+            },
+            {
+              "key": "no",
+              "word": "hî-î"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Khoekhoe (Nama) phrases",
+            "url": "https://www.omniglot.com/language/phrases/khoekhoe.htm"
+          }
+        },
+        {
           "id": "phrases.tn",
           "language": "tn",
           "lang": "tn",
@@ -16749,6 +20739,38 @@
       ],
       "phraseSets": [
         {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
           "id": "phrases.ha",
           "language": "ha",
           "lang": "ha",
@@ -16778,6 +20800,90 @@
           "source": {
             "name": "Omniglot: Useful Hausa phrases",
             "url": "https://www.omniglot.com/language/phrases/hausa.php"
+          }
+        },
+        {
+          "id": "phrases.ig",
+          "language": "ig",
+          "lang": "ig",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "kedu"
+            },
+            {
+              "key": "thanks",
+              "word": "daalụ"
+            },
+            {
+              "key": "yes",
+              "word": "ee"
+            },
+            {
+              "key": "no",
+              "word": "mba"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.tiv",
+          "language": "tiv",
+          "lang": "tiv",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "m sugh u"
+            },
+            {
+              "key": "bye",
+              "word": "saa shie u gen"
+            },
+            {
+              "key": "yes",
+              "word": "een"
+            },
+            {
+              "key": "no",
+              "word": "ei"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful phrases in Tiv",
+            "url": "https://www.omniglot.com/language/phrases/tiv.htm"
+          }
+        },
+        {
+          "id": "phrases.yo",
+          "language": "yo",
+          "lang": "yo",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "ẹ pẹ̀lẹ́"
+            },
+            {
+              "key": "thanks",
+              "word": "ẹ ṣé"
+            },
+            {
+              "key": "yes",
+              "word": "bẹ́ẹ̀ ni"
+            },
+            {
+              "key": "no",
+              "word": "rárá"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
           }
         }
       ]
@@ -16962,6 +21068,98 @@
         }
       ],
       "phraseSets": [
+        {
+          "id": "phrases.fy",
+          "language": "fy",
+          "lang": "fy",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hallo"
+            },
+            {
+              "key": "thanks",
+              "word": "tankewol"
+            },
+            {
+              "key": "bye",
+              "word": "oant sjen"
+            },
+            {
+              "key": "yes",
+              "word": "ja"
+            },
+            {
+              "key": "no",
+              "word": "nee"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.li",
+          "language": "li",
+          "lang": "li",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hallo"
+            },
+            {
+              "key": "thanks",
+              "word": "merci"
+            },
+            {
+              "key": "bye",
+              "word": "adieje"
+            },
+            {
+              "key": "yes",
+              "word": "jao"
+            },
+            {
+              "key": "no",
+              "word": "nae"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful phrases in Limburgish",
+            "url": "https://www.omniglot.com/language/phrases/limburgish.htm"
+          }
+        },
+        {
+          "id": "phrases.nds",
+          "language": "nds",
+          "lang": "nds",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "moin"
+            },
+            {
+              "key": "thanks",
+              "word": "dank di"
+            },
+            {
+              "key": "bye",
+              "word": "tschüüs"
+            },
+            {
+              "key": "yes",
+              "word": "jo"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Low Saxon phrases",
+            "url": "https://www.omniglot.com/language/phrases/lowsaxon.php"
+          }
+        },
         {
           "id": "phrases.nl",
           "language": "nl",
@@ -17255,6 +21453,38 @@
       ],
       "phraseSets": [
         {
+          "id": "phrases.bo",
+          "language": "bo",
+          "lang": "bo",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "བཀྲ་ཤིས་བདེ་ལེགས",
+              "transliteration": "bkra shis bde legs"
+            },
+            {
+              "key": "thanks",
+              "word": "ཐུགས་རྗེ་ཆེ",
+              "transliteration": "thugs rje che"
+            },
+            {
+              "key": "bye",
+              "word": "ག་ལེ་ཕེབས",
+              "transliteration": "ga le phebs"
+            },
+            {
+              "key": "no",
+              "word": "ལགས་མ་རེད",
+              "transliteration": "lags ma red"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
           "id": "phrases.ne",
           "language": "ne",
           "lang": "ne",
@@ -17369,6 +21599,38 @@
         }
       ],
       "phraseSets": [
+        {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
         {
           "id": "phrases.na",
           "language": "na",
@@ -17490,6 +21752,38 @@
         }
       ],
       "phraseSets": [
+        {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
         {
           "id": "phrases.mi",
           "language": "mi",
@@ -18024,6 +22318,38 @@
       ],
       "phraseSets": [
         {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
           "id": "phrases.tpi",
           "language": "tpi",
           "lang": "tpi",
@@ -18135,6 +22461,66 @@
         }
       ],
       "phraseSets": [
+        {
+          "id": "phrases.ceb",
+          "language": "ceb",
+          "lang": "ceb",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "thanks",
+              "word": "salamat"
+            },
+            {
+              "key": "bye",
+              "word": "babay"
+            },
+            {
+              "key": "yes",
+              "word": "oo"
+            },
+            {
+              "key": "no",
+              "word": "dili"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary: oo (Cebuano)",
+            "url": "https://en.wiktionary.org/wiki/oo#Cebuano"
+          }
+        },
+        {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
         {
           "id": "phrases.fil",
           "language": "fil",
@@ -18267,6 +22653,75 @@
       ],
       "phraseSets": [
         {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.pa",
+          "language": "pa",
+          "lang": "pa",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ",
+              "transliteration": "sat srī akāl"
+            },
+            {
+              "key": "thanks",
+              "word": "ਸ਼ੁਕਰੀਆ",
+              "transliteration": "śukrīā"
+            },
+            {
+              "key": "bye",
+              "word": "ਰੱਬ ਰਾਖਾ",
+              "transliteration": "rabb rākhā"
+            },
+            {
+              "key": "yes",
+              "word": "ਹਾਂ",
+              "transliteration": "hā̃"
+            },
+            {
+              "key": "no",
+              "word": "ਨਹੀਂ",
+              "transliteration": "nahī̃"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
           "id": "phrases.ps",
           "language": "ps",
           "lang": "ps",
@@ -18296,6 +22751,38 @@
           "source": {
             "name": "Wiktionary",
             "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.sd",
+          "language": "sd",
+          "lang": "sd",
+          "dir": "rtl",
+          "words": [
+            {
+              "key": "hello",
+              "word": "سلام",
+              "transliteration": "salāmu"
+            },
+            {
+              "key": "thanks",
+              "word": "مهرباني",
+              "transliteration": "mahirbānī"
+            },
+            {
+              "key": "bye",
+              "word": "چڱو",
+              "transliteration": "chango"
+            },
+            {
+              "key": "no",
+              "word": "نه",
+              "transliteration": "na"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Sindhi phrases",
+            "url": "https://www.omniglot.com/language/phrases/sindhi.htm"
           }
         },
         {
@@ -18413,6 +22900,38 @@
       ],
       "phraseSets": [
         {
+          "id": "phrases.csb",
+          "language": "csb",
+          "lang": "csb",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "witôj"
+            },
+            {
+              "key": "thanks",
+              "word": "dzãkùjã"
+            },
+            {
+              "key": "bye",
+              "word": "do ùzdrzeniô"
+            },
+            {
+              "key": "yes",
+              "word": "jo"
+            },
+            {
+              "key": "no",
+              "word": "nié"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Kashubian phrases",
+            "url": "https://www.omniglot.com/language/phrases/kashubian.htm"
+          }
+        },
+        {
           "id": "phrases.pl",
           "language": "pl",
           "lang": "pl",
@@ -18442,6 +22961,34 @@
           "source": {
             "name": "Wiktionary",
             "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.szl",
+          "language": "szl",
+          "lang": "szl",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "thanks",
+              "word": "dziynki"
+            },
+            {
+              "key": "bye",
+              "word": "pyrsk"
+            },
+            {
+              "key": "yes",
+              "word": "ja"
+            },
+            {
+              "key": "no",
+              "word": "niy"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary: dziynki",
+            "url": "https://en.wiktionary.org/wiki/dziynki"
           }
         }
       ]
@@ -18630,6 +23177,38 @@
       ],
       "phraseSets": [
         {
+          "id": "phrases.mwl",
+          "language": "mwl",
+          "lang": "mwl",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "oulá"
+            },
+            {
+              "key": "thanks",
+              "word": "oubrigado"
+            },
+            {
+              "key": "bye",
+              "word": "adius"
+            },
+            {
+              "key": "yes",
+              "word": "si"
+            },
+            {
+              "key": "no",
+              "word": "nó"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Mirandese phrases",
+            "url": "https://www.omniglot.com/language/phrases/mirandese.htm"
+          }
+        },
+        {
           "id": "phrases.pt",
           "language": "pt",
           "lang": "pt",
@@ -18728,6 +23307,38 @@
         }
       ],
       "phraseSets": [
+        {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
         {
           "id": "phrases.pau",
           "language": "pau",
@@ -19371,6 +23982,102 @@
       ],
       "phraseSets": [
         {
+          "id": "phrases.ba",
+          "language": "ba",
+          "lang": "ba",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "сәләм",
+              "transliteration": "säläm"
+            },
+            {
+              "key": "thanks",
+              "word": "рәхмәт",
+              "transliteration": "räxmät"
+            },
+            {
+              "key": "yes",
+              "word": "эйе",
+              "transliteration": "eye"
+            },
+            {
+              "key": "no",
+              "word": "юҡ",
+              "transliteration": "yuq"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.bua",
+          "language": "bua",
+          "lang": "bua",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "thanks",
+              "word": "баярлаа",
+              "transliteration": "bayarlaa"
+            },
+            {
+              "key": "bye",
+              "word": "баяртай",
+              "transliteration": "bayartai"
+            },
+            {
+              "key": "yes",
+              "word": "тиимэ",
+              "transliteration": "tiime"
+            },
+            {
+              "key": "no",
+              "word": "үгы",
+              "transliteration": "ügy"
+            }
+          ],
+          "source": {
+            "name": "Folkways Today: Talking Buryat phrasebook",
+            "url": "https://folkways.today/talking-buryat-phrasebook/"
+          }
+        },
+        {
+          "id": "phrases.os",
+          "language": "os",
+          "lang": "os",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "салам",
+              "transliteration": "salam"
+            },
+            {
+              "key": "thanks",
+              "word": "бузныг",
+              "transliteration": "buznyg"
+            },
+            {
+              "key": "yes",
+              "word": "о",
+              "transliteration": "o"
+            },
+            {
+              "key": "no",
+              "word": "нӕ",
+              "transliteration": "næ"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
           "id": "phrases.ru",
           "language": "ru",
           "lang": "ru",
@@ -19405,6 +24112,43 @@
           "source": {
             "name": "Wiktionary",
             "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.sah",
+          "language": "sah",
+          "lang": "sah",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "дорообо",
+              "transliteration": "doroobo"
+            },
+            {
+              "key": "thanks",
+              "word": "баһыыба",
+              "transliteration": "bahïïba"
+            },
+            {
+              "key": "bye",
+              "word": "көрсүөххэ дылы",
+              "transliteration": "körsüöxxe dïlï"
+            },
+            {
+              "key": "yes",
+              "word": "сөп",
+              "transliteration": "söp"
+            },
+            {
+              "key": "no",
+              "word": "суох",
+              "transliteration": "suox"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful phrases in Sakha",
+            "url": "https://www.omniglot.com/language/phrases/sakha.php"
           }
         }
       ]
@@ -19481,6 +24225,38 @@
         }
       ],
       "phraseSets": [
+        {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
         {
           "id": "phrases.fr",
           "language": "fr",
@@ -19771,6 +24547,38 @@
       ],
       "phraseSets": [
         {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
           "id": "phrases.gil",
           "language": "gil",
           "lang": "gil",
@@ -19800,6 +24608,38 @@
           "source": {
             "name": "Omniglot: Useful Kiribati phrases",
             "url": "https://www.omniglot.com/language/phrases/kiribati.htm"
+          }
+        },
+        {
+          "id": "phrases.pis",
+          "language": "pis",
+          "lang": "pis",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "halo"
+            },
+            {
+              "key": "thanks",
+              "word": "tangio"
+            },
+            {
+              "key": "bye",
+              "word": "gudbae"
+            },
+            {
+              "key": "yes",
+              "word": "ia"
+            },
+            {
+              "key": "no",
+              "word": "nomoa"
+            }
+          ],
+          "source": {
+            "name": "Jourdan \u0026 Maebiru, Pijin: A trilingual cultural dictionary (Pacific Linguistics 526, ANU)",
+            "url": "https://openresearch-repository.anu.edu.au/bitstream/1885/146147/1/PL-526.pdf"
           }
         }
       ]
@@ -19900,6 +24740,38 @@
           "source": {
             "name": "Wiktionary: Seychellois Creole interjections",
             "url": "https://en.wiktionary.org/wiki/Category:Seychellois_Creole_interjections"
+          }
+        },
+        {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
           }
         },
         {
@@ -20044,6 +24916,38 @@
               "key": "no",
               "word": "لا",
               "transliteration": "lā"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
             }
           ],
           "source": {
@@ -20272,6 +25176,38 @@
         }
       ],
       "phraseSets": [
+        {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
         {
           "id": "phrases.ms",
           "language": "ms",
@@ -20660,7 +25596,109 @@
           }
         }
       ],
-      "phraseSets": []
+      "phraseSets": [
+        {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.kri",
+          "language": "kri",
+          "lang": "kri",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "kushɛ"
+            },
+            {
+              "key": "thanks",
+              "word": "tɛnki"
+            },
+            {
+              "key": "bye",
+              "word": "a de go"
+            },
+            {
+              "key": "yes",
+              "word": "yɛs"
+            },
+            {
+              "key": "no",
+              "word": "nɔ"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful phrases in Krio",
+            "url": "https://www.omniglot.com/language/phrases/krio.htm"
+          }
+        },
+        {
+          "id": "phrases.vai",
+          "language": "vai",
+          "lang": "vai",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "ꘋꕯ ꖬꕎ ꘃꗡ ꗪ ꔤ ꕮ",
+              "transliteration": "ŋna suwa kɛɛ ɓɛ i ma"
+            },
+            {
+              "key": "thanks",
+              "word": "ꔤ ꕒꔤꕪ",
+              "transliteration": "i ɓaika"
+            },
+            {
+              "key": "bye",
+              "word": "ꘀꗡ ꕮ",
+              "transliteration": "jɛɛ ma"
+            },
+            {
+              "key": "yes",
+              "word": "ꗡꗥ",
+              "transliteration": "ɛhɛ̃"
+            },
+            {
+              "key": "no",
+              "word": "ꔉꔒ",
+              "transliteration": "kpele"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful phrases in Vai",
+            "url": "https://www.omniglot.com/language/phrases/vai.htm"
+          }
+        }
+      ]
     },
     {
       "code": "SM",
@@ -20881,6 +25919,34 @@
             "name": "Wiktionary",
             "url": "https://en.wiktionary.org/wiki/hello"
           }
+        },
+        {
+          "id": "phrases.wo",
+          "language": "wo",
+          "lang": "wo",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "na nga def"
+            },
+            {
+              "key": "bye",
+              "word": "ba beneen"
+            },
+            {
+              "key": "yes",
+              "word": "waaw"
+            },
+            {
+              "key": "no",
+              "word": "déedéet"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful phrases in Wolof",
+            "url": "https://www.omniglot.com/language/phrases/wolof.php"
+          }
         }
       ]
     },
@@ -20995,6 +26061,34 @@
           }
         },
         {
+          "id": "phrases.om",
+          "language": "om",
+          "lang": "om",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "akkam"
+            },
+            {
+              "key": "thanks",
+              "word": "galatoomi"
+            },
+            {
+              "key": "bye",
+              "word": "nagaatti"
+            },
+            {
+              "key": "no",
+              "word": "lakkii"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful phrases in Oromo",
+            "url": "https://www.omniglot.com/language/phrases/oromo.htm"
+          }
+        },
+        {
           "id": "phrases.so",
           "language": "so",
           "lang": "so",
@@ -21101,6 +26195,34 @@
       ],
       "phraseSets": [
         {
+          "id": "phrases.jv",
+          "language": "jv",
+          "lang": "jv",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "halo"
+            },
+            {
+              "key": "thanks",
+              "word": "matur nuwun"
+            },
+            {
+              "key": "yes",
+              "word": "iya"
+            },
+            {
+              "key": "no",
+              "word": "ora"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary: matur nuwun (Javanese)",
+            "url": "https://en.wiktionary.org/wiki/matur_nuwun"
+          }
+        },
+        {
           "id": "phrases.nl",
           "language": "nl",
           "lang": "nl",
@@ -21130,6 +26252,38 @@
           "source": {
             "name": "Wiktionary",
             "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.srn",
+          "language": "srn",
+          "lang": "srn",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "odi"
+            },
+            {
+              "key": "thanks",
+              "word": "danki"
+            },
+            {
+              "key": "bye",
+              "word": "adyosi"
+            },
+            {
+              "key": "yes",
+              "word": "iya"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary: Sranan Tongo interjections",
+            "url": "https://en.wiktionary.org/wiki/Category:Sranan_Tongo_interjections"
           }
         }
       ]
@@ -21218,7 +26372,40 @@
           }
         }
       ],
-      "phraseSets": []
+      "phraseSets": [
+        {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        }
+      ]
     },
     {
       "code": "ST",
@@ -21554,6 +26741,38 @@
             "name": "Wiktionary",
             "url": "https://en.wiktionary.org/wiki/hello"
           }
+        },
+        {
+          "id": "phrases.ku",
+          "language": "ku",
+          "lang": "ku",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "silav"
+            },
+            {
+              "key": "thanks",
+              "word": "spas"
+            },
+            {
+              "key": "bye",
+              "word": "bi xatirê te"
+            },
+            {
+              "key": "yes",
+              "word": "erê"
+            },
+            {
+              "key": "no",
+              "word": "na"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary: bi xatirê te (Northern Kurdish)",
+            "url": "https://en.wiktionary.org/wiki/bi_xatir%C3%AA_te"
+          }
         }
       ]
     },
@@ -21639,6 +26858,38 @@
         }
       ],
       "phraseSets": [
+        {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
         {
           "id": "phrases.ss",
           "language": "ss",
@@ -21992,6 +27243,34 @@
       ],
       "phraseSets": [
         {
+          "id": "phrases.ee",
+          "language": "ee",
+          "lang": "ee",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "thanks",
+              "word": "akpe"
+            },
+            {
+              "key": "bye",
+              "word": "hede nyuie"
+            },
+            {
+              "key": "yes",
+              "word": "e"
+            },
+            {
+              "key": "no",
+              "word": "ao"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Ewe phrases",
+            "url": "https://www.omniglot.com/language/phrases/ewe.php"
+          }
+        },
+        {
           "id": "phrases.fr",
           "language": "fr",
           "lang": "fr",
@@ -22016,6 +27295,34 @@
             {
               "key": "no",
               "word": "non"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.yo",
+          "language": "yo",
+          "lang": "yo",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "ẹ pẹ̀lẹ́"
+            },
+            {
+              "key": "thanks",
+              "word": "ẹ ṣé"
+            },
+            {
+              "key": "yes",
+              "word": "bẹ́ẹ̀ ni"
+            },
+            {
+              "key": "no",
+              "word": "rárá"
             }
           ],
           "source": {
@@ -22120,6 +27427,34 @@
         }
       ],
       "phraseSets": [
+        {
+          "id": "phrases.hmn",
+          "language": "hmn",
+          "lang": "hmn",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "nyob zoo"
+            },
+            {
+              "key": "thanks",
+              "word": "ua tsaug"
+            },
+            {
+              "key": "bye",
+              "word": "sib ntsib dua"
+            },
+            {
+              "key": "yes",
+              "word": "yog"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary: nyob zoo (White Hmong)",
+            "url": "https://en.wiktionary.org/wiki/nyob_zoo"
+          }
+        },
         {
           "id": "phrases.km",
           "language": "km",
@@ -22351,6 +27686,43 @@
               "key": "no",
               "word": "на",
               "transliteration": "na"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.ug",
+          "language": "ug",
+          "lang": "ug",
+          "dir": "rtl",
+          "words": [
+            {
+              "key": "hello",
+              "word": "سالام",
+              "transliteration": "salam"
+            },
+            {
+              "key": "thanks",
+              "word": "رەھمەت",
+              "transliteration": "rehmet"
+            },
+            {
+              "key": "bye",
+              "word": "خوش",
+              "transliteration": "xosh"
+            },
+            {
+              "key": "yes",
+              "word": "ھەئە",
+              "transliteration": "he'e"
+            },
+            {
+              "key": "no",
+              "word": "ياق",
+              "transliteration": "yaq"
             }
           ],
           "source": {
@@ -22791,6 +28163,38 @@
       ],
       "phraseSets": [
         {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
           "id": "phrases.to",
           "language": "to",
           "lang": "to",
@@ -22926,6 +28330,38 @@
       ],
       "phraseSets": [
         {
+          "id": "phrases.ku",
+          "language": "ku",
+          "lang": "ku",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "silav"
+            },
+            {
+              "key": "thanks",
+              "word": "spas"
+            },
+            {
+              "key": "bye",
+              "word": "bi xatirê te"
+            },
+            {
+              "key": "yes",
+              "word": "erê"
+            },
+            {
+              "key": "no",
+              "word": "na"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary: bi xatirê te (Northern Kurdish)",
+            "url": "https://en.wiktionary.org/wiki/bi_xatir%C3%AA_te"
+          }
+        },
+        {
           "id": "phrases.tr",
           "language": "tr",
           "lang": "tr",
@@ -22955,6 +28391,34 @@
           "source": {
             "name": "Wiktionary",
             "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.zza",
+          "language": "zza",
+          "lang": "zza",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "selam"
+            },
+            {
+              "key": "bye",
+              "word": "xatir bê to"
+            },
+            {
+              "key": "yes",
+              "word": "e"
+            },
+            {
+              "key": "no",
+              "word": "nê"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful phrases in Zazaki",
+            "url": "https://www.omniglot.com/language/phrases/zazaki.php"
           }
         }
       ]
@@ -23033,7 +28497,40 @@
           }
         }
       ],
-      "phraseSets": []
+      "phraseSets": [
+        {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        }
+      ]
     },
     {
       "code": "TV",
@@ -23124,6 +28621,38 @@
         }
       ],
       "phraseSets": [
+        {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
         {
           "id": "phrases.gil",
           "language": "gil",
@@ -23377,6 +28906,130 @@
       ],
       "phraseSets": [
         {
+          "id": "phrases.bem",
+          "language": "bem",
+          "lang": "bem",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "mwapoleni"
+            },
+            {
+              "key": "thanks",
+              "word": "natotela"
+            },
+            {
+              "key": "bye",
+              "word": "shaleenipo"
+            },
+            {
+              "key": "yes",
+              "word": "ee"
+            },
+            {
+              "key": "no",
+              "word": "awe"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful phrases in Bemba",
+            "url": "https://www.omniglot.com/language/phrases/bemba.htm"
+          }
+        },
+        {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.luo",
+          "language": "luo",
+          "lang": "luo",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "misawa"
+            },
+            {
+              "key": "thanks",
+              "word": "erokamano"
+            },
+            {
+              "key": "bye",
+              "word": "oriti"
+            },
+            {
+              "key": "yes",
+              "word": "ee"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Dholuo phrases",
+            "url": "https://www.omniglot.com/language/phrases/dholuo.htm"
+          }
+        },
+        {
+          "id": "phrases.mas",
+          "language": "mas",
+          "lang": "mas",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "sʉ́pa"
+            },
+            {
+              "key": "thanks",
+              "word": "ashê"
+            },
+            {
+              "key": "bye",
+              "word": "olesére"
+            },
+            {
+              "key": "yes",
+              "word": "eé"
+            },
+            {
+              "key": "no",
+              "word": "á'ā"
+            }
+          ],
+          "source": {
+            "name": "University of Oregon: Maa (Maasai) Lexicon",
+            "url": "https://pages.uoregon.edu/maasai/Maa%20Lexicon/lexicon/main.htm"
+          }
+        },
+        {
           "id": "phrases.sw",
           "language": "sw",
           "lang": "sw",
@@ -23406,6 +29059,38 @@
           "source": {
             "name": "Wiktionary",
             "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.tum",
+          "language": "tum",
+          "lang": "tum",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "monile"
+            },
+            {
+              "key": "thanks",
+              "word": "yewo"
+            },
+            {
+              "key": "bye",
+              "word": "paweme"
+            },
+            {
+              "key": "yes",
+              "word": "enya"
+            },
+            {
+              "key": "no",
+              "word": "yayi"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful phrases in Tumbuka",
+            "url": "https://www.omniglot.com/language/phrases/tumbuka.php"
           }
         }
       ]
@@ -23610,6 +29295,70 @@
       ],
       "phraseSets": [
         {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.lg",
+          "language": "lg",
+          "lang": "lg",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "oli otya"
+            },
+            {
+              "key": "thanks",
+              "word": "weebale"
+            },
+            {
+              "key": "bye",
+              "word": "weeraba"
+            },
+            {
+              "key": "yes",
+              "word": "yee"
+            },
+            {
+              "key": "no",
+              "word": "nedda"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful phrases in Luganda",
+            "url": "https://www.omniglot.com/language/phrases/luganda.htm"
+          }
+        },
+        {
           "id": "phrases.rw",
           "language": "rw",
           "lang": "rw",
@@ -23790,6 +29539,139 @@
       ],
       "phraseSets": [
         {
+          "id": "phrases.chr",
+          "language": "chr",
+          "lang": "chr",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "ᎣᏏᏲ",
+              "transliteration": "osiyo"
+            },
+            {
+              "key": "thanks",
+              "word": "ᏩᏙ",
+              "transliteration": "wado"
+            },
+            {
+              "key": "bye",
+              "word": "ᏙᎾᏓᎪᎲ",
+              "transliteration": "donadagohv"
+            },
+            {
+              "key": "yes",
+              "word": "ᎥᎥ",
+              "transliteration": "vv"
+            },
+            {
+              "key": "no",
+              "word": "Ꮭ",
+              "transliteration": "tla"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.cr",
+          "language": "cr",
+          "lang": "cr",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "ᑖᓂᓯ",
+              "transliteration": "tânisi"
+            },
+            {
+              "key": "thanks",
+              "word": "ᑭᓇᓈᐢᑯᒥᑎᐣ",
+              "transliteration": "kinanâskomitin"
+            },
+            {
+              "key": "yes",
+              "word": "ᐁᐦᐊ",
+              "transliteration": "êha"
+            },
+            {
+              "key": "no",
+              "word": "ᓇᒨᔭ",
+              "transliteration": "namôya"
+            }
+          ],
+          "source": {
+            "name": "itwêwina Plains Cree Dictionary (University of Alberta ALTLab)",
+            "url": "https://itwewina.altlab.app/search?q=t%C3%A2nisi"
+          }
+        },
+        {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.haw",
+          "language": "haw",
+          "lang": "haw",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "aloha"
+            },
+            {
+              "key": "thanks",
+              "word": "mahalo"
+            },
+            {
+              "key": "bye",
+              "word": "a hui hou"
+            },
+            {
+              "key": "yes",
+              "word": "ʻae"
+            },
+            {
+              "key": "no",
+              "word": "ʻaʻole"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary: ʻae (Hawaiian)",
+            "url": "https://en.wiktionary.org/wiki/ʻae"
+          }
+        },
+        {
           "id": "phrases.ht",
           "language": "ht",
           "lang": "ht",
@@ -23819,6 +29701,122 @@
           "source": {
             "name": "Wiktionary",
             "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.lkt",
+          "language": "lkt",
+          "lang": "lkt",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "thanks",
+              "word": "philámayaye"
+            },
+            {
+              "key": "bye",
+              "word": "tókša akhé"
+            },
+            {
+              "key": "yes",
+              "word": "háŋ"
+            },
+            {
+              "key": "no",
+              "word": "hiyá"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary: philámayaye (Lakota)",
+            "url": "https://en.wiktionary.org/wiki/phil%C3%A1mayaye"
+          }
+        },
+        {
+          "id": "phrases.nv",
+          "language": "nv",
+          "lang": "nv",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "yáʼátʼééh"
+            },
+            {
+              "key": "thanks",
+              "word": "ahéheeʼ"
+            },
+            {
+              "key": "bye",
+              "word": "hágoóneeʼ"
+            },
+            {
+              "key": "yes",
+              "word": "aooʼ"
+            },
+            {
+              "key": "no",
+              "word": "dooda"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.oj",
+          "language": "oj",
+          "lang": "oj",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "boozhoo"
+            },
+            {
+              "key": "thanks",
+              "word": "miigwech"
+            },
+            {
+              "key": "bye",
+              "word": "giga-waabamin"
+            },
+            {
+              "key": "no",
+              "word": "gaawiin"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.pdc",
+          "language": "pdc",
+          "lang": "pdc",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "guder Daag"
+            },
+            {
+              "key": "thanks",
+              "word": "danki"
+            },
+            {
+              "key": "yes",
+              "word": "ya"
+            },
+            {
+              "key": "no",
+              "word": "nee"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful phrases in Pennsylvania German",
+            "url": "https://www.omniglot.com/language/phrases/pennsylvaniagerman.htm"
           }
         }
       ]
@@ -23996,6 +29994,43 @@
         }
       ],
       "phraseSets": [
+        {
+          "id": "phrases.ug",
+          "language": "ug",
+          "lang": "ug",
+          "dir": "rtl",
+          "words": [
+            {
+              "key": "hello",
+              "word": "سالام",
+              "transliteration": "salam"
+            },
+            {
+              "key": "thanks",
+              "word": "رەھمەت",
+              "transliteration": "rehmet"
+            },
+            {
+              "key": "bye",
+              "word": "خوش",
+              "transliteration": "xosh"
+            },
+            {
+              "key": "yes",
+              "word": "ھەئە",
+              "transliteration": "he'e"
+            },
+            {
+              "key": "no",
+              "word": "ياق",
+              "transliteration": "yaq"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
         {
           "id": "phrases.uz",
           "language": "uz",
@@ -24261,7 +30296,40 @@
           }
         }
       ],
-      "phraseSets": []
+      "phraseSets": [
+        {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        }
+      ]
     },
     {
       "code": "VE",
@@ -24440,6 +30508,34 @@
       ],
       "phraseSets": [
         {
+          "id": "phrases.hmn",
+          "language": "hmn",
+          "lang": "hmn",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "nyob zoo"
+            },
+            {
+              "key": "thanks",
+              "word": "ua tsaug"
+            },
+            {
+              "key": "bye",
+              "word": "sib ntsib dua"
+            },
+            {
+              "key": "yes",
+              "word": "yog"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary: nyob zoo (White Hmong)",
+            "url": "https://en.wiktionary.org/wiki/nyob_zoo"
+          }
+        },
+        {
           "id": "phrases.km",
           "language": "km",
           "lang": "km",
@@ -24606,6 +30702,38 @@
           }
         },
         {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
           "id": "phrases.fr",
           "language": "fr",
           "lang": "fr",
@@ -24736,6 +30864,38 @@
         }
       ],
       "phraseSets": [
+        {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
         {
           "id": "phrases.sm",
           "language": "sm",
@@ -25175,6 +31335,94 @@
           }
         },
         {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.naq",
+          "language": "naq",
+          "lang": "naq",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "thanks",
+              "word": "gangans"
+            },
+            {
+              "key": "bye",
+              "word": "ǃgâise ǃgûre"
+            },
+            {
+              "key": "yes",
+              "word": "î"
+            },
+            {
+              "key": "no",
+              "word": "hî-î"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Khoekhoe (Nama) phrases",
+            "url": "https://www.omniglot.com/language/phrases/khoekhoe.htm"
+          }
+        },
+        {
+          "id": "phrases.nd",
+          "language": "nd",
+          "lang": "nd",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "salibonani"
+            },
+            {
+              "key": "thanks",
+              "word": "ngiyabonga"
+            },
+            {
+              "key": "bye",
+              "word": "lisale kuhle"
+            },
+            {
+              "key": "yes",
+              "word": "ye"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Northern Ndebele (Zimbabwe) phrases",
+            "url": "https://www.omniglot.com/language/phrases/sindebele.php"
+          }
+        },
+        {
           "id": "phrases.nr",
           "language": "nr",
           "lang": "nr",
@@ -25550,6 +31798,70 @@
       ],
       "phraseSets": [
         {
+          "id": "phrases.bem",
+          "language": "bem",
+          "lang": "bem",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "mwapoleni"
+            },
+            {
+              "key": "thanks",
+              "word": "natotela"
+            },
+            {
+              "key": "bye",
+              "word": "shaleenipo"
+            },
+            {
+              "key": "yes",
+              "word": "ee"
+            },
+            {
+              "key": "no",
+              "word": "awe"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful phrases in Bemba",
+            "url": "https://www.omniglot.com/language/phrases/bemba.htm"
+          }
+        },
+        {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
           "id": "phrases.ny",
           "language": "ny",
           "lang": "ny",
@@ -25575,6 +31887,38 @@
           "source": {
             "name": "Wiktionary",
             "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.tum",
+          "language": "tum",
+          "lang": "tum",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "monile"
+            },
+            {
+              "key": "thanks",
+              "word": "yewo"
+            },
+            {
+              "key": "bye",
+              "word": "paweme"
+            },
+            {
+              "key": "yes",
+              "word": "enya"
+            },
+            {
+              "key": "no",
+              "word": "yayi"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful phrases in Tumbuka",
+            "url": "https://www.omniglot.com/language/phrases/tumbuka.php"
           }
         }
       ]
@@ -25659,6 +32003,66 @@
         }
       ],
       "phraseSets": [
+        {
+          "id": "phrases.en",
+          "language": "en",
+          "lang": "en",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "hello"
+            },
+            {
+              "key": "thanks",
+              "word": "thanks"
+            },
+            {
+              "key": "bye",
+              "word": "bye"
+            },
+            {
+              "key": "yes",
+              "word": "yes"
+            },
+            {
+              "key": "no",
+              "word": "no"
+            }
+          ],
+          "source": {
+            "name": "Wiktionary",
+            "url": "https://en.wiktionary.org/wiki/hello"
+          }
+        },
+        {
+          "id": "phrases.nd",
+          "language": "nd",
+          "lang": "nd",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "salibonani"
+            },
+            {
+              "key": "thanks",
+              "word": "ngiyabonga"
+            },
+            {
+              "key": "bye",
+              "word": "lisale kuhle"
+            },
+            {
+              "key": "yes",
+              "word": "ye"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful Northern Ndebele (Zimbabwe) phrases",
+            "url": "https://www.omniglot.com/language/phrases/sindebele.php"
+          }
+        },
         {
           "id": "phrases.ny",
           "language": "ny",
@@ -25809,6 +32213,38 @@
           "source": {
             "name": "Omniglot: Useful Tsonga phrases",
             "url": "https://www.omniglot.com/language/phrases/tsonga.htm"
+          }
+        },
+        {
+          "id": "phrases.tum",
+          "language": "tum",
+          "lang": "tum",
+          "dir": "ltr",
+          "words": [
+            {
+              "key": "hello",
+              "word": "monile"
+            },
+            {
+              "key": "thanks",
+              "word": "yewo"
+            },
+            {
+              "key": "bye",
+              "word": "paweme"
+            },
+            {
+              "key": "yes",
+              "word": "enya"
+            },
+            {
+              "key": "no",
+              "word": "yayi"
+            }
+          ],
+          "source": {
+            "name": "Omniglot: Useful phrases in Tumbuka",
+            "url": "https://www.omniglot.com/language/phrases/tumbuka.php"
           }
         },
         {

@@ -72,6 +72,34 @@
       "reason": "Transliterations used the IPA letter ʕ; standard romanisation writes ʿayn as ʿ."
     },
     {
+      "id": "phrases.ast",
+      "status": "edited",
+      "hash": "93ae97ee0114",
+      "words": [
+        {
+          "key": "hello",
+          "word": "hola"
+        },
+        {
+          "key": "thanks",
+          "word": "gracies"
+        },
+        {
+          "key": "bye",
+          "word": "adiós"
+        },
+        {
+          "key": "yes",
+          "word": "sí"
+        },
+        {
+          "key": "no",
+          "word": "non"
+        }
+      ],
+      "reason": "'nun' is the Asturian negation particle 'not'; the answer 'no' is 'non' (Wiktionary entry non, Omniglot Asturian phrases)."
+    },
+    {
       "id": "phrases.ay",
       "status": "edited",
       "hash": "20cd0c1c8a08",
@@ -132,6 +160,39 @@
       "reason": "təşəkkür alone is the noun 'gratitude'; the everyday thanks is 'sağ ol'."
     },
     {
+      "id": "phrases.ba",
+      "status": "accepted",
+      "hash": "91fd272247fa"
+    },
+    {
+      "id": "phrases.ban",
+      "status": "edited",
+      "hash": "38ea73cf6fc6",
+      "words": [
+        {
+          "key": "hello",
+          "word": "om swastiastu"
+        },
+        {
+          "key": "thanks",
+          "word": "suksma"
+        },
+        {
+          "key": "yes",
+          "word": "nggih"
+        },
+        {
+          "key": "no",
+          "word": "ten"
+        }
+      ],
+      "reason": "The derived set holds only 1 word; the words come from the cited source.",
+      "source": {
+        "name": "Omniglot: Useful Balinese phrases",
+        "url": "https://www.omniglot.com/language/phrases/balinese.htm"
+      }
+    },
+    {
       "id": "phrases.be",
       "status": "edited",
       "hash": "d5753843f8a9",
@@ -163,6 +224,38 @@
         }
       ],
       "reason": "Transliterations carried stress accents; replaced with the official Belarusian national romanisation."
+    },
+    {
+      "id": "phrases.bem",
+      "status": "written",
+      "words": [
+        {
+          "key": "hello",
+          "word": "mwapoleni"
+        },
+        {
+          "key": "thanks",
+          "word": "natotela"
+        },
+        {
+          "key": "bye",
+          "word": "shaleenipo"
+        },
+        {
+          "key": "yes",
+          "word": "ee"
+        },
+        {
+          "key": "no",
+          "word": "awe"
+        }
+      ],
+      "lang": "bem",
+      "dir": "ltr",
+      "source": {
+        "name": "Omniglot: Useful phrases in Bemba",
+        "url": "https://www.omniglot.com/language/phrases/bemba.htm"
+      }
     },
     {
       "id": "phrases.bg",
@@ -291,14 +384,117 @@
       "reason": "Transliterations 'bidaẏ' and 'hễ' use obscure diacritics; replaced with readable forms matching the other words."
     },
     {
+      "id": "phrases.bo",
+      "status": "accepted",
+      "hash": "9886701f3480"
+    },
+    {
+      "id": "phrases.br",
+      "status": "accepted",
+      "hash": "7d3b52a03bdd"
+    },
+    {
       "id": "phrases.bs",
       "status": "accepted",
       "hash": "e683812b6ec5"
     },
     {
+      "id": "phrases.bua",
+      "status": "written",
+      "words": [
+        {
+          "key": "thanks",
+          "word": "баярлаа",
+          "transliteration": "bayarlaa"
+        },
+        {
+          "key": "bye",
+          "word": "баяртай",
+          "transliteration": "bayartai"
+        },
+        {
+          "key": "yes",
+          "word": "тиимэ",
+          "transliteration": "tiime"
+        },
+        {
+          "key": "no",
+          "word": "үгы",
+          "transliteration": "ügy"
+        }
+      ],
+      "lang": "bua",
+      "dir": "ltr",
+      "source": {
+        "name": "Folkways Today: Talking Buryat phrasebook",
+        "url": "https://folkways.today/talking-buryat-phrasebook/"
+      }
+    },
+    {
       "id": "phrases.ca",
       "status": "accepted",
       "hash": "8ec4cdecff23"
+    },
+    {
+      "id": "phrases.ceb",
+      "status": "edited",
+      "hash": "28114de46fcd",
+      "words": [
+        {
+          "key": "thanks",
+          "word": "salamat"
+        },
+        {
+          "key": "bye",
+          "word": "babay"
+        },
+        {
+          "key": "yes",
+          "word": "oo"
+        },
+        {
+          "key": "no",
+          "word": "dili"
+        }
+      ],
+      "reason": "The derived set holds only 3 words; the words come from the cited source.",
+      "source": {
+        "name": "Wiktionary: oo (Cebuano)",
+        "url": "https://en.wiktionary.org/wiki/oo#Cebuano"
+      }
+    },
+    {
+      "id": "phrases.chr",
+      "status": "edited",
+      "hash": "0810bd54fabe",
+      "words": [
+        {
+          "key": "hello",
+          "word": "ᎣᏏᏲ",
+          "transliteration": "osiyo"
+        },
+        {
+          "key": "thanks",
+          "word": "ᏩᏙ",
+          "transliteration": "wado"
+        },
+        {
+          "key": "bye",
+          "word": "ᏙᎾᏓᎪᎲ",
+          "transliteration": "donadagohv"
+        },
+        {
+          "key": "yes",
+          "word": "ᎥᎥ",
+          "transliteration": "vv"
+        },
+        {
+          "key": "no",
+          "word": "Ꮭ",
+          "transliteration": "tla"
+        }
+      ],
+      "reason": "The everyday thanks is ᏩᏙ wado (Wiktionary table and Omniglot), not ᎠᎾᎵᎮᎵᎬ; ᏝᏃ has no entry, while Ꮭ tla is Wiktionary's attested answer 'no'."
     },
     {
       "id": "phrases.ckb",
@@ -332,6 +528,66 @@
         }
       ],
       "reason": "Only three words; added the certain hello سڵاو and no نا, and fixed the nonstandard ḧ in xwa hafîz."
+    },
+    {
+      "id": "phrases.co",
+      "status": "edited",
+      "hash": "cee9a076ac79",
+      "words": [
+        {
+          "key": "hello",
+          "word": "bonghjornu"
+        },
+        {
+          "key": "thanks",
+          "word": "grazie"
+        },
+        {
+          "key": "bye",
+          "word": "avvedeci"
+        },
+        {
+          "key": "yes",
+          "word": "iè"
+        }
+      ],
+      "reason": "The derived set holds only 3 words; the words come from the cited source.",
+      "source": {
+        "name": "Omniglot: Useful Corsican phrases",
+        "url": "https://www.omniglot.com/language/phrases/corsican.php"
+      }
+    },
+    {
+      "id": "phrases.cr",
+      "status": "written",
+      "words": [
+        {
+          "key": "hello",
+          "word": "ᑖᓂᓯ",
+          "transliteration": "tânisi"
+        },
+        {
+          "key": "thanks",
+          "word": "ᑭᓇᓈᐢᑯᒥᑎᐣ",
+          "transliteration": "kinanâskomitin"
+        },
+        {
+          "key": "yes",
+          "word": "ᐁᐦᐊ",
+          "transliteration": "êha"
+        },
+        {
+          "key": "no",
+          "word": "ᓇᒨᔭ",
+          "transliteration": "namôya"
+        }
+      ],
+      "lang": "cr",
+      "dir": "ltr",
+      "source": {
+        "name": "itwêwina Plains Cree Dictionary (University of Alberta ALTLab)",
+        "url": "https://itwewina.altlab.app/search?q=t%C3%A2nisi"
+      }
     },
     {
       "id": "phrases.crs",
@@ -371,9 +627,51 @@
       "hash": "3e1557db351d"
     },
     {
+      "id": "phrases.csb",
+      "status": "written",
+      "words": [
+        {
+          "key": "hello",
+          "word": "witôj"
+        },
+        {
+          "key": "thanks",
+          "word": "dzãkùjã"
+        },
+        {
+          "key": "bye",
+          "word": "do ùzdrzeniô"
+        },
+        {
+          "key": "yes",
+          "word": "jo"
+        },
+        {
+          "key": "no",
+          "word": "nié"
+        }
+      ],
+      "lang": "csb",
+      "dir": "ltr",
+      "source": {
+        "name": "Omniglot: Useful Kashubian phrases",
+        "url": "https://www.omniglot.com/language/phrases/kashubian.htm"
+      }
+    },
+    {
+      "id": "phrases.cy",
+      "status": "accepted",
+      "hash": "e0b73490dc45"
+    },
+    {
       "id": "phrases.da",
       "status": "accepted",
       "hash": "c0082431fee0"
+    },
+    {
+      "id": "phrases.de",
+      "status": "accepted",
+      "hash": "ddd2c51aefa3"
     },
     {
       "id": "phrases.dv",
@@ -450,9 +748,69 @@
       "reason": "Wiktionary yields one word only, in Wylie; Omniglot gives all five with a readable romanisation."
     },
     {
+      "id": "phrases.ee",
+      "status": "edited",
+      "hash": "1afb96a5eea6",
+      "words": [
+        {
+          "key": "thanks",
+          "word": "akpe"
+        },
+        {
+          "key": "bye",
+          "word": "hede nyuie"
+        },
+        {
+          "key": "yes",
+          "word": "e"
+        },
+        {
+          "key": "no",
+          "word": "ao"
+        }
+      ],
+      "reason": "The derived set holds only 1 word; the words come from the cited source.",
+      "source": {
+        "name": "Omniglot: Useful Ewe phrases",
+        "url": "https://www.omniglot.com/language/phrases/ewe.php"
+      }
+    },
+    {
       "id": "phrases.el",
       "status": "accepted",
       "hash": "a562ad22b5f3"
+    },
+    {
+      "id": "phrases.en",
+      "status": "written",
+      "words": [
+        {
+          "key": "hello",
+          "word": "hello"
+        },
+        {
+          "key": "thanks",
+          "word": "thanks"
+        },
+        {
+          "key": "bye",
+          "word": "bye"
+        },
+        {
+          "key": "yes",
+          "word": "yes"
+        },
+        {
+          "key": "no",
+          "word": "no"
+        }
+      ],
+      "lang": "en",
+      "dir": "ltr",
+      "source": {
+        "name": "Wiktionary",
+        "url": "https://en.wiktionary.org/wiki/hello"
+      }
     },
     {
       "id": "phrases.es",
@@ -463,6 +821,11 @@
       "id": "phrases.et",
       "status": "accepted",
       "hash": "ab87b82f78c0"
+    },
+    {
+      "id": "phrases.eu",
+      "status": "accepted",
+      "hash": "830a7924e53c"
     },
     {
       "id": "phrases.fa",
@@ -584,6 +947,75 @@
       "reason": "'bon vent' is a rare idiom; the everyday French goodbye is 'au revoir'."
     },
     {
+      "id": "phrases.frp",
+      "status": "edited",
+      "hash": "04eb3f796062",
+      "words": [
+        {
+          "key": "hello",
+          "word": "bonjorn"
+        },
+        {
+          "key": "thanks",
+          "word": "marci"
+        },
+        {
+          "key": "bye",
+          "word": "a revêre"
+        },
+        {
+          "key": "yes",
+          "word": "ouè"
+        },
+        {
+          "key": "no",
+          "word": "nan"
+        }
+      ],
+      "reason": "The derived set holds only 2 words; the words come from the cited source.",
+      "source": {
+        "name": "Wiktionary: Franco-Provençal interjections",
+        "url": "https://en.wiktionary.org/wiki/Category:Franco-Provençal_interjections"
+      }
+    },
+    {
+      "id": "phrases.fur",
+      "status": "edited",
+      "hash": "081c4d6503ce",
+      "words": [
+        {
+          "key": "hello",
+          "word": "mandi"
+        },
+        {
+          "key": "thanks",
+          "word": "graciis"
+        },
+        {
+          "key": "bye",
+          "word": "ariviodisi"
+        },
+        {
+          "key": "yes",
+          "word": "sì"
+        },
+        {
+          "key": "no",
+          "word": "no"
+        }
+      ],
+      "reason": "The derived set holds only 3 words; the words come from the cited source.",
+      "source": {
+        "name": "Omniglot: Useful Friulian phrases",
+        "url": "https://www.omniglot.com/language/phrases/friulian.php"
+      }
+    },
+    {
+      "id": "phrases.fy",
+      "status": "accepted",
+      "hash": "b16cad7407b1"
+    },
+    {
       "id": "phrases.ga",
       "status": "accepted",
       "hash": "2188198ffbab"
@@ -619,6 +1051,11 @@
         "url": "https://www.omniglot.com/language/phrases/kiribati.htm"
       },
       "reason": "Wiktionary yields two words only; Omniglot gives bye, yes and no."
+    },
+    {
+      "id": "phrases.gl",
+      "status": "accepted",
+      "hash": "7f1201b519aa"
     },
     {
       "id": "phrases.gn",
@@ -681,6 +1118,38 @@
       "reason": "Wiktionary yields two words only; Omniglot gives all five."
     },
     {
+      "id": "phrases.haw",
+      "status": "edited",
+      "hash": "f625fec7cfa6",
+      "words": [
+        {
+          "key": "hello",
+          "word": "aloha"
+        },
+        {
+          "key": "thanks",
+          "word": "mahalo"
+        },
+        {
+          "key": "bye",
+          "word": "a hui hou"
+        },
+        {
+          "key": "yes",
+          "word": "ʻae"
+        },
+        {
+          "key": "no",
+          "word": "ʻaʻole"
+        }
+      ],
+      "reason": "The derived set holds only 3 words; the words come from the cited source.",
+      "source": {
+        "name": "Wiktionary: ʻae (Hawaiian)",
+        "url": "https://en.wiktionary.org/wiki/ʻae"
+      }
+    },
+    {
       "id": "phrases.he",
       "status": "edited",
       "hash": "4d266f205e31",
@@ -719,6 +1188,34 @@
       "hash": "9a614bac3aab"
     },
     {
+      "id": "phrases.hmn",
+      "status": "written",
+      "words": [
+        {
+          "key": "hello",
+          "word": "nyob zoo"
+        },
+        {
+          "key": "thanks",
+          "word": "ua tsaug"
+        },
+        {
+          "key": "bye",
+          "word": "sib ntsib dua"
+        },
+        {
+          "key": "yes",
+          "word": "yog"
+        }
+      ],
+      "lang": "hmn",
+      "dir": "ltr",
+      "source": {
+        "name": "Wiktionary: nyob zoo (White Hmong)",
+        "url": "https://en.wiktionary.org/wiki/nyob_zoo"
+      }
+    },
+    {
       "id": "phrases.hr",
       "status": "edited",
       "hash": "e683812b6ec5",
@@ -745,6 +1242,38 @@
         }
       ],
       "reason": "'zdravo' is marked as Serbian/Bosnian in Croatia; the everyday Croatian hello is 'bok'."
+    },
+    {
+      "id": "phrases.hsb",
+      "status": "edited",
+      "hash": "539eba3e784e",
+      "words": [
+        {
+          "key": "hello",
+          "word": "dobry dźeń"
+        },
+        {
+          "key": "thanks",
+          "word": "dźakuju so"
+        },
+        {
+          "key": "bye",
+          "word": "božemje"
+        },
+        {
+          "key": "yes",
+          "word": "haj"
+        },
+        {
+          "key": "no",
+          "word": "ně"
+        }
+      ],
+      "reason": "The derived set holds only 3 words; the words come from the cited source.",
+      "source": {
+        "name": "Wiktionary: haj (Upper Sorbian)",
+        "url": "https://en.wiktionary.org/wiki/haj"
+      }
     },
     {
       "id": "phrases.ht",
@@ -790,6 +1319,30 @@
       "hash": "39f25988f5a7"
     },
     {
+      "id": "phrases.ig",
+      "status": "edited",
+      "hash": "c0c0302c8bf4",
+      "words": [
+        {
+          "key": "hello",
+          "word": "kedu"
+        },
+        {
+          "key": "thanks",
+          "word": "daalụ"
+        },
+        {
+          "key": "yes",
+          "word": "ee"
+        },
+        {
+          "key": "no",
+          "word": "mba"
+        }
+      ],
+      "reason": "komẹsia uses ẹ, which the Igbo Ọnwụ alphabet lacks, and no reliable source confirms a standard spelling of the farewell, so bye is dropped. mba is the Igbo no from the no translation table and its Wiktionary entry."
+    },
+    {
       "id": "phrases.is",
       "status": "accepted",
       "hash": "e8a5660e6b47"
@@ -833,6 +1386,34 @@
       "reason": "おはよう means 'good morning'; the everyday hello is こんにちは."
     },
     {
+      "id": "phrases.jv",
+      "status": "edited",
+      "hash": "157c324e10b7",
+      "words": [
+        {
+          "key": "hello",
+          "word": "halo"
+        },
+        {
+          "key": "thanks",
+          "word": "matur nuwun"
+        },
+        {
+          "key": "yes",
+          "word": "iya"
+        },
+        {
+          "key": "no",
+          "word": "ora"
+        }
+      ],
+      "reason": "The derived set holds only 3 words; the words come from the cited source.",
+      "source": {
+        "name": "Wiktionary: matur nuwun (Javanese)",
+        "url": "https://en.wiktionary.org/wiki/matur_nuwun"
+      }
+    },
+    {
       "id": "phrases.ka",
       "status": "edited",
       "hash": "b2716d6f6b59",
@@ -866,6 +1447,90 @@
       "reason": "არ is the negation particle, the answer 'no' is არა; transliterations moved to Georgia's national system instead of ǯ."
     },
     {
+      "id": "phrases.kea",
+      "status": "written",
+      "words": [
+        {
+          "key": "hello",
+          "word": "oi"
+        },
+        {
+          "key": "thanks",
+          "word": "obrigadu"
+        },
+        {
+          "key": "yes",
+          "word": "sin"
+        },
+        {
+          "key": "no",
+          "word": "nau"
+        }
+      ],
+      "lang": "kea",
+      "dir": "ltr",
+      "source": {
+        "name": "Omniglot: Useful phrases in Cape Verdean Creole",
+        "url": "https://www.omniglot.com/language/phrases/capeverdeancreole.htm"
+      }
+    },
+    {
+      "id": "phrases.ki",
+      "status": "edited",
+      "hash": "072e3dfb8090",
+      "words": [
+        {
+          "key": "hello",
+          "word": "wĩ mwega"
+        },
+        {
+          "key": "thanks",
+          "word": "nĩ wega"
+        },
+        {
+          "key": "yes",
+          "word": "ĩĩ"
+        },
+        {
+          "key": "no",
+          "word": "aca"
+        }
+      ],
+      "reason": "The derived set holds only 1 word; the words come from the cited source.",
+      "source": {
+        "name": "Wiktionary: nĩ wega (Kikuyu)",
+        "url": "https://en.wiktionary.org/wiki/n%C4%A9_wega"
+      }
+    },
+    {
+      "id": "phrases.kj",
+      "status": "written",
+      "words": [
+        {
+          "key": "hello",
+          "word": "ongiini"
+        },
+        {
+          "key": "thanks",
+          "word": "tangi"
+        },
+        {
+          "key": "bye",
+          "word": "kala po nawa"
+        },
+        {
+          "key": "yes",
+          "word": "ee"
+        }
+      ],
+      "lang": "kj",
+      "dir": "ltr",
+      "source": {
+        "name": "Omniglot: Useful phrases in Oshiwambo (Oshikwanyama)",
+        "url": "https://www.omniglot.com/language/phrases/oshiwambo.htm"
+      }
+    },
+    {
       "id": "phrases.kk",
       "status": "edited",
       "hash": "b8f89e87cb8f",
@@ -897,6 +1562,11 @@
         }
       ],
       "reason": "'сізге рахмет' is a formal phrase in nonstandard spelling; the everyday thanks is рақмет."
+    },
+    {
+      "id": "phrases.kl",
+      "status": "accepted",
+      "hash": "c2499693406d"
     },
     {
       "id": "phrases.km",
@@ -958,6 +1628,70 @@
         }
       ],
       "reason": "안녕하십니까 and 안녕히 가십시오 are the very formal forms; the everyday forms are 안녕하세요 and 안녕히 가세요."
+    },
+    {
+      "id": "phrases.kri",
+      "status": "edited",
+      "hash": "f65a721bb656",
+      "words": [
+        {
+          "key": "hello",
+          "word": "kushɛ"
+        },
+        {
+          "key": "thanks",
+          "word": "tɛnki"
+        },
+        {
+          "key": "bye",
+          "word": "a de go"
+        },
+        {
+          "key": "yes",
+          "word": "yɛs"
+        },
+        {
+          "key": "no",
+          "word": "nɔ"
+        }
+      ],
+      "reason": "The derived set holds only 2 words; the words come from the cited source.",
+      "source": {
+        "name": "Omniglot: Useful phrases in Krio",
+        "url": "https://www.omniglot.com/language/phrases/krio.htm"
+      }
+    },
+    {
+      "id": "phrases.ku",
+      "status": "written",
+      "words": [
+        {
+          "key": "hello",
+          "word": "silav"
+        },
+        {
+          "key": "thanks",
+          "word": "spas"
+        },
+        {
+          "key": "bye",
+          "word": "bi xatirê te"
+        },
+        {
+          "key": "yes",
+          "word": "erê"
+        },
+        {
+          "key": "no",
+          "word": "na"
+        }
+      ],
+      "lang": "ku",
+      "dir": "ltr",
+      "source": {
+        "name": "Wiktionary: bi xatirê te (Northern Kurdish)",
+        "url": "https://en.wiktionary.org/wiki/bi_xatir%C3%AA_te"
+      }
     },
     {
       "id": "phrases.ky",
@@ -1026,6 +1760,130 @@
       "reason": "Moien is the everyday Luxembourgish greeting (Wiktionary: Moien, interjection); hallo is the shared loan."
     },
     {
+      "id": "phrases.lg",
+      "status": "edited",
+      "hash": "824239e3c973",
+      "words": [
+        {
+          "key": "hello",
+          "word": "oli otya"
+        },
+        {
+          "key": "thanks",
+          "word": "weebale"
+        },
+        {
+          "key": "bye",
+          "word": "weeraba"
+        },
+        {
+          "key": "yes",
+          "word": "yee"
+        },
+        {
+          "key": "no",
+          "word": "nedda"
+        }
+      ],
+      "reason": "The derived set holds only 2 words; the words come from the cited source.",
+      "source": {
+        "name": "Omniglot: Useful phrases in Luganda",
+        "url": "https://www.omniglot.com/language/phrases/luganda.htm"
+      }
+    },
+    {
+      "id": "phrases.li",
+      "status": "edited",
+      "hash": "274cb7efbcc2",
+      "words": [
+        {
+          "key": "hello",
+          "word": "hallo"
+        },
+        {
+          "key": "thanks",
+          "word": "merci"
+        },
+        {
+          "key": "bye",
+          "word": "adieje"
+        },
+        {
+          "key": "yes",
+          "word": "jao"
+        },
+        {
+          "key": "no",
+          "word": "nae"
+        }
+      ],
+      "reason": "The derived set holds only 2 words; the words come from the cited source.",
+      "source": {
+        "name": "Omniglot: Useful phrases in Limburgish",
+        "url": "https://www.omniglot.com/language/phrases/limburgish.htm"
+      }
+    },
+    {
+      "id": "phrases.lkt",
+      "status": "edited",
+      "hash": "40a06c235d61",
+      "words": [
+        {
+          "key": "thanks",
+          "word": "philámayaye"
+        },
+        {
+          "key": "bye",
+          "word": "tókša akhé"
+        },
+        {
+          "key": "yes",
+          "word": "háŋ"
+        },
+        {
+          "key": "no",
+          "word": "hiyá"
+        }
+      ],
+      "reason": "The derived set holds only 2 words; the words come from the cited source.",
+      "source": {
+        "name": "Wiktionary: philámayaye (Lakota)",
+        "url": "https://en.wiktionary.org/wiki/phil%C3%A1mayaye"
+      }
+    },
+    {
+      "id": "phrases.ln",
+      "status": "edited",
+      "hash": "5cb488a34ae8",
+      "words": [
+        {
+          "key": "hello",
+          "word": "mbote"
+        },
+        {
+          "key": "thanks",
+          "word": "melesi"
+        },
+        {
+          "key": "bye",
+          "word": "kende malamu"
+        },
+        {
+          "key": "yes",
+          "word": "ee"
+        },
+        {
+          "key": "no",
+          "word": "te"
+        }
+      ],
+      "reason": "The derived set holds only 1 word; the words come from the cited source.",
+      "source": {
+        "name": "Omniglot: Useful Lingala phrases",
+        "url": "https://www.omniglot.com/language/phrases/lingala.htm"
+      }
+    },
+    {
       "id": "phrases.lo",
       "status": "accepted",
       "hash": "b97c1d9d7b3a"
@@ -1036,9 +1894,97 @@
       "hash": "5f28d8eb7abe"
     },
     {
+      "id": "phrases.ltg",
+      "status": "edited",
+      "hash": "f4b20cea87c7",
+      "words": [
+        {
+          "key": "hello",
+          "word": "vasaļs"
+        },
+        {
+          "key": "bye",
+          "word": "vysa loba"
+        },
+        {
+          "key": "yes",
+          "word": "nui"
+        },
+        {
+          "key": "no",
+          "word": "nā"
+        }
+      ],
+      "reason": "The derived set holds only 2 words; the words come from the cited source.",
+      "source": {
+        "name": "Omniglot: Hello in many languages",
+        "url": "https://www.omniglot.com/language/phrases/hello.htm"
+      }
+    },
+    {
+      "id": "phrases.luo",
+      "status": "edited",
+      "hash": "5dbf8f3e6438",
+      "words": [
+        {
+          "key": "hello",
+          "word": "misawa"
+        },
+        {
+          "key": "thanks",
+          "word": "erokamano"
+        },
+        {
+          "key": "bye",
+          "word": "oriti"
+        },
+        {
+          "key": "yes",
+          "word": "ee"
+        }
+      ],
+      "reason": "The derived set holds only 3 words; the words come from the cited source.",
+      "source": {
+        "name": "Omniglot: Useful Dholuo phrases",
+        "url": "https://www.omniglot.com/language/phrases/dholuo.htm"
+      }
+    },
+    {
       "id": "phrases.lv",
       "status": "accepted",
       "hash": "774a01fb966f"
+    },
+    {
+      "id": "phrases.mas",
+      "status": "edited",
+      "hash": "c1fb85a7c590",
+      "words": [
+        {
+          "key": "hello",
+          "word": "sʉ́pa"
+        },
+        {
+          "key": "thanks",
+          "word": "ashê"
+        },
+        {
+          "key": "bye",
+          "word": "olesére"
+        },
+        {
+          "key": "yes",
+          "word": "eé"
+        },
+        {
+          "key": "no",
+          "word": "á'ā"
+        }
+      ],
+      "reason": "The derived set holds only 1 word; the words come from the cited source.",
+      "source": {
+        "name": "University of Oregon: Maa (Maasai) Lexicon",
+        "url": "https://pages.uoregon.edu/maasai/Maa%20Lexicon/lexicon/main.htm"
+      }
     },
     {
       "id": "phrases.mfe",
@@ -1191,6 +2137,43 @@
       }
     },
     {
+      "id": "phrases.mr",
+      "status": "edited",
+      "hash": "13292d247cbf",
+      "words": [
+        {
+          "key": "hello",
+          "word": "नमस्कार",
+          "transliteration": "namaskār"
+        },
+        {
+          "key": "thanks",
+          "word": "धन्यवाद",
+          "transliteration": "dhanyavād"
+        },
+        {
+          "key": "bye",
+          "word": "पुन्हा भेटू",
+          "transliteration": "punhā bheṭū"
+        },
+        {
+          "key": "yes",
+          "word": "हो",
+          "transliteration": "ho"
+        },
+        {
+          "key": "no",
+          "word": "नाही",
+          "transliteration": "nāhī"
+        }
+      ],
+      "reason": "The derived set holds only 3 words; the words come from the cited source.",
+      "source": {
+        "name": "Omniglot: Useful Marathi phrases",
+        "url": "https://www.omniglot.com/language/phrases/marathi.php"
+      }
+    },
+    {
       "id": "phrases.ms",
       "status": "accepted",
       "hash": "767af7c0d5bf"
@@ -1199,6 +2182,38 @@
       "id": "phrases.mt",
       "status": "accepted",
       "hash": "857f9506b5ae"
+    },
+    {
+      "id": "phrases.mwl",
+      "status": "written",
+      "words": [
+        {
+          "key": "hello",
+          "word": "oulá"
+        },
+        {
+          "key": "thanks",
+          "word": "oubrigado"
+        },
+        {
+          "key": "bye",
+          "word": "adius"
+        },
+        {
+          "key": "yes",
+          "word": "si"
+        },
+        {
+          "key": "no",
+          "word": "nó"
+        }
+      ],
+      "lang": "mwl",
+      "dir": "ltr",
+      "source": {
+        "name": "Omniglot: Useful Mirandese phrases",
+        "url": "https://www.omniglot.com/language/phrases/mirandese.htm"
+      }
     },
     {
       "id": "phrases.my",
@@ -1266,6 +2281,39 @@
       }
     },
     {
+      "id": "phrases.nap",
+      "status": "accepted",
+      "hash": "f7bb8dff4266"
+    },
+    {
+      "id": "phrases.naq",
+      "status": "edited",
+      "hash": "c533c1b27039",
+      "words": [
+        {
+          "key": "thanks",
+          "word": "gangans"
+        },
+        {
+          "key": "bye",
+          "word": "ǃgâise ǃgûre"
+        },
+        {
+          "key": "yes",
+          "word": "î"
+        },
+        {
+          "key": "no",
+          "word": "hî-î"
+        }
+      ],
+      "reason": "The derived set holds only 1 word; the words come from the cited source.",
+      "source": {
+        "name": "Omniglot: Useful Khoekhoe (Nama) phrases",
+        "url": "https://www.omniglot.com/language/phrases/khoekhoe.htm"
+      }
+    },
+    {
       "id": "phrases.nb",
       "status": "edited",
       "hash": "d091c8a7d64b",
@@ -1292,6 +2340,62 @@
         }
       ],
       "reason": "Three words make it invalid; 'adjø' is formal and 'hei'/'ha det' are the everyday forms; adds ja/nei."
+    },
+    {
+      "id": "phrases.nd",
+      "status": "written",
+      "words": [
+        {
+          "key": "hello",
+          "word": "salibonani"
+        },
+        {
+          "key": "thanks",
+          "word": "ngiyabonga"
+        },
+        {
+          "key": "bye",
+          "word": "lisale kuhle"
+        },
+        {
+          "key": "yes",
+          "word": "ye"
+        }
+      ],
+      "lang": "nd",
+      "dir": "ltr",
+      "source": {
+        "name": "Omniglot: Useful Northern Ndebele (Zimbabwe) phrases",
+        "url": "https://www.omniglot.com/language/phrases/sindebele.php"
+      }
+    },
+    {
+      "id": "phrases.nds",
+      "status": "edited",
+      "hash": "319215cd644f",
+      "words": [
+        {
+          "key": "hello",
+          "word": "moin"
+        },
+        {
+          "key": "thanks",
+          "word": "dank di"
+        },
+        {
+          "key": "bye",
+          "word": "tschüüs"
+        },
+        {
+          "key": "yes",
+          "word": "jo"
+        }
+      ],
+      "reason": "The derived set holds only 3 words; the words come from the cited source.",
+      "source": {
+        "name": "Omniglot: Useful Low Saxon phrases",
+        "url": "https://www.omniglot.com/language/phrases/lowsaxon.php"
+      }
     },
     {
       "id": "phrases.ne",
@@ -1424,14 +2528,183 @@
       }
     },
     {
+      "id": "phrases.nv",
+      "status": "accepted",
+      "hash": "3ef2f2024fa6"
+    },
+    {
       "id": "phrases.ny",
       "status": "accepted",
       "hash": "20ecf99005e3"
     },
     {
+      "id": "phrases.oc",
+      "status": "accepted",
+      "hash": "1b3e62c99f03"
+    },
+    {
+      "id": "phrases.oj",
+      "status": "accepted",
+      "hash": "e5dd0145ba2a"
+    },
+    {
+      "id": "phrases.om",
+      "status": "edited",
+      "hash": "886ddbc62c07",
+      "words": [
+        {
+          "key": "hello",
+          "word": "akkam"
+        },
+        {
+          "key": "thanks",
+          "word": "galatoomi"
+        },
+        {
+          "key": "bye",
+          "word": "nagaatti"
+        },
+        {
+          "key": "no",
+          "word": "lakkii"
+        }
+      ],
+      "reason": "The derived set holds only 2 words; the words come from the cited source.",
+      "source": {
+        "name": "Omniglot: Useful phrases in Oromo",
+        "url": "https://www.omniglot.com/language/phrases/oromo.htm"
+      }
+    },
+    {
+      "id": "phrases.os",
+      "status": "accepted",
+      "hash": "e601587c0719"
+    },
+    {
+      "id": "phrases.pa",
+      "status": "edited",
+      "hash": "3fe60d894e91",
+      "words": [
+        {
+          "key": "hello",
+          "word": "ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ",
+          "transliteration": "sat srī akāl"
+        },
+        {
+          "key": "thanks",
+          "word": "ਸ਼ੁਕਰੀਆ",
+          "transliteration": "śukrīā"
+        },
+        {
+          "key": "bye",
+          "word": "ਰੱਬ ਰਾਖਾ",
+          "transliteration": "rabb rākhā"
+        },
+        {
+          "key": "yes",
+          "word": "ਹਾਂ",
+          "transliteration": "hā̃"
+        },
+        {
+          "key": "no",
+          "word": "ਨਹੀਂ",
+          "transliteration": "nahī̃"
+        }
+      ],
+      "reason": "The table spellings ਸਤਿ ਸ਼੍ਰੀ ਅਕਾਲ and ਸ਼ੁਕਰਿਆ have no Wiktionary entry; the lemmas are ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ and ਸ਼ੁਕਰੀਆ, which Omniglot also uses."
+    },
+    {
       "id": "phrases.pau",
       "status": "accepted",
       "hash": "7a5d7b595348"
+    },
+    {
+      "id": "phrases.pcd",
+      "status": "edited",
+      "hash": "8b334ac304e7",
+      "words": [
+        {
+          "key": "hello",
+          "word": "bojour"
+        },
+        {
+          "key": "thanks",
+          "word": "marci"
+        },
+        {
+          "key": "bye",
+          "word": "adè"
+        },
+        {
+          "key": "yes",
+          "word": "oui"
+        }
+      ],
+      "reason": "The derived set holds only 3 words; the words come from the cited source.",
+      "source": {
+        "name": "Omniglot: Useful phrases in Picard",
+        "url": "https://www.omniglot.com/language/phrases/picard.htm"
+      }
+    },
+    {
+      "id": "phrases.pdc",
+      "status": "edited",
+      "hash": "f406a6beb6b7",
+      "words": [
+        {
+          "key": "hello",
+          "word": "guder Daag"
+        },
+        {
+          "key": "thanks",
+          "word": "danki"
+        },
+        {
+          "key": "yes",
+          "word": "ya"
+        },
+        {
+          "key": "no",
+          "word": "nee"
+        }
+      ],
+      "reason": "The derived set holds only 1 word; the words come from the cited source.",
+      "source": {
+        "name": "Omniglot: Useful phrases in Pennsylvania German",
+        "url": "https://www.omniglot.com/language/phrases/pennsylvaniagerman.htm"
+      }
+    },
+    {
+      "id": "phrases.pis",
+      "status": "written",
+      "words": [
+        {
+          "key": "hello",
+          "word": "halo"
+        },
+        {
+          "key": "thanks",
+          "word": "tangio"
+        },
+        {
+          "key": "bye",
+          "word": "gudbae"
+        },
+        {
+          "key": "yes",
+          "word": "ia"
+        },
+        {
+          "key": "no",
+          "word": "nomoa"
+        }
+      ],
+      "lang": "pis",
+      "dir": "ltr",
+      "source": {
+        "name": "Jourdan & Maebiru, Pijin: A trilingual cultural dictionary (Pacific Linguistics 526, ANU)",
+        "url": "https://openresearch-repository.anu.edu.au/bitstream/1885/146147/1/PL-526.pdf"
+      }
     },
     {
       "id": "phrases.pl",
@@ -1542,6 +2815,34 @@
       "reason": "Three words make it invalid; uses the common Southern Quechua greeting imaynalla, the established thanks yusulpayki and the bare mana for no."
     },
     {
+      "id": "phrases.quc",
+      "status": "edited",
+      "hash": "34b652273549",
+      "words": [
+        {
+          "key": "thanks",
+          "word": "maltyox"
+        },
+        {
+          "key": "bye",
+          "word": "jeb'a'"
+        },
+        {
+          "key": "yes",
+          "word": "je'"
+        },
+        {
+          "key": "no",
+          "word": "maj"
+        }
+      ],
+      "reason": "The derived set holds only 2 words; the words come from the cited source.",
+      "source": {
+        "name": "UT Austin COERLL, Chqeta'maj le qach'ab'al K'iche': Greetings",
+        "url": "https://tzij.coerll.utexas.edu/?p=24"
+      }
+    },
+    {
       "id": "phrases.rm",
       "status": "edited",
       "hash": "67bf7b5f2d96",
@@ -1568,6 +2869,34 @@
         }
       ],
       "reason": "Hello is missing though 'allegra' is the iconic Romansh greeting; 'grazia' is the plain thanks, 'engraziel fetg' means 'thanks a lot'."
+    },
+    {
+      "id": "phrases.rn",
+      "status": "written",
+      "words": [
+        {
+          "key": "thanks",
+          "word": "urakoze"
+        },
+        {
+          "key": "bye",
+          "word": "n'agasaga"
+        },
+        {
+          "key": "yes",
+          "word": "ego"
+        },
+        {
+          "key": "no",
+          "word": "oya"
+        }
+      ],
+      "lang": "rn",
+      "dir": "ltr",
+      "source": {
+        "name": "Foreign Service Institute: Kirundi Basic Course",
+        "url": "https://fsi-language-courses-media.nyc3.cdn.digitaloceanspaces.com/languages/Kirundi/Basic/FSI%20-%20Kirundi%20Basic%20Course%20-%20Student%20Text.pdf"
+      }
     },
     {
       "id": "phrases.ro",
@@ -1636,6 +2965,163 @@
       "reason": "Two words make it invalid; adds the everyday Kinyarwanda murabeho, yego and oya."
     },
     {
+      "id": "phrases.sah",
+      "status": "edited",
+      "hash": "32f215a42489",
+      "words": [
+        {
+          "key": "hello",
+          "word": "дорообо",
+          "transliteration": "doroobo"
+        },
+        {
+          "key": "thanks",
+          "word": "баһыыба",
+          "transliteration": "bahïïba"
+        },
+        {
+          "key": "bye",
+          "word": "көрсүөххэ дылы",
+          "transliteration": "körsüöxxe dïlï"
+        },
+        {
+          "key": "yes",
+          "word": "сөп",
+          "transliteration": "söp"
+        },
+        {
+          "key": "no",
+          "word": "суох",
+          "transliteration": "suox"
+        }
+      ],
+      "reason": "The derived set holds only 2 words; the words come from the cited source.",
+      "source": {
+        "name": "Omniglot: Useful phrases in Sakha",
+        "url": "https://www.omniglot.com/language/phrases/sakha.php"
+      }
+    },
+    {
+      "id": "phrases.sc",
+      "status": "edited",
+      "hash": "ef4d0ab9a976",
+      "words": [
+        {
+          "key": "hello",
+          "word": "salude"
+        },
+        {
+          "key": "thanks",
+          "word": "gratzias"
+        },
+        {
+          "key": "bye",
+          "word": "adiosu"
+        },
+        {
+          "key": "yes",
+          "word": "eja"
+        },
+        {
+          "key": "no",
+          "word": "no"
+        }
+      ],
+      "reason": "The derived set holds only 3 words; the words come from the cited source.",
+      "source": {
+        "name": "Omniglot: Useful phrases in Sardinian",
+        "url": "https://www.omniglot.com/language/phrases/sardinian.php"
+      }
+    },
+    {
+      "id": "phrases.scn",
+      "status": "edited",
+      "hash": "f81296d78d7d",
+      "words": [
+        {
+          "key": "hello",
+          "word": "salutamu"
+        },
+        {
+          "key": "thanks",
+          "word": "grazzi"
+        },
+        {
+          "key": "yes",
+          "word": "se"
+        },
+        {
+          "key": "no",
+          "word": "no"
+        }
+      ],
+      "reason": "The table's hello ciao is the Italian spelling with no Sicilian Wiktionary entry, and Omniglot writes Sicilian ciau; salutamu from the same table is confirmed by Omniglot."
+    },
+    {
+      "id": "phrases.sco",
+      "status": "edited",
+      "hash": "c7e2eb0a1104",
+      "words": [
+        {
+          "key": "hello",
+          "word": "hullo"
+        },
+        {
+          "key": "thanks",
+          "word": "thank ye"
+        },
+        {
+          "key": "bye",
+          "word": "guidbye"
+        },
+        {
+          "key": "yes",
+          "word": "aye"
+        },
+        {
+          "key": "no",
+          "word": "naw"
+        }
+      ],
+      "reason": "The derived set holds only 3 words; the words come from the cited source.",
+      "source": {
+        "name": "Omniglot: Useful Scots phrases",
+        "url": "https://www.omniglot.com/language/phrases/scots.php"
+      }
+    },
+    {
+      "id": "phrases.sd",
+      "status": "edited",
+      "hash": "07530a23d9c4",
+      "words": [
+        {
+          "key": "hello",
+          "word": "سلام",
+          "transliteration": "salāmu"
+        },
+        {
+          "key": "thanks",
+          "word": "مهرباني",
+          "transliteration": "mahirbānī"
+        },
+        {
+          "key": "bye",
+          "word": "چڱو",
+          "transliteration": "chango"
+        },
+        {
+          "key": "no",
+          "word": "نه",
+          "transliteration": "na"
+        }
+      ],
+      "reason": "The derived set holds only 2 words; the words come from the cited source.",
+      "source": {
+        "name": "Omniglot: Useful Sindhi phrases",
+        "url": "https://www.omniglot.com/language/phrases/sindhi.htm"
+      }
+    },
+    {
       "id": "phrases.se",
       "status": "edited",
       "hash": "9bca8a8b027f",
@@ -1689,6 +3175,38 @@
       "source": {
         "name": "Omniglot: Useful Sango phrases",
         "url": "https://www.omniglot.com/language/phrases/sango.htm"
+      }
+    },
+    {
+      "id": "phrases.sgs",
+      "status": "written",
+      "words": [
+        {
+          "key": "hello",
+          "word": "svēks"
+        },
+        {
+          "key": "thanks",
+          "word": "diēkou"
+        },
+        {
+          "key": "bye",
+          "word": "sudėivo"
+        },
+        {
+          "key": "yes",
+          "word": "je"
+        },
+        {
+          "key": "no",
+          "word": "ne"
+        }
+      ],
+      "lang": "sgs",
+      "dir": "ltr",
+      "source": {
+        "name": "Omniglot: Useful Samogitian phrases",
+        "url": "https://www.omniglot.com/language/phrases/samogitian.htm"
       }
     },
     {
@@ -1829,6 +3347,38 @@
       "hash": "3ef75bf11750"
     },
     {
+      "id": "phrases.srn",
+      "status": "written",
+      "words": [
+        {
+          "key": "hello",
+          "word": "odi"
+        },
+        {
+          "key": "thanks",
+          "word": "danki"
+        },
+        {
+          "key": "bye",
+          "word": "adyosi"
+        },
+        {
+          "key": "yes",
+          "word": "iya"
+        },
+        {
+          "key": "no",
+          "word": "no"
+        }
+      ],
+      "lang": "srn",
+      "dir": "ltr",
+      "source": {
+        "name": "Wiktionary: Sranan Tongo interjections",
+        "url": "https://en.wiktionary.org/wiki/Category:Sranan_Tongo_interjections"
+      }
+    },
+    {
       "id": "phrases.ss",
       "status": "written",
       "words": [
@@ -1885,6 +3435,34 @@
       "reason": "Three words make it invalid; adds Sesotho 'e' (yes); no is left out because Lesotho and South Africa spell it differently."
     },
     {
+      "id": "phrases.su",
+      "status": "edited",
+      "hash": "038feab19503",
+      "words": [
+        {
+          "key": "hello",
+          "word": "sampurasun"
+        },
+        {
+          "key": "thanks",
+          "word": "nuhun"
+        },
+        {
+          "key": "yes",
+          "word": "enya"
+        },
+        {
+          "key": "no",
+          "word": "henteu"
+        }
+      ],
+      "reason": "The derived set holds only 2 words; the words come from the cited source.",
+      "source": {
+        "name": "Omniglot: Useful Sundanese phrases",
+        "url": "https://www.omniglot.com/language/phrases/sundanese.php"
+      }
+    },
+    {
       "id": "phrases.sv",
       "status": "edited",
       "hash": "51d8e621fe22",
@@ -1918,9 +3496,65 @@
       "hash": "b6e4da4b2ded"
     },
     {
+      "id": "phrases.szl",
+      "status": "edited",
+      "hash": "fd1149f7909b",
+      "words": [
+        {
+          "key": "thanks",
+          "word": "dziynki"
+        },
+        {
+          "key": "bye",
+          "word": "pyrsk"
+        },
+        {
+          "key": "yes",
+          "word": "ja"
+        },
+        {
+          "key": "no",
+          "word": "niy"
+        }
+      ],
+      "reason": "The derived set holds only 2 words; the words come from the cited source.",
+      "source": {
+        "name": "Wiktionary: dziynki",
+        "url": "https://en.wiktionary.org/wiki/dziynki"
+      }
+    },
+    {
       "id": "phrases.ta",
       "status": "accepted",
       "hash": "db273c26482b"
+    },
+    {
+      "id": "phrases.te",
+      "status": "edited",
+      "hash": "bf7ab38ca644",
+      "words": [
+        {
+          "key": "hello",
+          "word": "నమస్కారం",
+          "transliteration": "namaskāraṁ"
+        },
+        {
+          "key": "thanks",
+          "word": "ధన్యవాదాలు",
+          "transliteration": "dhanyavādālu"
+        },
+        {
+          "key": "yes",
+          "word": "అవును",
+          "transliteration": "avunu"
+        },
+        {
+          "key": "no",
+          "word": "కాదు",
+          "transliteration": "kādu"
+        }
+      ],
+      "reason": "The hello table spells నమసకారం without the virama; the Wiktionary entry and Omniglot write నమస్కారం (namaskāraṁ)."
     },
     {
       "id": "phrases.tet",
@@ -2011,6 +3645,34 @@
         }
       ],
       "reason": "Two words make it invalid; adds the everyday Tigrinya yes 'እወ' and no 'ኣይፋል'."
+    },
+    {
+      "id": "phrases.tiv",
+      "status": "written",
+      "words": [
+        {
+          "key": "hello",
+          "word": "m sugh u"
+        },
+        {
+          "key": "bye",
+          "word": "saa shie u gen"
+        },
+        {
+          "key": "yes",
+          "word": "een"
+        },
+        {
+          "key": "no",
+          "word": "ei"
+        }
+      ],
+      "lang": "tiv",
+      "dir": "ltr",
+      "source": {
+        "name": "Omniglot: Useful phrases in Tiv",
+        "url": "https://www.omniglot.com/language/phrases/tiv.htm"
+      }
     },
     {
       "id": "phrases.tk",
@@ -2217,6 +3879,38 @@
       }
     },
     {
+      "id": "phrases.tum",
+      "status": "written",
+      "words": [
+        {
+          "key": "hello",
+          "word": "monile"
+        },
+        {
+          "key": "thanks",
+          "word": "yewo"
+        },
+        {
+          "key": "bye",
+          "word": "paweme"
+        },
+        {
+          "key": "yes",
+          "word": "enya"
+        },
+        {
+          "key": "no",
+          "word": "yayi"
+        }
+      ],
+      "lang": "tum",
+      "dir": "ltr",
+      "source": {
+        "name": "Omniglot: Useful phrases in Tumbuka",
+        "url": "https://www.omniglot.com/language/phrases/tumbuka.php"
+      }
+    },
+    {
       "id": "phrases.tvl",
       "status": "written",
       "words": [
@@ -2247,6 +3941,11 @@
         "name": "A Dictionary of the Tuvaluan Language & Culture",
         "url": "https://tuvalu.aa-ken.jp/en/word_index/all/"
       }
+    },
+    {
+      "id": "phrases.ug",
+      "status": "accepted",
+      "hash": "3c2f8f220d3e"
     },
     {
       "id": "phrases.uk",
@@ -2290,6 +3989,43 @@
       "id": "phrases.uz",
       "status": "accepted",
       "hash": "45782c2a2f0f"
+    },
+    {
+      "id": "phrases.vai",
+      "status": "written",
+      "words": [
+        {
+          "key": "hello",
+          "word": "ꘋꕯ ꖬꕎ ꘃꗡ ꗪ ꔤ ꕮ",
+          "transliteration": "ŋna suwa kɛɛ ɓɛ i ma"
+        },
+        {
+          "key": "thanks",
+          "word": "ꔤ ꕒꔤꕪ",
+          "transliteration": "i ɓaika"
+        },
+        {
+          "key": "bye",
+          "word": "ꘀꗡ ꕮ",
+          "transliteration": "jɛɛ ma"
+        },
+        {
+          "key": "yes",
+          "word": "ꗡꗥ",
+          "transliteration": "ɛhɛ̃"
+        },
+        {
+          "key": "no",
+          "word": "ꔉꔒ",
+          "transliteration": "kpele"
+        }
+      ],
+      "lang": "vai",
+      "dir": "ltr",
+      "source": {
+        "name": "Omniglot: Useful phrases in Vai",
+        "url": "https://www.omniglot.com/language/phrases/vai.htm"
+      }
     },
     {
       "id": "phrases.ve",
@@ -2352,6 +4088,67 @@
       "reason": "'cám ơn' is a dated spelling variant; 'cảm ơn' is the standard form."
     },
     {
+      "id": "phrases.vro",
+      "status": "edited",
+      "hash": "03abf0b6d21c",
+      "words": [
+        {
+          "key": "hello",
+          "word": "tereq"
+        },
+        {
+          "key": "thanks",
+          "word": "aiteh"
+        },
+        {
+          "key": "bye",
+          "word": "hääd aigo"
+        },
+        {
+          "key": "yes",
+          "word": "jah"
+        }
+      ],
+      "reason": "The derived set holds only 1 word; the words come from the cited source.",
+      "source": {
+        "name": "Omniglot: Useful phrases in Võro",
+        "url": "https://www.omniglot.com/language/phrases/voro.php"
+      }
+    },
+    {
+      "id": "phrases.wa",
+      "status": "accepted",
+      "hash": "8e1157a5602b"
+    },
+    {
+      "id": "phrases.wo",
+      "status": "edited",
+      "hash": "97892bd5d20d",
+      "words": [
+        {
+          "key": "hello",
+          "word": "na nga def"
+        },
+        {
+          "key": "bye",
+          "word": "ba beneen"
+        },
+        {
+          "key": "yes",
+          "word": "waaw"
+        },
+        {
+          "key": "no",
+          "word": "déedéet"
+        }
+      ],
+      "reason": "The derived set holds only 3 words; the words come from the cited source.",
+      "source": {
+        "name": "Omniglot: Useful phrases in Wolof",
+        "url": "https://www.omniglot.com/language/phrases/wolof.php"
+      }
+    },
+    {
       "id": "phrases.xh",
       "status": "edited",
       "hash": "45c74b949e9b",
@@ -2378,6 +4175,30 @@
         }
       ],
       "reason": "Adds the missing everyday Xhosa no, 'hayi'."
+    },
+    {
+      "id": "phrases.yo",
+      "status": "edited",
+      "hash": "b26cc83b51c8",
+      "words": [
+        {
+          "key": "hello",
+          "word": "ẹ pẹ̀lẹ́"
+        },
+        {
+          "key": "thanks",
+          "word": "ẹ ṣé"
+        },
+        {
+          "key": "yes",
+          "word": "bẹ́ẹ̀ ni"
+        },
+        {
+          "key": "no",
+          "word": "rárá"
+        }
+      ],
+      "reason": "The derived thanks, yes and no lost their tone marks (ẹ ṣe, bẹẹ ni, rara); the translation tables and the entries' headwords write ẹ ṣé, bẹ́ẹ̀ ni and rárá."
     },
     {
       "id": "phrases.zh",
@@ -2425,6 +4246,34 @@
       "id": "phrases.zu",
       "status": "accepted",
       "hash": "35cb6222d4e9"
+    },
+    {
+      "id": "phrases.zza",
+      "status": "edited",
+      "hash": "b7058eaae0e2",
+      "words": [
+        {
+          "key": "hello",
+          "word": "selam"
+        },
+        {
+          "key": "bye",
+          "word": "xatir bê to"
+        },
+        {
+          "key": "yes",
+          "word": "e"
+        },
+        {
+          "key": "no",
+          "word": "nê"
+        }
+      ],
+      "reason": "The derived set holds only 3 words; the words come from the cited source.",
+      "source": {
+        "name": "Omniglot: Useful phrases in Zazaki",
+        "url": "https://www.omniglot.com/language/phrases/zazaki.php"
+      }
     }
   ],
   "wiktionaryCodes": {
