@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"github.com/anthropics/anthropic-sdk-go/v2"
+	"github.com/anthropics/anthropic-sdk-go/v2/option"
 )
 
 // The call settings of every fact call.
@@ -50,7 +51,8 @@ func (m anthropicModel) countTokens(ctx context.Context, req request) (int64, er
 }
 
 // draft returns the reply's text. Any stop reason but end_turn, a refusal or a max_tokens cut among them, fails the call,
-// as there is no server-side fallback.
+// as there is no server-side fallback. It never retries: a failed call stops the batch, and a rerun resumes after the
+// recorded calls.
 func (m anthropicModel) draft(ctx context.Context, req request) (string, error) {
 	msg, err := m.client.Messages.New(ctx, anthropic.MessageNewParams{
 		Model:        m.id,
@@ -59,7 +61,7 @@ func (m anthropicModel) draft(ctx context.Context, req request) (string, error) 
 		Messages:     []anthropic.MessageParam{anthropic.NewUserMessage(anthropic.NewTextBlock(req.User))},
 		Thinking:     thinking(),
 		OutputConfig: outputConfig(req),
-	})
+	}, option.WithMaxRetries(0)) // a retry after a lost response would bill the call twice
 	if err != nil {
 		return "", err
 	}

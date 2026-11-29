@@ -73,7 +73,12 @@ func run(ctx context.Context, args []string, w io.Writer) error {
 		if err := r.MkdirAll(path.Dir(content.DraftedFactsPath), 0o755); err != nil {
 			return err
 		}
-		return r.WriteFile(content.DraftedFactsPath, raw, 0o644)
+		// A rename replaces the file whole, so a crash mid-write never loses the recorded calls and re-spends them.
+		tmp := content.DraftedFactsPath + ".tmp"
+		if err := r.WriteFile(tmp, raw, 0o644); err != nil {
+			return err
+		}
+		return r.Rename(tmp, content.DraftedFactsPath)
 	})
 }
 
