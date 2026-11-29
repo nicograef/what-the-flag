@@ -167,10 +167,14 @@ func TestJudgeRoutes(t *testing.T) {
 // against no judgement whatever the committed data holds.
 func clearJudgements(t *testing.T, root string, names ...string) {
 	t.Helper()
+	r, err := os.OpenRoot(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer r.Close()
 	for _, name := range names {
-		path := filepath.Join(root, name)
 		var file map[string]json.RawMessage
-		raw, err := os.ReadFile(path)
+		raw, err := r.ReadFile(name)
 		if err == nil {
 			err = json.Unmarshal(raw, &file)
 		}
@@ -179,7 +183,7 @@ func clearJudgements(t *testing.T, root string, names ...string) {
 			raw, err = json.Marshal(file)
 		}
 		if err == nil {
-			err = os.WriteFile(path, raw, 0o644)
+			err = r.WriteFile(name, raw, 0o600)
 		}
 		if err != nil {
 			t.Fatal(err)
