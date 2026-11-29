@@ -102,7 +102,7 @@ Route /play/:runId when the run ended near the personal best. Order: head, score
 4. Learning card, exactly one per run: the correct answer beside the pick, one template sentence and a fact row.
    The image shows a curated hook in place of the sentence. The learning card shows no hook; it shows the template sentence.
 5. Did-you-know card, under the learning card: one shipped fact or phrase set about the missed question's country and a "Quelle: …" link to its source.
-   The run id picks the fact, so a reload shows the same one. A target without shipped content shows no card.
+   The run id picks the card, so a reload shows the same one. A target without shipped content shows no card.
 6. After a near miss, Play again leads and Share follows. Both are guarded for 1 s, so a late tap from the last question does nothing.
 
 ## 06b · Game over, text question
