@@ -115,7 +115,7 @@ The story image hides as a 72×128 thumbnail at the bottom of the sheet and neve
 - The renderer caches encoded PNGs by card and locale, 256 entries, least recently used first.
 - One render runs at a time, so a render storm leaves the host's second core to Postgres and the game.
   At most 8 requests wait for it, each up to 2 s; the rest get 503 `preview_busy` with `Retry-After`.
-- Inputs are bounded: a name of at most 20 runes, a fixed canvas, fixed fonts.
+- Inputs are bounded: a name of at most 20 runes, a host name of at most 253 bytes painted without its port, a fixed canvas, fixed fonts.
 - The image URL carries the renderer version, so a design change gets a new URL in every crawler cache.
 - Crawler and chat caches keep a fetched preview for up to an hour, Telegram longer. A posted image escapes a hide, as a sent text does.
 
