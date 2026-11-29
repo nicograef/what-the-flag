@@ -4,7 +4,6 @@ What The Flag is an endless quiz about flags, countries and capitals for `what-t
 A Go backend on Postgres serves a React SPA through a Caddy edge.
 
 - Game rules: [docs/game-rules.md](docs/game-rules.md).
-- What is still to build: [docs/prds/prd-public-launch.md](docs/prds/prd-public-launch.md) and [docs/prds/prd-question-roadmap.md](docs/prds/prd-question-roadmap.md).
 - Domain terms: [docs/UBIQUITOUS_LANGUAGE.md](docs/UBIQUITOUS_LANGUAGE.md).
 - Architecture decisions: [docs/decisions.md](docs/decisions.md).
 
@@ -36,7 +35,7 @@ A Go backend on Postgres serves a React SPA through a Caddy edge.
 | `reverse-proxy/` | The Caddyfile and the edge image, which bakes in the SPA |
 | `data/` | Vendored country sources, curated data files, generated content and the data licence |
 | `scripts/` | Deploy, backup, e2e stack, smoke and data-fetch scripts |
-| `docs/` | Game rules, glossary, decisions and the PRDs of open scope |
+| `docs/` | Game rules, glossary and decisions |
 
 ## Rules
 
