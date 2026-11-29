@@ -105,7 +105,7 @@ const factCardSchema = z.object({
   source: sourceSchema,
 });
 
-/** Up to five everyday words in one official language; `lang` is a BCP 47 tag. */
+/** Up to five everyday words in one official or regional language of the country; `lang` is a BCP 47 tag. */
 const phrasesCardSchema = z.object({
   kind: z.literal("phrases"),
   language: labelSchema,

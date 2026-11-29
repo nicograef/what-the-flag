@@ -21,13 +21,13 @@ const (
 
 var subtagRe = regexp.MustCompile(`^[A-Za-z0-9]{1,8}$`)
 
-// UILanguage reports whether a catalogue language code is one of the two UI languages, which get no phrase set.
-func UILanguage(code string) bool {
-	return code == "de" || code == "en"
+// PhraseLanguages returns a country's official and regional languages, the ones a phrase set of it can be in.
+func PhraseLanguages(c country.Country) []string {
+	return slices.Concat(c.Languages, c.RegionalLanguages)
 }
 
-// CheckPhraseSet returns why a phrase set could not ship: its id, an unknown or UI language, a country where it is
-// not official, too few words, a word key outside the five, a dir or lang out of shape, a missing or misplaced
+// CheckPhraseSet returns why a phrase set could not ship: its id, a language neither official nor regional in a pool
+// country, a country where it is neither, too few words, a word key outside the five, a dir or lang out of shape, a missing or misplaced
 // transliteration.
 func CheckPhraseSet(set country.PhraseSet, cat *country.Catalogue) []string {
 	var reasons []string
@@ -40,19 +40,16 @@ func CheckPhraseSet(set country.PhraseSet, cat *country.Catalogue) []string {
 	case pid.Lang != set.Language:
 		reasons = append(reasons, fmt.Sprintf("the id names language %s, the set %s", pid.Lang, set.Language))
 	}
-	official := false
+	spoken := false
 	for _, c := range cat.Pool() {
-		has := slices.Contains(c.Languages, set.Language)
-		official = official || has
+		has := slices.Contains(PhraseLanguages(c), set.Language)
+		spoken = spoken || has
 		if err == nil && pid.Code == c.Code && !has {
-			reasons = append(reasons, fmt.Sprintf("limited to %s, where %s is not official", c.Code, set.Language))
+			reasons = append(reasons, fmt.Sprintf("limited to %s, where %s is neither official nor regional", c.Code, set.Language))
 		}
 	}
-	switch {
-	case UILanguage(set.Language):
-		reasons = append(reasons, fmt.Sprintf("%s is a UI language", set.Language))
-	case !official:
-		reasons = append(reasons, fmt.Sprintf("language %q is no official language of a pool country", set.Language))
+	if !spoken {
+		reasons = append(reasons, fmt.Sprintf("language %q is neither official nor regional in a pool country", set.Language))
 	}
 	if err == nil && pid.Code != "" && !slices.ContainsFunc(cat.Pool(), func(c country.Country) bool { return c.Code == pid.Code }) {
 		reasons = append(reasons, "unknown pool code "+pid.Code)
@@ -121,18 +118,15 @@ func latin(s string) bool {
 	return true
 }
 
-// PhraseSetsFor returns a country's phrase sets among the shipped ones: per official language other than de and en,
-// the set limited to the country, else the unlimited set; sorted by id.
+// PhraseSetsFor returns a country's phrase sets among the shipped ones: per official or regional language, the set
+// limited to the country, else the unlimited set; sorted by id.
 func PhraseSetsFor(c country.Country, shipped []country.PhraseSet) []country.PhraseSet {
 	byID := map[string]country.PhraseSet{}
 	for _, s := range shipped {
 		byID[s.ID] = s
 	}
 	var out []country.PhraseSet
-	for _, lang := range c.Languages {
-		if UILanguage(lang) {
-			continue
-		}
+	for _, lang := range PhraseLanguages(c) {
 		base := KindPhrases + "." + lang
 		if s, ok := byID[base+"."+c.Code]; ok {
 			out = append(out, s)

@@ -118,8 +118,8 @@ func TestResolve(t *testing.T) {
 			Words: ar.Words[:3]}), phrases.ID, StatusInvalid, "the edited set cannot ship: 3 words, under 4", ""},
 		{"written limited phrase set", phraseFiles(Judgement{ID: "phrases.ar.DJ", Status: StatusWritten, Words: limited.Words,
 			Lang: "ar", Dir: "rtl", Source: &wiktionary}), "phrases.ar.DJ", StatusWritten, "", "سلام"},
-		{"written phrase set limited where not official", phraseFiles(Judgement{ID: "phrases.ar.UZ", Status: StatusWritten, Words: limited.Words,
-			Lang: "ar", Dir: "rtl", Source: &wiktionary}), "phrases.ar.UZ", StatusInvalid, "limited to UZ, where ar is not official", ""},
+		{"written phrase set limited where neither official nor regional", phraseFiles(Judgement{ID: "phrases.ar.UZ", Status: StatusWritten, Words: limited.Words,
+			Lang: "ar", Dir: "rtl", Source: &wiktionary}), "phrases.ar.UZ", StatusInvalid, "limited to UZ, where ar is neither official nor regional", ""},
 		{"written phrase set without dir", phraseFiles(Judgement{ID: "phrases.ar.DJ", Status: StatusWritten, Words: limited.Words,
 			Lang: "ar", Source: &wiktionary}), "phrases.ar.DJ", "", "a written judgement needs a dir", ""},
 	}

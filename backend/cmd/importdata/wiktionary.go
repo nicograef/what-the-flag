@@ -314,14 +314,12 @@ func derivePhraseSets(src sources, tables phraseTables, languages []string) ([]c
 	return items, p
 }
 
-// phraseLanguages returns the pool's official languages other than de and en, sorted.
+// phraseLanguages returns the pool's official and regional languages, sorted.
 func phraseLanguages(ds country.Dataset) []string {
 	set := map[string]bool{}
 	for _, c := range ds.Countries {
-		for _, l := range c.Languages {
-			if !content.UILanguage(l) {
-				set[l] = true
-			}
+		for _, l := range content.PhraseLanguages(c) {
+			set[l] = true
 		}
 	}
 	return slices.Sorted(maps.Keys(set))

@@ -7,7 +7,7 @@ import (
 	"github.com/nicograef/what-the-flag/internal/country"
 )
 
-// testCatalogue holds DE and AT, which border each other, DJ and ZA, whose names hold a card value,
+// testCatalogue holds DE and AT, which border each other, DE with the regional language hsb, DJ and ZA, whose names hold a card value,
 // UZ, whose currency's de label "Sum" is an English word, and ST, whose capital carries diacritics.
 func testCatalogue() *country.Catalogue {
 	return country.NewCatalogue(country.Dataset{
@@ -15,7 +15,8 @@ func testCatalogue() *country.Catalogue {
 			{Code: "AT", Name: country.Names{De: "Österreich", En: "Austria"}, Capital: country.Names{De: "Wien", En: "Vienna"},
 				Region: "Europe", Languages: []string{"de"}, Currencies: []string{"EUR"}, CallingCode: "+43", Borders: []string{"DE"}},
 			{Code: "DE", Name: country.Names{De: "Deutschland", En: "Germany"}, Capital: country.Names{De: "Berlin", En: "Berlin"},
-				Region: "Europe", Languages: []string{"de"}, Currencies: []string{"EUR"}, CallingCode: "+49", Borders: []string{"AT"}},
+				Region: "Europe", Languages: []string{"de"}, RegionalLanguages: []string{"hsb"}, Currencies: []string{"EUR"}, CallingCode: "+49",
+				Borders: []string{"AT"}},
 			{Code: "DJ", Name: country.Names{De: "Dschibuti", En: "Djibouti"}, Capital: country.Names{De: "Dschibuti", En: "Djibouti"},
 				Region: "Africa", Languages: []string{"ar", "fr"}, Currencies: []string{"DJF"}, CallingCode: "+253"},
 			{Code: "ZA", Name: country.Names{De: "Südafrika", En: "South Africa"}, Capital: country.Names{De: "Pretoria", En: "Pretoria"},
@@ -27,13 +28,14 @@ func testCatalogue() *country.Catalogue {
 		},
 		Labels: country.Labels{
 			Languages: map[string]country.LanguageLabel{
-				"af": {Names: country.Names{De: "Afrikaans", En: "Afrikaans"}},
-				"ar": {Names: country.Names{De: "Arabisch", En: "Arabic"}},
-				"de": {Names: country.Names{De: "Deutsch", En: "German"}},
-				"en": {Names: country.Names{De: "Englisch", En: "English"}},
-				"fr": {Names: country.Names{De: "Französisch", En: "French"}},
-				"pt": {Names: country.Names{De: "Portugiesisch", En: "Portuguese"}},
-				"uz": {Names: country.Names{De: "Usbekisch", En: "Uzbek"}},
+				"af":  {Names: country.Names{De: "Afrikaans", En: "Afrikaans"}},
+				"ar":  {Names: country.Names{De: "Arabisch", En: "Arabic"}},
+				"de":  {Names: country.Names{De: "Deutsch", En: "German"}},
+				"en":  {Names: country.Names{De: "Englisch", En: "English"}},
+				"fr":  {Names: country.Names{De: "Französisch", En: "French"}},
+				"hsb": {Names: country.Names{De: "Obersorbisch", En: "Upper Sorbian"}},
+				"pt":  {Names: country.Names{De: "Portugiesisch", En: "Portuguese"}},
+				"uz":  {Names: country.Names{De: "Usbekisch", En: "Uzbek"}},
 			},
 			Currencies: map[string]country.CurrencyLabel{
 				"DJF": {Names: country.Names{De: "Franc", En: "Franc"}},

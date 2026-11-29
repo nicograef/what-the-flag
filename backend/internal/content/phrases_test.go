@@ -41,15 +41,19 @@ func TestCheckPhraseSet(t *testing.T) {
 		{"passes", func(*country.PhraseSet) {}, uzbek, ""},
 		{"passes in another script", func(*country.PhraseSet) {}, arabic, ""},
 		{"limited to a country where it is official", func(s *country.PhraseSet) { s.ID = "phrases.ar.DJ" }, arabic, ""},
+		{"regional-only language", func(s *country.PhraseSet) { s.ID, s.Language, s.Lang = "phrases.hsb", "hsb", "hsb" }, uzbek, ""},
+		{"limited to a country where it is regional", func(s *country.PhraseSet) { s.ID, s.Language, s.Lang = "phrases.hsb.DE", "hsb", "hsb" }, uzbek, ""},
+		{"de", func(s *country.PhraseSet) { s.ID, s.Language, s.Lang = "phrases.de", "de", "de" }, uzbek, ""},
+		{"en", func(s *country.PhraseSet) { s.ID, s.Language, s.Lang = "phrases.en", "en", "en" }, uzbek, ""},
 		{"lang with a subtag", func(s *country.PhraseSet) { s.Lang = "uz-Latn" }, uzbek, ""},
 		{"modifier letters are Latin", func(s *country.PhraseSet) { s.Words[3].Word = "yoʻq" }, uzbek, ""},
 		{"modifier letters in a transliteration", func(s *country.PhraseSet) { s.Words[0].Transliteration = "naʿam" }, arabic, ""},
 		{"language unknown", func(s *country.PhraseSet) { s.ID, s.Language, s.Lang = "phrases.xx", "xx", "xx" }, uzbek,
-			`language "xx" is no official language of a pool country`},
-		{"limited to a country where it is not official", func(s *country.PhraseSet) { s.ID = "phrases.ar.UZ" }, arabic,
-			"limited to UZ, where ar is not official"},
-		{"de", func(s *country.PhraseSet) { s.ID, s.Language, s.Lang = "phrases.de", "de", "de" }, uzbek, "de is a UI language"},
-		{"en", func(s *country.PhraseSet) { s.ID, s.Language, s.Lang = "phrases.en", "en", "en" }, uzbek, "en is a UI language"},
+			`language "xx" is neither official nor regional in a pool country`},
+		{"language official nowhere in the pool", func(s *country.PhraseSet) { s.ID, s.Language, s.Lang = "phrases.ru", "ru", "ru" }, uzbek,
+			`language "ru" is neither official nor regional in a pool country`},
+		{"limited to a country where it is neither", func(s *country.PhraseSet) { s.ID = "phrases.ar.UZ" }, arabic,
+			"limited to UZ, where ar is neither official nor regional"},
 		{"under four words", func(s *country.PhraseSet) { s.Words = s.Words[:3] }, uzbek, "3 words, under 4"},
 		{"word key outside the five", func(s *country.PhraseSet) { s.Words[3].Key = "please" }, uzbek, `word key "please" is none of`},
 		{"duplicate word key", func(s *country.PhraseSet) { s.Words[3].Key = "hello" }, uzbek, "word key hello occurs twice"},
@@ -80,10 +84,12 @@ func TestCheckPhraseSet(t *testing.T) {
 
 func TestPhraseSetsFor(t *testing.T) {
 	cat := testCatalogue()
-	limited, french := arabic(), uzbek()
+	limited, french, german, sorbian := arabic(), uzbek(), uzbek(), uzbek()
 	limited.ID = "phrases.ar.DJ"
 	french.ID, french.Language, french.Lang = "phrases.fr", "fr", "fr"
-	shipped := []country.PhraseSet{arabic(), limited, french, uzbek()}
+	german.ID, german.Language, german.Lang = "phrases.de", "de", "de"
+	sorbian.ID, sorbian.Language, sorbian.Lang = "phrases.hsb", "hsb", "hsb"
+	shipped := []country.PhraseSet{arabic(), limited, french, german, sorbian, uzbek()}
 	tests := []struct {
 		name string
 		c    country.Country
@@ -91,7 +97,8 @@ func TestPhraseSetsFor(t *testing.T) {
 	}{
 		{"limited set replaces the unlimited one", pool(cat, "DJ"), []string{"phrases.ar.DJ", "phrases.fr"}},
 		{"another country keeps the unlimited one", country.Country{Code: "MA", Languages: []string{"ar", "fr"}}, []string{"phrases.ar", "phrases.fr"}},
-		{"no set for a UI language or a language without one", pool(cat, "ZA"), nil},
+		{"official and regional sets, sorted by id", pool(cat, "DE"), []string{"phrases.de", "phrases.hsb"}},
+		{"no set for a language without one", pool(cat, "ZA"), nil},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

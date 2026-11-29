@@ -32,7 +32,7 @@ type Country struct {
 	FlagKey             string      `json:"flagKey"`
 	Lookalikes          []string    `json:"lookalikes"`
 	Facts               []Fact      `json:"facts"`      // shipped did-you-know facts, sorted by id
-	PhraseSets          []PhraseSet `json:"phraseSets"` // shipped phrase sets, at most one per official language, sorted by id
+	PhraseSets          []PhraseSet `json:"phraseSets"` // shipped phrase sets, at most one per official or regional language, sorted by id
 }
 
 // Fact is a shipped did-you-know sentence about a country.
@@ -42,7 +42,7 @@ type Fact struct {
 	Source Source `json:"source"`
 }
 
-// PhraseSet is a shipped set of everyday words in one official language.
+// PhraseSet is a shipped set of everyday words in one language official or regional in a pool country.
 type PhraseSet struct {
 	// ID is phrases.<lang>, or phrases.<lang>.<CC> for a set limited to one pool country.
 	ID       string `json:"id"`
