@@ -764,10 +764,18 @@ func TestSharePreviewImage(t *testing.T) {
 				`UPDATE runs SET score = $2 WHERE share_id = $1`, shareID, tt.score); err != nil {
 				t.Fatalf("set score of %s: %v", shareID, err)
 			}
-			resp := c.get("/api/shares/" + shareID + "/preview.png" + tt.query)
+			path := "/api/shares/" + shareID + "/preview.png"
+			resp := c.get(path + tt.query)
 			png := expectPreview(t, resp)
 			if cookies := resp.Header.Values("Set-Cookie"); len(cookies) != 0 {
 				t.Fatalf("%s: the preview image set cookies %v", tt.file, cookies)
+			}
+			other := "?l=en"
+			if strings.Contains(tt.query, "l=en") {
+				other = ""
+			}
+			if bytes.Equal(png, expectPreview(t, c.get(path+other))) {
+				t.Fatalf("%s: %q answers the same image as %q", tt.file, other, tt.query)
 			}
 			if dir := os.Getenv("PREVIEW_DIR"); dir != "" {
 				if err := os.MkdirAll(dir, 0o750); err != nil { //nolint:gosec // G703: PREVIEW_DIR is the developer's output directory.
