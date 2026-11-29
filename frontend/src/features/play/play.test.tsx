@@ -275,6 +275,36 @@ describe("result layout", () => {
       "/leaderboard",
     );
     expect(buttonLabels()).toEqual(["Rekord teilen", "Nochmal"]);
+
+    await press(user, "Rekord teilen");
+    const scope = screen.getByText("Neuer Rekord").closest("[style]");
+    expect(scope).not.toBeNull();
+    expect(scope).not.toContainElement(
+      screen.getByRole("dialog", { name: "Fordere jemanden heraus" }),
+    );
+  });
+
+  it("shows the rank cell alone on a first record", async () => {
+    const { user } = await startPlaying({
+      globalRank: 9,
+      best: { score: 1, isNew: true, previous: null },
+    });
+
+    await answer(user, "Deutschland");
+    await answer(user, "Kyoto");
+
+    await screen.findByRole(
+      "heading",
+      { name: "Neuer Rekord 1 richtig in Folge" },
+      slow,
+    );
+    expect(screen.getAllByRole("term").map((dt) => dt.textContent)).toEqual([
+      "Platz",
+    ]);
+    expect(screen.getByRole("link", { name: "9" })).toHaveAttribute(
+      "href",
+      "/leaderboard",
+    );
   });
 
   it("shows the plain layout otherwise", async () => {
@@ -1068,13 +1098,20 @@ it("holds the reveal 650 ms after a correct answer and 1300 ms after a wrong one
 
 it("ignores result buttons for 1000 ms and keeps their labels", async () => {
   const { api } = await startPlaying({ name: "Bea" });
-  fireEvent.click(await armed("Frankreich"));
+  fireEvent.click(await armed("Deutschland"));
+  await advance(650);
+  await screen.findByRole("button", { name: "Kyoto" });
+  fireEvent.click(await armed("Kyoto"));
   await advance(1300);
   const again = await screen.findByRole("button", { name: "Nochmal" });
+  const share = screen.getByRole("button", { name: "Wer schafft mehr als 1?" });
   const starts = (): number =>
     api.calls.filter((c) => c.route === "POST /api/runs").length;
 
   expect(again).toHaveAttribute("aria-disabled", "true");
+  expect(share).toHaveAttribute("aria-disabled", "true");
+  fireEvent.click(share);
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   fireEvent.click(again);
   await advance(800);
   expect(starts()).toBe(0);
