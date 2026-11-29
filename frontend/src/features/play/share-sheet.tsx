@@ -1,5 +1,6 @@
 import { Copy, Share2 } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
+import { messages as appMessages } from "@/app/messages";
 import { Button } from "@/components/ui/button";
 import { Sheet } from "@/components/ui/sheet";
 import { messages } from "@/features/play/messages";
@@ -27,6 +28,7 @@ export function ShareSheet({
   onClose: () => void;
 }): ReactNode {
   const t = useMessages(messages);
+  const app = useMessages(appMessages);
   const [copied, setCopied] = useState(false);
   const native = typeof navigator.share === "function";
 
@@ -57,7 +59,7 @@ export function ShareSheet({
     <Sheet
       opener={opener}
       title={t.sheetTitle}
-      closeLabel={t.close}
+      closeLabel={app.close}
       onClose={onClose}
     >
       <p className="-mt-2 text-[15px] text-foreground-muted">{t.sheetBody}</p>

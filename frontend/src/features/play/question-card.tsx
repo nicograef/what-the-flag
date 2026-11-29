@@ -9,7 +9,7 @@ import { useLocale } from "@/lib/i18n/locale";
 import { useMessages } from "@/lib/i18n/messages";
 
 /** How long after a question renders its options ignore activation. */
-export const armingMs = 400;
+const armingMs = 400;
 
 /** The revealed options: the correct one and the player's pick, null for no pick. */
 export interface Marks {

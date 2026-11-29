@@ -5,7 +5,7 @@ import type { Locale } from "@/lib/i18n/locale";
 import { defineMessages } from "@/lib/i18n/messages";
 
 /** The values a learning sentence fills in; see copy.md, Learning sentences. */
-export interface SentenceVars {
+interface SentenceVars {
   target: string;
   chosen: string;
   correct: string;
@@ -37,8 +37,6 @@ export const messages = defineMessages<{
   holdToAccept: string;
   accept: string;
   answerHow: string;
-  loading: string;
-  retry: string;
   questions: Record<QuestionType, string>;
   /** The pill a NOT question shows on its prompt. */
   notPill: string;
@@ -113,7 +111,6 @@ export const messages = defineMessages<{
   shareNative: string;
   copy: string;
   copied: string;
-  close: string;
   shareText: (name: string, n: number, url: string) => string;
   storyShare: string;
   storySave: string;
@@ -142,8 +139,6 @@ export const messages = defineMessages<{
     holdToAccept: "Halten zum Annehmen",
     accept: "Annehmen",
     answerHow: "Auf dem Touchscreen halten, sonst klicken oder Enter drücken.",
-    loading: "Wird geladen …",
-    retry: "Erneut versuchen",
     questions: {
       flag_name: "Welches Land hat diese Flagge?",
       name_flag: "Welche Flagge hat dieses Land?",
@@ -374,7 +369,6 @@ export const messages = defineMessages<{
     shareNative: "Teilen …",
     copy: "Text und Link kopieren",
     copied: "Kopiert!",
-    close: "Schließen",
     shareText: (name, n, url) =>
       `${name} schafft ${n} in Folge bei What The Flag. Und du?\n${url}`,
     storyShare: "Als Story teilen",
@@ -406,8 +400,6 @@ export const messages = defineMessages<{
     holdToAccept: "Hold to accept",
     accept: "Accept",
     answerHow: "Hold on a touch screen; otherwise click or press Enter.",
-    loading: "Loading …",
-    retry: "Try again",
     questions: {
       flag_name: "Which country has this flag?",
       name_flag: "Which flag does this country have?",
@@ -642,7 +634,6 @@ export const messages = defineMessages<{
     shareNative: "Share …",
     copy: "Copy text and link",
     copied: "Copied!",
-    close: "Close",
     shareText: (name, n, url) =>
       `${name} got ${n} in a row on What The Flag. Can you beat that?\n${url}`,
     storyShare: "Share to your story",

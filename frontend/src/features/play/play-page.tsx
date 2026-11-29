@@ -34,12 +34,12 @@ const toastRevealMs = 1100;
 const missRevealMs = 1300;
 
 function RunLoading(): ReactNode {
-  const t = useMessages(messages);
+  const app = useMessages(appMessages);
   const block = "rounded-option bg-surface motion-safe:animate-pulse";
   return (
     <div className="flex flex-1 flex-col">
       <p role="status" className="sr-only">
-        {t.loading}
+        {app.loading}
       </p>
       <div aria-hidden="true" className="flex flex-1 flex-col">
         <div className="flex h-12 items-center justify-end">
@@ -71,7 +71,6 @@ function RunError({
   /** Over a live run the error is a banner; without a run it fills the page. */
   banner: boolean;
 }): ReactNode {
-  const t = useMessages(messages);
   const app = useMessages(appMessages);
   const { locale } = useLocale();
   const alert = (
@@ -94,8 +93,8 @@ function RunError({
           </Link>
         ) : (
           <>
-            <Button className="w-full" disabled={retrying} onClick={onRetry}>
-              {t.retry}
+            <Button className="w-full" guarded={retrying} onClick={onRetry}>
+              {app.retry}
             </Button>
             <Link
               to="/"
@@ -112,8 +111,8 @@ function RunError({
     <div className="flex items-center gap-3 rounded-xl bg-danger/10 p-3">
       <CircleAlert aria-hidden="true" className="shrink-0 text-danger" />
       {alert}
-      <Button variant="secondary" disabled={retrying} onClick={onRetry}>
-        {t.retry}
+      <Button variant="secondary" guarded={retrying} onClick={onRetry}>
+        {app.retry}
       </Button>
     </div>
   );

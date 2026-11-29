@@ -42,7 +42,6 @@ export function StreakPill({
       {pop && (
         <span
           aria-hidden="true"
-          data-motion=""
           className="absolute -top-1.5 right-1 text-xl font-extrabold text-success opacity-0 motion-safe:animate-pop"
         >
           +1

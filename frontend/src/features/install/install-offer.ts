@@ -10,7 +10,7 @@ interface BeforeInstallPromptEvent extends Event {
 type IosNavigator = Navigator & { standalone?: boolean };
 
 /** How the install row installs: the browser's dialog, or the iOS steps. */
-export type InstallOffer = "prompt" | "steps" | null;
+type InstallOffer = "prompt" | "steps" | null;
 
 const storageKey = "wtf.installHidden";
 

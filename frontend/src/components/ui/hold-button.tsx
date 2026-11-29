@@ -14,7 +14,7 @@ import { cn } from "cn";
 import { buttonClass } from "@/components/ui/button";
 
 /** How long a touch or pen pointer holds before it commits. */
-export const holdMs = 200;
+const holdMs = 200;
 /** How far, in px, a held pointer may move outside the element before the hold cancels. */
 const slopPx = 12;
 /** A click this long after a touch release still belongs to that touch. */

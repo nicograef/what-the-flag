@@ -53,11 +53,13 @@ describe("selectHead", () => {
       result: { endReason: "wrong", score: 5, best: notNew(23, 5) },
       actions: ["playAgain", "shareRun"],
     },
-  ] as const)("row $row selects $head", ({ row, head, result, actions }) => {
+  ] as const)("row $row selects $head", ({ head, result, actions }) => {
     const selected = selectHead(result);
 
-    expect([selected.row, selected.head]).toEqual([row, head]);
-    expect([selected.primary, selected.secondary]).toEqual(actions);
+    expect([selected.head, selected.primary, selected.secondary]).toEqual([
+      head,
+      ...actions,
+    ]);
   });
 
   it("drops the share actions of a score of 0", () => {

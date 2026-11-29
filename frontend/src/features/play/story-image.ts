@@ -17,7 +17,7 @@ export interface Box {
 }
 
 /** The image's texts, already localised. */
-export interface StoryStrings {
+interface StoryStrings {
   brand: string;
   dare: (name: string) => string;
   inARow: string;
@@ -30,13 +30,13 @@ export interface StoryImage {
   file: File;
 }
 
-export interface StoryLayout {
+interface StoryLayout {
   wordmark: Box;
   dare: Box[];
   medallion: Box;
   score: Box;
   inARow: Box;
-  target: { n: number; lines: Box[] };
+  target: Box[];
   link: Box;
 }
 
@@ -59,11 +59,11 @@ const scoreHeight = 198;
 const inARowHeight = 58;
 const discSize = 480;
 
-/** The boxes of the story image for a score and the line counts its texts broke into. */
-export function storyLayout(
-  score: number,
-  lines: { dare: 1 | 2; target: 1 | 2 },
-): StoryLayout {
+/** The boxes of the story image for the line counts its texts broke into. */
+export function storyLayout(lines: {
+  dare: 1 | 2;
+  target: 1 | 2;
+}): StoryLayout {
   const stackHeight =
     wordmarkHeight +
     lines.dare * dareHeight +
@@ -108,7 +108,7 @@ export function storyLayout(
       w: discSize,
       h: inARowHeight,
     },
-    target: { n: dareTarget(score), lines: target },
+    target,
     link,
   };
 }
@@ -211,7 +211,7 @@ export async function paintStory(
     font(700, linkSize);
   }
 
-  const layout = storyLayout(run.score, {
+  const layout = storyLayout({
     dare: dareLines.length === 1 ? 1 : 2,
     target: targetLines.length === 1 ? 1 : 2,
   });
@@ -285,7 +285,7 @@ export async function paintStory(
   ctx.fillStyle = colour("foreground-soft");
   font(700, 56);
   targetLines.forEach((line, i) => {
-    const box = layout.target.lines[i];
+    const box = layout.target[i];
     if (box) ctx.fillText(line.text, centreX, centreY(box));
   });
 

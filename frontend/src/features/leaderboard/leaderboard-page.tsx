@@ -3,11 +3,11 @@ import { CircleAlert, Trophy } from "lucide-react";
 import type { ReactNode } from "react";
 import { useNavigate } from "react-router";
 import { cn } from "cn";
+import { messages as appMessages } from "@/app/messages";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { getLeaderboard, type Entry } from "@/features/leaderboard/api";
 import { messages } from "@/features/leaderboard/messages";
-import { RankRow } from "@/features/leaderboard/rank-row";
 import { meKey, meQuery, startRun, type Me } from "@/features/play/api";
 import { messages as playMessages, playError } from "@/features/play/messages";
 import { useApiClient } from "@/lib/api";
@@ -70,6 +70,39 @@ function Podium({ entries }: { entries: Entry[] }): ReactNode {
   );
 }
 
+/** A ranked player below the podium: rank badge, name and score; the own row is highlighted and current. */
+function RankRow({ entry }: { entry: Entry }): ReactNode {
+  const t = useMessages(messages);
+  return (
+    <li
+      aria-current={entry.own ? "true" : undefined}
+      className={cn(
+        "flex min-h-[50px] items-center gap-3 rounded-chip px-3.5 text-[17px]",
+        entry.own && "bg-surface-2",
+      )}
+    >
+      <span
+        className={cn(
+          "flex size-[26px] shrink-0 items-center justify-center rounded-full text-sm font-extrabold tabular-nums",
+          // A tie can push a medal rank below the podium.
+          medals[entry.rank] ?? "text-foreground-muted",
+        )}
+      >
+        {entry.rank}
+      </span>
+      <span className="flex min-w-0 flex-1 items-center gap-1.5">
+        <span className="truncate font-semibold">{entry.name}</span>
+        {entry.own && (
+          <span className="shrink-0 text-[15px] font-medium text-foreground-muted">
+            {t.youSuffix}
+          </span>
+        )}
+      </span>
+      <span className="font-extrabold tabular-nums">{entry.score}</span>
+    </li>
+  );
+}
+
 /** A board: the podium for the first three, then one row per further player. */
 function Board({ entries }: { entries: Entry[] }): ReactNode {
   const t = useMessages(messages);
@@ -86,7 +119,7 @@ function Board({ entries }: { entries: Entry[] }): ReactNode {
       {entries.length > 3 && (
         <ol className="flex flex-col gap-1 border-t-2 border-surface-2 pt-1.5">
           {entries.slice(3).map((entry, i) => (
-            <RankRow key={i} entry={entry} youSuffix={t.youSuffix} />
+            <RankRow key={i} entry={entry} />
           ))}
         </ol>
       )}
@@ -145,7 +178,7 @@ function Failure({
   error: Error;
   onRetry: () => void;
 }): ReactNode {
-  const t = useMessages(messages);
+  const app = useMessages(appMessages);
   const { locale } = useLocale();
   return (
     <EmptyState icon={<CircleAlert />}>
@@ -153,17 +186,17 @@ function Failure({
         {errorMessage(error, locale)}
       </p>
       <Button className="w-full" onClick={onRetry}>
-        {t.retry}
+        {app.retry}
       </Button>
     </EmptyState>
   );
 }
 
 function Loading(): ReactNode {
-  const t = useMessages(messages);
+  const app = useMessages(appMessages);
   return (
     <p role="status" className="sr-only">
-      {t.loading}
+      {app.loading}
     </p>
   );
 }
@@ -171,6 +204,7 @@ function Loading(): ReactNode {
 /** The world board, with the own rank pinned when the list does not reach it. */
 export function LeaderboardPage(): ReactNode {
   const t = useMessages(messages);
+  const app = useMessages(appMessages);
   const api = useApiClient();
   const me = useQuery(meQuery(api));
   const world = useQuery({
@@ -193,7 +227,7 @@ export function LeaderboardPage(): ReactNode {
 
   return (
     <section className="flex flex-1 flex-col gap-2">
-      <h1 className="text-2xl font-extrabold">{t.title}</h1>
+      <h1 className="text-2xl font-extrabold">{app.leaderboard}</h1>
       <p className="mt-0.5 text-center text-sm text-foreground-muted">
         {t.subWorld}
       </p>

@@ -15,7 +15,6 @@ export function Confetti(): ReactNode {
       {Array.from({ length: 18 }, (_, i) => (
         <span
           key={i}
-          data-motion=""
           className="absolute -top-4 h-4 w-2.5 animate-confetti rounded-[2px]"
           style={{
             left: `${(i * 37) % 100}%`,

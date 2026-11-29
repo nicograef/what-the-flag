@@ -8,15 +8,13 @@ export type HeadKey =
   | "headTimeout"
   | "headOver";
 
-export type SublineKey = "scoreLine" | "recordLine";
+type SublineKey = "scoreLine" | "recordLine";
 
-export type Section = "learningCard" | "didYouKnow" | "gapBar";
+type Section = "learningCard" | "didYouKnow" | "gapBar";
 
 export type ResultAction = "shareRecord" | "shareRun" | "playAgain";
 
-export interface ResultHead {
-  /** The row of the PRD's result table. */
-  row: number;
+interface ResultHead {
   head: HeadKey;
   subline: SublineKey;
   sections: Section[];
@@ -33,14 +31,13 @@ export function isNear(previous: number, score: number): boolean {
 }
 
 function row(
-  n: number,
   head: HeadKey,
   subline: SublineKey,
   sections: Section[],
   primary: ResultAction,
   secondary: ResultAction,
 ): ResultHead {
-  return { row: n, head, subline, sections, primary, secondary };
+  return { head, subline, sections, primary, secondary };
 }
 
 function firstMatch(
@@ -50,28 +47,13 @@ function firstMatch(
   const learned: Section[] = ["learningCard", "didYouKnow"];
 
   if (best.isNew && best.previous === null) {
-    return row(
-      1,
-      "headFirst",
-      "scoreLine",
-      learned,
-      "shareRecord",
-      "playAgain",
-    );
+    return row("headFirst", "scoreLine", learned, "shareRecord", "playAgain");
   }
   if (best.isNew) {
-    return row(
-      2,
-      "headRecord",
-      "recordLine",
-      learned,
-      "shareRecord",
-      "playAgain",
-    );
+    return row("headRecord", "recordLine", learned, "shareRecord", "playAgain");
   }
   if (best.previous !== null && score === best.previous) {
     return row(
-      3,
       "headTied",
       "scoreLine",
       ["gapBar", ...learned],
@@ -81,7 +63,6 @@ function firstMatch(
   }
   if (best.previous !== null && isNear(best.previous, score)) {
     return row(
-      4,
       "headNearMiss",
       "scoreLine",
       ["gapBar", ...learned],
@@ -90,9 +71,9 @@ function firstMatch(
     );
   }
   if (endReason === "timeout") {
-    return row(5, "headTimeout", "scoreLine", learned, "playAgain", "shareRun");
+    return row("headTimeout", "scoreLine", learned, "playAgain", "shareRun");
   }
-  return row(6, "headOver", "scoreLine", learned, "playAgain", "shareRun");
+  return row("headOver", "scoreLine", learned, "playAgain", "shareRun");
 }
 
 /**

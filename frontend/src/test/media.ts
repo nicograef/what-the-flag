@@ -1,23 +1,12 @@
 /** The media features the fake `matchMedia` answers; anything else does not match. */
 interface Media {
-  coarse: boolean;
-  reducedMotion: boolean;
   standalone: boolean;
 }
 
-const defaults: Media = {
-  coarse: false,
-  reducedMotion: false,
-  standalone: false,
-};
+const defaults: Media = { standalone: false };
 let media: Media = { ...defaults };
 
 function matches(query: string): boolean {
-  if (query.includes("pointer: coarse")) return media.coarse;
-  if (query.includes("pointer: fine")) return !media.coarse;
-  if (query.includes("prefers-reduced-motion: reduce")) {
-    return media.reducedMotion;
-  }
   if (query.includes("display-mode: standalone")) return media.standalone;
   return false;
 }

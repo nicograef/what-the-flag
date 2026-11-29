@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-function EmptyState({
+export function EmptyState({
   icon,
   children,
 }: {
@@ -19,5 +19,3 @@ function EmptyState({
     </div>
   );
 }
-
-export { EmptyState };

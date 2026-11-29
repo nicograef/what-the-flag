@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { WifiOff } from "lucide-react";
 import { useRef, type ReactNode } from "react";
+import { messages as appMessages } from "@/app/messages";
 import { Banner } from "@/components/ui/banner";
 import { InstallRow } from "@/features/install/install-row";
 import { meQuery, type Me } from "@/features/play/api";
@@ -101,7 +102,7 @@ function Returning({ me }: { me: Me }): ReactNode {
 export function HomePage(): ReactNode {
   const api = useApiClient();
   const me = useQuery(meQuery(api));
-  const t = useMessages(messages);
+  const app = useMessages(appMessages);
   const { locale } = useLocale();
 
   if (me.isPending) return null;
@@ -110,7 +111,7 @@ export function HomePage(): ReactNode {
       <Banner
         tone="danger"
         icon={<WifiOff aria-hidden="true" />}
-        action={{ label: t.retry, onClick: () => void me.refetch() }}
+        action={{ label: app.retry, onClick: () => void me.refetch() }}
       >
         {errorMessage(me.error, locale)}
       </Banner>

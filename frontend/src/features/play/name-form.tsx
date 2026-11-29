@@ -33,7 +33,7 @@ function PlayingAs({ name }: { name: string }): ReactNode {
 }
 
 /** The start: a hold to start a fresh run, the share page's hold to accept a dare, or a plain Play button. */
-export type StartAction = "start" | "accept" | "play";
+type StartAction = "start" | "accept" | "play";
 
 /**
  * Starts a fresh run. A known `lastName` stands as "as {name} · Change name"; otherwise, and after

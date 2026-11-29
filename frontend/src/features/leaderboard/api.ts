@@ -2,7 +2,7 @@ import { z } from "zod/mini";
 import type { ApiClient } from "@/lib/api";
 
 /** A player's best run; `own` arrives only on the requester's row. */
-export const entrySchema = z.object({
+const entrySchema = z.object({
   rank: z.int().check(z.minimum(1)),
   name: z.string(),
   score: z.int().check(z.minimum(0)),

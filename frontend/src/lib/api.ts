@@ -8,11 +8,7 @@ import { z } from "zod/mini";
 
 export interface ApiClient {
   get<T>(path: string, schema: z.ZodMiniType<T>): Promise<T>;
-  post: <T>(
-    path: string,
-    schema: z.ZodMiniType<T>,
-    body?: unknown,
-  ) => Promise<T>;
+  post<T>(path: string, schema: z.ZodMiniType<T>, body?: unknown): Promise<T>;
 }
 
 /** `code` is the server's envelope code, or `network` / `invalid_response` from the client. */

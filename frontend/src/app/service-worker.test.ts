@@ -47,14 +47,6 @@ it.each([
     stale: true,
     reload: true,
   },
-  {
-    name: "stale, target /: reload",
-    controlled: true,
-    changes: 1,
-    path: "/",
-    stale: true,
-    reload: true,
-  },
 ])("staleness $name", ({ controlled, changes, path, stale, reload }) => {
   let s: Staleness = { controlled, stale: false };
   for (let i = 0; i < changes; i++) s = afterControllerChange(s);

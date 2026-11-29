@@ -1,4 +1,4 @@
-export type Rule = "bypass" | "network-first" | "cache-first";
+type Rule = "bypass" | "network-first" | "cache-first";
 
 /** How the service worker answers a request: only navigations and the build's `/assets/` files are its own. */
 export function requestRule(

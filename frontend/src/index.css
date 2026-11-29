@@ -94,7 +94,6 @@
 
 @theme {
   --animate-enter: enter 200ms ease-out;
-  --animate-fade-in: fade-in 300ms ease-out;
   --animate-shake: shake 320ms ease-in-out;
   --animate-pop: pop 700ms ease-out;
   --animate-hold-fill: hold-fill 200ms linear forwards;
@@ -150,11 +149,6 @@
     from {
       opacity: 0;
       transform: translateY(40px);
-    }
-  }
-  @keyframes fade-in {
-    from {
-      opacity: 0;
     }
   }
   @keyframes shake {
@@ -251,22 +245,15 @@
   }
 }
 
+/* Tailwind's translate utilities set `translate`, not `transform`. */
 @media (prefers-reduced-motion: reduce) {
-  .animate-pop,
-  .animate-shake,
-  .animate-rise,
-  .animate-toast,
-  [data-motion] {
-    animation: none;
-  }
   [data-pressable]:active {
-    transform: none;
+    translate: none;
   }
 }
 
 @media (forced-colors: active) {
-  [data-hold-fill],
-  [role="tab"][aria-selected="true"] {
+  [data-hold-fill] {
     background: Highlight;
     color: HighlightText;
     forced-color-adjust: none;

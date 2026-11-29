@@ -11,7 +11,7 @@ import { useApiClient } from "@/lib/api";
 import { useMessages } from "@/lib/i18n/messages";
 
 /** A score in a gold medallion. */
-export function Medallion({ score }: { score: number }): ReactNode {
+function Medallion({ score }: { score: number }): ReactNode {
   const t = useMessages(messages);
   return (
     <p className="my-3.5 flex size-[148px] flex-col items-center justify-center rounded-full bg-accent text-accent-ink shadow-[0_0_0_10px_var(--color-surface),0_0_0_12px_var(--color-border)]">

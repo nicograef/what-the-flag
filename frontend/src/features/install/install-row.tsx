@@ -1,9 +1,9 @@
 import { Smartphone, X } from "lucide-react";
 import { useState, type ReactNode } from "react";
+import { messages as appMessages } from "@/app/messages";
 import { Sheet } from "@/components/ui/sheet";
 import { useInstallOffer } from "@/features/install/install-offer";
 import { messages } from "@/features/install/messages";
-import { messages as playMessages } from "@/features/play/messages";
 import { useMessages } from "@/lib/i18n/messages";
 
 /**
@@ -12,7 +12,7 @@ import { useMessages } from "@/lib/i18n/messages";
  */
 export function InstallRow({ onGone }: { onGone: () => void }): ReactNode {
   const t = useMessages(messages);
-  const { close } = useMessages(playMessages);
+  const app = useMessages(appMessages);
   const { offer, install, hide } = useInstallOffer();
   const [opener, setOpener] = useState<HTMLElement | null>(null);
 
@@ -49,7 +49,7 @@ export function InstallRow({ onGone }: { onGone: () => void }): ReactNode {
       <Sheet
         opener={opener}
         title={t.installSheetTitle}
-        closeLabel={close}
+        closeLabel={app.close}
         onClose={() => setOpener(null)}
       >
         <p className="-mt-2 text-[15px] text-foreground-muted">
