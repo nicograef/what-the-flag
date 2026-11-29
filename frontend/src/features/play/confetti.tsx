@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { useMedia } from "@/components/ui/hold-button";
 
-const confettiColours = ["#FFC93C", "#34D399", "#FF6B7A", "#7DD3FC", "#FF9F43"];
+/** Navy and white, so the pieces show on the gold record ground. */
+const confettiColours = ["var(--color-record-ink)", "#ffffff"];
 
 /** Pieces that fall once over a record; none under reduced motion. */
 export function Confetti(): ReactNode {
