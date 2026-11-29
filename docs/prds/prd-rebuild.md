@@ -58,7 +58,7 @@ The interface speaks German and English and works on a phone first.
 
 - The share text holds the name, the score, a dare and the share link `/s/<shareId>`. It names no question, option or country.
 - `index.html` carries fixed Open Graph tags and the static `og.png`; there is no personal link preview.
-- The share sheet also offers a story image: [prd-story-share-image.md](prd-story-share-image.md).
+- The share sheet, the story image and the link preview are in [prd-sharing.md](prd-sharing.md).
 - `GET /api/shares/{id}` answers an unparsable, unknown, hidden or unfinished share alike, with 404 `share_not_found`.
 - `fromShare` on a run start is a client claim. It feeds one statistic and changes no rule.
 

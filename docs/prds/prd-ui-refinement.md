@@ -162,9 +162,7 @@ A `section` named "Die verpasste Frage". It has no title and no sentence.
 
 ## Sharing
 
-- A share button opens a sheet: the message as plain text, the link on one truncated line, then native share where the browser has one, copy and the story row.
-- Without native share, copy is the primary action. Copy confirms with "Kopiert!" in `success`.
-- One share text serves every share ([prd-rebuild.md](prd-rebuild.md#sharing)). The story image is [prd-story-share-image.md](prd-story-share-image.md).
+- The share sheet, the story image and the link preview are in [prd-sharing.md](prd-sharing.md).
 
 ## Leaderboard
 
