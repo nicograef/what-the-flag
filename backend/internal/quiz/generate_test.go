@@ -80,11 +80,37 @@ func TestNotCap(t *testing.T) {
 	}
 }
 
-// TestFirstQuestion pins the draw of a run's first question over seeded runs. Every pool country is the first
-// target within 0.6 to 1.4 times its fair share, as the owner ruled. The level 1 window holds the three tier-1
-// types at equal weight, so each is the first type in about 1/3 of runs.
+// partialFirst holds, by code, the pool countries that fewer than all three level 1 types can ask about, and how
+// many of them can. FR lies in four of five continents, so name_region never fits it.
+var partialFirst = map[string]int{"FR": 2}
+
+// TestFirstQuestion pins the draw of a run's first question over seeded runs. The draw is type first, so a
+// country's first-target share is proportional to the level 1 types that can ask about it. A country all three fit
+// is the first target within 0.6 to 1.4 times its fair share, as the owner ruled. Each tier-1 type is the first type
+// in about 1/3 of runs, as the level 1 window holds them at equal weight.
 func TestFirstQuestion(t *testing.T) {
 	cat := realCatalogue(t)
+	fit := map[string]int{}
+	for _, ty := range window(1) {
+		for i := range cat.pool {
+			c := &cat.pool[i]
+			if slices.ContainsFunc(targetCases(cat, cat.pool, ty, c), func(k Case) bool {
+				_, ok := draw(cat, cat.pool, k, 1, nil, newRand(0))
+				return ok
+			}) {
+				fit[c.Code]++
+			}
+		}
+	}
+	partial := map[string]int{}
+	for i := range cat.pool {
+		if n := fit[cat.pool[i].Code]; n < 3 {
+			partial[cat.pool[i].Code] = n
+		}
+	}
+	if !maps.Equal(partial, partialFirst) {
+		t.Errorf("countries fewer than three level 1 types fit: %v, want %v", partial, partialFirst)
+	}
 	const perCountry = 200
 	draws := perCountry * len(cat.pool)
 	counts := map[string]int{}
@@ -98,8 +124,14 @@ func TestFirstQuestion(t *testing.T) {
 		types[q.Type.ID()]++
 	}
 	for i := range cat.pool {
-		if code := cat.pool[i].Code; counts[code] < perCountry*6/10 || counts[code] > perCountry*14/10 {
-			t.Errorf("%s is the first target %d times in %d runs, want %d to %d", code, counts[code], draws, perCountry*6/10, perCountry*14/10)
+		code := cat.pool[i].Code
+		low, high := perCountry*6/10, perCountry*14/10
+		if _, ok := partialFirst[code]; ok {
+			// Two of three types fit: expected 200·2/3 ≈ 133 with sd about 11.5, so 0.45 to 0.90 of fair.
+			low, high = perCountry*45/100, perCountry*90/100
+		}
+		if counts[code] < low || counts[code] > high {
+			t.Errorf("%s is the first target %d times in %d runs, want %d to %d", code, counts[code], draws, low, high)
 		}
 	}
 	if len(types) != 3 {
