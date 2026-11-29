@@ -26,6 +26,7 @@ export function StatPair({
   const record = tone === "record";
   return (
     <dl
+      role={label === undefined ? undefined : "group"}
       aria-label={label}
       className={cn(
         "grid grid-cols-2 gap-3 border-t-2 pt-2.5",
