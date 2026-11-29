@@ -17,10 +17,10 @@ Replays need new kinds of questions, each fair by the same rules.
 ## Solution
 
 State the option rules once, as one defensible set per question, used by the generator and by the question-space check.
-Draw distractors group by group: the familiar ones first early in a run, the same subregion late.
+Draw distractors group by group: the same continent first early in a run, the same subregion late.
 Add two variety rules, a learning card on the miss screen, and statistics that measure question quality.
 Add new question types in order of fun per cost, each only when its data and rules exist.
-Keep difficulty explainable. One table of ten levels sets, per level, a window of type tiers, a fame ceiling, candidate groups and a NOT cap. There is no hidden score.
+Keep difficulty explainable. One table of ten levels sets, per level, a window of type tiers, candidate groups and a NOT cap. There is no hidden score.
 
 ## User Stories
 
@@ -80,7 +80,7 @@ These rules apply to every question:
 - A **question type** has five parts:
   - a prompt attribute and an answer attribute;
   - a polarity, positive or NOT;
-  - a tier from 1 to 10 and a fame cap from 1 to 3.
+  - a tier from 1 to 10.
 - **Prompt kinds:**
   - A subject prompt shows the target by name, flag or capital.
   - A value prompt shows a value whose answer is a country: a regional language, calling code, continent, currency or former name.
@@ -97,7 +97,7 @@ These rules apply to every question:
   - a positive case needs one true code and three fitting false codes;
   - a NOT case needs three fitting true codes and one fitting false code.
 
-  Named rules come on top: the giveaway rule, referent uniqueness, the fame cap and the currency-NOT rule.
+  Named rules come on top: the giveaway rule, referent uniqueness and the currency-NOT rule.
 - **Storage** is unchanged: `Question{Type, Target, Prompt, Options[4], Correct}`.
   - `Correct` is the option to pick. In a NOT question it is the option that does not hold the relation.
   - `Prompt` stores the shown code even when it can be derived, so a data edit never changes a stored question.
@@ -112,7 +112,7 @@ These rules apply to every question:
 ### Polarity
 
 Polarity is a generation axis of the type table, not a coin flip per question.
-A NOT type is its own row, with its own tier, sentence and fame cap.
+A NOT type is its own row, with its own tier and sentence.
 A NOT form reads slower, so it sits 1 to 4 tiers above its positive form.
 The generator draws it at random like any type in the level's window, under the NOT cap of the variety rules.
 
@@ -127,11 +127,11 @@ A type gets a NOT variant only when all three hold:
 | `flag_name`, `name_flag`, `name_capital`, `capital_name`, `flag_capital`, `capital_flag` | No | The true set is the target alone |
 | `name_region`, `flag_region`, `capital_region` | No | One continent is true |
 | `name_currency`, `flag_currency`, `capital_currency` | No | 186 of 197 countries have one currency (fact) |
-| `name_language` | `name_not_language`: tier 8, fame cap 1 | 22 countries have at least 3 official languages (fact); the family rule thins them further |
+| `name_language` | `name_not_language`: tier 8 | 22 countries have at least 3 official languages (fact); the family rule thins them further |
 | `flag_language`, `capital_language` | No | A referent plus NOT over 22 subjects is too little volume |
 | `regional_language_name` | No | Fails rule 2: players cannot verify three "spoken in" facts |
 | `name_calling_code`, `calling_code_name`, `calling_code_capital` | No | One code per country; only +1 has three holders |
-| `name_neighbour`, `capital_neighbour`, `calling_code_neighbour` | `name_not_neighbour` (tier 6), `capital_not_neighbour` (tier 9, fame cap 2), `calling_code_not_neighbour` (tier 10, fame cap 1) | 109 subjects keep at least 3 unblocked neighbours (explorer count over a draft of the blocked pairs) |
+| `name_neighbour`, `capital_neighbour`, `calling_code_neighbour` | `name_not_neighbour` (tier 6), `capital_not_neighbour` (tier 9), `calling_code_not_neighbour` (tier 10) | 109 subjects keep at least 3 unblocked neighbours (explorer count over a draft of the blocked pairs) |
 | Continent prompt → country | `region_not_name` only, tier 5 | The positive form repeats `name_region` |
 | `currency_name` | `currency_not_name`: tier 7 | 11 currency families have at least 3 pure holders (fact) |
 | `former_name_name`, largest by area | No | One-to-one; a superlative |
@@ -140,7 +140,7 @@ A type gets a NOT variant only when all three hold:
 Referring prompts:
 
 - NOT negates the relation, never the referent. A question holds at most one NOT.
-- NOT on a referring prompt starts at tier 9, behind fame caps.
+- NOT on a referring prompt starts at tier 9.
 - A flag never refers in a NOT type.
 
 Wording and UI:
@@ -157,22 +157,18 @@ Distractors are drawn group by group. Each group is shuffled, and within a group
 
 | Levels | Groups in order |
 | --- | --- |
-| 1–3, "familiar" | 1. Same continent, within the level's fame ceiling. 2. Same continent. 3. Rest of the pool |
+| 1–3, "continent" | 1. Same continent. 2. Rest of the pool |
 | 4–10, "subregion" | 1. Same subregion. 2. Same continent. 3. Rest of the pool |
 | Every level, neighbour answers | 1. Two-hop: neighbours of the target's neighbours. 2. Same subregion. 3. Same continent. 4. Rest of the pool |
 
 - A value candidate, such as a language, currency or calling code, belongs to the best group of any country holding it.
 - The continent groups apply only when the continent holds at least eight countries. Today every continent does.
 - Subregions hold 2 to 17 countries. A small one falls through to the continent, which is intended.
-- In a NOT question, the true side uses the same groups relative to the target, with the more famous fame tier first within a group.
-
-Why fame first in the early game: this is the owner's own language insight, applied to countries.
-An obscure distractor makes the familiar answer easy to spot.
-A familiar one can only be ruled out with knowledge.
+- In a NOT question, the true side uses the same groups relative to the target, at random within a group.
 
 Examples (inference):
 
-- Question 3, flag → name, Germany: options from famous Europe, such as France, Spain and Poland, not Liechtenstein.
+- Question 3, flag → name, Germany: options from Europe, such as France, Liechtenstein and Poland.
 - Question 20, capital → name, Bamako: Senegal, Guinea and Burkina Faso (Western Africa), not Lesotho.
 - Question 28, `name_not_neighbour`, Germany: Austria, Poland, France and Liechtenstein. Liechtenstein is correct and comes from the two-hop group.
 
@@ -198,60 +194,56 @@ Examples (inference):
 
 There is one ladder: `level = min(10, 1 + position/5)` over the 0-based position. Level 10 starts at question 46.
 The server sends `level` with every question and with the result; the client never computes it.
-Each level sets four levers: a window of type tiers, a fame ceiling, the candidate groups and the NOT cap.
+Each level sets three levers: a window of type tiers, the candidate groups and the NOT cap.
 Besides the window, each level changes at most one lever.
 
 **Level table.** "Types" counts the window twice: over the 29 types of the type tier table, after E15, and over today's 16.
 
-| Level | Questions | Type tiers | Types (after E15 / today) | Fame ceiling | Groups | NOT max in 5 | NOT types in the window | Referring prompts |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 1–5 | 1 | 3 / 3 | 1 | familiar | 0 | — | — |
-| 2 | 6–10 | 1–2 | 6 / 6 | 1 | familiar | 0 | — | flag |
-| 3 | 11–15 | 1–3 | 9 / 8 | 2 | familiar | 0 | — | flag, capital |
-| 4 | 16–20 | 2–4 | 9 / 8 | 2 | subregion | 0 | — | flag, capital |
-| 5 | 21–25 | 3–5 | 9 / 5 | 2 | subregion | 1 | `region_not_name` | flag, capital |
-| 6 | 26–30 | 4–6 | 9 / 4 | 3 | subregion | 1 | `region_not_name`, `name_not_neighbour` | flag, capital |
-| 7 | 31–35 | 5–7 | 9 / 5 (tiers 4–7) | 3 | subregion | 1 | `region_not_name`, `name_not_neighbour`, `currency_not_name` | flag, capital |
-| 8 | 36–40 | 6–8 | 10 / 4 | 3 | subregion | 1 | `name_not_neighbour`, `currency_not_name`, `name_not_language` | flag, capital, calling code |
-| 9 | 41–45 | 7–9 | 10 / 4 | 3 | subregion | 1 | `currency_not_name`, `name_not_language`, `capital_not_neighbour` | flag, capital, calling code; capital with NOT |
-| 10 | 46+ | 8–10 | 8 / 4 (tiers 7–10) | 3 | subregion | 2 | `name_not_language`, `capital_not_neighbour`, `calling_code_not_neighbour` | flag, capital, calling code; capital and calling code with NOT |
+| Level | Questions | Type tiers | Types (after E15 / today) | Groups | NOT max in 5 | NOT types in the window | Referring prompts |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 1–5 | 1 | 3 / 3 | continent | 0 | — | — |
+| 2 | 6–10 | 1–2 | 6 / 6 | continent | 0 | — | flag |
+| 3 | 11–15 | 1–3 | 9 / 8 | continent | 0 | — | flag, capital |
+| 4 | 16–20 | 2–4 | 9 / 8 | subregion | 0 | — | flag, capital |
+| 5 | 21–25 | 3–5 | 9 / 5 | subregion | 1 | `region_not_name` | flag, capital |
+| 6 | 26–30 | 4–6 | 9 / 4 | subregion | 1 | `region_not_name`, `name_not_neighbour` | flag, capital |
+| 7 | 31–35 | 5–7 | 9 / 5 (tiers 4–7) | subregion | 1 | `region_not_name`, `name_not_neighbour`, `currency_not_name` | flag, capital |
+| 8 | 36–40 | 6–8 | 10 / 4 | subregion | 1 | `name_not_neighbour`, `currency_not_name`, `name_not_language` | flag, capital, calling code |
+| 9 | 41–45 | 7–9 | 10 / 4 | subregion | 1 | `currency_not_name`, `name_not_language`, `capital_not_neighbour` | flag, capital, calling code; capital with NOT |
+| 10 | 46+ | 8–10 | 8 / 4 (tiers 7–10) | subregion | 2 | `name_not_language`, `capital_not_neighbour`, `calling_code_not_neighbour` | flag, capital, calling code; capital and calling code with NOT |
 
-**Type tiers.** A type without a fame cap allows fame 3. Later types take the tier of the ranked list below.
+**Type tiers.** Later types take the tier of the ranked list below.
 
-| Tier | Types | Fame cap | Phase |
-| --- | --- | --- | --- |
-| 1 | `flag_name`, `name_flag`, `name_region` | — | Today |
-| 2 | `name_capital`, `capital_name`, `flag_region` | — | Today |
-| 3 | `name_currency`, `capital_region` | — | Today |
-| 3 | `name_neighbour` | — | E12 |
-| 4 | `flag_capital`, `capital_flag`, `name_language` | — | Today |
-| 5 | `name_calling_code`, `calling_code_name` | 1 | E10 |
-| 5 | `region_not_name` | — | E11 |
-| 6 | `flag_currency` | — | Today |
-| 6 | `currency_name` | — | E14 |
-| 6 | `name_not_neighbour` | — | E12 |
-| 7 | `capital_currency` | — | Today |
-| 7 | `capital_neighbour` | — | E12 |
-| 7 | `currency_not_name` | — | E14 |
-| 8 | `flag_language`, `capital_language` | — | Today |
-| 8 | `calling_code_capital` | 1 | E13 |
-| 8 | `name_not_language` | 1 | E15 |
-| 9 | `regional_language_name` | — | Today |
-| 9 | `calling_code_neighbour` | 1 | E13 |
-| 9 | `capital_not_neighbour` | 2 | E12 |
-| 10 | `calling_code_not_neighbour` | 1 | E13 |
+| Tier | Types | Phase |
+| --- | --- | --- |
+| 1 | `flag_name`, `name_flag`, `name_region` | Today |
+| 2 | `name_capital`, `capital_name`, `flag_region` | Today |
+| 3 | `name_currency`, `capital_region` | Today |
+| 3 | `name_neighbour` | E12 |
+| 4 | `flag_capital`, `capital_flag`, `name_language` | Today |
+| 5 | `name_calling_code`, `calling_code_name` | E10 |
+| 5 | `region_not_name` | E11 |
+| 6 | `flag_currency` | Today |
+| 6 | `currency_name` | E14 |
+| 6 | `name_not_neighbour` | E12 |
+| 7 | `capital_currency` | Today |
+| 7 | `capital_neighbour` | E12 |
+| 7 | `currency_not_name` | E14 |
+| 8 | `flag_language`, `capital_language` | Today |
+| 8 | `calling_code_capital` | E13 |
+| 8 | `name_not_language` | E15 |
+| 9 | `regional_language_name` | Today |
+| 9 | `calling_code_neighbour` | E13 |
+| 9 | `capital_not_neighbour` | E12 |
+| 10 | `calling_code_not_neighbour` | E13 |
 
 **Selection** is type-first:
 
 1. Build the window: tiers L−2 to L. While it holds fewer than four types, extend it one tier down, as far as tier 1.
 2. Shuffle the window and drop the types a soft rule skips.
-3. Take the first type with an unused target whose fame tier is within both the level's ceiling and the type's cap.
-4. Pick the target uniformly, then its case uniformly.
-5. If no type fits:
-   - retry without the level's ceiling;
-   - then retry with any type.
-
-   The type's fame cap always holds. `flag_name` fits every target, so the `completed` end stays reachable.
+3. Take the first type with an unused target it can ask about.
+4. Pick the target uniformly among those, then its case uniformly. Every eligible country is equally likely at every level.
+5. If no type fits, retry with any type. `flag_name` fits every target, so the `completed` end stays reachable.
 
 Further rules:
 
@@ -273,8 +265,6 @@ Examples (inference):
 - Per (type, level): answers, miss share, timeout share, and the median response time of correct answers. The level is computed from the stored position, as in Difficulty.
 - Per (type, target, option): the pick share of each distractor, with n.
 - Per (type, target) with n ≥ 10: answers, misses and miss share, so the pairs players miss most show first.
-
-Fame tier is no grouping key. It lives only in the embedded artefact, and plain-psql `stats.sql` has no catalogue table to join (D13).
 
 What a good question is, as guesses to revise:
 
@@ -311,9 +301,9 @@ Time budget:
 ### Question types and modes, ranked by fun per cost
 
 | # | Item | Tier | Fun | Cost | Needs | Phase |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- | --- | --- | --- |
 | 1 | Learning card | — | High | S | — | Shipped (E3) |
-| 2 | Familiar and same-subregion options; the level ladder | — | High | S | K1, K3, K4 | Shipped (E1, E2) |
+| 2 | Same-continent and same-subregion options; the level ladder | — | High | S | K1, K3, K4 | Shipped (E1, E2) |
 | 3 | Calling codes: "Welche Landesvorwahl hat Polen?", "Aus welchem Land kommt ein Anruf mit dieser Landesvorwahl? [+43]" | 5 | High in Europe | S | K10 | Next (E10) |
 | 4 | First NOT type: "Welches Land liegt NICHT auf diesem Kontinent? [Afrika]". It is easy by design and teaches the format | 5 | Medium | S | E1, E2 | Next (E11) |
 | 5 | Neighbours and NOT neighbours, by name and by capital | 3, 6, 7, 9 | Highest | M | K11, E11 | Next (E12) |
@@ -345,7 +335,7 @@ Copy for the new types (de / en):
 Rules per new form:
 
 - **Calling code** (E10):
-  - A target needs a code and fame 1.
+  - A target needs a code.
   - For a +1 prompt, no other NANP country is ever an option.
   - The copy always says "Landesvorwahl", because "Vorwahl von Berlin" means 030.
 - **Calling-code referent** (E13):
@@ -358,12 +348,12 @@ Rules per new form:
   - The correct option of a positive question is a uniform draw.
 - **Continent NOT** (E11):
   - The target is the odd one out, and the prompt is a continent outside its `region` and `otherRegions`.
-  - The three true options come from the rest group, famous tier first.
+  - The three true options come from the rest group, at random.
 - **Currency prompt** (E14):
   - A positive target holds the prompt currency.
   - A NOT target lies outside the defensible set, and its continent holds at least three true members. Denmark meets Finland, Ireland and Estonia for the Euro; Japan never does.
 - **Language NOT** (E15):
-  - The subject has fame 1 and at least three official languages with distinct families.
+  - The subject has at least three official languages with distinct families.
   - The odd one out comes from the value groups, such as Luxemburgisch for Switzerland.
 
 Not planned:
@@ -396,14 +386,13 @@ Capital trap rules (E5):
 | Ordered candidate groups | Weighted similarity sampling with a position-dependent sharpness; three closeness levels L1 to L3 | S cost, explainable, testable. The alternatives rest on about seven guessed weights or on deferred data |
 | One ladder of ten levels, a level every five questions, each a window of three tiers | Cumulative tiers; a 16-type ladder spread over 10 tiers; a table of knobs per level; rating a case by type plus target fame | Owner decision. The window drops easy types, so level 10 asks only tiers 8–10. Spreading today's 16 types would make every question from question 36 a language question. A case rating needs guessed coefficients |
 | A window holds at least four types and extends downward | A clamp to the highest tier; empty levels | One loop keeps every level playable while tiers are empty, today at tiers 5 and 10 |
-| Fame stays three tiers, with a ceiling per level and a cap per type | `fameRank` 1..197 with ceilings 25 to 160 | A rank needs seven guessed ceilings and re-keyed overrides. Caps cover the real problem: calling codes and NOT questions about obscure countries become lotteries |
+| Targets drawn uniformly from the eligible pool at every level | Fame tiers with a ceiling per level and a cap per type | Owner ruling (D21): players met the same famous countries at the start of every run. Difficulty grows only through question types |
 | Type-first selection | Target-first | NOT and neighbour types fit only some targets. With target-first, their share would depend on chance |
 | Polarity as a property of each type | A NOT coin flip over every type; no NOT | 11 of 16 types have one true member. A coin flip makes the share uncontrollable. Each NOT form needs its own sentence and tier |
 | An explicit NOT cap per level; never two NOT in a row | A share derived from the window | Under sudden death a NOT miss is usually a misread. The share players feel must not move when tiers move |
 | True, contested and false sets from K1 on | One defensible set, split at the first NOT type | The case and the check change once, not twice. `valueOptions` already separates own and blocked values |
 | Two-hop neighbours first for neighbour answers | Subregion only | It is the natural closeness of a border relation and costs one set union. It yields the Liechtenstein trap for Germany |
 | Referring prompts of depth one; NOT only on the relation | Deeper chains; a negated referent | Readable in 15 seconds. One negation per question |
-| Calling-code referents and calling-code types at fame 1 | Rank ≤ 60 or ≤ 30; a curated set of familiar codes | Reuses the existing tiers. Tuning follows E4 lure shares |
 | NICHT in uppercase plus a pill on the prompt card, in a non-error accent | Uppercase only; a red frame | Players look at the prompt card. Red already means "wrong" after an answer |
 | 15 seconds for every type | Budgets per type | Raised only by the E4 timeout trigger |
 | A shared-word check for the two capital–name types and neighbour options | A five-letter stem detector over all types; word containment; no rule | A filter over every type drops fair items, such as France → French. This rule is one word comparison, deterministic, with a list the check pins. Containment would miss SV and LK |
@@ -421,13 +410,13 @@ Each phase ships alone. E1 to E4 need no new question type.
 
 | Phase | Horizon | Ships | Depends on | Cost |
 | --- | --- | --- | --- | --- |
-| E1 Fair options and the level ladder | Shipped | True, contested and false sets; the level table; today's 16 types on tiers 1–9; type-first selection; familiar groups; the giveaway rule | K1; better after K3 | S |
+| E1 Fair options and the level ladder | Shipped | True, contested and false sets; the level table; today's 16 types on tiers 1–9; type-first selection; continent groups; the giveaway rule | K1; better after K3 | S |
 | E2 Subregion groups and variety | Shipped | Subregion groups from level 4; the two variety rules | K4 | S |
 | E3 Learning card | Shipped | The `result.fact` payload and its presenter; the card's UI and copy ship with [prd-redesign.md](prd-redesign.md) | — | S |
 | E4 Measurement | Shipped | Two `stats.sql` queries: per (type, level), with timeout share, and per (type, target, option) | — | S |
 | E5 Capital traps | Next | Trap option kind and its rules | K6 | M |
 | E6 Former names | Next | `former_name_name` on the value-prompt rule | K6, E10 | S |
-| E7 Evidence-driven tuning | Next | New look-alike pairs, primary currencies, fame overrides, tier moves, the step size | E4 data | S each |
+| E7 Evidence-driven tuning | Next | New look-alike pairs, primary currencies, tier moves, the step size | E4 data | S each |
 | E8 Largest by area | Later | Ranked type 11 | K7 | S |
 | E9 New formats | Later | Ranked types 12 to 16 | K8 for 12 and 14; E12 for 13; flag features for 15 | M each |
 | E10 Calling codes | Next | `name_calling_code`, `calling_code_name`; the value-prompt rule; the code on the learning card | K10, E1 | S |
@@ -445,9 +434,9 @@ Each phase ships alone. E1 to E4 need no new question type.
   - It also checks the giveaway skip, calling-code referent uniqueness, and that traps and seats are never correct.
 - `checkRun` keeps the sampling properties over seeded runs:
   - while more than 20 targets remain unused, each type lies in its level's window, extension included;
-  - each target lies within its type's fame cap, and within the level's fame ceiling while such targets remain;
   - no repeated target; the variety rules; the NOT cap and no two NOT questions in a row;
-  - at levels 1 to 3, country distractors come from the target's continent within the fame ceiling whenever that group holds three;
+  - at levels 1 to 3, country distractors come from the target's continent whenever that group holds three;
+- `TestFirstTargetUniform` pins uniform targets: over seeded runs, each pool country is the first target between half and twice its fair share.
   - each correct index from 0 to 3 lands between 20 % and 30 % of the time.
 - The learning-card payload extends the `run-finished` contract golden. A unit test pins the `chosenCountry` rule. The redesign's feature tests render the card through `FakeApi`.
 - From E11 on, one play test finds the NICHT pill on a NOT question through `FakeApi`.
@@ -455,7 +444,7 @@ Each phase ships alone. E1 to E4 need no new question type.
 
 ## Out of Scope
 
-- A difficulty model, calibration from answers, generate-and-rank selection, and a fame rank finer than three tiers.
+- A difficulty model, calibration from answers and generate-and-rank selection.
 - Weighted similarity sampling and a language-family proximity map.
 - Practice mode, either-or, estimate, map tap, speed run.
 - Breather questions and type weights.
@@ -482,9 +471,8 @@ New and changed terms for `docs/UBIQUITOUS_LANGUAGE.md`:
 
 | Term | Definition | Avoid |
 | --- | --- | --- |
-| Question type (changed) | A prompt attribute, an answer attribute, a polarity, a difficulty tier and a fame cap, e.g. flag to capital. | mode, quiz mode |
+| Question type (changed) | A prompt attribute, an answer attribute, a polarity and a difficulty tier, e.g. flag to capital. | mode, quiz mode |
 | Difficulty tier (changed) | How hard a question type is, 1 to 10; a level asks the tiers of its type window. | level |
-| Fame cap | The least famous fame tier a question type allows for its targets at any level. | fame limit |
 | NOT question | A question whose correct option is the one that does not hold the relation; its type id contains `_not_`. | negative question, inverse question |
 | Referring prompt | A prompt that names the target by flag, capital or calling code and asks a further fact about it. | chain |
 | Giveaway (changed) | A question whose prompt gives the answer away through a shared name word; it is never asked, and in neighbour questions such a country is never an option. | eponym |
