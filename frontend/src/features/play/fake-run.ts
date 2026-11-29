@@ -17,8 +17,6 @@ interface FakeFact {
 }
 
 interface FakeQuestion {
-  /** The level the server reports; by default the server's rule for the position. */
-  level?: number;
   type: QuestionType;
   prompt: Item;
   options: [Item, Item, Item, Item];
@@ -86,10 +84,6 @@ export function fakeRun(
   const runs: RunRecord[] = [];
   const deadline = new Date(Date.parse(serverNow) + remainingMs).toISOString();
 
-  function levelAt(position: number): number {
-    return questions[position]?.level ?? fakeLevel(position);
-  }
-
   function wire(q: FakeQuestion): { [key: string]: Json } {
     return { type: q.type, prompt: q.prompt, options: q.options };
   }
@@ -108,7 +102,6 @@ export function fakeRun(
         question: {
           ...wire(questions[run.score]),
           position: run.score,
-          level: levelAt(run.score),
           deadline,
           limitMs: 15_000,
         },
@@ -128,9 +121,6 @@ export function fakeRun(
       question: null,
       result: {
         score: run.score,
-        level: levelAt(
-          run.ended.reason === "completed" ? run.score - 1 : run.score,
-        ),
         endReason: run.ended.reason,
         last:
           run.ended.reason === "completed" || !missed
@@ -193,7 +183,6 @@ export function fakeRun(
       finished: run.ended !== null,
       score: run.score,
     };
-    if (run.ended === null) outcome.level = levelAt(position + 1);
     run.outcomes.set(position, outcome);
     return outcome;
   }
@@ -240,10 +229,9 @@ function label(de: string, en: string): Label {
 const europe = label("Europa", "Europe");
 const euro = label("Euro", "Euro");
 
-/** Three questions at levels 1, 2, 2: a flag prompt, a text prompt, flag options. */
+/** Three questions: a flag prompt, a text prompt, flag options. */
 export const sampleQuestions: FakeQuestion[] = [
   {
-    level: 1,
     type: "flag_name",
     prompt: flag("0000000001"),
     options: [
@@ -271,7 +259,6 @@ export const sampleQuestions: FakeQuestion[] = [
     ],
   },
   {
-    level: 2,
     type: "name_capital",
     prompt: text("Japan", "Japan"),
     options: [
@@ -299,7 +286,6 @@ export const sampleQuestions: FakeQuestion[] = [
     ],
   },
   {
-    level: 2,
     type: "capital_flag",
     prompt: text("Paris", "Paris"),
     options: [
@@ -327,8 +313,3 @@ export const sampleQuestions: FakeQuestion[] = [
     ],
   },
 ];
-
-/** The server's level of a 0-based position, which the fake server mirrors. */
-function fakeLevel(position: number): number {
-  return Math.min(10, 1 + Math.floor(Math.max(0, position) / 5));
-}

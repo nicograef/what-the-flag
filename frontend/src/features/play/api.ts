@@ -48,12 +48,8 @@ export type Item = z.infer<typeof itemSchema>;
 
 const optionIndexSchema = z.int().check(z.minimum(0), z.maximum(3));
 
-/** The difficulty level the server derives from the position; the client never computes it. */
-const levelSchema = z.int().check(z.minimum(1), z.maximum(10));
-
 const questionSchema = z.object({
   position: z.int().check(z.minimum(0)),
-  level: levelSchema,
   type: z.enum(questionTypes),
   prompt: itemSchema,
   options: z.tuple([itemSchema, itemSchema, itemSchema, itemSchema]),
@@ -64,7 +60,7 @@ const questionSchema = z.object({
 export type Question = z.infer<typeof questionSchema>;
 
 const missedSchema = z.extend(
-  z.omit(questionSchema, { deadline: true, limitMs: true, level: true }),
+  z.omit(questionSchema, { deadline: true, limitMs: true }),
   {
     correctOption: optionIndexSchema,
     chosenOption: z.nullable(optionIndexSchema),
@@ -134,7 +130,6 @@ export type DidYouKnowCardData = z.infer<typeof didYouKnowSchema>;
 
 const resultSchema = z.object({
   score: z.int().check(z.minimum(0)),
-  level: levelSchema,
   endReason: z.enum(["wrong", "timeout", "completed"]),
   last: z.nullable(missedSchema),
   /** Present after a miss only. */
@@ -169,8 +164,6 @@ const outcomeSchema = z.object({
   correctOption: optionIndexSchema,
   finished: z.boolean(),
   score: z.int().check(z.minimum(0)),
-  /** The next position's level, sent while the run goes on. */
-  level: z.optional(levelSchema),
 });
 
 export type Outcome = z.infer<typeof outcomeSchema>;

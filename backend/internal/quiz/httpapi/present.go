@@ -47,7 +47,6 @@ type runState struct {
 
 type question struct {
 	Position int       `json:"position"`
-	Level    int       `json:"level"`
 	Type     string    `json:"type"`
 	Prompt   item      `json:"prompt"`
 	Options  [4]item   `json:"options"`
@@ -55,11 +54,9 @@ type question struct {
 	LimitMs  int64     `json:"limitMs"`
 }
 
-// result.Level is the level of the run's last question. Fact is present after a miss only, DidYouKnow after a
-// miss whose target has shipped content.
+// Fact is present after a miss only, DidYouKnow after a miss whose target has shipped content.
 type result struct {
 	Score      int         `json:"score"`
-	Level      int         `json:"level"`
 	EndReason  string      `json:"endReason"`
 	Last       *missed     `json:"last"`
 	Fact       *fact       `json:"fact,omitempty"`
@@ -122,7 +119,6 @@ type missed struct {
 	ChosenOption  *int    `json:"chosenOption"`
 }
 
-// outcome.Level is the level of the next position, present only while the run goes on.
 type outcome struct {
 	Position      int  `json:"position"`
 	Correct       bool `json:"correct"`
@@ -131,7 +127,6 @@ type outcome struct {
 	CorrectOption int  `json:"correctOption"`
 	Finished      bool `json:"finished"`
 	Score         int  `json:"score"`
-	Level         *int `json:"level,omitempty"`
 }
 
 func (p *presenter) state(st quiz.RunState) (runState, error) {
@@ -149,7 +144,6 @@ func (p *presenter) state(st quiz.RunState) (runState, error) {
 		}
 		out.Question = &question{
 			Position: st.Question.Position,
-			Level:    quiz.Level(st.Question.Position),
 			Type:     st.Question.Question.Type.ID(),
 			Prompt:   prompt,
 			Options:  options,
@@ -159,14 +153,8 @@ func (p *presenter) state(st quiz.RunState) (runState, error) {
 	}
 	if st.Result != nil {
 		out.Status = "finished"
-		// A completed run's last question earned its last point; a missed run's last question is the miss.
-		lastPosition := max(0, st.Result.Score-1)
-		if st.Result.Last != nil {
-			lastPosition = st.Result.Last.Position
-		}
 		out.Result = &result{
 			Score:      st.Result.Score,
-			Level:      quiz.Level(lastPosition),
 			EndReason:  string(st.Result.EndReason),
 			GlobalRank: st.Result.GlobalRank,
 			Best:       best{Score: st.Result.Best.Score, IsNew: st.Result.Best.IsNew, Previous: st.Result.Best.Previous},
@@ -331,7 +319,7 @@ func textItem(n country.Names) item {
 }
 
 func presentOutcome(o quiz.Outcome) outcome {
-	out := outcome{
+	return outcome{
 		Position:      o.Position,
 		Correct:       o.Correct,
 		TimedOut:      o.TimedOut,
@@ -340,10 +328,6 @@ func presentOutcome(o quiz.Outcome) outcome {
 		Finished:      o.Finished,
 		Score:         o.Score,
 	}
-	if !o.Finished {
-		out.Level = new(quiz.Level(o.Position + 1))
-	}
-	return out
 }
 
 func presentEntries(es []quiz.Entry) []entry {
