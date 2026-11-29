@@ -1,0 +1,105 @@
+<!doctype html>
+<!--
+  Render check for "WTF Scripts": copy this page into frontend/dist after `pnpm build`, serve dist and screenshot it.
+  A box in place of a word is a missing glyph. Words marked "glyphs" belong to scripts no phrase set ships yet.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>WTF Scripts</title>
+    <style>
+      body {
+        margin: 16px;
+        background: #fff;
+        color: #000;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: 12rem 1fr;
+        gap: 6px 16px;
+        margin: 0;
+      }
+      dt {
+        font-size: 14px;
+        font-weight: 400;
+      }
+      dd {
+        margin: 0;
+        font-size: 22px;
+        font-weight: 800;
+      }
+    </style>
+  </head>
+  <body>
+    <dl id="samples"></dl>
+    <script type="module">
+      const samples = [
+        ["Latin", "de", "ltr", "Grüß Gott"],
+        ["Latin, vietnamese", "vi", "ltr", "xin chào, cảm ơn"],
+        ["Latin, translit", "dv-Latn", "ltr", "assalāmu ʿalaikum̊"],
+        ["Cyrillic", "sr", "ltr", "здраво"],
+        ["Greek", "el", "ltr", "γεια"],
+        ["Arabic", "ar", "rtl", "السلام عليكم"],
+        ["Hebrew", "he", "rtl", "שלום"],
+        ["Thaana", "dv", "rtl", "އައްސަލާމު ޢަލައިކުމް"],
+        ["Armenian", "hy", "ltr", "բարև"],
+        ["Georgian", "ka", "ltr", "გამარჯობა"],
+        ["Ethiopic", "ti", "ltr", "ሰላም"],
+        ["Devanagari", "hi", "ltr", "नमस्ते"],
+        ["Bengali", "bn", "ltr", "আসসালামু আলাইকুম"],
+        ["Tamil", "ta", "ltr", "வணக்கம்"],
+        ["Sinhala", "si", "ltr", "ආයුබෝවන්"],
+        ["Tibetan", "dz", "ltr", "སྐུ་གཟུགས་བཟང་པོ"],
+        ["Thai", "th", "ltr", "สวัสดี"],
+        ["Lao", "lo", "ltr", "ສະບາຍດີ"],
+        ["Khmer", "km", "ltr", "ជម្រាបសួរ"],
+        ["Myanmar", "my", "ltr", "မင်္ဂလာပါ"],
+        ["Japanese", "ja", "ltr", "こんにちは"],
+        ["Chinese", "zh", "ltr", "你好，谢谢"],
+        ["Korean", "ko", "ltr", "안녕하세요"],
+        ["Canadian Aboriginal glyphs", "iu", "ltr", "ᐊᐃᐅ ᑕᑦ"],
+        ["Cherokee glyphs", "chr", "ltr", "ᎣᏏᏲ"],
+        ["Gurmukhi glyphs", "pa", "ltr", "ਸਤ ਸ੍ਰੀ ਅਕਾਲ"],
+        ["Telugu glyphs", "te", "ltr", "నమస్కారం"],
+        ["Tifinagh glyphs", "zgh", "ltr", "ⴰⵣⵓⵍ"],
+        ["Vai glyphs", "vai", "ltr", "ꕙꔤ ꕉꕜꕮ"],
+      ];
+      const list = document.getElementById("samples");
+      for (const [script, lang, dir, word] of samples) {
+        const dt = document.createElement("dt");
+        dt.textContent = script;
+        const dd = Object.assign(document.createElement("dd"), { lang, dir });
+        dd.textContent = word;
+        list.append(dt, dd);
+      }
+
+      // The built shell names the hashed stylesheet and entry; the entry names the on-demand CJK stylesheet.
+      const shell = await (await fetch("/")).text();
+      const entry = shell.match(/src="(\/assets\/index-[^"]+\.js)"/)[1];
+      const cjk = (await (await fetch(entry)).text()).match(
+        /assets\/noto-cjk-[^"]+\.css/,
+      )[0];
+      const hrefs = [
+        shell.match(/href="(\/assets\/index-[^"]+\.css)"/)[1],
+        `/${cjk}`,
+      ];
+      await Promise.all(
+        hrefs.map(
+          (href) =>
+            new Promise((onload, onerror) =>
+              document.head.append(
+                Object.assign(document.createElement("link"), {
+                  rel: "stylesheet",
+                  href,
+                  onload,
+                  onerror,
+                }),
+              ),
+            ),
+        ),
+      );
+      await document.fonts.ready;
+      document.body.dataset.ready = "true";
+    </script>
+  </body>
+</html>
