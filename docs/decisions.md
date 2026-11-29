@@ -9,7 +9,7 @@ Decisions that still constrain the code, each with its reason. Numbers are stabl
 - D07: Integration tests never truncate; aggregate tests run in a rolled-back transaction. Parallel packages share one database.
 - D10: The client key is the last `X-Forwarded-For` hop, IPv6 per /64. Caddy sets that hop, and one home network holds one /64.
 - D11: The e2e stack runs `docker-compose.prod.yml` with Caddy local certificates. It tests the real site blocks and the Origin check.
-- D12: The CSP allows only same-origin files plus `data:` images and fonts, without `'unsafe-inline'`. So no inline style, no Google Fonts, no Radix Dialog.
+- D12: The CSP allows only same-origin files plus `data:` images and fonts, without `'unsafe-inline'`. So no `<style>` element or HTML style attribute (React `style` props set the CSSOM and pass), no Google Fonts, no Radix Dialog.
 - D13: The catalogue is an embedded artefact the importer builds; Postgres holds only what play produces. Tables would add a seed path and a second truth.
 - D14: A player is a random key in a server-set HttpOnly cookie, stored as its SHA-256. Safari keeps server-set cookies, unlike script storage, while `/api` stays on the page's host.
 - D15: Two themes follow `prefers-color-scheme`, with no switch. The device setting already says what the player wants.

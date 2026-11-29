@@ -125,4 +125,4 @@ A run climbs one level every five questions. The player never sees the level.
 - One global leaderboard shows the top 100 players by their best visible ended run.
 - Order: score descending, then earlier end. Equal scores share a rank: 1, 1, 3.
 - A player appears once, under that run's name. A finished run shows its global rank.
-- Only the owner hides runs, always every run of one player.
+- Only the owner hides runs: every run the player has at that moment; a later run is visible again.
