@@ -60,15 +60,17 @@ async function startPlaying(
 }
 
 it("says the next question is coming only when it loads slowly", async () => {
-  const { api, ids, user } = await startPlaying();
+  const { api, ids, user } = await startPlaying({
+    me: { ...unknownPlayer, best: 0 },
+  });
   api.delayOnce(`GET /api/runs/${ids.runId}`, 2000);
 
   await answer(user, "Deutschland");
   expect(await screen.findByText("Richtig!")).toBeInTheDocument();
-  // The reveal lasts 650 ms; the hint waits 500 ms more of loading.
-  await advance(1100);
+  // The record-toast reveal lasts 1100 ms; the hint waits 500 ms more of loading.
+  await advance(1400);
   expect(screen.queryByText("Nächste Frage kommt …")).not.toBeInTheDocument();
-  await advance(100);
+  await advance(400);
   expect(screen.getByText("Nächste Frage kommt …")).toBeInTheDocument();
 });
 
