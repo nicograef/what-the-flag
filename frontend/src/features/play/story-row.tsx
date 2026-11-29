@@ -1,7 +1,7 @@
-import { Download, Share2 } from "lucide-react";
+import { Share2 } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { messages as appMessages } from "@/app/messages";
-import { Button, buttonClass } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { messages } from "@/features/play/messages";
 import {
   paintStory,
@@ -13,8 +13,8 @@ import { useLocale } from "@/lib/i18n/locale";
 import { useMessages } from "@/lib/i18n/messages";
 
 /**
- * The share sheet's story row: a thumbnail of the story image beside its save link, and a story
- * share where the browser can share the file. It paints on mount, so the share runs in the tap,
+ * The share sheet's story row: a thumbnail of the story image beside a story share, where the
+ * browser can share the file, and a save link. It paints on mount, so the share runs in the tap,
  * and renders nothing until the image exists.
  */
 export function StoryRow({ run }: { run: StoryRun }): ReactNode {
@@ -65,16 +65,16 @@ export function StoryRow({ run }: { run: StoryRun }): ReactNode {
   }
 
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex items-center gap-3.5 border-t-2 border-rule pt-3.5">
       <div
         role="img"
         aria-label={t.storyAlt(name, score)}
         ref={(element) => {
           element?.append(canvas);
         }}
-        className="h-32 w-[72px] shrink-0 overflow-hidden rounded-chip [&>canvas]:size-full"
+        className="h-32 w-[72px] shrink-0 overflow-hidden [&>canvas]:size-full"
       />
-      <div className="flex flex-1 flex-col gap-2">
+      <div className="flex flex-1 flex-col gap-1">
         {shareable && (
           <Button
             variant="secondary"
@@ -88,9 +88,8 @@ export function StoryRow({ run }: { run: StoryRun }): ReactNode {
         <a
           href={story.url}
           download={file.name}
-          className={buttonClass("secondary")}
+          className="inline-flex min-h-11 items-center self-center rounded text-[15px] font-semibold text-foreground-muted"
         >
-          <Download aria-hidden="true" />
           {t.storySave}
         </a>
       </div>

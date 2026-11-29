@@ -11,8 +11,8 @@ import { useMessages } from "@/lib/i18n/messages";
 const copiedMs = 2000;
 
 /**
- * Shows what friends receive, then hands the text to the system share sheet where the browser
- * has one, or copies it. Below, the story row offers the run as a story image.
+ * Shows the message friends receive as plain text, then hands it to the system share sheet where
+ * the browser has one, or copies it. Below, the story row offers the run as a story image.
  */
 export function ShareSheet({
   opener,
@@ -31,6 +31,9 @@ export function ShareSheet({
   const app = useMessages(appMessages);
   const [copied, setCopied] = useState(false);
   const native = typeof navigator.share === "function";
+  const cut = text.lastIndexOf("\n");
+  const message = text.slice(0, cut);
+  const link = text.slice(cut + 1);
 
   useEffect(() => {
     if (!copied) return;
@@ -62,21 +65,13 @@ export function ShareSheet({
       closeLabel={app.close}
       onClose={onClose}
     >
-      <p className="-mt-2 text-[15px] text-foreground-muted">{t.sheetBody}</p>
-      <figure className="w-[300px] max-w-full self-end overflow-hidden rounded-[18px_18px_4px_18px] bg-[#2E6B4F] text-[#F2FFF8]">
-        <img
-          src="/og.png"
-          alt=""
-          width={1200}
-          height={630}
-          className="aspect-[1200/630] w-full object-cover short:max-h-[22svh]"
-        />
-        <figcaption className="px-3 pt-2.5 pb-2 text-[15px] leading-snug whitespace-pre-line [overflow-wrap:anywhere]">
-          {text}
-        </figcaption>
-      </figure>
+      <p className="rounded bg-background px-4 py-3.5 text-[17px] leading-[1.4] font-semibold [overflow-wrap:anywhere]">
+        {message}
+        <br />
+        <span className="text-foreground-muted">{link}</span>
+      </p>
       {native && (
-        <Button onClick={() => void share()} className="w-full text-[22px]">
+        <Button onClick={() => void share()} className="w-full">
           <Share2 aria-hidden="true" />
           {t.shareNative}
         </Button>
@@ -86,7 +81,7 @@ export function ShareSheet({
         onClick={() => void copy()}
         className="w-full"
       >
-        <Copy aria-hidden="true" />
+        {!native && <Copy aria-hidden="true" />}
         {t.copy}
       </Button>
       <p

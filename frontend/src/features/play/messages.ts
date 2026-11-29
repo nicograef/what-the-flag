@@ -67,7 +67,6 @@ export const messages = defineMessages<{
   shareRun: (n: number) => string;
   shareRecord: string;
   sheetTitle: string;
-  sheetBody: string;
   shareNative: string;
   copy: string;
   copied: string;
@@ -199,9 +198,7 @@ export const messages = defineMessages<{
     shareRun: (n) => `Wer schafft mehr als ${n}?`,
     shareRecord: "Rekord teilen",
     sheetTitle: "Fordere jemanden heraus",
-    sheetBody:
-      "Der Link zeigt deinen Namen und dein Ergebnis. Wer ihn öffnet, startet ein eigenes Spiel.",
-    shareNative: "Teilen …",
+    shareNative: "Teilen",
     copy: "Text und Link kopieren",
     copied: "Kopiert!",
     shareText: (name, n, url) =>
@@ -344,9 +341,7 @@ export const messages = defineMessages<{
     shareRun: (n) => `Who can beat ${n}?`,
     shareRecord: "Share your record",
     sheetTitle: "Challenge someone",
-    sheetBody:
-      "The link shows your name and score. Whoever opens it starts a game of their own.",
-    shareNative: "Share …",
+    shareNative: "Share",
     copy: "Copy text and link",
     copied: "Copied!",
     shareText: (name, n, url) =>

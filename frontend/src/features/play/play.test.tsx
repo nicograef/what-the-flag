@@ -737,7 +737,7 @@ it("shares the run through the system share sheet", async () => {
     const { ids, user } = await startPlaying();
     await shareAfterOne(user);
 
-    await user.click(screen.getByRole("button", { name: "Teilen …" }));
+    await user.click(screen.getByRole("button", { name: "Teilen" }));
 
     expect(share).toHaveBeenCalledWith({ text: sharedText(ids.shareId) });
   } finally {
@@ -750,12 +750,9 @@ it("copies text and link without a system share sheet", async () => {
   const write = vi.spyOn(navigator.clipboard, "writeText");
   await shareAfterOne(user);
 
-  const sheet = screen.getByRole("dialog", { name: "Fordere jemanden heraus" });
-  expect(sheet).toHaveTextContent(
-    "Der Link zeigt deinen Namen und dein Ergebnis. Wer ihn öffnet, startet ein eigenes Spiel.",
-  );
+  screen.getByRole("dialog", { name: "Fordere jemanden heraus" });
   expect(
-    screen.queryByRole("button", { name: "Teilen …" }),
+    screen.queryByRole("button", { name: "Teilen" }),
   ).not.toBeInTheDocument();
   await user.click(
     screen.getByRole("button", { name: "Text und Link kopieren" }),
