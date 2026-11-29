@@ -13,6 +13,7 @@ import (
 	"github.com/nicograef/what-the-flag/internal/country"
 	"github.com/nicograef/what-the-flag/internal/health"
 	"github.com/nicograef/what-the-flag/internal/httpx"
+	"github.com/nicograef/what-the-flag/internal/preview"
 	"github.com/nicograef/what-the-flag/internal/quiz"
 	"github.com/nicograef/what-the-flag/internal/quiz/httpapi"
 	quizpg "github.com/nicograef/what-the-flag/internal/quiz/postgres"
@@ -35,7 +36,7 @@ func New(d Deps) http.Handler {
 
 	mux := http.NewServeMux()
 	health.NewHandler(d.Pool).Register(mux)
-	httpapi.NewHandler(svc, quizpg.NewPlayers(d.Pool), cat, httpapi.NewLimits(time.Now)).Register(mux)
+	httpapi.NewHandler(svc, quizpg.NewPlayers(d.Pool), cat, httpapi.NewLimits(time.Now), preview.NewRenderer()).Register(mux)
 	mux.HandleFunc("/api/", httpx.NotFound)
 	return httpx.Chain(mux,
 		httpx.RequestID(d.Log),
