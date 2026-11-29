@@ -33,19 +33,6 @@ it("share page names the sharer and dares one more", async () => {
   expect(screen.getByRole("button", { name: "Annehmen" })).toBeInTheDocument();
 });
 
-it("share page dares 197 after a completed run", async () => {
-  const api = server().respond(`GET /api/shares/${shareId}`, {
-    name: "Nico",
-    score: 197,
-  });
-
-  renderRoute(`/s/${shareId}`, { api });
-
-  expect(
-    await screen.findByText("Eigenes Spiel, gleiche Regeln. Schaffst du 197?"),
-  ).toBeInTheDocument();
-});
-
 it("share page without a found share offers a start", async () => {
   const api = server().fail(
     `GET /api/shares/${shareId}`,

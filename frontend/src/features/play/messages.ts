@@ -85,7 +85,6 @@ export const messages = defineMessages<{
       target: (v: SentenceVars) => string;
     }
   >;
-  headCompleted: string;
   headFirst: string;
   headRecord: string;
   headTied: string;
@@ -97,7 +96,6 @@ export const messages = defineMessages<{
   scoreBestRank: (rank: number) => string;
   recordLine: (old: number) => string;
   gapToRecord: (n: number) => string;
-  runStripCompleted: (n: number) => string;
   dykTitle: string;
   source: (source: string) => string;
   phrasesTitle: (country: string) => string;
@@ -110,7 +108,6 @@ export const messages = defineMessages<{
   playAgain: string;
   shareRun: (n: number) => string;
   shareRecord: string;
-  shareCompleted: string;
   sheetTitle: string;
   sheetBody: string;
   shareNative: string;
@@ -348,7 +345,6 @@ export const messages = defineMessages<{
         target: (v) => `${v.target} – Amtssprachen: ${v.languages}.`,
       },
     },
-    headCompleted: "Du hast die Welt durchgespielt",
     headFirst: "Dein erster Rekord!",
     headRecord: "Neuer Rekord!",
     headTied: "Rekord eingestellt!",
@@ -360,7 +356,6 @@ export const messages = defineMessages<{
     scoreBestRank: (rank) => `bester Platz ${rank}`,
     recordLine: (old) => `vorher ${old}`,
     gapToRecord: (n) => `Noch ${n} bis zum neuen Rekord`,
-    runStripCompleted: (n) => `Dein Lauf: alle ${n} richtig`,
     dykTitle: "Wusstest du?",
     source: (source) => `Quelle: ${source}`,
     phrasesTitle: (country) => `Wusstest du? So spricht man in: ${country}`,
@@ -373,7 +368,6 @@ export const messages = defineMessages<{
     playAgain: "Nochmal",
     shareRun: (n) => `Wer schafft mehr als ${n}?`,
     shareRecord: "Rekord teilen",
-    shareCompleted: "Das muss jeder wissen",
     sheetTitle: "Fordere jemanden heraus",
     sheetBody:
       "Der Link zeigt deinen Namen und dein Ergebnis. Wer ihn öffnet, startet ein eigenes Spiel.",
@@ -618,7 +612,6 @@ export const messages = defineMessages<{
         target: (v) => `${v.target} – official languages: ${v.languages}.`,
       },
     },
-    headCompleted: "You've played the whole world",
     headFirst: "Your first record!",
     headRecord: "New record!",
     headTied: "Record tied!",
@@ -630,7 +623,6 @@ export const messages = defineMessages<{
     scoreBestRank: (rank) => `best rank ${rank}`,
     recordLine: (old) => `before ${old}`,
     gapToRecord: (n) => `${n} more for a new record`,
-    runStripCompleted: (n) => `Your run: all ${n} correct`,
     dykTitle: "Did you know?",
     source: (source) => `Source: ${source}`,
     phrasesTitle: (country) =>
@@ -644,7 +636,6 @@ export const messages = defineMessages<{
     playAgain: "Play again",
     shareRun: (n) => `Who can beat ${n}?`,
     shareRecord: "Share your record",
-    shareCompleted: "Everyone needs to see this",
     sheetTitle: "Challenge someone",
     sheetBody:
       "The link shows your name and score. Whoever opens it starts a game of their own.",

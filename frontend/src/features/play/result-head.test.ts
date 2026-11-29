@@ -11,16 +11,6 @@ describe("selectHead", () => {
   it.each([
     {
       row: 1,
-      head: "headCompleted",
-      result: {
-        endReason: "completed",
-        score: 197,
-        best: { score: 197, isNew: true, previous: 20 },
-      },
-      actions: ["shareCompleted", "playAgain"],
-    },
-    {
-      row: 2,
       head: "headFirst",
       result: {
         endReason: "wrong",
@@ -30,7 +20,7 @@ describe("selectHead", () => {
       actions: ["shareRecord", "playAgain"],
     },
     {
-      row: 3,
+      row: 2,
       head: "headRecord",
       result: {
         endReason: "wrong",
@@ -40,25 +30,25 @@ describe("selectHead", () => {
       actions: ["shareRecord", "playAgain"],
     },
     {
-      row: 4,
+      row: 3,
       head: "headTied",
       result: { endReason: "wrong", score: 23, best: notNew(23, 23) },
       actions: ["playAgain", "shareRun"],
     },
     {
-      row: 5,
+      row: 4,
       head: "headNearMiss",
       result: { endReason: "timeout", score: 21, best: notNew(23, 21) },
       actions: ["playAgain", "shareRun"],
     },
     {
-      row: 6,
+      row: 5,
       head: "headTimeout",
       result: { endReason: "timeout", score: 5, best: notNew(23, 5) },
       actions: ["playAgain", "shareRun"],
     },
     {
-      row: 7,
+      row: 6,
       head: "headOver",
       result: { endReason: "wrong", score: 5, best: notNew(23, 5) },
       actions: ["playAgain", "shareRun"],

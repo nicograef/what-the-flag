@@ -24,10 +24,10 @@ it.each([
     n: 23,
   },
   {
-    name: "story layout of a completed 197 dares 197",
+    name: "story layout of a 197 dares 198",
     score: 197,
     lines: { dare: 2, target: 2 } as const,
-    n: 197,
+    n: 198,
   },
 ])("$name", ({ score, lines, n }) => {
   const layout = storyLayout(score, lines);

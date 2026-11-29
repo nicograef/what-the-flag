@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Crown, Globe, RotateCcw, Share2 } from "lucide-react";
+import { Crown, RotateCcw, Share2 } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router";
 import { cn } from "cn";
@@ -27,26 +27,6 @@ import { useMessages } from "@/lib/i18n/messages";
 
 /** How long after the result renders its buttons ignore activation. */
 const resultGuardMs = 1000;
-
-/** One gold square per country of a completed run. */
-function CompletedSquares({ score }: { score: number }): ReactNode {
-  const t = useMessages(messages);
-  return (
-    <div
-      role="img"
-      aria-label={t.runStripCompleted(score)}
-      className="flex flex-wrap justify-center gap-[3px] rounded-[18px] bg-surface p-3.5"
-    >
-      {Array.from({ length: score }, (_, i) => (
-        <span
-          key={i}
-          data-square="correct"
-          className="size-2.5 rounded-[2px] bg-accent"
-        />
-      ))}
-    </div>
-  );
-}
 
 /** How far the run came toward a new record: the gap and a bar to the best before it. */
 function GapBar({
@@ -133,7 +113,6 @@ export function RunResult({
   }, [queryClient]);
 
   const heads: Record<HeadKey, ReactNode> = {
-    headCompleted: t.headCompleted,
     headFirst: t.headFirst,
     headRecord: t.headRecord,
     headTied: t.headTied,
@@ -190,12 +169,10 @@ export function RunResult({
           </Button>
         );
       case "shareRun":
-      case "shareRecord":
-      case "shareCompleted": {
+      case "shareRecord": {
         const labels = {
           shareRun: t.shareRun(score),
           shareRecord: t.shareRecord,
-          shareCompleted: t.shareCompleted,
         };
         return (
           <Button
@@ -233,9 +210,6 @@ export function RunResult({
             className="size-11 fill-accent text-accent"
           />
         )}
-        {layout.head === "headCompleted" && (
-          <Globe aria-hidden="true" className="size-12 text-accent" />
-        )}
         <h1
           ref={headingRef}
           tabIndex={-1}
@@ -243,9 +217,7 @@ export function RunResult({
             "outline-none",
             record
               ? "text-[26px] font-extrabold text-accent"
-              : layout.head === "headCompleted"
-                ? "mt-1 text-[30px] leading-[1.05] font-extrabold"
-                : "text-xl font-bold text-foreground-muted",
+              : "text-xl font-bold text-foreground-muted",
           )}
         >
           {heads[layout.head]}
@@ -253,11 +225,7 @@ export function RunResult({
         <p
           className={cn(
             "leading-[0.9] font-extrabold tabular-nums",
-            layout.head === "headCompleted"
-              ? "text-[104px] text-accent"
-              : record
-                ? "text-[96px]"
-                : "text-[84px]",
+            record ? "text-[96px]" : "text-[84px]",
           )}
         >
           {score}
@@ -266,8 +234,6 @@ export function RunResult({
       </header>
       {layout.sections.map((section) => {
         switch (section) {
-          case "completedSquares":
-            return <CompletedSquares key={section} score={score} />;
           case "learningCard":
             return (
               // Only the miss rows list the card, and only a miss sends `last` and `fact`.

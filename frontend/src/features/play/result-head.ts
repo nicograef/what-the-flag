@@ -1,7 +1,6 @@
 import type { RunResultData } from "@/features/play/api";
 
 export type HeadKey =
-  | "headCompleted"
   | "headFirst"
   | "headRecord"
   | "headTied"
@@ -11,11 +10,9 @@ export type HeadKey =
 
 export type SublineKey = "scoreLine" | "recordLine";
 
-export type Section =
-  "completedSquares" | "learningCard" | "didYouKnow" | "gapBar";
+export type Section = "learningCard" | "didYouKnow" | "gapBar";
 
-export type ResultAction =
-  "shareCompleted" | "shareRecord" | "shareRun" | "playAgain";
+export type ResultAction = "shareRecord" | "shareRun" | "playAgain";
 
 export interface ResultHead {
   /** The row of the PRD's result table. */
@@ -27,11 +24,7 @@ export interface ResultHead {
   secondary: ResultAction | null;
 }
 
-const shares = new Set<ResultAction>([
-  "shareCompleted",
-  "shareRecord",
-  "shareRun",
-]);
+const shares = new Set<ResultAction>(["shareRecord", "shareRun"]);
 
 /** Whether the run ended near the best before it: a gap of at most 3, or of at most 15 % of that best. */
 export function isNear(previous: number, score: number): boolean {
@@ -56,19 +49,9 @@ function firstMatch(
   const { endReason, score, best } = result;
   const learned: Section[] = ["learningCard", "didYouKnow"];
 
-  if (endReason === "completed") {
-    return row(
-      1,
-      "headCompleted",
-      "scoreLine",
-      ["completedSquares"],
-      "shareCompleted",
-      "playAgain",
-    );
-  }
   if (best.isNew && best.previous === null) {
     return row(
-      2,
+      1,
       "headFirst",
       "scoreLine",
       learned,
@@ -78,7 +61,7 @@ function firstMatch(
   }
   if (best.isNew) {
     return row(
-      3,
+      2,
       "headRecord",
       "recordLine",
       learned,
@@ -88,7 +71,7 @@ function firstMatch(
   }
   if (best.previous !== null && score === best.previous) {
     return row(
-      4,
+      3,
       "headTied",
       "scoreLine",
       ["gapBar", ...learned],
@@ -98,7 +81,7 @@ function firstMatch(
   }
   if (best.previous !== null && isNear(best.previous, score)) {
     return row(
-      5,
+      4,
       "headNearMiss",
       "scoreLine",
       ["gapBar", ...learned],
@@ -107,9 +90,9 @@ function firstMatch(
     );
   }
   if (endReason === "timeout") {
-    return row(6, "headTimeout", "scoreLine", learned, "playAgain", "shareRun");
+    return row(5, "headTimeout", "scoreLine", learned, "playAgain", "shareRun");
   }
-  return row(7, "headOver", "scoreLine", learned, "playAgain", "shareRun");
+  return row(6, "headOver", "scoreLine", learned, "playAgain", "shareRun");
 }
 
 /**

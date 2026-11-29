@@ -48,7 +48,7 @@ interface RunRecord {
   name: string;
   score: number;
   ended: {
-    reason: "wrong" | "timeout" | "completed";
+    reason: "wrong" | "timeout";
     chosen: number | null;
   } | null;
   /** Each resolved position's outcome, which a repeated answer gets back, as the server does. */
@@ -72,8 +72,8 @@ function runId(n: number): string {
 
 /**
  * A stateful run server on `FakeApi`: the first run exists at once, and each
- * `POST /api/runs` creates the next one over the same questions. It also answers `GET /api/me`.
- * Every finished run carries the same share id.
+ * `POST /api/runs` creates the next one over the same questions, which a run asks in a loop.
+ * It also answers `GET /api/me`. Every finished run carries the same share id.
  */
 export function fakeRun(
   api: FakeApi,
@@ -83,6 +83,10 @@ export function fakeRun(
   const { remainingMs = 15_000, globalRank = 1, tooFast = false } = options;
   const runs: RunRecord[] = [];
   const deadline = new Date(Date.parse(serverNow) + remainingMs).toISOString();
+
+  function at(position: number): FakeQuestion {
+    return questions[position % questions.length];
+  }
 
   function wire(q: FakeQuestion): { [key: string]: Json } {
     return { type: q.type, prompt: q.prompt, options: q.options };
@@ -100,7 +104,7 @@ export function fakeRun(
         ...base,
         status: "playing",
         question: {
-          ...wire(questions[run.score]),
+          ...wire(at(run.score)),
           position: run.score,
           deadline,
           limitMs: 15_000,
@@ -108,11 +112,11 @@ export function fakeRun(
         result: null,
       };
     }
-    const missed = questions[run.score];
+    const missed = at(run.score);
     const chosen = run.ended.chosen;
     // As the server: no pick, or a too-fast pick of the correct option, names no country.
     const chosenCountry =
-      chosen === null || !missed || chosen === missed.correctOption
+      chosen === null || chosen === missed.correctOption
         ? null
         : missed.countries[chosen];
     return {
@@ -122,21 +126,14 @@ export function fakeRun(
       result: {
         score: run.score,
         endReason: run.ended.reason,
-        last:
-          run.ended.reason === "completed" || !missed
-            ? null
-            : {
-                ...wire(missed),
-                position: run.score,
-                correctOption: missed.correctOption,
-                chosenOption: run.ended.chosen,
-              },
-        ...(run.ended.reason === "completed" || !missed
-          ? {}
-          : {
-              fact: { ...missed.fact, chosenCountry },
-              ...(missed.didYouKnow && { didYouKnow: missed.didYouKnow }),
-            }),
+        last: {
+          ...wire(missed),
+          position: run.score,
+          correctOption: missed.correctOption,
+          chosenOption: run.ended.chosen,
+        },
+        fact: { ...missed.fact, chosenCountry },
+        ...(missed.didYouKnow && { didYouKnow: missed.didYouKnow }),
         globalRank,
         best: options.best ?? {
           score: run.score,
@@ -162,12 +159,10 @@ export function fakeRun(
         error: { code: "not_current_question", message: "fake" },
       });
     }
-    const q = questions[position];
+    const q = at(position);
     const correct = !tooFast && option === q.correctOption;
     if (correct) {
       run.score += 1;
-      if (run.score === questions.length)
-        run.ended = { reason: "completed", chosen: null };
     } else {
       run.ended = {
         reason: option === null ? "timeout" : "wrong",

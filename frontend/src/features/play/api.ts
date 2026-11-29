@@ -130,7 +130,7 @@ export type DidYouKnowCardData = z.infer<typeof didYouKnowSchema>;
 
 const resultSchema = z.object({
   score: z.int().check(z.minimum(0)),
-  endReason: z.enum(["wrong", "timeout", "completed"]),
+  endReason: z.enum(["wrong", "timeout"]),
   last: z.nullable(missedSchema),
   /** Present after a miss only. */
   fact: z.optional(factSchema),
