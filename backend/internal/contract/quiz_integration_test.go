@@ -247,6 +247,38 @@ func pinFactCard(t *testing.T) func(map[string]any) {
 	}
 }
 
+// poolCountry returns the pool country with code from the embedded catalogue.
+func poolCountry(t *testing.T, code string) *country.Country {
+	t.Helper()
+	cat, err := country.Load()
+	if err != nil {
+		t.Fatalf("load catalogue: %v", err)
+	}
+	pool := cat.Pool()
+	for i := range pool {
+		if pool[i].Code == code {
+			return &pool[i]
+		}
+	}
+	t.Fatalf("%s is not in the pool", code)
+	return nil
+}
+
+// startFactRun calls start until quiz.PickDidYouKnow gives DE a fact card for the run, since a run missed on DE
+// pins its card with pinFactCard.
+func startFactRun(t *testing.T, start func() started) started {
+	t.Helper()
+	de := poolCountry(t, "DE")
+	for range 32 {
+		s := start()
+		if card := quiz.PickDidYouKnow(de, quiz.RunID(uuid.MustParse(s.RunID))); card != nil && card.Fact != nil {
+			return s
+		}
+	}
+	t.Fatal("32 runs drew no fact card for DE")
+	return started{}
+}
+
 func startRun(t *testing.T, c *client, body map[string]any) started {
 	t.Helper()
 	return decodeQuiz[started](t, c.post("/api/runs", body), http.StatusCreated)
@@ -271,8 +303,10 @@ func answerCorrectly(t *testing.T, c *client, runID string, position int) outcom
 
 func TestRun(t *testing.T) {
 	c := newClient(t, newServer(t))
-	s := decodeGolden[started](t, "start", c.post("/api/runs", map[string]any{"name": "  Ada   Lovelace "}),
-		http.StatusCreated, nil)
+	s := startFactRun(t, func() started {
+		return decodeGolden[started](t, "start", c.post("/api/runs", map[string]any{"name": "  Ada   Lovelace "}),
+			http.StatusCreated, nil)
+	})
 
 	st := readState(t, c, s.RunID)
 	if st.ID != s.RunID || st.Name != "Ada Lovelace" || st.Status != "playing" ||
@@ -340,7 +374,7 @@ func TestTimeout(t *testing.T) {
 	c := newClient(t, newServer(t))
 
 	t.Run("null answer", func(t *testing.T) {
-		s := startRun(t, c, map[string]any{"name": "silent"})
+		s := startFactRun(t, func() started { return startRun(t, c, map[string]any{"name": "silent"}) })
 		readState(t, c, s.RunID)
 		pinQuestion(t, s.RunID, 0, "flag_name", "", "DE")
 		got := decodeGolden[outcome](t, "outcome-timeout",
@@ -393,19 +427,7 @@ func expectStoredTimeout(t *testing.T, runID string) {
 // TestDidYouKnowPhrases pins a miss on HU, whose one phrase set is phrases.hu, in a run that
 // PickDidYouKnow gives phrases, so the golden holds the phrase card.
 func TestDidYouKnowPhrases(t *testing.T) {
-	cat, err := country.Load()
-	if err != nil {
-		t.Fatalf("load catalogue: %v", err)
-	}
-	var hu *country.Country
-	for i, pool := 0, cat.Pool(); i < len(pool) && hu == nil; i++ {
-		if pool[i].Code == "HU" {
-			hu = &pool[i]
-		}
-	}
-	if hu == nil {
-		t.Fatal("HU is not in the pool")
-	}
+	hu := poolCountry(t, "HU")
 	c := newClient(t, newServer(t))
 	var s started
 	for i := 0; ; i++ {
