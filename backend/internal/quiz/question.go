@@ -58,39 +58,63 @@ func (t QuestionType) valuePrompt() bool {
 func (t QuestionType) PromptStored() bool { return !t.Prompt.identifiesCountry() }
 
 // maxTier is the hardest type tier.
-const maxTier = 10
+const maxTier = 9
 
-// Types holds every question type; the tiers run from 1 to maxTier.
+// rank is how hard a subject is to know, from 1; a type's tier starts at the higher rank of its two attributes.
+var rank = map[Attr]int{
+	AttrName: 1, AttrFlag: 1, AttrRegion: 1,
+	AttrCapital:          2,
+	AttrNeighbour:        3,
+	AttrLanguage:         4,
+	AttrCurrency:         5,
+	AttrCallingCode:      7,
+	AttrRegionalLanguage: 9,
+}
+
+// newType returns the type with its tier: the higher subject rank, plus 1 for a chain, whose prompt and answer
+// are both not the name, plus 1 for NOT.
+func newType(prompt, answer Attr, not bool) QuestionType {
+	tier := max(rank[prompt], rank[answer])
+	if prompt != AttrName && answer != AttrName {
+		tier++
+	}
+	if not {
+		tier++
+	}
+	return QuestionType{Prompt: prompt, Answer: answer, Not: not, Tier: tier}
+}
+
+// Types holds every question type, easiest first; the tiers run from 1 to maxTier.
 var Types = []QuestionType{
-	{Prompt: AttrFlag, Answer: AttrName, Tier: 1},
-	{Prompt: AttrName, Answer: AttrFlag, Tier: 1},
-	{Prompt: AttrName, Answer: AttrRegion, Tier: 1},
-	{Prompt: AttrName, Answer: AttrCapital, Tier: 2},
-	{Prompt: AttrCapital, Answer: AttrName, Tier: 2},
-	{Prompt: AttrFlag, Answer: AttrRegion, Tier: 2},
-	{Prompt: AttrName, Answer: AttrCurrency, Tier: 3},
-	{Prompt: AttrName, Answer: AttrNeighbour, Tier: 3},
-	{Prompt: AttrCapital, Answer: AttrRegion, Tier: 3},
-	{Prompt: AttrFlag, Answer: AttrCapital, Tier: 4},
-	{Prompt: AttrCapital, Answer: AttrFlag, Tier: 4},
-	{Prompt: AttrName, Answer: AttrLanguage, Tier: 4},
-	{Prompt: AttrRegion, Answer: AttrName, Not: true, Tier: 5},
-	{Prompt: AttrFlag, Answer: AttrCurrency, Tier: 5},
-	{Prompt: AttrCurrency, Answer: AttrName, Tier: 6},
-	{Prompt: AttrName, Answer: AttrNeighbour, Not: true, Tier: 6},
-	{Prompt: AttrCapital, Answer: AttrCurrency, Tier: 6},
-	{Prompt: AttrName, Answer: AttrCallingCode, Tier: 7},
-	{Prompt: AttrCallingCode, Answer: AttrName, Tier: 7},
-	{Prompt: AttrCapital, Answer: AttrNeighbour, Tier: 7},
-	{Prompt: AttrCurrency, Answer: AttrName, Not: true, Tier: 7},
-	{Prompt: AttrFlag, Answer: AttrLanguage, Tier: 8},
-	{Prompt: AttrCapital, Answer: AttrLanguage, Tier: 8},
-	{Prompt: AttrCallingCode, Answer: AttrCapital, Tier: 8},
-	{Prompt: AttrName, Answer: AttrLanguage, Not: true, Tier: 8},
-	{Prompt: AttrRegionalLanguage, Answer: AttrName, Tier: 9},
-	{Prompt: AttrCapital, Answer: AttrNeighbour, Not: true, Tier: 9},
-	{Prompt: AttrCallingCode, Answer: AttrNeighbour, Tier: 9},
-	{Prompt: AttrCallingCode, Answer: AttrNeighbour, Not: true, Tier: 10},
+	newType(AttrFlag, AttrName, false),
+	newType(AttrName, AttrFlag, false),
+	newType(AttrName, AttrRegion, false),
+	newType(AttrName, AttrCapital, false),
+	newType(AttrCapital, AttrName, false),
+	newType(AttrFlag, AttrRegion, false),
+	newType(AttrRegion, AttrName, true),
+	newType(AttrCapital, AttrRegion, false),
+	newType(AttrFlag, AttrCapital, false),
+	newType(AttrCapital, AttrFlag, false),
+	newType(AttrName, AttrNeighbour, false),
+	newType(AttrName, AttrLanguage, false),
+	newType(AttrCapital, AttrNeighbour, false),
+	newType(AttrName, AttrNeighbour, true),
+	newType(AttrName, AttrCurrency, false),
+	newType(AttrCurrency, AttrName, false),
+	newType(AttrFlag, AttrLanguage, false),
+	newType(AttrCapital, AttrLanguage, false),
+	newType(AttrName, AttrLanguage, true),
+	newType(AttrCapital, AttrNeighbour, true),
+	newType(AttrFlag, AttrCurrency, false),
+	newType(AttrCapital, AttrCurrency, false),
+	newType(AttrCurrency, AttrName, true),
+	newType(AttrName, AttrCallingCode, false),
+	newType(AttrCallingCode, AttrName, false),
+	newType(AttrCallingCode, AttrCapital, false),
+	newType(AttrCallingCode, AttrNeighbour, false),
+	newType(AttrCallingCode, AttrNeighbour, true),
+	newType(AttrRegionalLanguage, AttrName, false),
 }
 
 // Question asks about Target, an alpha-2 code. Options are alpha-2 codes for a

@@ -80,7 +80,7 @@ These rules apply to every question:
 - A **question type** has five parts:
   - a prompt attribute and an answer attribute;
   - a polarity, positive or NOT;
-  - a tier from 1 to 10.
+  - a tier from 1 to 9: the higher subject rank of its two attributes, plus 1 for a chain and 1 for NOT.
 - **Prompt kinds:**
   - A subject prompt shows the target by name, flag or capital.
   - A value prompt shows a value whose answer is a country: a regional language, calling code, continent, currency or former name.
@@ -113,7 +113,7 @@ These rules apply to every question:
 
 Polarity is a generation axis of the type table, not a coin flip per question.
 A NOT type is its own row, with its own tier and sentence.
-A NOT form reads slower, so it sits 1 to 4 tiers above its positive form.
+A NOT form reads slower, so it sits 1 tier above its positive form.
 The generator draws it by weight like any type in the level's window, under the NOT cap of the variety rules.
 
 A type gets a NOT variant only when all three hold:
@@ -127,20 +127,19 @@ A type gets a NOT variant only when all three hold:
 | `flag_name`, `name_flag`, `name_capital`, `capital_name`, `flag_capital`, `capital_flag` | No | The true set is the target alone |
 | `name_region`, `flag_region`, `capital_region` | No | One continent is true |
 | `name_currency`, `flag_currency`, `capital_currency` | No | 186 of 197 countries have one currency (fact) |
-| `name_language` | `name_not_language`: tier 8 | 22 countries have at least 3 official languages (fact); the family rule thins them further |
+| `name_language` | `name_not_language`: tier 5 | 22 countries have at least 3 official languages (fact); the family rule thins them further |
 | `flag_language`, `capital_language` | No | A referent plus NOT over 22 subjects is too little volume |
 | `regional_language_name` | No | Fails rule 2: players cannot verify three "spoken in" facts |
 | `name_calling_code`, `calling_code_name`, `calling_code_capital` | No | One code per country; only +1 has three holders |
-| `name_neighbour`, `capital_neighbour`, `calling_code_neighbour` | `name_not_neighbour` (tier 6), `capital_not_neighbour` (tier 9), `calling_code_not_neighbour` (tier 10) | 109 subjects keep at least 3 unblocked neighbours (explorer count over a draft of the blocked pairs) |
-| Continent prompt → country | `region_not_name` only, tier 5 | The positive form repeats `name_region` |
-| `currency_name` | `currency_not_name`: tier 7 | 11 currency families have at least 3 pure holders (fact) |
+| `name_neighbour`, `capital_neighbour`, `calling_code_neighbour` | `name_not_neighbour` (tier 4), `capital_not_neighbour` (tier 5), `calling_code_not_neighbour` (tier 9) | 109 subjects keep at least 3 unblocked neighbours (explorer count over a draft of the blocked pairs) |
+| Continent prompt → country | `region_not_name` only, tier 2 | The positive form repeats `name_region` |
+| `currency_name` | `currency_not_name`: tier 6 | 11 currency families have at least 3 pure holders (fact) |
 | `former_name_name`, largest by area | No | One-to-one; a superlative |
 | Landlocked | No | Fails rule 3: NOT landlocked means "has a coast" |
 
 Referring prompts:
 
 - NOT negates the relation, never the referent. A question holds at most one NOT.
-- NOT on a referring prompt starts at tier 9.
 - A flag never refers in a NOT type.
 
 Wording and UI:
@@ -201,48 +200,45 @@ Besides the window, each level changes at most one lever.
 
 | Level | Questions | Type tiers | Types | Groups | NOT max in 5 | NOT types in the window | Referring prompts |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 1–5 | 1–5 | 14 | continent | 0 | `region_not_name` | flag, capital |
-| 2 | 6–10 | 1–5 | 14 | continent | 0 | `region_not_name` | flag, capital |
-| 3 | 11–15 | 1–5 | 14 | continent | 0 | `region_not_name` | flag, capital |
-| 4 | 16–20 | 2–6 | 14 | subregion | 0 | `region_not_name`, `name_not_neighbour` | flag, capital |
-| 5 | 21–25 | 3–7 | 15 | subregion | 1 | `region_not_name`, `name_not_neighbour`, `currency_not_name` | flag, capital |
-| 6 | 26–30 | 4–8 | 16 | subregion | 1 | `region_not_name`, `name_not_neighbour`, `currency_not_name`, `name_not_language` | flag, capital, calling code |
-| 7 | 31–35 | 5–9 | 16 | subregion | 1 | `region_not_name`, `name_not_neighbour`, `currency_not_name`, `name_not_language`, `capital_not_neighbour` | flag, capital, calling code; capital with NOT |
-| 8 | 36–40 | 6–10 | 15 | subregion | 1 | `name_not_neighbour`, `currency_not_name`, `name_not_language`, `capital_not_neighbour`, `calling_code_not_neighbour` | flag, capital, calling code; capital and calling code with NOT |
-| 9 | 41–45 | 6–10 | 15 | subregion | 1 | as level 8 | as level 8 |
-| 10 | 46+ | 6–10 | 15 | subregion | 2 | as level 8 | as level 8 |
+| 1 | 1–5 | 1–3 | 11 | continent | 0 | `region_not_name` | flag, capital |
+| 2 | 6–10 | 1–4 | 14 | continent | 0 | `region_not_name`, `name_not_neighbour` | flag, capital |
+| 3 | 11–15 | 1–5 | 20 | continent | 0 | `region_not_name`, `name_not_neighbour`, `name_not_language`, `capital_not_neighbour` | flag, capital; capital with NOT |
+| 4 | 16–20 | 2–6 | 20 | subregion | 0 | `region_not_name`, `name_not_neighbour`, `name_not_language`, `capital_not_neighbour`, `currency_not_name` | flag, capital; capital with NOT |
+| 5 | 21–25 | 3–7 | 18 | subregion | 1 | `name_not_neighbour`, `name_not_language`, `capital_not_neighbour`, `currency_not_name` | flag, capital; capital with NOT |
+| 6 | 26–30 | 4–8 | 16 | subregion | 1 | `name_not_neighbour`, `name_not_language`, `capital_not_neighbour`, `currency_not_name` | flag, capital, calling code; capital with NOT |
+| 7 | 31–35 | 5–9 | 15 | subregion | 1 | `name_not_language`, `capital_not_neighbour`, `currency_not_name`, `calling_code_not_neighbour` | flag, capital, calling code; capital and calling code with NOT |
+| 8 | 36–40 | 5–9 | 15 | subregion | 1 | as level 7 | as level 7 |
+| 9 | 41–45 | 5–9 | 15 | subregion | 1 | as level 7 | as level 7 |
+| 10 | 46+ | 5–9 | 15 | subregion | 2 | as level 7 | as level 7 |
 
 A NOT maximum of 0 keeps the NOT types of the window out of levels 1 to 4 while another type fits.
 
-**Type tiers.** Later types take the tier of the ranked list below.
+**Type tiers.** Subject ranks: flag, name and continent 1, capital 2, neighbour 3, official language 4, currency 5, calling code 7, regional language 9. A type's tier is the higher rank of its two attributes, plus 1 for a chain, where neither side is the name, plus 1 for NOT.
 
 | Tier | Types | Phase |
 | --- | --- | --- |
 | 1 | `flag_name`, `name_flag`, `name_region` | Today |
 | 2 | `name_capital`, `capital_name`, `flag_region` | Today |
-| 3 | `name_currency`, `capital_region` | Today |
+| 2 | `region_not_name` | E11 |
+| 3 | `capital_region`, `flag_capital`, `capital_flag` | Today |
 | 3 | `name_neighbour` | E12 |
-| 4 | `flag_capital`, `capital_flag`, `name_language` | Today |
-| 5 | `region_not_name` | E11 |
-| 5 | `flag_currency` | Today |
-| 6 | `currency_name` | E14 |
-| 6 | `name_not_neighbour` | E12 |
-| 6 | `capital_currency` | Today |
+| 4 | `name_language` | Today |
+| 4 | `capital_neighbour`, `name_not_neighbour` | E12 |
+| 5 | `name_currency`, `flag_language`, `capital_language` | Today |
+| 5 | `currency_name` | E14 |
+| 5 | `name_not_language` | E15 |
+| 5 | `capital_not_neighbour` | E12 |
+| 6 | `flag_currency`, `capital_currency` | Today |
+| 6 | `currency_not_name` | E14 |
 | 7 | `name_calling_code`, `calling_code_name` | E10 |
-| 7 | `capital_neighbour` | E12 |
-| 7 | `currency_not_name` | E14 |
-| 8 | `flag_language`, `capital_language` | Today |
-| 8 | `calling_code_capital` | E13 |
-| 8 | `name_not_language` | E15 |
+| 8 | `calling_code_capital`, `calling_code_neighbour` | E13 |
 | 9 | `regional_language_name` | Today |
-| 9 | `calling_code_neighbour` | E13 |
-| 9 | `capital_not_neighbour` | E12 |
-| 10 | `calling_code_not_neighbour` | E13 |
+| 9 | `calling_code_not_neighbour` | E13 |
 
 **Selection** is type-first:
 
-1. Build the window: the five tiers L−2 to L+2, shifted to stay within tiers 1 to 10.
-2. Order the window by a weighted draw without replacement, weight 3 for a type of tier L, 2 for tiers L±1 and 1 further, and drop the types a soft rule skips.
+1. Build the window: the tiers L−2 to L+2, cut off below tier 1 and shifted down to stay within tier 9.
+2. Order the window by a weighted draw without replacement, weight 3 for a type of tier L, 2 for tiers L±1 and 1 further, L capped at 9, and drop the types a soft rule skips.
 3. Take the first type with an unused target it can ask about.
 4. Pick the target uniformly among those, then its case uniformly. Every eligible country is equally likely at every level.
 5. If no type fits, retry with any type, under the same weights. `flag_name` fits every target, so the `completed` end stays reachable.
@@ -250,7 +246,7 @@ A NOT maximum of 0 keeps the NOT types of the window out of levels 1 to 4 while 
 Further rules:
 
 - Type-first selection keeps the stated shares true. NOT and neighbour types fit only some targets.
-- Moving a type to another tier changes only `Types` and game-rules.md. Stored rows hold type ids, so no migration is needed.
+- Moving a type to another tier changes only the subject ranks or `Types`, and game-rules.md. Stored rows hold type ids, so no migration is needed.
 - There is no item difficulty score. Each coefficient would be a guess at beta volume, and the owner could not reason about its output.
 - For a multi-valued answer, the correct value stays a uniform draw. Romansh for Switzerland is hard but fair, because it is a national language.
 
@@ -309,7 +305,7 @@ Time budget:
 | 3 | Calling codes: "Welche Landesvorwahl hat Polen?", "Aus welchem Land kommt ein Anruf mit dieser Landesvorwahl? [+43]" | 5 | High in Europe | S | K10 | Next (E10) |
 | 4 | First NOT type: "Welches Land liegt NICHT auf diesem Kontinent? [Afrika]". It is easy by design and teaches the format | 5 | Medium | S | E1, E2 | Next (E11) |
 | 5 | Neighbours and NOT neighbours, by name and by capital | 3, 6, 7, 9 | Highest | M | K11, E11 | Next (E12) |
-| 6 | Calling-code referents: capital, neighbour, NOT neighbour of "+49" | 8–10 | High at levels 8–10 | S | E10, E12 | Next (E13) |
+| 6 | Calling-code referents: capital, neighbour, NOT neighbour of "+49" | 8–9 | High at levels 6–10 | S | E10, E12 | Next (E13) |
 | 7 | Currency prompts: "In welchem Land zahlt man mit dieser Währung? [Peso]", "… NICHT … [Euro]" | 6, 7 | High | S | E11 | Next (E14) |
 | 8 | Capital traps | From level 3 | High | M | K6 | Next (E5) |
 | 9 | Former names: "Welches Land hieß früher Ceylon?" | 5 | High | S | K6, E10 | Next (E6) |
@@ -387,7 +383,8 @@ Capital trap rules (E5):
 | --- | --- | --- |
 | Ordered candidate groups | Weighted similarity sampling with a position-dependent sharpness; three closeness levels L1 to L3 | S cost, explainable, testable. The alternatives rest on about seven guessed weights or on deferred data |
 | One ladder of ten levels, a level every five questions, each a window of five tiers centred on the level and weighted toward its own tier | Cumulative tiers; a window of three tiers up to the level; a table of knobs per level; rating a case by type plus target fame | Owner ruling (D21): level 10 still asks many types, and easier and harder types still get in. A case rating needs guessed coefficients |
-| A window shifts to stay within tiers 1 to 10 | A narrower window at the first and last levels | Every level asks five tiers, so levels 1 and 10 keep as many types as the middle |
+| A window is cut off at tier 1 and shifted down at tier 9 | A shift at both ends; a cut at both ends | Owner ruling (D22): a run starts with easy types only, and the top levels keep five tiers |
+| A type's tier is its higher subject rank, plus 1 for a chain and 1 for NOT | Hand-set tiers; chain and NOT at plus 2 each | Owner ruling (D22): the subject drives difficulty; a chain or a NOT over an easy subject stays easy |
 | Targets drawn uniformly from the eligible pool at every level | Fame tiers with a ceiling per level and a cap per type | Owner ruling (D21): players met the same famous countries at the start of every run. Difficulty grows only through question types |
 | Type-first selection | Target-first | NOT and neighbour types fit only some targets. With target-first, their share would depend on chance |
 | Polarity as a property of each type | A NOT coin flip over every type; no NOT | 11 of 16 types have one true member. A coin flip makes the share uncontrollable. Each NOT form needs its own sentence and tier |
@@ -475,7 +472,7 @@ New and changed terms for `docs/UBIQUITOUS_LANGUAGE.md`:
 | Term | Definition | Avoid |
 | --- | --- | --- |
 | Question type (changed) | A prompt attribute, an answer attribute, a polarity and a difficulty tier, e.g. flag to capital. | mode, quiz mode |
-| Difficulty tier (changed) | How hard a question type is, 1 to 10; a level asks the tiers of its type window. | level |
+| Difficulty tier (changed) | How hard a question type is, 1 to 9; a level asks the tiers of its type window. | level |
 | NOT question | A question whose correct option is the one that does not hold the relation; its type id contains `_not_`. | negative question, inverse question |
 | Referring prompt | A prompt that names the target by flag, capital or calling code and asks a further fact about it. | chain |
 | Giveaway (changed) | A question whose prompt gives the answer away through a shared name word; it is never asked, and in neighbour questions such a country is never an option. | eponym |
