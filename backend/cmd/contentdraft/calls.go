@@ -1,13 +1,11 @@
 package main
 
 import (
-	"cmp"
 	"crypto/sha256"
 	"encoding/hex"
 	"fmt"
 	"maps"
 	"slices"
-	"strconv"
 	"strings"
 
 	"github.com/nicograef/what-the-flag/internal/content"
@@ -17,9 +15,6 @@ import (
 // maxCalls is the most calls one batch makes.
 const maxCalls = 200
 
-// sitesWithLeads is how many of a country's heritage sites, those with the most sitelinks, have vendored leads.
-const sitesWithLeads = 3
-
 // propertyLabels names each property a statement holds, so the model reads what a ref says.
 var propertyLabels = map[string]string{
 	content.PropHighestPoint: "highest point",
@@ -27,7 +22,6 @@ var propertyLabels = map[string]string{
 	content.PropDrivingSide:  "side of the road",
 	content.PropElevation:    "elevation above sea level in metres",
 	content.PropHeritage:     "heritage designation",
-	content.PropCountry:      "country",
 }
 
 // call is one planned fact call for one country.
@@ -36,7 +30,8 @@ type call struct {
 	// Covered holds the anchors a derived fact or a judged draft already covers, sorted.
 	Covered []string
 	Request request
-	// InputsHash is the SHA-256 over the contract version and everything the call sends.
+	// InputsHash is the SHA-256 over the contract version and everything the call sends but the judged drafts, so
+	// judging a draft never re-calls its country and replaces its unjudged drafts.
 	InputsHash string
 }
 
@@ -58,7 +53,7 @@ func planCalls(files content.Files, cat *country.Catalogue, scope []string) (cal
 		items[s.Code] = s.Item
 	}
 	statements := content.Statements(files)
-	covered := coveredAnchors(files)
+	covered, derivedCovered := coveredAnchors(files, true), coveredAnchors(files, false)
 	seen := map[string]bool{}
 	for _, code := range scope {
 		c, ok := pool[code]
@@ -75,7 +70,8 @@ func planCalls(files content.Files, cat *country.Catalogue, scope []string) (cal
 		leads := callLeads(files, code, items[code])
 		user := renderInput(c, items[code], statements[code], cl.Covered, leads)
 		cl.Request = request{System: factPrompt(), User: user, Schema: factSchema(leadIDs(leads))}
-		sum := sha256.Sum256([]byte(contractVersion() + "\x00" + user))
+		hashed := renderInput(c, items[code], statements[code], derivedCovered[code], leads)
+		sum := sha256.Sum256([]byte(contractVersion() + "\x00" + hashed))
 		cl.InputsHash = hex.EncodeToString(sum[:])
 		if rec, ok := files.Calls[code]; ok && rec.InputsHash == cl.InputsHash {
 			skipped = append(skipped, cl)
@@ -86,8 +82,8 @@ func planCalls(files content.Files, cat *country.Catalogue, scope []string) (cal
 	return calls, skipped, nil
 }
 
-// coveredAnchors returns each country's anchors that a derived fact or a judged draft covers.
-func coveredAnchors(files content.Files) map[string][]string {
+// coveredAnchors returns each country's anchors that a derived fact covers, and a judged draft if withDrafts.
+func coveredAnchors(files content.Files, withDrafts bool) map[string][]string {
 	set := map[string]map[string]bool{}
 	add := func(code, anchor string) {
 		if set[code] == nil {
@@ -125,7 +121,7 @@ func coveredAnchors(files content.Files) map[string][]string {
 		judged[j.ID] = true
 	}
 	for _, d := range files.Drafts {
-		if id, err := content.ParseID(d.ID); err == nil && judged[d.ID] {
+		if id, err := content.ParseID(d.ID); err == nil && withDrafts && judged[d.ID] {
 			add(id.Code, id.Key)
 		}
 	}
@@ -136,20 +132,11 @@ func coveredAnchors(files content.Files) map[string][]string {
 	return out
 }
 
-// callLeads returns the leads a country's call sends: its own article's, then those of its heritage sites with the
-// most sitelinks, ties by the lower Q number, each de before en.
+// callLeads returns the leads a country's call sends: its own article's, then those of its top heritage sites in
+// rank order, each de before en.
 func callLeads(files content.Files, code, item string) []content.Lead {
-	var sites []content.HeritageRow
-	for _, h := range files.Heritage {
-		if h.Code == code {
-			sites = append(sites, h)
-		}
-	}
-	slices.SortFunc(sites, func(a, b content.HeritageRow) int {
-		return cmp.Or(cmp.Compare(b.Sitelinks, a.Sitelinks), cmp.Compare(qNumber(a.Site), qNumber(b.Site)))
-	})
 	entities := []string{item}
-	for _, s := range sites[:min(len(sites), sitesWithLeads)] {
+	for _, s := range content.TopSites(files.Heritage, code) {
 		entities = append(entities, s.Site)
 	}
 	byID := map[string]content.Lead{}
@@ -165,14 +152,6 @@ func callLeads(files content.Files, code, item string) []content.Lead {
 		}
 	}
 	return leads
-}
-
-func qNumber(qid string) int {
-	n, err := strconv.Atoi(strings.TrimPrefix(qid, "Q"))
-	if err != nil {
-		panic(err) // content.ReadHeritage checked every QID
-	}
-	return n
 }
 
 func leadIDs(leads []content.Lead) []string {

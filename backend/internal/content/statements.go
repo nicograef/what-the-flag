@@ -2,6 +2,7 @@ package content
 
 import (
 	"bytes"
+	"cmp"
 	"encoding/csv"
 	"fmt"
 	"io/fs"
@@ -25,9 +26,12 @@ const (
 const (
 	PropElevation     = "P2044"
 	PropHeritage      = "P1435"
-	PropCountry       = "P17"
 	WorldHeritageSite = "Q9259"
 )
+
+// TopSitesPerCountry is how many of a country's heritage sites the draft tool reads: those with the most sitelinks,
+// which the fetch script vendors leads for.
+const TopSitesPerCountry = 3
 
 // HeritageRow is one item with a World Heritage Site designation in one country.
 type HeritageRow struct {
@@ -105,10 +109,33 @@ func ReadSitelinks(fsys fs.FS) ([]SitelinkRow, error) {
 	return rows, nil
 }
 
+// TopSites returns a country's heritage sites with the most sitelinks, ties by the lower Q number, at most
+// TopSitesPerCountry, in rank order; the fetch script ranks them alike.
+func TopSites(heritage []HeritageRow, code string) []HeritageRow {
+	var sites []HeritageRow
+	for _, h := range heritage {
+		if h.Code == code {
+			sites = append(sites, h)
+		}
+	}
+	slices.SortFunc(sites, func(a, b HeritageRow) int {
+		return cmp.Or(cmp.Compare(b.Sitelinks, a.Sitelinks), cmp.Compare(qNumber(a.Site), qNumber(b.Site)))
+	})
+	return sites[:min(len(sites), TopSitesPerCountry)]
+}
+
+func qNumber(qid string) int {
+	n, err := strconv.Atoi(strings.TrimPrefix(qid, "Q"))
+	if err != nil {
+		panic(err) // ReadHeritage checked every QID
+	}
+	return n
+}
+
 // Statements returns each country's vendored statements, sorted by ref: the geography values of its item with each
-// point's elevation, and each of its heritage sites' designation and country.
-// A country without a sitelinks row has no item, so it gets no statements. A site without a de or en label is left
-// out, as no text could name it; most are unlinked parts of a serial site.
+// point's elevation, and the designation of each of its top sites.
+// A country without a sitelinks row has no item, so it gets no statements. A site without a label is left out, as
+// no text could name it.
 func Statements(f Files) map[string][]Statement {
 	items := map[string]string{}
 	for _, s := range f.Sitelinks {
@@ -131,13 +158,12 @@ func Statements(f Files) map[string][]Statement {
 			add(g.Code, Statement{Ref: Ref{g.Item, PropElevation, g.Elevation}, SubjectLabel: g.Label})
 		}
 	}
-	for _, h := range f.Heritage {
-		item, ok := items[h.Code]
-		if !ok || h.Label.De == "" || h.Label.En == "" {
-			continue
+	for code := range items {
+		for _, h := range TopSites(f.Heritage, code) {
+			if h.Label.De != "" && h.Label.En != "" {
+				add(code, Statement{Ref: Ref{h.Site, PropHeritage, WorldHeritageSite}, SubjectLabel: h.Label})
+			}
 		}
-		add(h.Code, Statement{Ref: Ref{h.Site, PropHeritage, WorldHeritageSite}, SubjectLabel: h.Label})
-		add(h.Code, Statement{Ref: Ref{h.Site, PropCountry, item}, SubjectLabel: h.Label})
 	}
 	out := make(map[string][]Statement, len(byCode))
 	for code, set := range byCode {

@@ -94,6 +94,25 @@ func TestPlanCalls(t *testing.T) {
 		}
 	})
 
+	t.Run("judging a draft leaves the hash unchanged", func(t *testing.T) {
+		files, cat := planFixture()
+		before, _, err := planCalls(files, cat, []string{"ML"})
+		if err != nil {
+			t.Fatal(err)
+		}
+		files.Facts = append(files.Facts, content.Judgement{ID: "fact.ML.Q503823", Status: content.StatusRejected, Hash: "0123456789ab"})
+		after, _, err := planCalls(files, cat, []string{"ML"})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if before[0].InputsHash != after[0].InputsHash {
+			t.Error("judging a draft changed ML's inputs hash")
+		}
+		if !slices.Contains(after[0].Covered, "Q503823") {
+			t.Errorf("Covered = %v lacks the judged draft Q503823", after[0].Covered)
+		}
+	})
+
 	t.Run("changed lead changes only its country's hash", func(t *testing.T) {
 		files, cat := planFixture()
 		before, _, err := planCalls(files, cat, []string{"DE", "ML"})
