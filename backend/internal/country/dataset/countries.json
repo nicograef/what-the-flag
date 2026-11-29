@@ -327,27 +327,27 @@
             {
               "key": "hello",
               "word": "سلام",
-              "transliteration": "salâm"
+              "transliteration": "salām"
             },
             {
               "key": "thanks",
               "word": "تشکر",
-              "transliteration": "tašakor"
+              "transliteration": "tashakkur"
             },
             {
               "key": "bye",
               "word": "خدا حافظ",
-              "transliteration": "xudâ hâfez"
+              "transliteration": "khudā hāfiz"
             },
             {
               "key": "yes",
-              "word": "بله",
-              "transliteration": "bale"
+              "word": "بلی",
+              "transliteration": "balē"
             },
             {
               "key": "no",
-              "word": "نه",
-              "transliteration": "ne"
+              "word": "نی",
+              "transliteration": "nē"
             }
           ],
           "source": {
@@ -2575,10 +2575,6 @@
             {
               "key": "thanks",
               "word": "aguyje"
-            },
-            {
-              "key": "bye",
-              "word": "jajotopata"
             },
             {
               "key": "yes",
@@ -13768,7 +13764,7 @@
             },
             {
               "key": "no",
-              "word": "kălă"
+              "word": "kălă kălă"
             }
           ],
           "source": {
@@ -17230,10 +17226,6 @@
             {
               "key": "thanks",
               "word": "aguyje"
-            },
-            {
-              "key": "bye",
-              "word": "jajotopata"
             },
             {
               "key": "yes",
@@ -23163,7 +23155,7 @@
           "words": [
             {
               "key": "hello",
-              "word": "dumela"
+              "word": "thobela"
             },
             {
               "key": "thanks",
