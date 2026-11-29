@@ -80,9 +80,9 @@ type didYouKnow struct {
 
 // fact is what the learning card shows about a missed question's target. Languages are the official ones and
 // currencies their units. CallingCode is null for a country excluded from calling-code questions. ChosenCountry
-// is the country of the picked option, null where quiz.ChosenCountry finds none. SpokenIn, only for a
-// regional-language prompt, lists the countries where its language is official or regional. Neighbours lists the
-// target's land neighbours in borders order, blocked borders left out.
+// is the country of the picked option and ChosenFlag its flag key, both null where quiz.ChosenCountry finds none.
+// SpokenIn, only for a regional-language prompt, lists the countries where its language is official or regional.
+// Neighbours lists the target's land neighbours in borders order, blocked borders left out.
 type fact struct {
 	Name          country.Names   `json:"name"`
 	Flag          string          `json:"flag"`
@@ -93,6 +93,7 @@ type fact struct {
 	CallingCode   *string         `json:"callingCode"`
 	Neighbours    []country.Names `json:"neighbours"`
 	ChosenCountry *country.Names  `json:"chosenCountry"`
+	ChosenFlag    *string         `json:"chosenFlag"`
 	SpokenIn      []country.Names `json:"spokenIn,omitempty"`
 }
 
@@ -243,6 +244,7 @@ func (p *presenter) fact(last *quiz.Missed) (*fact, error) {
 	}
 	if c := quiz.ChosenCountry(p.pool, q, last.Chosen); c != nil {
 		f.ChosenCountry = &c.Name
+		f.ChosenFlag = &c.FlagKey
 	}
 	if q.Type.Prompt == quiz.AttrRegionalLanguage {
 		f.SpokenIn = []country.Names{}

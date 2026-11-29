@@ -27,6 +27,7 @@
         "en": "Berlin"
       },
       "chosenCountry": null,
+      "chosenFlag": null,
       "currencies": [
         {
           "de": "Euro",

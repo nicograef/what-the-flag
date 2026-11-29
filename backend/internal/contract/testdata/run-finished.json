@@ -30,6 +30,7 @@
         "de": "Frankreich",
         "en": "France"
       },
+      "chosenFlag": "0123456789",
       "currencies": [
         {
           "de": "Euro",

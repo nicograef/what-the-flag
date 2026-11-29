@@ -54,6 +54,7 @@
         "de": "Deutschland",
         "en": "Germany"
       },
+      "chosenFlag": "0123456789",
       "currencies": [
         {
           "de": "Forint",
