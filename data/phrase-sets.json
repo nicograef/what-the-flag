@@ -670,8 +670,31 @@
     },
     {
       "id": "phrases.de",
-      "status": "accepted",
-      "hash": "ddd2c51aefa3"
+      "status": "edited",
+      "hash": "ddd2c51aefa3",
+      "words": [
+        {
+          "key": "hello",
+          "word": "hallo"
+        },
+        {
+          "key": "thanks",
+          "word": "danke"
+        },
+        {
+          "key": "bye",
+          "word": "tschüss"
+        },
+        {
+          "key": "yes",
+          "word": "ja"
+        },
+        {
+          "key": "no",
+          "word": "nein"
+        }
+      ],
+      "reason": "auf Wiedersehen is the formal goodbye; the everyday word, which the Wiktionary goodbye table also lists, is tschüss."
     },
     {
       "id": "phrases.dv",
