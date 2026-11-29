@@ -15,14 +15,14 @@ export function buttonClass(variant: Variant = "primary"): string {
   return cn(
     "relative inline-flex items-center justify-center gap-2 rounded border-2 text-center leading-tight select-none [&_svg]:size-6 [&_svg]:shrink-0",
     "transition-opacity duration-100 active:opacity-90 motion-reduce:transition-none",
-    "aria-disabled:cursor-default aria-disabled:opacity-40 aria-disabled:active:opacity-40",
+    "aria-disabled:cursor-default aria-disabled:active:opacity-100",
     variants[variant],
   );
 }
 
 /**
- * A `<button>`. A guarded button is `aria-disabled`, ignores activation, keeps its label and
- * fades in, so a late tap from the previous screen does nothing.
+ * A `<button>`. A guarded button is `aria-disabled`, ignores activation and looks the same, so a
+ * late tap from the previous screen does nothing.
  */
 export function Button({
   variant = "primary",
