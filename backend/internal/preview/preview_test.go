@@ -41,3 +41,11 @@ func TestLayout(t *testing.T) {
 func inside(b, outer Box) bool {
 	return b.X >= outer.X && b.Y >= outer.Y && b.X+b.W <= outer.X+outer.W && b.Y+b.H <= outer.Y+outer.H
 }
+
+func TestCovers(t *testing.T) {
+	for name, want := range map[string]bool{"سارا": false, "李明": false, "Zoë": true, "Złoty": true} {
+		if got := Covers(name); got != want {
+			t.Errorf("Covers(%q) = %v, want %v", name, got, want)
+		}
+	}
+}
