@@ -24,7 +24,8 @@ export function DidYouKnowCard({
   const Icon = card.kind === "fact" ? Globe : MessageCircle;
   const lang = card.kind === "phrases" ? card.lang.split("-")[0]! : "";
   useEffect(() => {
-    if (cjk.has(lang)) void import("@/noto-cjk.css");
+    // Offline or after a deploy the fetch can fail; the words then stay in the system font.
+    if (cjk.has(lang)) import("@/noto-cjk.css").catch(() => undefined);
   }, [lang]);
   const meanings = {
     hello: t.phraseHello,
