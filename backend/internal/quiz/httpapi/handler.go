@@ -35,10 +35,8 @@ type Limits struct {
 	PreviewNetwork *ratelimit.Limiter
 }
 
-// NewLimits returns the limits. Run starts: 60 per client and one more every 5 s, four times that per IPv6 /48,
-// 600 in all and one more every 100 ms. Reads: 120 per client and one more every 500 ms,
-// four times that per IPv6 /48. Link previews: 240 per client and one more every 250 ms, four times that per
-// IPv6 /48.
+// NewLimits returns the limits. Each network bucket, keyed by IPv6 /48, holds four times its client bucket's
+// burst and refills four times as fast.
 func NewLimits(now func() time.Time) Limits {
 	return Limits{
 		Start:          ratelimit.New(60, 5*time.Second, now),

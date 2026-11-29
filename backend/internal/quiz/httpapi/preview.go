@@ -15,9 +15,8 @@ import (
 	"github.com/nicograef/what-the-flag/internal/quiz"
 )
 
-// previewImage answers a share link's preview image. It resolves the share before it reads the renderer's
-// cache, so a hide takes effect at once; it neither reads nor sets the player cookie. `l=en` picks English,
-// anything else German; the image URL's `v` only busts crawler caches.
+// previewImage answers a share link's preview image, resolving the share before the renderer's cache so a
+// hide takes effect at once. `l=en` picks English, anything else German; the image URL's `v` only busts caches.
 func (h *Handler) previewImage(w http.ResponseWriter, r *http.Request) {
 	if !h.allowPreview(w, r) {
 		return
@@ -59,9 +58,9 @@ func (h *Handler) previewImage(w http.ResponseWriter, r *http.Request) {
 // pageLocales are the preview page's locales, German first as the fallback.
 var pageLocales = language.NewMatcher([]language.Tag{language.German, language.English})
 
-// previewPage answers a crawler's request for a share link, which the edge rewrites here: the share's preview
-// page in the Accept-Language's first supported locale, German otherwise. A share id that names no visible
-// finished run gets the generic page with 404. It neither reads nor sets the player cookie.
+// previewPage answers a crawler's request for a share link, which the edge rewrites here, in the
+// Accept-Language's first supported locale, German otherwise. A share id that names no visible finished run
+// gets the generic page with 404.
 func (h *Handler) previewPage(w http.ResponseWriter, r *http.Request) {
 	if !h.allowPreview(w, r) {
 		return
