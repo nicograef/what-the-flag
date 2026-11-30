@@ -102,9 +102,16 @@ func build(src sources) (country.Dataset, []string) {
 			Lookalikes:          append([]string{}, lookalikes[code]...),
 		})
 	}
-	labels := country.Labels{Languages: map[string]country.LanguageLabel{}, Currencies: map[string]country.CurrencyLabel{}, Regions: map[string]country.Names{}}
+	ds := country.Dataset{Countries: countries, Labels: b.labels(countries)}
+	validate(ds, &b.p)
+	return ds, b.p
+}
+
+// labels returns the labels of the countries' attribute codes and the continents.
+func (b *builder) labels(countries []country.Country) country.Labels {
+	labels := country.Labels{Languages: map[string]country.LanguageLabel{}, Currencies: map[string]country.CurrencyLabel{}, Regions: maps.Clone(regionLabels)}
 	languageLabel := func(owner, code string) {
-		n := src.languageNames[code]
+		n := b.src.languageNames[code]
 		if n.De == "" || n.En == "" {
 			b.p.add("%s: language code %s lacks a German or English CLDR name %+v", owner, code, n)
 		}
@@ -113,7 +120,7 @@ func build(src sources) (country.Dataset, []string) {
 		}
 		labels.Languages[code] = country.LanguageLabel{Names: n}
 	}
-	for _, code := range slices.Sorted(maps.Keys(src.regional)) {
+	for _, code := range slices.Sorted(maps.Keys(b.src.regional)) {
 		languageLabel(regionalPath, code)
 	}
 	for _, c := range countries {
@@ -121,20 +128,17 @@ func build(src sources) (country.Dataset, []string) {
 			languageLabel(c.Code, code)
 		}
 		for _, code := range c.Currencies {
-			u, ok := src.currencyUnits[code]
+			u, ok := b.src.currencyUnits[code]
 			if !ok {
 				b.p.add("%s: currency code %s has no entry in %s", c.Code, code, currencyUnitsPath)
 			}
 			labels.Currencies[code] = u
 		}
-		if n, ok := regionLabels[c.Region]; ok {
-			labels.Regions[c.Region] = n
-		}
 	}
 	b.languageLabels(labels.Languages)
 	b.languageFamilies(labels.Languages)
-	for _, code := range slices.Sorted(maps.Keys(src.currencyUnits)) {
-		u := src.currencyUnits[code]
+	for _, code := range slices.Sorted(maps.Keys(b.src.currencyUnits)) {
+		u := b.src.currencyUnits[code]
 		if u.De == "" || u.En == "" || u.Family == "" {
 			b.p.add("%s %s: de, en or family is empty in %+v", currencyUnitsPath, code, u)
 		}
@@ -142,9 +146,7 @@ func build(src sources) (country.Dataset, []string) {
 			b.p.add("%s %s: no pool country uses it", currencyUnitsPath, code)
 		}
 	}
-	ds := country.Dataset{Countries: countries, Labels: labels}
-	validate(ds, &b.p)
-	return ds, b.p
+	return labels
 }
 
 // flagKey returns the key that names a country's flag file, from its upper-case alpha-2 code.
