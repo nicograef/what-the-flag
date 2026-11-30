@@ -59,7 +59,7 @@ var pageLocales = language.NewMatcher([]language.Tag{language.German, language.E
 
 // previewPage answers a crawler's request for a share link, which the edge rewrites here, in the
 // Accept-Language's first supported locale, German otherwise. A share id that names no visible finished run
-// gets the generic page with 404.
+// with a score above 0 gets the generic page with 404.
 func (h *Handler) previewPage(w http.ResponseWriter, r *http.Request) {
 	if !h.allowPreview(w, r) {
 		return

@@ -35,7 +35,8 @@ func TestShare(t *testing.T) {
 		t.Fatalf("share = %+v, want sharer with 1", got)
 	}
 
-	for _, id := range []string{"nope", "00000000-0000-4000-8000-000000000000", playingShare(t, srv)} {
+	scoreless := finishedShare(t, newClient(t, srv), "scoreless", 0)
+	for _, id := range []string{"nope", "00000000-0000-4000-8000-000000000000", playingShare(t, srv), scoreless} {
 		expectError(t, c.get("/api/shares/"+id), http.StatusNotFound, "share_not_found")
 	}
 
@@ -187,7 +188,8 @@ func TestSharePreviewPage(t *testing.T) {
 		c := newClient(t, srv)
 		hidden := finishedShare(t, c, "hidden", 1)
 		hideSharer(t, hidden)
-		for _, id := range []string{"nope", "00000000-0000-4000-8000-000000000000", playingShare(t, srv), hidden} {
+		scoreless := finishedShare(t, newClient(t, srv), "scoreless", 0)
+		for _, id := range []string{"nope", "00000000-0000-4000-8000-000000000000", playingShare(t, srv), hidden, scoreless} {
 			_, metas := expectPage(t, c.get("/api/shares/"+id+"/preview"), http.StatusNotFound)
 			if metas["og:image"] != "https://what-the-flag.de/og.png" || metas["og:title"] != "What The Flag" {
 				t.Fatalf("%s: og:image %q, og:title %q, want the generic page", id, metas["og:image"], metas["og:title"])

@@ -117,7 +117,7 @@ A run climbs one level every five questions. The player never sees the level.
 
 - A finished run with a score above 0 can be shared as a share link.
 - The link shows the name and score of an ended, visible run and starts a fresh, independent run.
-- A hidden, unknown or unfinished run's link names nobody; its page still starts a run.
+- A hidden, unknown, unfinished or score-0 run's link names nobody; its page still starts a run.
 - In chats, the link previews the sharer's name, score and target.
 
 ## Leaderboard

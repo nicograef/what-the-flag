@@ -29,7 +29,7 @@ func TestRateLimit(t *testing.T) {
 func TestReadRateLimit(t *testing.T) {
 	srv := newServer(t)
 	c := newClient(t, srv)
-	s := playScore(t, c, map[string]any{"name": "reader"}, 0)
+	s := playScore(t, c, map[string]any{"name": "reader"}, 1)
 	res := readState(t, c, s.RunID).Result
 	if res == nil {
 		t.Fatal("an ended run has no result")
@@ -43,12 +43,12 @@ func TestReadRateLimit(t *testing.T) {
 func TestPreviewRateLimit(t *testing.T) {
 	srv := newServer(t)
 	c := newClient(t, srv)
-	shareID := finishedShare(t, c, "crawled", 0)
+	shareID := finishedShare(t, c, "crawled", 1)
 	// The image and the page share the preview bucket: a burst of 240, then one more request every 250 ms.
 	paths := []string{"/api/shares/" + shareID + "/preview.png", "/api/shares/" + shareID + "/preview"}
 	exhaust(t, c, paths, 240, 480)
-	if got := decode[shared](t, c.get("/api/shares/"+shareID), http.StatusOK); got != (shared{"crawled", 0}) {
-		t.Fatalf("share after the preview bucket ran dry = %+v, want crawled with 0", got)
+	if got := decode[shared](t, c.get("/api/shares/"+shareID), http.StatusOK); got != (shared{"crawled", 1}) {
+		t.Fatalf("share after the preview bucket ran dry = %+v, want crawled with 1", got)
 	}
 }
 

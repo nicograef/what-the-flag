@@ -161,11 +161,15 @@ func (s *Service) Global(ctx context.Context, own *PlayerID) ([]Entry, error) {
 	return top, nil
 }
 
-// Share returns what the share link id shows; any share but a finished, visible run's is ErrShareNotFound.
+// Share returns what the share link id shows; any share but a finished, visible run's with a score above 0
+// is ErrShareNotFound.
 func (s *Service) Share(ctx context.Context, id ShareID) (SharedRun, error) {
 	shared, err := s.boards.Share(ctx, id)
 	if err != nil {
 		return SharedRun{}, fmt.Errorf("share: %w", err)
+	}
+	if shared.Score <= 0 {
+		return SharedRun{}, ErrShareNotFound
 	}
 	return shared, nil
 }
