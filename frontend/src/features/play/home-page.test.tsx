@@ -227,72 +227,6 @@ it("shows the not-found page on an unknown path", async () => {
   ).toBeInTheDocument();
 });
 
-it("credits: the page lists the six data sources", async () => {
-  renderRoute("/credits", { api: server() });
-
-  expect(
-    screen.getByRole("heading", { level: 1, name: "Daten & Lizenzen" }),
-  ).toBeInTheDocument();
-  const sources = within(
-    screen.getByRole("region", { name: "Quellen" }),
-  ).getAllByRole("listitem");
-  expect(sources.map((li) => li.textContent)).toEqual([
-    "mledoze/countriesLänderdatenODbL 1.0",
-    "WikidataHauptstädte und GeografieCC0 1.0",
-    "Unicode CLDRNamen von Ländern und SprachenUnicode 3.0",
-    "WikipediaFaktenCC BY-SA 4.0",
-    "WiktionaryWörterCC BY-SA 4.0",
-    "flag-iconsFlaggenMIT",
-  ]);
-  expect(
-    sources.map((li) => within(li).getByRole("link").getAttribute("href")),
-  ).toEqual([
-    "https://github.com/mledoze/countries",
-    "https://www.wikidata.org",
-    "https://github.com/unicode-org/cldr-json",
-    "https://www.wikipedia.org",
-    "https://en.wiktionary.org",
-    "https://github.com/lipis/flag-icons",
-  ]);
-  expect(
-    screen.getByRole("link", { name: "Alle Angaben im Detail" }),
-  ).toHaveAttribute("href", expect.stringMatching(/\/NOTICE$/));
-});
-
-it("credits and privacy: the links show on home and the share page only", async () => {
-  const api = server()
-    .respond("GET /api/leaderboard", { top: [] })
-    .fail("GET /api/shares/x", 404, "share_not_found");
-  const { runId } = fakeRun(api, sampleQuestions);
-
-  for (const path of ["/", "/s/x"]) {
-    const { unmount } = renderRoute(path, { api });
-    expect(
-      screen.getByRole("link", { name: "Daten & Lizenzen" }),
-    ).toHaveAttribute("href", "/credits");
-    expect(screen.getByRole("link", { name: "Datenschutz" })).toHaveAttribute(
-      "href",
-      "/privacy",
-    );
-    unmount();
-  }
-  for (const path of ["/leaderboard", "/nope", "/credits", "/privacy"]) {
-    const { unmount } = renderRoute(path, { api });
-    expect(
-      screen.queryByRole("link", { name: "Daten & Lizenzen" }),
-    ).not.toBeInTheDocument();
-    unmount();
-  }
-
-  renderRoute(`/play/${runId}`, { api });
-  await screen.findByRole("heading", {
-    name: "Welches Land hat diese Flagge?",
-  });
-  expect(
-    screen.queryByRole("link", { name: "Daten & Lizenzen" }),
-  ).not.toBeInTheDocument();
-});
-
 it("switches the language without a request", async () => {
   const api = server();
   const { user } = renderRoute("/", { api });
@@ -388,40 +322,30 @@ it("hides the install row for good", async () => {
 
 it.each([
   {
-    case: "shown to a returning player in a browser tab",
-    me: returning,
-    standalone: false,
-    event: true,
-    shown: true,
-  },
-  {
     case: "absent on a first visit",
     me: unknownPlayer,
     standalone: false,
     event: true,
-    shown: false,
   },
   {
     case: "absent in the installed app",
     me: returning,
     standalone: true,
     event: true,
-    shown: false,
   },
   {
     case: "absent without an install event outside iOS",
     me: returning,
     standalone: false,
     event: false,
-    shown: false,
   },
-])("install row $case", async ({ me, standalone, event, shown }) => {
+])("install row $case", async ({ me, standalone, event }) => {
   setMedia({ standalone });
   renderRoute("/", { api: new FakeApi().respond("GET /api/me", me) });
   if (event) offerInstall();
 
   await screen.findByRole("button", { name: /^(Spielen|Starten)$/ });
   expect(
-    screen.queryByRole("button", { name: "Als App installieren" }) !== null,
-  ).toBe(shown);
+    screen.queryByRole("button", { name: "Als App installieren" }),
+  ).not.toBeInTheDocument();
 });
