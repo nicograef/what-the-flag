@@ -77,10 +77,20 @@ func TestExport(t *testing.T) {
 			t.Fatal(err)
 		}
 		var sent struct {
-			System       []struct{ Text string }
-			Messages     []struct{ Content []struct{ Text string } }
-			OutputConfig struct{ Format struct{ Schema any } } `json:"output_config"`
-			MaxTokens    int                                   `json:"max_tokens"`
+			System []struct {
+				Text string `json:"text"`
+			} `json:"system"`
+			Messages []struct {
+				Content []struct {
+					Text string `json:"text"`
+				} `json:"content"`
+			} `json:"messages"`
+			OutputConfig struct {
+				Format struct {
+					Schema any `json:"schema"`
+				} `json:"format"`
+			} `json:"output_config"`
+			MaxTokens int `json:"max_tokens"`
 		}
 		if err := json.Unmarshal(paid, &sent); err != nil {
 			t.Fatal(err)

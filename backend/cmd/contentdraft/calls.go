@@ -3,6 +3,7 @@ package main
 import (
 	"crypto/sha256"
 	"encoding/hex"
+	"errors"
 	"fmt"
 	"maps"
 	"slices"
@@ -43,7 +44,7 @@ type call struct {
 // equals the one the drafted file records for their country.
 func planCalls(files content.Files, cat *country.Catalogue, scope []string, redraft bool) (calls, skipped []call, err error) {
 	if len(scope) == 0 {
-		return nil, nil, fmt.Errorf("the scope names no country code")
+		return nil, nil, errors.New("the scope names no country code")
 	}
 	if len(scope) > maxCalls {
 		return nil, nil, fmt.Errorf("the scope holds %d countries; a batch makes at most %d calls", len(scope), maxCalls)
