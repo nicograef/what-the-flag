@@ -394,8 +394,12 @@ func TestQuestionSpace(t *testing.T) {
 	for _, id := range slices.Sorted(maps.Keys(thin)) {
 		t.Logf("%s: %d cases with fewer than 6 candidates: %v", id, len(thin[id]), thin[id])
 	}
+}
 
-	// The giveaway rule skips exactly the targets whose name and capital share a word, for both name-capital types.
+// TestGiveaways pins the giveaway rule: it skips exactly the targets whose name and capital share a word, for both
+// name-capital types.
+func TestGiveaways(t *testing.T) {
+	cat := realCatalogue(t)
 	var giveaways []string
 	for i := range cat.pool {
 		if nameCapitalShareWord(&cat.pool[i]) {
@@ -407,7 +411,7 @@ func TestQuestionSpace(t *testing.T) {
 		t.Errorf("giveaway targets %q, want %q", giveaways, wantGiveaways)
 	}
 	present := map[string]bool{}
-	for _, c := range cases {
+	for _, c := range Cases(cat) {
 		present[c.Type.ID()+" "+c.Target] = true
 	}
 	// Every positive type between subject and plain attribute asks every target but the giveaways.
@@ -425,8 +429,11 @@ func TestQuestionSpace(t *testing.T) {
 			}
 		}
 	}
+}
 
-	// Each hand-built question breaks one rule, which the checker must report.
+// TestProblemsOracle pins the question checker: each hand-built question breaks one rule, which it must report.
+func TestProblemsOracle(t *testing.T) {
+	s := newSpace(realCatalogue(t))
 	flagName, nameRegion, nameLanguage := typeOf(t, "flag_name"), typeOf(t, "name_region"), typeOf(t, "name_language")
 	nameCurrency, regional := typeOf(t, "name_currency"), typeOf(t, "regional_language_name")
 	broken := []struct {
