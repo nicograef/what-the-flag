@@ -53,6 +53,37 @@ linters:
               desc: the core defines ports; the adapter depends on the core, not the reverse
             - pkg: github.com/nicograef/what-the-flag/internal/quiz/httpapi
               desc: the core defines ports; the adapter depends on the core, not the reverse
+            - pkg: github.com/nicograef/what-the-flag/internal/ratelimit
+              desc: a domain core is pure; rate limits belong in its httpapi adapter
+            - pkg: github.com/nicograef/what-the-flag/internal/health
+              desc: a domain core is pure; the health handler is infrastructure
+            - pkg: github.com/nicograef/what-the-flag/internal/app
+              desc: the wiring depends on the cores, not the reverse
+        anthropic-sdk:
+          files:
+            - $all
+            - "!**/cmd/contentdraft/**"
+          deny:
+            - pkg: github.com/anthropics/anthropic-sdk-go
+              desc: only the draft tool calls the API
+        content-importers:
+          files:
+            - $all
+            - "!**/internal/content/**"
+            - "!**/cmd/importdata/**"
+            - "!**/cmd/datareview/**"
+            - "!**/cmd/contentdraft/**"
+          deny:
+            - pkg: github.com/nicograef/what-the-flag/internal/content
+              desc: only the importer, the review dump and the draft tool read content
+        preview-importers:
+          files:
+            - $all
+            - "!**/internal/preview/**"
+            - "!**/internal/quiz/httpapi/**"
+          deny:
+            - pkg: github.com/nicograef/what-the-flag/internal/preview
+              desc: only the quiz HTTP adapter renders link previews
     gosec:
       excludes:
         - G115 # integer-conversion overflow: false positives on bounded casts
