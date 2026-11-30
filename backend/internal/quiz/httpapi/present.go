@@ -54,12 +54,12 @@ type question struct {
 	LimitMs  int64     `json:"limitMs"`
 }
 
-// DidYouKnow is present when the target has shipped content.
 type result struct {
-	Score      int         `json:"score"`
-	EndReason  string      `json:"endReason"`
-	Last       missed      `json:"last"`
-	Fact       fact        `json:"fact"`
+	Score     int    `json:"score"`
+	EndReason string `json:"endReason"`
+	Last      missed `json:"last"`
+	Fact      fact   `json:"fact"`
+	// DidYouKnow is present when the target has shipped content.
 	DidYouKnow *didYouKnow `json:"didYouKnow,omitempty"`
 	GlobalRank int         `json:"globalRank"`
 	Best       best        `json:"best"`

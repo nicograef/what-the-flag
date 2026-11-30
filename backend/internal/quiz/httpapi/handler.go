@@ -15,11 +15,11 @@ import (
 
 // Handler serves the quiz routes.
 type Handler struct {
-	svc     *quiz.Service
-	players Players
-	pr      *presenter
-	limits  Limits
-	preview *previewCache
+	svc       *quiz.Service
+	players   Players
+	presenter *presenter
+	limits    Limits
+	preview   *previewCache
 }
 
 // Limits rate-limit run starts, reads and link previews. Each kind has a bucket per client key and per
@@ -50,7 +50,7 @@ func NewLimits(now func() time.Time) Limits {
 
 // NewHandler returns a Handler over svc and players; cat supplies the flag keys and labels of the responses.
 func NewHandler(svc *quiz.Service, players Players, cat quiz.Catalogue, limits Limits) *Handler {
-	return &Handler{svc: svc, players: players, pr: newPresenter(cat), limits: limits, preview: newPreviewCache()}
+	return &Handler{svc: svc, players: players, presenter: newPresenter(cat), limits: limits, preview: newPreviewCache()}
 }
 
 // Register adds the quiz routes to mux.
@@ -140,7 +140,7 @@ func (h *Handler) state(w http.ResponseWriter, r *http.Request) {
 		httpx.MapError(w, r, err, errorTable)
 		return
 	}
-	body, err := h.pr.state(st)
+	body, err := h.presenter.state(st)
 	if err != nil {
 		httpx.WriteError(w, r, err)
 		return
