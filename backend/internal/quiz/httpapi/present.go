@@ -45,11 +45,16 @@ type runState struct {
 	Result    *result   `json:"result"`
 }
 
+// shown is a question as a player sees it: the target and the correct index stay out.
+type shown struct {
+	Position int     `json:"position"`
+	Type     string  `json:"type"`
+	Prompt   item    `json:"prompt"`
+	Options  [4]item `json:"options"`
+}
+
 type question struct {
-	Position int       `json:"position"`
-	Type     string    `json:"type"`
-	Prompt   item      `json:"prompt"`
-	Options  [4]item   `json:"options"`
+	shown
 	Deadline time.Time `json:"deadline"`
 	LimitMs  int64     `json:"limitMs"`
 }
@@ -115,12 +120,9 @@ type entry struct {
 }
 
 type missed struct {
-	Position      int     `json:"position"`
-	Type          string  `json:"type"`
-	Prompt        item    `json:"prompt"`
-	Options       [4]item `json:"options"`
-	CorrectOption int     `json:"correctOption"`
-	ChosenOption  *int    `json:"chosenOption"`
+	shown
+	CorrectOption int  `json:"correctOption"`
+	ChosenOption  *int `json:"chosenOption"`
 }
 
 type outcome struct {
@@ -142,37 +144,23 @@ func (p *presenter) state(st quiz.RunState) (runState, error) {
 		ServerNow: st.Now,
 	}
 	if st.Question != nil {
-		prompt, options, err := p.question(st.Question.Question)
+		q, err := p.shown(st.Question.Position, st.Question.Question)
 		if err != nil {
 			return runState{}, err
 		}
-		out.Question = &question{
-			Position: st.Question.Position,
-			Type:     st.Question.Question.Type.ID(),
-			Prompt:   prompt,
-			Options:  options,
-			Deadline: st.Question.Deadline,
-			LimitMs:  quiz.Limit.Milliseconds(),
-		}
+		out.Question = &question{shown: q, Deadline: st.Question.Deadline, LimitMs: quiz.Limit.Milliseconds()}
 	}
 	if st.Result != nil {
 		out.Status = "finished"
 		last := &st.Result.Last
-		prompt, options, err := p.question(last.Question)
+		q, err := p.shown(last.Position, last.Question)
 		if err != nil {
 			return runState{}, err
 		}
 		out.Result = &result{
-			Score:     st.Result.Score,
-			EndReason: string(st.Result.EndReason),
-			Last: missed{
-				Position:      last.Position,
-				Type:          last.Question.Type.ID(),
-				Prompt:        prompt,
-				Options:       options,
-				CorrectOption: last.Question.Correct,
-				ChosenOption:  last.Chosen,
-			},
+			Score:      st.Result.Score,
+			EndReason:  string(st.Result.EndReason),
+			Last:       missed{shown: q, CorrectOption: last.Question.Correct, ChosenOption: last.Chosen},
 			GlobalRank: st.Result.GlobalRank,
 			Best:       best{Score: st.Result.Best.Score, IsNew: st.Result.Best.IsNew, Previous: st.Result.Best.Previous},
 			ShareID:    uuid.UUID(st.Result.ShareID),
@@ -263,29 +251,28 @@ func (p *presenter) fact(last *quiz.Missed) (*fact, error) {
 	return f, nil
 }
 
-// question presents a question's prompt and options; the target and the correct index stay out.
-func (p *presenter) question(q quiz.Question) (item, [4]item, error) {
-	var options [4]item
+// shown presents question q at position.
+func (p *presenter) shown(position int, q quiz.Question) (shown, error) {
 	target, ok := p.countries[q.Target]
 	if !ok {
-		return item{}, options, fmt.Errorf("unknown target %q", q.Target)
+		return shown{}, fmt.Errorf("unknown target %q", q.Target)
 	}
-	var prompt item
+	out := shown{Position: position, Type: q.Type.ID()}
 	var err error
 	if q.Prompt != "" {
-		prompt, err = p.label(q.Type.Prompt.LabelKind(), q.Prompt)
+		out.Prompt, err = p.label(q.Type.Prompt.LabelKind(), q.Prompt)
 	} else {
-		prompt, err = countryItem(target, q.Type.Prompt)
+		out.Prompt, err = countryItem(target, q.Type.Prompt)
 	}
 	if err != nil {
-		return item{}, options, err
+		return shown{}, err
 	}
 	for i, code := range q.Options {
-		if options[i], err = p.option(q.Type.Answer, code); err != nil {
-			return item{}, options, err
+		if out.Options[i], err = p.option(q.Type.Answer, code); err != nil {
+			return shown{}, err
 		}
 	}
-	return prompt, options, nil
+	return out, nil
 }
 
 // option presents an option: an attribute code by its label, a country by the answer attribute.
