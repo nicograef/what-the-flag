@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { useMedia } from "@/components/ui/hold-button";
+import { useMedia } from "@/lib/use-media";
 
 /** Navy and white, so the pieces show on the gold record ground. */
 const confettiColours = ["var(--color-record-ink)", "#ffffff"];
