@@ -21,12 +21,11 @@ func (h *Handler) previewImage(w http.ResponseWriter, r *http.Request) {
 	if !h.allowPreview(w, r) {
 		return
 	}
-	id, err := uuid.Parse(r.PathValue("id"))
-	if err != nil {
-		httpx.MapError(w, r, errUnparsableShare, errorTable)
+	id, ok := shareID(w, r)
+	if !ok {
 		return
 	}
-	shared, err := h.svc.Share(r.Context(), quiz.ShareID(id))
+	shared, err := h.svc.Share(r.Context(), id)
 	if err != nil {
 		httpx.MapError(w, r, err, errorTable)
 		return

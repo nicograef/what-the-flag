@@ -202,6 +202,16 @@ func runID(w http.ResponseWriter, r *http.Request) (quiz.RunID, bool) {
 	return quiz.RunID(id), true
 }
 
+// shareID parses the {id} path value; an unparsable one is answered as an unknown share.
+func shareID(w http.ResponseWriter, r *http.Request) (quiz.ShareID, bool) {
+	id, err := uuid.Parse(r.PathValue("id"))
+	if err != nil {
+		httpx.MapError(w, r, errUnparsableShare, errorTable)
+		return quiz.ShareID{}, false
+	}
+	return quiz.ShareID(id), true
+}
+
 type meResponse struct {
 	LastName  *string `json:"lastName"`
 	Best      *int    `json:"best"`
@@ -236,12 +246,11 @@ func (h *Handler) share(w http.ResponseWriter, r *http.Request) {
 	if !h.allowRead(w, r) {
 		return
 	}
-	id, err := uuid.Parse(r.PathValue("id"))
-	if err != nil {
-		httpx.MapError(w, r, errUnparsableShare, errorTable)
+	id, ok := shareID(w, r)
+	if !ok {
 		return
 	}
-	shared, err := h.svc.Share(r.Context(), quiz.ShareID(id))
+	shared, err := h.svc.Share(r.Context(), id)
 	if err != nil {
 		httpx.MapError(w, r, err, errorTable)
 		return
