@@ -44,10 +44,14 @@ export function TimerBar({
 
   useEffect(() => {
     expired.current = false;
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- The deps are the trigger: a new clock resets the latch.
   }, [deadline, serverNow, receivedAt]);
 
   useEffect(() => {
-    if (paused) return;
+    if (paused) {
+      // oxlint-disable-next-line unicorn/no-useless-undefined -- consistent-return needs a value beside the cleanup.
+      return undefined;
+    }
     const update = (): void =>
       setRemaining(remainingMs(deadline, serverNow, receivedAt));
     update();

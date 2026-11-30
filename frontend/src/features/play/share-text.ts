@@ -39,7 +39,7 @@ export function buildShareData(
   file: File | null,
   canShare: ((data: ShareData) => boolean) | undefined,
 ): ShareData {
-  if (file && canShare?.({ files: [file], text })) {
+  if (file !== null && canShare?.({ files: [file], text }) === true) {
     return { files: [file], text };
   }
   return { text };

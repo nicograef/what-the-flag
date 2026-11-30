@@ -1,5 +1,12 @@
+import { z } from "zod/mini";
 import type { Item, Label, QuestionType } from "@/features/play/api";
 import { StatusReply, type FakeApi, type Json } from "@/test/fake-api";
+
+const startBody = z.object({ name: z.string() });
+const answerBody = z.object({
+  position: z.number(),
+  option: z.nullable(z.number()),
+});
 
 /** A pool country: its name and its flag key. */
 type FakeCountry = { name: Label; flag: string };
@@ -125,7 +132,7 @@ export function fakeRun(
     const missed = at(run.score);
     const chosen = run.ended.chosen;
     // As the server: no pick, or a too-fast pick of the correct option, names no country.
-    const country =
+    const chosenCountry =
       chosen === null || chosen === missed.correctOption
         ? null
         : missed.countries[chosen];
@@ -144,14 +151,16 @@ export function fakeRun(
         },
         fact: {
           ...missed.fact,
-          chosenCountry: country?.name ?? null,
-          chosenFlag: country?.flag ?? null,
+          chosenCountry: chosenCountry?.name ?? null,
+          chosenFlag: chosenCountry?.flag ?? null,
           // As the server: only a neighbour answer's correct option is a country other than the target.
           correctFlag: missed.type.endsWith("neighbour")
             ? (missed.countries[missed.correctOption]?.flag ?? null)
             : null,
         },
-        ...(missed.didYouKnow && { didYouKnow: missed.didYouKnow }),
+        ...(missed.didYouKnow === undefined
+          ? {}
+          : { didYouKnow: missed.didYouKnow }),
         globalRank,
         best: options.best ?? {
           score: run.score,
@@ -164,10 +173,7 @@ export function fakeRun(
   }
 
   function answer(run: RunRecord, body: unknown): Json | StatusReply {
-    const { position, option } = body as {
-      position: number;
-      option: number | null;
-    };
+    const { position, option } = answerBody.parse(body);
     const stored = run.outcomes.get(position);
     if (stored) {
       return { ...stored, finished: run.ended !== null, score: run.score };
@@ -221,7 +227,7 @@ export function fakeRun(
   first.score = options.score ?? 0;
   api.respond(
     "POST /api/runs",
-    (call) => ({ runId: create((call.body as { name: string }).name).id }),
+    (call) => ({ runId: create(startBody.parse(call.body).name).id }),
     201,
   );
   return { runId: first.id, shareId: fakeShareId };
@@ -239,8 +245,8 @@ function label(de: string, en: string): Label {
   return { de, en };
 }
 
-function country(de: string, en: string, flag: string): FakeCountry {
-  return { name: { de, en }, flag };
+function country(de: string, en: string, flagKey: string): FakeCountry {
+  return { name: { de, en }, flag: flagKey };
 }
 
 const europe = label("Europa", "Europe");

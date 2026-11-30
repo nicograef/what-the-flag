@@ -66,8 +66,10 @@ function ShareBody({
   const text = `${message}\n${url}`;
 
   useEffect(() => {
-    if (status !== "copied") return;
-    const timer = setTimeout(() => setStatus(null), copiedMs);
+    const timer =
+      status === "copied"
+        ? setTimeout(() => setStatus(null), copiedMs)
+        : undefined;
     return () => clearTimeout(timer);
   }, [status]);
 
@@ -160,7 +162,7 @@ function ShareBody({
           <Button onClick={() => void copy()} className="w-full">
             {t.copy}
           </Button>
-          {save && <div className="flex">{save}</div>}
+          {image.state === "ready" && <div className="flex">{save}</div>}
         </>
       )}
       <p
@@ -170,7 +172,7 @@ function ShareBody({
           status === "copied" ? "text-success" : "text-danger",
         )}
       >
-        {status && t[status]}
+        {status !== null && t[status]}
       </p>
     </>
   );

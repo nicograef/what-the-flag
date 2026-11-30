@@ -17,7 +17,7 @@ import { useMessages } from "@/lib/i18n/messages";
 function neighbourNames(fact: Fact, locale: Locale): string[] {
   return fact.neighbours
     .map((n) => n[locale])
-    .sort(new Intl.Collator(locale).compare);
+    .toSorted(new Intl.Collator(locale).compare);
 }
 
 /** A 4:3 flag with square corners and the hairline outline; decorative, as a name stands beside it. */
@@ -53,7 +53,7 @@ function AnswerRow({
   flagKey: string | null;
   text: string;
   /** The country one pool country holds for a value pick, in small muted text. */
-  country?: string | null;
+  country?: string;
 }): ReactNode {
   const t = useMessages(messages);
   const Icon = correct ? Check : X;
@@ -67,7 +67,7 @@ function AnswerRow({
         )}
       >
         {text}
-        {country && (
+        {country !== undefined && (
           <span className="text-base font-stretch-[100%]">{country}</span>
         )}
       </span>
@@ -188,7 +188,7 @@ export function LearningCard({
         correct={correct}
         flagKey={null}
         text={text}
-        country={correct ? null : fact.chosenCountry?.[locale]}
+        country={correct ? undefined : fact.chosenCountry?.[locale]}
       />
     );
   }
@@ -236,7 +236,7 @@ export function LearningCard({
               key={f.kind}
               className={cn(
                 "flex min-w-0 items-center gap-2 [overflow-wrap:anywhere]",
-                f.wide && "col-span-2",
+                f.wide === true && "col-span-2",
               )}
             >
               <Glyph

@@ -17,10 +17,10 @@ export function DidYouKnowCard({
   const t = useMessages(messages);
   const { locale } = useLocale();
   const titleId = useId();
-  const lang = card.kind === "phrases" ? card.lang.split("-")[0]! : "";
+  const lang = card.kind === "phrases" ? card.lang.split("-")[0] : "";
   useEffect(() => {
     // Offline or after a deploy the fetch can fail; the words then stay in the system font.
-    if (cjk.has(lang)) import("@/noto-cjk.css").catch(() => undefined);
+    if (cjk.has(lang)) import("@/noto-cjk.css").catch(() => {});
   }, [lang]);
   const meanings = {
     hello: t.phraseHello,
@@ -68,7 +68,7 @@ export function DidYouKnowCard({
                   className="flex min-w-0 flex-col gap-0.5 text-left text-2xl leading-[1.15] font-black font-stretch-[80%] [overflow-wrap:anywhere]"
                 >
                   {w.word}
-                  {w.transliteration && (
+                  {w.transliteration !== undefined && (
                     <span
                       aria-hidden="true"
                       lang={`${card.lang.split("-")[0]}-Latn`}

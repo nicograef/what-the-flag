@@ -29,29 +29,30 @@ export function useStoryImage(run: StoryRun): StoryImageState {
   useEffect(() => {
     let live = true;
     let url: string | null = null;
-    void paintStory(
-      { name, score, link },
-      {
-        brand: appMessages[locale].brand,
-        dare: messages[locale].challengedBy,
-        inARow: messages[locale].inARow,
-        target: messages[locale].target,
-      },
-    )
-      // A paint that throws fails as a missing capability does.
-      .catch(() => null)
-      .then((image) => {
-        if (!live) return;
-        if (!image) {
-          setStory({ state: "failed", image: null, url: null });
-          return;
-        }
-        url = URL.createObjectURL(image.file);
-        setStory({ state: "ready", image, url });
-      });
+    async function paint(): Promise<void> {
+      const image = await paintStory(
+        { name, score, link },
+        {
+          brand: appMessages[locale].brand,
+          dare: messages[locale].challengedBy,
+          inARow: messages[locale].inARow,
+          target: messages[locale].target,
+        },
+      )
+        // A paint that throws fails as a missing capability does.
+        .catch(() => null);
+      if (!live) return;
+      if (image === null) {
+        setStory({ state: "failed", image: null, url: null });
+        return;
+      }
+      url = URL.createObjectURL(image.file);
+      setStory({ state: "ready", image, url });
+    }
+    void paint();
     return () => {
       live = false;
-      if (url) URL.revokeObjectURL(url);
+      if (url !== null) URL.revokeObjectURL(url);
     };
   }, [name, score, link, locale]);
 
