@@ -14,9 +14,18 @@ type capitalSet struct {
 
 // capitals picks each pool entry's primary capital from its Wikidata rows, the extraCapitals and primaryCapitals.
 func (b *builder) capitals() map[string]capitalSet {
+	qidsOf, label := b.capitalRows()
+	b.capitalOverrides(qidsOf, label)
+	sets := b.capitalSets(qidsOf, label)
+	b.checkOtherCapitals(sets)
+	return sets
+}
+
+// capitalRows merges the extraCapitals into the Wikidata rows and returns each pool code's capitals and each capital's label.
+func (b *builder) capitalRows() (qidsOf map[string][]string, label map[string]country.Names) {
 	o := b.src.overrides
-	qidsOf := map[string][]string{}
-	label := map[string]country.Names{}
+	qidsOf = map[string][]string{}
+	label = map[string]country.Names{}
 	rows := slices.Clone(b.src.capitals)
 	for _, code := range slices.Sorted(maps.Keys(o.ExtraCapitals)) {
 		e, name := o.ExtraCapitals[code], "extraCapitals "+code
@@ -46,7 +55,12 @@ func (b *builder) capitals() map[string]capitalSet {
 		qidsOf[r.Code] = append(qidsOf[r.Code], r.QID)
 		label[r.QID] = r.Names
 	}
+	return qidsOf, label
+}
 
+// capitalOverrides applies the capitalLabels to label and checks the nameExceptions.capitalLabels and primaryCapitals.
+func (b *builder) capitalOverrides(qidsOf map[string][]string, label map[string]country.Names) {
+	o := b.src.overrides
 	for _, qid := range slices.Sorted(maps.Keys(o.CapitalLabels)) {
 		if _, ok := label[qid]; !ok {
 			b.p.add("capitalLabels %s: not a capital of a pool code", qid)
@@ -78,7 +92,11 @@ func (b *builder) capitals() map[string]capitalSet {
 			b.p.add("primaryCapitals %s: equals the source value, its only capital %s", code, pc.QID)
 		}
 	}
+}
 
+// capitalSets picks each pool code's primary capital and its others.
+func (b *builder) capitalSets(qidsOf map[string][]string, label map[string]country.Names) map[string]capitalSet {
+	o := b.src.overrides
 	sets := make(map[string]capitalSet, len(b.pool))
 	for _, code := range b.pool {
 		qids := qidsOf[code]
@@ -104,8 +122,12 @@ func (b *builder) capitals() map[string]capitalSet {
 		}
 		sets[code] = set
 	}
+	return sets
+}
 
-	// A question about a primary capital must not have a second country's other capital as a true option.
+// checkOtherCapitals reports an other capital that is a second country's primary capital:
+// a question about a primary capital must not have it as a true option.
+func (b *builder) checkOtherCapitals(sets map[string]capitalSet) {
 	primaryOf := map[country.Names]string{}
 	for code, set := range sets {
 		primaryOf[country.Names{De: set.primary.De}] = code
@@ -124,5 +146,4 @@ func (b *builder) capitals() map[string]capitalSet {
 			}
 		}
 	}
-	return sets
 }
