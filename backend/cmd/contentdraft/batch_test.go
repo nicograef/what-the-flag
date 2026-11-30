@@ -1,9 +1,7 @@
 package main
 
 import (
-	"bytes"
 	"context"
-	"errors"
 	"io"
 	"io/fs"
 	"os"
@@ -17,21 +15,6 @@ import (
 	"github.com/nicograef/what-the-flag/internal/content"
 	"github.com/nicograef/what-the-flag/internal/country"
 )
-
-// replayModel replays recorded replies from testdata in call order.
-type replayModel struct {
-	replies []string
-	drafted int
-}
-
-func (m *replayModel) draft(context.Context, request) (string, error) {
-	if m.drafted == len(m.replies) {
-		return "", errors.New("no recorded reply left")
-	}
-	raw, err := os.ReadFile(filepath.Join("testdata", m.replies[m.drafted]))
-	m.drafted++
-	return string(raw), err
-}
 
 // batchFixture is planFixture with each lead's article URL and revision, a German Mali lead long enough to copy, and
 // a third heritage site without a lead.
@@ -47,19 +30,23 @@ func batchFixture() (content.Files, *country.Catalogue) {
 	return files, cat
 }
 
-// batch plans the scope's calls and runs them over the recorded replies. It returns the files with the drafted file
-// the batch saved last, read back, the model, the batch's log and its error.
-func batch(t *testing.T, files content.Files, cat *country.Catalogue, scope []string, replies ...string) (content.Files, *replayModel, string, error) {
+// batch plans the scope's calls and ingests the recorded replies, named per country code. It returns the files with
+// the drafted file the batch saved last, read back, the number of planned calls, the batch's log and its error.
+func batch(t *testing.T, files content.Files, cat *country.Catalogue, scope []string, replies map[string]string) (content.Files, int, string, error) {
 	t.Helper()
-	m := &replayModel{replies: replies}
-	saved, log, runErr := batchWith(files, plan(t, files, cat, scope), m.draft)
+	calls := plan(t, files, cat, scope)
+	raw := make(map[string]string, len(replies))
+	for code, name := range replies {
+		raw[code] = recorded(t, name)
+	}
+	saved, log, runErr := ingest(t, files, calls, agentDir(t, calls, raw))
 	if saved != nil {
 		var err error
 		if files.Drafts, files.Calls, err = content.ReadDrafted(fstest.MapFS{content.DraftedFactsPath: {Data: saved}}); err != nil {
 			t.Fatal(err)
 		}
 	}
-	return files, m, log, runErr
+	return files, len(calls), log, runErr
 }
 
 func plan(t *testing.T, files content.Files, cat *country.Catalogue, scope []string) []call {
@@ -131,12 +118,12 @@ func TestDraftBatch(t *testing.T) {
 	t.Run("unchanged inputs make no call", func(t *testing.T) {
 		for _, reply := range []string{"ml-kept.json", "ml-dropped.json"} {
 			files, cat := batchFixture()
-			files, m, _, err := batch(t, files, cat, ml, reply)
-			if err != nil || m.drafted != 1 {
-				t.Fatalf("%s: first run: %d calls, error %v; want 1 call", reply, m.drafted, err)
+			files, n, _, err := batch(t, files, cat, ml, map[string]string{"ML": reply})
+			if err != nil || n != 1 {
+				t.Fatalf("%s: first run: %d calls, error %v; want 1 call", reply, n, err)
 			}
-			if _, m, _, err = batch(t, files, cat, ml); err != nil || m.drafted != 0 {
-				t.Errorf("%s: second run: %d calls, error %v; want none", reply, m.drafted, err)
+			if _, n, _, err = batch(t, files, cat, ml, nil); err != nil || n != 0 {
+				t.Errorf("%s: second run: %d calls, error %v; want none", reply, n, err)
 			}
 		}
 	})
@@ -145,7 +132,7 @@ func TestDraftBatch(t *testing.T) {
 		files, cat := batchFixture()
 		judged := files.Drafts[0]
 		files.Facts = append(files.Facts, content.Judgement{ID: "fact.ML.P1622", Status: content.StatusRejected, Hash: "0123456789ab", Reason: "dull"})
-		files, _, log, err := batch(t, files, cat, ml, "ml-judged.json")
+		files, _, log, err := batch(t, files, cat, ml, map[string]string{"ML": "ml-judged.json"})
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -167,7 +154,7 @@ func TestDraftBatch(t *testing.T) {
 
 	t.Run("guard failure not written", func(t *testing.T) {
 		files, cat := batchFixture()
-		files, _, log, err := batch(t, files, cat, ml, "ml-guard.json")
+		files, _, log, err := batch(t, files, cat, ml, map[string]string{"ML": "ml-guard.json"})
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -189,12 +176,9 @@ func TestDraftBatch(t *testing.T) {
 
 	t.Run("failed call stops batch", func(t *testing.T) {
 		files, cat := batchFixture()
-		files, m, _, err := batch(t, files, cat, []string{"ML", "DE"}, "ml-kept.json", "de-truncated.json")
-		if err == nil || !strings.Contains(err.Error(), "the call for DE failed") {
-			t.Fatalf("error %v, want DE's call failed", err)
-		}
-		if m.drafted != 2 {
-			t.Errorf("%d calls, want 2", m.drafted)
+		files, _, _, err := batch(t, files, cat, []string{"ML", "DE"}, map[string]string{"ML": "ml-kept.json", "DE": "de-truncated.json"})
+		if err == nil || !strings.Contains(err.Error(), "the call for DE failed") || !strings.Contains(err.Error(), "the reply is no JSON") {
+			t.Fatalf("error %v, want DE's call failed on its truncated reply", err)
 		}
 		if _, ok := files.Calls["DE"]; ok {
 			t.Error("the failed call is recorded")
@@ -219,7 +203,7 @@ func TestDraftBatch(t *testing.T) {
 		var log string
 		for _, reply := range []string{"ml-bad-anchor.json", "ml-own-item.json"} {
 			files, cat := batchFixture()
-			files, _, out, err := batch(t, files, cat, ml, reply)
+			files, _, out, err := batch(t, files, cat, ml, map[string]string{"ML": reply})
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -237,27 +221,10 @@ func TestDraftBatch(t *testing.T) {
 			}
 		}
 	})
-	t.Run("ingest matches recorded batch", func(t *testing.T) {
-		for _, reply := range []string{"ml-kept.json", "ml-dropped.json", "ml-judged.json", "ml-guard.json", "ml-bad-anchor.json", "ml-own-item.json"} {
-			files, cat := batchFixture()
-			calls := plan(t, files, cat, ml)
-			wantSaved, wantLog, err := batchWith(files, calls, (&replayModel{replies: []string{reply}}).draft)
-			if err != nil {
-				t.Fatal(err)
-			}
-			saved, log, err := ingest(t, files, calls, agentDir(t, calls, map[string]string{"ML": recorded(t, reply)}))
-			if err != nil {
-				t.Fatalf("%s: %v", reply, err)
-			}
-			if !bytes.Equal(saved, wantSaved) || log != wantLog {
-				t.Errorf("%s: the ingest saved\n%s\nlogging\n%s\nwant\n%s\nlogging\n%s", reply, saved, log, wantSaved, wantLog)
-			}
-		}
-	})
 
 	t.Run("redraft keeps judged drafts", func(t *testing.T) {
 		files, cat := batchFixture()
-		files, _, _, err := batch(t, files, cat, ml, "ml-kept.json")
+		files, _, _, err := batch(t, files, cat, ml, map[string]string{"ML": "ml-kept.json"})
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -270,7 +237,18 @@ func TestDraftBatch(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		saved, log, err := batchWith(files, calls, (&replayModel{replies: []string{"ml-judged.json"}}).draft)
+		dir := t.TempDir()
+		if err := export(io.Discard, dir, calls, nil, true); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(dir, "ML.json"), []byte(recorded(t, "ml-judged.json")), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		replies, err := newReplyFiles(dir, calls, true)
+		if err != nil {
+			t.Fatal(err)
+		}
+		saved, log, err := batchWith(files, calls, replies.draft)
 		if err != nil {
 			t.Fatal(err)
 		}
