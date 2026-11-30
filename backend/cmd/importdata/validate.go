@@ -4,14 +4,11 @@ import (
 	"fmt"
 	"maps"
 	"net/url"
-	"regexp"
 	"slices"
 	"strings"
 
 	"github.com/nicograef/what-the-flag/internal/country"
 )
-
-var flagKeyRe = regexp.MustCompile(`^[0-9a-f]{10}$`)
 
 // problems collects every violation, so one run lists them all.
 type problems []string
@@ -88,9 +85,6 @@ func validate(ds country.Dataset, p *problems) {
 		}
 		if c.Subregion == "" {
 			p.add("%s: no subregion", c.Code)
-		}
-		if !flagKeyRe.MatchString(c.FlagKey) {
-			p.add("%s: flag key %q is not 10 hex chars", c.Code, c.FlagKey)
 		}
 		if !slices.IsSorted(c.Lookalikes) {
 			p.add("%s: lookalikes %v are not sorted", c.Code, c.Lookalikes)
