@@ -39,6 +39,12 @@ type options struct {
 	ids   string
 }
 
+// kind returns the content kind the first segment of ids names.
+func (o options) kind() string {
+	kind, _, _ := strings.Cut(o.ids, ".")
+	return kind
+}
+
 // stages holds a pipeline's output: the dataset, every owned file, the derived files among them, the warn lines
 // and the judged content.
 type stages struct {
@@ -84,6 +90,8 @@ func run(rootDir string, o options, stdout, stderr io.Writer) int {
 		return fail("-judge takes -ids and no -check")
 	case o.judge == "" && o.ids != "":
 		return fail("-ids takes -judge")
+	case o.judge != "" && o.kind() != content.KindFact && o.kind() != content.KindPhrases:
+		return fail(fmt.Sprintf("-ids %q must start with %s. or %s., which names the curated file", o.ids, content.KindFact, content.KindPhrases))
 	}
 	root, err := os.OpenRoot(rootDir)
 	if err != nil {
@@ -164,12 +172,8 @@ func shipWarnings(ds country.Dataset) []string {
 // judge stamps the matched items into the curated file of the kind the pattern's first segment names, and prints
 // their ids. It stamps only what the review shows, so a committed derived file that differs from the fresh one stamps nothing.
 func judge(root *os.Root, files content.Files, st stages, o options, stdout io.Writer, fail func(...string) int) int {
-	kind, _, _ := strings.Cut(o.ids, ".")
-	judgements, ok := map[string][]content.Judgement{content.KindFact: files.Facts, content.KindPhrases: files.PhraseSets}[kind]
-	if !ok {
-		return fail(fmt.Sprintf("-ids %q must start with %s. or %s., which names the curated file", o.ids, content.KindFact, content.KindPhrases))
-	}
-	curated := content.CuratedPath(kind)
+	judgements := map[string][]content.Judgement{content.KindFact: files.Facts, content.KindPhrases: files.PhraseSets}[o.kind()]
+	curated := content.CuratedPath(o.kind())
 	for _, name := range slices.Sorted(maps.Keys(st.derived)) {
 		got, err := root.ReadFile(name)
 		if err != nil && !errors.Is(err, fs.ErrNotExist) {

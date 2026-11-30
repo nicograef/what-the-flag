@@ -97,69 +97,70 @@ func TestJudgeFailureWritesOnlyDerived(t *testing.T) {
 	}
 }
 
-func TestJudgeRoutes(t *testing.T) {
+func TestRunRejectsFlags(t *testing.T) {
 	tests := []struct {
 		name   string
-		ids    string
-		code   int
+		opts   options
 		stderr string
-		// changed lists the files under data/ that run changes.
-		changed []string
 	}{
-		{"phrase set judged into its own file", "phrases.hu", 0, "", []string{"data/phrase-sets.json"}},
-		{"pattern without a kind fails", "*", 1, `-ids "*" must start with fact. or phrases.`, nil},
+		{"pattern without a kind", options{judge: "accepted", ids: "*"}, `-ids "*" must start with fact. or phrases.`},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			root := t.TempDir()
-			if err := os.CopyFS(filepath.Join(root, "data"), os.DirFS("../../../data")); err != nil {
-				t.Fatal(err)
-			}
-			clearJudgements(t, root, "data/facts.json", "data/phrase-sets.json")
-			before := snapshot(t, root)
 			var stderr bytes.Buffer
-			if code := run(root, options{judge: "accepted", ids: tt.ids}, io.Discard, &stderr); code != tt.code || !strings.Contains(stderr.String(), tt.stderr) {
-				t.Fatalf("exit %d, want %d with %q; stderr:\n%s", code, tt.code, tt.stderr, stderr.String())
-			}
-			var changed []string
-			for name, sum := range snapshot(t, root) {
-				if before[name] != sum {
-					changed = append(changed, name)
-				}
-			}
-			if !slices.Equal(changed, tt.changed) {
-				t.Fatalf("run changed %q, want %q", changed, tt.changed)
-			}
-			if tt.code != 0 {
-				return
-			}
-			var file struct {
-				Judgements      []content.Judgement        `json:"judgements"`
-				WiktionaryCodes map[string]json.RawMessage `json:"wiktionaryCodes"`
-			}
-			raw, err := fs.ReadFile(os.DirFS(root), "data/phrase-sets.json")
-			if err == nil {
-				err = json.Unmarshal(raw, &file)
-			}
-			if err != nil {
-				t.Fatal(err)
-			}
-			var committed struct {
-				WiktionaryCodes map[string]json.RawMessage `json:"wiktionaryCodes"`
-			}
-			if raw, err = os.ReadFile("../../../data/phrase-sets.json"); err == nil {
-				err = json.Unmarshal(raw, &committed)
-			}
-			if err != nil {
-				t.Fatal(err)
-			}
-			if len(file.Judgements) != 1 || file.Judgements[0].ID != tt.ids || file.Judgements[0].Status != content.StatusAccepted {
-				t.Errorf("judgements %+v, want %s accepted", file.Judgements, tt.ids)
-			}
-			if len(committed.WiktionaryCodes) == 0 || !reflect.DeepEqual(file.WiktionaryCodes, committed.WiktionaryCodes) {
-				t.Errorf("wiktionaryCodes %s, want the committed %s", file.WiktionaryCodes, committed.WiktionaryCodes)
+			if code := run(filepath.Join(t.TempDir(), "missing"), tt.opts, io.Discard, &stderr); code != 1 || !strings.Contains(stderr.String(), tt.stderr) {
+				t.Fatalf("exit %d, want 1 with %q; stderr:\n%s", code, tt.stderr, stderr.String())
 			}
 		})
+	}
+}
+
+func TestJudgePhraseSetIntoItsOwnFile(t *testing.T) {
+	const ids = "phrases.hu"
+	root := t.TempDir()
+	if err := os.CopyFS(filepath.Join(root, "data"), os.DirFS("../../../data")); err != nil {
+		t.Fatal(err)
+	}
+	clearJudgements(t, root, "data/facts.json", "data/phrase-sets.json")
+	before := snapshot(t, root)
+	var stderr bytes.Buffer
+	if code := run(root, options{judge: "accepted", ids: ids}, io.Discard, &stderr); code != 0 {
+		t.Fatalf("exit %d, want 0; stderr:\n%s", code, stderr.String())
+	}
+	var changed []string
+	for name, sum := range snapshot(t, root) {
+		if before[name] != sum {
+			changed = append(changed, name)
+		}
+	}
+	if want := []string{"data/phrase-sets.json"}; !slices.Equal(changed, want) {
+		t.Fatalf("run changed %q, want %q", changed, want)
+	}
+	var file struct {
+		Judgements      []content.Judgement        `json:"judgements"`
+		WiktionaryCodes map[string]json.RawMessage `json:"wiktionaryCodes"`
+	}
+	raw, err := fs.ReadFile(os.DirFS(root), "data/phrase-sets.json")
+	if err == nil {
+		err = json.Unmarshal(raw, &file)
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	var committed struct {
+		WiktionaryCodes map[string]json.RawMessage `json:"wiktionaryCodes"`
+	}
+	if raw, err = os.ReadFile("../../../data/phrase-sets.json"); err == nil {
+		err = json.Unmarshal(raw, &committed)
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(file.Judgements) != 1 || file.Judgements[0].ID != ids || file.Judgements[0].Status != content.StatusAccepted {
+		t.Errorf("judgements %+v, want %s accepted", file.Judgements, ids)
+	}
+	if len(committed.WiktionaryCodes) == 0 || !reflect.DeepEqual(file.WiktionaryCodes, committed.WiktionaryCodes) {
+		t.Errorf("wiktionaryCodes %s, want the committed %s", file.WiktionaryCodes, committed.WiktionaryCodes)
 	}
 }
 
