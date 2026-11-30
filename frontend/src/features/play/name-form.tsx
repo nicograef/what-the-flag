@@ -1,4 +1,3 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   useId,
   useState,
@@ -6,12 +5,11 @@ import {
   type ReactNode,
   type Ref,
 } from "react";
-import { useNavigate } from "react-router";
 import { Button } from "@/components/ui/button";
 import { HoldButton } from "@/components/ui/hold-button";
-import { meKey, startRun, type Me } from "@/features/play/api";
 import { messages, playError } from "@/features/play/messages";
-import { ApiError, useApiClient } from "@/lib/api";
+import { useStartRun } from "@/features/play/use-start-run";
+import { ApiError } from "@/lib/api";
 import { useLocale } from "@/lib/i18n/locale";
 import { useMessages } from "@/lib/i18n/messages";
 
@@ -35,30 +33,12 @@ export function NameForm({
 }): ReactNode {
   const t = useMessages(messages);
   const { locale } = useLocale();
-  const api = useApiClient();
-  const navigate = useNavigate();
-  const queryClient = useQueryClient();
   const [typed, setTyped] = useState<string | null>(null);
   const name = typed ?? lastName ?? "";
   const inputId = useId();
   const hintId = useId();
   const errorId = useId();
-  const start = useMutation({
-    mutationFn: (body: { name: string }) =>
-      startRun(api, fromShare ? { ...body, fromShare } : body),
-    onSuccess: async ({ runId }, { name: started }) => {
-      // The cached name stands in until the refetch, so the home page never shows the previous one.
-      queryClient.setQueryData<Me>(
-        meKey,
-        (old) => old && { ...old, lastName: started },
-      );
-      void queryClient.invalidateQueries({
-        queryKey: meKey,
-        refetchType: "none",
-      });
-      await navigate(`/play/${runId}`);
-    },
-  });
+  const start = useStartRun(fromShare);
 
   const fieldError =
     start.error instanceof ApiError && start.error.field === "name";
@@ -66,7 +46,7 @@ export function NameForm({
   function submit(event: FormEvent<HTMLFormElement>): void {
     event.preventDefault();
     if (start.isPending) return;
-    start.mutate({ name });
+    start.mutate(name);
   }
 
   return (

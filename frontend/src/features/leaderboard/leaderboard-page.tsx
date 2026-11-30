@@ -1,7 +1,7 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { CircleAlert, Trophy } from "lucide-react";
 import type { ReactNode } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link } from "react-router";
 import { cn } from "cn";
 import { messages as appMessages } from "@/app/messages";
 import { Button, buttonClass } from "@/components/ui/button";
@@ -9,8 +9,9 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { StatPair } from "@/components/ui/stat-pair";
 import { getLeaderboard, type Entry } from "@/features/leaderboard/api";
 import { messages } from "@/features/leaderboard/messages";
-import { meKey, meQuery, startRun, type Me } from "@/features/play/api";
+import { meQuery, type Me } from "@/features/play/api";
 import { messages as playMessages, playError } from "@/features/play/messages";
+import { useStartRun } from "@/features/play/use-start-run";
 import { useApiClient } from "@/lib/api";
 import { errorMessage } from "@/lib/i18n/error-messages";
 import { useLocale } from "@/lib/i18n/locale";
@@ -84,20 +85,8 @@ function Board({ entries }: { entries: Entry[] }): ReactNode {
 function PlayAction({ me }: { me: Me | undefined }): ReactNode {
   const play = useMessages(playMessages);
   const { locale } = useLocale();
-  const api = useApiClient();
-  const navigate = useNavigate();
-  const queryClient = useQueryClient();
   const lastName = me?.lastName ?? null;
-  const start = useMutation({
-    mutationFn: (name: string) => startRun(api, { name }),
-    onSuccess: async ({ runId }) => {
-      void queryClient.invalidateQueries({
-        queryKey: meKey,
-        refetchType: "none",
-      });
-      await navigate(`/play/${runId}`);
-    },
-  });
+  const start = useStartRun();
 
   return (
     <div className="sticky bottom-0 -mx-5 mt-auto -mb-6 flex flex-col gap-2 border-t-2 border-rule bg-background px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]">

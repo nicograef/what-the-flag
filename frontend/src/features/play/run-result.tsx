@@ -1,4 +1,4 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 import { Share } from "lucide-react";
 import {
   useEffect,
@@ -7,23 +7,17 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
-import { useNavigate } from "react-router";
 import { cn } from "cn";
 import { Button } from "@/components/ui/button";
 import { StatPair, type StatCell } from "@/components/ui/stat-pair";
-import {
-  meKey,
-  startRun,
-  type RunResultData,
-  type RunState,
-} from "@/features/play/api";
+import { meKey, type RunResultData, type RunState } from "@/features/play/api";
 import { Confetti } from "@/features/play/confetti";
 import { DidYouKnowCard } from "@/features/play/did-you-know-card";
 import { LearningCard } from "@/features/play/learning-card";
 import { messages, playError } from "@/features/play/messages";
 import { ShareSheet } from "@/features/play/share-sheet";
 import { buildShareText, shareUrl } from "@/features/play/share-text";
-import { useApiClient } from "@/lib/api";
+import { useStartRun } from "@/features/play/use-start-run";
 import { useLocale } from "@/lib/i18n/locale";
 import { useMessages } from "@/lib/i18n/messages";
 
@@ -58,8 +52,6 @@ export function RunResult({
 }): ReactNode {
   const t = useMessages(messages);
   const { locale } = useLocale();
-  const api = useApiClient();
-  const navigate = useNavigate();
   const queryClient = useQueryClient();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const [guarded, setGuarded] = useState(true);
@@ -73,16 +65,7 @@ export function RunResult({
       ? (["shareRecord", "playAgain"] as const)
       : (["playAgain", "shareRun"] as const)
   ).filter((a: ResultAction) => score > 0 || a === "playAgain");
-  const again = useMutation({
-    mutationFn: () => startRun(api, { name: run.name }),
-    onSuccess: async ({ runId }) => {
-      void queryClient.invalidateQueries({
-        queryKey: meKey,
-        refetchType: "none",
-      });
-      await navigate(`/play/${runId}`);
-    },
-  });
+  const again = useStartRun();
 
   // The run's end unmounts the focused option, so the result takes focus and gets read out.
   useEffect(() => {
@@ -131,7 +114,7 @@ export function RunResult({
         onClick={
           share
             ? (event) => setOpener(event.currentTarget)
-            : () => again.mutate()
+            : () => again.mutate(run.name)
         }
       >
         {share && <Share aria-hidden="true" />}
