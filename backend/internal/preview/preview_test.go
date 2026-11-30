@@ -6,35 +6,42 @@ import (
 )
 
 func TestLayout(t *testing.T) {
-	canvas := box{W: width, H: height}
 	for _, lines := range []lineCounts{{1, 1}, {1, 2}, {2, 1}, {2, 2}} {
 		t.Run(fmt.Sprintf("%d dare, %d target", lines.Dare, lines.Target), func(t *testing.T) {
 			b := layout(lines)
 			if len(b.Dare) != lines.Dare || len(b.Target) != lines.Target {
 				t.Fatalf("got %d dare and %d target boxes, want %d and %d", len(b.Dare), len(b.Target), lines.Dare, lines.Target)
 			}
-			column := append(append(append([]box{b.Wordmark}, b.Dare...), b.Target...), b.Host)
-			for _, box := range append(column, b.Medallion, b.Score, b.InARow) {
-				if !inside(box, canvas) {
-					t.Errorf("box %+v leaves the %d×%d canvas", box, width, height)
-				}
-			}
-			for i := 1; i < len(column); i++ {
-				if column[i].Y < column[i-1].Y+column[i-1].H {
-					t.Errorf("column box %+v overlaps the one above, %+v", column[i], column[i-1])
-				}
-			}
-			for _, box := range column {
-				if box.X < b.Medallion.X+b.Medallion.W {
-					t.Errorf("column box %+v overlaps the medallion %+v", box, b.Medallion)
-				}
-			}
-			for _, box := range []box{b.Score, b.InARow} {
-				if !inside(box, b.Medallion) {
-					t.Errorf("box %+v leaves the medallion %+v", box, b.Medallion)
-				}
-			}
+			checkPlacement(t, b)
 		})
+	}
+}
+
+// checkPlacement checks that every box of b stays on the canvas, the column stacks without overlap right of the
+// medallion, and the score and "in a row" stay inside the medallion.
+func checkPlacement(t *testing.T, b layoutBoxes) {
+	t.Helper()
+	canvas := box{W: width, H: height}
+	column := append(append(append([]box{b.Wordmark}, b.Dare...), b.Target...), b.Host)
+	for _, box := range append(column, b.Medallion, b.Score, b.InARow) {
+		if !inside(box, canvas) {
+			t.Errorf("box %+v leaves the %d×%d canvas", box, width, height)
+		}
+	}
+	for i := 1; i < len(column); i++ {
+		if column[i].Y < column[i-1].Y+column[i-1].H {
+			t.Errorf("column box %+v overlaps the one above, %+v", column[i], column[i-1])
+		}
+	}
+	for _, box := range column {
+		if box.X < b.Medallion.X+b.Medallion.W {
+			t.Errorf("column box %+v overlaps the medallion %+v", box, b.Medallion)
+		}
+	}
+	for _, box := range []box{b.Score, b.InARow} {
+		if !inside(box, b.Medallion) {
+			t.Errorf("box %+v leaves the medallion %+v", box, b.Medallion)
+		}
 	}
 }
 
