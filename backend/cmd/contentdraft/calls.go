@@ -57,7 +57,7 @@ func planCalls(files content.Files, cat *country.Catalogue, scope []string, redr
 		items[s.Code] = s.Item
 	}
 	statements := content.Statements(files)
-	covered, derivedCovered := coveredAnchors(files, true), coveredAnchors(files, false)
+	derivedCovered, covered := coveredAnchors(files)
 	seen := map[string]bool{}
 	for _, code := range scope {
 		c, ok := pool[code]
@@ -86,10 +86,11 @@ func planCalls(files content.Files, cat *country.Catalogue, scope []string, redr
 	return calls, skipped, nil
 }
 
-// coveredAnchors returns each country's anchors that a derived fact covers, and a judged draft if withDrafts.
-func coveredAnchors(files content.Files, withDrafts bool) map[string][]string {
+// coveredAnchors returns each country's anchors that a derived fact covers, and those plus the anchors of its judged
+// drafts.
+func coveredAnchors(files content.Files) (derived, withJudged map[string][]string) {
 	set := map[string]map[string]bool{}
-	add := func(code, anchor string) {
+	add := func(set map[string]map[string]bool, code, anchor string) {
 		if set[code] == nil {
 			set[code] = map[string]bool{}
 		}
@@ -113,22 +114,30 @@ func coveredAnchors(files content.Files, withDrafts bool) map[string][]string {
 		if err != nil || !ok {
 			continue
 		}
-		add(id.Code, prop)
+		add(set, id.Code, prop)
 		if prop != content.PropDrivingSide {
 			for _, point := range points[id.Code][prop] {
-				add(id.Code, point)
+				add(set, id.Code, point)
 			}
 		}
+	}
+	judgedSet := make(map[string]map[string]bool, len(set))
+	for code, anchors := range set {
+		judgedSet[code] = maps.Clone(anchors)
 	}
 	judged := map[string]bool{}
 	for _, j := range files.Facts {
 		judged[j.ID] = true
 	}
 	for _, d := range files.Drafts {
-		if id, err := content.ParseID(d.ID); err == nil && withDrafts && judged[d.ID] {
-			add(id.Code, id.Key)
+		if id, err := content.ParseID(d.ID); err == nil && judged[d.ID] {
+			add(judgedSet, id.Code, id.Key)
 		}
 	}
+	return sortedAnchors(set), sortedAnchors(judgedSet)
+}
+
+func sortedAnchors(set map[string]map[string]bool) map[string][]string {
 	out := make(map[string][]string, len(set))
 	for code, anchors := range set {
 		out[code] = slices.Sorted(maps.Keys(anchors))
