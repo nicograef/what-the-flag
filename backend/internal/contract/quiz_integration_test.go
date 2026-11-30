@@ -971,13 +971,13 @@ func TestReadRateLimit(t *testing.T) {
 	if res == nil {
 		t.Fatal("an ended run has no result")
 	}
-	// The leaderboard and share reads share one bucket: a burst of 120, then one more read every 500 ms.
-	paths := []string{"/api/leaderboard", "/api/shares/" + res.ShareID}
+	// The leaderboard, me and share reads share one bucket: a burst of 120, then one more read every 500 ms.
+	paths := []string{"/api/leaderboard", "/api/me", "/api/shares/" + res.ShareID}
 	for i := 0; ; i++ {
 		resp := c.get(paths[i%len(paths)])
 		if resp.StatusCode == http.StatusOK {
 			_ = resp.Body.Close()
-			if i >= 240 {
+			if i >= 160 {
 				t.Fatalf("%d reads allowed, want a refusal after the burst of 120", i+1)
 			}
 			continue

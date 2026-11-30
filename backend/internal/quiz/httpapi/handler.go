@@ -210,6 +210,9 @@ type meResponse struct {
 }
 
 func (h *Handler) me(w http.ResponseWriter, r *http.Request) {
+	if !h.allowRead(w, r) {
+		return
+	}
 	player, err := h.player(r.Context(), w, r)
 	if err != nil {
 		httpx.WriteError(w, r, err)
