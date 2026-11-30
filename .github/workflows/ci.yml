@@ -1,4 +1,4 @@
-# Each stack's env, jobs and steps sit between a `# >>> stack: NAME` and a `# <<< stack: NAME` line
+# Each stack's jobs and steps sit between a `# >>> stack: NAME` and a `# <<< stack: NAME` line
 # (go, frontend, database).
 #
 # Toolchain versions come from the project's own pins, so CI and a dev machine agree:
@@ -36,14 +36,6 @@ permissions:
 concurrency:
   group: ci-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
-
-# >>> stack: database
-env:
-  # The digest is the release's sha256sum.txt entry; update it together with the version.
-  # The `pins` job holds database/Dockerfile's base tag to MIGRATE_VERSION.
-  MIGRATE_VERSION: v4.20.1
-  MIGRATE_SHA256: b1e13121d4178b7804a9fb29dca62d57b732390f7e5ae33f2cd65e9b192e1bd4
-# <<< stack: database
 
 jobs:
   # ── Change Detection ───────────────────────────────────────────────────────
@@ -259,8 +251,7 @@ jobs:
         run: make e2e
 
   # ── Release Pins ───────────────────────────────────────────────────────────
-  # One release tag for the three app images, and one golang-migrate version for
-  # database/Dockerfile and the CLI the jobs below install.
+  # One release tag for the three app images.
   pins:
     if: ${{ github.event_name == 'push' || github.event.pull_request.head.repo.fork }}
     runs-on: ubuntu-latest
@@ -269,14 +260,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-
-      - name: Check the migrate base tag
-        run: |
-          BASE="$(sed -n 's#^FROM migrate/migrate:##p' database/Dockerfile)"
-          [ "$BASE" = "$MIGRATE_VERSION" ] || {
-            echo "database/Dockerfile is on migrate/migrate:$BASE, ci.yml's MIGRATE_VERSION is $MIGRATE_VERSION."
-            exit 1
-          }
 
       - name: Check the app image tags
         run: |
@@ -415,16 +398,12 @@ jobs:
         run: go mod download
       # <<< stack: go
 
-      - name: Install golang-migrate
-        working-directory: ${{ runner.temp }}
-        run: |
-          curl -fsSLo migrate.tar.gz "https://github.com/golang-migrate/migrate/releases/download/${MIGRATE_VERSION}/migrate.linux-amd64.tar.gz"
-          echo "${MIGRATE_SHA256}  migrate.tar.gz" | sha256sum -c -
-          sudo tar -xzf migrate.tar.gz -C /usr/local/bin migrate
-
+      # The migrate image the release ships.
       - name: Run database migrations up
         working-directory: ./database
-        run: migrate -path ./migrations -database "postgres://admin:admin@localhost:5432/whattheflag?sslmode=disable" up
+        run: |
+          docker build -t wtf-migrate .
+          docker run --rm --network host wtf-migrate -path /migrations -database "postgres://admin:admin@localhost:5432/whattheflag?sslmode=disable" up
 
       # >>> stack: go
       - name: Run Go integration tests
@@ -463,13 +442,6 @@ jobs:
           persist-credentials: false
           fetch-depth: 0  # the tags mark the releases
 
-      - name: Install golang-migrate
-        working-directory: ${{ runner.temp }}
-        run: |
-          curl -fsSLo migrate.tar.gz "https://github.com/golang-migrate/migrate/releases/download/${MIGRATE_VERSION}/migrate.linux-amd64.tar.gz"
-          echo "${MIGRATE_SHA256}  migrate.tar.gz" | sha256sum -c -
-          sudo tar -xzf migrate.tar.gz -C /usr/local/bin migrate
-
       # HEAD^ skips the tag on a release commit itself. No tag yet: nothing to upgrade from.
       - name: Apply the previous release's migrations
         run: |
@@ -481,10 +453,15 @@ jobs:
           echo "Previous release: $PREVIOUS"
           mkdir -p "$RUNNER_TEMP/previous"
           git archive "$PREVIOUS" "$MIGRATIONS" | tar -x -C "$RUNNER_TEMP/previous"
-          migrate -path "$RUNNER_TEMP/previous/$MIGRATIONS" -database "$DB_URL" up
+          MIGRATE_IMAGE="$(sed -n 's/^FROM //p' database/Dockerfile)"
+          docker run --rm --network host -v "$RUNNER_TEMP/previous/$MIGRATIONS:/migrations:ro" \
+            "$MIGRATE_IMAGE" -path /migrations -database "$DB_URL" up
 
       - name: Apply the current migrations
-        run: migrate -path "$MIGRATIONS" -database "$DB_URL" up
+        run: |
+          MIGRATE_IMAGE="$(sed -n 's/^FROM //p' database/Dockerfile)"
+          docker run --rm --network host -v "$PWD/$MIGRATIONS:/migrations:ro" \
+            "$MIGRATE_IMAGE" -path /migrations -database "$DB_URL" up
 
       # Dumps the migrated database and restores it into a throwaway container on the
       # stack's own image. Passes when the migration version and table count survive.
