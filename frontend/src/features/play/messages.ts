@@ -76,10 +76,7 @@ export const messages = defineMessages<{
   storySave: string;
   storyPainting: string;
   storyAlt: (name: string, n: number) => string;
-  errors: Record<
-    "invalid_name" | "run_not_found" | "not_current_question",
-    string
-  >;
+  errors: Record<"invalid_name" | "run_not_found", string>;
 }>({
   de: {
     headline: "Wie weit kommst du?",
@@ -214,7 +211,6 @@ export const messages = defineMessages<{
       invalid_name:
         "Erlaubt sind 1 bis 20 Zeichen mit mindestens einem Buchstaben oder einer Ziffer: Buchstaben, Ziffern, Leerzeichen, _, - und Punkt.",
       run_not_found: "Dieses Spiel gibt es nicht.",
-      not_current_question: "Diese Frage ist schon beantwortet.",
     },
   },
   en: {
@@ -359,7 +355,6 @@ export const messages = defineMessages<{
       invalid_name:
         "Use 1 to 20 characters with at least one letter or digit: letters, digits, spaces, _, - and full stops.",
       run_not_found: "This game does not exist.",
-      not_current_question: "This question is already answered.",
     },
   },
 });
