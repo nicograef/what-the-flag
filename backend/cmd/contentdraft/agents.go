@@ -92,7 +92,7 @@ func marshalExport(v any) ([]byte, error) {
 	return b.Bytes(), nil
 }
 
-// replyFiles is the model of an ingest: Claude Code agents wrote each call's reply to <dir>/<CC>.json, beside the
+// replyFiles drafts an ingest's calls: Claude Code agents wrote each call's reply to <dir>/<CC>.json, beside the
 // request export wrote. hashes holds each planned call's current inputs hash.
 type replyFiles struct {
 	dir    string
@@ -139,10 +139,6 @@ func readExport(dir, name string, v any) error {
 		return fmt.Errorf("%s: %w", name, err)
 	}
 	return nil
-}
-
-func (replyFiles) countTokens(context.Context, request) (int64, error) {
-	return 0, errors.New("an ingest counts no tokens")
 }
 
 // draft returns the call's reply file. It fails the call when the call's inputs changed since export, as the reply

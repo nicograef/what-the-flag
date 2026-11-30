@@ -54,7 +54,7 @@ func decodeReply(raw string) (reply, error) {
 // runBatch makes each call and rewrites the drafted file through save after each one: the country's unjudged drafts
 // are replaced by the kept ones, its judged drafts stay, and its calls entry is written even when every draft was
 // dropped. A failed call stops the batch; the finished calls stay recorded.
-func runBatch(ctx context.Context, w io.Writer, m model, modelID string, files content.Files, calls []call, save func([]byte) error) error {
+func runBatch(ctx context.Context, w io.Writer, draft func(context.Context, request) (string, error), modelID string, files content.Files, calls []call, save func([]byte) error) error {
 	logf := func(format string, args ...any) { _, _ = fmt.Fprintf(w, format, args...) }
 	curated := map[string]bool{}
 	for _, j := range files.Facts {
@@ -67,7 +67,7 @@ func runBatch(ctx context.Context, w io.Writer, m model, modelID string, files c
 	}
 	contract := contractVersion()
 	for _, c := range calls {
-		raw, err := m.draft(ctx, c.Request)
+		raw, err := draft(ctx, c.Request)
 		var rep reply
 		if err == nil {
 			rep, err = decodeReply(raw)

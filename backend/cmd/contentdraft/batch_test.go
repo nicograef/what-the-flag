@@ -24,10 +24,6 @@ type replayModel struct {
 	drafted int
 }
 
-func (m *replayModel) countTokens(context.Context, request) (int64, error) {
-	return 0, errors.New("a batch counts no tokens")
-}
-
 func (m *replayModel) draft(context.Context, request) (string, error) {
 	if m.drafted == len(m.replies) {
 		return "", errors.New("no recorded reply left")
@@ -56,7 +52,7 @@ func batchFixture() (content.Files, *country.Catalogue) {
 func batch(t *testing.T, files content.Files, cat *country.Catalogue, scope []string, replies ...string) (content.Files, *replayModel, string, error) {
 	t.Helper()
 	m := &replayModel{replies: replies}
-	saved, log, runErr := batchWith(files, plan(t, files, cat, scope), m)
+	saved, log, runErr := batchWith(files, plan(t, files, cat, scope), m.draft)
 	if saved != nil {
 		var err error
 		if files.Drafts, files.Calls, err = content.ReadDrafted(fstest.MapFS{content.DraftedFactsPath: {Data: saved}}); err != nil {
@@ -75,11 +71,11 @@ func plan(t *testing.T, files content.Files, cat *country.Catalogue, scope []str
 	return calls
 }
 
-// batchWith runs the calls over m. It returns the drafted file the batch saved last, the batch's log and its error.
-func batchWith(files content.Files, calls []call, m model) ([]byte, string, error) {
+// batchWith runs the calls over draft. It returns the drafted file the batch saved last, the batch's log and its error.
+func batchWith(files content.Files, calls []call, draft func(context.Context, request) (string, error)) ([]byte, string, error) {
 	var log strings.Builder
 	var saved []byte
-	err := runBatch(context.Background(), &log, m, "claude-opus-5-5", files, calls, func(raw []byte) error {
+	err := runBatch(context.Background(), &log, draft, "claude-opus-5-5", files, calls, func(raw []byte) error {
 		saved = raw
 		return nil
 	})
@@ -109,7 +105,7 @@ func ingest(t *testing.T, files content.Files, calls []call, dir string) ([]byte
 	if err != nil {
 		t.Fatal(err)
 	}
-	return batchWith(files, calls, m)
+	return batchWith(files, calls, m.draft)
 }
 
 func recorded(t *testing.T, name string) string {
@@ -245,7 +241,7 @@ func TestDraftBatch(t *testing.T) {
 		for _, reply := range []string{"ml-kept.json", "ml-dropped.json", "ml-judged.json", "ml-guard.json", "ml-bad-anchor.json", "ml-own-item.json"} {
 			files, cat := batchFixture()
 			calls := plan(t, files, cat, ml)
-			wantSaved, wantLog, err := batchWith(files, calls, &replayModel{replies: []string{reply}})
+			wantSaved, wantLog, err := batchWith(files, calls, (&replayModel{replies: []string{reply}}).draft)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -274,7 +270,7 @@ func TestDraftBatch(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		saved, log, err := batchWith(files, calls, &replayModel{replies: []string{"ml-judged.json"}})
+		saved, log, err := batchWith(files, calls, (&replayModel{replies: []string{"ml-judged.json"}}).draft)
 		if err != nil {
 			t.Fatal(err)
 		}

@@ -88,21 +88,25 @@ func run(ctx context.Context, args []string, w io.Writer) error {
 	if *exportDir != "" {
 		return export(w, *exportDir, calls, skipped, *redraft)
 	}
-	var m model
-	if *repliesDir == "" {
-		m = anthropicModel{client: anthropic.NewClient(), id: *modelID}
-	} else if m, err = newReplyFiles(*repliesDir, calls, *redraft); err != nil {
-		return err
+	if *repliesDir == "" && !*spend {
+		return dryRun(ctx, w, *modelID, anthropicModel{client: anthropic.NewClient(), id: *modelID}.countTokens, calls, skipped)
 	}
-	if !*spend && *repliesDir == "" {
-		return dryRun(ctx, w, *modelID, m, calls, skipped)
+	var draft func(context.Context, request) (string, error)
+	if *repliesDir == "" {
+		draft = anthropicModel{client: anthropic.NewClient(), id: *modelID}.draft
+	} else {
+		replies, err := newReplyFiles(*repliesDir, calls, *redraft)
+		if err != nil {
+			return err
+		}
+		draft = replies.draft
 	}
 	for _, c := range skipped {
 		if _, err := fmt.Fprintf(w, skipLine, c.Code); err != nil {
 			return err
 		}
 	}
-	return runBatch(ctx, w, m, *modelID, files, calls, func(raw []byte) error {
+	return runBatch(ctx, w, draft, *modelID, files, calls, func(raw []byte) error {
 		if err := r.MkdirAll(path.Dir(content.DraftedFactsPath), 0o755); err != nil {
 			return err
 		}
@@ -117,7 +121,7 @@ func run(ctx context.Context, args []string, w io.Writer) error {
 
 // dryRun prints the model id, each call with its input tokens, each skipped call, the input-token total and the worst-case
 // output, calls × maxTokens with thinking included. It never drafts.
-func dryRun(ctx context.Context, w io.Writer, modelID string, m model, calls, skipped []call) error {
+func dryRun(ctx context.Context, w io.Writer, modelID string, countTokens func(context.Context, request) (int64, error), calls, skipped []call) error {
 	var werr error
 	printf := func(format string, args ...any) {
 		if werr == nil {
@@ -127,7 +131,7 @@ func dryRun(ctx context.Context, w io.Writer, modelID string, m model, calls, sk
 	printf("model: %s\n", modelID)
 	var total int64
 	for _, c := range calls {
-		n, err := m.countTokens(ctx, c.Request)
+		n, err := countTokens(ctx, c.Request)
 		if err != nil {
 			return fmt.Errorf("count the tokens of %s: %w", c.Code, err)
 		}

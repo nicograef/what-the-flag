@@ -12,31 +12,19 @@ import (
 	"github.com/nicograef/what-the-flag/internal/country"
 )
 
-// fakeModel counts tokens from a table keyed by the request's user message and records every draft call.
-type fakeModel struct {
-	tokens  map[string]int64
-	counted int
-	drafted int
-}
-
-func (m *fakeModel) countTokens(_ context.Context, req request) (int64, error) {
-	m.counted++
-	return m.tokens[req.User], nil
-}
-
-func (m *fakeModel) draft(context.Context, request) (string, error) {
-	m.drafted++
-	return `{"drafts": []}`, nil
-}
-
 func TestDryRun(t *testing.T) {
-	m := &fakeModel{tokens: map[string]int64{"ml input": 8123, "de input": 9000}}
+	tokens := map[string]int64{"ml input": 8123, "de input": 9000}
+	counted := 0
+	countTokens := func(_ context.Context, req request) (int64, error) {
+		counted++
+		return tokens[req.User], nil
+	}
 	calls := []call{
 		{Code: "ML", Covered: []string{"P610", "Q1454300"}, Request: request{User: "ml input"}},
 		{Code: "DE", Request: request{User: "de input"}},
 	}
 	var out strings.Builder
-	if err := dryRun(context.Background(), &out, "claude-opus-5-5", m, calls, []call{{Code: "FR"}}); err != nil {
+	if err := dryRun(context.Background(), &out, "claude-opus-5-5", countTokens, calls, []call{{Code: "FR"}}); err != nil {
 		t.Fatal(err)
 	}
 	want := `model: claude-opus-5-5
@@ -50,11 +38,8 @@ worst-case output tokens: 8000 (2 calls × 4000, thinking included)
 	if out.String() != want {
 		t.Errorf("output:\n%s\nwant:\n%s", out.String(), want)
 	}
-	if m.counted != 2 {
-		t.Errorf("counted %d calls, want 2", m.counted)
-	}
-	if m.drafted != 0 {
-		t.Errorf("draft called %d times, want 0", m.drafted)
+	if counted != 2 {
+		t.Errorf("counted %d calls, want 2", counted)
 	}
 }
 

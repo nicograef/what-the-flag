@@ -23,20 +23,14 @@ type request struct {
 	Schema map[string]any
 }
 
-// model is the drafting model; tests fake it, as it is external and paid.
-type model interface {
-	// countTokens returns the input tokens of a request from the free token-counting endpoint.
-	countTokens(ctx context.Context, req request) (int64, error)
-	// draft sends a request as a paid call and returns the reply's text.
-	draft(ctx context.Context, req request) (string, error)
-}
-
-// anthropicModel calls the Claude API with the key from the environment.
+// anthropicModel calls the Claude API with the key from the environment. Its methods are passed as funcs, so tests
+// fake the external, paid model with plain functions.
 type anthropicModel struct {
 	client anthropic.Client
 	id     string
 }
 
+// countTokens returns the input tokens of a request from the free token-counting endpoint.
 func (m anthropicModel) countTokens(ctx context.Context, req request) (int64, error) {
 	res, err := m.client.Messages.CountTokens(ctx, anthropic.MessageCountTokensParams{
 		Model:        m.id,
@@ -51,7 +45,7 @@ func (m anthropicModel) countTokens(ctx context.Context, req request) (int64, er
 	return res.InputTokens, nil
 }
 
-// draft returns the reply's text. Any stop reason but end_turn, a refusal or a max_tokens cut among them, fails the call,
+// draft sends a request as a paid call and returns the reply's text. Any stop reason but end_turn, a refusal or a max_tokens cut among them, fails the call,
 // as there is no server-side fallback. It never retries: a failed call stops the batch, and a rerun resumes after the
 // recorded calls.
 func (m anthropicModel) draft(ctx context.Context, req request) (string, error) {
