@@ -38,6 +38,8 @@ export type QuestionType = (typeof questionTypes)[number];
 
 const labelSchema = z.object({ de: z.string(), en: z.string() });
 
+export type Label = z.infer<typeof labelSchema>;
+
 /** A prompt or an option: a flag travels as its flag key, everything else as a label. */
 const itemSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("flag"), flagKey: z.string() }),
@@ -67,6 +69,8 @@ const missedSchema = z.extend(
   },
 );
 
+export type Missed = z.infer<typeof missedSchema>;
+
 /** The player's best over all their ended runs; `previous` is the best before this run, null on a first. */
 const bestSchema = z.object({
   score: z.int().check(z.minimum(0)),
@@ -95,6 +99,8 @@ const factSchema = z.object({
   correctFlag: z.nullable(z.string()),
   spokenIn: z.optional(z.array(labelSchema)),
 });
+
+export type Fact = z.infer<typeof factSchema>;
 
 /** A content card's source; only an https URL reaches a link's href. */
 const sourceSchema = z.object({

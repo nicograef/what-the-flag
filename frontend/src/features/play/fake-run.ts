@@ -1,7 +1,5 @@
-import type { Item, QuestionType } from "@/features/play/api";
+import type { Item, Label, QuestionType } from "@/features/play/api";
 import { StatusReply, type FakeApi, type Json } from "@/test/fake-api";
-
-type Label = { de: string; en: string };
 
 /** A pool country: its name and its flag key. */
 type FakeCountry = { name: Label; flag: string };

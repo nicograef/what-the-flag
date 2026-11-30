@@ -2,14 +2,16 @@ import { Check, X } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "cn";
 import { Glyph, type Kind } from "@/components/ui/glyphs";
-import { isTooFast, type RunResultData } from "@/features/play/api";
+import {
+  isTooFast,
+  type Fact,
+  type Label,
+  type Missed,
+} from "@/features/play/api";
 import { typeKinds } from "@/features/play/kinds";
 import { messages } from "@/features/play/messages";
 import { useLocale, type Locale } from "@/lib/i18n/locale";
 import { useMessages } from "@/lib/i18n/messages";
-
-type Missed = NonNullable<RunResultData["last"]>;
-type Fact = NonNullable<RunResultData["fact"]>;
 
 /** The target's neighbours in the reader's locale, sorted by name. */
 function neighbourNames(fact: Fact, locale: Locale): string[] {
@@ -104,7 +106,7 @@ function factRows(
     { kind: "capital", label: kinds.capital(1), value: fact.capital[locale] },
     { kind: "region", label: kinds.region(1), value: fact.region[locale] },
   ];
-  const lists: [Kind, { de: string; en: string }[]][] = [
+  const lists: [Kind, Label[]][] = [
     ["language", fact.languages],
     ["currency", fact.currencies],
   ];
