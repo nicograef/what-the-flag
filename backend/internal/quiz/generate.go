@@ -113,14 +113,34 @@ type varietyStep struct {
 // A level whose notMax is 0 never relaxes the NOT cap within its window.
 func Generate(cat Catalogue, stored []Question, rnd Rand) (Question, error) {
 	pool := cat.Pool()
-	used := cycleTargets(pool, stored)
-	position := len(stored)
-	var last QuestionType
-	if position > 0 {
-		last = stored[position-1].Type
-		if len(used) == 0 {
-			used[stored[position-1].Target] = true
+	unused := unusedTargets(pool, stored)
+	level := levelAt(len(stored))
+	steps := varietySteps(stored, level)
+	for p, pass := range [][]QuestionType{window(level), Types} {
+		for _, step := range steps {
+			// A level without NOT questions keeps them out of its window; only the pass over every type may ask one.
+			if p == 0 && notMax(level) == 0 && !step.skipNot {
+				continue
+			}
+			for _, t := range weightedOrder(pass, level, rnd) {
+				if t == step.skip || (step.skipNot && t.Not) {
+					continue
+				}
+				if q, ok := drawType(cat, pool, t, unused, step, level, rnd); ok {
+					return q, nil
+				}
+			}
 		}
+	}
+	return Question{}, errPoolTooSmall
+}
+
+// unusedTargets returns the pool countries the next question may target: those not yet a target in the current
+// cycle, and at a cycle start all but the previous question's target.
+func unusedTargets(pool []country.Country, stored []Question) []*country.Country {
+	used := cycleTargets(pool, stored)
+	if len(stored) > 0 && len(used) == 0 {
+		used[stored[len(stored)-1].Target] = true
 	}
 	unused := make([]*country.Country, 0, len(pool))
 	for i := range pool {
@@ -128,13 +148,30 @@ func Generate(cat Catalogue, stored []Question, rnd Rand) (Question, error) {
 			unused = append(unused, &pool[i])
 		}
 	}
+	return unused
+}
+
+// recentAnswers returns the language and currency correct answers of the varietyWindow positions before the next.
+func recentAnswers(stored []Question) map[string]bool {
 	recent := map[string]bool{}
-	for _, q := range stored[max(0, position-varietyWindow+1):] {
+	for _, q := range stored[max(0, len(stored)-varietyWindow+1):] {
 		if q.Type.Answer == AttrLanguage || q.Type.Answer == AttrCurrency {
 			recent[q.Options[q.Correct]] = true
 		}
 	}
-	level := levelAt(position)
+	return recent
+}
+
+// varietySteps returns the next question's variety steps at level: all rules, then the value rule and the NOT cap,
+// then the NOT cap, then none. A step that would retry the one before, because nothing more was skipped or
+// avoided, is left out.
+func varietySteps(stored []Question, level int) []varietyStep {
+	position := len(stored)
+	recent := recentAnswers(stored)
+	var last QuestionType
+	if position > 0 {
+		last = stored[position-1].Type
+	}
 	nots := 0
 	for _, q := range stored[max(0, position-notSpan+1):] {
 		if q.Type.Not {
@@ -142,9 +179,6 @@ func Generate(cat Catalogue, stored []Question, rnd Rand) (Question, error) {
 		}
 	}
 	notCapped := nots >= notMax(level) || (position > 0 && last.Not)
-	passes := [][]QuestionType{window(level), Types}
-	// The variety rules relax in steps: all, then the value rule and the NOT cap, then the NOT cap, then none.
-	// A step that would retry the one before, because nothing more was skipped or avoided, is left out.
 	steps := []varietyStep{{last, recent, notCapped}}
 	if position > 0 {
 		steps = append(steps, varietyStep{avoid: recent, skipNot: notCapped})
@@ -155,38 +189,30 @@ func Generate(cat Catalogue, stored []Question, rnd Rand) (Question, error) {
 	if notCapped {
 		steps = append(steps, varietyStep{})
 	}
+	return steps
+}
+
+// drawType draws a question of type t at level for a uniform eligible target of unused that step does not
+// make stale, and one of its cases, also uniform.
+func drawType(cat Catalogue, pool []country.Country, t QuestionType, unused []*country.Country, step varietyStep, level int, rnd Rand) (Question, bool) {
 	targets := make([]*country.Country, 0, len(unused))
-	for p, pass := range passes {
-		for _, step := range steps {
-			// A level without NOT questions keeps them out of its window; only the pass over every type may ask one.
-			if p == 0 && notMax(level) == 0 && !step.skipNot {
-				continue
-			}
-			for _, t := range weightedOrder(pass, level, rnd) {
-				if t == step.skip || (step.skipNot && t.Not) {
-					continue
-				}
-				targets = targets[:0]
-				for _, c := range unused {
-					if eligible(t, c) && !stale(t, c, step.avoid) {
-						targets = append(targets, c)
-					}
-				}
-				// A target without a case, or whose case draws no question, leaves the list, and another is picked.
-				for len(targets) > 0 {
-					i := rnd.IntN(len(targets))
-					if cases := targetCases(cat, pool, t, targets[i]); len(cases) > 0 {
-						if q, ok := draw(cat, pool, cases[rnd.IntN(len(cases))], level, step.avoid, rnd); ok {
-							return q, nil
-						}
-					}
-					targets[i] = targets[len(targets)-1]
-					targets = targets[:len(targets)-1]
-				}
-			}
+	for _, c := range unused {
+		if eligible(t, c) && !stale(t, c, step.avoid) {
+			targets = append(targets, c)
 		}
 	}
-	return Question{}, errPoolTooSmall
+	// A target without a case, or whose case draws no question, leaves the list, and another is picked.
+	for len(targets) > 0 {
+		i := rnd.IntN(len(targets))
+		if cases := targetCases(cat, pool, t, targets[i]); len(cases) > 0 {
+			if q, ok := draw(cat, pool, cases[rnd.IntN(len(cases))], level, step.avoid, rnd); ok {
+				return q, true
+			}
+		}
+		targets[i] = targets[len(targets)-1]
+		targets = targets[:len(targets)-1]
+	}
+	return Question{}, false
 }
 
 // cycleTargets returns the pool countries that were a target in the current cycle of stored; it is empty when
