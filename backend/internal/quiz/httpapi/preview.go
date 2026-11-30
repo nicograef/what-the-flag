@@ -15,7 +15,7 @@ import (
 	"github.com/nicograef/what-the-flag/internal/quiz"
 )
 
-// previewImage answers a share link's preview image, resolving the share before the renderer's cache so a
+// previewImage answers a share link's preview image, resolving the share before the preview cache so a
 // hide takes effect at once. `l=en` picks English, anything else German; the image URL's `v` only busts caches.
 func (h *Handler) previewImage(w http.ResponseWriter, r *http.Request) {
 	if !h.allowPreview(w, r) {
@@ -42,7 +42,7 @@ func (h *Handler) previewImage(w http.ResponseWriter, r *http.Request) {
 	}
 	png, err := h.preview.PNG(r.Context(), preview.Card{Name: shared.Name, Score: shared.Score, Host: name}, locale)
 	if err != nil {
-		if errors.Is(err, preview.ErrBusy) {
+		if errors.Is(err, errPreviewBusy) {
 			w.Header().Set("Retry-After", "1")
 		}
 		httpx.MapError(w, r, err, errorTable)

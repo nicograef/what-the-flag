@@ -9,7 +9,6 @@ import (
 	"github.com/google/uuid"
 
 	"github.com/nicograef/what-the-flag/internal/httpx"
-	"github.com/nicograef/what-the-flag/internal/preview"
 	"github.com/nicograef/what-the-flag/internal/quiz"
 	"github.com/nicograef/what-the-flag/internal/ratelimit"
 )
@@ -20,7 +19,7 @@ type Handler struct {
 	players Players
 	pr      *presenter
 	limits  Limits
-	preview *preview.Renderer
+	preview *previewCache
 }
 
 // Limits rate-limit run starts, reads and link previews. Each kind has a bucket per client key and per
@@ -49,10 +48,9 @@ func NewLimits(now func() time.Time) Limits {
 	}
 }
 
-// NewHandler returns a Handler over svc and players; cat supplies the flag keys and labels of the responses,
-// renderer the link preview images.
-func NewHandler(svc *quiz.Service, players Players, cat quiz.Catalogue, limits Limits, renderer *preview.Renderer) *Handler {
-	return &Handler{svc: svc, players: players, pr: newPresenter(cat), limits: limits, preview: renderer}
+// NewHandler returns a Handler over svc and players; cat supplies the flag keys and labels of the responses.
+func NewHandler(svc *quiz.Service, players Players, cat quiz.Catalogue, limits Limits) *Handler {
+	return &Handler{svc: svc, players: players, pr: newPresenter(cat), limits: limits, preview: newPreviewCache()}
 }
 
 // Register adds the quiz routes to mux.
