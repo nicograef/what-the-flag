@@ -135,7 +135,7 @@ func (u *unit) Question(position int) (quiz.Question, bool, error) {
 	if err != nil {
 		return quiz.Question{}, false, err
 	}
-	q, err := toQuestion(row.Type, row.Target, row.Prompt, row.Options, row.CorrectIndex)
+	q, err := toQuestion(row)
 	return q, err == nil, err
 }
 
@@ -170,7 +170,7 @@ func (u *unit) Questions() ([]quiz.Question, error) {
 		if int(row.Position) != len(stored) {
 			break
 		}
-		q, err := toQuestion(row.Type, row.Target, row.Prompt, row.Options, row.CorrectIndex)
+		q, err := toQuestion(row)
 		if err != nil {
 			return nil, fmt.Errorf("question %d: %w", row.Position, err)
 		}
@@ -232,19 +232,19 @@ func samePtr[T comparable](a, b *T) bool {
 	return (a == nil) == (b == nil) && (a == nil || *a == *b)
 }
 
-func toQuestion(typ, target string, prompt *string, options []string, correct int16) (quiz.Question, error) {
-	q := quiz.Question{Target: target, Correct: int(correct)}
-	if prompt != nil {
-		q.Prompt = *prompt
+func toQuestion(row db.RunQuestion) (quiz.Question, error) {
+	q := quiz.Question{Target: row.Target, Correct: int(row.CorrectIndex)}
+	if row.Prompt != nil {
+		q.Prompt = *row.Prompt
 	}
-	i := slices.IndexFunc(quiz.Types, func(t quiz.QuestionType) bool { return t.ID() == typ })
+	i := slices.IndexFunc(quiz.Types, func(t quiz.QuestionType) bool { return t.ID() == row.Type })
 	if i < 0 {
-		return quiz.Question{}, fmt.Errorf("unknown question type %q", typ)
+		return quiz.Question{}, fmt.Errorf("unknown question type %q", row.Type)
 	}
 	q.Type = quiz.Types[i]
-	if len(options) != len(q.Options) {
-		return quiz.Question{}, fmt.Errorf("question has %d options", len(options))
+	if len(row.Options) != len(q.Options) {
+		return quiz.Question{}, fmt.Errorf("question has %d options", len(row.Options))
 	}
-	copy(q.Options[:], options)
+	copy(q.Options[:], row.Options)
 	return q, nil
 }

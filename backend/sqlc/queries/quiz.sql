@@ -32,7 +32,7 @@ ON CONFLICT (run_id, position) DO UPDATE
 SET answered_at = excluded.answered_at, option_index = excluded.option_index, correct = excluded.correct;
 
 -- name: GetQuestion :one
-SELECT type, target, prompt, options, correct_index
+SELECT run_id, position, type, target, prompt, options, correct_index
 FROM run_questions
 WHERE run_id = @run_id AND position = @position;
 
@@ -41,7 +41,7 @@ INSERT INTO run_questions (run_id, position, type, target, prompt, options, corr
 VALUES (@run_id, @position, @type, @target, @prompt, @options, @correct_index);
 
 -- name: ListQuestions :many
-SELECT position, type, target, prompt, options, correct_index
+SELECT run_id, position, type, target, prompt, options, correct_index
 FROM run_questions
 WHERE run_id = @run_id
 ORDER BY position;

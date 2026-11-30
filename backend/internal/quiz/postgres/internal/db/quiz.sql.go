@@ -51,7 +51,7 @@ func (q *Queries) CreateRun(ctx context.Context, arg CreateRunParams) error {
 }
 
 const getQuestion = `-- name: GetQuestion :one
-SELECT type, target, prompt, options, correct_index
+SELECT run_id, position, type, target, prompt, options, correct_index
 FROM run_questions
 WHERE run_id = $1 AND position = $2
 `
@@ -61,18 +61,12 @@ type GetQuestionParams struct {
 	Position int16
 }
 
-type GetQuestionRow struct {
-	Type         string
-	Target       string
-	Prompt       *string
-	Options      []string
-	CorrectIndex int16
-}
-
-func (q *Queries) GetQuestion(ctx context.Context, arg GetQuestionParams) (GetQuestionRow, error) {
+func (q *Queries) GetQuestion(ctx context.Context, arg GetQuestionParams) (RunQuestion, error) {
 	row := q.db.QueryRow(ctx, getQuestion, arg.RunID, arg.Position)
-	var i GetQuestionRow
+	var i RunQuestion
 	err := row.Scan(
+		&i.RunID,
+		&i.Position,
 		&i.Type,
 		&i.Target,
 		&i.Prompt,
@@ -170,31 +164,23 @@ func (q *Queries) InsertQuestion(ctx context.Context, arg InsertQuestionParams) 
 }
 
 const listQuestions = `-- name: ListQuestions :many
-SELECT position, type, target, prompt, options, correct_index
+SELECT run_id, position, type, target, prompt, options, correct_index
 FROM run_questions
 WHERE run_id = $1
 ORDER BY position
 `
 
-type ListQuestionsRow struct {
-	Position     int16
-	Type         string
-	Target       string
-	Prompt       *string
-	Options      []string
-	CorrectIndex int16
-}
-
-func (q *Queries) ListQuestions(ctx context.Context, runID uuid.UUID) ([]ListQuestionsRow, error) {
+func (q *Queries) ListQuestions(ctx context.Context, runID uuid.UUID) ([]RunQuestion, error) {
 	rows, err := q.db.Query(ctx, listQuestions, runID)
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
-	items := []ListQuestionsRow{}
+	items := []RunQuestion{}
 	for rows.Next() {
-		var i ListQuestionsRow
+		var i RunQuestion
 		if err := rows.Scan(
+			&i.RunID,
 			&i.Position,
 			&i.Type,
 			&i.Target,
