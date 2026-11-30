@@ -1,4 +1,11 @@
-import { act, cleanup, screen, within } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import { afterEach, beforeAll, expect, it, vi } from "vitest";
 import {
   listenForInstallPrompt,
@@ -11,6 +18,7 @@ import {
 } from "@/features/play/fake-run";
 import { FakeApi } from "@/test/fake-api";
 import { setMedia } from "@/test/media";
+import { advance, routeCalls, touch } from "@/test/play";
 import { renderRoute } from "@/test/render";
 
 beforeAll(() => {
@@ -18,6 +26,7 @@ beforeAll(() => {
 });
 
 afterEach(() => {
+  vi.useRealTimers();
   resetInstallStore();
   Reflect.deleteProperty(navigator, "standalone");
 });
@@ -185,6 +194,29 @@ it.each([
   expect(await screen.findByRole("alert")).toHaveTextContent(text);
   expect(input).toHaveAttribute("aria-invalid", invalid);
   if (field) expect(input).toHaveAccessibleDescription(new RegExp(`^${text}`));
+});
+
+it("a touch tap on the start button starts nothing", async () => {
+  vi.useFakeTimers();
+  const api = server();
+  fakeRun(api, sampleQuestions);
+  const { user } = renderRoute("/", { api });
+  await user.type(await screen.findByLabelText("Name"), "Bea");
+  const start = screen.getByRole("button", { name: "Starten" });
+  const starts = (): number => routeCalls(api, "POST /api/runs");
+
+  fireEvent.pointerDown(start, touch);
+  await advance(100);
+  fireEvent.pointerUp(start, touch);
+  fireEvent.click(start);
+  await advance(1000);
+  expect(starts()).toBe(0);
+
+  fireEvent.pointerDown(start, touch);
+  await advance(400);
+  await waitFor(() => {
+    expect(starts()).toBe(1);
+  });
 });
 
 it("shows the not-found page on an unknown path", async () => {
