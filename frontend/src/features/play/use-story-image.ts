@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { messages as appMessages } from "@/app/messages";
+import { messages } from "@/features/play/messages";
 import {
   paintStory,
   type StoryImage,
   type StoryRun,
 } from "@/features/play/story-image";
-import { messages as shareMessages } from "@/features/share/messages";
 import { useLocale } from "@/lib/i18n/locale";
 
 export type StoryImageState =
@@ -33,9 +33,9 @@ export function useStoryImage(run: StoryRun): StoryImageState {
       { name, score, link },
       {
         brand: appMessages[locale].brand,
-        dare: shareMessages[locale].challengedBy,
-        inARow: shareMessages[locale].inARow,
-        target: shareMessages[locale].target,
+        dare: messages[locale].challengedBy,
+        inARow: messages[locale].inARow,
+        target: messages[locale].target,
       },
     )
       // A paint that throws fails as a missing capability does.

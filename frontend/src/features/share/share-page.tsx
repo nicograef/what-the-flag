@@ -6,15 +6,15 @@ import { meQuery } from "@/features/play/api";
 import { FlagGrid, HomePage } from "@/features/play/home-page";
 import { messages as playMessages } from "@/features/play/messages";
 import { NameForm } from "@/features/play/name-form";
+import { dareTarget } from "@/features/play/share-text";
 import { shareQuery } from "@/features/share/api";
-import { dareTarget } from "@/features/share/dare";
 import { messages } from "@/features/share/messages";
 import { useApiClient } from "@/lib/api";
 import { useMessages } from "@/lib/i18n/messages";
 
 /** "{name} fordert dich heraus" with the name in emphasis, wherever the locale puts it. */
 function ChallengedBy({ name }: { name: string }): ReactNode {
-  const t = useMessages(messages);
+  const t = useMessages(playMessages);
   const [before = "", after = ""] = t.challengedBy("\u0000").split("\u0000");
   return (
     <h1 className="text-[44px] leading-none font-black font-stretch-[70%]">

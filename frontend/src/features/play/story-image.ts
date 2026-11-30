@@ -1,4 +1,4 @@
-import { dareTarget } from "@/features/share/dare";
+import { dareTarget } from "@/features/play/share-text";
 import { brandMark } from "@/lib/brand-mark";
 
 /** What the story image shows of a run; `link` is the share link without its scheme. */

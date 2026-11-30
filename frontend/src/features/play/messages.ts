@@ -76,6 +76,9 @@ export const messages = defineMessages<{
   storySave: string;
   storyPainting: string;
   storyAlt: (name: string, n: number) => string;
+  challengedBy: (name: string) => string;
+  inARow: string;
+  target: (n: number) => string;
   errors: Record<"invalid_name" | "run_not_found", string>;
 }>({
   de: {
@@ -207,6 +210,9 @@ export const messages = defineMessages<{
     storySave: "Bild speichern",
     storyPainting: "Bild entsteht",
     storyAlt: (name, n) => `Story-Bild: ${name} mit ${n} in Folge`,
+    challengedBy: (name) => `${name} fordert dich heraus`,
+    inARow: "in Folge",
+    target: (n) => `Eigenes Spiel, gleiche Regeln. Schaffst du ${n}?`,
     errors: {
       invalid_name:
         "Erlaubt sind 1 bis 20 Zeichen mit mindestens einem Buchstaben oder einer Ziffer: Buchstaben, Ziffern, Leerzeichen, _, - und Punkt.",
@@ -351,6 +357,9 @@ export const messages = defineMessages<{
     storySave: "Save image",
     storyPainting: "Drawing the image",
     storyAlt: (name, n) => `Story image: ${name} with ${n} in a row`,
+    challengedBy: (name) => `${name} challenges you`,
+    inARow: "in a row",
+    target: (n) => `Your own game, same rules. Can you get ${n}?`,
     errors: {
       invalid_name:
         "Use 1 to 20 characters with at least one letter or digit: letters, digits, spaces, _, - and full stops.",

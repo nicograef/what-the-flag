@@ -1,6 +1,11 @@
 import { messages } from "@/features/play/messages";
 import type { Locale } from "@/lib/i18n/locale";
 
+/** The score a share dares its visitor to reach: one more than the sharer. */
+export function dareTarget(score: number): number {
+  return score + 1;
+}
+
 /** The share link of a run, on the page's origin; the one place that forms it. */
 export function shareUrl(shareId: string): string {
   return `${window.location.origin}/s/${shareId}`;

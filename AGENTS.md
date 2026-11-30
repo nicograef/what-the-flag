@@ -44,7 +44,7 @@ A Go backend on Postgres serves a React SPA through a Caddy edge.
 - The UI speaks German and English. Repository files are English.
 - UI strings live only in a `messages.ts` built with `defineMessages`: a feature's, or `src/app/messages.ts`.
 - The link preview's strings live in `backend/internal/preview`.
-  Its dare, "in a row" and target repeat the share feature's strings; a rewording touches both.
+  Its dare, "in a row" and target repeat the play feature's story strings; a rewording touches both.
 - A feature maps its own error codes there. Generic codes map in `src/lib/i18n/error-messages.ts`.
 
 ### Frontend
