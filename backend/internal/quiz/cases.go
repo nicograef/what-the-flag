@@ -29,7 +29,7 @@ func Cases(cat Catalogue) []Case {
 // targetCases returns the cases of one type and target: one per prompt for a prompt type, else one,
 // and none for a target the type would give away.
 func targetCases(cat Catalogue, pool []country.Country, t QuestionType, target *country.Country) []Case {
-	if !eligible(t, target) {
+	if !eligible(t, target) || (t.Answer == AttrNeighbour && len(neighbours(pool, target)) < neighboursNeeded(t)) {
 		return nil
 	}
 	switch t.Prompt {
@@ -41,9 +41,6 @@ func targetCases(cat Catalogue, pool []country.Country, t QuestionType, target *
 		return cases
 	case AttrCallingCode:
 		if !t.valuePrompt() && !refers(pool, target.CallingCode) {
-			return nil
-		}
-		if t.Answer == AttrNeighbour && len(neighbours(pool, target)) < neighboursNeeded(t) {
 			return nil
 		}
 		return []Case{{Type: t, Target: target.Code, Prompt: target.CallingCode}}
@@ -59,9 +56,6 @@ func targetCases(cat Catalogue, pool []country.Country, t QuestionType, target *
 	case AttrCurrency:
 		return currencyCases(cat, pool, t, target)
 	case AttrName, AttrFlag, AttrCapital, AttrLanguage, AttrNeighbour:
-	}
-	if t.Answer == AttrNeighbour && len(neighbours(pool, target)) < neighboursNeeded(t) {
-		return nil
 	}
 	if t.Not && t.Answer == AttrLanguage && (distinctFamilies(cat, target.Languages) < 3 || target.OfficialUseOnly) {
 		return nil
