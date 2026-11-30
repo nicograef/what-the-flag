@@ -12,6 +12,6 @@ export function writeItem(key: string, value: string): void {
   try {
     localStorage.setItem(key, value);
   } catch {
-    return;
+    // Blocked storage: the value lasts for this page only.
   }
 }

@@ -180,7 +180,12 @@ interface DataSource {
 function sources(
   provides: Record<(typeof dataSources)[number]["name"], string>,
 ): DataSource[] {
-  return dataSources.map((s) => ({ ...s, provides: provides[s.name] }));
+  return dataSources.map(({ name, url, licence }) => ({
+    name,
+    url,
+    licence,
+    provides: provides[name],
+  }));
 }
 
 export const creditsMessages = defineMessages({
