@@ -6,6 +6,14 @@ export function dareTarget(score: number): number {
   return score + 1;
 }
 
+/** The dare's text before and after the name, wherever the locale puts it. */
+export function dareParts(
+  template: (name: string) => string,
+): [before: string, after: string] {
+  const [before = "", after = ""] = template("\u0000").split("\u0000");
+  return [before, after];
+}
+
 /** The share link of a run, on the page's origin; the one place that forms it. */
 export function shareUrl(shareId: string): string {
   return `${window.location.origin}/s/${shareId}`;

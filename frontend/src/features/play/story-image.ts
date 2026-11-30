@@ -1,4 +1,4 @@
-import { dareTarget } from "@/features/play/share-text";
+import { dareParts, dareTarget } from "@/features/play/share-text";
 import { brandMark } from "@/lib/brand-mark";
 
 /** What the story image shows of a run; `link` is the share link without its scheme. */
@@ -147,7 +147,7 @@ export async function paintStory(
 ): Promise<StoryImage | null> {
   // jsdom has no font loading API, so the painter stops here before touching a canvas.
   if (typeof document.fonts === "undefined") return null;
-  const [before = "", after = ""] = strings.dare("\u0000").split("\u0000");
+  const [before, after] = dareParts(strings.dare);
   const dare = before + run.name + after;
   const nameStart = before.length;
   const nameEnd = nameStart + run.name.length;
