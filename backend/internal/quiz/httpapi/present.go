@@ -199,27 +199,16 @@ func (p *presenter) fact(last *quiz.Missed) (*fact, error) {
 	if !ok {
 		return nil, fmt.Errorf("unknown target %q", q.Target)
 	}
-	labels := func(kind country.LabelKind, codes []string) ([]country.Names, error) {
-		out := make([]country.Names, len(codes))
-		for i, code := range codes {
-			n, ok := p.cat.Label(kind, code)
-			if !ok {
-				return nil, fmt.Errorf("no %s label for %q", kind, code)
-			}
-			out[i] = n
-		}
-		return out, nil
-	}
 	f := &fact{Name: target.Name, Flag: target.FlagKey, Capital: target.Capital}
-	region, err := labels(country.LabelRegion, []string{target.Region})
+	region, err := p.labels(country.LabelRegion, []string{target.Region})
 	if err != nil {
 		return nil, err
 	}
 	f.Region = region[0]
-	if f.Languages, err = labels(country.LabelLanguage, target.Languages); err != nil {
+	if f.Languages, err = p.labels(country.LabelLanguage, target.Languages); err != nil {
 		return nil, err
 	}
-	if f.Currencies, err = labels(country.LabelCurrency, target.Currencies); err != nil {
+	if f.Currencies, err = p.labels(country.LabelCurrency, target.Currencies); err != nil {
 		return nil, err
 	}
 	if target.CallingCode != "" {
@@ -241,14 +230,33 @@ func (p *presenter) fact(last *quiz.Missed) (*fact, error) {
 		f.CorrectFlag = &c.FlagKey
 	}
 	if q.Type.Prompt == quiz.AttrRegionalLanguage {
-		f.SpokenIn = []country.Names{}
-		for i := range p.pool {
-			if c := &p.pool[i]; slices.Contains(c.Languages, q.Prompt) || slices.Contains(c.RegionalLanguages, q.Prompt) {
-				f.SpokenIn = append(f.SpokenIn, c.Name)
-			}
-		}
+		f.SpokenIn = spokenIn(p.pool, q.Prompt)
 	}
 	return f, nil
+}
+
+// labels presents attribute codes of kind by their labels.
+func (p *presenter) labels(kind country.LabelKind, codes []string) ([]country.Names, error) {
+	out := make([]country.Names, len(codes))
+	for i, code := range codes {
+		n, ok := p.cat.Label(kind, code)
+		if !ok {
+			return nil, fmt.Errorf("no %s label for %q", kind, code)
+		}
+		out[i] = n
+	}
+	return out, nil
+}
+
+// spokenIn returns the names of the pool countries where language is official or regional.
+func spokenIn(pool []country.Country, language string) []country.Names {
+	out := []country.Names{}
+	for i := range pool {
+		if c := &pool[i]; slices.Contains(c.Languages, language) || slices.Contains(c.RegionalLanguages, language) {
+			out = append(out, c.Name)
+		}
+	}
+	return out
 }
 
 // shown presents question q at position.
