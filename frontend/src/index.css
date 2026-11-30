@@ -87,12 +87,8 @@
   --color-danger-ink: var(--danger-ink);
   --color-flag-hairline: var(--flag-hairline);
   --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
   --color-not-background: var(--not-background);
-  --color-not-option: var(--not-option);
   --color-not-foreground: var(--not-foreground);
-  --color-not-muted: var(--not-muted);
-  --color-not-ink: var(--not-ink);
   --color-record-background: var(--record-background);
   --color-record-ink: var(--record-ink);
 }
@@ -170,7 +166,6 @@
   /* The installed iOS app draws white status text, so the top safe area stays dark in both themes. */
   --status-band: #0e1020;
   --accent: #ffc93c;
-  --accent-ink: #0e1020;
   --timer-fill: #ffc93c;
   --not-background: #5b3fd6;
   --not-option: #4530b0;

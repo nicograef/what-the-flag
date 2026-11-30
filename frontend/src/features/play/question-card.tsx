@@ -14,7 +14,7 @@ import { useMessages } from "@/lib/i18n/messages";
 const armingMs = 400;
 
 /** The revealed options: the correct one and the player's pick, null for no pick. */
-export interface Marks {
+interface Marks {
   correct: number;
   chosen: number | null;
 }
