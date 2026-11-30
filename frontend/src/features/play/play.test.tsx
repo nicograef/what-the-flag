@@ -14,10 +14,13 @@ import {
   vi,
   type Mock,
 } from "vitest";
+import type { QuestionType } from "@/features/play/api";
 import {
   fakeRun,
   sampleQuestions,
   unknownPlayer,
+  type FakeQuestion,
+  type FakeRunOptions,
 } from "@/features/play/fake-run";
 import { FakeApi } from "@/test/fake-api";
 import { answer, press } from "@/test/answer";
@@ -52,7 +55,7 @@ function clock(start = 0): (ms: number) => void {
 }
 
 async function startPlaying(
-  options?: Parameters<typeof fakeRun>[2],
+  options?: FakeRunOptions,
 ): Promise<
   { api: FakeApi; ids: ReturnType<typeof fakeRun> } & ReturnType<
     typeof renderRoute
@@ -234,8 +237,8 @@ it("keeps the pick and retries after a network error", async () => {
 
 /** A fake run over `questions`, opened on its first question. */
 async function playOn(
-  questions: Parameters<typeof fakeRun>[1],
-  options?: Parameters<typeof fakeRun>[2],
+  questions: FakeQuestion[],
+  options?: FakeRunOptions,
 ): Promise<ReturnType<typeof renderRoute>> {
   const api = new FakeApi();
   const ids = fakeRun(api, questions, options);
@@ -348,9 +351,7 @@ const germanyFirst = sampleQuestions[0];
 const yen = { name: { de: "Japan", en: "Japan" }, flag: "0000000006" };
 
 /** A miss of `type` over the first sample question, its options replaced where the kind needs it. */
-function variant(
-  type: Parameters<typeof fakeRun>[1][number]["type"],
-): Parameters<typeof fakeRun>[1][number] {
+function variant(type: QuestionType): FakeQuestion {
   switch (type) {
     case "flag_currency":
       return {

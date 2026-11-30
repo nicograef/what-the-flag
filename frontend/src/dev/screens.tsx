@@ -6,7 +6,11 @@ import { Providers } from "@/app/providers";
 import { routes } from "@/app/router";
 import { Legend } from "@/dev/legend";
 import type { Item } from "@/features/play/api";
-import { fakeRun } from "@/features/play/fake-run";
+import {
+  fakeRun,
+  type FakeQuestion,
+  type FakeRunOptions,
+} from "@/features/play/fake-run";
 import { createApiClient } from "@/lib/api";
 import { setLocale } from "@/lib/i18n/locale";
 import { createQueryClient } from "@/lib/query-client";
@@ -15,7 +19,7 @@ import "../index.css";
 
 // The screenshot harness: `scripts/shoot-screens.cjs` opens `/scripts/screens.html?screen=<id>`.
 
-type Questions = Parameters<typeof fakeRun>[1];
+type Questions = FakeQuestion[];
 type Label = { de: string; en: string };
 
 function label(de: string, en: string): Label {
@@ -239,7 +243,7 @@ const returning: Json = {
 /** A run screen: the fake run over `questions`, opened on its first question. */
 function run(
   questions: Questions,
-  options: Parameters<typeof fakeRun>[2] = {},
+  options: FakeRunOptions = {},
 ): (api: FakeApi) => string {
   return (api) => {
     const ids = fakeRun(api, questions, {

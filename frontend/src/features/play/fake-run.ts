@@ -20,7 +20,7 @@ interface FakeFact {
   spokenIn?: Label[];
 }
 
-interface FakeQuestion {
+export interface FakeQuestion {
   type: QuestionType;
   prompt: Item;
   options: [Item, Item, Item, Item];
@@ -37,7 +37,7 @@ interface FakeQuestion {
   didYouKnow?: Json;
 }
 
-interface FakeRunOptions {
+export interface FakeRunOptions {
   name?: string;
   /** The time left on a served question when it is read. */
   remainingMs?: number;
