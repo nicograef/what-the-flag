@@ -52,7 +52,7 @@ be-check: data-check ## Backend: Go gate (modules, generated code, format, vet, 
 	cd $(BACKEND_DIR) && go mod verify
 	cd $(BACKEND_DIR) && go mod tidy -diff
 	cd $(BACKEND_DIR) && go tool sqlc diff
-	cd $(BACKEND_DIR) && go tool goimports -l . | (! grep .)
+	cd $(BACKEND_DIR) && bash -o pipefail -c 'go tool goimports -l . | (! grep .)'
 	cd $(BACKEND_DIR) && go vet ./...
 	cd $(BACKEND_DIR) && golangci-lint run
 	cd $(BACKEND_DIR) && go build ./...
