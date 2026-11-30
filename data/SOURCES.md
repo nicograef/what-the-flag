@@ -1,7 +1,7 @@
 # Data sources
 
 Each source sits unchanged under `sources/`, and its `LICENSE` governs its files.
-`scripts/fetch-data-sources.sh` refreshes them from the pins below; a pin change updates this table by hand.
+`scripts/fetch-data-sources.sh` refreshes them from the pins below; a pin change updates this table and `NOTICE` by hand.
 
 | Source | URL | Commit or tag | Files | Licence | Fetched |
 | --- | --- | --- | --- | --- | --- |

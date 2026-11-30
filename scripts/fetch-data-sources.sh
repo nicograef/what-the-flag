@@ -7,7 +7,7 @@
 #
 # With no source named, it fetches every source. Each named source is replaced only after every download succeeded,
 # and nothing outside DATA_DIR/sources or of an unnamed source is written.
-# A pin change also updates data/SOURCES.md by hand.
+# A pin change also updates data/SOURCES.md and NOTICE by hand.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
