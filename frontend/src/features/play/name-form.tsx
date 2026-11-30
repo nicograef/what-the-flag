@@ -8,6 +8,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { HoldButton } from "@/components/ui/hold-button";
 import { messages, playError } from "@/features/play/messages";
+import { clampName } from "@/features/play/player-name";
 import { useStartRun } from "@/features/play/use-start-run";
 import { ApiError } from "@/lib/api";
 import { useLocale } from "@/lib/i18n/locale";
@@ -65,10 +66,9 @@ export function NameForm({
         autoComplete="nickname"
         placeholder={t.namePlaceholder}
         value={name}
-        onChange={(e) => setTyped(e.target.value)}
+        onChange={(e) => setTyped(clampName(e.target.value))}
         aria-invalid={fieldError}
         aria-describedby={fieldError ? `${errorId} ${hintId}` : hintId}
-        maxLength={20}
         autoCapitalize="none"
         autoCorrect="off"
         spellCheck={false}
