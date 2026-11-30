@@ -25,12 +25,5 @@ func FactCheck(text country.Names, refs []Ref, statements []Statement) []string 
 			values = append(values, v)
 		}
 	}
-	for _, t := range []struct{ lang, text string }{{"de", text.De}, {"en", text.En}} {
-		for _, n := range NumbersIn(t.lang, t.text) {
-			if !slices.ContainsFunc(values, n.Shows) {
-				bad = append(bad, fmt.Sprintf("%s %q equals no cited value", t.lang, n.Text))
-			}
-		}
-	}
-	return bad
+	return append(bad, unmatchedNumbers(text, values, "cited value")...)
 }

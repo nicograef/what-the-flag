@@ -87,11 +87,17 @@ func NumberCheck(text country.Names, basis map[string]string) []string {
 			values = append(values, v)
 		}
 	}
+	return unmatchedNumbers(text, values, "basis value")
+}
+
+// unmatchedNumbers returns each number of a text that equals none of values at the text's shown precision, naming
+// the values as what.
+func unmatchedNumbers(text country.Names, values []float64, what string) []string {
 	var bad []string
 	for _, t := range []struct{ lang, text string }{{"de", text.De}, {"en", text.En}} {
 		for _, n := range NumbersIn(t.lang, t.text) {
 			if !slices.ContainsFunc(values, n.Shows) {
-				bad = append(bad, fmt.Sprintf("%s %q equals no basis value", t.lang, n.Text))
+				bad = append(bad, fmt.Sprintf("%s %q equals no %s", t.lang, n.Text, what))
 			}
 		}
 	}
