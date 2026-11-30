@@ -35,18 +35,14 @@ func NormalizeName(raw string) (string, error) {
 		case unicode.In(r, unicode.Other_Default_Ignorable_Code_Point, unicode.Variation_Selector):
 			return "", ErrInvalidName
 		case unicode.IsMark(r):
-			if unicode.In(r, unicode.Mn, unicode.Me) {
-				stacked++
-			}
-			if unicode.Is(unicode.Inherited, r) {
-				generic++
-			}
+			s, g := markWeight(r)
+			stacked, generic = stacked+s, generic+g
 			if !onBase || r == prev || stacked > maxStackedMarks || generic > maxGenericMarks {
 				return "", ErrInvalidName
 			}
 		case unicode.IsLetter(r) || unicode.IsDigit(r):
 			hasBase, onBase, stacked, generic = true, true, 0, 0
-		case r == ' ' || r == '_' || r == '-' || r == '.':
+		case strings.ContainsRune(" _-.", r):
 			onBase = false
 		default:
 			return "", ErrInvalidName
@@ -57,4 +53,16 @@ func NormalizeName(raw string) (string, error) {
 		return "", ErrInvalidName
 	}
 	return name, nil
+}
+
+// markWeight returns 1 for each cap a mark counts towards: stacked for a nonspacing or enclosing mark,
+// generic for a script-neutral one.
+func markWeight(r rune) (stacked, generic int) {
+	if unicode.In(r, unicode.Mn, unicode.Me) {
+		stacked = 1
+	}
+	if unicode.Is(unicode.Inherited, r) {
+		generic = 1
+	}
+	return stacked, generic
 }

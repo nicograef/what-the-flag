@@ -154,28 +154,38 @@ func (p *presenter) state(st quiz.RunState) (runState, error) {
 	}
 	if st.Result != nil {
 		out.Status = "finished"
-		last := &st.Result.Last
-		q, err := p.shown(last.Position, last.Question)
+		res, err := p.result(st.ID, st.Result)
 		if err != nil {
 			return runState{}, err
 		}
-		out.Result = &result{
-			Score:      st.Result.Score,
-			EndReason:  string(st.Result.EndReason),
-			Last:       missed{shown: q, CorrectOption: last.Question.Correct, ChosenOption: last.Chosen},
-			GlobalRank: st.Result.GlobalRank,
-			Best:       best{Score: st.Result.Best.Score, IsNew: st.Result.Best.IsNew, Previous: st.Result.Best.Previous},
-			ShareID:    uuid.UUID(st.Result.ShareID),
-		}
-		f, err := p.fact(last)
-		if err != nil {
-			return runState{}, err
-		}
-		out.Result.Fact = *f
-		if card := quiz.PickDidYouKnow(p.countries[last.Question.Target], st.ID); card != nil {
-			if out.Result.DidYouKnow, err = p.didYouKnow(card); err != nil {
-				return runState{}, err
-			}
+		out.Result = res
+	}
+	return out, nil
+}
+
+// result presents a finished run's result; the run id picks its did-you-know card.
+func (p *presenter) result(id quiz.RunID, r *quiz.Result) (*result, error) {
+	last := &r.Last
+	q, err := p.shown(last.Position, last.Question)
+	if err != nil {
+		return nil, err
+	}
+	out := &result{
+		Score:      r.Score,
+		EndReason:  string(r.EndReason),
+		Last:       missed{shown: q, CorrectOption: last.Question.Correct, ChosenOption: last.Chosen},
+		GlobalRank: r.GlobalRank,
+		Best:       best{Score: r.Best.Score, IsNew: r.Best.IsNew, Previous: r.Best.Previous},
+		ShareID:    uuid.UUID(r.ShareID),
+	}
+	f, err := p.fact(last)
+	if err != nil {
+		return nil, err
+	}
+	out.Fact = *f
+	if card := quiz.PickDidYouKnow(p.countries[last.Question.Target], id); card != nil {
+		if out.DidYouKnow, err = p.didYouKnow(card); err != nil {
+			return nil, err
 		}
 	}
 	return out, nil

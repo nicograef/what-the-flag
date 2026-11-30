@@ -86,50 +86,54 @@ func promptSets(cat Catalogue, pool []country.Country, c Case, target *country.C
 		prompt = AttrName
 	}
 	switch prompt {
-	case AttrRegionalLanguage:
-		for i := range pool {
-			if slices.Contains(pool[i].RegionalLanguages, c.Prompt) {
-				trueSet = append(trueSet, pool[i].Code)
-			} else if holdsLanguage(cat, &pool[i], c.Prompt) {
-				contested = append(contested, pool[i].Code)
-			}
+	case AttrName, AttrFlag, AttrCapital, AttrLanguage, AttrNeighbour:
+		return []string{target.Code}, nil
+	case AttrRegionalLanguage, AttrCallingCode, AttrCurrency, AttrRegion:
+	}
+	for i := range pool {
+		o := &pool[i]
+		if answersPrompt(cat, prompt, c.Prompt, o) {
+			trueSet = append(trueSet, o.Code)
+		} else if contestsPrompt(cat, prompt, c.Prompt, o) {
+			contested = append(contested, o.Code)
 		}
+	}
+	return trueSet, contested
+}
+
+// answersPrompt reports whether o answers the value prompt shown of attr.
+func answersPrompt(cat Catalogue, attr Attr, shown string, o *country.Country) bool {
+	switch attr {
+	case AttrRegionalLanguage:
+		return slices.Contains(o.RegionalLanguages, shown)
+	case AttrCallingCode:
+		return o.CallingCode == shown
+	case AttrCurrency:
+		return paysWith(cat, o, shown)
+	case AttrRegion:
+		return o.Region == shown && len(o.OtherRegions) == 0
+	case AttrName, AttrFlag, AttrCapital, AttrLanguage, AttrNeighbour:
+	}
+	return false
+}
+
+// contestsPrompt reports whether o, which does not answer the value prompt shown of attr, could be argued to.
+func contestsPrompt(cat Catalogue, attr Attr, shown string, o *country.Country) bool {
+	switch attr {
+	case AttrRegionalLanguage:
+		return holdsLanguage(cat, o, shown)
 	case AttrCallingCode:
 		// A country without a calling code, or blocking the prompt, could be argued to answer it.
-		for i := range pool {
-			o := &pool[i]
-			switch {
-			case o.CallingCode == c.Prompt:
-				trueSet = append(trueSet, o.Code)
-			case o.CallingCode == "" || slices.Contains(o.BlockedCallingCodes, c.Prompt):
-				contested = append(contested, o.Code)
-			}
-		}
+		return o.CallingCode == "" || slices.Contains(o.BlockedCallingCodes, shown)
 	case AttrCurrency:
-		for i := range pool {
-			switch o := &pool[i]; {
-			case paysWith(cat, o, c.Prompt):
-				trueSet = append(trueSet, o.Code)
-			case contestsCurrency(cat, o, c.Prompt):
-				contested = append(contested, o.Code)
-			}
-		}
+		return contestsCurrency(cat, o, shown)
 	case AttrRegion:
 		// A country counted in a second continent is contested, so a NOT question never offers it as one
 		// that lies on the prompt continent.
-		for i := range pool {
-			o := &pool[i]
-			switch {
-			case o.Region == c.Prompt && len(o.OtherRegions) == 0:
-				trueSet = append(trueSet, o.Code)
-			case o.Region == c.Prompt || slices.Contains(o.OtherRegions, c.Prompt):
-				contested = append(contested, o.Code)
-			}
-		}
+		return o.Region == shown || slices.Contains(o.OtherRegions, shown)
 	case AttrName, AttrFlag, AttrCapital, AttrLanguage, AttrNeighbour:
-		trueSet = []string{target.Code}
 	}
-	return trueSet, contested
+	return false
 }
 
 // valueSets returns the sets of a case whose answer is a value of the target.
@@ -137,20 +141,7 @@ func valueSets(cat Catalogue, pool []country.Country, c Case, target *country.Co
 	answer := c.Type.Answer
 	var sets optionSets
 	sets.True = slices.Clone(values(target, answer))
-	var direct []string
-	switch answer {
-	case AttrRegion:
-		direct = slices.Clone(target.OtherRegions)
-	case AttrLanguage:
-		direct = slices.Concat(target.RegionalLanguages, target.BlockedLanguages)
-	case AttrName, AttrFlag, AttrCapital, AttrCurrency, AttrRegionalLanguage, AttrCallingCode, AttrNeighbour:
-	}
-	if c.Type.Prompt == AttrFlag {
-		for _, code := range target.Lookalikes {
-			direct = append(direct, values(countryOf(pool, code), answer)...)
-		}
-	}
-	sets.Contested = contestedValues(cat, pool, answer, sets.True, direct)
+	sets.Contested = contestedValues(cat, pool, answer, sets.True, directValues(pool, c, target))
 	// index maps each value to its entry in order and groups; a true or contested value maps to -1.
 	// trueGroup holds the best group of any country holding each true value.
 	index := make(map[string]int, 2*len(pool))
@@ -191,42 +182,67 @@ func valueSets(cat Catalogue, pool []country.Country, c Case, target *country.Co
 	return sets
 }
 
+// directValues returns the values of a value case that the target arguably holds: its second continents, its
+// regional and blocked languages and, behind a flag prompt, the values of its lookalikes.
+func directValues(pool []country.Country, c Case, target *country.Country) []string {
+	answer := c.Type.Answer
+	var direct []string
+	switch answer {
+	case AttrRegion:
+		direct = slices.Clone(target.OtherRegions)
+	case AttrLanguage:
+		direct = slices.Concat(target.RegionalLanguages, target.BlockedLanguages)
+	case AttrName, AttrFlag, AttrCapital, AttrCurrency, AttrRegionalLanguage, AttrCallingCode, AttrNeighbour:
+	}
+	if c.Type.Prompt == AttrFlag {
+		for _, code := range target.Lookalikes {
+			direct = append(direct, values(countryOf(pool, code), answer)...)
+		}
+	}
+	return direct
+}
+
 // contestedValues returns, in first-seen order and without the true values, the direct values and every pool
 // value in the family of a true or direct value.
 func contestedValues(cat Catalogue, pool []country.Country, answer Attr, trueSet, direct []string) []string {
-	kind := answer.LabelKind()
-	families := map[string]bool{}
-	for _, v := range slices.Concat(trueSet, direct) {
-		if f := cat.Family(kind, v); f != "" {
-			families[f] = true
-		}
-	}
 	seen := map[string]bool{}
 	for _, v := range trueSet {
 		seen[v] = true
 	}
 	var contested []string
-	contest := func(v string) {
+	for _, v := range slices.Concat(direct, familyValues(cat, pool, answer, slices.Concat(trueSet, direct))) {
 		if !seen[v] {
 			seen[v] = true
 			contested = append(contested, v)
 		}
 	}
-	for _, v := range direct {
-		contest(v)
+	return contested
+}
+
+// familyValues returns, in pool order and with repeats, every pool value of the answer's kind in the family of
+// one of vals.
+func familyValues(cat Catalogue, pool []country.Country, answer Attr, vals []string) []string {
+	kind := answer.LabelKind()
+	families := map[string]bool{}
+	for _, v := range vals {
+		if f := cat.Family(kind, v); f != "" {
+			families[f] = true
+		}
 	}
-	if len(families) > 0 {
-		for i := range pool {
-			for _, list := range valueLists(&pool[i], answer) {
-				for _, v := range list {
-					if families[cat.Family(kind, v)] {
-						contest(v)
-					}
+	if len(families) == 0 {
+		return nil
+	}
+	var inFamily []string
+	for i := range pool {
+		for _, list := range valueLists(&pool[i], answer) {
+			for _, v := range list {
+				if families[cat.Family(kind, v)] {
+					inFamily = append(inFamily, v)
 				}
 			}
 		}
 	}
-	return contested
+	return inFamily
 }
 
 // neighbourSets returns a neighbour case's sets. True holds the target's true neighbours; contested holds its
@@ -235,24 +251,7 @@ func contestedValues(cat Catalogue, pool []country.Country, answer Attr, trueSet
 // continent of fewer than minRegion countries falls into the rest.
 func neighbourSets(pool []country.Country, target *country.Country, not bool) optionSets {
 	sets := optionSets{True: neighbours(pool, target), Contested: slices.Clone(target.BlockedBorders)}
-	twoHop := map[string]bool{}
-	for _, code := range target.Borders {
-		for _, far := range countryOf(pool, code).Borders {
-			twoHop[far] = true
-		}
-	}
-	continent := regionSize(pool, target.Region) >= minRegion
-	group := func(o *country.Country) int {
-		switch {
-		case twoHop[o.Code] && !slices.Contains(target.Borders, o.Code):
-			return 0
-		case continent && o.Subregion == target.Subregion:
-			return 1
-		case continent && o.Region == target.Region:
-			return 2
-		}
-		return 3
-	}
+	group := neighbourGroup(pool, target)
 	sets.False = make([][]string, 4)
 	if not {
 		sets.TrueGroups = make([][]string, len(sets.False))
@@ -273,6 +272,29 @@ func neighbourSets(pool []country.Country, target *country.Country, not bool) op
 		}
 	}
 	return sets
+}
+
+// neighbourGroup returns the false group of a country in a neighbour case on target: 0 for a two-hop neighbour,
+// 1 for the rest of the subregion, 2 for the rest of the continent and 3 for the rest of the pool.
+func neighbourGroup(pool []country.Country, target *country.Country) func(*country.Country) int {
+	twoHop := map[string]bool{}
+	for _, code := range target.Borders {
+		for _, far := range countryOf(pool, code).Borders {
+			twoHop[far] = true
+		}
+	}
+	continent := regionSize(pool, target.Region) >= minRegion
+	return func(o *country.Country) int {
+		switch {
+		case twoHop[o.Code] && !slices.Contains(target.Borders, o.Code):
+			return 0
+		case continent && o.Subregion == target.Subregion:
+			return 1
+		case continent && o.Region == target.Region:
+			return 2
+		}
+		return 3
+	}
 }
 
 // holdsLanguage reports whether any of c's language lists holds lang or a language of its family.

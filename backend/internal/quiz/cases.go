@@ -34,25 +34,14 @@ func targetCases(cat Catalogue, pool []country.Country, t QuestionType, target *
 	}
 	switch t.Prompt {
 	case AttrRegionalLanguage:
-		cases := make([]Case, len(target.RegionalLanguages))
-		for i, l := range target.RegionalLanguages {
-			cases[i] = Case{Type: t, Target: target.Code, Prompt: l}
-		}
-		return cases
+		return promptCases(t, target, target.RegionalLanguages)
 	case AttrCallingCode:
 		if !t.valuePrompt() && !refers(pool, target.CallingCode) {
 			return nil
 		}
 		return []Case{{Type: t, Target: target.Code, Prompt: target.CallingCode}}
 	case AttrRegion:
-		// A continent NOT asks about every continent the target lies in by no count.
-		var cases []Case
-		for _, r := range continents(pool) {
-			if r != target.Region && !slices.Contains(target.OtherRegions, r) {
-				cases = append(cases, Case{Type: t, Target: target.Code, Prompt: r})
-			}
-		}
-		return cases
+		return regionCases(pool, t, target)
 	case AttrCurrency:
 		return currencyCases(cat, pool, t, target)
 	case AttrName, AttrFlag, AttrCapital, AttrLanguage, AttrNeighbour:
@@ -61,6 +50,22 @@ func targetCases(cat Catalogue, pool []country.Country, t QuestionType, target *
 		return nil
 	}
 	return []Case{{Type: t, Target: target.Code}}
+}
+
+// promptCases returns one case of type t on target per prompt.
+func promptCases(t QuestionType, target *country.Country, prompts []string) []Case {
+	cases := make([]Case, len(prompts))
+	for i, p := range prompts {
+		cases[i] = Case{Type: t, Target: target.Code, Prompt: p}
+	}
+	return cases
+}
+
+// regionCases returns a continent prompt's cases: one per pool continent the target lies in by no count.
+func regionCases(pool []country.Country, t QuestionType, target *country.Country) []Case {
+	return promptCases(t, target, slices.DeleteFunc(continents(pool), func(r string) bool {
+		return r == target.Region || slices.Contains(target.OtherRegions, r)
+	}))
 }
 
 // distinctFamilies counts the language families among langs; a language without a family is its own.
