@@ -84,7 +84,8 @@ const bestSchema = z.object({
  * excluded from calling-code questions; `neighbours` are its land neighbours. `chosenCountry` is
  * the country of the picked option and `chosenFlag` its flag key, both null when no single country
  * holds it. `correctFlag` is the correct option's flag key where that option is a country other than
- * the target, as a neighbour answer is, else null; `spokenIn` comes with a regional-language prompt only.
+ * the target, as a neighbour answer is, else null. `holders`, the countries where the prompt's language is
+ * official or regional, come with a regional-language prompt only.
  */
 const factSchema = z.object({
   name: labelSchema,
@@ -98,7 +99,7 @@ const factSchema = z.object({
   chosenCountry: z.nullable(labelSchema),
   chosenFlag: z.nullable(z.string()),
   correctFlag: z.nullable(z.string()),
-  spokenIn: z.optional(z.array(labelSchema)),
+  holders: z.optional(z.array(labelSchema)),
 });
 
 export type Fact = z.infer<typeof factSchema>;

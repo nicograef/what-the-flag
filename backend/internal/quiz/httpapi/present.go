@@ -102,8 +102,8 @@ type fact struct {
 	ChosenFlag    *string        `json:"chosenFlag"`
 	// CorrectFlag is the correct option's flag key where that option is a country other than the target, else null.
 	CorrectFlag *string `json:"correctFlag"`
-	// SpokenIn, only for a regional-language prompt, lists the countries where its language is official or regional.
-	SpokenIn []country.Names `json:"spokenIn,omitempty"`
+	// Holders, only for a regional-language prompt, lists the countries where its language is official or regional.
+	Holders []country.Names `json:"holders,omitempty"`
 }
 
 type best struct {
@@ -232,7 +232,7 @@ func (p *presenter) fact(last *quiz.Missed) (*fact, error) {
 		f.CorrectFlag = &c.FlagKey
 	}
 	if q.Type.Prompt == quiz.AttrRegionalLanguage {
-		f.SpokenIn = spokenIn(p.pool, q.Prompt)
+		f.Holders = holders(p.pool, q.Prompt)
 	}
 	return f, nil
 }
@@ -250,9 +250,9 @@ func (p *presenter) labels(kind country.LabelKind, codes []string) ([]country.Na
 	return out, nil
 }
 
-// spokenIn returns the names of the pool countries where language is official or regional.
-func spokenIn(pool []country.Country, language string) []country.Names {
-	out := []country.Names{}
+// holders returns the names of the pool countries where language is official or regional.
+func holders(pool []country.Country, language string) []country.Names {
+	var out []country.Names
 	for i := range pool {
 		if c := &pool[i]; slices.Contains(c.Languages, language) || slices.Contains(c.RegionalLanguages, language) {
 			out = append(out, c.Name)

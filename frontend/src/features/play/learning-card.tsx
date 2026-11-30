@@ -201,7 +201,7 @@ export function LearningCard({
           {
             kind: "regional_language",
             label: t.kinds.regional_language(1),
-            value: (fact.spokenIn ?? []).map((c) => c[locale]).join(", "),
+            value: (fact.holders ?? []).map((c) => c[locale]).join(", "),
             wide: true,
           },
         ]

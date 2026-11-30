@@ -17,7 +17,7 @@ interface FakeFact {
   currencies: Label[];
   callingCode: string | null;
   neighbours: Label[];
-  spokenIn?: Label[];
+  holders?: Label[];
 }
 
 export interface FakeQuestion {

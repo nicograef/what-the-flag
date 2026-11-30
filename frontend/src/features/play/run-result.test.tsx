@@ -189,7 +189,7 @@ function variant(type: QuestionType): FakeQuestion {
         prompt: { kind: "text", text: { de: "Deutsch", en: "German" } },
         fact: {
           ...germanyFirst.fact,
-          spokenIn: [
+          holders: [
             { de: "Deutschland", en: "Germany" },
             { de: "Österreich", en: "Austria" },
           ],

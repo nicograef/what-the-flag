@@ -39,6 +39,12 @@
         }
       ],
       "flag": "0123456789",
+      "holders": [
+        {
+          "de": "Deutschland",
+          "en": "Germany"
+        }
+      ],
       "languages": [
         {
           "de": "Deutsch",
@@ -90,13 +96,7 @@
       "region": {
         "de": "Europa",
         "en": "Europe"
-      },
-      "spokenIn": [
-        {
-          "de": "Deutschland",
-          "en": "Germany"
-        }
-      ]
+      }
     },
     "globalRank": 1,
     "last": {
