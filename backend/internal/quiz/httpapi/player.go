@@ -57,33 +57,32 @@ func setPlayerCookie(w http.ResponseWriter, key []byte) {
 	})
 }
 
-// player returns the requester's player, nil for a missing, malformed or unknown key, and re-sets a known
-// key's cookie.
-func (h *Handler) player(ctx context.Context, w http.ResponseWriter, r *http.Request) (*quiz.PlayerID, error) {
+// player returns the requester's player and whether the request carries a known key, and re-sets a known key's
+// cookie. A missing, malformed or unknown key is no player.
+func (h *Handler) player(ctx context.Context, w http.ResponseWriter, r *http.Request) (quiz.PlayerID, bool, error) {
 	key, ok := playerKey(r)
 	if !ok {
-		return nil, nil
+		return quiz.PlayerID{}, false, nil
 	}
 	id, ok, err := h.players.Resolve(ctx, keyHash(key))
 	if err != nil {
-		return nil, fmt.Errorf("resolve player: %w", err)
+		return quiz.PlayerID{}, false, fmt.Errorf("resolve player: %w", err)
 	}
-	if !ok {
-		return nil, nil
+	if ok {
+		setPlayerCookie(w, key)
 	}
-	setPlayerCookie(w, key)
-	return &id, nil
+	return id, ok, nil
 }
 
 // startPlayer returns the PlayerFunc of a run start: the requester's player, or a fresh one under a fresh key.
 func (h *Handler) startPlayer(w http.ResponseWriter, r *http.Request) quiz.PlayerFunc {
 	return func(ctx context.Context) (quiz.PlayerID, error) {
-		known, err := h.player(ctx, w, r)
+		known, ok, err := h.player(ctx, w, r)
 		if err != nil {
 			return quiz.PlayerID{}, err
 		}
-		if known != nil {
-			return *known, nil
+		if ok {
+			return known, nil
 		}
 		key := make([]byte, keyBytes)
 		_, _ = rand.Read(key) // crypto/rand.Read never returns an error.

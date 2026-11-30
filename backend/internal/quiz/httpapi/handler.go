@@ -179,10 +179,14 @@ func (h *Handler) leaderboard(w http.ResponseWriter, r *http.Request) {
 	if !h.allowRead(w, r) {
 		return
 	}
-	own, err := h.player(r.Context(), w, r)
+	id, known, err := h.player(r.Context(), w, r)
 	if err != nil {
 		httpx.WriteError(w, r, err)
 		return
+	}
+	var own *quiz.PlayerID
+	if known {
+		own = &id
 	}
 	top, err := h.svc.Global(r.Context(), own)
 	if err != nil {
@@ -223,10 +227,14 @@ func (h *Handler) me(w http.ResponseWriter, r *http.Request) {
 	if !h.allowRead(w, r) {
 		return
 	}
-	player, err := h.player(r.Context(), w, r)
+	id, known, err := h.player(r.Context(), w, r)
 	if err != nil {
 		httpx.WriteError(w, r, err)
 		return
+	}
+	var player *quiz.PlayerID
+	if known {
+		player = &id
 	}
 	me, err := h.svc.Me(r.Context(), player)
 	if err != nil {
