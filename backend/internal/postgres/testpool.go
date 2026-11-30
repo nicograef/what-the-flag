@@ -17,11 +17,11 @@ import (
 // in t.Cleanup. Missing environment fails the test, never skips it.
 func TestPool(t testing.TB) *pgxpool.Pool {
 	t.Helper()
-	cfg, err := config.Load(os.Getenv)
+	dbURL, err := config.DatabaseURL(os.Getenv)
 	if err != nil {
 		t.Fatalf("test database: %v", err)
 	}
-	pool, err := NewPool(context.Background(), cfg.DatabaseURL())
+	pool, err := NewPool(context.Background(), dbURL)
 	if err != nil {
 		t.Fatalf("test database: %v", err)
 	}

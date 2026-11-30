@@ -2,7 +2,7 @@ package config
 
 import "testing"
 
-func TestLoad(t *testing.T) {
+func TestDatabaseURL(t *testing.T) {
 	full := map[string]string{
 		"DB_HOST":           "localhost",
 		"POSTGRES_USER":     "admin",
@@ -39,7 +39,7 @@ func TestLoad(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			cfg, err := Load(func(k string) string { return tt.env[k] })
+			got, err := DatabaseURL(func(k string) string { return tt.env[k] })
 			if tt.wantErr != "" {
 				if err == nil || err.Error() != tt.wantErr {
 					t.Fatalf("err = %v, want %q", err, tt.wantErr)
@@ -47,9 +47,9 @@ func TestLoad(t *testing.T) {
 				return
 			}
 			if err != nil {
-				t.Fatalf("Load: %v", err)
+				t.Fatalf("DatabaseURL: %v", err)
 			}
-			if got := cfg.DatabaseURL(); got != tt.url {
+			if got != tt.url {
 				t.Errorf("DatabaseURL = %q, want %q", got, tt.url)
 			}
 		})

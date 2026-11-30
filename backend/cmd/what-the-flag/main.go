@@ -30,14 +30,14 @@ func main() {
 }
 
 func run(log *slog.Logger) error {
-	cfg, err := config.Load(os.Getenv)
+	dbURL, err := config.DatabaseURL(os.Getenv)
 	if err != nil {
 		return err
 	}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
-	pool, err := postgres.NewPool(ctx, cfg.DatabaseURL())
+	pool, err := postgres.NewPool(ctx, dbURL)
 	if err != nil {
 		return err
 	}

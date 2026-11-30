@@ -8,47 +8,26 @@ import (
 	"strings"
 )
 
-// Config holds the settings the backend reads at startup.
-type Config struct {
-	DBHost     string
-	DBUser     string
-	DBPassword string
-	DBName     string
-}
-
-// Load reads the configuration through getenv, usually os.Getenv.
-func Load(getenv func(string) string) (Config, error) {
-	cfg := Config{
-		DBHost:     getenv("DB_HOST"),
-		DBUser:     getenv("POSTGRES_USER"),
-		DBPassword: getenv("POSTGRES_PASSWORD"),
-		DBName:     getenv("POSTGRES_DB"),
-	}
+// DatabaseURL reads the database settings through getenv, usually os.Getenv, and returns the PostgreSQL
+// connection URL with escaped credentials.
+func DatabaseURL(getenv func(string) string) (string, error) {
+	env := map[string]string{}
 	var missing []string
-	for _, v := range []struct{ name, value string }{
-		{"DB_HOST", cfg.DBHost},
-		{"POSTGRES_USER", cfg.DBUser},
-		{"POSTGRES_PASSWORD", cfg.DBPassword},
-		{"POSTGRES_DB", cfg.DBName},
-	} {
-		if v.value == "" {
-			missing = append(missing, v.name)
+	for _, name := range []string{"DB_HOST", "POSTGRES_USER", "POSTGRES_PASSWORD", "POSTGRES_DB"} {
+		env[name] = getenv(name)
+		if env[name] == "" {
+			missing = append(missing, name)
 		}
 	}
 	if len(missing) > 0 {
-		return Config{}, errors.New("missing environment variables: " + strings.Join(missing, ", "))
+		return "", errors.New("missing environment variables: " + strings.Join(missing, ", "))
 	}
-	return cfg, nil
-}
-
-// DatabaseURL returns the PostgreSQL connection URL with escaped credentials.
-func (c Config) DatabaseURL() string {
 	u := url.URL{
 		Scheme:   "postgres",
-		User:     url.UserPassword(c.DBUser, c.DBPassword),
-		Host:     net.JoinHostPort(c.DBHost, "5432"),
-		Path:     "/" + c.DBName,
+		User:     url.UserPassword(env["POSTGRES_USER"], env["POSTGRES_PASSWORD"]),
+		Host:     net.JoinHostPort(env["DB_HOST"], "5432"),
+		Path:     "/" + env["POSTGRES_DB"],
 		RawQuery: "sslmode=disable",
 	}
-	return u.String()
+	return u.String(), nil
 }
