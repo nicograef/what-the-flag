@@ -39,8 +39,8 @@ type options struct {
 	ids   string
 }
 
-// stages holds a pipeline's output: the dataset, every owned file, the derived files among them, the derive
-// stage's warn lines and the judged content.
+// stages holds a pipeline's output: the dataset, every owned file, the derived files among them, the warn lines
+// and the judged content.
 type stages struct {
 	ds       country.Dataset
 	all      map[string][]byte
@@ -61,6 +61,7 @@ func pipeline(src sources) (stages, error) {
 		return stages{}, err
 	}
 	ship(ds, res)
+	warnings = slices.Concat(cldrGaps(src, ds), warnings, shipWarnings(ds))
 	all, err := render(ds, src)
 	if err != nil {
 		return stages{}, err
@@ -125,9 +126,16 @@ func run(rootDir string, o options, stdout, stderr io.Writer) int {
 	if err := write(root, st.all, ownedDirs); err != nil {
 		return fail(err.Error())
 	}
-	warnings := append(cldrGaps(src, st.ds), st.warnings...)
-	var bare []string
-	for _, c := range st.ds.Countries {
+	for _, w := range st.warnings {
+		_, _ = fmt.Fprintln(stderr, "warn: "+w)
+	}
+	return 0
+}
+
+// shipWarnings lists the pool countries that ship no fact and the languages that ship no phrase set.
+func shipWarnings(ds country.Dataset) []string {
+	var warnings, bare []string
+	for _, c := range ds.Countries {
 		if len(c.Facts) == 0 {
 			bare = append(bare, c.Code)
 		}
@@ -136,13 +144,13 @@ func run(rootDir string, o options, stdout, stderr io.Writer) int {
 		warnings = append(warnings, fmt.Sprintf("%d pool countries ship no fact: %s", len(bare), strings.Join(bare, " ")))
 	}
 	phrased := map[string]bool{}
-	for _, c := range st.ds.Countries {
+	for _, c := range ds.Countries {
 		for _, s := range c.PhraseSets {
 			phrased[s.Language] = true
 		}
 	}
 	var unphrased []string
-	for _, lang := range phraseLanguages(st.ds) {
+	for _, lang := range phraseLanguages(ds) {
 		if !phrased[lang] {
 			unphrased = append(unphrased, lang)
 		}
@@ -150,10 +158,7 @@ func run(rootDir string, o options, stdout, stderr io.Writer) int {
 	if len(unphrased) > 0 {
 		warnings = append(warnings, fmt.Sprintf("%d languages ship no phrase set: %s", len(unphrased), strings.Join(unphrased, " ")))
 	}
-	for _, w := range warnings {
-		_, _ = fmt.Fprintln(stderr, "warn: "+w)
-	}
-	return 0
+	return warnings
 }
 
 // judge stamps the matched items into the curated file of the kind the pattern's first segment names, and prints
