@@ -114,9 +114,11 @@ function PlayAction({ me }: { me: Me | undefined }): ReactNode {
 
 function Failure({
   error,
+  retrying,
   onRetry,
 }: {
   error: Error;
+  retrying: boolean;
   onRetry: () => void;
 }): ReactNode {
   const app = useMessages(appMessages);
@@ -126,7 +128,7 @@ function Failure({
       <p role="alert" className="text-xl font-bold text-balance">
         {errorMessage(error, locale)}
       </p>
-      <Button className="w-full" onClick={onRetry}>
+      <Button className="w-full" guarded={retrying} onClick={onRetry}>
         {app.retry}
       </Button>
     </EmptyState>
@@ -156,7 +158,13 @@ export function LeaderboardPage(): ReactNode {
   let body: ReactNode;
   if (world.isPending) body = <Loading />;
   else if (world.isError) {
-    body = <Failure error={world.error} onRetry={() => void world.refetch()} />;
+    body = (
+      <Failure
+        error={world.error}
+        retrying={world.isFetching}
+        onRetry={() => void world.refetch()}
+      />
+    );
   } else body = <Board entries={world.data.top} />;
 
   const own = me.data;

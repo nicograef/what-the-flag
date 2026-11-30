@@ -1,4 +1,4 @@
-import { screen } from "@testing-library/react";
+import { fireEvent, screen } from "@testing-library/react";
 import { expect, it } from "vitest";
 import {
   fakeRun,
@@ -115,6 +115,31 @@ it("hints at an empty list", async () => {
     ),
   ).toBeInTheDocument();
   expect(screen.queryByRole("listitem")).not.toBeInTheDocument();
+});
+
+it("refetches a failed list once however often the retry is tapped", async () => {
+  const api = server([{ rank: 1, name: "Ada", score: 12 }]);
+  const { user } = renderRoute("/leaderboard", { api });
+  await entries();
+  // A refetch that fails keeps the cached list, so the failure shows with data in the cache.
+  api
+    .failOnce("GET /api/leaderboard", 404, "not_found")
+    .delayOnce("GET /api/leaderboard", 200);
+  await user.click(screen.getByRole("link", { name: "What The Flag" }));
+  await user.click(await screen.findByRole("link", { name: "Rangliste" }));
+
+  await user.click(
+    await screen.findByRole("button", { name: "Erneut versuchen" }),
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Erneut versuchen" }));
+
+  expect(
+    screen.getByRole("button", { name: "Erneut versuchen" }),
+  ).toHaveAttribute("aria-disabled", "true");
+  expect(await entries()).toHaveLength(1);
+  expect(
+    api.calls.filter((c) => c.route === "GET /api/leaderboard"),
+  ).toHaveLength(3);
 });
 
 it("is reached through the header link", async () => {
