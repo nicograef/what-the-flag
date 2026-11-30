@@ -1,3 +1,7 @@
+import { StatusReply } from "@/test/status-reply";
+
+export { StatusReply };
+
 /** A recorded request; `route` reads like `"GET /api/health"`. */
 interface FakeCall {
   route: string;
@@ -8,22 +12,34 @@ interface FakeCall {
 export type Json =
   string | number | boolean | null | Json[] | { [key: string]: Json };
 
-/** A reply a body function returns when it answers with a status of its own. */
-export class StatusReply {
-  readonly status: number;
-  readonly body: Json;
-
-  constructor(status: number, body: Json) {
-    this.status = status;
-    this.body = body;
-  }
-}
-
 /** A one-shot trouble: a lost request or response, an error envelope, or a slow reply. */
 type Upset =
   | { kind: "lost"; delivered: boolean }
   | { kind: "error"; status: number; code: string }
   | { kind: "slow"; ms: number };
+
+/** The path of a fetch input, whichever form it takes. */
+function pathOf(input: RequestInfo | URL): string {
+  if (typeof input === "string") return input;
+  if (input instanceof URL) return input.href;
+  return input.url;
+}
+
+function callOf(input: RequestInfo | URL, init?: RequestInit): FakeCall {
+  const method = init?.method ?? "GET";
+  return {
+    route: `${method} ${pathOf(input)}`,
+    body: typeof init?.body === "string" ? JSON.parse(init.body) : undefined,
+    init: init ?? {},
+  };
+}
+
+function jsonResponse(status: number, body: unknown): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json" },
+  });
+}
 
 type Reply = {
   status: number;
@@ -75,50 +91,38 @@ export class FakeApi {
     return this;
   }
 
-  readonly fetch: typeof fetch = async (input, init) => {
-    const method = init?.method ?? "GET";
-    const path =
-      typeof input === "string"
-        ? input
-        : input instanceof URL
-          ? input.href
-          : input.url;
-    const call: FakeCall = {
-      route: `${method} ${path}`,
-      body: typeof init?.body === "string" ? JSON.parse(init.body) : undefined,
-      init: init ?? {},
-    };
-    this.calls.push(call);
-
-    const upset = this.upsets.get(call.route)?.shift();
-    if (upset?.kind === "slow") {
-      await new Promise((resolve) => setTimeout(resolve, upset.ms));
-    }
-    if (upset?.kind === "error") {
-      return new Response(
-        JSON.stringify({
-          error: { code: upset.code, message: `fake ${upset.code}` },
-        }),
-        {
-          status: upset.status,
-          headers: { "Content-Type": "application/json" },
-        },
-      );
-    }
-    const lost = upset?.kind === "lost" ? upset : undefined;
-    if (lost && !lost.delivered) throw new TypeError("Failed to fetch");
-
+  /** The route's reply to call, after its body function, if any, handled the request. */
+  private answer(call: FakeCall): Response {
     const reply = this.replies.get(call.route);
     if (!reply) throw new Error(`FakeApi: no reply for ${call.route}`);
 
     const out =
       typeof reply.body === "function" ? reply.body(call) : reply.body;
-    if (lost) throw new TypeError("Failed to fetch");
     const { status, body } =
       out instanceof StatusReply ? out : { status: reply.status, body: out };
-    return new Response(JSON.stringify(body), {
-      status,
-      headers: { "Content-Type": "application/json" },
-    });
+    return jsonResponse(status, body);
+  }
+
+  readonly fetch: typeof fetch = async (input, init) => {
+    const call = callOf(input, init);
+    this.calls.push(call);
+
+    const upset = this.upsets.get(call.route)?.shift();
+    if (upset?.kind === "slow") {
+      await new Promise((resolve) => {
+        setTimeout(resolve, upset.ms);
+      });
+    }
+    if (upset?.kind === "error") {
+      return jsonResponse(upset.status, {
+        error: { code: upset.code, message: `fake ${upset.code}` },
+      });
+    }
+    if (upset?.kind === "lost" && !upset.delivered) {
+      throw new TypeError("Failed to fetch");
+    }
+    const response = this.answer(call);
+    if (upset?.kind === "lost") throw new TypeError("Failed to fetch");
+    return response;
   };
 }

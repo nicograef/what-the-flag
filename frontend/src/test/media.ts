@@ -20,17 +20,25 @@ export function resetMedia(): void {
   media = { ...defaults };
 }
 
+/** A query list fixed at its answer; nothing ever fires its change event. */
+class FakeMediaQueryList extends EventTarget implements MediaQueryList {
+  readonly media: string;
+  readonly matches: boolean;
+  onchange = null;
+
+  constructor(query: string) {
+    super();
+    this.media = query;
+    this.matches = matches(query);
+  }
+
+  addListener(): void {}
+
+  removeListener(): void {}
+}
+
 /** jsdom has no `matchMedia`; this one reads the features `setMedia` sets. */
 export function installMatchMedia(): void {
   window.matchMedia = (query: string): MediaQueryList =>
-    ({
-      media: query,
-      matches: matches(query),
-      onchange: null,
-      addEventListener: () => undefined,
-      removeEventListener: () => undefined,
-      addListener: () => undefined,
-      removeListener: () => undefined,
-      dispatchEvent: () => false,
-    }) as MediaQueryList;
+    new FakeMediaQueryList(query);
 }
