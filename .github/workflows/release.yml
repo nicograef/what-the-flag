@@ -1,4 +1,4 @@
-# A vX.Y.Z tag (`make prod-release VERSION=X.Y.Z`) builds the app images and pushes them to
+# A vX.Y.Z tag (`make prod-ship VERSION=X.Y.Z DOMAIN=<host>`) builds the app images and pushes them to
 # GHCR under that tag; docker-compose.prod.yml pins the same tag. It runs no tests: it builds only
 # when CI's push run on main passed for the tagged commit, and a main push runs every gate job.
 #
