@@ -189,48 +189,10 @@ type schemaNode struct {
 // type than factSchema gives it, so no part of a schema edit goes unchecked, even where no reply reaches.
 func compileSchema(schema map[string]any, at string) (*schemaNode, error) {
 	n := &schemaNode{}
-	sub := func(v any, at string) (*schemaNode, error) {
-		m, ok := v.(map[string]any)
-		if !ok {
-			return nil, fmt.Errorf("%s: a subschema of type %T", at, v)
-		}
-		return compileSchema(m, at)
-	}
 	for k, v := range schema {
-		ok := true
-		switch k {
-		case "type":
-			n.typ, ok = v.(string)
-		case "properties":
-			var props map[string]any
-			if props, ok = v.(map[string]any); ok {
-				n.properties = make(map[string]*schemaNode, len(props))
-				for name, p := range props {
-					var err error
-					if n.properties[name], err = sub(p, at+"."+name); err != nil {
-						return nil, err
-					}
-				}
-			}
-		case "required":
-			n.required, ok = v.([]string)
-		case "additionalProperties":
-			var additional bool
-			additional, ok = v.(bool)
-			n.closed = !additional
-		case "items":
-			var err error
-			if n.items, err = sub(v, at+"[]"); err != nil {
-				return nil, err
-			}
-		case "minItems":
-			n.minItems, ok = v.(int)
-		case "minLength":
-			n.minLength, ok = v.(int)
-		case "enum":
-			n.enum, ok = v.([]string)
-		default:
-			return nil, fmt.Errorf("%s: the schema keyword %q has no check", at, k)
+		ok, err := n.compileKeyword(k, v, at)
+		if err != nil {
+			return nil, err
 		}
 		if !ok {
 			return nil, fmt.Errorf("%s: the schema keyword %q has a value of type %T", at, k, v)
@@ -245,55 +207,116 @@ func compileSchema(schema map[string]any, at string) (*schemaNode, error) {
 	return n, nil
 }
 
+// compileKeyword sets the keyword k of n from v and reports whether v has the type the keyword takes.
+func (n *schemaNode) compileKeyword(k string, v any, at string) (ok bool, err error) {
+	ok = true
+	switch k {
+	case "type":
+		n.typ, ok = v.(string)
+	case "properties":
+		var props map[string]any
+		if props, ok = v.(map[string]any); ok {
+			n.properties = make(map[string]*schemaNode, len(props))
+			for name, p := range props {
+				if n.properties[name], err = compileSubschema(p, at+"."+name); err != nil {
+					return false, err
+				}
+			}
+		}
+	case "required":
+		n.required, ok = v.([]string)
+	case "additionalProperties":
+		var additional bool
+		additional, ok = v.(bool)
+		n.closed = !additional
+	case "items":
+		if n.items, err = compileSubschema(v, at+"[]"); err != nil {
+			return false, err
+		}
+	case "minItems":
+		n.minItems, ok = v.(int)
+	case "minLength":
+		n.minLength, ok = v.(int)
+	case "enum":
+		n.enum, ok = v.([]string)
+	default:
+		return false, fmt.Errorf("%s: the schema keyword %q has no check", at, k)
+	}
+	return ok, nil
+}
+
+func compileSubschema(v any, at string) (*schemaNode, error) {
+	m, ok := v.(map[string]any)
+	if !ok {
+		return nil, fmt.Errorf("%s: a subschema of type %T", at, v)
+	}
+	return compileSchema(m, at)
+}
+
 // conform reports where v, decoded JSON, leaves the schema.
 func (n *schemaNode) conform(v any, at string) error {
 	switch n.typ {
 	case "object":
-		obj, ok := v.(map[string]any)
-		if !ok {
-			return fmt.Errorf("%s is no object", at)
-		}
-		for _, k := range n.required {
-			if _, ok := obj[k]; !ok {
-				return fmt.Errorf("%s lacks %q", at, k)
-			}
-		}
-		for k, val := range obj {
-			sub, ok := n.properties[k]
-			if !ok {
-				if n.closed {
-					return fmt.Errorf("%s holds the unknown key %q", at, k)
-				}
-				continue
-			}
-			if err := sub.conform(val, at+"."+k); err != nil {
-				return err
-			}
-		}
+		return n.conformObject(v, at)
 	case "array":
-		arr, ok := v.([]any)
-		if !ok {
-			return fmt.Errorf("%s is no array", at)
-		}
-		if len(arr) < n.minItems {
-			return fmt.Errorf("%s holds %d items, fewer than %d", at, len(arr), n.minItems)
-		}
-		for i, val := range arr {
-			if err := n.items.conform(val, fmt.Sprintf("%s[%d]", at, i)); err != nil {
-				return err
-			}
-		}
+		return n.conformArray(v, at)
 	case "string":
-		s, ok := v.(string)
+		return n.conformString(v, at)
+	}
+	return nil
+}
+
+func (n *schemaNode) conformObject(v any, at string) error {
+	obj, ok := v.(map[string]any)
+	if !ok {
+		return fmt.Errorf("%s is no object", at)
+	}
+	for _, k := range n.required {
+		if _, ok := obj[k]; !ok {
+			return fmt.Errorf("%s lacks %q", at, k)
+		}
+	}
+	for k, val := range obj {
+		sub, ok := n.properties[k]
 		if !ok {
-			return fmt.Errorf("%s is no string", at)
+			if n.closed {
+				return fmt.Errorf("%s holds the unknown key %q", at, k)
+			}
+			continue
 		}
-		if utf8.RuneCountInString(s) < n.minLength {
-			return fmt.Errorf("%s is shorter than %d characters", at, n.minLength)
+		if err := sub.conform(val, at+"."+k); err != nil {
+			return err
 		}
-		if n.enum != nil && !slices.Contains(n.enum, s) {
-			return fmt.Errorf("%s is %q, none of %q", at, s, n.enum)
+	}
+	return nil
+}
+
+func (n *schemaNode) conformArray(v any, at string) error {
+	arr, ok := v.([]any)
+	if !ok {
+		return fmt.Errorf("%s is no array", at)
+	}
+	if len(arr) < n.minItems {
+		return fmt.Errorf("%s holds %d items, fewer than %d", at, len(arr), n.minItems)
+	}
+	for i, val := range arr {
+		if err := n.items.conform(val, fmt.Sprintf("%s[%d]", at, i)); err != nil {
+			return err
 		}
+	}
+	return nil
+}
+
+func (n *schemaNode) conformString(v any, at string) error {
+	s, ok := v.(string)
+	if !ok {
+		return fmt.Errorf("%s is no string", at)
+	}
+	if utf8.RuneCountInString(s) < n.minLength {
+		return fmt.Errorf("%s is shorter than %d characters", at, n.minLength)
+	}
+	if n.enum != nil && !slices.Contains(n.enum, s) {
+		return fmt.Errorf("%s is %q, none of %q", at, s, n.enum)
 	}
 	return nil
 }

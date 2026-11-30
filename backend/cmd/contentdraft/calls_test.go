@@ -49,104 +49,93 @@ func byCode(calls []call, code string) call {
 }
 
 func TestPlanCalls(t *testing.T) {
-	t.Run("scope over 200 calls fails", func(t *testing.T) {
-		files, cat := planFixture()
-		var scope []string
-		for i := range 201 {
-			scope = append(scope, fmt.Sprintf("%c%c", 'A'+i/26, 'A'+i%26))
-		}
-		_, _, err := planCalls(files, cat, scope, false)
-		if err == nil || !strings.Contains(err.Error(), "at most 200 calls") {
-			t.Fatalf("err = %v, want the 200-call cap", err)
-		}
-	})
+	t.Run("scope over 200 calls fails", testPlanScopeOver200CallsFails)
+	t.Run("covered anchors reach the call", testPlanCoveredAnchorsReachTheCall)
+	t.Run("unchanged inputs hash skips", testPlanUnchangedInputsHashSkips)
+	t.Run("redraft plans an unchanged call", testPlanRedraftPlansAnUnchangedCall)
+	t.Run("judging a draft leaves the hash unchanged", testPlanJudgingADraftLeavesTheHashUnchanged)
+	t.Run("changed lead changes only its country's hash", testPlanChangedLeadChangesOnlyItsCountrySHash)
+}
 
-	t.Run("covered anchors reach the call", func(t *testing.T) {
-		files, cat := planFixture()
-		calls, _, err := planCalls(files, cat, []string{"ML"}, false)
-		if err != nil {
-			t.Fatal(err)
-		}
-		ml := byCode(calls, "ML")
-		// The highest point's property and point, and the judged draft; neither the unjudged draft nor P1622,
-		// which has no derived fact.
-		if want := []string{"P610", "Q1454300", "Q9427"}; !slices.Equal(ml.Covered, want) {
-			t.Errorf("Covered = %v, want %v", ml.Covered, want)
-		}
-		if want := "<covered>P610 Q1454300 Q9427</covered>"; !strings.Contains(ml.Request.User, want) {
-			t.Errorf("the request lacks %q:\n%s", want, ml.Request.User)
-		}
-	})
+func testPlanScopeOver200CallsFails(t *testing.T) {
+	files, cat := planFixture()
+	scope := make([]string, 0, 201)
+	for i := range 201 {
+		scope = append(scope, fmt.Sprintf("%c%c", 'A'+i/26, 'A'+i%26))
+	}
+	_, _, err := planCalls(files, cat, scope, false)
+	if err == nil || !strings.Contains(err.Error(), "at most 200 calls") {
+		t.Fatalf("err = %v, want the 200-call cap", err)
+	}
+}
 
-	t.Run("unchanged inputs hash skips", func(t *testing.T) {
-		files, cat := planFixture()
-		first, _, err := planCalls(files, cat, []string{"DE", "ML"}, false)
-		if err != nil {
-			t.Fatal(err)
-		}
-		files.Calls["ML"] = content.CallRecord{InputsHash: byCode(first, "ML").InputsHash}
-		calls, skipped, err := planCalls(files, cat, []string{"DE", "ML"}, false)
-		if err != nil {
-			t.Fatal(err)
-		}
-		if len(calls) != 1 || calls[0].Code != "DE" || len(skipped) != 1 || skipped[0].Code != "ML" {
-			t.Errorf("calls %v, skipped %v; want a call for DE and ML skipped", codes(calls), codes(skipped))
-		}
-	})
+func testPlanCoveredAnchorsReachTheCall(t *testing.T) {
+	files, cat := planFixture()
+	calls, _ := mustPlan(t, files, cat, []string{"ML"}, false)
+	ml := byCode(calls, "ML")
+	// The highest point's property and point, and the judged draft; neither the unjudged draft nor P1622,
+	// which has no derived fact.
+	if want := []string{"P610", "Q1454300", "Q9427"}; !slices.Equal(ml.Covered, want) {
+		t.Errorf("Covered = %v, want %v", ml.Covered, want)
+	}
+	if want := "<covered>P610 Q1454300 Q9427</covered>"; !strings.Contains(ml.Request.User, want) {
+		t.Errorf("the request lacks %q:\n%s", want, ml.Request.User)
+	}
+}
 
-	t.Run("redraft plans an unchanged call", func(t *testing.T) {
-		files, cat := planFixture()
-		first, _, err := planCalls(files, cat, []string{"ML"}, false)
-		if err != nil {
-			t.Fatal(err)
-		}
-		files.Calls["ML"] = content.CallRecord{InputsHash: first[0].InputsHash}
-		calls, skipped, err := planCalls(files, cat, []string{"ML"}, true)
-		if err != nil {
-			t.Fatal(err)
-		}
-		if len(calls) != 1 || len(skipped) != 0 || calls[0].InputsHash != first[0].InputsHash {
-			t.Errorf("calls %v, skipped %v; want ML planned with its recorded hash", codes(calls), codes(skipped))
-		}
-	})
+func testPlanUnchangedInputsHashSkips(t *testing.T) {
+	files, cat := planFixture()
+	first, _ := mustPlan(t, files, cat, []string{"DE", "ML"}, false)
+	files.Calls["ML"] = content.CallRecord{InputsHash: byCode(first, "ML").InputsHash}
+	calls, skipped := mustPlan(t, files, cat, []string{"DE", "ML"}, false)
+	if len(calls) != 1 || calls[0].Code != "DE" || len(skipped) != 1 || skipped[0].Code != "ML" {
+		t.Errorf("calls %v, skipped %v; want a call for DE and ML skipped", codes(calls), codes(skipped))
+	}
+}
 
-	t.Run("judging a draft leaves the hash unchanged", func(t *testing.T) {
-		files, cat := planFixture()
-		before, _, err := planCalls(files, cat, []string{"ML"}, false)
-		if err != nil {
-			t.Fatal(err)
-		}
-		files.Facts = append(files.Facts, content.Judgement{ID: "fact.ML.Q503823", Status: content.StatusRejected, Hash: "0123456789ab"})
-		after, _, err := planCalls(files, cat, []string{"ML"}, false)
-		if err != nil {
-			t.Fatal(err)
-		}
-		if before[0].InputsHash != after[0].InputsHash {
-			t.Error("judging a draft changed ML's inputs hash")
-		}
-		if !slices.Contains(after[0].Covered, "Q503823") {
-			t.Errorf("Covered = %v lacks the judged draft Q503823", after[0].Covered)
-		}
-	})
+func testPlanRedraftPlansAnUnchangedCall(t *testing.T) {
+	files, cat := planFixture()
+	first, _ := mustPlan(t, files, cat, []string{"ML"}, false)
+	files.Calls["ML"] = content.CallRecord{InputsHash: first[0].InputsHash}
+	calls, skipped := mustPlan(t, files, cat, []string{"ML"}, true)
+	if len(calls) != 1 || len(skipped) != 0 || calls[0].InputsHash != first[0].InputsHash {
+		t.Errorf("calls %v, skipped %v; want ML planned with its recorded hash", codes(calls), codes(skipped))
+	}
+}
 
-	t.Run("changed lead changes only its country's hash", func(t *testing.T) {
-		files, cat := planFixture()
-		before, _, err := planCalls(files, cat, []string{"DE", "ML"}, false)
-		if err != nil {
-			t.Fatal(err)
-		}
-		files.Leads[1].Text = "Timbuktu is an ancient city in Mali."
-		after, _, err := planCalls(files, cat, []string{"DE", "ML"}, false)
-		if err != nil {
-			t.Fatal(err)
-		}
-		if byCode(before, "ML").InputsHash == byCode(after, "ML").InputsHash {
-			t.Error("ML's inputs hash ignores its heritage site's lead")
-		}
-		if byCode(before, "DE").InputsHash != byCode(after, "DE").InputsHash {
-			t.Error("DE's inputs hash changed with ML's lead")
-		}
-	})
+func testPlanJudgingADraftLeavesTheHashUnchanged(t *testing.T) {
+	files, cat := planFixture()
+	before, _ := mustPlan(t, files, cat, []string{"ML"}, false)
+	files.Facts = append(files.Facts, content.Judgement{ID: "fact.ML.Q503823", Status: content.StatusRejected, Hash: "0123456789ab"})
+	after, _ := mustPlan(t, files, cat, []string{"ML"}, false)
+	if before[0].InputsHash != after[0].InputsHash {
+		t.Error("judging a draft changed ML's inputs hash")
+	}
+	if !slices.Contains(after[0].Covered, "Q503823") {
+		t.Errorf("Covered = %v lacks the judged draft Q503823", after[0].Covered)
+	}
+}
+
+func testPlanChangedLeadChangesOnlyItsCountrySHash(t *testing.T) {
+	files, cat := planFixture()
+	before, _ := mustPlan(t, files, cat, []string{"DE", "ML"}, false)
+	files.Leads[1].Text = "Timbuktu is an ancient city in Mali."
+	after, _ := mustPlan(t, files, cat, []string{"DE", "ML"}, false)
+	if byCode(before, "ML").InputsHash == byCode(after, "ML").InputsHash {
+		t.Error("ML's inputs hash ignores its heritage site's lead")
+	}
+	if byCode(before, "DE").InputsHash != byCode(after, "DE").InputsHash {
+		t.Error("DE's inputs hash changed with ML's lead")
+	}
+}
+
+func mustPlan(t *testing.T, files content.Files, cat *country.Catalogue, scope []string, redraft bool) (calls, skipped []call) {
+	t.Helper()
+	calls, skipped, err := planCalls(files, cat, scope, redraft)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return calls, skipped
 }
 
 func codes(calls []call) []string {

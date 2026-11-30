@@ -107,7 +107,6 @@ func runBatch(ctx context.Context, w io.Writer, draft func(context.Context, requ
 // dropReason returns why the batch drops a reply's i-th draft, empty when it keeps it. seen holds the anchors of the
 // reply's earlier drafts, curated the ids a curated entry holds.
 func (c call) dropReason(i int, d replyDraft, seen, curated map[string]bool) string {
-	cites := func(match func(content.Ref) bool) bool { return slices.ContainsFunc(d.Refs, match) }
 	switch {
 	case i >= maxDrafts:
 		return fmt.Sprintf("the reply holds more than %d drafts", maxDrafts)
@@ -117,10 +116,11 @@ func (c call) dropReason(i int, d replyDraft, seen, curated map[string]bool) str
 		return "an earlier draft has the anchor"
 	case d.Anchor == c.Item:
 		return "the anchor is the country's own item; a fact on it takes the property as anchor"
-	case d.Anchor[0] == 'Q' && !cites(func(r content.Ref) bool { return r.Subject == d.Anchor }):
-		return "no cited ref has the anchor as its subject"
-	case d.Anchor[0] == 'P' && !cites(func(r content.Ref) bool { return r.Subject == c.Item && r.Property == d.Anchor }):
-		return "no cited ref on the country's item has the anchor as its property"
+	}
+	if reason := c.uncitedAnchor(d); reason != "" {
+		return reason
+	}
+	switch {
 	case d.Lead != "" && !slices.ContainsFunc(c.Leads, func(l content.Lead) bool { return l.ID == d.Lead }):
 		return fmt.Sprintf("lead %q is not one the call sent", d.Lead)
 	case slices.Contains(c.Covered, d.Anchor):
@@ -133,6 +133,18 @@ func (c call) dropReason(i int, d replyDraft, seen, curated map[string]bool) str
 	}
 	if bad := content.FactCheck(d.Text, d.Refs, c.Statements); len(bad) > 0 {
 		return "fact check: " + strings.Join(bad, "; ")
+	}
+	return ""
+}
+
+// uncitedAnchor returns why no cited ref backs a draft's anchor, empty when one does.
+func (c call) uncitedAnchor(d replyDraft) string {
+	cites := func(match func(content.Ref) bool) bool { return slices.ContainsFunc(d.Refs, match) }
+	switch {
+	case d.Anchor[0] == 'Q' && !cites(func(r content.Ref) bool { return r.Subject == d.Anchor }):
+		return "no cited ref has the anchor as its subject"
+	case d.Anchor[0] == 'P' && !cites(func(r content.Ref) bool { return r.Subject == c.Item && r.Property == d.Anchor }):
+		return "no cited ref on the country's item has the anchor as its property"
 	}
 	return ""
 }
