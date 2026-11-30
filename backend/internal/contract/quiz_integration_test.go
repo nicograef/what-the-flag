@@ -323,36 +323,10 @@ func TestRun(t *testing.T) {
 			http.StatusCreated, nil)
 	})
 
-	st := readState(t, c, s.RunID)
-	if st.ID != s.RunID || st.Name != "Ada Lovelace" || st.Status != "playing" ||
-		st.Score != 0 || st.Result != nil || st.Question == nil || st.Question.Position != 0 {
-		t.Fatalf("first state = %+v", st)
-	}
-	if want := st.ServerNow.Add(quiz.Limit); st.Question.Deadline.After(want) || st.Question.Deadline.Before(st.ServerNow) {
-		t.Fatalf("deadline %v not within 15 s of serving at %v", st.Question.Deadline, st.ServerNow)
-	}
-	if again := readState(t, c, s.RunID); again.Question == nil || *again.Question != *st.Question {
-		t.Fatalf("second read = %+v, want the served question %+v", again.Question, st.Question)
-	}
+	checkFirstState(t, c, s.RunID)
 	pinQuestion(t, s.RunID, 0, "flag_name", "", "DE")
 	decodeGolden[runState](t, "run-playing", c.get("/api/runs/"+s.RunID), http.StatusOK, nil)
-
-	for position := range 2 {
-		var got outcome
-		if position == 0 {
-			ageServed(t, s.RunID, 0)
-			got = decodeGolden[outcome](t, "outcome-correct", c.post("/api/runs/"+s.RunID+"/answers",
-				answerBody{0, new(correctOption(t, s.RunID, 0))}), http.StatusOK, nil)
-		} else {
-			got = answerCorrectly(t, c, s.RunID, position)
-		}
-		if !got.Correct || got.Finished || got.Score != position+1 || got.Position != position {
-			t.Fatalf("correct answer at %d = %+v", position, got)
-		}
-		if next := readState(t, c, s.RunID); next.Question == nil || next.Question.Position != position+1 {
-			t.Fatalf("after answer %d: question = %+v", position, next.Question)
-		}
-	}
+	answerFirstTwo(t, c, s.RunID)
 
 	pinQuestion(t, s.RunID, 2, "regional_language_name", "hsb", "DE")
 	right, wrong := 0, 1
@@ -367,15 +341,7 @@ func TestRun(t *testing.T) {
 	}
 
 	end := decodeGolden[runState](t, "run-finished", c.get("/api/runs/"+s.RunID), http.StatusOK, pinFactCard(t))
-	if end.Status != "finished" || end.Question != nil || end.Result == nil ||
-		end.Result.Score != 2 || end.Result.EndReason != "wrong" || end.Result.Last == nil ||
-		end.Result.GlobalRank < 1 || end.Result.ShareID == "" {
-		t.Fatalf("final state = %+v", end)
-	}
-	if last := end.Result.Last; last.Position != 2 || last.CorrectOption != right ||
-		last.ChosenOption == nil || *last.ChosenOption != wrong {
-		t.Fatalf("last = %+v, want position 2, correct %d, chosen %d", last, right, wrong)
-	}
+	checkFinishedRun(t, end, right, wrong)
 	// The golden pins both flag keys, so only this check tells the pick's flag from the target's.
 	var fact struct {
 		Flag       string  `json:"flag"`
@@ -386,6 +352,57 @@ func TestRun(t *testing.T) {
 	}
 	if fact.ChosenFlag == nil || *fact.ChosenFlag == "" || *fact.ChosenFlag == fact.Flag {
 		t.Fatalf("fact flag %q, chosenFlag %v: want the pick's own flag", fact.Flag, fact.ChosenFlag)
+	}
+}
+
+// checkFirstState checks the first two reads of a fresh run of Ada Lovelace: both serve the question at 0.
+func checkFirstState(t *testing.T, c *client, runID string) {
+	t.Helper()
+	st := readState(t, c, runID)
+	if st.ID != runID || st.Name != "Ada Lovelace" || st.Status != "playing" ||
+		st.Score != 0 || st.Result != nil || st.Question == nil || st.Question.Position != 0 {
+		t.Fatalf("first state = %+v", st)
+	}
+	if want := st.ServerNow.Add(quiz.Limit); st.Question.Deadline.After(want) || st.Question.Deadline.Before(st.ServerNow) {
+		t.Fatalf("deadline %v not within 15 s of serving at %v", st.Question.Deadline, st.ServerNow)
+	}
+	if again := readState(t, c, runID); again.Question == nil || *again.Question != *st.Question {
+		t.Fatalf("second read = %+v, want the served question %+v", again.Question, st.Question)
+	}
+}
+
+// answerFirstTwo answers positions 0 and 1 correctly, the first against its golden, and checks each serves the next.
+func answerFirstTwo(t *testing.T, c *client, runID string) {
+	t.Helper()
+	for position := range 2 {
+		var got outcome
+		if position == 0 {
+			ageServed(t, runID, 0)
+			got = decodeGolden[outcome](t, "outcome-correct", c.post("/api/runs/"+runID+"/answers",
+				answerBody{0, new(correctOption(t, runID, 0))}), http.StatusOK, nil)
+		} else {
+			got = answerCorrectly(t, c, runID, position)
+		}
+		if !got.Correct || got.Finished || got.Score != position+1 || got.Position != position {
+			t.Fatalf("correct answer at %d = %+v", position, got)
+		}
+		if next := readState(t, c, runID); next.Question == nil || next.Question.Position != position+1 {
+			t.Fatalf("after answer %d: question = %+v", position, next.Question)
+		}
+	}
+}
+
+// checkFinishedRun checks a run that ended with score 2 on option wrong of the question at 2, whose answer is right.
+func checkFinishedRun(t *testing.T, end runState, right, wrong int) {
+	t.Helper()
+	if end.Status != "finished" || end.Question != nil || end.Result == nil ||
+		end.Result.Score != 2 || end.Result.EndReason != "wrong" || end.Result.Last == nil ||
+		end.Result.GlobalRank < 1 || end.Result.ShareID == "" {
+		t.Fatalf("final state = %+v", end)
+	}
+	if last := end.Result.Last; last.Position != 2 || last.CorrectOption != right ||
+		last.ChosenOption == nil || *last.ChosenOption != wrong {
+		t.Fatalf("last = %+v, want position 2, correct %d, chosen %d", last, right, wrong)
 	}
 }
 

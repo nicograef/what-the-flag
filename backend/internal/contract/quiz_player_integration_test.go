@@ -139,16 +139,17 @@ func TestMe(t *testing.T) {
 	}
 
 	playScore(t, c, map[string]any{"name": "me"}, 1)
-	got := decodeGolden[me](t, "me", c.get("/api/me"), http.StatusOK, nil)
-	if got.LastName == nil || *got.LastName != "me" || got.Best == nil || *got.Best != 1 ||
-		got.WorldRank == nil || *got.WorldRank < 1 || got.WorldBest == nil || *got.WorldBest != 1 {
-		t.Fatalf("/api/me after a run = %+v", got)
-	}
+	wantMe(t, "after a run", decodeGolden[me](t, "me", c.get("/api/me"), http.StatusOK, nil), "me", 1)
 
 	playScore(t, c, map[string]any{"name": "again"}, 2)
-	got = decode[me](t, c.get("/api/me"), http.StatusOK)
-	if got.LastName == nil || *got.LastName != "again" || got.Best == nil || *got.Best != 2 ||
-		got.WorldRank == nil || got.WorldBest == nil || *got.WorldBest != 2 {
-		t.Fatalf("/api/me after a better run = %+v, want its name, best 2 and world best 2", got)
+	wantMe(t, "after a better run", decode[me](t, c.get("/api/me"), http.StatusOK), "again", 2)
+}
+
+// wantMe fails unless got holds name as the last name, best as best and world best, and a world rank.
+func wantMe(t *testing.T, after string, got me, name string, best int) {
+	t.Helper()
+	if got.LastName == nil || *got.LastName != name || got.Best == nil || *got.Best != best ||
+		got.WorldRank == nil || *got.WorldRank < 1 || got.WorldBest == nil || *got.WorldBest != best {
+		t.Fatalf("/api/me %s = %+v, want name %q, best and world best %d and a world rank", after, got, name, best)
 	}
 }

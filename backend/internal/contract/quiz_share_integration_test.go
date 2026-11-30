@@ -4,6 +4,7 @@ package contract
 
 import (
 	"bytes"
+	"context"
 	"image"
 	_ "image/png"
 	"io"
@@ -69,7 +70,8 @@ func playingShare(t *testing.T, srv *httptest.Server) string {
 // hideSharer runs make hide's statement, given the share id.
 func hideSharer(t *testing.T, shareID string) {
 	t.Helper()
-	if _, err := postgres.TestPool(t).Exec(t.Context(),
+	// Tests call hideSharer in Cleanup, which runs after the test's context is canceled.
+	if _, err := postgres.TestPool(t).Exec(context.WithoutCancel(t.Context()),
 		`UPDATE runs SET hidden = true WHERE player_id IN (SELECT player_id FROM runs WHERE $1 IN (id, share_id))`,
 		shareID); err != nil {
 		t.Fatalf("hide sharer: %v", err)
@@ -114,14 +116,7 @@ func TestSharePreviewImage(t *testing.T) {
 			if bytes.Equal(png, expectPreview(t, c.get(path+other))) {
 				t.Fatalf("%s: %q answers the same image as %q", tt.file, other, tt.query)
 			}
-			if dir := os.Getenv("PREVIEW_DIR"); dir != "" {
-				if err := os.MkdirAll(dir, 0o750); err != nil { //nolint:gosec // G703: PREVIEW_DIR is the developer's output directory.
-					t.Fatalf("create %s: %v", dir, err)
-				}
-				if err := os.WriteFile(filepath.Join(dir, tt.file), png, 0o600); err != nil { //nolint:gosec // G703: as MkdirAll.
-					t.Fatalf("write %s: %v", tt.file, err)
-				}
-			}
+			savePreview(t, tt.file, png)
 		}
 	})
 	t.Run("not_found", func(t *testing.T) {
@@ -197,6 +192,21 @@ func TestSharePreviewPage(t *testing.T) {
 	})
 }
 
+// savePreview writes png to file in the directory PREVIEW_DIR names, if it names one.
+func savePreview(t *testing.T, file string, png []byte) {
+	t.Helper()
+	dir := os.Getenv("PREVIEW_DIR")
+	if dir == "" {
+		return
+	}
+	if err := os.MkdirAll(dir, 0o750); err != nil { //nolint:gosec // G703: PREVIEW_DIR is the developer's output directory.
+		t.Fatalf("create %s: %v", dir, err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, file), png, 0o600); err != nil { //nolint:gosec // G703: as MkdirAll.
+		t.Fatalf("write %s: %v", file, err)
+	}
+}
+
 // expectPage checks a preview page answer's status, headers and noindex. It returns the page's lang and
 // its metas by property or name, with the canonical link's href as "canonical".
 func expectPage(t *testing.T, resp *http.Response, status int) (string, map[string]string) {
@@ -215,6 +225,15 @@ func expectPage(t *testing.T, resp *http.Response, status int) (string, map[stri
 	if err != nil {
 		t.Fatalf("parse page: %v", err)
 	}
+	lang, metas := pageMetas(doc)
+	if metas["robots"] != "noindex" {
+		t.Fatalf("robots = %q, want noindex", metas["robots"])
+	}
+	return lang, metas
+}
+
+// pageMetas returns a page's lang and its metas by property or name, with the canonical link's href as "canonical".
+func pageMetas(doc *html.Node) (string, map[string]string) {
 	lang, metas := "", map[string]string{}
 	for n := range doc.Descendants() {
 		if n.Type != html.ElementNode {
@@ -234,9 +253,6 @@ func expectPage(t *testing.T, resp *http.Response, status int) (string, map[stri
 		case n.DataAtom == atom.Link && attr["rel"] == "canonical":
 			metas["canonical"] = attr["href"]
 		}
-	}
-	if metas["robots"] != "noindex" {
-		t.Fatalf("robots = %q, want noindex", metas["robots"])
 	}
 	return lang, metas
 }

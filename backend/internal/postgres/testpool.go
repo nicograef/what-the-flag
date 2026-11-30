@@ -21,7 +21,8 @@ func TestPool(tb testing.TB) *pgxpool.Pool {
 	if err != nil {
 		tb.Fatalf("test database: %v", err)
 	}
-	pool, err := NewPool(tb.Context(), dbURL)
+	// A Cleanup may open a pool, and Cleanup runs after the test's context is canceled.
+	pool, err := NewPool(context.WithoutCancel(tb.Context()), dbURL)
 	if err != nil {
 		tb.Fatalf("test database: %v", err)
 	}
