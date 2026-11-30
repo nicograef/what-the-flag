@@ -73,91 +73,132 @@ func (s space) defensible(c Case) map[string]bool {
 	return s.defensibleOf(c)
 }
 
+// codeSet is a set of codes.
+type codeSet map[string]bool
+
+func (set codeSet) add(vs ...string) {
+	for _, v := range vs {
+		set[v] = true
+	}
+}
+
 func (s space) defensibleOf(c Case) map[string]bool {
 	target := s.byCode[c.Target]
+	switch a := c.Type.Answer; {
+	case a == AttrNeighbour:
+		return s.neighbourDefensible(target)
+	case a.identifiesCountry():
+		return s.countryDefensible(c, target)
+	}
+	return s.valueDefensible(c, target)
+}
+
+// neighbourDefensible returns the defensible options of a neighbour case: the target, its borders, blocked or
+// not, and every country sharing a name word with it.
+func (s space) neighbourDefensible(target *country.Country) codeSet {
+	out := codeSet{}
+	out.add(target.Code)
+	out.add(target.Borders...)
+	out.add(target.BlockedBorders...)
+	for _, o := range s.cat.pool {
+		if namesShareWord(target, &o) {
+			out.add(o.Code)
+		}
+	}
+	return out
+}
+
+// countryDefensible returns the defensible options of a case whose answer is a country.
+func (s space) countryDefensible(c Case, target *country.Country) codeSet {
 	a := c.Type.Answer
-	out := map[string]bool{}
-	add := func(vs ...string) {
-		for _, v := range vs {
-			out[v] = true
+	out := codeSet{}
+	if c.Type.Prompt.identifiesCountry() || a != AttrName {
+		out.add(target.Code)
+	}
+	switch c.Type.Prompt {
+	case AttrCurrency:
+		s.addPoolCodes(out, s.currencyArguable(c.Prompt))
+	case AttrRegion:
+		s.addPoolCodes(out, func(o *country.Country) bool {
+			return o.Region == c.Prompt || slices.Contains(o.OtherRegions, c.Prompt)
+		})
+	case AttrCallingCode:
+		if a == AttrName {
+			s.addPoolCodes(out, func(o *country.Country) bool {
+				return o.CallingCode == c.Prompt || o.CallingCode == "" || slices.Contains(o.BlockedCallingCodes, c.Prompt)
+			})
+		}
+	case AttrRegionalLanguage:
+		s.addPoolCodes(out, s.languageArguable(c.Prompt))
+	case AttrName, AttrFlag, AttrCapital, AttrLanguage, AttrNeighbour:
+	}
+	if c.Type.Prompt == AttrFlag || a == AttrFlag {
+		out.add(target.Lookalikes...)
+	}
+	return out
+}
+
+// addPoolCodes adds the code of every pool country that arguable reports true for.
+func (s space) addPoolCodes(out codeSet, arguable func(*country.Country) bool) {
+	for i := range s.cat.pool {
+		if arguable(&s.cat.pool[i]) {
+			out.add(s.cat.pool[i].Code)
 		}
 	}
-	flag := c.Type.Prompt == AttrFlag || c.Type.Answer == AttrFlag
-	if a == AttrNeighbour {
-		add(target.Code)
-		add(target.Borders...)
-		add(target.BlockedBorders...)
-		for _, o := range s.cat.pool {
-			if namesShareWord(target, &o) {
-				add(o.Code)
-			}
-		}
-		return out
+}
+
+// currencyArguable reports whether a country holds a currency showing the unit of code or in its family.
+func (s space) currencyArguable(code string) func(*country.Country) bool {
+	unit := s.text(AttrCurrency, code)
+	family := s.cat.Family(country.LabelCurrency, code)
+	return func(o *country.Country) bool {
+		return slices.ContainsFunc(o.Currencies, func(own string) bool {
+			return s.text(AttrCurrency, own) == unit || s.cat.Family(country.LabelCurrency, own) == family
+		})
 	}
-	if a.identifiesCountry() {
-		if c.Type.Prompt.identifiesCountry() || a != AttrName {
-			add(target.Code)
-		}
-		if c.Type.Prompt == AttrCurrency {
-			unit := s.text(AttrCurrency, c.Prompt)
-			family := s.cat.Family(country.LabelCurrency, c.Prompt)
-			for _, o := range s.cat.pool {
-				for _, own := range o.Currencies {
-					if s.text(AttrCurrency, own) == unit || s.cat.Family(country.LabelCurrency, own) == family {
-						add(o.Code)
-					}
-				}
-			}
-		}
-		if c.Type.Prompt == AttrRegion {
-			for _, o := range s.cat.pool {
-				if o.Region == c.Prompt || slices.Contains(o.OtherRegions, c.Prompt) {
-					add(o.Code)
-				}
-			}
-		}
-		if c.Type.Prompt == AttrCallingCode && a == AttrName {
-			for _, o := range s.cat.pool {
-				if o.CallingCode == c.Prompt || o.CallingCode == "" || slices.Contains(o.BlockedCallingCodes, c.Prompt) {
-					add(o.Code)
-				}
-			}
-		}
-		if c.Type.Prompt == AttrRegionalLanguage {
-			family := s.cat.Family(country.LabelLanguage, c.Prompt)
-			holds := func(l string) bool {
-				return l == c.Prompt || (family != "" && s.cat.Family(country.LabelLanguage, l) == family)
-			}
-			for _, o := range s.cat.pool {
-				if slices.ContainsFunc(o.Languages, holds) || slices.ContainsFunc(o.RegionalLanguages, holds) || slices.ContainsFunc(o.BlockedLanguages, holds) {
-					add(o.Code)
-				}
-			}
-		}
-		if flag {
-			add(target.Lookalikes...)
-		}
-		return out
+}
+
+// languageArguable reports whether any language list of a country holds lang or a language of its family.
+func (s space) languageArguable(lang string) func(*country.Country) bool {
+	family := s.cat.Family(country.LabelLanguage, lang)
+	holds := func(l string) bool {
+		return l == lang || (family != "" && s.cat.Family(country.LabelLanguage, l) == family)
 	}
+	return func(o *country.Country) bool {
+		return slices.ContainsFunc(o.Languages, holds) || slices.ContainsFunc(o.RegionalLanguages, holds) || slices.ContainsFunc(o.BlockedLanguages, holds)
+	}
+}
+
+// valueDefensible returns the defensible options of a case whose answer is a value of the target.
+func (s space) valueDefensible(c Case, target *country.Country) codeSet {
+	a := c.Type.Answer
+	out := codeSet{}
 	switch a {
 	case AttrRegion:
-		add(target.Region)
-		add(target.OtherRegions...)
+		out.add(target.Region)
+		out.add(target.OtherRegions...)
 	case AttrLanguage:
-		add(target.Languages...)
-		add(target.RegionalLanguages...)
-		add(target.BlockedLanguages...)
+		out.add(target.Languages...)
+		out.add(target.RegionalLanguages...)
+		out.add(target.BlockedLanguages...)
 	case AttrCurrency:
-		add(target.Currencies...)
+		out.add(target.Currencies...)
 	case AttrCallingCode:
-		add(target.CallingCode)
+		out.add(target.CallingCode)
 	case AttrName, AttrFlag, AttrCapital, AttrRegionalLanguage, AttrNeighbour:
 	}
 	if c.Type.Prompt == AttrFlag {
 		for _, code := range target.Lookalikes {
-			add(values(s.byCode[code], a)...)
+			out.add(values(s.byCode[code], a)...)
 		}
 	}
+	s.addFamilies(out, a)
+	return out
+}
+
+// addFamilies adds every pool currency, or every pool language for a language answer, in the family of a value
+// already in out.
+func (s space) addFamilies(out codeSet, a Attr) {
 	kind := a.LabelKind()
 	families := map[string]bool{}
 	for v := range out {
@@ -165,23 +206,20 @@ func (s space) defensibleOf(c Case) map[string]bool {
 			families[f] = true
 		}
 	}
+	if len(families) == 0 {
+		return
+	}
 	for _, o := range s.cat.pool {
-		if len(families) == 0 {
-			break
-		}
 		lists := [][]string{o.Currencies}
 		if a == AttrLanguage {
 			lists = [][]string{o.Languages, o.RegionalLanguages, o.BlockedLanguages}
 		}
-		for _, list := range lists {
-			for _, v := range list {
-				if families[s.cat.Family(kind, v)] {
-					add(v)
-				}
+		for _, v := range slices.Concat(lists...) {
+			if families[s.cat.Family(kind, v)] {
+				out.add(v)
 			}
 		}
 	}
-	return out
 }
 
 // paysWith reports whether every currency of o shows the unit label of code.
@@ -228,35 +266,44 @@ func (s space) problems(q Question) []string {
 	if namesCapital(q.Type) && nameCapitalShareWord(s.byCode[q.Target]) {
 		add("type %s gives %s away: its name and capital share a word", q.Type.ID(), q.Target)
 	}
-	a := q.Type.Answer
-	kind := a.LabelKind()
-	flag := a.identifiesCountry() && (q.Type.Prompt == AttrFlag || q.Type.Answer == AttrFlag)
-	for i, o := range q.Options {
-		switch {
-		case i == q.Correct:
-		case !q.Type.Not && def[o]:
-			add("wrong option %s is defensible", o)
-		case q.Type.Not && !s.holds(c, o):
-			add("wrong option %s of a NOT question does not hold", o)
-		}
-		l := s.text(a, o)
-		if l.De == "" || l.En == "" {
-			add("option %s lacks a de or en label", o)
-		}
-		for _, p := range q.Options[:i] {
-			pl := s.text(a, p)
-			if l.De == pl.De || l.En == pl.En {
-				add("options %s and %s share a text", p, o)
-			}
-			if f := s.cat.Family(kind, o); f != "" && f == s.cat.Family(kind, p) {
-				add("options %s and %s share family %s", p, o, f)
-			}
-			if flag && slices.Contains(s.byCode[o].Lookalikes, p) {
-				add("options %s and %s are look-alikes", p, o)
-			}
-		}
+	for i := range q.Options {
+		s.optionProblems(add, q, def, i)
 	}
 	return out
+}
+
+// optionProblems adds the rules q's option i breaks, alone or with an earlier option; def is q's defensible set.
+func (s space) optionProblems(add func(string, ...any), q Question, def map[string]bool, i int) {
+	o := q.Options[i]
+	switch c := (Case{Type: q.Type, Target: q.Target, Prompt: q.Prompt}); {
+	case i == q.Correct:
+	case !q.Type.Not && def[o]:
+		add("wrong option %s is defensible", o)
+	case q.Type.Not && !s.holds(c, o):
+		add("wrong option %s of a NOT question does not hold", o)
+	}
+	if l := s.text(q.Type.Answer, o); l.De == "" || l.En == "" {
+		add("option %s lacks a de or en label", o)
+	}
+	for _, p := range q.Options[:i] {
+		s.pairProblems(add, q.Type, p, o)
+	}
+}
+
+// pairProblems adds the rules two options p and o of a question of type ty break together.
+func (s space) pairProblems(add func(string, ...any), ty QuestionType, p, o string) {
+	a := ty.Answer
+	kind := a.LabelKind()
+	if l, pl := s.text(a, o), s.text(a, p); l.De == pl.De || l.En == pl.En {
+		add("options %s and %s share a text", p, o)
+	}
+	if f := s.cat.Family(kind, o); f != "" && f == s.cat.Family(kind, p) {
+		add("options %s and %s share family %s", p, o, f)
+	}
+	flag := a.identifiesCountry() && (ty.Prompt == AttrFlag || a == AttrFlag)
+	if flag && slices.Contains(s.byCode[o].Lookalikes, p) {
+		add("options %s and %s are look-alikes", p, o)
+	}
 }
 
 // namesCapital reports whether a type pairs a name with a capital, the types the giveaway rule covers.
@@ -305,86 +352,15 @@ func TestQuestionSpace(t *testing.T) {
 	var ineligible []string
 	for _, c := range cases {
 		name := fmt.Sprintf("%s %s [%s]", c.Type.ID(), c.Target, c.Prompt)
-		if c.Type.Answer == AttrNeighbour && slices.Contains([]string{"XK", "PS", "TW"}, c.Target) {
-			t.Errorf("%s: XK, PS and TW have no undisputed land border", name)
-		}
-		// A NOT currency case shows the first code of its unit and asks about a country that arguably pays with
-		// no currency of that unit, on a continent where at least three countries pay with it.
-		if c.Type.Prompt == AttrCurrency && c.Type.Not {
-			target, unit := s.byCode[c.Target], s.text(AttrCurrency, c.Prompt)
-			onContinent := 0
-			for _, o := range cat.pool {
-				if o.Region == target.Region && s.paysWith(&o, c.Prompt) {
-					onContinent++
-				}
-				for _, own := range o.Currencies {
-					if s.text(AttrCurrency, own) == unit && own < c.Prompt {
-						t.Errorf("%s: %s of %s shows the same unit and sorts first", name, own, o.Code)
-					}
-				}
-			}
-			if s.defensible(c)[c.Target] || onContinent < 3 {
-				t.Errorf("%s: target defensible %t, %d countries of its continent pay with the unit", name, s.defensible(c)[c.Target], onContinent)
-			}
-		}
-		// A referring calling code names one country: exactly one holds it and none blocks it.
-		if c.Type.Prompt == AttrCallingCode && c.Type.Answer != AttrName {
-			var holders, blockers []string
-			for _, o := range cat.pool {
-				if o.CallingCode == c.Prompt {
-					holders = append(holders, o.Code)
-				}
-				if slices.Contains(o.BlockedCallingCodes, c.Prompt) {
-					blockers = append(blockers, o.Code)
-				}
-			}
-			if !slices.Equal(holders, []string{c.Target}) || len(blockers) > 0 {
-				t.Errorf("%s: prompt held by %v and blocked by %v, so it names no one country", name, holders, blockers)
-			}
-		}
+		s.checkCaseRules(t, c, name)
 		sets := candidates(cat, cat.pool, c, c.Type.Tier)
-		for _, v := range sets.True {
-			if !s.holds(c, v) {
-				t.Errorf("%s: true code %s does not hold", name, v)
-			}
-		}
-		def := s.defensible(c)
-		got := map[string]bool{}
-		for _, v := range slices.Concat(sets.True, sets.Contested) {
-			got[v] = true
-		}
-		if !maps.Equal(got, def) {
-			t.Errorf("%s: true ∪ contested %v, want the defensible set %v", name, slices.Sorted(maps.Keys(got)), slices.Sorted(maps.Keys(def)))
-		}
-		n := 0
-		for _, group := range sets.False {
-			n += len(group)
-			for _, v := range group {
-				if def[v] {
-					t.Errorf("%s: false candidate %s is defensible", name, v)
-				}
-			}
-		}
+		n := s.checkSets(t, c, name, sets)
 		// Region types have five continents, so every case of theirs is thin.
 		if n < 6 && c.Type.Answer != AttrRegion {
 			thin[c.Type.ID()] = append(thin[c.Type.ID()], c.Target+c.Prompt)
 		}
-		q, ok := Draw(cat, c, c.Type.Tier, newRand(1))
-		short := n < 3
-		if c.Type.Not {
-			short = len(sets.True) < 3 || (!c.Type.valuePrompt() && n == 0)
-		}
-		switch {
-		case !ok && short:
-			// Too few false candidates make a case ineligible; Generate then asks another type.
+		if !s.checkDraw(t, c, name, sets, n) {
 			ineligible = append(ineligible, strings.TrimSuffix(name, " []"))
-			continue
-		case !ok:
-			t.Errorf("%s: no question, though %d true and %d false candidates remain", name, len(sets.True), n)
-			continue
-		}
-		for _, p := range s.problems(q) {
-			t.Errorf("%s: %+v: %s", name, q, p)
 		}
 	}
 	t.Logf("%d cases", len(cases))
@@ -394,6 +370,103 @@ func TestQuestionSpace(t *testing.T) {
 	for _, id := range slices.Sorted(maps.Keys(thin)) {
 		t.Logf("%s: %d cases with fewer than 6 candidates: %v", id, len(thin[id]), thin[id])
 	}
+}
+
+// checkCaseRules checks c against the rules of its prompt and answer kind.
+func (s space) checkCaseRules(t *testing.T, c Case, name string) {
+	t.Helper()
+	if c.Type.Answer == AttrNeighbour && slices.Contains([]string{"XK", "PS", "TW"}, c.Target) {
+		t.Errorf("%s: XK, PS and TW have no undisputed land border", name)
+	}
+	if c.Type.Prompt == AttrCurrency && c.Type.Not {
+		s.checkNotCurrencyCase(t, c, name)
+	}
+	// A referring calling code names one country: exactly one holds it and none blocks it.
+	if c.Type.Prompt == AttrCallingCode && c.Type.Answer != AttrName {
+		var holders, blockers []string
+		for _, o := range s.cat.pool {
+			if o.CallingCode == c.Prompt {
+				holders = append(holders, o.Code)
+			}
+			if slices.Contains(o.BlockedCallingCodes, c.Prompt) {
+				blockers = append(blockers, o.Code)
+			}
+		}
+		if !slices.Equal(holders, []string{c.Target}) || len(blockers) > 0 {
+			t.Errorf("%s: prompt held by %v and blocked by %v, so it names no one country", name, holders, blockers)
+		}
+	}
+}
+
+// checkNotCurrencyCase checks that a NOT currency case shows the first code of its unit and asks about a country
+// that arguably pays with no currency of that unit, on a continent where at least three countries pay with it.
+func (s space) checkNotCurrencyCase(t *testing.T, c Case, name string) {
+	t.Helper()
+	target, unit := s.byCode[c.Target], s.text(AttrCurrency, c.Prompt)
+	onContinent := 0
+	for _, o := range s.cat.pool {
+		if o.Region == target.Region && s.paysWith(&o, c.Prompt) {
+			onContinent++
+		}
+		for _, own := range o.Currencies {
+			if s.text(AttrCurrency, own) == unit && own < c.Prompt {
+				t.Errorf("%s: %s of %s shows the same unit and sorts first", name, own, o.Code)
+			}
+		}
+	}
+	if s.defensible(c)[c.Target] || onContinent < 3 {
+		t.Errorf("%s: target defensible %t, %d countries of its continent pay with the unit", name, s.defensible(c)[c.Target], onContinent)
+	}
+}
+
+// checkSets checks c's candidate sets against the defensible set and returns the number of false candidates.
+func (s space) checkSets(t *testing.T, c Case, name string, sets optionSets) int {
+	t.Helper()
+	for _, v := range sets.True {
+		if !s.holds(c, v) {
+			t.Errorf("%s: true code %s does not hold", name, v)
+		}
+	}
+	def := s.defensible(c)
+	got := map[string]bool{}
+	for _, v := range slices.Concat(sets.True, sets.Contested) {
+		got[v] = true
+	}
+	if !maps.Equal(got, def) {
+		t.Errorf("%s: true ∪ contested %v, want the defensible set %v", name, slices.Sorted(maps.Keys(got)), slices.Sorted(maps.Keys(def)))
+	}
+	n := 0
+	for _, group := range sets.False {
+		n += len(group)
+		for _, v := range group {
+			if def[v] {
+				t.Errorf("%s: false candidate %s is defensible", name, v)
+			}
+		}
+	}
+	return n
+}
+
+// checkDraw draws c and checks the question; it reports false for a case too short of n false candidates to draw,
+// which Generate then skips for another type.
+func (s space) checkDraw(t *testing.T, c Case, name string, sets optionSets, n int) bool {
+	t.Helper()
+	q, ok := Draw(s.cat, c, c.Type.Tier, newRand(1))
+	short := n < 3
+	if c.Type.Not {
+		short = len(sets.True) < 3 || (!c.Type.valuePrompt() && n == 0)
+	}
+	switch {
+	case !ok && short:
+		return false
+	case !ok:
+		t.Errorf("%s: no question, though %d true and %d false candidates remain", name, len(sets.True), n)
+		return true
+	}
+	for _, p := range s.problems(q) {
+		t.Errorf("%s: %+v: %s", name, q, p)
+	}
+	return true
 }
 
 // TestGiveaways pins the giveaway rule: it skips exactly the targets whose name and capital share a word, for both
