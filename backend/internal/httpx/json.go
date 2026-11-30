@@ -3,6 +3,7 @@ package httpx
 import (
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
 	"net/http"
 )
@@ -10,11 +11,16 @@ import (
 const maxBodyBytes = 1 << 20
 
 // WriteJSON writes v as a JSON response with the given status.
+// A value that does not marshal is a bug: WriteJSON panics before writing, and Recover answers 500.
 func WriteJSON(w http.ResponseWriter, status int, v any) {
+	body, err := json.Marshal(v)
+	if err != nil {
+		panic(fmt.Errorf("marshal response: %w", err))
+	}
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(status)
 	// The status is sent; a failed write means the client went away.
-	_ = json.NewEncoder(w).Encode(v)
+	_, _ = w.Write(append(body, '\n'))
 }
 
 // ReadJSON decodes the request body into dst. It caps the body at 1 MiB and
