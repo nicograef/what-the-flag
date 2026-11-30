@@ -1,8 +1,7 @@
 import type { ReactNode } from "react";
 import { contactEmail, messages } from "@/features/legal/messages";
+import { sectionTitle } from "@/features/legal/section-title";
 import { useMessages } from "@/lib/i18n/messages";
-
-const sectionTitle = "text-[15px] font-extrabold text-emphasis";
 
 /** The privacy notice: what the site processes, why, and how to reach the owner. */
 export function PrivacyPage(): ReactNode {

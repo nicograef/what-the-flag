@@ -1,7 +1,7 @@
 import { createBrowserRouter, type RouteObject } from "react-router";
-import { CreditsPage } from "@/app/credits-page";
 import { Layout } from "@/app/layout";
 import { NotFoundPage } from "@/app/not-found-page";
+import { CreditsPage } from "@/features/legal/credits-page";
 import { PrivacyPage } from "@/features/legal/privacy-page";
 import { LeaderboardPage } from "@/features/leaderboard/leaderboard-page";
 import { HomePage } from "@/features/play/home-page";
