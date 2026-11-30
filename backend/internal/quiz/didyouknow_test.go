@@ -19,7 +19,6 @@ func dykSet(id string) country.PhraseSet {
 
 func dykRunID(i int) RunID { return RunID{15: byte(i)} }
 
-// picked returns the ID of the card PickDidYouKnow gives target in run id, "" for no card.
 func picked(t *testing.T, target *country.Country, id RunID) string {
 	t.Helper()
 	card := PickDidYouKnow(target, id)

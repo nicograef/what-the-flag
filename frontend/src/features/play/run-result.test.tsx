@@ -38,7 +38,6 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-/** The learning card, found by its accessible name. */
 function learningCard(): Promise<HTMLElement> {
   return screen.findByRole("region", { name: "Die verpasste Frage" }, slow);
 }
@@ -407,7 +406,6 @@ it("plays again under the same name on a fresh run", async () => {
   );
 });
 
-/** Plays one correct answer and one miss, then opens the share sheet from the result. */
 async function shareAfterOne(
   user: ReturnType<typeof renderRoute>["user"],
 ): Promise<void> {
@@ -419,7 +417,6 @@ async function shareAfterOne(
 const sharedText = (shareId: string): string =>
   `Ada schafft 1 in Folge bei What The Flag. Und du?\n${window.location.origin}/s/${shareId}`;
 
-/** Installs a system share sheet that settles with `outcome`, for the length of `body`. */
 async function withShare(
   outcome: () => Promise<void>,
   body: (share: Mock<(data: ShareData) => Promise<void>>) => Promise<void>,

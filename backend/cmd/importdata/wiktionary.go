@@ -32,7 +32,6 @@ var phraseEntries = []phraseEntry{
 
 const wiktionarySourceName = "Wiktionary"
 
-// wiktionaryPage is one vendored entry: its manifest row and its rendered translations section.
 type wiktionaryPage struct {
 	entry, revision, url string
 	html                 []byte
@@ -84,13 +83,11 @@ func readTerms(table *html.Node, key string, tables phraseTables) {
 	r.walk(table)
 }
 
-// termRef is the code and index of a term in a phraseTables.
 type termRef struct {
 	code string
 	i    int
 }
 
-// termReader walks one translation table.
 type termReader struct {
 	key    string
 	tables phraseTables
@@ -125,7 +122,6 @@ func (r *termReader) walk(n *html.Node) {
 	}
 }
 
-// addTransliteration gives tr to each term it belongs to that has none yet.
 func (r *termReader) addTransliteration(tr string) {
 	for _, ref := range r.last {
 		if t := &r.tables[ref.code][r.key][ref.i]; t.tr == "" {
@@ -135,7 +131,6 @@ func (r *termReader) addTransliteration(tr string) {
 	r.last = nil
 }
 
-// addTerm adds a term span's word, joining it to the terms before it when a slash made it their variant.
 func (r *termReader) addTerm(c *html.Node) {
 	code := attr(c, "lang")
 	if r.tables[code] == nil {
@@ -185,7 +180,6 @@ func termWord(span *html.Node) string {
 	return shown
 }
 
-// withoutMarks decomposes s and drops its combining marks.
 func withoutMarks(s string) string {
 	return strings.Map(func(r rune) rune {
 		if unicode.Is(unicode.Mn, r) {
@@ -195,7 +189,6 @@ func withoutMarks(s string) string {
 	}, norm.NFD.String(s))
 }
 
-// text returns a node's text content with its whitespace collapsed.
 func text(n *html.Node) string {
 	var b strings.Builder
 	for d := range n.Descendants() {
@@ -206,7 +199,6 @@ func text(n *html.Node) string {
 	return strings.Join(strings.Fields(b.String()), " ")
 }
 
-// wiktionaryCode returns the code and script Wiktionary lists a catalogue language under.
 func wiktionaryCode(codes map[string]content.WiktionaryCode, lang string) content.WiktionaryCode {
 	if wc, ok := codes[lang]; ok {
 		return wc
@@ -214,9 +206,8 @@ func wiktionaryCode(codes map[string]content.WiktionaryCode, lang string) conten
 	return content.WiktionaryCode{Code: lang}
 }
 
-// phraseWords returns the first listed term per word key, in card order, of a Wiktionary code in its script, if it names one.
-// A Cyrillic term without a transliteration takes the Latin term its row lists at the same position, as Serbo-Croatian
-// lists both alphabets.
+// phraseWords gives a Cyrillic term without a transliteration the Latin term its row lists at the same position, as
+// Serbo-Croatian lists both alphabets.
 func phraseWords(tables phraseTables, wc content.WiktionaryCode) []country.Word {
 	var words []country.Word
 	for _, e := range phraseEntries {
@@ -333,7 +324,6 @@ func derivePhraseSets(src sources, tables phraseTables, languages []string) ([]c
 	return items, p
 }
 
-// phraseLanguages returns the pool's official and regional languages, sorted.
 func phraseLanguages(ds country.Dataset) []string {
 	set := map[string]bool{}
 	for _, c := range ds.Countries {

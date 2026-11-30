@@ -9,13 +9,12 @@ import (
 	"github.com/anthropics/anthropic-sdk-go/v2/option"
 )
 
-// The call settings of every fact call.
 const (
 	maxTokens = 4000 // per call, thinking included
 	effort    = anthropic.OutputConfigEffortMedium
 )
 
-// request is one fact call as the model receives it, and the country it drafts for, which the model never receives.
+// request carries the country it drafts for, which the model never receives.
 type request struct {
 	Code   string
 	System string
@@ -23,14 +22,13 @@ type request struct {
 	Schema map[string]any
 }
 
-// anthropicModel calls the Claude API with the key from the environment. Its methods are passed as funcs, so tests
-// fake the external, paid model with plain functions.
+// anthropicModel's methods are passed as funcs, so tests fake the external, paid model with plain functions.
 type anthropicModel struct {
 	client anthropic.Client
 	id     string
 }
 
-// countTokens returns the input tokens of a request from the free token-counting endpoint.
+// countTokens uses the free token-counting endpoint.
 func (m anthropicModel) countTokens(ctx context.Context, req request) (int64, error) {
 	res, err := m.client.Messages.CountTokens(ctx, anthropic.MessageCountTokensParams{
 		Model:        m.id,
@@ -45,9 +43,8 @@ func (m anthropicModel) countTokens(ctx context.Context, req request) (int64, er
 	return res.InputTokens, nil
 }
 
-// draft sends a request as a paid call and returns the reply's text. Any stop reason but end_turn, a refusal or a max_tokens cut among them, fails the call,
-// as there is no server-side fallback. It never retries: a failed call stops the batch, and a rerun resumes after the
-// recorded calls.
+// draft fails on any stop reason but end_turn, as there is no server-side fallback. It never retries: a rerun resumes
+// after the recorded calls.
 func (m anthropicModel) draft(ctx context.Context, req request) (string, error) {
 	msg, err := m.client.Messages.New(ctx, messageParams(m.id, req), option.WithMaxRetries(0)) // a retry after a lost response would bill the call twice
 	if err != nil {
@@ -65,7 +62,6 @@ func (m anthropicModel) draft(ctx context.Context, req request) (string, error) 
 	return text.String(), nil
 }
 
-// messageParams is the paid call of a request.
 func messageParams(modelID string, req request) anthropic.MessageNewParams {
 	return anthropic.MessageNewParams{
 		Model:        modelID,
@@ -82,7 +78,6 @@ func thinking() anthropic.ThinkingConfigParamUnion {
 	return anthropic.ThinkingConfigParamUnion{OfAdaptive: &anthropic.ThinkingConfigAdaptiveParam{}}
 }
 
-// outputConfig sets the effort and constrains the reply to the request's schema.
 func outputConfig(req request) anthropic.OutputConfigParam {
 	return anthropic.OutputConfigParam{Effort: effort, Format: anthropic.JSONOutputFormatParam{Schema: req.Schema}}
 }

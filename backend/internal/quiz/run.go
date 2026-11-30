@@ -55,7 +55,6 @@ type Outcome struct {
 // Finished reports whether the run has ended.
 func (r *Run) Finished() bool { return r.EndReason != "" }
 
-// open returns the open answer, or nil.
 func (r *Run) open() *Answer {
 	for i := range r.Answers {
 		if r.Answers[i].Correct == nil {

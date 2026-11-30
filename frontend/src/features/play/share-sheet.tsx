@@ -29,7 +29,6 @@ export function ShareSheet({
   opener: HTMLElement | null;
   /** The daring line, without the link. */
   message: string;
-  /** The share link. */
   url: string;
   story: StoryRun;
   onClose: () => void;

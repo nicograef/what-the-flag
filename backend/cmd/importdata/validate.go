@@ -17,7 +17,6 @@ func (p *problems) add(format string, args ...any) {
 	*p = append(*p, fmt.Sprintf(format, args...))
 }
 
-// applyLabels returns names with the override's languages replaced.
 func applyLabels(p *problems, name string, names country.Names, ov labelOverride) country.Names {
 	requireReason(p, name, ov.Reason)
 	if ov.De == nil && ov.En == nil {
@@ -41,7 +40,6 @@ func applyLabels(p *problems, name string, names country.Names, ov labelOverride
 	return names
 }
 
-// requireSource reports a source that is not an https URL.
 func requireSource(p *problems, name, source string) {
 	if u, err := url.Parse(source); err != nil || u.Scheme != "https" || u.Host == "" {
 		p.add("%s: source %q is not an https URL", name, source)
@@ -56,7 +54,6 @@ func requireReason(p *problems, name, reason string) {
 
 type labelKey struct{ kind, label string }
 
-// validate checks every entry against the schema and the cross-entry invariants.
 func validate(ds country.Dataset, p *problems) {
 	byCode := make(map[string]country.Country, len(ds.Countries))
 	for _, c := range ds.Countries {
@@ -68,7 +65,6 @@ func validate(ds country.Dataset, p *problems) {
 	validateLanguageLabels(ds.Labels.Languages, owner, p)
 }
 
-// validateCountries checks each entry's schema, labels, lookalikes and language statuses, and returns the country that holds each name and capital label.
 func validateCountries(ds country.Dataset, byCode map[string]country.Country, p *problems) map[labelKey]string {
 	owner := map[labelKey]string{}
 	for _, c := range ds.Countries {
@@ -95,7 +91,6 @@ func validateCountries(ds country.Dataset, byCode map[string]country.Country, p 
 	return owner
 }
 
-// claimLabels records c as the owner of its name and capital labels, reporting an empty or shared one.
 func claimLabels(c country.Country, owner map[labelKey]string, p *problems) {
 	for _, k := range []labelKey{
 		{"country de", c.Name.De}, {"country en", c.Name.En},
@@ -175,7 +170,7 @@ func validateCallingCodes(countries []country.Country, p *problems) {
 	}
 }
 
-// validateLanguageLabels reports a language label named like a country: the option reads as that country and gives it away.
+// validateLanguageLabels rejects a language label named like a country, as the option would give that country away.
 func validateLanguageLabels(languages map[string]country.LanguageLabel, owner map[labelKey]string, p *problems) {
 	for _, code := range slices.Sorted(maps.Keys(languages)) {
 		l := languages[code]

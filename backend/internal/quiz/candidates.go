@@ -9,9 +9,8 @@ import (
 // minRegion is the region size, target included, from which distractor countries come from the target's region first.
 const minRegion = 8
 
-// optionSets splits a case's candidate options by status. True holds the answers that hold the relation;
-// Contested holds the answers a player could defend though they do not. False holds every other candidate, in
-// ordered groups. TrueGroups, for a NOT case only, orders the true set by the same groups.
+// optionSets splits a case's candidate options: True holds the relation, Contested could be defended though it
+// does not, False holds the rest in ordered groups. TrueGroups, for a NOT case only, orders the true set by the same groups.
 type optionSets struct {
 	True       []string
 	Contested  []string
@@ -19,11 +18,8 @@ type optionSets struct {
 	TrueGroups [][]string
 }
 
-// candidates returns c's true, contested and false sets. The false set holds three candidate groups, each in
-// pool order: the target's subregion from level 4 or its continent at levels 1 to 3, the rest of the continent,
-// which is empty at levels 1 to 3, then the rest of the pool. A continent of fewer than minRegion countries falls
-// into the rest. A value candidate belongs to the best group of any country holding it. A neighbour case's sets
-// come from neighbourSets.
+// candidates returns c's true, contested and false sets; the false set holds the three groups docs/game-rules.md
+// names, each in pool order. A neighbour case's sets come from neighbourSets.
 func candidates(cat Catalogue, pool []country.Country, c Case, level int) optionSets {
 	target := countryOf(pool, c.Target)
 	if target == nil {
@@ -39,7 +35,8 @@ func candidates(cat Catalogue, pool []country.Country, c Case, level int) option
 	return valueSets(cat, pool, c, target, group)
 }
 
-// distractorGroup returns the candidate group of a pool country, as candidates describes.
+// distractorGroup returns a pool country's false group: 0 for the target's subregion from level 4 or its continent
+// at levels 1 to 3, 1 for the rest of the continent, 2 for the rest of the pool.
 func distractorGroup(pool []country.Country, target *country.Country, level int) func(*country.Country) int {
 	continent := regionSize(pool, target.Region) >= minRegion
 	return func(o *country.Country) int {
@@ -53,7 +50,6 @@ func distractorGroup(pool []country.Country, target *country.Country, level int)
 	}
 }
 
-// countrySets returns the sets of a case whose answer identifies a country.
 func countrySets(cat Catalogue, pool []country.Country, c Case, target *country.Country, group func(*country.Country) int) optionSets {
 	var sets optionSets
 	sets.True, sets.Contested = promptSets(cat, pool, c, target)
@@ -136,7 +132,6 @@ func contestsPrompt(cat Catalogue, attr Attr, shown string, o *country.Country) 
 	return false
 }
 
-// valueSets returns the sets of a case whose answer is a value of the target.
 func valueSets(cat Catalogue, pool []country.Country, c Case, target *country.Country, group func(*country.Country) int) optionSets {
 	answer := c.Type.Answer
 	var sets optionSets
@@ -245,10 +240,8 @@ func familyValues(cat Catalogue, pool []country.Country, answer Attr, vals []str
 	return inFamily
 }
 
-// neighbourSets returns a neighbour case's sets. True holds the target's true neighbours; contested holds its
-// blocked borders, itself and every country sharing a name word with it. The false groups hold, at every level,
-// the two-hop neighbours, the rest of the subregion, the rest of the continent and the rest of the pool; a
-// continent of fewer than minRegion countries falls into the rest.
+// neighbourSets returns a neighbour case's sets, its false groups by neighbourGroup. Contested holds the target's
+// blocked borders, itself and every country sharing a name word with it.
 func neighbourSets(pool []country.Country, target *country.Country, not bool) optionSets {
 	sets := optionSets{True: neighbours(pool, target), Contested: slices.Clone(target.BlockedBorders)}
 	group := neighbourGroup(pool, target)
@@ -306,7 +299,6 @@ func holdsLanguage(cat Catalogue, c *country.Country, lang string) bool {
 	return slices.ContainsFunc(c.Languages, match) || slices.ContainsFunc(c.RegionalLanguages, match) || slices.ContainsFunc(c.BlockedLanguages, match)
 }
 
-// flagType reports whether a type shows a flag as its prompt or its options.
 func flagType(t QuestionType) bool { return t.Prompt == AttrFlag || t.Answer == AttrFlag }
 
 // valueLists returns c's lists that hold codes of an answer attribute's kind, whatever their status.
@@ -335,7 +327,6 @@ func optionText(cat Catalogue, pool []country.Country, a Attr, option string) (c
 	return cat.Label(a.LabelKind(), option)
 }
 
-// countryOf returns the pool country with code, or nil.
 func countryOf(pool []country.Country, code string) *country.Country {
 	for i := range pool {
 		if pool[i].Code == code {
@@ -345,7 +336,6 @@ func countryOf(pool []country.Country, code string) *country.Country {
 	return nil
 }
 
-// continents returns the pool's continents, sorted.
 func continents(pool []country.Country) []string {
 	var out []string
 	for i := range pool {

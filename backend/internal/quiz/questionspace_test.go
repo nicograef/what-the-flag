@@ -10,7 +10,6 @@ import (
 	"github.com/nicograef/what-the-flag/internal/country"
 )
 
-// realCatalogue returns the embedded catalogue through sharedPool.
 func realCatalogue(t *testing.T) sharedPool {
 	t.Helper()
 	loaded, err := country.Load()
@@ -65,7 +64,6 @@ func (s space) holds(c Case, option string) bool {
 	return slices.Contains(values(s.byCode[c.Target], c.Type.Answer), option)
 }
 
-// defensible returns every option a player could defend as the answer of c.
 func (s space) defensible(c Case) map[string]bool {
 	if d, ok := s.def[c]; ok {
 		return d
@@ -73,7 +71,6 @@ func (s space) defensible(c Case) map[string]bool {
 	return s.defensibleOf(c)
 }
 
-// codeSet is a set of codes.
 type codeSet map[string]bool
 
 func (set codeSet) add(vs ...string) {
@@ -108,7 +105,6 @@ func (s space) neighbourDefensible(target *country.Country) codeSet {
 	return out
 }
 
-// countryDefensible returns the defensible options of a case whose answer is a country.
 func (s space) countryDefensible(c Case, target *country.Country) codeSet {
 	a := c.Type.Answer
 	out := codeSet{}
@@ -138,7 +134,6 @@ func (s space) countryDefensible(c Case, target *country.Country) codeSet {
 	return out
 }
 
-// addPoolCodes adds the code of every pool country that arguable reports true for.
 func (s space) addPoolCodes(out codeSet, arguable func(*country.Country) bool) {
 	for i := range s.cat.pool {
 		if arguable(&s.cat.pool[i]) {
@@ -147,7 +142,6 @@ func (s space) addPoolCodes(out codeSet, arguable func(*country.Country) bool) {
 	}
 }
 
-// currencyArguable reports whether a country holds a currency showing the unit of code or in its family.
 func (s space) currencyArguable(code string) func(*country.Country) bool {
 	unit := s.text(AttrCurrency, code)
 	family := s.cat.Family(country.LabelCurrency, code)
@@ -158,7 +152,6 @@ func (s space) currencyArguable(code string) func(*country.Country) bool {
 	}
 }
 
-// languageArguable reports whether any language list of a country holds lang or a language of its family.
 func (s space) languageArguable(lang string) func(*country.Country) bool {
 	family := s.cat.Family(country.LabelLanguage, lang)
 	holds := func(l string) bool {
@@ -169,7 +162,6 @@ func (s space) languageArguable(lang string) func(*country.Country) bool {
 	}
 }
 
-// valueDefensible returns the defensible options of a case whose answer is a value of the target.
 func (s space) valueDefensible(c Case, target *country.Country) codeSet {
 	a := c.Type.Answer
 	out := codeSet{}
@@ -222,7 +214,6 @@ func (s space) addFamilies(out codeSet, a Attr) {
 	}
 }
 
-// paysWith reports whether every currency of o shows the unit label of code.
 func (s space) paysWith(o *country.Country, code string) bool {
 	unit := s.text(AttrCurrency, code)
 	for _, own := range o.Currencies {
@@ -245,7 +236,6 @@ func (s space) text(a Attr, option string) country.Names {
 	return l
 }
 
-// problems returns every rule q breaks.
 func (s space) problems(q Question) []string {
 	var out []string
 	add := func(format string, args ...any) { out = append(out, fmt.Sprintf(format, args...)) }
@@ -290,7 +280,6 @@ func (s space) optionProblems(add func(string, ...any), q Question, def map[stri
 	}
 }
 
-// pairProblems adds the rules two options p and o of a question of type ty break together.
 func (s space) pairProblems(add func(string, ...any), ty QuestionType, p, o string) {
 	a := ty.Answer
 	kind := a.LabelKind()
@@ -311,12 +300,10 @@ func namesCapital(t QuestionType) bool {
 	return (t.Prompt == AttrName && t.Answer == AttrCapital) || (t.Prompt == AttrCapital && t.Answer == AttrName)
 }
 
-// namesShareWord reports whether two countries' names share a word in de or en.
 func namesShareWord(a, b *country.Country) bool {
 	return labelsShareWord(a.Name, b.Name)
 }
 
-// nameCapitalShareWord reports whether c's name and capital share a word in de or en.
 func nameCapitalShareWord(c *country.Country) bool {
 	return labelsShareWord(c.Name, c.Capital)
 }
@@ -334,7 +321,6 @@ func labelsShareWord(a, b country.Names) bool {
 	return false
 }
 
-// typeOf returns the type with id.
 func typeOf(t *testing.T, id string) QuestionType {
 	t.Helper()
 	i := slices.IndexFunc(Types, func(ty QuestionType) bool { return ty.ID() == id })
@@ -372,7 +358,6 @@ func TestQuestionSpace(t *testing.T) {
 	}
 }
 
-// checkCaseRules checks c against the rules of its prompt and answer kind.
 func (s space) checkCaseRules(t *testing.T, c Case, name string) {
 	t.Helper()
 	if c.Type.Answer == AttrNeighbour && slices.Contains([]string{"XK", "PS", "TW"}, c.Target) {
@@ -469,8 +454,6 @@ func (s space) checkDraw(t *testing.T, c Case, name string, sets optionSets, n i
 	return true
 }
 
-// TestGiveaways pins the giveaway rule: it skips exactly the targets whose name and capital share a word, for both
-// name-capital types.
 func TestGiveaways(t *testing.T) {
 	cat := realCatalogue(t)
 	var giveaways []string

@@ -4,14 +4,7 @@
 # Usage (scripts/e2e-stack.sh sets every variable below):
 #   scripts/e2e-stack.sh scripts/smoke.sh          # make e2e
 #
-# What it does:
-#   1. Reaches E2E_BASE_URL (https://<host>:<port>) on 127.0.0.1, trusting any certificate.
-#   2. Checks health, a new run, its first question, a correct answer, a null answer that ends the run by timeout, the result's share id,
-#      the share's name and score, the player cookie through /api/me, the leaderboard, the SPA route of the share link,
-#      a crawler's preview page and image on that link, the CSP header, the web app manifest's type, the service
-#      worker's type and caching and every asset it precaches, then the migration version of the stack's database
-#      (Compose `postgres` service), and last that a spoofed X-Forwarded-For cannot escape the leaderboard's rate limit.
-#   3. Prints `ok <check>` per passed check; the first failure exits 1.
+# Prints `ok <check>` per passed check; the first failure exits 1.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -34,7 +27,6 @@ fail() { echo "FAIL $1: $2" >&2; exit 1; }
 EDGE=(-sS -k --noproxy '*' --resolve "$HOST:$PORT:127.0.0.1")
 req() { curl -f "${EDGE[@]}" "$@"; }
 
-# The player cookie jar of the smoke run's browser.
 JAR="$(mktemp)"
 trap 'rm -f "$JAR" "$JAR.png"' EXIT
 
@@ -137,8 +129,8 @@ got="$(docker compose exec -T postgres psql -U "$POSTGRES_USER" -d "$POSTGRES_DB
 ok migrations
 
 # The rate limiter keys a client on the last X-Forwarded-For entry, which the edge must set from the connection.
-# The read bucket holds 120 requests, so 200 with distinct spoofed addresses hit 429 only when they share it.
-# One curl process with --next keeps the connection, so the bucket's refill of two a second barely counts.
+# The read bucket holds 120 requests and refills two a second; one curl with --next keeps the connection,
+# so 200 reads with distinct spoofed addresses hit 429 only when they share it.
 args=()
 for i in $(seq 1 200); do
   args+=("${EDGE[@]}" -o /dev/null -w '%{http_code}\n' -H "X-Forwarded-For: 198.51.100.$i" "$E2E_BASE_URL/api/leaderboard" --next)

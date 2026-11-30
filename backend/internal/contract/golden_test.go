@@ -10,7 +10,6 @@ import (
 	"github.com/nicograef/what-the-flag/internal/quiz"
 )
 
-// update rewrites the golden files when the contract tests run with -update.
 var update = flag.Bool("update", false, "rewrite the golden files in testdata")
 
 // pinned replaces the non-null values that differ between test runs; the frontend schemas must still accept them.
@@ -30,8 +29,8 @@ var pinned = map[string]any{
 	"worldRank":  1,
 }
 
-// golden compares body, a JSON value, with testdata/<name>.json after pinning its volatile values
-// and applying edit. The frontend's contract test parses each file with its schemas.
+// golden compares body with testdata/<name>.json after pinning its volatile values and applying edit. The frontend's
+// contract test parses each file with its schemas.
 func golden(t *testing.T, name string, body []byte, edit func(map[string]any)) {
 	t.Helper()
 	dec := json.NewDecoder(bytes.NewReader(body))

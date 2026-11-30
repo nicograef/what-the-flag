@@ -32,21 +32,17 @@ func main() {
 	os.Exit(run(*rootDir, o, os.Stdout, os.Stderr))
 }
 
-// options selects run's mode: build and write, compare with -check, or stamp judgements with -judge.
 type options struct {
 	check bool
 	judge content.Status
 	ids   string
 }
 
-// kind returns the content kind the first segment of ids names.
 func (o options) kind() string {
 	kind, _, _ := strings.Cut(o.ids, ".")
 	return kind
 }
 
-// stages holds a pipeline's output: the dataset, every owned file, the derived files among them, the warn lines
-// and the judged content.
 type stages struct {
 	ds       country.Dataset
 	all      map[string][]byte
@@ -55,8 +51,7 @@ type stages struct {
 	res      content.Resolution
 }
 
-// pipeline runs build and validate, then derive and judge. The error is a build or derive failure;
-// gate problems sit in res.Problems.
+// pipeline's error is a build or derive failure; gate problems sit in res.Problems.
 func pipeline(src sources) (stages, error) {
 	ds, problems := build(src)
 	if len(problems) > 0 {
@@ -125,7 +120,6 @@ func run(rootDir string, o options, stdout, stderr io.Writer) int {
 	return 0
 }
 
-// usageError returns why the flags do not combine, empty when they do.
 func (o options) usageError() string {
 	switch {
 	case o.judge != "" && (o.check || o.ids == ""):
@@ -138,7 +132,6 @@ func (o options) usageError() string {
 	return ""
 }
 
-// check fails when a generated file is stale or the gate has problems.
 func check(root *os.Root, st stages, fail func(...string) int) int {
 	diffs, err := compare(root, st.all)
 	if err != nil {
@@ -153,7 +146,6 @@ func check(root *os.Root, st stages, fail func(...string) int) int {
 	return 0
 }
 
-// shipWarnings lists the pool countries that ship no fact and the languages that ship no phrase set.
 func shipWarnings(ds country.Dataset) []string {
 	var warnings, bare []string
 	for _, c := range ds.Countries {
@@ -182,8 +174,8 @@ func shipWarnings(ds country.Dataset) []string {
 	return warnings
 }
 
-// judge stamps the matched items into the curated file of the kind the pattern's first segment names, and prints
-// their ids. It stamps only what the review shows, so a committed derived file that differs from the fresh one stamps nothing.
+// judge stamps only what the review shows, so a committed derived file that differs from the fresh one stamps
+// nothing.
 func judge(root *os.Root, files content.Files, st stages, o options, stdout io.Writer, fail func(...string) int) int {
 	judgements := map[string][]content.Judgement{content.KindFact: files.Facts, content.KindPhrases: files.PhraseSets}[o.kind()]
 	curated := content.CuratedPath(o.kind())

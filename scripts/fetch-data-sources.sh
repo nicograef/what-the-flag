@@ -5,26 +5,8 @@
 #   scripts/fetch-data-sources.sh [mledoze] [cldr] [wikidata] [wiktionary] [wikipedia] [flag-icons]
 #   MLEDOZE_REV=<commit> CLDR_TAG=<tag> FLAG_ICONS_TAG=<tag> scripts/fetch-data-sources.sh
 #
-# What it does:
-#   1. Fetches each named source, or every source when none is named, into a temporary directory:
-#      mledoze/countries at MLEDOZE_REV, cldr-json at CLDR_TAG (sparse: the de territory names,
-#      the de and en language names, the language aliases, the territory languages, the likely subtags,
-#      the script metadata), flag-icons at
-#      FLAG_ICONS_TAG, and the Wikidata capitals.csv and geography.csv by POSTing
-#      data/sources/wikidata/capitals.rq and geography.rq to the SPARQL endpoint, and heritage.csv and
-#      sitelinks.csv from heritage.rq and sitelinks.rq. The wiktionary source
-#      takes each WIKTIONARY_ENTRIES page's current revision and renders the Translations section under
-#      its English part of speech at that revision. The wikipedia source reads heritage.csv and
-#      sitelinks.csv, staged or vendored, and takes the plain-text de and en lead of each country's
-#      article and of its three heritage sites with the most sitelinks (ties by the lower Q number),
-#      each with its current revision id from one TextExtracts request per batch of 20 titles
-#   2. Only after every download succeeded, replaces each named data/sources/<source>/ with the
-#      files the importer reads plus the source's LICENSE, writes capitals.csv and geography.csv
-#      as served (CRLF), and writes wikidata/heritage.csv and sitelinks.csv, the wiktionary source's
-#      <entry>.html files, manifest.csv and the CC BY-SA 4.0 LICENSE, and the wikipedia source's
-#      <lang>/<Qid>.txt leads, manifest.csv and LICENSE
-#
-# It writes nothing outside DATA_DIR/sources and nothing of an unnamed source.
+# With no source named, it fetches every source. Each named source is replaced only after every download succeeded,
+# and nothing outside DATA_DIR/sources or of an unnamed source is written.
 # A pin change also updates data/SOURCES.md by hand.
 set -euo pipefail
 
@@ -64,8 +46,6 @@ USER_AGENT="what-the-flag-data-fetch/1.0 (https://what-the-flag.de)"
 info()  { printf '[INFO]  %s\n' "$1"; }
 fatal() { printf '[ERROR] %s\n' "$1" >&2; exit 1; }
 
-# ── Pre-flight ──
-
 for cmd in git curl jq; do
   command -v "$cmd" >/dev/null 2>&1 || fatal "Missing required command '$cmd'."
 done
@@ -86,8 +66,6 @@ WORK_DIR="$(mktemp -d)"
 trap 'rm -rf "$WORK_DIR"' EXIT
 STAGE="$WORK_DIR/stage"
 mkdir -p "$STAGE"
-
-# ── Download and stage ──
 
 if selected mledoze; then
   info "mledoze/countries at $MLEDOZE_REV"
@@ -133,6 +111,7 @@ fi
 
 if selected wikidata; then
   # Wikidata rate-limits to 1 request per minute during outages, hence the 65-second retry delay.
+  # capitals.csv and geography.csv are written as served (CRLF).
   info "Wikidata capitals, geography, heritage sites and sitelinks"
   mkdir -p "$STAGE/wikidata"
   for query in "$QUERY_FILE" "$GEOGRAPHY_QUERY"; do
@@ -227,8 +206,6 @@ if selected wikipedia; then
   curl --silent --show-error --fail --retry 3 --user-agent "$USER_AGENT" \
     --output "$STAGE/wikipedia/LICENSE" "$CC_BY_SA_LEGALCODE"
 fi
-
-# ── Replace ──
 
 for source in mledoze-countries cldr wiktionary wikipedia flag-icons; do
   [[ -d "$STAGE/$source" ]] || continue

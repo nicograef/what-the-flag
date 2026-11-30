@@ -7,9 +7,7 @@ import (
 )
 
 // Draw builds one question for c at a run level, or reports false when its options do not fit.
-// A positive question's correct option is the target when the true set holds it, else a uniform draw from the
-// true set, and three false candidates join it. A NOT question's three wrong options come from the true set;
-// its correct option is the target of a value prompt, else a false candidate. The level orders the groups.
+// A NOT question's three wrong options come from the true set; its correct option is the target of a value prompt, else a false candidate.
 func Draw(cat Catalogue, c Case, level int, rnd Rand) (Question, bool) {
 	return draw(cat, cat.Pool(), c, level, nil, rnd)
 }
@@ -144,7 +142,6 @@ func (f *fitter) take(v string) {
 	f.picked = append(f.picked, v)
 }
 
-// question shuffles the four picked options into c's question.
 func (f *fitter) question(c Case, rnd Rand) Question {
 	q := shuffled(c.Type, c.Target, f.picked, rnd)
 	q.Prompt = c.Prompt

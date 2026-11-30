@@ -89,7 +89,6 @@ func TestAllowAll(t *testing.T) {
 		t.Fatal("client bucket holds more than its burst")
 	}
 
-	// A refund that leaves the bucket full drops its key.
 	if ok, _ := client.allow("b"); !ok {
 		t.Fatal("fresh key refused")
 	}

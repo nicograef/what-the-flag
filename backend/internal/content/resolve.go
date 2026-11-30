@@ -95,7 +95,6 @@ type resolver struct {
 	res  Resolution
 }
 
-// resolveKind judges one kind's generated items, derived or drafted, by the judgements of its curated file.
 func (r *resolver) resolveKind(kind, derived string, generated []Item, curated []Judgement) {
 	r.curated = CuratedPath(kind)
 	items := map[string]Item{}
@@ -129,7 +128,6 @@ func (r *resolver) resolveKind(kind, derived string, generated []Item, curated [
 	}
 }
 
-// file returns the generated file an item comes from: the drafted file for a draft, else derived.
 func (r *resolver) file(derived, id string) string {
 	if _, ok := r.drafts[id]; ok {
 		return DraftedFactsPath
@@ -141,7 +139,6 @@ func (r *resolver) problem(file, id, format string, args ...any) {
 	r.res.Problems = append(r.res.Problems, fmt.Sprintf("%s: %s: %s", file, id, fmt.Sprintf(format, args...)))
 }
 
-// target returns the pool country a fact id names, reporting a malformed id or an unknown code.
 func (r *resolver) target(file, id string) (country.Country, error) {
 	pid, err := ParseID(id)
 	if err != nil {
@@ -157,7 +154,6 @@ func (r *resolver) target(file, id string) (country.Country, error) {
 	return c, nil
 }
 
-// checkShipped returns why a text could not ship for its country: a missing language, its length, the card-value guard.
 func checkShipped(guard *cardValueGuard, text country.Names, c country.Country) []string {
 	var reasons []string
 	for _, t := range []struct{ lang, text string }{{"de", text.De}, {"en", text.En}} {
@@ -171,7 +167,6 @@ func checkShipped(guard *cardValueGuard, text country.Names, c country.Country) 
 	return append(reasons, guard.Check(text, c)...)
 }
 
-// phraseSet returns the phrase set a generated item holds.
 func (it Item) phraseSet() country.PhraseSet {
 	return country.PhraseSet{ID: it.ID, Language: it.Language, Lang: it.Lang, Dir: it.Dir, Words: it.Words, Source: it.Source}
 }
@@ -186,7 +181,6 @@ type shipping struct {
 	leads []Lead
 }
 
-// check returns why the form could not ship.
 func (r *resolver) check(s shipping) []string {
 	if s.set.ID != "" {
 		return checkPhraseSet(s.set, r.cat)
@@ -207,7 +201,6 @@ func (r *resolver) status(id string, s Status, reasons ...string) {
 	r.res.Items = append(r.res.Items, Resolved{ID: id, Status: s, Reasons: reasons})
 }
 
-// itemStatus records a generated item's status and reasons on the item's resolved form.
 func (r *resolver) itemStatus(rs Resolved, s Status, reasons ...string) {
 	rs.Status, rs.Reasons = s, reasons
 	r.res.Items = append(r.res.Items, rs)
@@ -237,8 +230,6 @@ func fieldRule(kind string, s Status) (needs, takes []string, ok bool) {
 	return nil, nil, false
 }
 
-// checkFields reports a judgement that misses a field its status needs, carries one it does not take,
-// or has a source that is not an https URL.
 func (r *resolver) checkFields(kind string, j Judgement) bool {
 	needs, takes, ok := fieldRule(kind, j.Status)
 	if !ok {
@@ -269,8 +260,6 @@ func (r *resolver) checkFields(kind string, j Judgement) bool {
 	return good
 }
 
-// generatedForm returns the form a generated item ships in and its resolved form with what it is checked against,
-// false after reporting an id that names no pool country.
 func (r *resolver) generatedForm(file string, it Item) (shipping, Resolved, bool) {
 	rs := Resolved{ID: it.ID, Item: &it}
 	if pid, err := ParseID(it.ID); err == nil && pid.Kind == KindPhrases {
@@ -297,7 +286,6 @@ func (r *resolver) generatedForm(file string, it Item) (shipping, Resolved, bool
 	return form, rs, true
 }
 
-// edit returns the form an edited judgement ships in, and why it cannot ship.
 func (r *resolver) edit(form shipping, rs Resolved, j Judgement) (shipping, []string) {
 	if j.Source != nil {
 		form.source = *j.Source
@@ -332,7 +320,6 @@ func editReasons(guard *cardValueGuard, c country.Country, j Judgement, rs Resol
 	return reasons
 }
 
-// judge resolves a generated item under its judgement, if it has one.
 func (r *resolver) judge(file string, it Item, j Judgement, judged bool) {
 	form, rs, ok := r.generatedForm(file, it)
 	if !ok {
@@ -379,7 +366,6 @@ func (r *resolver) judge(file string, it Item, j Judgement, judged bool) {
 	r.itemStatus(rs, j.Status)
 }
 
-// unjudged sets the status of a generated item no judgement names.
 func (r *resolver) unjudged(rs Resolved) {
 	switch {
 	case len(rs.Unverified) > 0:
@@ -391,7 +377,6 @@ func (r *resolver) unjudged(rs Resolved) {
 	}
 }
 
-// acceptable reports whether an accepted item may ship; when not, it records why.
 func (r *resolver) acceptable(rs Resolved, j Judgement) bool {
 	if len(rs.Unverified) > 0 {
 		r.problem(r.curated, j.ID, "an unverified draft cannot be accepted, only edited with its own https source: %s",

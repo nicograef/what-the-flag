@@ -3,7 +3,6 @@ import { contactEmail, messages } from "@/features/legal/messages";
 import { sectionTitle } from "@/features/legal/section-title";
 import { useMessages } from "@/lib/i18n/messages";
 
-/** The privacy notice: what the site processes, why, and how to reach the owner. */
 export function PrivacyPage(): ReactNode {
   const t = useMessages(messages);
 

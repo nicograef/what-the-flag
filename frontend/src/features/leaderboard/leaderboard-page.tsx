@@ -17,7 +17,6 @@ import { errorMessage } from "@/lib/i18n/error-messages";
 import { useLocale } from "@/lib/i18n/locale";
 import { useMessages } from "@/lib/i18n/messages";
 
-/** A ranked player: rank, name and score; ranks 1 to 3 sit on a square, the own row is outlined and current. */
 function RankRow({ entry }: { entry: Entry }): ReactNode {
   const t = useMessages(messages);
   const topThree = entry.rank <= 3;
@@ -144,7 +143,6 @@ function Loading(): ReactNode {
   );
 }
 
-/** The world board under the own record and rank, with one action to play. */
 export function LeaderboardPage(): ReactNode {
   const t = useMessages(messages);
   const app = useMessages(appMessages);

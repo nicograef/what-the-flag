@@ -65,7 +65,6 @@ type Statement struct {
 	ValueLabel   country.Names
 }
 
-// readHeritage reads the vendored heritage query result and rejects a wrong header, entity or sitelink count.
 func readHeritage(fsys fs.FS) ([]HeritageRow, error) {
 	records, err := ReadCSV(fsys, heritagePath, heritageHeader)
 	if err != nil {
@@ -87,7 +86,6 @@ func readHeritage(fsys fs.FS) ([]HeritageRow, error) {
 	return rows, nil
 }
 
-// readSitelinks reads the vendored sitelinks query result and rejects a wrong header, an entity or a code twice.
 func readSitelinks(fsys fs.FS) ([]SitelinkRow, error) {
 	records, err := ReadCSV(fsys, SitelinksPath, sitelinksHeader)
 	if err != nil {
@@ -132,10 +130,8 @@ func qNumber(qid string) int {
 	return n
 }
 
-// Statements returns each country's vendored statements, sorted by ref: the geography values of its item with each
-// point's elevation, and the designation of each of its top sites.
-// A country without a sitelinks row has no item, so it gets no statements. A site without a label is left out, as
-// no text could name it.
+// Statements returns each country's vendored statements, sorted by ref; a country without a sitelinks row gets none.
+// A site without a label is left out, as no text could name it.
 func Statements(f Files) map[string][]Statement {
 	items := map[string]string{}
 	for _, s := range f.Sitelinks {

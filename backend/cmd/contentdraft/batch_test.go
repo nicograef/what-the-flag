@@ -16,8 +16,7 @@ import (
 	"github.com/nicograef/what-the-flag/internal/country"
 )
 
-// batchFixture is planFixture with each lead's article URL and revision, a German Mali lead long enough to copy, and
-// a third heritage site without a lead.
+// batchFixture adds a German Mali lead long enough to copy and a third heritage site without a lead.
 func batchFixture() (content.Files, *country.Catalogue) {
 	files, cat := planFixture()
 	files.Heritage = append(files.Heritage,
@@ -30,8 +29,8 @@ func batchFixture() (content.Files, *country.Catalogue) {
 	return files, cat
 }
 
-// batch plans the scope's calls and ingests the recorded replies, named per country code. It returns the files with
-// the drafted file the batch saved last, read back, the number of planned calls, the batch's log and its error.
+// batch returns the files with the drafted file the batch saved last read back, the planned call count, the log and
+// the error.
 func batch(t *testing.T, files content.Files, cat *country.Catalogue, scope []string, replies map[string]string) (content.Files, int, string, error) {
 	t.Helper()
 	calls := plan(t, files, cat, scope)
@@ -58,7 +57,6 @@ func plan(t *testing.T, files content.Files, cat *country.Catalogue, scope []str
 	return calls
 }
 
-// batchWith runs the calls over draft. It returns the drafted file the batch saved last, the batch's log and its error.
 func batchWith(files content.Files, calls []call, draft func(context.Context, request) (string, error)) ([]byte, string, error) {
 	var log strings.Builder
 	var saved []byte
@@ -69,8 +67,6 @@ func batchWith(files content.Files, calls []call, draft func(context.Context, re
 	return saved, log.String(), err
 }
 
-// agentDir exports the calls to a new directory, as make content-export does, writes each reply to <dir>/<CC>.json,
-// as Claude Code agents write them, and returns dir.
 func agentDir(t *testing.T, calls []call, replies map[string]string) string {
 	t.Helper()
 	dir := t.TempDir()
@@ -85,7 +81,6 @@ func agentDir(t *testing.T, calls []call, replies map[string]string) string {
 	return dir
 }
 
-// ingest binds the calls to the export in dir and runs them over its replies.
 func ingest(t *testing.T, files content.Files, calls []call, dir string) ([]byte, string, error) {
 	t.Helper()
 	m, err := newReplyFiles(dir, calls, false)
@@ -112,7 +107,6 @@ func draftIDs(files content.Files) []string {
 	return ids
 }
 
-// mlScope is the scope of a batch for Mali alone.
 var mlScope = []string{"ML"}
 
 func TestDraftBatch(t *testing.T) {
@@ -359,7 +353,6 @@ func testBatchBadReplyFileStopsIngest(t *testing.T) {
 	}
 }
 
-// wantLogLines fails t for each line log lacks.
 func wantLogLines(t *testing.T, log string, lines ...string) {
 	t.Helper()
 	for _, line := range lines {

@@ -13,7 +13,6 @@ export function withActiveWorker(s: Staleness, active: boolean): Staleness {
   return active ? { ...s, controlled: true } : s;
 }
 
-/** A stale page reloads on a route change, except into a run. */
 export function reloadsOn(stale: boolean, path: string): boolean {
   return stale && !path.startsWith("/play/");
 }

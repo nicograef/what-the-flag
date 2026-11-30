@@ -89,7 +89,6 @@ export interface UseRun {
   answer: (option: number) => void;
   /** The clock reached 0: answers nothing, unless a hold runs, which then decides. */
   expire: () => void;
-  /** A hold on an option started or ended. */
   holdChange: (holding: boolean) => void;
 }
 

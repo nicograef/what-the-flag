@@ -8,8 +8,7 @@ import (
 	"strings"
 )
 
-// DatabaseURL reads the database settings through getenv, usually os.Getenv, and returns the PostgreSQL
-// connection URL with escaped credentials.
+// DatabaseURL returns the PostgreSQL connection URL, with escaped credentials, from the settings getenv reads.
 func DatabaseURL(getenv func(string) string) (string, error) {
 	env := map[string]string{}
 	var missing []string

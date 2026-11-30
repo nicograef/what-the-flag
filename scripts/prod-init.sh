@@ -5,18 +5,10 @@
 #   DOMAIN=example.com make prod-deploy
 #   ROLLBACK=1 DOMAIN=example.com make prod-deploy   # only after restoring a backup
 #
-# What it does:
-#   1. Checks prerequisites, that every image carries a pinned tag, and that the app images share one vX.Y.Z tag.
-#   2. After an earlier deploy: refuses a downgrade unless ROLLBACK=1, and .env credentials the database rejects;
-#      then takes a verified backup.
-#   3. Pulls the pinned images, starts the stack and polls every healthcheck.
-#   4. Polls https://DOMAIN, then records the tag as deployed; on a failure, prints the rollback path.
-#
-# Not checked below: DNS for DOMAIN must already point at this server, or Caddy's ACME
-# challenge fails (see the handbook's guides/deploy.md, Prerequisites).
+# Not checked: DNS for DOMAIN must already point at this server, or Caddy's ACME
+# challenge fails (the handbook's guides/deploy.md, Prerequisites).
 set -euo pipefail
 
-# ── Configuration ──
 DOMAIN="${DOMAIN:-}"
 ROLLBACK="${ROLLBACK:-}"                    # 1: the operator restored a backup that fits the older tag
 APP_SERVICE="${APP_SERVICE:-backend}"       # its image tag is the release version
@@ -56,7 +48,6 @@ write_state() {
   mv "$STATE_FILE.tmp" "$STATE_FILE"
 }
 
-# ── Prerequisite Checks ──
 log "Checking prerequisites…"
 
 [[ -f .env ]] || error ".env file not found. Copy .env.example and fill in your credentials."
@@ -102,7 +93,6 @@ log "Domain:  $DOMAIN"
 log "Target:  $TARGET_TAG"
 echo ""
 
-# ── Downgrade guard and pre-update backup ──
 # The record, not the running containers, says what has touched the schema: a stopped
 # stack or a failed update still counts.
 DEPLOYED_TAG="$(read_state deployed)"
@@ -164,7 +154,6 @@ else
   fi
 fi
 
-# ── Start and health polling ──
 rollback_hint() {
   [[ -n "$PRE_UPDATE_DUMP" && -n "$DEPLOYED_TAG" ]] || return 0
   warn "Roll back to $DEPLOYED_TAG (the handbook's guides/deploy.md, Roll back):"

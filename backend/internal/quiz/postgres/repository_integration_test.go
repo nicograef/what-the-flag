@@ -20,7 +20,6 @@ import (
 	"github.com/nicograef/what-the-flag/internal/quiz/postgres/internal/db"
 )
 
-// newPlayer stores a player under a random key hash.
 func newPlayer(t *testing.T, d db.DBTX) quiz.PlayerID {
 	t.Helper()
 	hash := sha256.Sum256([]byte(uuid.NewString()))
@@ -31,7 +30,6 @@ func newPlayer(t *testing.T, d db.DBTX) quiz.PlayerID {
 	return id
 }
 
-// newRun stores a run of a fresh player.
 func newRun(t *testing.T, repo *Repository) quiz.Run {
 	t.Helper()
 	now := time.Now().Truncate(time.Microsecond)

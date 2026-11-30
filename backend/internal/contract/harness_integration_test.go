@@ -20,7 +20,6 @@ import (
 	"github.com/nicograef/what-the-flag/internal/postgres"
 )
 
-// newServer serves app.New on the test database.
 func newServer(t *testing.T) *httptest.Server {
 	t.Helper()
 	srv := httptest.NewServer(app.New(app.Deps{
@@ -87,7 +86,6 @@ func (c *client) do(method, path string, body any) *http.Response {
 
 func (c *client) get(path string) *http.Response { return c.do(http.MethodGet, path, nil) }
 
-// getPage sends a GET with Accept-Language lang and, unless empty, Host host, as a crawler fetches a page.
 func (c *client) getPage(path, lang, host string) *http.Response {
 	c.t.Helper()
 	req, err := http.NewRequestWithContext(c.t.Context(), http.MethodGet, c.base+path, nil)
@@ -139,7 +137,6 @@ type apiError struct {
 	Field   string `json:"field,omitempty"`
 }
 
-// expectError checks the status and the error envelope's code and returns the error.
 func expectError(t *testing.T, resp *http.Response, status int, code string) apiError {
 	t.Helper()
 	env := decode[struct {

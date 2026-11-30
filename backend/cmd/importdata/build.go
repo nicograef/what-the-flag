@@ -30,7 +30,6 @@ var (
 	yearRangeRe = regexp.MustCompile(`\(\d{4}\s*[–—-]\s*\d{4}\)`)
 )
 
-// builder holds the inputs and the sorted pool while build merges them.
 type builder struct {
 	src    sources
 	byCode map[string]mledozeCountry
@@ -43,7 +42,6 @@ func (b *builder) inPool(code string) bool {
 	return ok
 }
 
-// build merges the sources into the pool entries, sorted by code, and the labels of their attribute codes.
 func build(src sources) (country.Dataset, []string) {
 	b := &builder{src: src, byCode: make(map[string]mledozeCountry, len(src.mledoze))}
 	for _, c := range src.mledoze {
@@ -107,7 +105,6 @@ func build(src sources) (country.Dataset, []string) {
 	return ds, b.p
 }
 
-// labels returns the labels of the countries' attribute codes and the continents.
 func (b *builder) labels(countries []country.Country) country.Labels {
 	labels := country.Labels{Languages: map[string]country.LanguageLabel{}, Currencies: map[string]country.CurrencyLabel{}, Regions: maps.Clone(regionLabels)}
 	languageLabel := func(owner, code string) {
@@ -141,7 +138,6 @@ func (b *builder) labels(countries []country.Country) country.Labels {
 	return labels
 }
 
-// checkCurrencyUnits reports each currency unit with an empty field or no pool country using it.
 func (b *builder) checkCurrencyUnits(used map[string]country.CurrencyLabel) {
 	for _, code := range slices.Sorted(maps.Keys(b.src.currencyUnits)) {
 		u := b.src.currencyUnits[code]
@@ -154,8 +150,7 @@ func (b *builder) checkCurrencyUnits(used map[string]country.CurrencyLabel) {
 	}
 }
 
-// flagKey returns the key that names a country's flag file, from its upper-case alpha-2 code.
-// The key hides the code from casual inspection only: anyone who knows the scheme reverses it.
+// flagKey hides the code from casual inspection only: anyone who knows the scheme reverses it.
 func flagKey(code string) string {
 	sum := sha256.Sum256([]byte("wtf-flag:" + code))
 	return hex.EncodeToString(sum[:])[:10]
@@ -197,7 +192,6 @@ func (b *builder) buildPool() []string {
 	return pool
 }
 
-// unMembers returns each mledoze code's UN membership after the unMember overrides.
 func (b *builder) unMembers() map[string]bool {
 	unMember := map[string]bool{}
 	for code, c := range b.byCode {
@@ -246,7 +240,6 @@ func (b *builder) countryNames() map[string]country.Names {
 	return names
 }
 
-// lookalikes validates the curated pairs and returns each code's partners, sorted.
 func (b *builder) lookalikes() map[string][]string {
 	partners := map[string][]string{}
 	seen := map[[2]string]bool{}
@@ -277,7 +270,6 @@ func (b *builder) lookalikes() map[string][]string {
 	return partners
 }
 
-// otherRegions validates the curated second regions and returns each code's, sorted.
 func (b *builder) otherRegions() map[string][]string {
 	out := map[string][]string{}
 	ov := b.src.overrides.OtherRegions

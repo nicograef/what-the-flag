@@ -29,8 +29,6 @@ info "Project root: $PROJECT_ROOT"
 cd "$PROJECT_ROOT"
 
 # >>> stack: go
-# ── Go tools ─────────────────────────────────────────────────────────────────
-
 ensure_cmd go "Install Go (see .devcontainer/devcontainer.json features)."
 
 GO_BIN_PATH="$(go env GOPATH)/bin"
@@ -57,8 +55,6 @@ echo "  golangci-lint:  $(golangci-lint --version | head -n 1)"
 # <<< stack: go
 
 # >>> stack: frontend
-# ── Node / pnpm ─────────────────────────────────────────────────────────────
-
 ensure_cmd node "Install Node (see .devcontainer/devcontainer.json features)."
 
 # npm installs the packageManager pin CI runs; Node 25 and later ship without Corepack.

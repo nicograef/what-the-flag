@@ -9,7 +9,6 @@ import (
 	"github.com/nicograef/what-the-flag/internal/country"
 )
 
-// helloPage wraps translation rows, as Wiktionary renders them, in the hello entry's pinned table.
 func helloPage(rows string) map[string][]byte {
 	return map[string][]byte{"hello": []byte(`<div class="NavFrame"><div class="NavContent">` +
 		`<table class="translations" data-gloss="greeting"><tbody><tr><td><ul>` + rows + `</ul></td></tr></tbody></table></div></div>`)}

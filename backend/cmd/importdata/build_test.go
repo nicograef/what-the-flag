@@ -23,7 +23,6 @@ func TestImporterRejects(t *testing.T) {
 	if _, problems := build(src); len(problems) > 0 {
 		t.Fatalf("the real sources fail: %q", problems)
 	}
-	// regional returns a copy of src whose entry for lang edit changed.
 	regional := func(lang string, edit func(*regionalLanguage)) sources {
 		s := src
 		s.regional = maps.Clone(src.regional)

@@ -7,7 +7,6 @@ import (
 	"github.com/nicograef/what-the-flag/internal/country"
 )
 
-// errPoolTooSmall means the catalogue cannot fill any type.
 var errPoolTooSmall = errors.New("quiz: pool too small for any question type")
 
 // maxLevel is the last level; the ladder stays there from position 45 on.
@@ -104,13 +103,7 @@ type varietyStep struct {
 }
 
 // Generate draws the question at position len(stored) of a run whose questions by position are stored.
-// A pool country is the target at most once per cycle: a cycle ends once every pool country was a target, and the
-// next cycle's first target is not the previous question's target.
-// It orders the level's window by weightedOrder and takes the first type with an eligible unused target, then that
-// target and one of its cases, each uniformly. When nothing fits it retries with every type. Each pass relaxes the variety
-// rules in steps: no type twice in a row, no language or currency the correct answer twice within varietyWindow
-// positions, and the NOT cap: no NOT question after a NOT question nor beyond the level's notMax within notSpan positions.
-// A level whose notMax is 0 never relaxes the NOT cap within its window.
+// It tries the level's window in weightedOrder, then every type, each pass relaxing the variety rules by varietySteps.
 func Generate(cat Catalogue, stored []Question, rnd Rand) (Question, error) {
 	pool := cat.Pool()
 	unused := unusedTargets(pool, stored)

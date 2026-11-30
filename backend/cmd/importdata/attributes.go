@@ -6,7 +6,6 @@ import (
 	"slices"
 )
 
-// codeLists returns each pool entry's sorted attribute codes: the source's, edited by the section's overrides.
 func (b *builder) codeLists(section string, ov map[string]listOverride, source func(mledozeCountry) []string) map[string][]string {
 	lists := make(map[string][]string, len(b.pool))
 	for _, code := range b.pool {
@@ -42,7 +41,6 @@ func (b *builder) codeLists(section string, ov map[string]listOverride, source f
 	return lists
 }
 
-// editList applies an override's removals, then its additions, to list.
 func (b *builder) editList(name string, list []string, o listOverride) []string {
 	for _, r := range o.Remove {
 		i := slices.Index(list, r)
@@ -62,7 +60,6 @@ func (b *builder) editList(name string, list []string, o listOverride) []string 
 	return list
 }
 
-// officialUseOnly validates the countries whose listed languages are only in official use.
 func (b *builder) officialUseOnly() map[string]bool {
 	out := map[string]bool{}
 	ov := b.src.overrides.OfficialUseOnly
@@ -79,9 +76,8 @@ func (b *builder) officialUseOnly() map[string]bool {
 	return out
 }
 
-// callingCodes returns each pool code's calling code from mledoze idd and, for a country the callingCodes
-// overrides exclude, its blocked codes instead. Root +1 and +7 stand alone, as NANP area codes and Russian
-// zones are never shown; any other root takes its one suffix.
+// callingCodes gives a country the callingCodes overrides exclude its blocked codes instead. Root +1 and +7 stand
+// alone, as NANP area codes and Russian zones are never shown; any other root takes its one suffix.
 func (b *builder) callingCodes() (codes map[string]string, blocked map[string][]string) {
 	codes, blocked = map[string]string{}, map[string][]string{}
 	ov := b.src.overrides.CallingCodes
@@ -127,7 +123,6 @@ func (b *builder) checkBlockedCodes(codes map[string]string, blocked map[string]
 	}
 }
 
-// blockedCodes returns an override's sorted blocked codes, each once.
 func (b *builder) blockedCodes(name string, codes []string) []string {
 	var out []string
 	for i, c := range codes {
@@ -145,9 +140,8 @@ func (b *builder) blockedCodes(name string, codes []string) []string {
 // recognising the state, and no attribute's truth may depend on recognition.
 var recognitionBlocked = []string{"PS", "XK"}
 
-// borders returns each pool code's sorted borders and blocked borders: mledoze borders between pool countries,
-// minus the remove overrides, with every border of a recognitionBlocked country and every blocked override moved
-// to the blocked borders. It reports a border only one side lists.
+// borders moves every border of a recognitionBlocked country and every blocked override to the blocked borders. It
+// reports a border only one side lists.
 func (b *builder) borders() (borders, blocked map[string][]string) {
 	edges := b.mledozeBorders()
 	ov := b.src.overrides.Borders
@@ -207,7 +201,6 @@ func (b *builder) mledozeBorders() map[[2]string]bool {
 	return edges
 }
 
-// overridePair validates a borders override entry and returns its ascending pair.
 func (b *builder) overridePair(section string, e borderPair) ([2]string, bool) {
 	name := fmt.Sprintf("borders.%s %v", section, e.Pair)
 	requireReason(&b.p, name, e.Reason)
@@ -223,8 +216,6 @@ func (b *builder) overridePair(section string, e borderPair) ([2]string, bool) {
 	return [2]string{}, false
 }
 
-// blockedBorderPairs returns the ascending pairs of every border of a recognitionBlocked country and every
-// blocked override.
 func (b *builder) blockedBorderPairs(edges map[[2]string]bool, overrides []borderPair) map[[2]string]bool {
 	blockedPairs := map[[2]string]bool{}
 	for e := range edges {

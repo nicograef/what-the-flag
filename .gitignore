@@ -1,33 +1,24 @@
-# ── OS ───────────────────────────────────────────────────────────────────────
 .DS_Store
 Thumbs.db
 
-# ── IDE / Editor ─────────────────────────────────────────────────────────────
 .idea/
 .vscode/*
 !.vscode/settings.json
 
-# ── Environment ──────────────────────────────────────────────────────────────
 .env
 .env.*
 !.env.example
 
-# ── Node ─────────────────────────────────────────────────────────────────────
 node_modules/
 
-# ── Build artifacts ──────────────────────────────────────────────────────────
 dist/
 
-# ── Docker ───────────────────────────────────────────────────────────────────
 # Machine-local Compose overrides, e.g. a build CA for a TLS-intercepting proxy.
 docker-compose.local.yml
 
-# ── Deploy ───────────────────────────────────────────────────────────────────
 # Server-local release state, written by scripts/prod-init.sh.
 .deploy-state
 
-# ── Logs ─────────────────────────────────────────────────────────────────────
 *.log
 
-# ── Claude Code ──────────────────────────────────────────────────────────────
 .claude/settings.local.json

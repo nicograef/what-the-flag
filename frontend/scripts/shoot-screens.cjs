@@ -40,7 +40,6 @@ async function toEnd(page) {
   await page.waitForTimeout(100);
 }
 
-/** A page function that installs a system share sheet settling as `outcome` says. */
 function nativeShare(outcome) {
   return outcome === "resolve"
     ? () => {

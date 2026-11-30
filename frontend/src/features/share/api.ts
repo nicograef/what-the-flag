@@ -14,7 +14,6 @@ export function getShare(api: ApiClient, shareId: string): Promise<Share> {
   return api.get(`/api/shares/${encodeURIComponent(shareId)}`, shareSchema);
 }
 
-/** The share behind `/s/:shareId`. */
 export function shareQuery(api: ApiClient, shareId: string) {
   return queryOptions({
     queryKey: ["share", shareId],

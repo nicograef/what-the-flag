@@ -18,7 +18,6 @@ type Upset =
   | { kind: "error"; status: number; code: string }
   | { kind: "slow"; ms: number };
 
-/** The path of a fetch input, whichever form it takes. */
 function pathOf(input: RequestInfo | URL): string {
   if (typeof input === "string") return input;
   if (input instanceof URL) return input.href;

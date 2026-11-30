@@ -42,8 +42,6 @@ func (b *builder) regionalLanguages(official map[string][]string) (regional, com
 	return regional, community
 }
 
-// blockedLanguages validates the curated blocked languages and returns each code's, sorted, with its community languages.
-// A curated blocked language is official in another pool country, and neither official nor regional in its own.
 func (b *builder) blockedLanguages(official, regional, community map[string][]string) map[string][]string {
 	out := map[string][]string{}
 	for code, langs := range community {
@@ -82,8 +80,6 @@ func (b *builder) blockedLanguages(official, regional, community map[string][]st
 	return out
 }
 
-// cldrGaps lists, per curated regional language, the pool countries where CLDR's territoryInfo records it
-// and neither its spokenIn nor its blockedIn list nor its official status covers them.
 func cldrGaps(src sources, ds country.Dataset) []string {
 	var gaps []string
 	for _, lang := range slices.Sorted(maps.Keys(src.regional)) {
@@ -98,7 +94,6 @@ func cldrGaps(src sources, ds country.Dataset) []string {
 	return gaps
 }
 
-// languageLabels applies the languageLabels overrides to the CLDR names.
 func (b *builder) languageLabels(labels map[string]country.LanguageLabel) {
 	ov := b.src.overrides.LanguageLabels
 	for _, code := range slices.Sorted(maps.Keys(ov)) {
@@ -112,7 +107,6 @@ func (b *builder) languageLabels(labels map[string]country.LanguageLabel) {
 	}
 }
 
-// languageFamilies validates the curated language families and sets each member's family.
 func (b *builder) languageFamilies(labels map[string]country.LanguageLabel) {
 	ov := b.src.overrides.LanguageFamilies
 	for _, family := range slices.Sorted(maps.Keys(ov)) {

@@ -1,8 +1,7 @@
 # A vX.Y.Z tag (`make prod-ship VERSION=X.Y.Z DOMAIN=<host>`) builds the app images and pushes them to
-# GHCR under that tag; docker-compose.prod.yml pins the same tag. It runs no tests: it builds only
-# when CI's push run on main passed for the tagged commit, and a main push runs every gate job.
-#
-# Every `uses:` is pinned to a full commit SHA, with its release in the trailing comment (see ci.yml).
+# GHCR under that tag; docker-compose.prod.yml pins the same tag.
+# It runs no tests: it builds only when CI's push run on main passed for the tagged commit,
+# and a main push runs every gate job.
 name: Release
 
 on:
@@ -41,7 +40,6 @@ jobs:
       packages: write
     strategy:
       matrix:
-        # One entry per app image in docker-compose.prod.yml, with its build context and Dockerfile.
         # The edge image reads frontend/ and reverse-proxy/, so it builds from the repo root.
         # The backend image reads NOTICE and the licences through the named context `root`, as docker-compose.yml passes it.
         include:

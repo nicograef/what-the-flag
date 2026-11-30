@@ -1,5 +1,4 @@
 // Package app wires the domains and the health check into one HTTP handler.
-// Each domain adds its construction and one Register call here.
 package app
 
 import (

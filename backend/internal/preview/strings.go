@@ -46,7 +46,6 @@ var localeTexts = map[Locale]texts{
 	},
 }
 
-// textsFor returns the locale's localeTexts; an unknown locale gets German.
 func textsFor(locale Locale) texts {
 	if t, ok := localeTexts[locale]; ok {
 		return t

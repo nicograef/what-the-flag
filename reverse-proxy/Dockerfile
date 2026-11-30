@@ -1,9 +1,7 @@
 # release.yml builds this file with the repo root as context; BuildKit reads Dockerfile.dockerignore beside it.
 # The node tag's major repeats .node-version.
-# The image bakes in reverse-proxy/Caddyfile and the SPA build; Caddy answers on port 80, which its healthcheck probes.
 
 # >>> stack: frontend
-# ── Build ──
 FROM node:26-alpine AS build
 WORKDIR /app
 
@@ -18,7 +16,6 @@ COPY frontend/ .
 RUN pnpm build
 # <<< stack: frontend
 
-# ── Runtime ──
 # The base image's CMD runs /etc/caddy/Caddyfile; its WORKDIR /srv is the site root.
 FROM caddy:2.11.9-alpine
 COPY reverse-proxy/Caddyfile /etc/caddy/Caddyfile

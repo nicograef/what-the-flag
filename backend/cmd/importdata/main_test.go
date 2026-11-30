@@ -37,7 +37,6 @@ func TestJudgeFailureWritesOnlyDerived(t *testing.T) {
 		{"check", stale, "", options{check: true}, 1, "fact.ML.landlocked: stale", nil, false},
 		{"hand-edited derived file", `{"judgements": []}`, `{"items": [{"id": "fact.ML.landlocked", "hash": "edited"`, options{}, 0, "",
 			[]string{"data/generated/facts.derived.json"}, true},
-		// -judge stamps from the resolution even while the gate fails, and writes only the curated file.
 		{"judge restamps despite gate failure", stale, committed, options{judge: "accepted", ids: "fact.ML.landlocked"}, 0, "",
 			[]string{"data/facts.json"}, false},
 		{"judge glob matching nothing", stale, committed, options{judge: "accepted", ids: "fact.*.no-such-kind"}, 1, "match no generated item", nil, false},
@@ -133,7 +132,6 @@ func TestJudgePhraseSetIntoItsOwnFile(t *testing.T) {
 	}
 }
 
-// copyData returns a temporary root holding a copy of the committed data directory.
 func copyData(t *testing.T) string {
 	t.Helper()
 	root := t.TempDir()
@@ -212,7 +210,6 @@ func clearJudgements(t *testing.T, root string, names ...string) {
 	}
 }
 
-// snapshot maps each file under root to its content's hash.
 func snapshot(t *testing.T, root string) map[string][32]byte {
 	t.Helper()
 	files := map[string][32]byte{}

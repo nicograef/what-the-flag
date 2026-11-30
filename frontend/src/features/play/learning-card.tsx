@@ -13,7 +13,6 @@ import { messages } from "@/features/play/messages";
 import { useLocale, type Locale } from "@/lib/i18n/locale";
 import { useMessages } from "@/lib/i18n/messages";
 
-/** The target's neighbours in the reader's locale, sorted by name. */
 function neighbourNames(fact: Fact, locale: Locale): string[] {
   return fact.neighbours
     .map((n) => n[locale])
@@ -96,7 +95,6 @@ interface FactRow {
   wide?: boolean;
 }
 
-/** The fact rows of the target that have a value. */
 function factRows(
   fact: Fact,
   locale: Locale,

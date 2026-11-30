@@ -8,7 +8,6 @@ const answerBody = z.object({
   option: z.nullable(z.number()),
 });
 
-/** A pool country: its name and its flag key. */
 type FakeCountry = { name: Label; flag: string };
 
 /**

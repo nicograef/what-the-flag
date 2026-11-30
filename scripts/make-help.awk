@@ -1,4 +1,4 @@
-# The body of `make help`. Input: one line per documented target, `<name>:<anything>## <description>`;
+# Input: one line per documented target, `<name>:<anything>## <description>`;
 # the Makefile passes its CLASS_* lists as `developer` and `production`, and the wrap column as `width`.
 # A description wraps under the name column instead of being truncated: its trailing qualifier is what a reader needs.
 

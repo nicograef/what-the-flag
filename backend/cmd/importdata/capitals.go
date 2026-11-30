@@ -21,7 +21,6 @@ func (b *builder) capitals() map[string]capitalSet {
 	return sets
 }
 
-// capitalRows merges the extraCapitals into the Wikidata rows and returns each pool code's capitals and each capital's label.
 func (b *builder) capitalRows() (qidsOf map[string][]string, label map[string]country.Names) {
 	o := b.src.overrides
 	qidsOf = map[string][]string{}
@@ -58,7 +57,6 @@ func (b *builder) capitalRows() (qidsOf map[string][]string, label map[string]co
 	return qidsOf, label
 }
 
-// capitalOverrides applies the capitalLabels to label and checks the nameExceptions.capitalLabels and primaryCapitals.
 func (b *builder) capitalOverrides(qidsOf map[string][]string, label map[string]country.Names) {
 	o := b.src.overrides
 	for _, qid := range slices.Sorted(maps.Keys(o.CapitalLabels)) {
@@ -94,7 +92,6 @@ func (b *builder) capitalOverrides(qidsOf map[string][]string, label map[string]
 	}
 }
 
-// capitalSets picks each pool code's primary capital and its others.
 func (b *builder) capitalSets(qidsOf map[string][]string, label map[string]country.Names) map[string]capitalSet {
 	o := b.src.overrides
 	sets := make(map[string]capitalSet, len(b.pool))

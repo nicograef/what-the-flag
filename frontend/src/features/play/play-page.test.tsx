@@ -27,7 +27,6 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-/** The one live region that announces an outcome. */
 function outcome(): HTMLElement {
   const shown = screen.getAllByRole("status").find((s) => s.textContent !== "");
   if (shown === undefined) throw new Error("no status announces an outcome");
@@ -88,7 +87,6 @@ it("keeps the question under a failed refetch and retries it", async () => {
   api.delayOnce(`GET /api/runs/${ids.runId}`, 1000);
 
   await answer(user, "Erneut versuchen");
-  // Taps while the refetch runs start no second one.
   fireEvent.click(screen.getByRole("button", { name: "Erneut versuchen" }));
   await advance(500);
 
@@ -179,7 +177,6 @@ it("keeps the pick and retries after a network error", async () => {
   );
   expect(screen.queryByText("Leider falsch")).not.toBeInTheDocument();
 
-  // Each press sends at once, before any back-off wait ends.
   expect(answers(api)).toHaveLength(1);
   await user.click(screen.getByRole("button", { name: "Jetzt senden" }));
   await settle();

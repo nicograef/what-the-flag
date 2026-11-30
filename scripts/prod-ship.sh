@@ -4,20 +4,8 @@
 # Usage (VERSION and DOMAIN are required):
 #   make prod-ship VERSION=X.Y.Z DOMAIN=example.com
 #   make prod-ship VERSION=X.Y.Z DOMAIN=example.com DRY_RUN=1   # runs the checks, prints the changes
-#
-# What it does:
-#   0. Refuses changes to docker-compose.prod.yml, an existing tag, and a PROD_DIR that is no clean
-#      main checkout tracking origin/main and behind it.
-#   1. Checks main against origin and CI on HEAD, waiting for a running CI, then pushes the tag vX.Y.Z.
-#   2. Waits for the tag's release.yml run, which builds the images.
-#   3. Pins the three app images to vX.Y.Z, commits only docker-compose.prod.yml and pushes main.
-#   4. Pulls PROD_DIR and runs its `make prod-deploy`.
-#   5. Polls https://DOMAIN/api/health, prints the running images and checks the backend runs vX.Y.Z.
-#
-# DRY_RUN=1 runs every read-only check and prints the tag push, commit, push, pull and deploy instead.
 set -Eeuo pipefail
 
-# ── Configuration ──
 VERSION="${VERSION:-}"
 DOMAIN="${DOMAIN:-}"
 PROD_DIR="${PROD_DIR:-/opt/what-the-flag}"
@@ -66,7 +54,6 @@ run() {
   fi
 }
 
-# ── Stage 0: checks that change nothing ──
 [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || error "set VERSION=X.Y.Z (got '$VERSION')"
 [[ -n "$DOMAIN" ]] || error "set DOMAIN, the production host, such as DOMAIN=what-the-flag.de"
 [[ -z "$DRY_RUN" || "$DRY_RUN" == 1 ]] || error "DRY_RUN must be 1 or unset (got '$DRY_RUN')"
@@ -111,7 +98,6 @@ PROD_UPSTREAM="$(git -C "$PROD_DIR" rev-parse --abbrev-ref '@{u}' 2>/dev/null ||
 git merge-base --is-ancestor "$(git -C "$PROD_DIR" rev-parse HEAD)" origin/main \
   || error "$PROD_DIR's HEAD is not an ancestor of origin/main; a pull would not fast-forward."
 
-# ── Stage 1: CI on HEAD, then the tag ──
 stage 1 "CI and tag" "Nothing was changed. Fix the cause and rerun."
 CI_RUN="$(gh run list --workflow ci.yml --branch main --event push --commit "$SHA" \
   --json databaseId,status,conclusion --jq '.[0] // empty')"
@@ -130,7 +116,6 @@ run git tag -a "$TAG" -m "$TAG"
 RESUME="A local tag $TAG exists but is not pushed. Delete it with \`git tag -d $TAG\` and rerun."
 run git push origin "$TAG"
 
-# ── Stage 2: the tag's release run ──
 stage 2 "release images" "Tag $TAG is pushed. Fix and rerun its release.yml run (gh run rerun <id>), then pin, commit and push $PROD_FILE by hand and run stage 4: git -C $PROD_DIR pull --ff-only && $MAKE -C $PROD_DIR prod-deploy DOMAIN=$DOMAIN"
 if [[ "$DRY_RUN" == 1 ]]; then
   run gh run watch "<release.yml run of $TAG>" --exit-status
@@ -150,7 +135,6 @@ else
   log "The $TAG images are built."
 fi
 
-# ── Stage 3: pin the tag ──
 stage 3 "pin" "The $TAG images exist. Set the three app image tags in $PROD_FILE to $TAG, commit only that file as 'chore(release): pin $TAG', push main, then run stage 4: git -C $PROD_DIR pull --ff-only && $MAKE -C $PROD_DIR prod-deploy DOMAIN=$DOMAIN"
 PINNED="$(mktemp)"
 trap 'rm -f "$PINNED"' EXIT
@@ -166,7 +150,6 @@ PIN_SHA="$(git rev-parse HEAD)"
 RESUME="A local commit pins $TAG but is not pushed. Run \`git pull --rebase\` and \`git push origin main\`, then stage 4: git -C $PROD_DIR pull --ff-only && $MAKE -C $PROD_DIR prod-deploy DOMAIN=$DOMAIN"
 run git push origin main
 
-# ── Stage 4: deploy ──
 stage 4 "deploy" "main pins $TAG. Run by hand: git -C $PROD_DIR pull --ff-only && $MAKE -C $PROD_DIR prod-deploy DOMAIN=$DOMAIN"
 run git -C "$PROD_DIR" pull --ff-only
 if [[ "$DRY_RUN" != 1 ]]; then
@@ -175,7 +158,6 @@ if [[ "$DRY_RUN" != 1 ]]; then
 fi
 run "$MAKE" -C "$PROD_DIR" prod-deploy DOMAIN="$DOMAIN"
 
-# ── Stage 5: health ──
 stage 5 "health" "The deploy ran. Check: docker compose -f $PROD_DIR/$PROD_FILE logs backend"
 for ((i = 1; i <= HEALTH_TRIES; i++)); do
   if curl -fsS --max-time 5 "https://$DOMAIN/api/health" | jq -e '.status == "ok"' >/dev/null 2>&1; then

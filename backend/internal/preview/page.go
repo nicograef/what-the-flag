@@ -45,7 +45,6 @@ type pageData struct {
 	Width, Height           int
 }
 
-// ogLocales maps a preview locale to its og:locale.
 var ogLocales = map[Locale]string{German: "de_DE", English: "en_US"}
 
 // generic is the page for a share link without a visible finished run: the site's fixed metas from

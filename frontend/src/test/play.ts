@@ -20,7 +20,6 @@ export function answers(api: FakeApi): unknown[] {
     .map((c) => c.body);
 }
 
-/** How many calls `api` has had to `route`, such as `POST /api/runs`. */
 export function routeCalls(api: FakeApi, route: string): number {
   return api.calls.filter((c) => c.route === route).length;
 }

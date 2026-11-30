@@ -58,13 +58,11 @@ func (p padded) has(label string) bool {
 // so "+1" is in "+1 und" but not in "+12" or "+1,5".
 var callingCodeRe = regexp.MustCompile(`\+([0-9]+)(?:$|[^0-9.,]|[.,](?:$|[^0-9]))`)
 
-// cardValueGuard checks texts against the learning-card values of a catalogue's countries.
 type cardValueGuard struct {
 	cat   *country.Catalogue
 	names map[string]country.Names // by pool code
 }
 
-// newCardValueGuard indexes a catalogue's country names once for every check.
 func newCardValueGuard(cat *country.Catalogue) *cardValueGuard {
 	names := map[string]country.Names{}
 	for _, c := range cat.Pool() {
@@ -73,10 +71,8 @@ func newCardValueGuard(cat *country.Catalogue) *cardValueGuard {
 	return &cardValueGuard{cat: cat, names: names}
 }
 
-// Check returns each learning-card value of the target that a text names: its capital, continents,
-// official languages, currencies, calling code and neighbours. The de text matches de labels only and the en text en ones,
-// as an English "sum" is no Uzbek Sum.
-// The target's own names are blanked first, so "Dschibuti – …" does not name the capital Dschibuti.
+// Check matches the de text against de labels only and the en text against en ones, as an English "sum" is no Uzbek
+// Sum. The target's own names are blanked first, so "Dschibuti – …" does not name the capital Dschibuti.
 func (g *cardValueGuard) Check(text country.Names, target country.Country) []string {
 	type label struct {
 		what  string

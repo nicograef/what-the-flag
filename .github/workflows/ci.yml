@@ -1,13 +1,5 @@
-# Each stack's jobs and steps sit between a `# >>> stack: NAME` and a `# <<< stack: NAME` line
-# (go, frontend, database).
-#
-# Toolchain versions come from the project's own pins, so CI and a dev machine agree:
-# Go from go.mod, Node from .node-version, pnpm from packageManager in package.json.
-#
-# Every `uses:` is pinned to a full commit SHA, with the release it stood for in the
-# trailing comment. A tag is mutable: whoever controls the upstream repository can
-# repoint it and every run picks that up silently. Dependabot's github-actions group
-# rewrites SHA and comment together, so the pins still get bumped.
+# Every `uses:` is pinned to a full commit SHA, as a tag is mutable.
+# Dependabot's github-actions group rewrites SHA and trailing release comment together.
 #
 # `timeout-minutes` on every job: GitHub's default is six hours. Each value sits well
 # above the job's longest recent run (`gh run view RUN_ID --json jobs`).
@@ -16,7 +8,6 @@
 # a main commit, and release.yml builds only when that commit's run passed.
 name: CI
 
-# Every push on any branch, so a feature branch is measured while it is still a branch.
 on:
   push:
     branches: ['**']
@@ -26,9 +17,8 @@ on:
     branches: [main]
   # Advisories change without a code change; the schedule runs only the security jobs.
   schedule:
-    - cron: "0 4 * * 1"  # Mondays 04:00 UTC
+    - cron: "0 4 * * 1"
 
-# Least-privilege token; a job that needs more requests its scopes at job level.
 permissions:
   contents: read
 
@@ -38,7 +28,6 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # ── Change Detection ───────────────────────────────────────────────────────
   # Skipped on schedule and on a same-repo PR, and so is every job that needs it without `!cancelled()`.
   changes:
     if: ${{ github.event_name == 'push' || github.event.pull_request.head.repo.fork }}
@@ -96,7 +85,6 @@ jobs:
               - '.github/workflows/ci.yml'
 
   # >>> stack: go
-  # ── Go Backend ─────────────────────────────────────────────────────────────
   backend-ci:
     needs: changes
     # database: the generated code reads the schema.
@@ -124,8 +112,7 @@ jobs:
       - name: Verify go.mod/go.sum are tidy
         run: go mod tidy -diff
 
-      # Generated code must match its source. sqlc is a go.mod tool like goimports and
-      # reads database/migrations.
+      # sqlc is a go.mod tool and reads database/migrations.
       - name: Check generated code is current
         run: go tool sqlc diff
 
@@ -145,7 +132,7 @@ jobs:
       - name: Test
         run: go test -v -shuffle=on -race ./...
 
-  # ── golangci-lint (separate job for caching) ───────────────────────────────
+  # A separate job, for caching.
   backend-golangci:
     needs: changes
     if: ${{ needs.changes.outputs.backend == 'true' || github.ref == 'refs/heads/main' }}
@@ -180,7 +167,6 @@ jobs:
   # <<< stack: go
 
   # >>> stack: frontend
-  # ── Node / pnpm Frontend ──────────────────────────────────────────────────
   frontend-ci:
     needs: changes
     if: ${{ needs.changes.outputs.frontend == 'true' || github.ref == 'refs/heads/main' }}
@@ -224,7 +210,6 @@ jobs:
         run: pnpm run build
   # <<< stack: frontend
 
-  # ── End to End (production stack with local TLS) ───────────────────────────
   e2e:
     needs: changes
     if: ${{ needs.changes.outputs.e2e == 'true' || github.ref == 'refs/heads/main' }}
@@ -238,8 +223,6 @@ jobs:
       - name: Build the stack and run the smoke checks
         run: make e2e
 
-  # ── Release Pins ───────────────────────────────────────────────────────────
-  # One release tag for the three app images.
   pins:
     if: ${{ github.event_name == 'push' || github.event.pull_request.head.repo.fork }}
     runs-on: ubuntu-latest
@@ -256,7 +239,6 @@ jobs:
           [ "$(wc -l <<<"$IMAGES")" -eq 3 ] || { echo "docker-compose.prod.yml must name the backend, edge and migrate images once each."; exit 1; }
           [ "$(cut -d: -f2 <<<"$IMAGES" | sort -u | wc -l)" -eq 1 ] || { echo "The app images in docker-compose.prod.yml carry different tags."; exit 1; }
 
-  # ── Security ───────────────────────────────────────────────────────────────
   # Every push, fork PR and scheduled run: a secret can land in any file, and the
   # weekly run applies new gitleaks rules to the old commits.
   secrets:
@@ -282,7 +264,7 @@ jobs:
         run: gitleaks git --redact --no-banner .
 
   # The stack scans run on the weekly schedule too, when `changes` is skipped;
-  # !cancelled() lets them run past that skip. A push off main runs one only when its code changed.
+  # !cancelled() lets them run past that skip.
   # >>> stack: go
   security-go:
     needs: changes
@@ -305,7 +287,6 @@ jobs:
           go-version-file: ${{ matrix.module }}/go.mod
           cache-dependency-path: ${{ matrix.module }}/go.sum
 
-      # It fails only on vulnerabilities the module's code can reach.
       - name: govulncheck
         run: go tool govulncheck ./...
   # <<< stack: go
@@ -333,13 +314,12 @@ jobs:
         with:
           node-version-file: .node-version
 
-      # Reads pnpm-lock.yaml, so no install. Blocking from "high" upward.
+      # Reads pnpm-lock.yaml, so no install.
       - name: pnpm audit
         run: pnpm audit --audit-level high
   # <<< stack: frontend
 
   # >>> stack: database
-  # ── Integration Tests (PostgreSQL) ─────────────────────────────────────────
   backend-integration-tests:
     needs: changes
     if: ${{ needs.changes.outputs.backend == 'true' || needs.changes.outputs.database == 'true' || github.ref == 'refs/heads/main' }}
@@ -398,7 +378,6 @@ jobs:
         run: go test -tags=integration -v -race ./...
       # <<< stack: go
 
-  # ── Upgrade Path and Restore Drill (PostgreSQL) ────────────────────────────
   # Migrations are forward-only: a database on the previous release must reach the
   # current schema through `up` alone. The rollback is a backup restore, drilled below.
   upgrade-path:
@@ -408,7 +387,7 @@ jobs:
     timeout-minutes: 5
     env:
       DB_NAME: whattheflag
-      MIGRATIONS: database/migrations  # relative to the repo root
+      MIGRATIONS: database/migrations
       DB_URL: postgres://admin:admin@localhost:5432/whattheflag?sslmode=disable
     services:
       postgres:
@@ -451,8 +430,6 @@ jobs:
           docker run --rm --network host -v "$PWD/$MIGRATIONS:/migrations:ro" \
             "$MIGRATE_IMAGE" -path /migrations -database "$DB_URL" up
 
-      # Dumps the migrated database and restores it into a throwaway container on the
-      # stack's own image. Passes when the migration version and table count survive.
       - name: Restore drill
         env:
           SOURCE: ${{ job.services.postgres.id }}

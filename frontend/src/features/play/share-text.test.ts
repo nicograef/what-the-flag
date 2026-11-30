@@ -14,7 +14,6 @@ const text =
   "Nico schafft 27 in Folge bei What The Flag. Und du?\nhttps://what-the-flag.de/s/x";
 const image = new File(["png"], "what-the-flag-27.png", { type: "image/png" });
 
-/** A browser that shares exactly this text with this image. */
 function sharesImage(data: ShareData): boolean {
   return data.text === text && data.files?.[0] === image;
 }

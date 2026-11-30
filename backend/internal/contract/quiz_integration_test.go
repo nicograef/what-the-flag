@@ -143,7 +143,6 @@ func decodeQuiz[T any](t *testing.T, resp *http.Response, status int) T {
 	return decode[T](t, resp, status)
 }
 
-// decodeGolden is decodeQuiz that also compares the body with its golden file; edit is as for golden.
 func decodeGolden[T any](t *testing.T, name string, resp *http.Response, status int, edit func(map[string]any)) T {
 	t.Helper()
 	body, err := io.ReadAll(resp.Body)
@@ -176,10 +175,8 @@ func poolCodeIn(codes map[string]bool, v any) (string, bool) {
 	return "", false
 }
 
-// catalogue is the embedded catalogue, parsed once.
 var catalogue = sync.OnceValues(country.Load)
 
-// poolCodes is the set of pool country codes.
 func poolCodes() (map[string]bool, error) {
 	cat, err := catalogue()
 	if err != nil {
@@ -192,7 +189,6 @@ func poolCodes() (map[string]bool, error) {
 	return codes, nil
 }
 
-// correctOption reads the correct option of a run's question at position from the database.
 func correctOption(t *testing.T, runID string, position int) int {
 	t.Helper()
 	var correct int
@@ -250,7 +246,6 @@ func pinFactCard(t *testing.T) func(map[string]any) {
 	}
 }
 
-// poolCountry returns the pool country with code from the embedded catalogue.
 func poolCountry(t *testing.T, code string) *country.Country {
 	t.Helper()
 	cat, err := catalogue()
@@ -371,7 +366,6 @@ func checkFirstState(t *testing.T, c *client, runID string) {
 	}
 }
 
-// answerFirstTwo answers positions 0 and 1 correctly, the first against its golden, and checks each serves the next.
 func answerFirstTwo(t *testing.T, c *client, runID string) {
 	t.Helper()
 	for position := range 2 {
@@ -440,7 +434,6 @@ func TestTimeout(t *testing.T) {
 	})
 }
 
-// expectStoredTimeout checks that the database holds runID as ended by a timeout at position 0.
 func expectStoredTimeout(t *testing.T, runID string) {
 	t.Helper()
 	var reason *string
@@ -518,7 +511,6 @@ func TestRunErrors(t *testing.T) {
 	}
 }
 
-// answerWrong ends a run with a wrong answer at position.
 func answerWrong(t *testing.T, c *client, runID string, position int) {
 	t.Helper()
 	answer(t, c, runID, position, new((correctOption(t, runID, position)+1)%4))
@@ -545,7 +537,6 @@ func TestStartFromShare(t *testing.T) {
 	}
 }
 
-// playScore plays a run started with body to score correct answers and a wrong one, and returns it.
 func playScore(t *testing.T, c *client, body map[string]any, score int) started {
 	t.Helper()
 	s := startRun(t, c, body)

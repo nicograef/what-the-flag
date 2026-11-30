@@ -17,8 +17,6 @@ func TestLayout(t *testing.T) {
 	}
 }
 
-// checkPlacement checks that every box of b stays on the canvas, the column stacks without overlap right of the
-// medallion, and the score and "in a row" stay inside the medallion.
 func checkPlacement(t *testing.T, b layoutBoxes) {
 	t.Helper()
 	canvas := box{W: width, H: height}

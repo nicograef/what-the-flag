@@ -18,7 +18,6 @@ import { useMessages } from "@/lib/i18n/messages";
 /** The start: a hold to start a fresh run, the share page's hold to accept a dare, or a plain Play button. */
 type StartAction = "start" | "accept" | "play";
 
-/** Starts a fresh run under the name in the field, which holds the player's last name. */
 export function NameForm({
   lastName,
   action,
@@ -28,7 +27,6 @@ export function NameForm({
   /** The player's last name from `/api/me`; null leaves the field empty. */
   lastName: string | null;
   action: StartAction;
-  /** Marks the run as started from a share page. */
   fromShare?: boolean;
   /** The plain Play button of `action` "play". */
   playRef?: Ref<HTMLButtonElement>;

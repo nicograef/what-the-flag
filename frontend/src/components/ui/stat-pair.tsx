@@ -14,7 +14,6 @@ export interface StatCell {
   emphasis?: boolean;
 }
 
-/** The value's colour: the record ground's ink, the emphasis, or muted glyphs on a plain value. */
 function valueTone(cell: StatCell, record: boolean): string | false {
   if (record) return "text-record-ink";
   if (cell.emphasis === true) return "text-emphasis";

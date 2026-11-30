@@ -1,7 +1,5 @@
 // Command datareview prints the review dump as Markdown: one fixed-seed question per case of the question space,
 // then every content item that waits for a judgement.
-//
-// Exit codes: 0 done, 1 the catalogue or a content file does not load, or the output fails.
 package main
 
 import (
@@ -40,8 +38,7 @@ func main() {
 	}
 }
 
-// dump writes a heading `## <typeId> <target> [<prompt>]` per case, then the prompt and options of its question
-// at the level equal to its type's tier, with the correct one ticked. A `## Content` section follows.
+// dump asks each case's question at the level equal to its type's tier.
 func dump(out io.Writer, cat *country.Catalogue, files content.Files) error {
 	pool := cat.Pool()
 	byCode := make(map[string]*country.Country, len(pool))
@@ -81,9 +78,7 @@ func dump(out io.Writer, cat *country.Catalogue, files content.Files) error {
 // reviewed lists the statuses that wait for the curator, in the order the content section prints them.
 var reviewed = []content.Status{content.StatusGenerated, content.StatusStale, content.StatusUnverified, content.StatusInvalid}
 
-// dumpContent writes a `### <status>` block per reviewed status that has items, one line per item: its id, de and
-// en text, source URL, basis and reasons. A phrase set shows its words, then its lang and dir, in place of the texts.
-// An invalid edit or written item shows the curator's text or words.
+// dumpContent shows the curator's text or words for an invalid edit or written item.
 func dumpContent(w io.Writer, res content.Resolution, judgements []content.Judgement) {
 	byID := map[string]content.Judgement{}
 	for _, j := range judgements {
@@ -112,8 +107,7 @@ func dumpContent(w io.Writer, res content.Resolution, judgements []content.Judge
 	}
 }
 
-// itemLine renders an item's line under status, its judgement j standing in for an invalid edit or written item. It
-// returns false for a written item with nothing to show.
+// itemLine returns false for a written item with nothing to show.
 func itemLine(rs content.Resolved, j content.Judgement, status content.Status) (string, bool) {
 	var text country.Names
 	var source country.Source
@@ -149,7 +143,6 @@ func itemLine(rs content.Resolved, j content.Judgement, status content.Status) (
 	return line, true
 }
 
-// words renders a phrase set's words as key=word, a transliteration in brackets.
 func words(ws []country.Word) string {
 	parts := make([]string, len(ws))
 	for i, w := range ws {
@@ -161,7 +154,6 @@ func words(ws []country.Word) string {
 	return strings.Join(parts, ", ")
 }
 
-// text renders a country code under a country-valued attribute, or an attribute code under a value-valued one.
 func text(cat *country.Catalogue, byCode map[string]*country.Country, a quiz.Attr, code string) string {
 	if kind := a.LabelKind(); kind != "" {
 		return label(cat, kind, code)

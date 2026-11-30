@@ -187,7 +187,6 @@ async function loadFaces(primary: string, sample: string): Promise<boolean> {
   }
 }
 
-/** The dare broken at 64 px, then shrunk down to 40 px until every line fits. */
 function fitDare(
   ctx: CanvasRenderingContext2D,
   family: string,

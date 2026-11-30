@@ -25,7 +25,6 @@ const (
 
 var ownedDirs = []string{datasetDir, flagsDir, content.GeneratedDir}
 
-// render returns every owned file's content, keyed by its repo-relative path.
 func render(ds country.Dataset, src sources) (map[string][]byte, error) {
 	// encoding/json writes map keys sorted, so each labels section is sorted by code.
 	dataset, err := json.MarshalIndent(ds, "", "  ")
@@ -95,7 +94,6 @@ func write(root *os.Root, files map[string][]byte, dirs []string) error {
 	return nil
 }
 
-// compare returns the sorted paths whose content differs from files, missing and stray ones included.
 func compare(root *os.Root, files map[string][]byte) ([]string, error) {
 	var diffs []string
 	for _, dir := range ownedDirs {
@@ -118,7 +116,6 @@ func compare(root *os.Root, files map[string][]byte) ([]string, error) {
 	return diffs, nil
 }
 
-// strayEntries lists the entries of an owned directory that files does not hold.
 func strayEntries(root *os.Root, dir string, files map[string][]byte) ([]string, error) {
 	entries, err := fs.ReadDir(root.FS(), dir)
 	if errors.Is(err, fs.ErrNotExist) {

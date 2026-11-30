@@ -61,7 +61,6 @@ A run climbs one level every five questions. The player never sees the level.
 
 ### Continents
 
-- Continents are Africa, Americas, Asia, Europe and Oceania.
 - A country in two continents, such as Russia or Cyprus, has a main one; the other is never offered.
 - A country with integral parts on another continent, such as France with Réunion, also counts there.
 - A continent NOT question names a continent the target lies in by no count.
@@ -94,11 +93,11 @@ A run climbs one level every five questions. The player never sees the level.
 
 - A calling code is the ITU country code, such as +49; the NANP countries share +1.
 - A code names a country only when exactly one country holds it and no country uses it in practice.
-- VA, XK, PS and KZ have no calling code in the quiz, and the codes they use never name a country.
+- A country listed under `callingCodes` in `data/overrides.json`, such as Vatican City, has no calling code in the quiz, and the codes it uses never name a country.
 
 ## Runs
 
-- A name has 1 to 20 characters after trimming: letters, digits, spaces, `_`, `-` and `.`, with one letter or digit.
+- A name has 1 to 20 characters after NFKC normalisation and trimming: letters with combining marks, digits, spaces, `_`, `-` and `.`, with one letter or digit.
 - Names are public on the leaderboard and need not be unique.
 - The server serves one question at a time and starts its clock when it serves it.
 - A question shows 15 seconds; the server accepts an answer for 2 more seconds.
@@ -110,7 +109,6 @@ A run climbs one level every five questions. The player never sees the level.
 
 - A learning card shows the correct option beside the pick and the target's facts.
 - A did-you-know card shows one shipped fact or phrase set about the target, with its source.
-- A phrase set is up to five basic words in an official or regional language of the target.
 - With both kinds, each shows half the time. The run id picks the card, so a reload keeps it.
 
 ## Sharing
@@ -118,7 +116,7 @@ A run climbs one level every five questions. The player never sees the level.
 - A finished run with a score above 0 can be shared as a share link.
 - The link shows the name and score of an ended, visible run and starts a fresh, independent run.
 - A hidden, unknown, unfinished or score-0 run's link names nobody; its page still starts a run.
-- In chats, the link previews the sharer's name, score and target.
+- In chats, the link previews the sharer's name, the score and the score one above it.
 
 ## Leaderboard
 

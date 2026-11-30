@@ -33,8 +33,6 @@ type Lead struct {
 	Text     string
 }
 
-// readLeads reads the leads manifest and each lead's text, and rejects a malformed or repeated id, an id whose
-// language differs from its lang, a revision that is no id, a URL off the language's Wikipedia, or an empty text.
 func readLeads(fsys fs.FS) ([]Lead, error) {
 	records, err := ReadCSV(fsys, leadsManifestPath, leadsHeader)
 	if err != nil {

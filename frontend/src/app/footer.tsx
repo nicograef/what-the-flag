@@ -5,7 +5,6 @@ import { useMessages } from "@/lib/i18n/messages";
 
 const link = "inline-flex min-h-11 items-center rounded";
 
-/** The footer of home and the share page: the owner's site, then the credits and privacy pages. */
 export function Footer(): ReactNode {
   const t = useMessages(messages);
 

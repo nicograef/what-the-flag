@@ -25,9 +25,8 @@ var areaBands = []int{1, 5, 10}
 
 var mledozeSource = country.Source{Name: "mledoze/countries", URL: "https://github.com/mledoze/countries"}
 
-// deriveFacts renders the catalogue-derived facts. It reads only the dataset, the mledoze areas and
-// landlocked flags and the vendored Wikidata geography, so equal inputs give equal facts.
-// It returns the warn lines of the geography values it skips, and the problems that fail the derive stage.
+// deriveFacts reads only the dataset, the mledoze areas and landlocked flags and the vendored Wikidata geography, so
+// equal inputs give equal facts. It returns the warn lines of skipped geography values, then the derive problems.
 func deriveFacts(src sources, ds country.Dataset) ([]content.Item, []string, []string) {
 	mledoze, p := mledozeAreas(src, ds)
 	if len(p) > 0 {
@@ -62,7 +61,6 @@ func deriveFacts(src sources, ds country.Dataset) ([]content.Item, []string, []s
 	return items, warnings, p
 }
 
-// mledozeAreas indexes mledoze by code and reports a pool country without an area, or a pool without Germany.
 func mledozeAreas(src sources, ds country.Dataset) (map[string]mledozeCountry, problems) {
 	var p problems
 	mledoze := map[string]mledozeCountry{}
@@ -84,8 +82,6 @@ func mledozeAreas(src sources, ds country.Dataset) (map[string]mledozeCountry, p
 
 func areaText(area float64) string { return strconv.FormatFloat(area, 'f', -1, 64) }
 
-// landlockedFacts renders a landlocked country's landlocked fact and, when every neighbour is landlocked too,
-// its doubly-landlocked fact.
 func landlockedFacts(c country.Country, mledoze map[string]mledozeCountry) []content.Item {
 	items := []content.Item{newFact(c, content.KindLandlocked, "Binnenstaat: kein Zugang zum offenen Meer.",
 		"landlocked: no access to the open sea.", mledozeSource, map[string]string{"landlocked": "true"})}
@@ -102,7 +98,6 @@ func landlockedFacts(c country.Country, mledoze map[string]mledozeCountry) []con
 	return items
 }
 
-// areaRankFact renders a country's place among the largest or smallest countries.
 func areaRankFact(c country.Country, m mledozeCountry, r areaRank) content.Item {
 	basis := map[string]string{"area": areaText(m.Area), r.order + "Rank": strconv.Itoa(r.rank), "band": strconv.Itoa(r.band)}
 	de, en := map[string]string{"largest": "größte", "smallest": "kleinste"}[r.order], r.order
@@ -115,7 +110,7 @@ func areaRankFact(c country.Country, m mledozeCountry, r areaRank) content.Item 
 		mledozeSource, basis)
 }
 
-// areaVsGermanyFacts compares a country's area with Germany's when one is at least twice the other.
+// areaVsGermanyFacts compares only when one area is at least twice the other.
 func areaVsGermanyFacts(c country.Country, m, germany mledozeCountry) []content.Item {
 	ratio := m.Area / germany.Area
 	basis := map[string]string{"area": areaText(m.Area), "germanyArea": areaText(germany.Area)}
@@ -134,7 +129,6 @@ func areaVsGermanyFacts(c country.Country, m, germany mledozeCountry) []content.
 	return nil
 }
 
-// sharedFacts renders the facts of a sole currency and a calling code that other pool countries share.
 func sharedFacts(c country.Country, countries []country.Country) []content.Item {
 	var items []content.Item
 	if len(c.Currencies) == 1 {
@@ -159,7 +153,6 @@ func sharedFacts(c country.Country, countries []country.Country) []content.Item 
 	return items
 }
 
-// newFact returns a derived fact whose text opens with the country's name before a dash.
 func newFact(c country.Country, kind, de, en string, source country.Source, basis map[string]string) content.Item {
 	return content.Item{
 		ID:     "fact." + c.Code + "." + kind,
@@ -169,14 +162,12 @@ func newFact(c country.Country, kind, de, en string, source country.Source, basi
 	}
 }
 
-// wikidataSource cites an item's Wikidata page.
 func wikidataSource(qid string) country.Source {
 	return country.Source{Name: "Wikidata", URL: "https://www.wikidata.org/wiki/" + qid}
 }
 
-// deriveGeography renders the highest-point, lowest-point and driving-side facts of the pool countries.
-// It skips a property with several values or a point with several elevations, a lowest point below landFloor,
-// which lies under the sea, and a point without a de or en label, and returns one warn line per kind of skip.
+// deriveGeography skips a property with several values or a point with several elevations, a lowest point below
+// landFloor, which lies under the sea, and a point without a de or en label.
 func deriveGeography(rows []content.GeographyRow, countries []country.Country) (items []content.Item, warnings []string) {
 	var skips geographySkips
 	byKey := map[[2]string][]content.GeographyRow{}
@@ -194,12 +185,10 @@ func deriveGeography(rows []content.GeographyRow, countries []country.Country) (
 	return items, skips.lines()
 }
 
-// geographySkips collects the geography values deriveGeography skips, by kind of skip.
 type geographySkips struct {
 	several, undersea, unlabelled []string
 }
 
-// fact renders a country's fact from its rows of one geography property, or records why it gives none.
 func (s *geographySkips) fact(c country.Country, prop string, rs []content.GeographyRow) (content.Item, bool) {
 	if len(rs) == 0 {
 		return content.Item{}, false
@@ -252,7 +241,6 @@ func (s *geographySkips) fact(c country.Country, prop string, rs []content.Geogr
 		"lowest point: "+r.Label.En+", "+content.FormatNumber("en", -metres, 0)+" m below sea level.", wikidataSource(r.Item), basis), true
 }
 
-// lines returns one warn line per kind of skip.
 func (s *geographySkips) lines() []string {
 	var lines []string
 	if len(s.several) > 0 {
@@ -270,15 +258,14 @@ func (s *geographySkips) lines() []string {
 	return lines
 }
 
-// areaRank places a country in an area band: the 1, 5 or 10 largest or smallest of the pool.
 type areaRank struct {
 	order string // "largest" or "smallest"
 	rank  int
 	band  int
 }
 
-// areaRanks returns the area band of each country in one. A country takes the smallest band it is in
-// whose last country leads the first one outside it by areaEdgeGap; ties in area rank by code.
+// areaRanks gives a country the smallest band it is in whose last country leads the first one outside it by
+// areaEdgeGap; ties in area rank by code.
 func areaRanks(countries []country.Country, mledoze map[string]mledozeCountry) map[string]areaRank {
 	largest := make([]string, len(countries))
 	for i, c := range countries {
@@ -325,7 +312,6 @@ func ratioText(lang string, r float64) string {
 	return content.FormatNumber(lang, math.Round(r/unit)*unit, 0)
 }
 
-// otherHolders returns the codes of the countries other than code that hold a value, in pool order.
 func otherHolders(countries []country.Country, code string, holds func(country.Country) bool) []string {
 	var others []string
 	for _, o := range countries {

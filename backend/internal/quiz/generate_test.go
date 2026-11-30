@@ -11,7 +11,6 @@ import (
 	"github.com/nicograef/what-the-flag/internal/country"
 )
 
-// newRand is the fixed random source of the core's tests.
 func newRand(seed uint64) *rand.Rand {
 	return rand.New(rand.NewPCG(seed, seed)) //nolint:gosec // G404: a seeded test source, no secret depends on it.
 }
@@ -102,8 +101,6 @@ func TestFirstQuestion(t *testing.T) {
 	}
 }
 
-// partialLevelOne returns, by code, the pool countries that fewer than all three level 1 types can ask about, and
-// how many of them can.
 func partialLevelOne(cat sharedPool) map[string]int {
 	fit := map[string]int{}
 	for _, ty := range window(1) {
@@ -137,7 +134,6 @@ func TestLevel(t *testing.T) {
 // levelTiers holds, per level from 1, the lowest and highest type tier of its window.
 var levelTiers = [...][2]int{{1, 1}, {1, 2}, {1, 3}, {1, 4}, {1, 5}, {2, 6}, {3, 7}, {4, 8}, {5, 9}, {4, 10}}
 
-// TestWindow pins levelTiers to window: its lowest and highest tier per level, every type of those tiers included.
 func TestWindow(t *testing.T) {
 	for level := 1; level <= maxLevel; level++ {
 		tiers := levelTiers[level-1]
@@ -263,7 +259,6 @@ func checkRun(t *testing.T, s space, seed uint64, asked map[string]bool) int {
 	return nots
 }
 
-// checkVariety checks q, asked after stored at level, against its level's type window and the variety rules.
 func checkVariety(fail func(string, ...any), stored []Question, q Question, level int) {
 	position := len(stored)
 	if tiers := levelTiers[level-1]; q.Type.Tier < tiers[0] || q.Type.Tier > tiers[1] {
@@ -284,7 +279,6 @@ func checkVariety(fail func(string, ...any), stored []Question, q Question, leve
 	}
 }
 
-// checkNotSpacing checks a NOT question q, asked after stored at level, against the NOT spacing rules.
 func checkNotSpacing(fail func(string, ...any), stored []Question, q Question, level int) {
 	position := len(stored)
 	if position > 0 && stored[position-1].Type.Not {
@@ -315,8 +309,6 @@ func expectedGroup(target *country.Country, level int, small bool) func(*country
 	}
 }
 
-// checkDistractors checks that q, asked at level with a country as its answer, draws its wrong options group by
-// group; a continent under eight countries counts as the rest.
 func (s space) checkDistractors(fail func(string, ...any), q Question, level int) {
 	target := s.byCode[q.Target]
 	group := expectedGroup(target, level, s.regionSize(target.Region) < 8)
@@ -359,7 +351,6 @@ func (s space) regionSize(region string) int {
 	return n
 }
 
-// checkNotDistractors checks that a NOT question's wrong options come from the true set group by group.
 func (s space) checkNotDistractors(fail func(string, ...any), q Question, qc Case, group func(*country.Country) int) {
 	for i, o := range q.Options {
 		for j := range s.cat.pool {
@@ -429,7 +420,6 @@ func regionalPool() fakeCatalogue {
 	return cat
 }
 
-// fiveCountries pins the target cycle, the fallbacks and errPoolTooSmall on a literal pool.
 func fiveCountries(t *testing.T) {
 	others := askedQuestions(t, "BB", "CC", "DD", "EE")
 	levelTwo := askedQuestions(t, "BB", "CC", "DD", "EE", "BB")
@@ -480,7 +470,6 @@ func fiveCountries(t *testing.T) {
 	t.Run("three cycles ask each country once per cycle", threeCycles)
 }
 
-// threeCycles pins that three cycles on a five-country pool ask each country once per cycle, never back to back.
 func threeCycles(t *testing.T) {
 	cat := fivePool("R1", "R2", "R3", "R4", "R5")
 	for seed := range uint64(20) {
@@ -497,7 +486,6 @@ func threeCycles(t *testing.T) {
 	}
 }
 
-// checkCycles checks that each cycle of n questions in stored asks AA to EE once, and no target repeats back to back.
 func checkCycles(t *testing.T, seed uint64, stored []Question, n int) {
 	t.Helper()
 	for c := range len(stored) / n {

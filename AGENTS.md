@@ -15,7 +15,7 @@ A Go backend on Postgres serves a React SPA through a Caddy edge.
 | `make db-migrate` | Applies pending migrations to the `make db` database |
 | `make be` | Starts the backend on :8080 |
 | `make fe` | Starts the Vite dev server, which proxies `/api` to :8080 |
-| `make check` | Runs the steps of CI's backend and frontend jobs |
+| `make check` | Runs the steps of CI's backend, frontend and scan jobs |
 | `make be-integration` | Runs CI's integration tests against the `make db` database |
 | `make content-judge` | Stamps judgements into a curated file: `STATUS=accepted\|rejected\|edited IDS=<id or glob>` |
 | `make content-draft` | Dry-runs a fact draft batch, printing its calls and their tokens: `SCOPE=<country codes>` |

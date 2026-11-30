@@ -191,7 +191,6 @@ func (p *presenter) result(id quiz.RunID, r *quiz.Result) (*result, error) {
 	return out, nil
 }
 
-// didYouKnow presents a did-you-know card; a phrase set's language comes from the catalogue.
 func (p *presenter) didYouKnow(card *quiz.DidYouKnow) (*didYouKnow, error) {
 	if f := card.Fact; f != nil {
 		return &didYouKnow{Kind: "fact", Text: f.Text, Source: f.Source}, nil
@@ -204,7 +203,6 @@ func (p *presenter) didYouKnow(card *quiz.DidYouKnow) (*didYouKnow, error) {
 	return &didYouKnow{Kind: "phrases", Language: language, Lang: set.Lang, Dir: set.Dir, Words: set.Words, Source: set.Source}, nil
 }
 
-// fact presents the learning-card facts of a missed question, all from the catalogue.
 func (p *presenter) fact(last *quiz.Missed) (*fact, error) {
 	q := last.Question
 	target, ok := p.countries[q.Target]
@@ -247,7 +245,6 @@ func (p *presenter) fact(last *quiz.Missed) (*fact, error) {
 	return f, nil
 }
 
-// labels presents attribute codes of kind by their labels.
 func (p *presenter) labels(kind country.LabelKind, codes []string) ([]country.Names, error) {
 	out := make([]country.Names, len(codes))
 	for i, code := range codes {
@@ -260,7 +257,6 @@ func (p *presenter) labels(kind country.LabelKind, codes []string) ([]country.Na
 	return out, nil
 }
 
-// holders returns the names of the pool countries where language is official or regional.
 func holders(pool []country.Country, language string) []country.Names {
 	var out []country.Names
 	for i := range pool {
@@ -271,7 +267,6 @@ func holders(pool []country.Country, language string) []country.Names {
 	return out
 }
 
-// shown presents question q at position.
 func (p *presenter) shown(position int, q quiz.Question) (shown, error) {
 	target, ok := p.countries[q.Target]
 	if !ok {
@@ -295,7 +290,6 @@ func (p *presenter) shown(position int, q quiz.Question) (shown, error) {
 	return out, nil
 }
 
-// option presents an option: an attribute code by its label, a country by the answer attribute.
 func (p *presenter) option(a quiz.Attr, code string) (item, error) {
 	if kind := a.LabelKind(); kind != "" {
 		return p.label(kind, code)
@@ -307,7 +301,6 @@ func (p *presenter) option(a quiz.Attr, code string) (item, error) {
 	return countryItem(c, a)
 }
 
-// label presents an attribute code by its label.
 func (p *presenter) label(kind country.LabelKind, code string) (item, error) {
 	names, ok := p.cat.Label(kind, code)
 	if !ok {
@@ -316,7 +309,6 @@ func (p *presenter) label(kind country.LabelKind, code string) (item, error) {
 	return textItem(names), nil
 }
 
-// countryItem presents a country by a country-valued attribute.
 func countryItem(c *country.Country, a quiz.Attr) (item, error) {
 	switch a {
 	case quiz.AttrFlag:

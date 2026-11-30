@@ -141,7 +141,6 @@
   }
 }
 
-/* Dark is the default theme; the light one follows the device setting. */
 :root,
 .theme-dark {
   --background: #0e1020;

@@ -14,7 +14,6 @@ type fixedClock struct{ now time.Time }
 
 func (c *fixedClock) Now() time.Time { return c.now }
 
-// as returns a PlayerFunc that always returns p.
 func as(p PlayerID) PlayerFunc {
 	return func(context.Context) (PlayerID, error) { return p, nil }
 }
@@ -22,13 +21,11 @@ func as(p PlayerID) PlayerFunc {
 // serviceStart is the fixed clock's time when a service test starts.
 var serviceStart = time.Date(2026, 1, 1, 12, 0, 0, 0, time.UTC)
 
-// newTestService returns a service over an in-memory store and cat, with its clock at serviceStart.
 func newTestService(cat Catalogue) (*Service, *memory, *fixedClock) {
 	mem, clock := newMemory(), &fixedClock{now: serviceStart}
 	return NewService(mem, mem, cat, clock, newRand(1)), mem, clock
 }
 
-// loadedCatalogue returns the embedded catalogue.
 func loadedCatalogue(t *testing.T) *country.Catalogue {
 	t.Helper()
 	cat, err := country.Load()
@@ -38,7 +35,6 @@ func loadedCatalogue(t *testing.T) *country.Catalogue {
 	return cat
 }
 
-// startRun starts a run named Nico for a fresh player and returns the run id and the player.
 func startRun(t *testing.T, s *Service, fromShare bool) (RunID, PlayerID) {
 	t.Helper()
 	player := PlayerID(uuid.New())

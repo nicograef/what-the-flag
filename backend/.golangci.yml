@@ -1,12 +1,10 @@
 version: "2"
 
-# ── Run ──────────────────────────────────────────────────────────────────────
 # Integration test files carry `//go:build integration`; without the tag they go unlinted.
 run:
   build-tags:
     - integration
 
-# ── Linters ──────────────────────────────────────────────────────────────────
 linters:
   enable:
     - errcheck
@@ -147,7 +145,6 @@ linters:
         - hugeParam # passing structs by value is a readability choice, not a bug
         - rangeValCopy
 
-# ── Formatters ───────────────────────────────────────────────────────────────
 # goimports, not gofumpt: gopls formats with goimports rules on save, so editor and CI agree.
 formatters:
   enable:

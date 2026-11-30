@@ -140,7 +140,6 @@ func TestResolve(t *testing.T) {
 	}
 }
 
-// resolvedStatus returns the status res gives id, empty when it holds no such item.
 func resolvedStatus(res Resolution, id string) Status {
 	var got Status
 	for _, it := range res.Items {
@@ -151,7 +150,6 @@ func resolvedStatus(res Resolution, id string) Status {
 	return got
 }
 
-// shipped returns the fact's de text, or the phrase set's first word, that res ships under id in any country.
 func shipped(res Resolution, id string) string {
 	var ships string
 	for _, facts := range res.Facts {

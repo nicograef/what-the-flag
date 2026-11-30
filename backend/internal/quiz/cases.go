@@ -52,7 +52,6 @@ func targetCases(cat Catalogue, pool []country.Country, t QuestionType, target *
 	return []Case{{Type: t, Target: target.Code}}
 }
 
-// promptCases returns one case of type t on target per prompt.
 func promptCases(t QuestionType, target *country.Country, prompts []string) []Case {
 	cases := make([]Case, len(prompts))
 	for i, p := range prompts {
@@ -80,7 +79,7 @@ func distinctFamilies(cat Catalogue, langs []string) int {
 	return n
 }
 
-// currencyCases returns a currency prompt's cases. A positive case shows the target's first currency when the
+// currencyCases returns a currency prompt's cases: a positive one shows the target's first currency when the
 // target pays with its unit. A NOT case shows the first code of each unit, in sort order, that the target does not
 // arguably pay with and that at least three countries of the target's continent pay with.
 func currencyCases(cat Catalogue, pool []country.Country, t QuestionType, target *country.Country) []Case {
@@ -160,7 +159,6 @@ func refers(pool []country.Country, code string) bool {
 	return holders == 1
 }
 
-// neighboursNeeded is the number of true neighbours a neighbour case needs: one, or three for a NOT case.
 func neighboursNeeded(t QuestionType) int {
 	if t.Not {
 		return 3

@@ -13,7 +13,7 @@ import (
 )
 
 // Stamp judges every generated item whose id matches pattern, a path.Match glob, with status and the item's
-// current hash. It returns the judgements sorted by id and the stamped ids; on an error it stamps nothing.
+// current hash; on an error it stamps nothing.
 //
 // A glob stamps unjudged items and re-stamps judgements of its own status; it never overrides another
 // judgement and never stamps an edited one. An exact id may turn an accepted item rejected or back, and
@@ -70,7 +70,6 @@ func Stamp(judgements []Judgement, res Resolution, cat *country.Catalogue, statu
 	return out, stamped, nil
 }
 
-// stampPattern checks a stamp's status and pattern and reports whether the pattern is an exact id.
 func stampPattern(status Status, pattern string) (bool, error) {
 	if status != StatusAccepted && status != StatusRejected && status != StatusEdited {
 		return false, fmt.Errorf("status %q is not accepted, rejected or edited", status)
@@ -85,7 +84,6 @@ func stampPattern(status Status, pattern string) (bool, error) {
 	return exact, nil
 }
 
-// firstIndex maps each judgement id to the index of its first occurrence.
 func firstIndex(judgements []Judgement) map[string]int {
 	index := map[string]int{}
 	for i, j := range judgements {
@@ -96,8 +94,7 @@ func firstIndex(judgements []Judgement) map[string]int {
 	return index
 }
 
-// stampOne decides one matched item under its judgement old, if judged: the judgement it gets, or why it is skipped
-// or refused. It returns exactly one of the three.
+// stampOne returns exactly one of the next judgement, the skip reason and the refusal.
 func stampOne(old Judgement, judged bool, rs Resolved, cat *country.Catalogue, status Status, exact bool) (next Judgement, skip, refuse string) {
 	hash := rs.Item.Hash()
 	next = Judgement{ID: rs.ID, Status: status, Hash: hash}
@@ -126,7 +123,6 @@ func stampOne(old Judgement, judged bool, rs Resolved, cat *country.Catalogue, s
 	return next, "", ""
 }
 
-// checkEdit returns why an edit could not ship: a fact's runs editReasons, a phrase set's checkPhraseSet on the edited set.
 func checkEdit(j Judgement, rs Resolved, cat *country.Catalogue) []string {
 	it := *rs.Item
 	pid, err := ParseID(it.ID)
@@ -152,8 +148,8 @@ func checkEdit(j Judgement, rs Resolved, cat *country.Catalogue) []string {
 	return editReasons(newCardValueGuard(cat), pool[i], j, rs)
 }
 
-// MarshalCurated renders a curated file from its current content: the judgements replaced and sorted by id, every other
-// top-level key written back with its value unchanged, two-space indented, with a final newline. It keeps &, < and > as typed.
+// MarshalCurated replaces the judgements of a curated file, sorted by id, and writes every other top-level key back
+// unchanged. It keeps &, < and > as typed.
 func MarshalCurated(current []byte, judgements []Judgement) ([]byte, error) {
 	var file map[string]json.RawMessage
 	if err := json.Unmarshal(current, &file); err != nil {

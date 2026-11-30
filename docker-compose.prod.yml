@@ -1,10 +1,8 @@
-# Production stack with Caddy: automatic Let's Encrypt TLS.
 # The app runs pinned registry images built by CI; the server builds nothing.
 
 name: what-the-flag
 
-# Cap container logs — the json-file driver grows unbounded otherwise and can
-# fill the server disk over time.
+# The json-file driver grows unbounded otherwise and can fill the server disk.
 x-logging: &default-logging
   driver: json-file
   options:
@@ -14,7 +12,6 @@ x-logging: &default-logging
 # Every service gets a memory and CPU limit, so one runaway container cannot starve
 # the database or the proxy. The host has 2 vCPU and 3.8 GiB, shared with the dev stack.
 services:
-  # ── Database ──
   postgres:
     image: postgres:19
     restart: unless-stopped
@@ -44,14 +41,11 @@ services:
           memory: 512M
           cpus: "1.0"
 
-  # ── Migrations (one-shot) ──
-  # `up --wait` starts it, the backend waits for its exit 0, and a non-zero exit fails the deploy.
-  # Run by hand: make prod-migrate ARGS="version"; a `run` argument replaces only `command`.
   migrate:
     image: ghcr.io/nicograef/what-the-flag-migrate:v0.23.0 # same tag as backend; database/Dockerfile
     restart: "no"
     logging: *default-logging
-    # Host `postgres` takes port 5432. The password must be URL-safe (.env.example).
+    # The password must be URL-safe (.env.example).
     entrypoint: ["migrate", "-path", "/migrations", "-database", "postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres/${POSTGRES_DB}?sslmode=disable"]
     command: ["up"]
     networks:
@@ -65,7 +59,6 @@ services:
           memory: 64M
           cpus: "0.5"
 
-  # ── Backend ──
   # The release tag is the deploy version: bump it in git, never float on `latest`.
   # scripts/prod-init.sh reads it here and refuses a downgrade.
   backend:
@@ -87,18 +80,14 @@ services:
         condition: service_healthy
       migrate:
         condition: service_completed_successfully
-    # The image's HEALTHCHECK probes /api/health with a tool the image ships; `up --wait` polls it
-    # after every deploy. Dockerfile: backend/Dockerfile.
+    # The image's HEALTHCHECK probes /api/health; `up --wait` polls it after every deploy.
     deploy:
       resources:
         limits:
           memory: 512M
           cpus: "1.5"
-    # No exposed ports — reachable only via reverse-proxy
 
-  # ── Reverse Proxy (TLS termination, certificate issuance and renewal, the SPA) ──
   # The edge image bakes in reverse-proxy/Caddyfile and the SPA build (reverse-proxy/Dockerfile).
-  # Its HEALTHCHECK accepts any 2xx or 3xx on port 80; the HTTPS redirect is a 308.
   reverse-proxy:
     image: ghcr.io/nicograef/what-the-flag-edge:v0.23.0 # same tag as backend
     restart: unless-stopped

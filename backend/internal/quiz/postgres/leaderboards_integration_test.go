@@ -19,7 +19,6 @@ import (
 // so the runs other tests commit, all far below, never rank among them.
 const base = 10000
 
-// board stores runs for one test inside its transaction.
 type board struct {
 	t   *testing.T
 	tx  pgx.Tx
@@ -77,7 +76,6 @@ func (b *board) run(s spec) quiz.RunID {
 	return quiz.RunID(id)
 }
 
-// wantGlobal fails the test unless the global list's rows of this test's runs are want.
 func (b *board) wantGlobal(l *Leaderboards, own *quiz.PlayerID, want []quiz.Entry) {
 	b.t.Helper()
 	if got := b.global(l, own); !reflect.DeepEqual(got, want) {

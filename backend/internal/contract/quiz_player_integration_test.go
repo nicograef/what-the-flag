@@ -11,7 +11,6 @@ import (
 	"github.com/nicograef/what-the-flag/internal/postgres"
 )
 
-// runPlayer reads the player a run belongs to from the database.
 func runPlayer(t *testing.T, runID string) string {
 	t.Helper()
 	var player string
@@ -22,7 +21,6 @@ func runPlayer(t *testing.T, runID string) string {
 	return player
 }
 
-// playerCookie returns the player cookie resp sets, failing the test without exactly one.
 func playerCookie(t *testing.T, resp *http.Response) *http.Cookie {
 	t.Helper()
 	var found []*http.Cookie
@@ -145,7 +143,6 @@ func TestMe(t *testing.T) {
 	wantMe(t, "after a better run", decode[me](t, c.get("/api/me"), http.StatusOK), "again", 2)
 }
 
-// wantMe fails unless got holds name as the last name, best as best and world best, and a world rank.
 func wantMe(t *testing.T, after string, got me, name string, best int) {
 	t.Helper()
 	if got.LastName == nil || *got.LastName != name || got.Best == nil || *got.Best != best ||

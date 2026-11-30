@@ -1,19 +1,5 @@
-// Command contentdraft plans the draft calls of a batch of countries and, as a dry run, counts their tokens.
-// With -spend it makes the calls and writes the kept drafts to the drafted file.
-// With -export it writes each call's request for Claude Code agents; with -replies it runs their replies through the
-// batch as -spend runs the API's.
-//
-// Usage: contentdraft -scope='ML DE' -model=<id> [-spend | -replies=<dir>] [-root=..]
-//
-//	contentdraft -scope='ML DE' -export=<dir> [-root=..]
-//
-//	contentdraft -count [-min=3] [-root=..]
-//
-// -redraft plans every scope country, also one whose inputs are unchanged since its recorded call.
-// -count prints each pool country's shipped facts, fewest first, and the codes below -min.
-//
-// The dry run drafts nothing: it calls only the free token-counting endpoint. The API key comes from the environment.
-// Export, ingest and count call no API.
+// Command contentdraft plans the fact draft calls of a batch of countries; its dry run calls only the free
+// token-counting endpoint. The API key comes from the environment; export, ingest and count call no API.
 package main
 
 import (
@@ -38,14 +24,12 @@ func main() {
 	}
 }
 
-// options are the parsed command-line flags.
 type options struct {
 	scope, modelID, exportDir, repliesDir, root string
 	spend, redraft, count                       bool
 	minFacts                                    int
 }
 
-// parseOptions parses args.
 func parseOptions(args []string) (options, error) {
 	var o options
 	fs := flag.NewFlagSet("contentdraft", flag.ContinueOnError)
@@ -67,7 +51,6 @@ func parseOptions(args []string) (options, error) {
 	return o, nil
 }
 
-// combine fails on flags that do not combine.
 func (o options) combine() error {
 	switch {
 	case o.count && (o.scope != "" || o.spend || o.exportDir != "" || o.repliesDir != "" || o.redraft):
@@ -123,7 +106,6 @@ func run(ctx context.Context, args []string, w io.Writer) error {
 	}
 }
 
-// draftBatch prints the skipped calls and runs the batch, saving the drafted file under r.
 func draftBatch(ctx context.Context, w io.Writer, draft func(context.Context, request) (string, error), modelID string,
 	files content.Files, calls, skipped []call, r *os.Root) error {
 	if err := printSkipped(w, skipped); err != nil {
@@ -132,7 +114,6 @@ func draftBatch(ctx context.Context, w io.Writer, draft func(context.Context, re
 	return runBatch(ctx, w, draft, modelID, files, calls, saveDrafted(r))
 }
 
-// saveDrafted returns the save of a batch: it writes the drafted file under r.
 func saveDrafted(r *os.Root) func([]byte) error {
 	return func(raw []byte) error {
 		if err := r.MkdirAll(path.Dir(content.DraftedFactsPath), 0o755); err != nil {
@@ -147,7 +128,6 @@ func saveDrafted(r *os.Root) func([]byte) error {
 	}
 }
 
-// printSkipped prints a line for each call skipped as its inputs hash equals its recorded one.
 func printSkipped(w io.Writer, skipped []call) error {
 	for _, c := range skipped {
 		if _, err := fmt.Fprintf(w, "skip %s: inputs unchanged since its recorded call\n", c.Code); err != nil {
@@ -157,8 +137,6 @@ func printSkipped(w io.Writer, skipped []call) error {
 	return nil
 }
 
-// dryRun prints the model id, each call with its input tokens, each skipped call, the input-token total and the worst-case
-// output, calls × maxTokens with thinking included. It never drafts.
 func dryRun(ctx context.Context, w io.Writer, modelID string, countTokens func(context.Context, request) (int64, error), calls, skipped []call) error {
 	var werr error
 	printf := func(format string, args ...any) {

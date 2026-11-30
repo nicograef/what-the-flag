@@ -21,7 +21,6 @@ const datasetSchema = z.object({
 
 type Range = [number, number];
 
-/** The first capture group of pattern in text; throws when pattern does not match. */
 function capture(text: string, pattern: RegExp): string {
   const group = pattern.exec(text)?.[1];
   if (group === undefined) throw new Error(`no match for ${String(pattern)}`);

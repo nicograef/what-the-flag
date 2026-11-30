@@ -20,7 +20,6 @@ const slopPx = 12;
 /** A click this long after a touch release still belongs to that touch. */
 const touchClickMs = 800;
 
-/** Whether the primary pointer is coarse: the hold label shows then. */
 function useCoarsePointer(): boolean {
   return useMedia("(pointer: coarse)");
 }

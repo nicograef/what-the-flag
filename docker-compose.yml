@@ -1,4 +1,3 @@
-# Project name, so every `docker compose` call reaches this stack without -p.
 # The -dev suffix keeps it apart from the prod stack on a shared host.
 name: what-the-flag-dev
 
@@ -30,11 +29,10 @@ services:
       timeout: 3s
       retries: 10
 
-  # One-shot, as in docker-compose.prod.yml; `make db-migrate` runs it against `make db`.
   migrate:
     build: ./database
     restart: "no"
-    # Host `postgres` takes port 5432. The password must be URL-safe (.env.example).
+    # The password must be URL-safe (.env.example).
     entrypoint: ["migrate", "-path", "/migrations", "-database", "postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres/${POSTGRES_DB}?sslmode=disable"]
     command: ["up"]
     depends_on:

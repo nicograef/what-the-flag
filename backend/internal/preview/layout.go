@@ -16,7 +16,6 @@ type lineCounts struct {
 	Dare, Target int
 }
 
-// layoutBoxes are the preview's boxes: the medallion left, the text stack in the right column.
 type layoutBoxes struct {
 	Medallion box
 	Score     box
@@ -58,7 +57,6 @@ const (
 	inARowHeight = 48
 )
 
-// layout returns the boxes for the line counts the dare and the target broke into.
 func layout(lines lineCounts) layoutBoxes {
 	stack := wordmarkHeight + lines.Dare*dareHeight + lines.Target*targetHeight + hostHeight + 3*gap
 	y := (height - stack) / 2

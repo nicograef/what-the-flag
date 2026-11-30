@@ -1,6 +1,5 @@
 # The app answers GET /api/health on port 8080; the production Compose files poll its healthcheck.
 
-# ── Build ──
 # The tag repeats the minor of the `go` directive in go.mod and carries that minor's newest patch.
 # The image sets GOTOOLCHAIN=local, so a patch tag would refuse the module once `go get` raises the directive.
 FROM golang:1.27-alpine AS build
@@ -17,7 +16,6 @@ RUN --mount=type=cache,target=/go/pkg/mod \
     --mount=type=cache,target=/root/.cache/go-build \
     CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/app ./cmd/what-the-flag
 
-# ── Runtime ──
 # Alpine rather than distroless: its busybox wget probes the health endpoint, so the app needs no probe flag.
 FROM alpine:3.24
 RUN adduser -D -H -u 10001 app

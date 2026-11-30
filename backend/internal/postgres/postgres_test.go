@@ -48,7 +48,6 @@ func TestPingWithRetry(t *testing.T) {
 	}
 }
 
-// checkPingErr fails t unless err is nil for a nil want, or wraps both want and the last ping error.
 func checkPingErr(t *testing.T, err, want, last error) {
 	t.Helper()
 	if want == nil {

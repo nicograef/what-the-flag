@@ -67,7 +67,6 @@ type WiktionaryCode struct {
 	Script string `json:"script,omitempty"`
 }
 
-// itemJSON is an item as its generated file holds it: a fact has a text, a phrase set its language and words.
 type itemJSON struct {
 	ID       string            `json:"id"`
 	Text     country.Names     `json:"text,omitzero"`
@@ -141,7 +140,6 @@ func LoadInputs(fsys fs.FS) (Files, error) {
 	return f, nil
 }
 
-// readCurated decodes a curated file into v, whose judgements must hold an array.
 func readCurated(fsys fs.FS, name string, v any, judgements *[]Judgement) error {
 	if err := ReadStrict(fsys, name, v); err != nil {
 		return err
@@ -171,7 +169,6 @@ func readItems(fsys fs.FS, name string) ([]Item, error) {
 	return items, nil
 }
 
-// draftJSON is a draft as the drafted file holds it.
 type draftJSON struct {
 	itemJSON
 	Refs     []Ref  `json:"refs"`

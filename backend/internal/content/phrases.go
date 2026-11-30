@@ -10,7 +10,6 @@ import (
 	"github.com/nicograef/what-the-flag/internal/country"
 )
 
-// minWords is the fewest words a shipped phrase set holds.
 const minWords = 4
 
 // The writing directions a phrase set takes.
@@ -26,9 +25,6 @@ func PhraseLanguages(c country.Country) []string {
 	return slices.Concat(c.Languages, c.RegionalLanguages)
 }
 
-// checkPhraseSet returns why a phrase set could not ship: its id, a language neither official nor regional in a pool
-// country, a country where it is neither, too few words, a word key outside the five, a dir or lang out of shape, a missing or misplaced
-// transliteration.
 func checkPhraseSet(set country.PhraseSet, cat *country.Catalogue) []string {
 	reasons := idReasons(set, cat)
 	if !validLang(set.Lang, set.Language) {
@@ -43,7 +39,6 @@ func checkPhraseSet(set country.PhraseSet, cat *country.Catalogue) []string {
 	return append(reasons, wordReasons(set.Words)...)
 }
 
-// idReasons returns why a phrase set's id and language could not ship against the pool.
 func idReasons(set country.PhraseSet, cat *country.Catalogue) []string {
 	var reasons []string
 	pid, err := ParseID(set.ID)
@@ -72,8 +67,6 @@ func idReasons(set country.PhraseSet, cat *country.Catalogue) []string {
 	return reasons
 }
 
-// wordReasons returns why a phrase set's words could not ship: a key outside the five or repeated, an empty word, a
-// missing or misplaced transliteration.
 func wordReasons(words []country.Word) []string {
 	var reasons []string
 	seen := map[string]bool{}

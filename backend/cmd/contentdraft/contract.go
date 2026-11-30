@@ -8,12 +8,10 @@ import (
 	"slices"
 )
 
-// factPrompt is the system prompt of a fact call: the prompt contract and the editorial rules it quotes.
-//
 //go:embed prompts/facts.md
 var factPrompt string
 
-// factSchema returns the reply schema of a fact call; a draft's lead is one of the call's lead ids, or empty for none.
+// factSchema restricts a draft's lead to one of the call's lead ids, or empty for none.
 func factSchema(leadIDs []string) map[string]any {
 	str := map[string]any{"type": "string"}
 	text := map[string]any{"type": "string", "minLength": 1}
@@ -37,8 +35,7 @@ func factSchema(leadIDs []string) map[string]any {
 	return object(map[string]any{"drafts": map[string]any{"type": "array", "items": draft}})
 }
 
-// contractVersion returns the first 12 hex characters of the SHA-256 over the fact prompt and its reply schema,
-// so a prompt or schema edit redrafts every call.
+// contractVersion hashes the fact prompt and its reply schema, so a prompt or schema edit redrafts every call.
 func contractVersion() string {
 	schema, err := json.Marshal(factSchema(nil))
 	if err != nil {

@@ -10,8 +10,6 @@ import (
 	"github.com/nicograef/what-the-flag/internal/country"
 )
 
-// printCounts prints each pool country's shipped facts, fewest first and ties by code, then the codes below minFacts
-// on one line, ready for SCOPE.
 func printCounts(w io.Writer, cat *country.Catalogue, shipped map[string][]country.Fact, minFacts int) error {
 	pool := cat.Pool()
 	slices.SortFunc(pool, func(a, b country.Country) int {

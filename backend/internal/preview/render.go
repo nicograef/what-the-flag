@@ -167,7 +167,6 @@ func text(dst draw.Image, ff font.Face, s string, x fixed.Int26_6, b box, ink co
 	return d.Dot.X
 }
 
-// centred draws s centred horizontally in b.
 func centred(dst draw.Image, ff font.Face, s string, b box, ink color.RGBA) {
 	text(dst, ff, s, fixed.I(b.X+b.W/2)-font.MeasureString(ff, s)/2, b, ink)
 }

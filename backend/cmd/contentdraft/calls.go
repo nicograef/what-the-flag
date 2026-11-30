@@ -13,7 +13,6 @@ import (
 	"github.com/nicograef/what-the-flag/internal/country"
 )
 
-// maxCalls is the most calls one batch makes.
 const maxCalls = 200
 
 // propertyLabels names each property a statement holds, so the model reads what a ref says.
@@ -25,7 +24,6 @@ var propertyLabels = map[string]string{
 	content.PropHeritage:     "heritage designation",
 }
 
-// call is one planned fact call for one country.
 type call struct {
 	Code string
 	// Item is the country's Wikidata item; Statements and Leads are the ones the call sends.
@@ -40,8 +38,7 @@ type call struct {
 	InputsHash string
 }
 
-// planCalls plans one call per country code in scope and, unless redraft, splits off the calls whose inputs hash
-// equals the one the drafted file records for their country.
+// planCalls splits off, unless redraft, the calls whose inputs hash equals the one the drafted file records.
 func planCalls(files content.Files, cat *country.Catalogue, scope []string, redraft bool) (calls, skipped []call, err error) {
 	if len(scope) == 0 {
 		return nil, nil, errors.New("the scope names no country code")
@@ -154,8 +151,7 @@ func leadIDs(leads []content.Lead) []string {
 	return ids
 }
 
-// renderInput renders a call's user message: the country, its statements, the covered anchors and the leads, each
-// delimited as data.
+// renderInput delimits each part of the user message as data.
 func renderInput(c country.Country, item string, statements []content.Statement, covered []string, leads []content.Lead) string {
 	label := func(entity string, names country.Names) string {
 		switch entity {

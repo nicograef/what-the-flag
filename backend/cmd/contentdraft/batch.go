@@ -22,7 +22,6 @@ const wikidataPage = "https://www.wikidata.org/wiki/"
 
 var anchorRe = regexp.MustCompile(`^[QP]\d+$`)
 
-// reply is a fact call's reply in the shape of factSchema.
 type reply struct {
 	Drafts []replyDraft `json:"drafts"`
 }
@@ -34,7 +33,6 @@ type replyDraft struct {
 	Lead   string        `json:"lead"`
 }
 
-// decodeReply reads a reply's text and rejects one outside the reply schema's shape, which fails the call.
 func decodeReply(raw string) (reply, error) {
 	dec := json.NewDecoder(strings.NewReader(raw))
 	dec.DisallowUnknownFields()
@@ -51,9 +49,8 @@ func decodeReply(raw string) (reply, error) {
 	return r, nil
 }
 
-// runBatch makes each call and rewrites the drafted file through save after each one: the country's unjudged drafts
-// are replaced by the kept ones, its judged drafts stay, and its calls entry is written even when every draft was
-// dropped. A failed call stops the batch; the finished calls stay recorded.
+// runBatch saves after each call: unjudged drafts give way to the kept ones, judged ones stay, and the calls entry is
+// written even when every draft was dropped. A failed call stops the batch; the finished calls stay recorded.
 func runBatch(ctx context.Context, w io.Writer, draft func(context.Context, request) (string, error), modelID string, files content.Files, calls []call, save func([]byte) error) error {
 	logf := func(format string, args ...any) { _, _ = fmt.Fprintf(w, format, args...) }
 	curated := map[string]bool{}
@@ -104,8 +101,8 @@ func runBatch(ctx context.Context, w io.Writer, draft func(context.Context, requ
 	return nil
 }
 
-// dropReason returns why the batch drops a reply's i-th draft, empty when it keeps it. seen holds the anchors of the
-// reply's earlier drafts, curated the ids a curated entry holds.
+// dropReason returns why the batch drops draft i, empty when kept. seen holds the anchors of the reply's earlier
+// drafts, curated the ids a curated entry holds.
 func (c call) dropReason(i int, d replyDraft, seen, curated map[string]bool) string {
 	switch {
 	case i >= maxDrafts:
@@ -137,7 +134,6 @@ func (c call) dropReason(i int, d replyDraft, seen, curated map[string]bool) str
 	return ""
 }
 
-// uncitedAnchor returns why no cited ref backs a draft's anchor, empty when one does.
 func (c call) uncitedAnchor(d replyDraft) string {
 	cites := func(match func(content.Ref) bool) bool { return slices.ContainsFunc(d.Refs, match) }
 	switch {
@@ -149,8 +145,6 @@ func (c call) uncitedAnchor(d replyDraft) string {
 	return ""
 }
 
-// keep makes a kept reply draft a draft: its source is the cited lead's article, else the anchor's Wikidata page,
-// and its basis holds the cited refs' values and the lead's id and revision.
 func (c call) keep(d replyDraft, modelID, contract string) content.Draft {
 	source := country.Source{Name: "Wikidata", URL: wikidataPage + d.Anchor}
 	if d.Anchor[0] == 'P' {

@@ -15,7 +15,6 @@ import (
 	"github.com/nicograef/what-the-flag/internal/country"
 )
 
-// Repo-relative paths of the importer's inputs.
 const (
 	mledozePath       = "data/sources/mledoze-countries/countries.json"
 	cldrDir           = "data/sources/cldr"
@@ -140,7 +139,6 @@ type overrides struct {
 	OfficialUseOnly  map[string]sourced          `json:"officialUseOnly"`
 }
 
-// sourced is a curated fact about one country: its reason and an https source.
 type sourced struct {
 	Reason string `json:"reason"`
 	Source string `json:"source"`
@@ -167,7 +165,6 @@ type callingCode struct {
 	Source  string   `json:"source"`
 }
 
-// languageList names language codes: a family's members, or a country's blocked languages.
 type languageList struct {
 	Languages []string `json:"languages"`
 	Reason    string   `json:"reason"`
@@ -289,7 +286,6 @@ func readMledoze(root *os.Root) ([]mledozeCountry, error) {
 	return countries, nil
 }
 
-// cldrLocale holds the parts of one locale's CLDR files the importer reads.
 type cldrLocale struct {
 	LocaleDisplayNames struct {
 		Territories map[string]string `json:"territories"`
@@ -316,8 +312,7 @@ func readCLDRLocale(root *os.Root, lang, file string) (cldrLocale, error) {
 	return loc, nil
 }
 
-// readCLDR fills the German territory names, the language names and the language aliases.
-// Keys with -alt- are variants and are not read.
+// readCLDR skips keys with -alt-, which are variants.
 func readCLDR(root *os.Root, src *sources) error {
 	territories, err := readCLDRLocale(root, "de", "territories.json")
 	if err != nil {
@@ -349,7 +344,6 @@ func readCLDR(root *os.Root, src *sources) error {
 	return err
 }
 
-// readLanguageAliases reads CLDR's language aliases, each code to its replacement.
 func readLanguageAliases(root *os.Root) (map[string]string, error) {
 	raw, err := root.ReadFile(cldrAliasesPath)
 	if err != nil {
@@ -376,7 +370,7 @@ func readLanguageAliases(root *os.Root) (map[string]string, error) {
 	return out, nil
 }
 
-// readTerritoryLanguages reads each territory's language population shares, in percent.
+// readTerritoryLanguages returns population shares in percent.
 func readTerritoryLanguages(root *os.Root) (map[string]map[string]float64, error) {
 	raw, err := root.ReadFile(territoryInfoPath)
 	if err != nil {
@@ -411,7 +405,6 @@ func readTerritoryLanguages(root *os.Root) (map[string]map[string]float64, error
 	return out, nil
 }
 
-// readScripts fills the likely script of each language tag and the direction of each script.
 func readScripts(root *os.Root, src *sources) error {
 	raw, err := root.ReadFile(likelySubtagsPath)
 	if err != nil {
@@ -459,7 +452,7 @@ func readScripts(root *os.Root, src *sources) error {
 	return nil
 }
 
-// readWiktionary reads the manifest, which must list each pinned entry once, and each entry's page.
+// readWiktionary requires the manifest to list each pinned entry once.
 func readWiktionary(root *os.Root) ([]wiktionaryPage, error) {
 	manifest := path.Join(wiktionaryDir, "manifest.csv")
 	records, err := content.ReadCSV(root.FS(), manifest, wiktionaryHeader)
@@ -522,7 +515,6 @@ func readCapitals(root *os.Root) ([]capitalRow, error) {
 	return rows, nil
 }
 
-// readFlags returns every flag source, keyed by the upper-case code its file name carries.
 func readFlags(root *os.Root) (map[string][]byte, error) {
 	entries, err := fs.ReadDir(root.FS(), flagSourceDir)
 	if err != nil {

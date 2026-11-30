@@ -12,8 +12,8 @@ import (
 	"unicode/utf8"
 )
 
-// exportedRequest is a call's request as a Claude Code agent reads it: system, user and schema are what the paid
-// call sends. InputsHash binds the agent's reply to the inputs it was drafted from.
+// exportedRequest holds the system, user and schema a paid call sends. InputsHash binds the agent's reply to the
+// inputs it was drafted from.
 type exportedRequest struct {
 	Country    string         `json:"country"`
 	InputsHash string         `json:"inputsHash"`
@@ -25,8 +25,7 @@ type exportedRequest struct {
 	MaxTokens  int            `json:"maxTokens"`
 }
 
-// export writes each call's request to <dir>/<CC>.request.json and the calls' country codes to <dir>/index.json.
-// It makes no call, and refuses a directory that holds files, as an old reply there would answer a new request.
+// export refuses a directory that holds files, as an old reply there would answer a new request.
 func export(w io.Writer, dir string, calls, skipped []call, redraft bool) error {
 	if err := os.MkdirAll(dir, 0o750); err != nil {
 		return err
@@ -72,13 +71,12 @@ func export(w io.Writer, dir string, calls, skipped []call, redraft bool) error 
 	return err
 }
 
-// exportIndex lists an export's countries in call order, and whether it ignored the recorded-call skip.
 type exportIndex struct {
 	Countries []string `json:"countries"`
 	Redraft   bool     `json:"redraft"`
 }
 
-// marshalExport indents with two spaces and keeps <, > and & as they are, as the user message is tagged data.
+// marshalExport keeps <, > and & unescaped, as the user message is tagged data.
 func marshalExport(v any) ([]byte, error) {
 	var b bytes.Buffer
 	enc := json.NewEncoder(&b)
@@ -90,15 +88,14 @@ func marshalExport(v any) ([]byte, error) {
 	return b.Bytes(), nil
 }
 
-// replyFiles drafts an ingest's calls: Claude Code agents wrote each call's reply to <dir>/<CC>.json, beside the
-// request export wrote. hashes holds each planned call's current inputs hash.
+// replyFiles drafts an ingest's calls from the replies Claude Code agents wrote to <dir>/<CC>.json.
 type replyFiles struct {
 	dir    string
 	hashes map[string]string
 }
 
-// newReplyFiles binds an ingest to the export in dir: both redraft or neither, and the planned calls must be exactly
-// the countries of its index.json, so no exported country is left out silently and no unexported one is ingested.
+// newReplyFiles requires the planned calls to be exactly the exported countries, so no exported country is left out
+// silently and no unexported one is ingested.
 func newReplyFiles(dir string, calls []call, redraft bool) (replyFiles, error) {
 	var index exportIndex
 	if err := readExport(dir, "index.json", &index); err != nil {
@@ -122,7 +119,6 @@ func newReplyFiles(dir string, calls []call, redraft bool) (replyFiles, error) {
 	return replyFiles{dir: dir, hashes: hashes}, nil
 }
 
-// readExport decodes the JSON file name of dir.
 func readExport(dir, name string, v any) error {
 	root, err := os.OpenRoot(dir)
 	if err != nil {
@@ -139,9 +135,8 @@ func readExport(dir, name string, v any) error {
 	return nil
 }
 
-// draft returns the call's reply file. It fails the call when the call's inputs changed since export, as the reply
-// would be recorded under inputs it was not drafted from, or when the reply is missing or outside the request's schema,
-// as the API enforces the schema on a paid call and an agent's reply has no such guarantee.
+// draft fails when the inputs changed since export, as the reply would be recorded under inputs it was not drafted
+// from. It checks the schema itself, as the API enforces it only on a paid call.
 func (m replyFiles) draft(_ context.Context, req request) (string, error) {
 	var exported exportedRequest
 	if err := readExport(m.dir, req.Code+".request.json", &exported); err != nil {
@@ -185,8 +180,8 @@ type schemaNode struct {
 	enum       []string
 }
 
-// compileSchema walks the whole schema and fails on a keyword it has no check for, or on a keyword value of another
-// type than factSchema gives it, so no part of a schema edit goes unchecked, even where no reply reaches.
+// compileSchema fails on a keyword or keyword type it has no check for, so no schema edit goes unchecked, even where
+// no reply reaches.
 func compileSchema(schema map[string]any, at string) (*schemaNode, error) {
 	n := &schemaNode{}
 	for k, v := range schema {
@@ -207,7 +202,6 @@ func compileSchema(schema map[string]any, at string) (*schemaNode, error) {
 	return n, nil
 }
 
-// compileKeyword sets the keyword k of n from v and reports whether v has the type the keyword takes.
 func (n *schemaNode) compileKeyword(k string, v any, at string) (ok bool, err error) {
 	ok = true
 	switch k {
@@ -253,7 +247,6 @@ func compileSubschema(v any, at string) (*schemaNode, error) {
 	return compileSchema(m, at)
 }
 
-// conform reports where v, decoded JSON, leaves the schema.
 func (n *schemaNode) conform(v any, at string) error {
 	switch n.typ {
 	case "object":

@@ -10,7 +10,6 @@ const variants: Record<Variant, string> = {
     "min-h-14 border-outline bg-transparent px-4 text-[22px] font-extrabold font-stretch-[80%] text-foreground",
 };
 
-/** The classes of a button, for a link that looks like one. */
 export function buttonClass(variant: Variant = "primary"): string {
   return cn(
     "relative inline-flex items-center justify-center gap-2 rounded border-2 text-center leading-tight select-none [&_svg]:size-6 [&_svg]:shrink-0",

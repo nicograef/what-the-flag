@@ -14,7 +14,6 @@ var errUnparsableRun = errors.New("run id is not a UUID")
 // errUnparsableShare answers a share id that is no UUID like an unknown one.
 var errUnparsableShare = errors.New("share id is not a UUID")
 
-// errInvalidHost refuses a preview for a Host header whose name is empty or longer than a DNS name.
 var errInvalidHost = errors.New("host name is empty or longer than 253 bytes")
 
 var errorTable = []httpx.ErrorCode{

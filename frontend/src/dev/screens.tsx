@@ -53,7 +53,6 @@ function flag(code: keyof typeof flags): Item {
   return { kind: "flag", flagKey: flags[code] };
 }
 
-/** A pool country as the fake run's `countries` lists it. */
 function country(code: keyof typeof flags, de: string, en: string) {
   return { name: label(de, en), flag: flags[code] };
 }

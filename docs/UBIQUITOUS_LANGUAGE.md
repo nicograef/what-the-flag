@@ -44,8 +44,8 @@
 | Stale judgement | A judgement whose hash no longer matches its item; it fails the gate. | outdated judgement |
 | Shipped item | An accepted, edited or written item; the only kind the catalogue carries. | live item |
 | Anchor | The Wikidata entity or property a draft rests on, the last part of its id. | topic |
-| Unverified draft | A draft whose fact check fails after a refetch; it ships only as an edit with its own source. | blocked fact |
-| Paid batch | One `make content-draft SPEND=1` invocation after the owner approved its dry run. | job, run |
+| Unverified draft | A draft whose fact check fails against the current vendored data; it ships only as an edit with its own source. | blocked fact |
+| Paid batch | One `make content-draft SPEND=1` invocation. | job, run |
 | Run | One player's pass through freshly drawn questions until the first miss; its id is private. | game, round, session |
 | Cycle | A stretch of a run in which each pool country is the target at most once. | lap |
 | Share id | A run's public id, which a share link carries. | public run id |
@@ -57,8 +57,8 @@
 | Player key | The random key in the HttpOnly cookie `wtf_player`; the server stores its hash. | session, token |
 | Score | A run's number of correct answers. | points |
 | Personal best | A player's highest ended score, sent as `best`; UI copy may say record. | high score |
-| Hidden run | A run the owner removed from every leaderboard and share link. | banned, deleted |
-| Hold to answer | Committing an option by holding it 200 ms on touch; a click or key commits at once. | long press |
+| Hidden run | A run the owner removed from the leaderboard and every share link. | banned, deleted |
+| Hold to answer | Committing an option by holding it 200 ms on touch or pen; a click or key commits at once. | long press |
 | Arming | The 400 ms after a question renders in which options ignore presses. | cooldown |
 | Result guard | The 1000 ms after a result renders in which its buttons ignore presses. | cooldown |
 | Learning card | The result's card after a miss: correct option, pick and the target's key facts. | fact card |

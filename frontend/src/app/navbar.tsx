@@ -9,7 +9,6 @@ import { useMessages } from "@/lib/i18n/messages";
 const control =
   "flex size-11 items-center justify-center rounded text-base font-extrabold text-foreground";
 
-/** The site header: the wordmark, the leaderboard link (except on the leaderboard) and the language switch. */
 export function Navbar(): ReactNode {
   const t = useMessages(messages);
   const { locale, setLocale } = useLocale();

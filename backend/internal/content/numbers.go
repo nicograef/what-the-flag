@@ -11,7 +11,6 @@ import (
 	"github.com/nicograef/what-the-flag/internal/country"
 )
 
-// separators returns a language's thousands and decimal separators.
 func separators(lang string) (group, decimal string) {
 	if lang == "de" {
 		return ".", ","
@@ -79,7 +78,6 @@ func (n number) Shows(v float64) bool {
 	return math.Abs(math.Round(v/n.Unit)*n.Unit-n.Value) < n.Unit/1000
 }
 
-// numberCheck returns each number of a text that equals no basis value at the text's shown precision.
 func numberCheck(text country.Names, basis map[string]string) []string {
 	var values []float64
 	for _, s := range basis {
@@ -90,8 +88,6 @@ func numberCheck(text country.Names, basis map[string]string) []string {
 	return unmatchedNumbers(text, values, "basis value")
 }
 
-// unmatchedNumbers returns each number of a text that equals none of values at the text's shown precision, naming
-// the values as what.
 func unmatchedNumbers(text country.Names, values []float64, what string) []string {
 	var bad []string
 	for _, t := range []struct{ lang, text string }{{"de", text.De}, {"en", text.En}} {

@@ -118,8 +118,8 @@ var Types = []QuestionType{
 	newType(AttrCallingCode, AttrNeighbour, true),
 }
 
-// Question asks about Target, an alpha-2 code. Options are alpha-2 codes for a
-// country-valued answer and attribute codes otherwise; Options[Correct] is the true one.
+// Question asks about Target, an alpha-2 code; Options are alpha-2 codes for a country-valued answer and
+// attribute codes otherwise, and Options[Correct] is the true one.
 // Prompt is the code a PromptStored type shows, such as a language code or +49, empty for every other type.
 type Question struct {
 	Type    QuestionType

@@ -65,20 +65,17 @@ func (h *Handler) Register(mux *http.ServeMux) {
 	mux.HandleFunc("GET /api/shares/{id}/preview.png", h.previewImage)
 }
 
-// allowStart takes a token from the client's, its network's and the global bucket, and answers a refusal with 429.
 func (h *Handler) allowStart(w http.ResponseWriter, r *http.Request) bool {
 	steps := clientSteps(r, h.limits.Start, h.limits.StartNetwork)
 	ok, wait := ratelimit.AllowAll(append(steps, ratelimit.Step{Limiter: h.limits.StartGlobal})...)
 	return allowed(w, r, ok, wait, "too many run starts; retry later")
 }
 
-// allowRead takes a token from the client's and its network's read bucket, and answers a refusal with 429.
 func (h *Handler) allowRead(w http.ResponseWriter, r *http.Request) bool {
 	ok, wait := ratelimit.AllowAll(clientSteps(r, h.limits.Read, h.limits.ReadNetwork)...)
 	return allowed(w, r, ok, wait, "too many reads; retry later")
 }
 
-// allowPreview takes a token from the client's and its network's preview bucket, and answers a refusal with 429.
 func (h *Handler) allowPreview(w http.ResponseWriter, r *http.Request) bool {
 	ok, wait := ratelimit.AllowAll(clientSteps(r, h.limits.Preview, h.limits.PreviewNetwork)...)
 	return allowed(w, r, ok, wait, "too many preview requests; retry later")
@@ -196,7 +193,6 @@ func (h *Handler) leaderboard(w http.ResponseWriter, r *http.Request) {
 	httpx.WriteJSON(w, http.StatusOK, leaderboardResponse{Top: presentEntries(top)})
 }
 
-// runID parses the {id} path value; an unparsable one is answered as an unknown run.
 func runID(w http.ResponseWriter, r *http.Request) (quiz.RunID, bool) {
 	id, err := uuid.Parse(r.PathValue("id"))
 	if err != nil {
@@ -206,7 +202,6 @@ func runID(w http.ResponseWriter, r *http.Request) (quiz.RunID, bool) {
 	return quiz.RunID(id), true
 }
 
-// shareID parses the {id} path value; an unparsable one is answered as an unknown share.
 func shareID(w http.ResponseWriter, r *http.Request) (quiz.ShareID, bool) {
 	id, err := uuid.Parse(r.PathValue("id"))
 	if err != nil {

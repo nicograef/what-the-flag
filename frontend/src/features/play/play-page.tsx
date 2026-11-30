@@ -34,7 +34,6 @@ function passedTarget(record: number | null, score: number): boolean {
   return record !== null && score === record + 1;
 }
 
-/** The options a shown reveal marks; null while nothing shows. */
 function marksOf(shown: Outcome | null): Marks | null {
   return shown === null
     ? null
@@ -233,7 +232,6 @@ function RunBanners({
   );
 }
 
-/** The run's current question with its timer, header, banners and the answer's error. */
 function RunQuestion({
   run,
   question,

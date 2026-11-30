@@ -18,7 +18,6 @@ function subscribeMedia(query: string): Subscribe {
   return subscribe;
 }
 
-/** Whether a media query matches, kept current. */
 export function useMedia(query: string): boolean {
   return useSyncExternalStore(
     subscribeMedia(query),

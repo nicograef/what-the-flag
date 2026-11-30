@@ -5,10 +5,9 @@
 !NOTICE
 !frontend/
 
-# ── Host builds and caches: the image installs and builds its own ──
+# The image installs and builds its own.
 frontend/**/node_modules/
 frontend/dist/
 
-# ── Secrets ──
 frontend/.env
 frontend/.env.*

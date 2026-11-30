@@ -44,7 +44,6 @@ func TestShare(t *testing.T) {
 	expectError(t, c.get(path), http.StatusNotFound, "share_not_found")
 }
 
-// finishedShare plays a run of name to score with c and returns its share id.
 func finishedShare(t *testing.T, c *client, name string, score int) string {
 	t.Helper()
 	s := playScore(t, c, map[string]any{"name": name}, score)
@@ -55,7 +54,6 @@ func finishedShare(t *testing.T, c *client, name string, score int) string {
 	return res.ShareID
 }
 
-// playingShare starts a run with a new client and returns the share id of the run, still playing.
 func playingShare(t *testing.T, srv *httptest.Server) string {
 	t.Helper()
 	playing := startRun(t, newClient(t, srv), map[string]any{"name": "playing"})
@@ -78,7 +76,6 @@ func hideSharer(t *testing.T, shareID string) {
 	}
 }
 
-// setScore stores score as the score of the run behind shareID.
 func setScore(t *testing.T, shareID string, score int) {
 	t.Helper()
 	if _, err := postgres.TestPool(t).Exec(t.Context(),
@@ -207,8 +204,7 @@ func savePreview(t *testing.T, file string, png []byte) {
 	}
 }
 
-// expectPage checks a preview page answer's status, headers and noindex. It returns the page's lang and
-// its metas by property or name, with the canonical link's href as "canonical".
+// expectPage checks a preview page answer's status, headers and noindex, and returns its pageMetas.
 func expectPage(t *testing.T, resp *http.Response, status int) (string, map[string]string) {
 	t.Helper()
 	defer func() { _ = resp.Body.Close() }()

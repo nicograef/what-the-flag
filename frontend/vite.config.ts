@@ -57,7 +57,6 @@ const domTsTests = [
   "src/lib/i18n/locale.test.ts",
 ];
 
-// https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss(), serviceWorker()],
   build: {

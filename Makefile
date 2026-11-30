@@ -1,7 +1,7 @@
 # In a recipe, $$ escapes the $ so the shell expands it, not make. A make variable
 # holding shell output needs $(shell ...); `VAR := $$(cmd)` stores the literal text.
 
-# Load .env variables (DB credentials etc.) for all targets; `-include` lets `make check` run without it.
+# `-include` lets `make check` run without .env.
 -include .env
 export
 
@@ -11,8 +11,6 @@ COMPOSE_PROD = docker compose -f docker-compose.prod.yml
 
 BACKEND_DIR ?= backend
 FRONTEND_DIR ?= frontend
-
-# ── Local Development (one terminal per target) ──
 
 # >>> stack: database
 .PHONY: db
@@ -34,8 +32,6 @@ be:            ## Start backend on :8080
 fe:            ## Start frontend dev server
 	cd $(FRONTEND_DIR) && pnpm dev
 # <<< stack: frontend
-
-# ── Code Quality ──
 
 # `check` runs the steps of ci.yml's backend and frontend gate and scan jobs, test shuffling included.
 # `be-integration` and `e2e` mirror two more CI jobs; upgrade-path, pins and secrets run only in CI.
@@ -61,7 +57,6 @@ be-check: data-check ## Backend: Go gate (modules, generated code, format, vet, 
 
 .PHONY: be-integration
 
-# TEST_ARGS narrows the run, e.g. `make be-integration TEST_ARGS='-count=1 -v -run=TestMe'`.
 be-integration: ## Backend: integration tests against the `make db` database (TEST_ARGS passes go test flags)
 	cd $(BACKEND_DIR) && go test -tags=integration -race $(TEST_ARGS) ./...
 
@@ -124,14 +119,10 @@ fe-check:      ## Frontend: pnpm gate (install, format, lint, types, tests, buil
 	cd $(FRONTEND_DIR) && pnpm audit --audit-level high
 # <<< stack: frontend
 
-# ── End to End (docker-compose.prod.yml with local TLS) ──
-
 .PHONY: e2e
 
 e2e:           ## Build the production stack, serve it with local TLS and run scripts/smoke.sh against it
 	scripts/e2e-stack.sh scripts/smoke.sh
-
-# ── Local Stack (docker-compose.yml — no TLS) ──
 
 .PHONY: up down logs
 
@@ -143,10 +134,6 @@ down:          ## Stop local services
 
 logs:          ## Follow logs
 	$(COMPOSE_DEV) logs -f
-
-# ── Production (docker-compose.prod.yml — HTTPS) ──
-
-# The Compose files carry the project name (`name:`), so every target reaches the same stack.
 
 .PHONY: prod-deploy prod-down prod-logs
 
@@ -168,10 +155,8 @@ prod-migrate:  ## Run golang-migrate on the production database (ARGS="version",
 prod-stats:    ## Print the owner statistics of database/stats.sql from production
 	$(PSQL_PROD) < database/stats.sql
 
-prod-hide:     ## Hide every run of a run's or share's player from every leaderboard and share link (RUN=<run or share id>)
+prod-hide:     ## Hide every run of a run's or share's player from the leaderboard and every share link (RUN=<run or share id>)
 	$(call hide-run,$(PSQL_PROD))
-
-# ── Release ──
 
 .PHONY: prod-ship
 
@@ -181,8 +166,6 @@ PROD_DIR ?= /opt/what-the-flag
 prod-ship:     ## Release, pin and deploy in one go: tag, wait for the images, pin, deploy PROD_DIR, poll health (VERSION=X.Y.Z DOMAIN=<host>; DRY_RUN=1 prints the changes)
 	MAKE="$(MAKE)" ./scripts/prod-ship.sh
 
-# ── Utilities ──
-
 # >>> stack: database
 .PHONY: db-shell
 
@@ -191,19 +174,18 @@ db-shell:      ## Open psql shell in running PostgreSQL container
 
 .PHONY: db-migrate
 
-# The `migrate` service is a one-shot; `up -d --wait` starts postgres first when `make db` is not running.
+# `up -d --wait` starts postgres first when `make db` is not running.
 # --no-recreate and --no-deps leave a running postgres container alone: a POSTGRES_DB other than
 # its own would otherwise make compose recreate it under every other connection.
 db-migrate:    ## Apply pending migrations to the `make db` database
 	$(COMPOSE_DEV) up -d --wait --no-recreate postgres
 	$(COMPOSE_DEV) run --rm --no-deps --build migrate
 
-# psql in the `postgres` service of the dev or the production stack; -T reads SQL from stdin.
+# -T reads SQL from stdin.
 PSQL_DEV = $(COMPOSE_DEV) exec -T postgres psql -U $(POSTGRES_USER) -d $(POSTGRES_DB) -v ON_ERROR_STOP=1
 PSQL_PROD = $(COMPOSE_PROD) exec -T postgres psql -U $(POSTGRES_USER) -d $(POSTGRES_DB) -v ON_ERROR_STOP=1
 
-# hide-run sets hidden on every run of the player whose run has RUN as run or share id through the psql command $(1),
-# and fails on a malformed or unknown id.
+# $(1) is the psql command.
 # RUN reaches the shell only as the quoted variable "$$RUN" (the top-level `export`), never as recipe text.
 define hide-run
 @printf '%s' "$$RUN" | tr '\n' ' ' | grep -Eqi '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$$' \
@@ -218,11 +200,9 @@ endef
 stats:         ## Print the owner statistics of database/stats.sql from the `make db` database
 	$(PSQL_DEV) < database/stats.sql
 
-hide:          ## Hide every run of a run's or share's player from every leaderboard and share link (RUN=<run or share id>)
+hide:          ## Hide every run of a run's or share's player from the leaderboard and every share link (RUN=<run or share id>)
 	$(call hide-run,$(PSQL_DEV))
 # <<< stack: database
-
-# ── Help ──
 
 # Every documented target stands in exactly one CLASS_* list, and `make help` prints the
 # lists as its sections. A target in none prints under UNCLASSIFIED.
