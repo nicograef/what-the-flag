@@ -45,40 +45,19 @@ func Stamp(judgements []Judgement, res Resolution, cat *country.Catalogue, statu
 		if ok, _ := path.Match(pattern, rs.ID); !ok {
 			continue
 		}
-		hash := rs.Item.Hash()
 		i, judged := index[rs.ID]
 		var old Judgement
 		if judged {
 			old = out[i]
 		}
-		next := Judgement{ID: rs.ID, Status: status, Hash: hash}
+		next, skip, refuse := stampOne(old, judged, rs, cat, status, exact)
 		switch {
-		case old.Status == StatusEdited:
-			if status != StatusEdited {
-				skipped = append(skipped, rs.ID+" is edited")
-				continue
-			}
-			if reasons := checkEdit(old, rs, cat); len(reasons) > 0 {
-				refused = append(refused, rs.ID+": the edited text cannot ship: "+strings.Join(reasons, "; "))
-				continue
-			}
-			next = old
-			next.Hash = hash
-		case status == StatusEdited:
-			refused = append(refused, rs.ID+" has no edited judgement; write its text and reason into the curated file")
+		case skip != "":
+			skipped = append(skipped, skip)
 			continue
-		case judged && old.Status != status && !exact:
-			skipped = append(skipped, fmt.Sprintf("%s is %s", rs.ID, old.Status))
+		case refuse != "":
+			refused = append(refused, refuse)
 			continue
-		case status == StatusAccepted && len(rs.Unverified) > 0:
-			refused = append(refused, rs.ID+" is an unverified draft, so only an edit with its own https source ships it: "+
-				strings.Join(rs.Unverified, "; "))
-			continue
-		case status == StatusAccepted && len(rs.Invalid) > 0:
-			refused = append(refused, rs.ID+" is invalid, so only an edit ships it: "+strings.Join(rs.Invalid, "; "))
-			continue
-		case old.Status == status:
-			next.Reason = old.Reason
 		}
 		if judged {
 			out[i] = next
@@ -100,6 +79,36 @@ func Stamp(judgements []Judgement, res Resolution, cat *country.Catalogue, statu
 	}
 	slices.SortStableFunc(out, func(a, b Judgement) int { return strings.Compare(a.ID, b.ID) })
 	return out, stamped, nil
+}
+
+// stampOne decides one matched item under its judgement old, if judged: the judgement it gets, or why it is skipped
+// or refused. It returns exactly one of the three.
+func stampOne(old Judgement, judged bool, rs Resolved, cat *country.Catalogue, status Status, exact bool) (next Judgement, skip, refuse string) {
+	hash := rs.Item.Hash()
+	next = Judgement{ID: rs.ID, Status: status, Hash: hash}
+	switch {
+	case old.Status == StatusEdited:
+		if status != StatusEdited {
+			return Judgement{}, rs.ID + " is edited", ""
+		}
+		if reasons := checkEdit(old, rs, cat); len(reasons) > 0 {
+			return Judgement{}, "", rs.ID + ": the edited text cannot ship: " + strings.Join(reasons, "; ")
+		}
+		next = old
+		next.Hash = hash
+	case status == StatusEdited:
+		return Judgement{}, "", rs.ID + " has no edited judgement; write its text and reason into the curated file"
+	case judged && old.Status != status && !exact:
+		return Judgement{}, fmt.Sprintf("%s is %s", rs.ID, old.Status), ""
+	case status == StatusAccepted && len(rs.Unverified) > 0:
+		return Judgement{}, "", rs.ID + " is an unverified draft, so only an edit with its own https source ships it: " +
+			strings.Join(rs.Unverified, "; ")
+	case status == StatusAccepted && len(rs.Invalid) > 0:
+		return Judgement{}, "", rs.ID + " is invalid, so only an edit ships it: " + strings.Join(rs.Invalid, "; ")
+	case old.Status == status:
+		next.Reason = old.Reason
+	}
+	return next, "", ""
 }
 
 // checkEdit returns why an edit could not ship: a fact's runs editReasons, a phrase set's CheckPhraseSet on the edited set.
