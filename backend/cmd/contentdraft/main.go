@@ -38,9 +38,6 @@ func main() {
 	}
 }
 
-// skipLine reports a call whose inputs hash equals its recorded one.
-const skipLine = "skip %s: inputs unchanged since its recorded call\n"
-
 func run(ctx context.Context, args []string, w io.Writer) error {
 	fs := flag.NewFlagSet("contentdraft", flag.ContinueOnError)
 	scope := fs.String("scope", "", "the country codes of the batch, space-separated")
@@ -85,28 +82,34 @@ func run(ctx context.Context, args []string, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	if *exportDir != "" {
+	switch {
+	case *exportDir != "":
 		return export(w, *exportDir, calls, skipped, *redraft)
-	}
-	if *repliesDir == "" && !*spend {
-		return dryRun(ctx, w, *modelID, anthropicModel{client: anthropic.NewClient(), id: *modelID}.countTokens, calls, skipped)
-	}
-	var draft func(context.Context, request) (string, error)
-	if *repliesDir == "" {
-		draft = anthropicModel{client: anthropic.NewClient(), id: *modelID}.draft
-	} else {
+	case *repliesDir != "":
 		replies, err := newReplyFiles(*repliesDir, calls, *redraft)
 		if err != nil {
 			return err
 		}
-		draft = replies.draft
+		return draftBatch(ctx, w, replies.draft, *modelID, files, calls, skipped, r)
+	case *spend:
+		return draftBatch(ctx, w, anthropicModel{client: anthropic.NewClient(), id: *modelID}.draft, *modelID, files, calls, skipped, r)
+	default:
+		return dryRun(ctx, w, *modelID, anthropicModel{client: anthropic.NewClient(), id: *modelID}.countTokens, calls, skipped)
 	}
-	for _, c := range skipped {
-		if _, err := fmt.Fprintf(w, skipLine, c.Code); err != nil {
-			return err
-		}
+}
+
+// draftBatch prints the skipped calls and runs the batch, saving the drafted file under r.
+func draftBatch(ctx context.Context, w io.Writer, draft func(context.Context, request) (string, error), modelID string,
+	files content.Files, calls, skipped []call, r *os.Root) error {
+	if err := printSkipped(w, skipped); err != nil {
+		return err
 	}
-	return runBatch(ctx, w, draft, *modelID, files, calls, func(raw []byte) error {
+	return runBatch(ctx, w, draft, modelID, files, calls, saveDrafted(r))
+}
+
+// saveDrafted returns the save of a batch: it writes the drafted file under r.
+func saveDrafted(r *os.Root) func([]byte) error {
+	return func(raw []byte) error {
 		if err := r.MkdirAll(path.Dir(content.DraftedFactsPath), 0o755); err != nil {
 			return err
 		}
@@ -116,7 +119,17 @@ func run(ctx context.Context, args []string, w io.Writer) error {
 			return err
 		}
 		return r.Rename(tmp, content.DraftedFactsPath)
-	})
+	}
+}
+
+// printSkipped prints a line for each call skipped as its inputs hash equals its recorded one.
+func printSkipped(w io.Writer, skipped []call) error {
+	for _, c := range skipped {
+		if _, err := fmt.Fprintf(w, "skip %s: inputs unchanged since its recorded call\n", c.Code); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 // dryRun prints the model id, each call with its input tokens, each skipped call, the input-token total and the worst-case
@@ -142,8 +155,8 @@ func dryRun(ctx context.Context, w io.Writer, modelID string, countTokens func(c
 		}
 		printf("call %s: %d input tokens; covered: %s\n", c.Code, n, covered)
 	}
-	for _, c := range skipped {
-		printf(skipLine, c.Code)
+	if werr == nil {
+		werr = printSkipped(w, skipped)
 	}
 	printf("%d calls, %d skipped\n", len(calls), len(skipped))
 	printf("input tokens: %d\n", total)

@@ -65,10 +65,8 @@ func export(w io.Writer, dir string, calls, skipped []call, redraft bool) error 
 	if err := root.WriteFile("index.json", raw, 0o600); err != nil {
 		return err
 	}
-	for _, c := range skipped {
-		if _, err := fmt.Fprintf(w, skipLine, c.Code); err != nil {
-			return err
-		}
+	if err := printSkipped(w, skipped); err != nil {
+		return err
 	}
 	_, err = fmt.Fprintf(w, "%d calls exported to %s, %d skipped\n", len(calls), dir, len(skipped))
 	return err
