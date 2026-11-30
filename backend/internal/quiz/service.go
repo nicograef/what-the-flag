@@ -2,7 +2,6 @@ package quiz
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"time"
 
@@ -165,9 +164,6 @@ func (s *Service) Global(ctx context.Context, own *PlayerID) ([]Entry, error) {
 // Share returns what the share link id shows; any share but a finished, visible run's is ErrShareNotFound.
 func (s *Service) Share(ctx context.Context, id ShareID) (SharedRun, error) {
 	shared, err := s.boards.Share(ctx, id)
-	if errors.Is(err, ErrShareNotFound) {
-		return SharedRun{}, err
-	}
 	if err != nil {
 		return SharedRun{}, fmt.Errorf("share: %w", err)
 	}
