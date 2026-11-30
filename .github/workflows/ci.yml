@@ -127,26 +127,13 @@ jobs:
       # Generated code must match its source. sqlc is a go.mod tool like goimports and
       # reads database/migrations.
       - name: Check generated code is current
-        run: |
-          go tool sqlc generate
-          DRIFT="$(git status --porcelain)"
-          if [ -n "$DRIFT" ]; then
-            echo "Generated code is stale; regenerate and commit:"
-            echo "$DRIFT"
-            exit 1
-          fi
+        run: go tool sqlc diff
 
       - name: Check generated dataset is current
         run: go run ./cmd/importdata -check
 
       - name: Check format
-        run: |
-          UNFORMATTED="$(go tool goimports -l .)"
-          if [ -n "$UNFORMATTED" ]; then
-            echo "Code is not properly formatted:"
-            echo "$UNFORMATTED"
-            exit 1
-          fi
+        run: go tool goimports -l . | (! grep .)
 
       - name: Vet
         run: go vet ./...

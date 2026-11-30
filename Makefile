@@ -45,7 +45,6 @@ fe:            ## Start frontend dev server
 check:         ## Run all checks
 
 # >>> stack: go
-# `sqlc diff` fails on stale generated code, as ci.yml's drift check does, but ignores a dirty tree.
 .PHONY: be-check
 check: be-check
 
