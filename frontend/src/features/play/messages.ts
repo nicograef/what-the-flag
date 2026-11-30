@@ -139,7 +139,7 @@ export const messages = defineMessages<{
       region: "Kontinent?",
       currency: "Währung?",
       language: "Amtssprache?",
-      calling_code: "Vorwahl?",
+      calling_code: "Landesvorwahl?",
       neighbour: "Nachbar?",
     },
     notAsk: {

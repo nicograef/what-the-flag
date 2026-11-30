@@ -71,8 +71,8 @@ var rank = map[Attr]int{
 	AttrRegionalLanguage: 8,
 }
 
-// newType returns the type with its tier: the higher subject rank, plus 2 for a chain, whose prompt and answer
-// are both not the name, plus 1 for NOT.
+// newType returns the type with its tier: the higher subject rank, plus 2 for a referring prompt, whose prompt and
+// answer are both not the name, plus 1 for NOT.
 func newType(prompt, answer Attr, not bool) QuestionType {
 	tier := max(rank[prompt], rank[answer])
 	if prompt != AttrName && answer != AttrName {
