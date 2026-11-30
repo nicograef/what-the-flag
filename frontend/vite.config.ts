@@ -50,6 +50,13 @@ const woff2Only = {
   },
 };
 
+// A .ts test runs in Node unless it is listed here as needing the DOM.
+const domTsTests = [
+  "src/features/install/manifest.test.ts",
+  "src/features/play/share-text.test.ts",
+  "src/lib/i18n/locale.test.ts",
+];
+
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss(), serviceWorker()],
@@ -78,7 +85,25 @@ export default defineConfig({
     },
   },
   test: {
-    environment: "jsdom",
-    setupFiles: "./src/test/setup.ts",
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: "dom",
+          environment: "jsdom",
+          setupFiles: "./src/test/setup.ts",
+          include: ["src/**/*.test.tsx", ...domTsTests],
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: "node",
+          environment: "node",
+          include: ["src/**/*.test.ts"],
+          exclude: domTsTests,
+        },
+      },
+    ],
   },
 });
