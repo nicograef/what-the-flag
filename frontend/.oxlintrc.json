@@ -35,6 +35,8 @@
     "react/react-in-jsx-scope": "off",
     // Props and DOM types are not deeply readonly; the rule would flag every component.
     "typescript/prefer-readonly-parameter-types": "off",
+    // JSX markup and vitest describe blocks run long without branching; complexity caps the real risk.
+    "eslint/max-lines-per-function": "off",
     // A page wires many small modules; the import count is no smell here.
     "import/max-dependencies": "off",
     // Stylesheets and font faces are imported for their side effect.
