@@ -49,8 +49,7 @@ export function TimerBar({
 
   useEffect(() => {
     if (paused) {
-      // oxlint-disable-next-line unicorn/no-useless-undefined -- consistent-return needs a value beside the cleanup.
-      return undefined;
+      return;
     }
     const update = (): void =>
       setRemaining(remainingMs(deadline, serverNow, receivedAt));

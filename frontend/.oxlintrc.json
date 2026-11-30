@@ -31,6 +31,8 @@
     "typescript/no-explicit-any": "error",
     "typescript/no-non-null-assertion": "error",
     "typescript/consistent-type-imports": "error",
+    // tsconfig noImplicitReturns checks this and knows an effect may return nothing or its cleanup.
+    "typescript/consistent-return": "off",
     // The automatic JSX runtime needs no React in scope.
     "react/react-in-jsx-scope": "off",
     // Props and DOM types are not deeply readonly; the rule would flag every component.

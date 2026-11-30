@@ -180,8 +180,7 @@ export function useRun(
 
   useEffect(() => {
     if (reveal === null) {
-      // oxlint-disable-next-line unicorn/no-useless-undefined -- consistent-return needs a value beside the cleanup.
-      return undefined;
+      return;
     }
     const delay = delayOf.current(reveal);
     let slow: ReturnType<typeof setTimeout> | undefined;

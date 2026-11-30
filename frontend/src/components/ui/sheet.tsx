@@ -30,8 +30,7 @@ export function Sheet({
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog || !opener) {
-      // oxlint-disable-next-line unicorn/no-useless-undefined -- consistent-return needs a value beside the cleanup.
-      return undefined;
+      return;
     }
     dialog.showModal();
     return () => {
