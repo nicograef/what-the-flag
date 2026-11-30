@@ -4,12 +4,12 @@ import type { ApiClient } from "@/lib/api";
 
 const shareSchema = z.object({
   name: z.string(),
-  score: z.int().check(z.minimum(0)),
+  score: z.int().check(z.minimum(1)),
 });
 
 export type Share = z.infer<typeof shareSchema>;
 
-/** The name and score a share link shows; any share but a finished, visible run's is a 404. */
+/** The name and score a share link shows; only a finished, visible run with a score above 0 has one, any other is a 404. */
 export function getShare(api: ApiClient, shareId: string): Promise<Share> {
   return api.get(`/api/shares/${encodeURIComponent(shareId)}`, shareSchema);
 }
