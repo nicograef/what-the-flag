@@ -97,38 +97,9 @@ func dumpContent(w io.Writer, res content.Resolution, judgements []content.Judge
 			if rs.Status != status {
 				continue
 			}
-			var text country.Names
-			var source country.Source
-			var basis []string
-			if rs.Item != nil {
-				text, source = rs.Item.Text, rs.Item.Source
-				if rs.Item.Words != nil {
-					text = country.Names{De: words(rs.Item.Words), En: rs.Item.Lang + " " + rs.Item.Dir}
-				}
-				for _, k := range slices.Sorted(maps.Keys(rs.Item.Basis)) {
-					basis = append(basis, k+"="+rs.Item.Basis[k])
-				}
+			if line, ok := itemLine(rs, byID[rs.ID], status); ok {
+				lines = append(lines, line)
 			}
-			if j := byID[rs.ID]; status == content.StatusInvalid && (j.Text != nil || j.Words != nil) {
-				switch {
-				case j.Text != nil:
-					text = *j.Text
-				case j.Lang != "":
-					text = country.Names{De: words(j.Words), En: j.Lang + " " + j.Dir}
-				default:
-					text.De = words(j.Words)
-				}
-				if j.Source != nil {
-					source = *j.Source
-				}
-			} else if rs.Item == nil {
-				continue
-			}
-			line := fmt.Sprintf("- %s | %s | %s | %s | %s", rs.ID, text.De, text.En, source.URL, strings.Join(basis, " "))
-			if len(rs.Reasons) > 0 {
-				line += " | " + strings.Join(rs.Reasons, "; ")
-			}
-			lines = append(lines, line)
 		}
 		if len(lines) == 0 {
 			continue
@@ -139,6 +110,43 @@ func dumpContent(w io.Writer, res content.Resolution, judgements []content.Judge
 	if empty {
 		_, _ = fmt.Fprint(w, "Every content item is judged.\n")
 	}
+}
+
+// itemLine renders an item's line under status, its judgement j standing in for an invalid edit or written item. It
+// returns false for a written item with nothing to show.
+func itemLine(rs content.Resolved, j content.Judgement, status content.Status) (string, bool) {
+	var text country.Names
+	var source country.Source
+	var basis []string
+	if rs.Item != nil {
+		text, source = rs.Item.Text, rs.Item.Source
+		if rs.Item.Words != nil {
+			text = country.Names{De: words(rs.Item.Words), En: rs.Item.Lang + " " + rs.Item.Dir}
+		}
+		for _, k := range slices.Sorted(maps.Keys(rs.Item.Basis)) {
+			basis = append(basis, k+"="+rs.Item.Basis[k])
+		}
+	}
+	if status == content.StatusInvalid && (j.Text != nil || j.Words != nil) {
+		switch {
+		case j.Text != nil:
+			text = *j.Text
+		case j.Lang != "":
+			text = country.Names{De: words(j.Words), En: j.Lang + " " + j.Dir}
+		default:
+			text.De = words(j.Words)
+		}
+		if j.Source != nil {
+			source = *j.Source
+		}
+	} else if rs.Item == nil {
+		return "", false
+	}
+	line := fmt.Sprintf("- %s | %s | %s | %s | %s", rs.ID, text.De, text.En, source.URL, strings.Join(basis, " "))
+	if len(rs.Reasons) > 0 {
+		line += " | " + strings.Join(rs.Reasons, "; ")
+	}
+	return line, true
 }
 
 // words renders a phrase set's words as key=word, a transliteration in brackets.
