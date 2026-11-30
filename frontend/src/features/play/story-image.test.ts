@@ -31,11 +31,10 @@ it.each([
       ...layout.link,
     ];
     const band = { x: 0, y: 250, w: 1080, h: 1420 };
-    stack.forEach((box, i) => {
-      expect(inside(box, band)).toBe(true);
-      const previous = stack[i - 1];
-      if (previous)
-        expect(box.y).toBeGreaterThanOrEqual(previous.y + previous.h);
+    for (const box of stack) expect(inside(box, band)).toBe(true);
+    stack.reduce((previous, box) => {
+      expect(box.y).toBeGreaterThanOrEqual(previous.y + previous.h);
+      return box;
     });
 
     expect(inside(layout.score, layout.medallion)).toBe(true);

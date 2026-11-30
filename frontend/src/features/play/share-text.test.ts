@@ -12,18 +12,27 @@ it("dares with name, score and share link", () => {
 
 const text =
   "Nico schafft 27 in Folge bei What The Flag. Und du?\nhttps://what-the-flag.de/s/x";
-const file = new File(["png"], "what-the-flag-27.png", { type: "image/png" });
+const image = new File(["png"], "what-the-flag-27.png", { type: "image/png" });
+
+/** A browser that shares exactly this text with this image. */
+function sharesImage(data: ShareData): boolean {
+  return data.text === text && data.files?.[0] === image;
+}
 
 it.each([
-  { row: "image and canShare true", file, canShare: true, files: [file] },
-  { row: "image and canShare false", file, canShare: false, files: undefined },
-  { row: "no image", file: null, canShare: true, files: undefined },
-])("share data: $row", ({ file, canShare, files }) => {
-  const data = buildShareData(
-    text,
-    file,
-    (probe) => canShare && probe.text === text && probe.files?.[0] === file,
-  );
-
-  expect(data).toEqual(files ? { files, text } : { text });
+  {
+    row: "image and canShare true",
+    file: image,
+    canShare: sharesImage,
+    expected: { files: [image], text },
+  },
+  {
+    row: "image and canShare false",
+    file: image,
+    canShare: (): boolean => false,
+    expected: { text },
+  },
+  { row: "no image", file: null, canShare: sharesImage, expected: { text } },
+])("share data: $row", ({ file, canShare, expected }) => {
+  expect(buildShareData(text, file, canShare)).toEqual(expected);
 });

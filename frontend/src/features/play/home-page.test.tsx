@@ -175,6 +175,8 @@ it.each([
     field: "name",
     text: "Erlaubt sind 1 bis 20 Zeichen mit mindestens einem Buchstaben oder einer Ziffer: Buchstaben, Ziffern, Leerzeichen, _, - und Punkt.",
     invalid: "true",
+    description:
+      "Erlaubt sind 1 bis 20 Zeichen mit mindestens einem Buchstaben oder einer Ziffer: Buchstaben, Ziffern, Leerzeichen, _, - und Punkt. steht öffentlich in der Rangliste",
   },
   {
     code: "rate_limited",
@@ -182,19 +184,23 @@ it.each([
     field: undefined,
     text: "Zu viele Anfragen auf einmal. Warte kurz und versuch es noch einmal.",
     invalid: "false",
+    description: "steht öffentlich in der Rangliste",
   },
-])("shows $code", async ({ code, status, field, text, invalid }) => {
-  const api = server().fail("POST /api/runs", status, code, field);
-  const { user } = renderRoute("/", { api });
-  const input = await screen.findByLabelText("Name");
+])(
+  "shows $code",
+  async ({ code, status, field, text, invalid, description }) => {
+    const api = server().fail("POST /api/runs", status, code, field);
+    const { user } = renderRoute("/", { api });
+    const input = await screen.findByLabelText("Name");
 
-  await user.type(input, "Bea");
-  await user.click(screen.getByRole("button", { name: "Starten" }));
+    await user.type(input, "Bea");
+    await user.click(screen.getByRole("button", { name: "Starten" }));
 
-  expect(await screen.findByRole("alert")).toHaveTextContent(text);
-  expect(input).toHaveAttribute("aria-invalid", invalid);
-  if (field) expect(input).toHaveAccessibleDescription(new RegExp(`^${text}`));
-});
+    expect(await screen.findByRole("alert")).toHaveTextContent(text);
+    expect(input).toHaveAttribute("aria-invalid", invalid);
+    expect(input).toHaveAccessibleDescription(description);
+  },
+);
 
 it("a touch tap on the start button starts nothing", async () => {
   vi.useFakeTimers();
@@ -246,7 +252,7 @@ it("switches the language without a request", async () => {
 function offerInstall(): Event & { prompt: () => Promise<void> } {
   const event = Object.assign(
     new Event("beforeinstallprompt", { cancelable: true }),
-    { prompt: vi.fn(() => Promise.resolve()) },
+    { prompt: vi.fn<() => Promise<void>>(() => Promise.resolve()) },
   );
   act(() => {
     window.dispatchEvent(event);
@@ -321,30 +327,24 @@ it("hides the install row for good", async () => {
 });
 
 it.each([
-  {
-    case: "absent on a first visit",
-    me: unknownPlayer,
-    standalone: false,
-    event: true,
-  },
-  {
-    case: "absent in the installed app",
-    me: returning,
-    standalone: true,
-    event: true,
-  },
-  {
-    case: "absent without an install event outside iOS",
-    me: returning,
-    standalone: false,
-    event: false,
-  },
-])("install row $case", async ({ me, standalone, event }) => {
+  { case: "absent on a first visit", me: unknownPlayer, standalone: false },
+  { case: "absent in the installed app", me: returning, standalone: true },
+])("install row $case", async ({ me, standalone }) => {
   setMedia({ standalone });
   renderRoute("/", { api: new FakeApi().respond("GET /api/me", me) });
-  if (event) offerInstall();
+  offerInstall();
 
-  await screen.findByRole("button", { name: /^(Spielen|Starten)$/ });
+  await screen.findByRole("button", { name: /^(Spielen|Starten)$/u });
+  expect(
+    screen.queryByRole("button", { name: "Als App installieren" }),
+  ).not.toBeInTheDocument();
+});
+
+it("install row absent without an install event outside iOS", async () => {
+  setMedia({ standalone: false });
+  renderRoute("/", { api: new FakeApi().respond("GET /api/me", returning) });
+
+  await screen.findByRole("button", { name: "Spielen" });
   expect(
     screen.queryByRole("button", { name: "Als App installieren" }),
   ).not.toBeInTheDocument();

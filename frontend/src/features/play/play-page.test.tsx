@@ -27,6 +27,13 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+/** The one live region that announces an outcome. */
+function outcome(): HTMLElement {
+  const shown = screen.getAllByRole("status").find((s) => s.textContent !== "");
+  if (shown === undefined) throw new Error("no status announces an outcome");
+  return shown;
+}
+
 it("says the next question is coming only when it loads slowly", async () => {
   const { api, ids, user } = await startPlaying();
   api.delayOnce(`GET /api/runs/${ids.runId}`, 2000);
@@ -42,13 +49,13 @@ it("says the next question is coming only when it loads slowly", async () => {
 
 it("reveals a correct answer, then shows the next question", async () => {
   const { api, user } = await startPlaying();
-  expect(screen.queryByText(/Willkommen zurück/)).not.toBeInTheDocument();
+  expect(screen.queryByText(/Willkommen zurück/u)).not.toBeInTheDocument();
 
   await answer(user, "Deutschland");
 
   expect(await screen.findByText("Richtig!")).toBeInTheDocument();
   expect(
-    screen.getByRole("button", { name: /^Deutschland\s*, richtige Antwort$/ }),
+    screen.getByRole("button", { name: /^Deutschland\s*, richtige Antwort$/u }),
   ).toHaveAttribute("aria-disabled", "true");
   expect(
     await screen.findByRole(
@@ -164,7 +171,7 @@ it("keeps the pick and retries after a network error", async () => {
     "Keine Verbindung. Wir senden deine Antwort gleich.",
   );
   expect(
-    screen.getByRole("button", { name: /^Deutschland\s*, wird gesendet$/ }),
+    screen.getByRole("button", { name: /^Deutschland\s*, wird gesendet$/u }),
   ).toHaveAttribute("aria-disabled", "true");
   expect(screen.getByRole("button", { name: "Frankreich" })).toHaveAttribute(
     "aria-disabled",
@@ -188,25 +195,21 @@ it("keeps the pick and retries after a network error", async () => {
 
 describe("ask and prompt kind", () => {
   // A word prompt reads "Dollar"; a flag prompt has no kind glyph, so its only image is the flag.
+  const dollar = {
+    kind: "text",
+    text: { de: "Dollar", en: "Dollar" },
+  } as const;
+
   it.each([
-    ["flag_name", "Land?", null],
-    ["capital_name", "Land?", "Hauptstadt"],
-    ["name_not_neighbour", "KEINNachbar?", "Land"],
-  ] as const)("of %s", async (type, ask, promptKind) => {
-    await startPlaying([
-      {
-        ...sampleQuestions[0],
-        type,
-        prompt:
-          promptKind === null
-            ? sampleQuestions[0].prompt
-            : { kind: "text", text: { de: "Dollar", en: "Dollar" } },
-      },
-    ]);
+    ["flag_name", "Land?", sampleQuestions[0].prompt, "Flagge"],
+    ["capital_name", "Land?", dollar, "Hauptstadt"],
+    ["name_not_neighbour", "KEINNachbar?", dollar, "Land"],
+  ] as const)("of %s", async (type, ask, prompt, image) => {
+    await startPlaying([{ ...sampleQuestions[0], type, prompt }]);
 
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(ask);
     expect(screen.getAllByRole("img")).toEqual([
-      screen.getByRole("img", { name: promptKind ?? "Flagge" }),
+      screen.getByRole("img", { name: image }),
     ]);
   });
 });
@@ -315,19 +318,17 @@ describe("play header", () => {
     const { user } = await startPlaying(sampleQuestions, {
       me: { ...unknownPlayer, best: 1 },
     });
-    const outcome = (): HTMLElement =>
-      screen.getAllByRole("status").find((s) => s.textContent !== "")!;
 
     await answer(user, "Deutschland");
     await screen.findByText("Richtig!");
-    expect(outcome()).toHaveTextContent(/^Richtig!$/);
+    expect(outcome()).toHaveTextContent(/^Richtig!$/u);
     await screen.findByRole(
       "heading",
       { name: "Was ist die Hauptstadt dieses Landes?" },
       slow,
     );
     await answer(user, "Tokio");
-    await screen.findByText(/Neuer Rekord!/);
+    await screen.findByText(/Neuer Rekord!/u);
     expect(outcome()).toHaveTextContent("Richtig! Neuer Rekord!");
     await screen.findByRole(
       "heading",
@@ -336,7 +337,7 @@ describe("play header", () => {
     );
     await answer(user, "Flagge 3");
     await screen.findByText("3 richtig");
-    expect(outcome()).toHaveTextContent(/^Richtig!$/);
+    expect(outcome()).toHaveTextContent(/^Richtig!$/u);
   });
 });
 
@@ -353,11 +354,11 @@ describe("ask slot", () => {
     });
     expect(
       screen.getByRole("button", {
-        name: /^Deutschland\s*, richtige Antwort$/,
+        name: /^Deutschland\s*, richtige Antwort$/u,
       }),
     ).toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: /deine Antwort/ }),
+      screen.queryByRole("button", { name: /deine Antwort/u }),
     ).not.toBeInTheDocument();
   });
 
@@ -372,11 +373,11 @@ describe("ask slot", () => {
     });
     expect(
       screen.getByRole("button", {
-        name: /^Deutschland\s*, richtige Antwort$/,
+        name: /^Deutschland\s*, richtige Antwort$/u,
       }),
     ).toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: /deine Antwort/ }),
+      screen.queryByRole("button", { name: /deine Antwort/u }),
     ).not.toBeInTheDocument();
   });
 });

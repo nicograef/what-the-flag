@@ -39,7 +39,7 @@ afterEach(() => {
 });
 
 /** The learning card, found by its accessible name. */
-async function learningCard(): Promise<HTMLElement> {
+function learningCard(): Promise<HTMLElement> {
   return screen.findByRole("region", { name: "Die verpasste Frage" }, slow);
 }
 
@@ -141,67 +141,66 @@ describe("result layout", () => {
 const germanyFirst = sampleQuestions[0];
 const yen = { name: { de: "Japan", en: "Japan" }, flag: "0000000006" };
 
+/** The misses whose kind needs more than a replaced text prompt. */
+const variants: Partial<Record<QuestionType, FakeQuestion>> = {
+  flag_currency: {
+    ...germanyFirst,
+    type: "flag_currency",
+    options: [
+      { kind: "text", text: { de: "Euro", en: "Euro" } },
+      { kind: "text", text: { de: "Yen", en: "Yen" } },
+      { kind: "text", text: { de: "Dollar", en: "Dollar" } },
+      { kind: "text", text: { de: "Pfund", en: "Pound" } },
+    ],
+    correctOption: 0,
+    countries: [null, yen, null, null],
+  },
+  name_flag: {
+    ...sampleQuestions[2],
+    type: "name_flag",
+    prompt: { kind: "text", text: { de: "Frankreich", en: "France" } },
+  },
+  name_neighbour: {
+    ...germanyFirst,
+    type: "name_neighbour",
+    prompt: { kind: "text", text: { de: "Deutschland", en: "Germany" } },
+    options: [
+      { kind: "text", text: { de: "Spanien", en: "Spain" } },
+      { kind: "text", text: { de: "Polen", en: "Poland" } },
+      { kind: "text", text: { de: "Italien", en: "Italy" } },
+      { kind: "text", text: { de: "Portugal", en: "Portugal" } },
+    ],
+    correctOption: 1,
+    countries: [
+      { name: { de: "Spanien", en: "Spain" }, flag: "0000000007" },
+      { name: { de: "Polen", en: "Poland" }, flag: "0000000008" },
+      { name: { de: "Italien", en: "Italy" }, flag: "0000000003" },
+      { name: { de: "Portugal", en: "Portugal" }, flag: "0000000009" },
+    ],
+  },
+  regional_language_name: {
+    ...germanyFirst,
+    type: "regional_language_name",
+    prompt: { kind: "text", text: { de: "Deutsch", en: "German" } },
+    fact: {
+      ...germanyFirst.fact,
+      holders: [
+        { de: "Deutschland", en: "Germany" },
+        { de: "Österreich", en: "Austria" },
+      ],
+    },
+  },
+};
+
 /** A miss of `type` over the first sample question, its options replaced where the kind needs it. */
 function variant(type: QuestionType): FakeQuestion {
-  switch (type) {
-    case "flag_currency":
-      return {
-        ...germanyFirst,
-        type,
-        options: [
-          { kind: "text", text: { de: "Euro", en: "Euro" } },
-          { kind: "text", text: { de: "Yen", en: "Yen" } },
-          { kind: "text", text: { de: "Dollar", en: "Dollar" } },
-          { kind: "text", text: { de: "Pfund", en: "Pound" } },
-        ],
-        correctOption: 0,
-        countries: [null, yen, null, null],
-      };
-    case "name_flag":
-      return {
-        ...sampleQuestions[2],
-        type,
-        prompt: { kind: "text", text: { de: "Frankreich", en: "France" } },
-      };
-    case "name_neighbour":
-      return {
-        ...germanyFirst,
-        type,
-        prompt: { kind: "text", text: { de: "Deutschland", en: "Germany" } },
-        options: [
-          { kind: "text", text: { de: "Spanien", en: "Spain" } },
-          { kind: "text", text: { de: "Polen", en: "Poland" } },
-          { kind: "text", text: { de: "Italien", en: "Italy" } },
-          { kind: "text", text: { de: "Portugal", en: "Portugal" } },
-        ],
-        correctOption: 1,
-        countries: [
-          { name: { de: "Spanien", en: "Spain" }, flag: "0000000007" },
-          { name: { de: "Polen", en: "Poland" }, flag: "0000000008" },
-          { name: { de: "Italien", en: "Italy" }, flag: "0000000003" },
-          { name: { de: "Portugal", en: "Portugal" }, flag: "0000000009" },
-        ],
-      };
-    case "regional_language_name":
-      return {
-        ...germanyFirst,
-        type,
-        prompt: { kind: "text", text: { de: "Deutsch", en: "German" } },
-        fact: {
-          ...germanyFirst.fact,
-          holders: [
-            { de: "Deutschland", en: "Germany" },
-            { de: "Österreich", en: "Austria" },
-          ],
-        },
-      };
-    default:
-      return {
-        ...germanyFirst,
-        type,
-        prompt: { kind: "text", text: { de: "Berlin", en: "Berlin" } },
-      };
-  }
+  return (
+    variants[type] ?? {
+      ...germanyFirst,
+      type,
+      prompt: { kind: "text", text: { de: "Berlin", en: "Berlin" } },
+    }
+  );
 }
 
 describe("learning card target line", () => {
@@ -268,7 +267,7 @@ it("learning card neighbour flags: shows the correct option's and the pick's fla
     "/flags/0000000003.svg",
     "/flags/0000000001.svg",
   ]);
-  expect(card.textContent).toMatch(/^PolenItalienDeutschland/);
+  expect(card.textContent).toMatch(/^PolenItalienDeutschland/u);
 });
 
 describe("learning card after a timeout", () => {
