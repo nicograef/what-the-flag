@@ -27,8 +27,8 @@ func mustParse(ttf []byte) *opentype.Font {
 	return f
 }
 
-// Covers reports whether both embedded faces hold a glyph for every rune of name.
-func Covers(name string) bool {
+// covers reports whether both embedded faces hold a glyph for every rune of name.
+func covers(name string) bool {
 	var buf sfnt.Buffer
 	for _, r := range name {
 		for _, f := range []*opentype.Font{bold, extraBold} {

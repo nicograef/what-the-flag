@@ -64,7 +64,7 @@ var generic = mustExecute(pageData{
 // Page renders the preview page of card in locale. shareURL is the share link and imageURL the preview
 // image's absolute URL; both must be absolute https URLs.
 func Page(card Card, locale Locale, shareURL, imageURL string) ([]byte, error) {
-	t := Strings(locale)
+	t := textsFor(locale)
 	if _, ok := ogLocales[locale]; !ok {
 		locale = German
 	}
@@ -77,8 +77,8 @@ func Page(card Card, locale Locale, shareURL, imageURL string) ([]byte, error) {
 		URL:         shareURL,
 		Link:        shareURL,
 		Image:       imageURL,
-		Width:       Width,
-		Height:      Height,
+		Width:       width,
+		Height:      height,
 	})
 }
 

@@ -11,8 +11,8 @@ const (
 	English Locale = "en"
 )
 
-// Texts are a locale's preview strings. Title, Description and Alt take the sharer's score; Description names the target, one more than the score.
-type Texts struct {
+// texts are a locale's preview strings. Title, Description and Alt take the sharer's score; Description names the target, one more than the score.
+type texts struct {
 	Title        func(name string, score int) string
 	Description  func(score int) string
 	Dare         func(name string) string
@@ -21,7 +21,7 @@ type Texts struct {
 	Alt          func(name string, score int) string
 }
 
-var texts = map[Locale]Texts{
+var localeTexts = map[Locale]texts{
 	German: {
 		Title: func(name string, score int) string {
 			return fmt.Sprintf("%s fordert dich heraus: %d in Folge", name, score)
@@ -46,10 +46,10 @@ var texts = map[Locale]Texts{
 	},
 }
 
-// Strings returns the locale's texts; an unknown locale gets German.
-func Strings(locale Locale) Texts {
-	if t, ok := texts[locale]; ok {
+// textsFor returns the locale's localeTexts; an unknown locale gets German.
+func textsFor(locale Locale) texts {
+	if t, ok := localeTexts[locale]; ok {
 		return t
 	}
-	return texts[German]
+	return localeTexts[German]
 }

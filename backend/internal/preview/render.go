@@ -33,9 +33,9 @@ const brand = "What The Flag"
 // Render paints the card's preview in the locale and encodes it as a PNG. A name with a rune the embedded
 // faces lack paints the dare without a name.
 func Render(card Card, locale Locale) ([]byte, error) {
-	t := Strings(locale)
+	t := textsFor(locale)
 	dare, nameStart, nameEnd := t.DareNameless, 0, 0
-	if card.Name != "" && Covers(card.Name) {
+	if card.Name != "" && covers(card.Name) {
 		before, after, _ := strings.Cut(t.Dare("\x00"), "\x00")
 		dare = before + card.Name + after
 		nameStart, nameEnd = len(before), len(before)+len(card.Name)
@@ -45,9 +45,9 @@ func Render(card Card, locale Locale) ([]byte, error) {
 	hostFace, _ := fit(bold, card.Host, hostSize, columnWidth)
 	score := strconv.Itoa(card.Score)
 	scoreFace, _ := fit(extraBold, score, scoreSize, scoreWidth)
-	boxes := Layout(Lines{Dare: len(dareLines), Target: len(targetLines)})
+	boxes := layout(lineCounts{Dare: len(dareLines), Target: len(targetLines)})
 
-	dst := image.NewRGBA(image.Rect(0, 0, Width, Height))
+	dst := image.NewRGBA(image.Rect(0, 0, width, height))
 	draw.Draw(dst, dst.Bounds(), image.NewUniform(background), image.Point{}, draw.Src)
 	z := vector.NewRasterizer(0, 0)
 
@@ -151,11 +151,11 @@ func fits(ff font.Face, lines []line, limit fixed.Int26_6) bool {
 	return true
 }
 
-func centre(b Box) int { return b.Y + b.H/2 }
+func centre(b box) int { return b.Y + b.H/2 }
 
 // text draws s from x with its ascent-to-descent box centred in b, as a canvas's middle baseline does,
 // and returns the pen's x after it.
-func text(dst draw.Image, ff font.Face, s string, x fixed.Int26_6, b Box, ink color.RGBA) fixed.Int26_6 {
+func text(dst draw.Image, ff font.Face, s string, x fixed.Int26_6, b box, ink color.RGBA) fixed.Int26_6 {
 	m := ff.Metrics()
 	d := font.Drawer{
 		Dst:  dst,
@@ -168,7 +168,7 @@ func text(dst draw.Image, ff font.Face, s string, x fixed.Int26_6, b Box, ink co
 }
 
 // centred draws s centred horizontally in b.
-func centred(dst draw.Image, ff font.Face, s string, b Box, ink color.RGBA) {
+func centred(dst draw.Image, ff font.Face, s string, b box, ink color.RGBA) {
 	text(dst, ff, s, fixed.I(b.X+b.W/2)-font.MeasureString(ff, s)/2, b, ink)
 }
 

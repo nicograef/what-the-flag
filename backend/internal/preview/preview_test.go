@@ -6,17 +6,17 @@ import (
 )
 
 func TestLayout(t *testing.T) {
-	canvas := Box{W: Width, H: Height}
-	for _, lines := range []Lines{{1, 1}, {1, 2}, {2, 1}, {2, 2}} {
+	canvas := box{W: width, H: height}
+	for _, lines := range []lineCounts{{1, 1}, {1, 2}, {2, 1}, {2, 2}} {
 		t.Run(fmt.Sprintf("%d dare, %d target", lines.Dare, lines.Target), func(t *testing.T) {
-			b := Layout(lines)
+			b := layout(lines)
 			if len(b.Dare) != lines.Dare || len(b.Target) != lines.Target {
 				t.Fatalf("got %d dare and %d target boxes, want %d and %d", len(b.Dare), len(b.Target), lines.Dare, lines.Target)
 			}
-			column := append(append(append([]Box{b.Wordmark}, b.Dare...), b.Target...), b.Host)
+			column := append(append(append([]box{b.Wordmark}, b.Dare...), b.Target...), b.Host)
 			for _, box := range append(column, b.Medallion, b.Score, b.InARow) {
 				if !inside(box, canvas) {
-					t.Errorf("box %+v leaves the %d×%d canvas", box, Width, Height)
+					t.Errorf("box %+v leaves the %d×%d canvas", box, width, height)
 				}
 			}
 			for i := 1; i < len(column); i++ {
@@ -29,7 +29,7 @@ func TestLayout(t *testing.T) {
 					t.Errorf("column box %+v overlaps the medallion %+v", box, b.Medallion)
 				}
 			}
-			for _, box := range []Box{b.Score, b.InARow} {
+			for _, box := range []box{b.Score, b.InARow} {
 				if !inside(box, b.Medallion) {
 					t.Errorf("box %+v leaves the medallion %+v", box, b.Medallion)
 				}
@@ -38,14 +38,14 @@ func TestLayout(t *testing.T) {
 	}
 }
 
-func inside(b, outer Box) bool {
+func inside(b, outer box) bool {
 	return b.X >= outer.X && b.Y >= outer.Y && b.X+b.W <= outer.X+outer.W && b.Y+b.H <= outer.Y+outer.H
 }
 
 func TestCovers(t *testing.T) {
 	for name, want := range map[string]bool{"سارا": false, "李明": false, "Zoë": true, "Złoty": true} {
-		if got := Covers(name); got != want {
-			t.Errorf("Covers(%q) = %v, want %v", name, got, want)
+		if got := covers(name); got != want {
+			t.Errorf("covers(%q) = %v, want %v", name, got, want)
 		}
 	}
 }
@@ -66,7 +66,7 @@ func TestStrings(t *testing.T) {
 			"Mia challenges you", "You are challenged", "in a row", "Mia with 7 in a row on What The Flag",
 		},
 	} {
-		s := Strings(tt.locale)
+		s := textsFor(tt.locale)
 		got := []string{s.Title("Mia", 7), s.Description(7), s.Dare("Mia"), s.DareNameless, s.InARow, s.Alt("Mia", 7)}
 		want := []string{tt.title, tt.description, tt.dare, tt.nameless, tt.row, tt.alt}
 		for i := range want {

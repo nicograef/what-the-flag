@@ -1,30 +1,30 @@
 package preview
 
-// Width and Height are the preview image's size in px.
+// width and height are the preview image's size in px.
 const (
-	Width  = 1200
-	Height = 630
+	width  = 1200
+	height = 630
 )
 
-// Box is a rectangle in px on the preview canvas.
-type Box struct {
+// box is a rectangle in px on the preview canvas.
+type box struct {
 	X, Y, W, H int
 }
 
-// Lines are the line counts the dare and the target broke into, each 1 or 2.
-type Lines struct {
+// lineCounts are how many lines the dare and the target broke into, each 1 or 2.
+type lineCounts struct {
 	Dare, Target int
 }
 
-// Boxes are the preview's boxes: the medallion left, the text stack in the right column.
-type Boxes struct {
-	Medallion Box
-	Score     Box
-	InARow    Box
-	Wordmark  Box
-	Dare      []Box
-	Target    []Box
-	Host      Box
+// layoutBoxes are the preview's boxes: the medallion left, the text stack in the right column.
+type layoutBoxes struct {
+	Medallion box
+	Score     box
+	InARow    box
+	Wordmark  box
+	Dare      []box
+	Target    []box
+	Host      box
 }
 
 const (
@@ -58,16 +58,16 @@ const (
 	inARowHeight = 48
 )
 
-// Layout returns the boxes for the line counts the dare and the target broke into.
-func Layout(lines Lines) Boxes {
+// layout returns the boxes for the line counts the dare and the target broke into.
+func layout(lines lineCounts) layoutBoxes {
 	stack := wordmarkHeight + lines.Dare*dareHeight + lines.Target*targetHeight + hostHeight + 3*gap
-	y := (Height - stack) / 2
-	text := func(h int) Box {
-		b := Box{X: columnX, Y: y, W: columnWidth, H: h}
+	y := (height - stack) / 2
+	text := func(h int) box {
+		b := box{X: columnX, Y: y, W: columnWidth, H: h}
 		y += h
 		return b
 	}
-	b := Boxes{Wordmark: text(wordmarkHeight)}
+	b := layoutBoxes{Wordmark: text(wordmarkHeight)}
 	y += gap
 	for range lines.Dare {
 		b.Dare = append(b.Dare, text(dareHeight))
@@ -79,9 +79,9 @@ func Layout(lines Lines) Boxes {
 	y += gap
 	b.Host = text(hostHeight)
 
-	b.Medallion = Box{X: medallionX - ruleRadius, Y: medallionY - ruleRadius, W: 2 * ruleRadius, H: 2 * ruleRadius}
+	b.Medallion = box{X: medallionX - ruleRadius, Y: medallionY - ruleRadius, W: 2 * ruleRadius, H: 2 * ruleRadius}
 	scoreTop := medallionY - (scoreHeight+inARowHeight)/2
-	b.Score = Box{X: medallionX - scoreWidth/2, Y: scoreTop, W: scoreWidth, H: scoreHeight}
-	b.InARow = Box{X: medallionX - scoreWidth/2, Y: scoreTop + scoreHeight, W: scoreWidth, H: inARowHeight}
+	b.Score = box{X: medallionX - scoreWidth/2, Y: scoreTop, W: scoreWidth, H: scoreHeight}
+	b.InARow = box{X: medallionX - scoreWidth/2, Y: scoreTop + scoreHeight, W: scoreWidth, H: inARowHeight}
 	return b
 }
