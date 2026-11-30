@@ -9,8 +9,8 @@ import (
 
 func TestFactCheck(t *testing.T) {
 	elevation := Ref{"Q1454300", PropElevation, "1153.0"}
-	designated := Ref{"Q9427", "P580", "+1988-12-09T00:00:00Z"}
-	statements := []Statement{{Ref: elevation}, {Ref: designated}, {Ref: Ref{"Q912", PropHighestPoint, "Q1454300"}}}
+	heritage := Ref{"Q9427", PropHeritage, WorldHeritageSite}
+	statements := []Statement{{Ref: elevation}, {Ref: heritage}, {Ref: Ref{"Q912", PropHighestPoint, "Q1454300"}}}
 	tests := []struct {
 		name string
 		text country.Names
@@ -24,10 +24,8 @@ func TestFactCheck(t *testing.T) {
 		{"unknown ref fails", country.Names{De: "Mali – ein Fakt.", En: "Mali – a fact."},
 			[]Ref{{"Q912", PropHighestPoint, "Q42"}}, []string{"ref Q912 P610 Q42 is no vendored statement"}},
 		{"no ref fails", country.Names{De: "Mali – ein Fakt.", En: "Mali – a fact."}, nil, []string{"cites no statement"}},
-		{"year equals a cited date's year", country.Names{De: "Mali – Timbuktu ist seit 1988 Welterbe.", En: "Mali – Timbuktu has been a World Heritage Site since 1988."},
-			[]Ref{designated}, nil},
-		{"year near a cited date's year fails", country.Names{De: "Mali – Timbuktu ist seit 1990 Welterbe.", En: "Mali – Timbuktu has been a World Heritage Site since 1988."},
-			[]Ref{designated}, []string{`de "1990" equals no cited value`}},
+		{"year fails", country.Names{De: "Mali – Timbuktu ist seit 1988 Welterbe.", En: "Mali – Timbuktu is a World Heritage Site."},
+			[]Ref{heritage}, []string{`de "1988" equals no cited value`}},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

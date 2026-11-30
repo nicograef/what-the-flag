@@ -68,11 +68,9 @@ func TestResolve(t *testing.T) {
 		{"status rejected", files(Judgement{ID: ratio.ID, Status: StatusRejected, Hash: ratio.Hash(), Reason: "dull"}), ratio.ID, StatusRejected, "", ""},
 		{"status written", files(Judgement{ID: "fact.DE.breweries", Status: StatusWritten, Text: written, Source: brewers}),
 			"fact.DE.breweries", StatusWritten, "", written.De},
-		{"status stale", files(Judgement{ID: ratio.ID, Status: StatusAccepted, Hash: "000000000000"}), ratio.ID, StatusStale, "stale", ""},
+		{"status stale", files(Judgement{ID: ratio.ID, Status: StatusAccepted, Hash: "000000000000"}), ratio.ID, StatusStale, "stale: judged hash 000000000000", ""},
 		{"status invalid", files(), capital.ID, StatusInvalid, "", ""},
 
-		{"stale hash", files(Judgement{ID: ratio.ID, Status: StatusRejected, Hash: "000000000000", Reason: "dull"}),
-			ratio.ID, StatusStale, "stale: judged hash 000000000000", ""},
 		{"unknown id", files(Judgement{ID: "fact.DJ.landlocked", Status: StatusAccepted, Hash: ratio.Hash()}),
 			"fact.DJ.landlocked", "", "unknown id", ""},
 		{"duplicate id", files(
