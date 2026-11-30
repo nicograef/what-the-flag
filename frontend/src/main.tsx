@@ -12,7 +12,10 @@ import "./index.css";
 listenForInstallPrompt();
 if (import.meta.env.PROD) registerServiceWorker(router);
 
-createRoot(document.getElementById("root")!).render(
+const container = document.querySelector("#root");
+if (container === null) throw new Error("no #root element");
+
+createRoot(container).render(
   <StrictMode>
     <Providers
       api={createApiClient({ fetch })}

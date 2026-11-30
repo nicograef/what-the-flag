@@ -334,7 +334,9 @@ const screens: Record<string, (api: FakeApi) => string> = {
 const id = new URLSearchParams(location.search).get("screen") ?? "legend";
 setLocale("de");
 const api = new FakeApi();
-const root = createRoot(document.getElementById("root")!);
+const container = document.querySelector("#root");
+if (container === null) throw new Error("no #root element");
+const root = createRoot(container);
 
 // The legend's rank link needs a router too.
 const path = id === "legend" ? "/" : screens[id]?.(api);

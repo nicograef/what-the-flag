@@ -45,21 +45,22 @@ export function registerServiceWorker(
     }
   });
 
+  async function register(): Promise<void> {
+    const existing = await container.getRegistration();
+    staleness = withActiveWorker(
+      staleness,
+      (existing?.active ?? null) !== null,
+    );
+    const registration = await container.register("/sw.js", { scope: "/" });
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        registration.update().catch(() => {});
+      }
+    });
+  }
+
   window.addEventListener("load", () => {
-    container
-      .getRegistration()
-      .then((existing) => {
-        staleness = withActiveWorker(staleness, existing?.active != null);
-        return container.register("/sw.js", { scope: "/" });
-      })
-      .then((registration) => {
-        document.addEventListener("visibilitychange", () => {
-          if (document.visibilityState === "visible") {
-            registration.update().catch(() => {});
-          }
-        });
-      })
-      // A refused registration, as in a private window, leaves the site running without the offline shell.
-      .catch(() => {});
+    // A refused registration, as in a private window, leaves the site running without the offline shell.
+    register().catch(() => {});
   });
 }

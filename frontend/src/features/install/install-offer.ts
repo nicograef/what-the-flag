@@ -6,6 +6,10 @@ interface BeforeInstallPromptEvent extends Event {
   prompt(): Promise<unknown>;
 }
 
+function isInstallPrompt(event: Event): event is BeforeInstallPromptEvent {
+  return "prompt" in event && typeof event.prompt === "function";
+}
+
 /** iOS and iPadOS WebKit set `standalone`: true in a home-screen app, false in Safari. */
 type IosNavigator = Navigator & { standalone?: boolean };
 
@@ -27,7 +31,8 @@ function notify(): void {
 export function listenForInstallPrompt(): void {
   window.addEventListener("beforeinstallprompt", (event) => {
     event.preventDefault();
-    held = event as BeforeInstallPromptEvent;
+    if (!isInstallPrompt(event)) return;
+    held = event;
     notify();
   });
   window.addEventListener("appinstalled", () => {
@@ -75,7 +80,9 @@ export function resetInstallStore(): void {
 
 function subscribe(listener: () => void): () => void {
   listeners.add(listener);
-  return () => listeners.delete(listener);
+  return () => {
+    listeners.delete(listener);
+  };
 }
 
 export function useInstallOffer(): {

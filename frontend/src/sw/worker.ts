@@ -3,7 +3,9 @@ import { requestRule } from "./rule";
 
 declare const self: ServiceWorkerGlobalScope;
 // The build replaces both: the precache's content hash and the build's /assets/ paths.
+// oxlint-disable-next-line no-underscore-dangle -- the dunder marks a placeholder the build replaces.
 declare const __BUILD_ID__: string;
+// oxlint-disable-next-line no-underscore-dangle -- the dunder marks a placeholder the build replaces.
 declare const __PRECACHE__: string[];
 
 const cacheName = __BUILD_ID__;
@@ -37,8 +39,9 @@ self.addEventListener("activate", (event) => {
 
 async function networkFirst(event: FetchEvent): Promise<Response> {
   try {
-    const preloaded = (await event.preloadResponse) as Response | undefined;
-    return preloaded ?? (await fetch(event.request));
+    const preloaded: unknown = await event.preloadResponse;
+    if (preloaded instanceof Response) return preloaded;
+    return await fetch(event.request);
   } catch (err) {
     const shell = await caches.match("/");
     if (shell) return shell;

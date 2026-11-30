@@ -16,13 +16,13 @@ function serviceWorker(): Plugin {
       const precache = Object.keys(bundle)
         // Noto faces load on demand: Caddy serves /assets/ immutable, so the browser cache keeps them.
         .filter((file) => file.startsWith("assets/") && !file.includes("noto-"))
-        .sort()
+        .toSorted()
         .map((file) => `/${file}`);
       const shell = bundle["index.html"];
       if (shell?.type !== "asset") throw new Error("index.html asset missing");
       const hash = createHash("sha256").update(shell.source);
       for (const path of precache) {
-        const out = bundle[path.slice(1)]!;
+        const out = bundle[path.slice(1)];
         hash.update(out.type === "chunk" ? out.code : out.source);
       }
       const worker = bundle["sw.js"];
@@ -43,8 +43,8 @@ const woff2Only = {
   Declaration: {
     src(decl: { value: string }) {
       decl.value = decl.value
-        .split(/,(?=\s*url\()/)
-        .filter((source) => !/format\(["']woff["']\)/.test(source))
+        .split(/,(?=\s*url\()/u)
+        .filter((source) => !/format\(["']woff["']\)/u.test(source))
         .join(",");
     },
   },
