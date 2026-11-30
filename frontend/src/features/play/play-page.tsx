@@ -7,7 +7,7 @@ import { messages as appMessages } from "@/app/messages";
 import { Banner } from "@/components/ui/banner";
 import { Button, buttonClass } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
-import { isTooFast, meQuery } from "@/features/play/api";
+import { isTooFast, meQuery, type Outcome } from "@/features/play/api";
 import type { AskStatus } from "@/features/play/ask";
 import { isNot } from "@/features/play/kinds";
 import { messages, playError } from "@/features/play/messages";
@@ -17,7 +17,7 @@ import { RunResult } from "@/features/play/run-result";
 import { TimerBar } from "@/features/play/timer-bar";
 import { useRun } from "@/features/play/use-run";
 import { ApiError, useApiClient } from "@/lib/api";
-import { useLocale } from "@/lib/i18n/locale";
+import { useLocale, type Locale } from "@/lib/i18n/locale";
 import { useMessages } from "@/lib/i18n/messages";
 
 /** How long an outcome shows: a correct answer, a miss. */
@@ -27,6 +27,31 @@ const missRevealMs = 1300;
 /** Whether a correct answer that reached `score` just passed the record; null is no record yet. */
 function passedTarget(record: number | null, score: number): boolean {
   return record !== null && score === record + 1;
+}
+
+/** The reveal's spoken outcome, its option status and the slow-network hint; empty while nothing shows. */
+function revealText(
+  shown: Outcome | null,
+  best: number | null,
+  slowNext: boolean,
+  t: (typeof messages)[Locale],
+): { outcome: string; status: AskStatus; hint: string } {
+  let outcome = "";
+  let status: AskStatus = null;
+  // Only a slow network earns the line; a quick load would flash it.
+  let hint = "";
+  if (shown?.correct) {
+    outcome = passedTarget(best, shown.score)
+      ? `${t.correct} ${t.toastRecord}`
+      : t.correct;
+    if (slowNext) hint = shown.finished ? t.resultSoon : t.nextSoon;
+  } else if (shown) {
+    if (shown.timedOut) status = "timedOut";
+    else if (isTooFast(shown)) status = "tooFast";
+    outcome = status === null ? t.wrong : t[status];
+    if (slowNext) hint = t.resultSoon;
+  }
+  return { outcome, status, hint };
 }
 
 /** A NOT question repaints the dark tokens violet, so it looks the same in both themes. */
@@ -169,21 +194,7 @@ function Run({ runId }: { runId: string }): ReactNode {
   const not = isNot(question.type);
 
   const resumedHere = resumed?.position === question.position && !shown;
-  let outcome = "";
-  let status: AskStatus = null;
-  // Only a slow network earns the line; a quick load would flash it.
-  let hint = "";
-  if (shown?.correct) {
-    outcome = passedTarget(best, shown.score)
-      ? `${t.correct} ${t.toastRecord}`
-      : t.correct;
-    if (slowNext) hint = shown.finished ? t.resultSoon : t.nextSoon;
-  } else if (shown) {
-    if (shown.timedOut) status = "timedOut";
-    else if (isTooFast(shown)) status = "tooFast";
-    outcome = status === null ? t.wrong : t[status];
-    if (slowNext) hint = t.resultSoon;
-  }
+  const { outcome, status, hint } = revealText(shown, best, slowNext, t);
 
   return (
     <section
