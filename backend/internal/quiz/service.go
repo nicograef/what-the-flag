@@ -106,15 +106,15 @@ func (s *Service) State(ctx context.Context, id RunID) (RunState, error) {
 		r := uow.Run()
 		r.Expire(now)
 		if !r.Finished() && r.open() == nil {
-			if err := s.serveNext(uow, r, now); err != nil {
+			if err := s.serveNext(ctx, uow, r, now); err != nil {
 				return err
 			}
 		}
-		if err := uow.SaveRun(r); err != nil {
+		if err := uow.SaveRun(ctx, r); err != nil {
 			return fmt.Errorf("save run: %w", err)
 		}
 		var err error
-		st, err = s.state(uow, r, now)
+		st, err = s.state(ctx, uow, r, now)
 		return err
 	})
 	if err != nil || st.Result == nil {
@@ -175,9 +175,9 @@ func (s *Service) Share(ctx context.Context, id ShareID) (SharedRun, error) {
 }
 
 // serveNext serves the question at the run's next position, drawing and storing it first.
-func (s *Service) serveNext(uow UnitOfWork, r *Run, now time.Time) error {
+func (s *Service) serveNext(ctx context.Context, uow UnitOfWork, r *Run, now time.Time) error {
 	position := r.Score
-	stored, err := uow.Questions()
+	stored, err := uow.Questions(ctx)
 	if err != nil {
 		return fmt.Errorf("read questions: %w", err)
 	}
@@ -188,16 +188,16 @@ func (s *Service) serveNext(uow UnitOfWork, r *Run, now time.Time) error {
 	if err != nil {
 		return err
 	}
-	if err := uow.AddQuestion(position, q); err != nil {
+	if err := uow.AddQuestion(ctx, position, q); err != nil {
 		return fmt.Errorf("add question: %w", err)
 	}
 	return r.Serve(position, now)
 }
 
-func (s *Service) state(uow UnitOfWork, r *Run, now time.Time) (RunState, error) {
+func (s *Service) state(ctx context.Context, uow UnitOfWork, r *Run, now time.Time) (RunState, error) {
 	st := RunState{ID: r.ID, Name: r.Name, Score: r.Score, Now: now}
 	if a := r.open(); a != nil {
-		q, err := storedQuestion(uow, a.Position)
+		q, err := storedQuestion(ctx, uow, a.Position)
 		if err != nil {
 			return RunState{}, err
 		}
@@ -211,7 +211,7 @@ func (s *Service) state(uow UnitOfWork, r *Run, now time.Time) (RunState, error)
 	if a == nil {
 		return RunState{}, fmt.Errorf("finished run has no answer at position %d", r.Score)
 	}
-	q, err := storedQuestion(uow, a.Position)
+	q, err := storedQuestion(ctx, uow, a.Position)
 	if err != nil {
 		return RunState{}, err
 	}
@@ -231,14 +231,14 @@ func (s *Service) Answer(ctx context.Context, id RunID, position int, option *in
 		if r.answer(position) == nil {
 			return ErrNotCurrentQuestion
 		}
-		q, err := storedQuestion(uow, position)
+		q, err := storedQuestion(ctx, uow, position)
 		if err != nil {
 			return err
 		}
 		if out, err = r.Answer(position, option, q.Correct, s.now()); err != nil {
 			return err
 		}
-		if err := uow.SaveRun(r); err != nil {
+		if err := uow.SaveRun(ctx, r); err != nil {
 			return fmt.Errorf("save run: %w", err)
 		}
 		return nil
@@ -247,8 +247,8 @@ func (s *Service) Answer(ctx context.Context, id RunID, position int, option *in
 }
 
 // storedQuestion reads the question of a served position, which a served position always has.
-func storedQuestion(uow UnitOfWork, position int) (Question, error) {
-	q, ok, err := uow.Question(position)
+func storedQuestion(ctx context.Context, uow UnitOfWork, position int) (Question, error) {
+	q, ok, err := uow.Question(ctx, position)
 	if err != nil {
 		return Question{}, fmt.Errorf("read question: %w", err)
 	}

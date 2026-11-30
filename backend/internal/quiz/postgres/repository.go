@@ -52,7 +52,7 @@ func (r *Repository) InRun(ctx context.Context, id quiz.RunID, fn func(quiz.Unit
 		if err != nil {
 			return err
 		}
-		u := &unit{ctx: ctx, q: q, run: run, saved: map[int]quiz.Answer{}}
+		u := &unit{q: q, run: run, saved: map[int]quiz.Answer{}}
 		for _, a := range run.Answers {
 			u.saved[a.Position] = a
 		}
@@ -119,7 +119,6 @@ func loadRun(ctx context.Context, q *db.Queries, id quiz.RunID) (*quiz.Run, erro
 
 // unit is one InRun transaction. saved holds each answer as stored, so SaveRun writes only changed ones.
 type unit struct {
-	ctx   context.Context
 	q     *db.Queries
 	run   *quiz.Run
 	saved map[int]quiz.Answer
@@ -127,8 +126,8 @@ type unit struct {
 
 func (u *unit) Run() *quiz.Run { return u.run }
 
-func (u *unit) Question(position int) (quiz.Question, bool, error) {
-	row, err := u.q.GetQuestion(u.ctx, db.GetQuestionParams{RunID: uuid.UUID(u.run.ID), Position: int16(position)})
+func (u *unit) Question(ctx context.Context, position int) (quiz.Question, bool, error) {
+	row, err := u.q.GetQuestion(ctx, db.GetQuestionParams{RunID: uuid.UUID(u.run.ID), Position: int16(position)})
 	if errors.Is(err, pgx.ErrNoRows) {
 		return quiz.Question{}, false, nil
 	}
@@ -140,12 +139,12 @@ func (u *unit) Question(position int) (quiz.Question, bool, error) {
 }
 
 // AddQuestion inserts q; the locked run serialises its positions, so a taken position is an error.
-func (u *unit) AddQuestion(position int, q quiz.Question) error {
+func (u *unit) AddQuestion(ctx context.Context, position int, q quiz.Question) error {
 	var prompt *string
 	if q.Prompt != "" {
 		prompt = new(q.Prompt)
 	}
-	err := u.q.InsertQuestion(u.ctx, db.InsertQuestionParams{
+	err := u.q.InsertQuestion(ctx, db.InsertQuestionParams{
 		RunID:        uuid.UUID(u.run.ID),
 		Position:     int16(position),
 		Type:         q.Type.ID(),
@@ -160,8 +159,8 @@ func (u *unit) AddQuestion(position int, q quiz.Question) error {
 	return nil
 }
 
-func (u *unit) Questions() ([]quiz.Question, error) {
-	rows, err := u.q.ListQuestions(u.ctx, uuid.UUID(u.run.ID))
+func (u *unit) Questions(ctx context.Context) ([]quiz.Question, error) {
+	rows, err := u.q.ListQuestions(ctx, uuid.UUID(u.run.ID))
 	if err != nil {
 		return nil, err
 	}
@@ -181,12 +180,12 @@ func (u *unit) Questions() ([]quiz.Question, error) {
 
 // SaveRun writes the run row and every answer that differs from its stored state, in position order,
 // so a resolved answer is written before the next open one.
-func (u *unit) SaveRun(r *quiz.Run) error {
+func (u *unit) SaveRun(ctx context.Context, r *quiz.Run) error {
 	var reason *string
 	if r.EndReason != "" {
 		reason = new(string(r.EndReason))
 	}
-	err := u.q.UpdateRun(u.ctx, db.UpdateRunParams{
+	err := u.q.UpdateRun(ctx, db.UpdateRunParams{
 		ID:         uuid.UUID(r.ID),
 		Score:      int32(r.Score),
 		FinishedAt: r.FinishedAt,
@@ -203,7 +202,7 @@ func (u *unit) SaveRun(r *quiz.Run) error {
 		if a.Option != nil {
 			option = new(int16(*a.Option))
 		}
-		err := u.q.UpsertRunAnswer(u.ctx, db.UpsertRunAnswerParams{
+		err := u.q.UpsertRunAnswer(ctx, db.UpsertRunAnswerParams{
 			RunID:       uuid.UUID(r.ID),
 			Position:    int16(a.Position),
 			ServedAt:    a.ServedAt,

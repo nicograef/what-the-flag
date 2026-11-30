@@ -45,11 +45,11 @@ type Repository interface {
 // UnitOfWork is one transaction on one locked run and its questions.
 type UnitOfWork interface {
 	Run() *Run
-	Question(position int) (Question, bool, error)
-	AddQuestion(position int, q Question) error
+	Question(ctx context.Context, position int) (Question, bool, error)
+	AddQuestion(ctx context.Context, position int, q Question) error
 	// Questions returns the run's stored questions by position, from 0 up to the first position without one.
-	Questions() ([]Question, error)
-	SaveRun(r *Run) error
+	Questions(ctx context.Context) ([]Question, error)
+	SaveRun(ctx context.Context, r *Run) error
 }
 
 // Leaderboards ranks players by their best ended run; a run counts as ended once its open answer is late.

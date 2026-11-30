@@ -47,17 +47,17 @@ type memoryUnit struct {
 
 func (u *memoryUnit) Run() *Run { return u.run }
 
-func (u *memoryUnit) Question(position int) (Question, bool, error) {
+func (u *memoryUnit) Question(_ context.Context, position int) (Question, bool, error) {
 	q, ok := u.m.questions[u.run.ID][position]
 	return q, ok, nil
 }
 
-func (u *memoryUnit) AddQuestion(position int, q Question) error {
+func (u *memoryUnit) AddQuestion(_ context.Context, position int, q Question) error {
 	u.m.questions[u.run.ID][position] = q
 	return nil
 }
 
-func (u *memoryUnit) Questions() ([]Question, error) {
+func (u *memoryUnit) Questions(context.Context) ([]Question, error) {
 	var stored []Question
 	for p := 0; ; p++ {
 		q, ok := u.m.questions[u.run.ID][p]
@@ -68,7 +68,7 @@ func (u *memoryUnit) Questions() ([]Question, error) {
 	}
 }
 
-func (u *memoryUnit) SaveRun(r *Run) error {
+func (u *memoryUnit) SaveRun(_ context.Context, r *Run) error {
 	u.m.runs[r.ID] = cloneRun(r)
 	return nil
 }

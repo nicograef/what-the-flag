@@ -56,10 +56,10 @@ func TestEveryTypeFitsTheSchema(t *testing.T) {
 			if ty.PromptStored() {
 				q.Prompt = string(ty.Prompt)
 			}
-			if err := u.AddQuestion(position, q); err != nil {
+			if err := u.AddQuestion(ctx, position, q); err != nil {
 				return fmt.Errorf("type %s: %w", ty.ID(), err)
 			}
-			stored, ok, err := u.Question(position)
+			stored, ok, err := u.Question(ctx, position)
 			if err != nil {
 				return fmt.Errorf("type %s: %w", ty.ID(), err)
 			}
@@ -89,11 +89,11 @@ func TestQuestionsByPosition(t *testing.T) {
 			if p < len(want) {
 				q = want[p]
 			}
-			if err := u.AddQuestion(p, q); err != nil {
+			if err := u.AddQuestion(ctx, p, q); err != nil {
 				return err
 			}
 		}
-		got, err := u.Questions()
+		got, err := u.Questions(ctx)
 		if err != nil {
 			return err
 		}
