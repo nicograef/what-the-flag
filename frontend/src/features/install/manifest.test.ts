@@ -1,4 +1,6 @@
+/// <reference types="node" />
 import { describe, expect, it } from "vitest";
+import { z } from "zod/mini";
 import indexHtml from "../../../index.html?raw";
 import manifestJson from "../../../public/manifest.webmanifest?raw";
 
@@ -11,25 +13,22 @@ const pngs: Record<string, string> = import.meta.glob(
   },
 );
 
-interface Manifest {
-  description: string;
-  theme_color: string;
-  background_color: string;
-  icons: { src: string; sizes: string }[];
-}
+const manifestSchema = z.object({
+  description: z.string(),
+  theme_color: z.string(),
+  background_color: z.string(),
+  icons: z.array(z.object({ src: z.string(), sizes: z.string() })),
+});
 
-const manifest = JSON.parse(manifestJson) as Manifest;
+const manifest = manifestSchema.parse(JSON.parse(manifestJson));
 const shell = new DOMParser().parseFromString(indexHtml, "text/html");
 
 /** The width x height a PNG's IHDR chunk states, read from bytes 16 to 23. */
 function pngSize(publicPath: string): string {
   const dataUrl = pngs[`../../../public${publicPath}`];
   if (dataUrl === undefined) throw new Error(`no file public${publicPath}`);
-  const bytes = Uint8Array.from(atob(dataUrl.split(",")[1] ?? ""), (c) =>
-    c.charCodeAt(0),
-  );
-  const view = new DataView(bytes.buffer);
-  return `${view.getUint32(16)}x${view.getUint32(20)}`;
+  const bytes = Buffer.from(dataUrl.split(",")[1] ?? "", "base64");
+  return `${bytes.readUInt32BE(16)}x${bytes.readUInt32BE(20)}`;
 }
 
 function meta(name: string): string | null | undefined {
@@ -38,14 +37,14 @@ function meta(name: string): string | null | undefined {
 
 describe("manifest", () => {
   it("icons match their sizes", () => {
-    for (const icon of manifest.icons) {
-      expect(pngSize(icon.src), icon.src).toBe(icon.sizes);
-    }
+    expect(manifest.icons.map((icon) => [icon.src, pngSize(icon.src)])).toEqual(
+      manifest.icons.map((icon) => [icon.src, icon.sizes]),
+    );
     const touchIcon = shell
       .querySelector('link[rel="apple-touch-icon"]')
       ?.getAttribute("href");
     expect(touchIcon).toBe("/apple-touch-icon.png");
-    expect(pngSize(touchIcon ?? "")).toBe("180x180");
+    expect(pngSize("/apple-touch-icon.png")).toBe("180x180");
   });
 
   it("colours and description match index.html", () => {
