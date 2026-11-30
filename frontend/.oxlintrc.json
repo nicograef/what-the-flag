@@ -38,7 +38,12 @@
     // JSX markup and vitest describe blocks run long without branching; complexity caps the real risk.
     "eslint/max-lines-per-function": "off",
     // `onClick={() => setX(1)}` is the React handler idiom; braces around every such call add only noise.
-    "typescript/no-confusing-void-expression": ["error", { "ignoreArrowShorthand": true }],
+    "typescript/no-confusing-void-expression": [
+      "error",
+      { "ignoreArrowShorthand": true }
+    ],
+    // The roles sit on icons, canvases and styled bars that `<img>`, `<output>` or `<progress>` would render differently.
+    "jsx-a11y/prefer-tag-over-role": "off",
     // A page wires many small modules; the import count is no smell here.
     "import/max-dependencies": "off",
     // Stylesheets and font faces are imported for their side effect.
