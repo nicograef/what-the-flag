@@ -100,7 +100,7 @@ func (b *builder) capitalSets(qidsOf map[string][]string, label map[string]count
 	sets := make(map[string]capitalSet, len(b.pool))
 	for _, code := range b.pool {
 		qids := qidsOf[code]
-		primary := ""
+		var primary string
 		switch {
 		case len(qids) == 0:
 			b.p.add("%s: no capital in %s", code, capitalsPath)

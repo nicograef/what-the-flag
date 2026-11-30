@@ -44,7 +44,7 @@ func TestDeriveFacts(t *testing.T) {
 		{"VA", 0.44, false, nil, []string{"EUR"}, ""},
 	}
 	names := map[string]country.Names{
-		"AR": {De: "Argentinien", En: "Argentina"}, "AT": {De: "Österreich", En: "Austria"}, "AU": {De: "Australien", En: "Australia"},
+		"AR": {De: "Argentinien", En: "Argentina"}, "AT": {De: "Österreich", En: "Austria"}, "AU": {De: "Australien", En: "Australia"}, //nolint:misspell // Australien is the German name of Australia.
 		"CA": {De: "Kanada", En: "Canada"}, "DZ": {De: "Algerien", En: "Algeria"}, "DE": {De: "Deutschland", En: "Germany"}, "KN": {De: "St. Kitts und Nevis", En: "Saint Kitts and Nevis"},
 		"KZ": {De: "Kasachstan", En: "Kazakhstan"}, "LI": {De: "Liechtenstein", En: "Liechtenstein"}, "RU": {De: "Russland", En: "Russia"},
 		"US": {De: "Vereinigte Staaten", En: "United States"}, "VA": {De: "Vatikanstadt", En: "Vatican City"},
@@ -131,7 +131,7 @@ func TestDeriveFacts(t *testing.T) {
 		{"lowest point above sea level", "fact.DE.lowest-point", nil},
 		{"undersea lowest point", "fact.RU.lowest-point", nil},
 		{"left-hand traffic", "fact.AU.driving-side", &country.Names{
-			De: "Australien – Straßenverkehr: Hier fährt man links.", En: "Australia – traffic: drives on the left."}},
+			De: "Australien – Straßenverkehr: Hier fährt man links.", En: "Australia – traffic: drives on the left."}}, //nolint:misspell // Australien is the German name of Australia.
 		{"two truthy values", "fact.AR.driving-side", nil},
 		{"two elevations", "fact.CA.highest-point", nil},
 		{"a point without a label", "fact.AT.highest-point", nil},
