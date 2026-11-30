@@ -24,7 +24,7 @@ func TestService(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Load: %v", err)
 	}
-	ctx := context.Background()
+	ctx := t.Context()
 	t0 := time.Date(2026, 1, 1, 12, 0, 0, 0, time.UTC)
 	nicoID := PlayerID(uuid.New())
 	nico := as(nicoID)

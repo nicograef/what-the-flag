@@ -4,7 +4,6 @@ package contract
 
 import (
 	"bytes"
-	"context"
 	"image"
 	_ "image/png"
 	"io"
@@ -60,7 +59,7 @@ func playingShare(t *testing.T, srv *httptest.Server) string {
 	t.Helper()
 	playing := startRun(t, newClient(t, srv), map[string]any{"name": "playing"})
 	var id string
-	if err := postgres.TestPool(t).QueryRow(context.Background(),
+	if err := postgres.TestPool(t).QueryRow(t.Context(),
 		`SELECT share_id FROM runs WHERE id = $1`, playing.RunID).Scan(&id); err != nil {
 		t.Fatalf("share id of %s: %v", playing.RunID, err)
 	}
@@ -70,7 +69,7 @@ func playingShare(t *testing.T, srv *httptest.Server) string {
 // hideSharer runs make hide's statement, given the share id.
 func hideSharer(t *testing.T, shareID string) {
 	t.Helper()
-	if _, err := postgres.TestPool(t).Exec(context.Background(),
+	if _, err := postgres.TestPool(t).Exec(t.Context(),
 		`UPDATE runs SET hidden = true WHERE player_id IN (SELECT player_id FROM runs WHERE $1 IN (id, share_id))`,
 		shareID); err != nil {
 		t.Fatalf("hide sharer: %v", err)
@@ -80,7 +79,7 @@ func hideSharer(t *testing.T, shareID string) {
 // setScore stores score as the score of the run behind shareID.
 func setScore(t *testing.T, shareID string, score int) {
 	t.Helper()
-	if _, err := postgres.TestPool(t).Exec(context.Background(),
+	if _, err := postgres.TestPool(t).Exec(t.Context(),
 		`UPDATE runs SET score = $2 WHERE share_id = $1`, shareID, score); err != nil {
 		t.Fatalf("set score of %s: %v", shareID, err)
 	}

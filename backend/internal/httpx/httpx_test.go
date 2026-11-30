@@ -26,7 +26,7 @@ func TestReadJSON(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			r := httptest.NewRequest(http.MethodPost, "/", strings.NewReader(tt.body))
+			r := httptest.NewRequestWithContext(t.Context(), http.MethodPost, "/", strings.NewReader(tt.body))
 			var dst struct {
 				Name string `json:"name"`
 			}
@@ -78,7 +78,7 @@ func TestWriteError(t *testing.T) {
 				WriteError(w, r, tt.err)
 			}))
 			rec := httptest.NewRecorder()
-			h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/", nil))
+			h.ServeHTTP(rec, httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/", nil))
 			if rec.Code != tt.status || rec.Body.String() != tt.body {
 				t.Fatalf("got %d %s, want %d %s", rec.Code, rec.Body, tt.status, tt.body)
 			}
@@ -119,7 +119,7 @@ func TestMapError(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			rec := httptest.NewRecorder()
-			MapError(rec, httptest.NewRequest(http.MethodGet, "/", nil), tt.err, table)
+			MapError(rec, httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/", nil), tt.err, table)
 			assertEnvelope(t, rec, tt.status, tt.code)
 		})
 	}
@@ -128,7 +128,7 @@ func TestMapError(t *testing.T) {
 func TestRecover(t *testing.T) {
 	h := Recover(http.HandlerFunc(func(http.ResponseWriter, *http.Request) { panic("boom") }))
 	rec := httptest.NewRecorder()
-	h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/", nil))
+	h.ServeHTTP(rec, httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/", nil))
 	assertEnvelope(t, rec, 500, "internal")
 }
 
@@ -150,7 +150,7 @@ func TestRequestLog(t *testing.T) {
 			h := RequestID(slog.New(slog.NewJSONHandler(&logs, nil)))(RequestLog(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 				w.WriteHeader(tt.status)
 			})))
-			h.ServeHTTP(httptest.NewRecorder(), httptest.NewRequest(tt.method, tt.path, nil))
+			h.ServeHTTP(httptest.NewRecorder(), httptest.NewRequestWithContext(t.Context(), tt.method, tt.path, nil))
 			if got := logs.Len() > 0; got != tt.logged {
 				t.Fatalf("logged = %t, want %t: %s", got, tt.logged, logs.String())
 			}
@@ -168,7 +168,7 @@ func TestRequireJSON(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.contentType, func(t *testing.T) {
-			r := httptest.NewRequest(http.MethodPost, "/", strings.NewReader("{}"))
+			r := httptest.NewRequestWithContext(t.Context(), http.MethodPost, "/", strings.NewReader("{}"))
 			r.Header.Set("Content-Type", tt.contentType)
 			rec := httptest.NewRecorder()
 			RequireJSON(okHandler).ServeHTTP(rec, r)
@@ -198,7 +198,7 @@ func TestCheckOrigin(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			r := httptest.NewRequest(tt.method, "/", nil)
+			r := httptest.NewRequestWithContext(t.Context(), tt.method, "/", nil)
 			r.Host = tt.host
 			if tt.origin != "" {
 				r.Header.Set("Origin", tt.origin)

@@ -117,7 +117,7 @@ func TestClientKeys(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			r := httptest.NewRequest("POST", "/api/runs", nil)
+			r := httptest.NewRequestWithContext(t.Context(), "POST", "/api/runs", nil)
 			r.RemoteAddr = tt.remoteAddr
 			for _, v := range tt.xff {
 				r.Header.Add("X-Forwarded-For", v)

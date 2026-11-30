@@ -14,32 +14,33 @@ import (
 )
 
 // TestPool opens a pool on the database the environment names and closes it
-// in t.Cleanup. Missing environment fails the test, never skips it.
-func TestPool(t testing.TB) *pgxpool.Pool {
-	t.Helper()
+// in Cleanup. Missing environment fails the test, never skips it.
+func TestPool(tb testing.TB) *pgxpool.Pool {
+	tb.Helper()
 	dbURL, err := config.DatabaseURL(os.Getenv)
 	if err != nil {
-		t.Fatalf("test database: %v", err)
+		tb.Fatalf("test database: %v", err)
 	}
-	pool, err := NewPool(context.Background(), dbURL)
+	pool, err := NewPool(tb.Context(), dbURL)
 	if err != nil {
-		t.Fatalf("test database: %v", err)
+		tb.Fatalf("test database: %v", err)
 	}
-	t.Cleanup(pool.Close)
+	tb.Cleanup(pool.Close)
 	return pool
 }
 
-// TestTx begins a transaction on a TestPool and rolls it back in t.Cleanup.
-func TestTx(t testing.TB) pgx.Tx {
-	t.Helper()
-	pool := TestPool(t)
-	tx, err := pool.Begin(context.Background())
+// TestTx begins a transaction on a TestPool and rolls it back in Cleanup.
+func TestTx(tb testing.TB) pgx.Tx {
+	tb.Helper()
+	pool := TestPool(tb)
+	tx, err := pool.Begin(tb.Context())
 	if err != nil {
-		t.Fatalf("begin test transaction: %v", err)
+		tb.Fatalf("begin test transaction: %v", err)
 	}
-	t.Cleanup(func() {
-		if err := tx.Rollback(context.Background()); err != nil {
-			t.Errorf("roll back test transaction: %v", err)
+	tb.Cleanup(func() {
+		// Cleanup runs after the test's context is canceled.
+		if err := tx.Rollback(context.WithoutCancel(tb.Context())); err != nil {
+			tb.Errorf("roll back test transaction: %v", err)
 		}
 	})
 	return tx

@@ -3,7 +3,6 @@
 package postgres
 
 import (
-	"context"
 	"fmt"
 	"reflect"
 	"testing"
@@ -45,7 +44,7 @@ type spec struct {
 // run stores s; share_id and from_share keep their column defaults.
 func (b *board) run(s spec) quiz.RunID {
 	b.t.Helper()
-	ctx := context.Background()
+	ctx := b.t.Context()
 	id := uuid.New()
 	var finished *time.Time
 	var reason *string
@@ -74,7 +73,7 @@ func (b *board) run(s spec) quiz.RunID {
 // global returns the global list's rows of this test's runs, which rank above every other.
 func (b *board) global(l *Leaderboards, own *quiz.PlayerID) []quiz.Entry {
 	b.t.Helper()
-	entries, err := l.Global(context.Background(), b.now, own)
+	entries, err := l.Global(b.t.Context(), b.now, own)
 	if err != nil {
 		b.t.Fatalf("global list: %v", err)
 	}
@@ -88,8 +87,6 @@ func (b *board) global(l *Leaderboards, own *quiz.PlayerID) []quiz.Entry {
 }
 
 func TestLeaderboard(t *testing.T) {
-	ctx := context.Background()
-
 	t.Run("equal scores share a rank and ties order by earlier end", func(t *testing.T) {
 		b := newBoard(t)
 		l := NewLeaderboards(b.tx)
@@ -105,7 +102,7 @@ func TestLeaderboard(t *testing.T) {
 		if got := b.global(l, nil); !reflect.DeepEqual(got, want) {
 			t.Fatalf("global = %+v, want %+v", got, want)
 		}
-		if rank, err := l.GlobalRank(ctx, third, b.now); err != nil || rank != 3 {
+		if rank, err := l.GlobalRank(t.Context(), third, b.now); err != nil || rank != 3 {
 			t.Fatalf("global rank of third = %d, %v; want 3", rank, err)
 		}
 	})
@@ -147,7 +144,7 @@ func TestLeaderboard(t *testing.T) {
 		if got := b.global(l, nil); !reflect.DeepEqual(got, want) {
 			t.Fatalf("global = %+v, want %+v", got, want)
 		}
-		if rank, err := l.GlobalRank(ctx, second, b.now); err != nil || rank != 1 {
+		if rank, err := l.GlobalRank(t.Context(), second, b.now); err != nil || rank != 1 {
 			t.Fatalf("global rank of the second run = %d, %v; want 1", rank, err)
 		}
 	})
@@ -187,7 +184,7 @@ func TestLeaderboard(t *testing.T) {
 }
 
 func TestLeaderboardOnePerPlayer(t *testing.T) {
-	ctx := context.Background()
+	ctx := t.Context()
 	b := newBoard(t)
 	l := NewLeaderboards(b.tx)
 	ada, bea, cara := newPlayer(t, b.tx), newPlayer(t, b.tx), newPlayer(t, b.tx)

@@ -3,7 +3,6 @@
 package contract
 
 import (
-	"context"
 	"net/http"
 	"net/url"
 	"strings"
@@ -16,7 +15,7 @@ import (
 func runPlayer(t *testing.T, runID string) string {
 	t.Helper()
 	var player string
-	if err := postgres.TestPool(t).QueryRow(context.Background(),
+	if err := postgres.TestPool(t).QueryRow(t.Context(),
 		`SELECT player_id FROM runs WHERE id = $1`, runID).Scan(&player); err != nil {
 		t.Fatalf("player of run %s: %v", runID, err)
 	}

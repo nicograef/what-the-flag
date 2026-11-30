@@ -90,20 +90,23 @@ func RequestLog(next http.Handler) http.Handler {
 // Recover turns a handler panic into a logged 500 internal.
 func Recover(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		defer func() {
-			v := recover()
-			if v == nil {
-				return
-			}
-			// ErrAbortHandler is net/http's signal to drop the connection silently.
-			if err, ok := v.(error); ok && errors.Is(err, http.ErrAbortHandler) {
-				panic(v)
-			}
-			Logger(r.Context()).Error("panic", "panic", v)
-			WriteError(w, r, &Error{Status: http.StatusInternalServerError, Code: "internal", Message: "internal server error"})
-		}()
+		defer recoverPanic(w, r)
 		next.ServeHTTP(w, r)
 	})
+}
+
+// recoverPanic is Recover's deferred call; recover works only when called directly by a deferred function.
+func recoverPanic(w http.ResponseWriter, r *http.Request) {
+	v := recover()
+	if v == nil {
+		return
+	}
+	// ErrAbortHandler is net/http's signal to drop the connection silently.
+	if err, ok := v.(error); ok && errors.Is(err, http.ErrAbortHandler) {
+		panic(v)
+	}
+	Logger(r.Context()).Error("panic", "panic", v)
+	WriteError(w, r, &Error{Status: http.StatusInternalServerError, Code: "internal", Message: "internal server error"})
 }
 
 func unsafeMethod(method string) bool {

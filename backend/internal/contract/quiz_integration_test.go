@@ -4,7 +4,6 @@ package contract
 
 import (
 	"bytes"
-	"context"
 	"encoding/json"
 	"io"
 	"net/http"
@@ -197,7 +196,7 @@ func poolCodes() (map[string]bool, error) {
 func correctOption(t *testing.T, runID string, position int) int {
 	t.Helper()
 	var correct int
-	err := postgres.TestPool(t).QueryRow(context.Background(), `
+	err := postgres.TestPool(t).QueryRow(t.Context(), `
 		SELECT correct_index FROM run_questions WHERE run_id = $1 AND position = $2`, runID, position).Scan(&correct)
 	if err != nil {
 		t.Fatalf("correct option of %s at %d: %v", runID, position, err)
@@ -217,7 +216,7 @@ func pinQuestion(t *testing.T, runID string, position int, typ, prompt, target s
 			options = append(options, code)
 		}
 	}
-	tag, err := postgres.TestPool(t).Exec(context.Background(), `
+	tag, err := postgres.TestPool(t).Exec(t.Context(), `
 		UPDATE run_questions
 		SET type = $3, target = $5, prompt = NULLIF($4, ''), options = $6, correct_index = 0
 		WHERE run_id = $1 AND position = $2`, runID, position, typ, prompt, target, options)
@@ -308,7 +307,7 @@ func answerCorrectly(t *testing.T, c *client, runID string, position int) outcom
 // ageServed moves the serving of runID's question at position one second back, past quiz.MinAnswer.
 func ageServed(t *testing.T, runID string, position int) {
 	t.Helper()
-	tag, err := postgres.TestPool(t).Exec(context.Background(),
+	tag, err := postgres.TestPool(t).Exec(t.Context(),
 		`UPDATE run_answers SET served_at = served_at - interval '1 second' WHERE run_id = $1 AND position = $2`,
 		runID, position)
 	if err != nil || tag.RowsAffected() != 1 {
@@ -412,7 +411,7 @@ func TestTimeout(t *testing.T) {
 	t.Run("late answer", func(t *testing.T) {
 		s := startRun(t, c, map[string]any{"name": "late"})
 		readState(t, c, s.RunID)
-		if _, err := postgres.TestPool(t).Exec(context.Background(),
+		if _, err := postgres.TestPool(t).Exec(t.Context(),
 			`UPDATE run_answers SET served_at = served_at - interval '18 seconds' WHERE run_id = $1`, s.RunID); err != nil {
 			t.Fatalf("age answer: %v", err)
 		}
@@ -430,7 +429,7 @@ func expectStoredTimeout(t *testing.T, runID string) {
 	var finished bool
 	var correct *bool
 	var option *int16
-	err := postgres.TestPool(t).QueryRow(context.Background(), `
+	err := postgres.TestPool(t).QueryRow(t.Context(), `
 		SELECT r.end_reason, r.finished_at IS NOT NULL, a.correct, a.option_index
 		FROM runs r JOIN run_answers a ON a.run_id = r.id AND a.position = 0
 		WHERE r.id = $1`, runID).Scan(&reason, &finished, &correct, &option)
@@ -518,7 +517,7 @@ func TestStartFromShare(t *testing.T) {
 	} {
 		s := startRun(t, c, tt.body)
 		var fromShare bool
-		if err := postgres.TestPool(t).QueryRow(context.Background(),
+		if err := postgres.TestPool(t).QueryRow(t.Context(),
 			`SELECT from_share FROM runs WHERE id = $1`, s.RunID).Scan(&fromShare); err != nil {
 			t.Fatalf("from_share of %s: %v", s.RunID, err)
 		}

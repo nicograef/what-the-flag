@@ -24,7 +24,7 @@ import (
 func newPlayer(t *testing.T, d db.DBTX) quiz.PlayerID {
 	t.Helper()
 	hash := sha256.Sum256([]byte(uuid.NewString()))
-	id, err := NewPlayers(d).Create(context.Background(), hash[:])
+	id, err := NewPlayers(d).Create(t.Context(), hash[:])
 	if err != nil {
 		t.Fatalf("create player: %v", err)
 	}
@@ -39,7 +39,7 @@ func newRun(t *testing.T, repo *Repository) quiz.Run {
 		ID: quiz.RunID(uuid.New()), ShareID: quiz.ShareID(uuid.New()), Player: newPlayer(t, repo.db),
 		Name: "repo test", StartedAt: now,
 	}
-	if err := repo.CreateRun(context.Background(), r); err != nil {
+	if err := repo.CreateRun(t.Context(), r); err != nil {
 		t.Fatalf("create run: %v", err)
 	}
 	return r
@@ -47,7 +47,7 @@ func newRun(t *testing.T, repo *Repository) quiz.Run {
 
 // TestEveryTypeFitsTheSchema pins quiz.Types against the run_questions type and prompt CHECKs.
 func TestEveryTypeFitsTheSchema(t *testing.T) {
-	ctx := context.Background()
+	ctx := t.Context()
 	repo := NewRepository(postgres.TestTx(t))
 	run := newRun(t, repo)
 	err := repo.InRun(ctx, run.ID, func(u quiz.UnitOfWork) error {
@@ -75,7 +75,7 @@ func TestEveryTypeFitsTheSchema(t *testing.T) {
 }
 
 func TestQuestionsByPosition(t *testing.T) {
-	ctx := context.Background()
+	ctx := t.Context()
 	repo := NewRepository(postgres.TestTx(t))
 	run := newRun(t, repo)
 	question := func(target string) quiz.Question {
@@ -108,7 +108,7 @@ func TestQuestionsByPosition(t *testing.T) {
 }
 
 func TestInRunConcurrent(t *testing.T) {
-	ctx := context.Background()
+	ctx := t.Context()
 	pool := postgres.TestPool(t)
 	repo := NewRepository(pool)
 	cat, err := country.Load()

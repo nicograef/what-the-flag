@@ -69,7 +69,7 @@ func (c *client) do(method, path string, body any) *http.Response {
 		}
 		reader = strings.NewReader(string(b))
 	}
-	req, err := http.NewRequest(method, c.base+path, reader)
+	req, err := http.NewRequestWithContext(c.t.Context(), method, c.base+path, reader)
 	if err != nil {
 		c.t.Fatalf("new request: %v", err)
 	}
@@ -90,7 +90,7 @@ func (c *client) get(path string) *http.Response { return c.do(http.MethodGet, p
 // getPage sends a GET with Accept-Language lang and, unless empty, Host host, as a crawler fetches a page.
 func (c *client) getPage(path, lang, host string) *http.Response {
 	c.t.Helper()
-	req, err := http.NewRequest(http.MethodGet, c.base+path, nil)
+	req, err := http.NewRequestWithContext(c.t.Context(), http.MethodGet, c.base+path, nil)
 	if err != nil {
 		c.t.Fatalf("new request: %v", err)
 	}
