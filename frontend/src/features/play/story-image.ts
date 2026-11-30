@@ -137,6 +137,189 @@ const palette = {
   "accent-ink": "#0e1020",
 } as const;
 
+function setFont(
+  ctx: CanvasRenderingContext2D,
+  family: string,
+  weight: 700 | 800,
+  size: number,
+): void {
+  ctx.font = `${weight} ${size}px ${family}`;
+}
+
+function measure(ctx: CanvasRenderingContext2D, text: string): number {
+  return ctx.measureText(text).width;
+}
+
+function fits(ctx: CanvasRenderingContext2D, text: string): boolean {
+  return measure(ctx, text) <= textWidth;
+}
+
+/** One line if it fits in the current font, else the split at the space that makes the wider line narrowest. */
+function breakLines(ctx: CanvasRenderingContext2D, text: string): Line[] {
+  let best: Line[] = [{ text, start: 0 }];
+  if (fits(ctx, text)) return best;
+  let bestWidth = Infinity;
+  for (let i = text.indexOf(" "); i !== -1; i = text.indexOf(" ", i + 1)) {
+    const first = text.slice(0, i);
+    const second = text.slice(i + 1);
+    const wider = Math.max(measure(ctx, first), measure(ctx, second));
+    if (wider < bestWidth) {
+      bestWidth = wider;
+      best = [
+        { text: first, start: 0 },
+        { text: second, start: i + 1 },
+      ];
+    }
+  }
+  return best;
+}
+
+/** Whether both weights of the primary face load; a rejected or empty load means no image. */
+async function loadFaces(primary: string, sample: string): Promise<boolean> {
+  try {
+    const faces = await Promise.all([
+      document.fonts.load(`700 64px ${primary}`, sample),
+      document.fonts.load(`800 64px ${primary}`, sample),
+    ]);
+    return faces.every((loaded) => loaded.length > 0);
+  } catch {
+    return false;
+  }
+}
+
+/** The dare broken at 64 px, then shrunk down to 40 px until every line fits. */
+function fitDare(
+  ctx: CanvasRenderingContext2D,
+  family: string,
+  dare: string,
+): { lines: Line[]; size: number } {
+  setFont(ctx, family, 800, 64);
+  const lines = breakLines(ctx, dare);
+  let size = 64;
+  while (size > 40 && !lines.every((line) => fits(ctx, line.text))) {
+    size -= 1;
+    setFont(ctx, family, 800, size);
+  }
+  return { lines, size };
+}
+
+/** The link shrunk from 32 px down to `linkFloor`; below the floor it breaks after `/s/`, so the share id keeps a line of its own. */
+function fitLink(
+  ctx: CanvasRenderingContext2D,
+  family: string,
+  link: string,
+): { lines: string[]; size: number } {
+  let size = 32;
+  setFont(ctx, family, 700, size);
+  while (size > linkFloor && !fits(ctx, link)) {
+    size -= 1;
+    setFont(ctx, family, 700, size);
+  }
+  const cut = link.indexOf("/s/") + "/s/".length;
+  const lines =
+    fits(ctx, link) || cut < "/s/".length
+      ? [link]
+      : [link.slice(0, cut), link.slice(cut)];
+  return { lines, size };
+}
+
+/** The wordmark: the 64 px mark, a 20 px gap and the brand, centred together. */
+function drawWordmark(
+  ctx: CanvasRenderingContext2D,
+  family: string,
+  box: Box,
+  brand: string,
+): void {
+  setFont(ctx, family, 800, 64);
+  const markSize = 64;
+  const markGap = 20;
+  const pairWidth = markSize + markGap + measure(ctx, brand);
+  const markX = width / 2 - pairWidth / 2;
+  const y = centreY(box);
+  ctx.save();
+  ctx.translate(markX, y - markSize / 2);
+  ctx.scale(markSize / 32, markSize / 32);
+  ctx.fillStyle = palette["foreground-muted"];
+  ctx.fill(new Path2D(brandMark.pole));
+  ctx.fillStyle = palette.accent;
+  ctx.fill(new Path2D(brandMark.pennant));
+  ctx.restore();
+  ctx.textAlign = "left";
+  ctx.fillStyle = palette["foreground-muted"];
+  ctx.fillText(brand, markX + markSize + markGap, y);
+}
+
+/** The dare in runs of one colour, the characters from `nameStart` to `nameEnd` in accent. */
+function drawDare(
+  ctx: CanvasRenderingContext2D,
+  boxes: Box[],
+  lines: Line[],
+  dare: string,
+  nameStart: number,
+  nameEnd: number,
+): void {
+  lines.forEach((line, i) => {
+    const box = boxes[i];
+    if (!box) return;
+    const end = line.start + line.text.length;
+    const cuts = [line.start, nameStart, nameEnd, end]
+      .map((cut) => Math.min(Math.max(cut, line.start), end))
+      .sort((a, b) => a - b);
+    let x = width / 2 - measure(ctx, line.text) / 2;
+    for (let c = 0; c < cuts.length - 1; c++) {
+      const from = cuts[c] ?? end;
+      const to = cuts[c + 1] ?? end;
+      if (from === to) continue;
+      const text = dare.slice(from, to);
+      ctx.fillStyle =
+        from >= nameStart && to <= nameEnd
+          ? palette.accent
+          : palette.foreground;
+      ctx.fillText(text, x, centreY(box));
+      x += measure(ctx, text);
+    }
+  });
+}
+
+/** The medallion's three discs with the score and `inARow` on top. */
+function drawMedallion(
+  ctx: CanvasRenderingContext2D,
+  family: string,
+  layout: StoryLayout,
+  score: number,
+  inARow: string,
+): void {
+  const discY = centreY(layout.medallion);
+  for (const [radius, token] of [
+    [278, "rule"],
+    [272, "surface"],
+    [240, "accent"],
+  ] as const) {
+    ctx.beginPath();
+    ctx.arc(width / 2, discY, radius, 0, 2 * Math.PI);
+    ctx.fillStyle = palette[token];
+    ctx.fill();
+  }
+  ctx.textAlign = "center";
+  ctx.fillStyle = palette["accent-ink"];
+  setFont(ctx, family, 800, 233);
+  ctx.fillText(String(score), width / 2, centreY(layout.score));
+  setFont(ctx, family, 700, 48);
+  ctx.fillText(inARow, width / 2, centreY(layout.inARow));
+}
+
+/** Centred lines in the current font and fill, one per box. */
+function drawLines(
+  ctx: CanvasRenderingContext2D,
+  lines: string[],
+  boxes: Box[],
+): void {
+  lines.forEach((line, i) => {
+    const box = boxes[i];
+    if (box) ctx.fillText(line, width / 2, centreY(box));
+  });
+}
+
 /**
  * Paints the story image of a run and encodes it as a PNG. Any missing browser capability
  * returns null, so jsdom and old browsers show the message card instead.
@@ -151,8 +334,7 @@ export async function paintStory(
   const dare = before + run.name + after;
   const nameStart = before.length;
   const nameEnd = nameStart + run.name.length;
-  const n = dareTarget(run.score);
-  const target = strings.target(n);
+  const target = strings.target(dareTarget(run.score));
   const family = getComputedStyle(document.body).fontFamily;
   // Only the first family must load: a fallback face with no local font rejects the whole load.
   const primary = family.split(",")[0] ?? family;
@@ -165,155 +347,37 @@ export async function paintStory(
     target,
     run.link,
   ].join(" ");
-  try {
-    const faces = await Promise.all([
-      document.fonts.load(`700 64px ${primary}`, sample),
-      document.fonts.load(`800 64px ${primary}`, sample),
-    ]);
-    if (faces.some((loaded) => loaded.length === 0)) return null;
-  } catch {
-    return null;
-  }
+  if (!(await loadFaces(primary, sample))) return null;
 
   const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = height;
   const ctx = canvas.getContext("2d");
   if (!ctx) return null;
-  const colour = (token: keyof typeof palette): string => palette[token];
 
-  const font = (weight: 700 | 800, size: number): void => {
-    ctx.font = `${weight} ${size}px ${family}`;
-  };
-  const measure = (text: string): number => ctx.measureText(text).width;
-  const fits = (text: string): boolean => measure(text) <= textWidth;
-  /** One line if it fits, else the split at the space that makes the wider line narrowest. */
-  const breakLines = (text: string): Line[] => {
-    let best: Line[] = [{ text, start: 0 }];
-    if (fits(text)) return best;
-    let bestWidth = Infinity;
-    for (let i = text.indexOf(" "); i !== -1; i = text.indexOf(" ", i + 1)) {
-      const first = text.slice(0, i);
-      const second = text.slice(i + 1);
-      const wider = Math.max(measure(first), measure(second));
-      if (wider < bestWidth) {
-        bestWidth = wider;
-        best = [
-          { text: first, start: 0 },
-          { text: second, start: i + 1 },
-        ];
-      }
-    }
-    return best;
-  };
-
-  font(800, 64);
-  const dareLines = breakLines(dare);
-  let dareSize = 64;
-  while (dareSize > 40 && !dareLines.every((line) => fits(line.text))) {
-    dareSize -= 1;
-    font(800, dareSize);
-  }
-  font(700, 56);
-  const targetLines = breakLines(target);
-  let linkSize = 32;
-  font(700, linkSize);
-  while (linkSize > linkFloor && !fits(run.link)) {
-    linkSize -= 1;
-    font(700, linkSize);
-  }
-  // Below the floor the link breaks after `/s/`, so the share id keeps a line of its own.
-  const cut = run.link.indexOf("/s/") + "/s/".length;
-  const linkLines =
-    fits(run.link) || cut < "/s/".length
-      ? [run.link]
-      : [run.link.slice(0, cut), run.link.slice(cut)];
-
+  const dareFit = fitDare(ctx, family, dare);
+  setFont(ctx, family, 700, 56);
+  const targetLines = breakLines(ctx, target).map((line) => line.text);
+  const linkFit = fitLink(ctx, family, run.link);
   const layout = storyLayout({
-    dare: dareLines.length === 1 ? 1 : 2,
+    dare: dareFit.lines.length === 1 ? 1 : 2,
     target: targetLines.length === 1 ? 1 : 2,
-    link: linkLines.length === 1 ? 1 : 2,
+    link: linkFit.lines.length === 1 ? 1 : 2,
   });
-  const centreX = width / 2;
+
   ctx.textBaseline = "middle";
-  ctx.fillStyle = colour("background");
+  ctx.fillStyle = palette.background;
   ctx.fillRect(0, 0, width, height);
-
-  // The wordmark: the 64 px mark, a 20 px gap and the brand, centred together.
-  font(800, 64);
-  const markSize = 64;
-  const markGap = 20;
-  const pairWidth = markSize + markGap + measure(strings.brand);
-  const markX = centreX - pairWidth / 2;
-  const wordmarkY = centreY(layout.wordmark);
-  ctx.save();
-  ctx.translate(markX, wordmarkY - markSize / 2);
-  ctx.scale(markSize / 32, markSize / 32);
-  ctx.fillStyle = colour("foreground-muted");
-  ctx.fill(new Path2D(brandMark.pole));
-  ctx.fillStyle = colour("accent");
-  ctx.fill(new Path2D(brandMark.pennant));
-  ctx.restore();
-  ctx.textAlign = "left";
-  ctx.fillStyle = colour("foreground-muted");
-  ctx.fillText(strings.brand, markX + markSize + markGap, wordmarkY);
-
-  // The dare draws as runs of one colour, the name's characters in accent.
-  font(800, dareSize);
-  dareLines.forEach((line, i) => {
-    const box = layout.dare[i];
-    if (!box) return;
-    const end = line.start + line.text.length;
-    const cuts = [line.start, nameStart, nameEnd, end]
-      .map((cut) => Math.min(Math.max(cut, line.start), end))
-      .sort((a, b) => a - b);
-    let x = centreX - measure(line.text) / 2;
-    for (let c = 0; c < cuts.length - 1; c++) {
-      const from = cuts[c] ?? end;
-      const to = cuts[c + 1] ?? end;
-      if (from === to) continue;
-      const text = dare.slice(from, to);
-      ctx.fillStyle =
-        from >= nameStart && to <= nameEnd
-          ? colour("accent")
-          : colour("foreground");
-      ctx.fillText(text, x, centreY(box));
-      x += measure(text);
-    }
-  });
-
-  const discY = centreY(layout.medallion);
-  for (const [radius, token] of [
-    [278, "rule"],
-    [272, "surface"],
-    [240, "accent"],
-  ] as const) {
-    ctx.beginPath();
-    ctx.arc(centreX, discY, radius, 0, 2 * Math.PI);
-    ctx.fillStyle = colour(token);
-    ctx.fill();
-  }
-
-  ctx.textAlign = "center";
-  ctx.fillStyle = colour("accent-ink");
-  font(800, 233);
-  ctx.fillText(String(run.score), centreX, centreY(layout.score));
-  font(700, 48);
-  ctx.fillText(strings.inARow, centreX, centreY(layout.inARow));
-
-  ctx.fillStyle = colour("foreground-muted");
-  font(700, 56);
-  targetLines.forEach((line, i) => {
-    const box = layout.target[i];
-    if (box) ctx.fillText(line.text, centreX, centreY(box));
-  });
-
-  ctx.fillStyle = colour("accent");
-  font(700, linkSize);
-  linkLines.forEach((line, i) => {
-    const box = layout.link[i];
-    if (box) ctx.fillText(line, centreX, centreY(box));
-  });
+  drawWordmark(ctx, family, layout.wordmark, strings.brand);
+  setFont(ctx, family, 800, dareFit.size);
+  drawDare(ctx, layout.dare, dareFit.lines, dare, nameStart, nameEnd);
+  drawMedallion(ctx, family, layout, run.score, strings.inARow);
+  ctx.fillStyle = palette["foreground-muted"];
+  setFont(ctx, family, 700, 56);
+  drawLines(ctx, targetLines, layout.target);
+  ctx.fillStyle = palette.accent;
+  setFont(ctx, family, 700, linkFit.size);
+  drawLines(ctx, linkFit.lines, layout.link);
 
   const blob = await new Promise<Blob | null>((resolve) =>
     canvas.toBlob(resolve, "image/png"),
