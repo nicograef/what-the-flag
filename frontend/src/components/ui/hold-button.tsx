@@ -246,7 +246,6 @@ export function HoldButton({
     <button
       ref={ref}
       type="button"
-      data-pressable=""
       aria-disabled={guarded || undefined}
       className={cn(
         buttonClass("primary"),

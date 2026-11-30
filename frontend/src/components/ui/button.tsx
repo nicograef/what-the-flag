@@ -45,7 +45,6 @@ export function Button({
 
   return (
     <button
-      data-pressable=""
       type={type}
       aria-disabled={guarded || undefined}
       className={cn(buttonClass(variant), className)}

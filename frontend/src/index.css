@@ -241,13 +241,6 @@
   }
 }
 
-/* Tailwind's translate utilities set `translate`, not `transform`. */
-@media (prefers-reduced-motion: reduce) {
-  [data-pressable]:active {
-    translate: none;
-  }
-}
-
 @media (forced-colors: active) {
   [data-option],
   [data-hold-fill],
