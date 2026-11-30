@@ -71,6 +71,14 @@ func (b *board) run(s spec) quiz.RunID {
 	return quiz.RunID(id)
 }
 
+// wantGlobal fails the test unless the global list's rows of this test's runs are want.
+func (b *board) wantGlobal(l *Leaderboards, own *quiz.PlayerID, want []quiz.Entry) {
+	b.t.Helper()
+	if got := b.global(l, own); !reflect.DeepEqual(got, want) {
+		b.t.Fatalf("global = %+v, want %+v", got, want)
+	}
+}
+
 // global returns the global list's rows of this test's runs, which rank above every other.
 func (b *board) global(l *Leaderboards, own *quiz.PlayerID) []quiz.Entry {
 	b.t.Helper()
@@ -100,9 +108,7 @@ func TestLeaderboard(t *testing.T) {
 			{Rank: 1, Name: "later", Score: base + 2},
 			{Rank: 3, Name: "third", Score: base + 1},
 		}
-		if got := b.global(l, nil); !reflect.DeepEqual(got, want) {
-			t.Fatalf("global = %+v, want %+v", got, want)
-		}
+		b.wantGlobal(l, nil, want)
 		if rank, err := l.GlobalRank(t.Context(), third, b.now); err != nil || rank != 3 {
 			t.Fatalf("global rank of third = %d, %v; want 3", rank, err)
 		}
@@ -129,9 +135,7 @@ func TestLeaderboard(t *testing.T) {
 		b.run(spec{name: "fresh answer", score: base + 2, open: 16 * time.Second})
 		b.run(spec{name: "no answer", score: base + 1})
 		want := []quiz.Entry{{Rank: 1, Name: "shown", Score: base}}
-		if got := b.global(l, nil); !reflect.DeepEqual(got, want) {
-			t.Fatalf("global = %+v, want %+v", got, want)
-		}
+		b.wantGlobal(l, nil, want)
 	})
 
 	t.Run("a player's second run counts on the global list", func(t *testing.T) {
@@ -142,9 +146,7 @@ func TestLeaderboard(t *testing.T) {
 		b.run(spec{player: player, name: "first", score: base + 1, end: 2 * time.Minute})
 		second := b.run(spec{player: player, name: "second", score: base + 9, end: time.Minute})
 		want := []quiz.Entry{{Rank: 1, Name: "second", Score: base + 9}, {Rank: 2, Name: "other", Score: base + 5}}
-		if got := b.global(l, nil); !reflect.DeepEqual(got, want) {
-			t.Fatalf("global = %+v, want %+v", got, want)
-		}
+		b.wantGlobal(l, nil, want)
 		if rank, err := l.GlobalRank(t.Context(), second, b.now); err != nil || rank != 1 {
 			t.Fatalf("global rank of the second run = %d, %v; want 1", rank, err)
 		}
@@ -161,9 +163,7 @@ func TestLeaderboard(t *testing.T) {
 			{Rank: 1, Name: "expired 1 s ago", Score: base},
 			{Rank: 1, Name: "ended 500 ms ago", Score: base},
 		}
-		if got := b.global(l, nil); !reflect.DeepEqual(got, want) {
-			t.Fatalf("global = %+v, want %+v", got, want)
-		}
+		b.wantGlobal(l, nil, want)
 	})
 
 	t.Run("own marks only the requester's player", func(t *testing.T) {
@@ -178,9 +178,7 @@ func TestLeaderboard(t *testing.T) {
 			{Rank: 2, Name: "other", Score: base},
 			{Rank: 2, Name: "me", Score: base, Own: true},
 		}
-		if got := b.global(l, &me); !reflect.DeepEqual(got, want) {
-			t.Fatalf("global = %+v, want %+v", got, want)
-		}
+		b.wantGlobal(l, &me, want)
 	})
 }
 
@@ -194,9 +192,7 @@ func TestLeaderboardOnePerPlayer(t *testing.T) {
 	other := b.run(spec{player: bea, name: "bea", score: base + 3, end: time.Minute})
 
 	want := []quiz.Entry{{Rank: 1, Name: "ada high", Score: base + 5}, {Rank: 2, Name: "bea", Score: base + 3}}
-	if got := b.global(l, nil); !reflect.DeepEqual(got, want) {
-		t.Fatalf("global = %+v, want %+v", got, want)
-	}
+	b.wantGlobal(l, nil, want)
 	if rank, err := l.GlobalRank(ctx, low, b.now); err != nil || rank != 1 {
 		t.Fatalf("global rank of ada's lower run = %d, %v; want 1, the rank of her best", rank, err)
 	}
@@ -212,7 +208,5 @@ func TestLeaderboardOnePerPlayer(t *testing.T) {
 		{Rank: 2, Name: "cara early", Score: base + 4},
 		{Rank: 3, Name: "bea", Score: base + 3},
 	}
-	if got := b.global(l, nil); !reflect.DeepEqual(got, want) {
-		t.Fatalf("global = %+v, want %+v", got, want)
-	}
+	b.wantGlobal(l, nil, want)
 }
