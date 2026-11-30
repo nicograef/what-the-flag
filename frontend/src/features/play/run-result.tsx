@@ -10,7 +10,7 @@ import {
 import { cn } from "cn";
 import { Button } from "@/components/ui/button";
 import { StatPair, type StatCell } from "@/components/ui/stat-pair";
-import { meKey, type RunResultData, type RunState } from "@/features/play/api";
+import { meKey, type RunResultData } from "@/features/play/api";
 import { Confetti } from "@/features/play/confetti";
 import { DidYouKnowCard } from "@/features/play/did-you-know-card";
 import { LearningCard } from "@/features/play/learning-card";
@@ -44,10 +44,10 @@ type ResultAction = "shareRecord" | "shareRun" | "playAgain";
  * a sticky bar that ignores activation for the first second. A new record turns the screen gold.
  */
 export function RunResult({
-  run,
+  name,
   result,
 }: {
-  run: RunState;
+  name: string;
   result: RunResultData;
 }): ReactNode {
   const t = useMessages(messages);
@@ -114,7 +114,7 @@ export function RunResult({
         onClick={
           share
             ? (event) => setOpener(event.currentTarget)
-            : () => again.mutate(run.name)
+            : () => again.mutate(name)
         }
       >
         {share && <Share aria-hidden="true" />}
@@ -184,12 +184,12 @@ export function RunResult({
       <ShareSheet
         opener={opener}
         {...buildShareText(locale, {
-          name: run.name,
+          name,
           score,
           shareId: result.shareId,
         })}
         story={{
-          name: run.name,
+          name,
           score,
           link: shareUrl(result.shareId).replace(/^https?:\/\//, ""),
         }}

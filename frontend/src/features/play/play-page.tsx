@@ -158,7 +158,8 @@ function Run({ runId }: { runId: string }): ReactNode {
   if (!query.data) return failure;
 
   const { state, receivedAt } = query.data;
-  if (state.result) return <RunResult run={state} result={state.result} />;
+  if (state.result)
+    return <RunResult name={state.name} result={state.result} />;
   const question = state.question;
   if (!question) return null;
 
