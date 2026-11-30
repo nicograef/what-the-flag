@@ -1,9 +1,47 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
+  "plugins": [
+    "react",
+    "typescript",
+    "oxc",
+    "eslint",
+    "jsx-a11y",
+    "import",
+    "unicorn",
+    "vitest",
+    "promise"
+  ],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "pedantic": "error",
+    "perf": "error"
+  },
   "rules": {
     "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+    "react/only-export-components": ["error", { "allowConstantExport": true }],
+    "complexity": ["error", { "max": 15 }],
+    "max-lines": ["error", { "max": 600 }],
+    "max-depth": ["error", 4],
+    "max-params": ["error", 4],
+    "no-nested-ternary": "error",
+    "eqeqeq": "error",
+    "no-console": "error",
+    "import/no-cycle": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-non-null-assertion": "error",
+    "typescript/consistent-type-imports": "error",
+    // The automatic JSX runtime needs no React in scope.
+    "react/react-in-jsx-scope": "off",
+    // Props and DOM types are not deeply readonly; the rule would flag every component.
+    "typescript/prefer-readonly-parameter-types": "off",
+    // A page wires many small modules; the import count is no smell here.
+    "import/max-dependencies": "off",
+    // Stylesheets and font faces are imported for their side effect.
+    "import/no-unassigned-import": [
+      "error",
+      { "allow": ["**/*.css", "@fontsource*/**"] }
+    ]
   },
   "overrides": [
     {

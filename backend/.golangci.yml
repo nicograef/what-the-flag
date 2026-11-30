@@ -23,6 +23,47 @@ linters:
     - forbidigo
     - exhaustive
     - depguard
+    - cyclop
+    - funlen
+    - gocognit
+    - nestif
+    - dupl
+    - maintidx
+    - revive
+    - misspell
+    - unconvert
+    - unparam
+    - perfsprint
+    - copyloopvar
+    - intrange
+    - usestdlibvars
+    - wastedassign
+    - nakedret
+    - errname
+    - contextcheck
+    - noctx
+    - sqlclosecheck
+    - rowserrcheck
+    - tparallel
+    - thelper
+    - dupword
+    - makezero
+    - nilnil
+    - predeclared
+    - reassign
+    - usetesting
+    - prealloc
+    - mirror
+    - musttag
+    - errchkjson
+    - exptostd
+    - fatcontext
+    - recvcheck
+    - iface
+    - containedctx
+    - durationcheck
+    - nilnesserr
+    - godot
   exclusions:
     rules:
       # Contract tests hand each response to decode or expectError, which close it;
@@ -31,6 +72,14 @@ linters:
         linters:
           - bodyclose
   settings:
+    # Size and complexity caps hold for every function, tests included.
+    cyclop:
+      max-complexity: 15
+    funlen:
+      lines: -1
+      statements: 50
+    gocognit:
+      min-complexity: 20
     depguard:
       rules:
         # A domain core imports neither HTTP nor database code; its adapters live in subpackages.
