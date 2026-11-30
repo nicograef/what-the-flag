@@ -10,7 +10,7 @@ VERSION="${VERSION:-}"
 DOMAIN="${DOMAIN:-}"
 PROD_DIR="${PROD_DIR:-/opt/what-the-flag}"
 DRY_RUN="${DRY_RUN:-}"
-MAKE="${MAKE:-make}"
+MAKE="${MAKE_BIN:-make}"
 RELEASE_TIMEOUT="${RELEASE_TIMEOUT:-300}"   # seconds to wait for the tag's release.yml run to appear
 HEALTH_TRIES="${HEALTH_TRIES:-20}"          # health polls, 3 s apart
 

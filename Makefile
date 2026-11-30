@@ -162,9 +162,12 @@ prod-hide:     ## Hide every run of a run's or share's player from the leaderboa
 
 PROD_DIR ?= /opt/what-the-flag
 
-# VERSION, DOMAIN, PROD_DIR and DRY_RUN reach the script through the top-level `export`.
+# A recipe line naming `$(MAKE)` runs even under `make -n`, so make's path travels as MAKE_BIN.
+MAKE_BIN := $(MAKE)
+
+# VERSION, DOMAIN, PROD_DIR, DRY_RUN and MAKE_BIN reach the script through the top-level `export`.
 prod-ship:     ## Release, pin and deploy in one go: tag, wait for the images, pin, deploy PROD_DIR, poll health (VERSION=X.Y.Z DOMAIN=<host>; DRY_RUN=1 prints the changes)
-	MAKE="$(MAKE)" ./scripts/prod-ship.sh
+	./scripts/prod-ship.sh
 
 # >>> stack: database
 .PHONY: db-shell
