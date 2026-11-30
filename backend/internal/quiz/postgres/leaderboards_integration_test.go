@@ -63,6 +63,12 @@ func (b *board) run(s spec) quiz.RunID {
 		b.t.Fatalf("insert run %s: %v", s.name, err)
 	}
 	if s.open > 0 {
+		// An answer references the question the run served at its position.
+		if _, err := b.tx.Exec(ctx, `
+			INSERT INTO run_questions (run_id, position, type, target, options, correct_index)
+			VALUES ($1, $2, 'flag_name', 'DE', ARRAY['DE', 'FR', 'IT', 'ES'], 0)`, id, s.score); err != nil {
+			b.t.Fatalf("insert open question of %s: %v", s.name, err)
+		}
 		if _, err := b.tx.Exec(ctx, `INSERT INTO run_answers (run_id, position, served_at) VALUES ($1, $2, $3)`,
 			id, s.score, b.now.Add(-s.open)); err != nil {
 			b.t.Fatalf("insert open answer of %s: %v", s.name, err)
