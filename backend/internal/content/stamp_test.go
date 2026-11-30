@@ -79,9 +79,7 @@ func TestStamp(t *testing.T) {
 			res := Resolve(Files{DerivedFacts: []Item{ratio, landlocked, capital}, Facts: tt.judgements}, cat)
 			got, stamped, err := Stamp(tt.judgements, res, cat, tt.status, tt.pattern)
 			if tt.err != "" {
-				if err == nil || !strings.Contains(err.Error(), tt.err) {
-					t.Fatalf("error %v, want one with %q", err, tt.err)
-				}
+				wantErrContaining(t, err, tt.err)
 				return
 			}
 			if err != nil {
@@ -103,8 +101,13 @@ func TestStamp(t *testing.T) {
 		draft.Refs = []Ref{{"Q3375", PropElevation, "2963"}}
 		files.Drafts = []Draft{draft}
 		_, _, err := Stamp(nil, Resolve(files, cat), cat, StatusAccepted, "fact.DE.*")
-		if want := "fact.DE.Q3375 is an unverified draft"; err == nil || !strings.Contains(err.Error(), want) {
-			t.Fatalf("error %v, want one with %q", err, want)
-		}
+		wantErrContaining(t, err, "fact.DE.Q3375 is an unverified draft")
 	})
+}
+
+func wantErrContaining(t *testing.T, err error, want string) {
+	t.Helper()
+	if err == nil || !strings.Contains(err.Error(), want) {
+		t.Fatalf("error %v, want one with %q", err, want)
+	}
 }

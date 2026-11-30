@@ -124,13 +124,7 @@ func TestResolve(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			res := Resolve(tt.files, cat)
-			var got Status
-			for _, it := range res.Items {
-				if it.ID == tt.id {
-					got = it.Status
-				}
-			}
-			if got != tt.status {
+			if got := resolvedStatus(res, tt.id); got != tt.status {
 				t.Errorf("status of %s = %q, want %q", tt.id, got, tt.status)
 			}
 			switch {
@@ -139,27 +133,42 @@ func TestResolve(t *testing.T) {
 			case tt.problem != "" && !strings.Contains(strings.Join(res.Problems, "\n"), tt.problem):
 				t.Errorf("problems %q lack %q", res.Problems, tt.problem)
 			}
-			// ships is a fact's de text, or a phrase set's first word, in any country.
-			var ships string
-			for _, facts := range res.Facts {
-				for _, f := range facts {
-					if f.ID == tt.id {
-						ships = f.Text.De
-					}
-				}
-			}
-			for _, sets := range res.PhraseSets {
-				for _, s := range sets {
-					if s.ID == tt.id {
-						ships = s.Words[0].Word
-					}
-				}
-			}
-			if ships != tt.ships {
+			if ships := shipped(res, tt.id); ships != tt.ships {
 				t.Errorf("ships %q, want %q", ships, tt.ships)
 			}
 		})
 	}
+}
+
+// resolvedStatus returns the status res gives id, empty when it holds no such item.
+func resolvedStatus(res Resolution, id string) Status {
+	var got Status
+	for _, it := range res.Items {
+		if it.ID == id {
+			got = it.Status
+		}
+	}
+	return got
+}
+
+// shipped returns the fact's de text, or the phrase set's first word, that res ships under id in any country.
+func shipped(res Resolution, id string) string {
+	var ships string
+	for _, facts := range res.Facts {
+		for _, f := range facts {
+			if f.ID == id {
+				ships = f.Text.De
+			}
+		}
+	}
+	for _, sets := range res.PhraseSets {
+		for _, s := range sets {
+			if s.ID == id {
+				ships = s.Words[0].Word
+			}
+		}
+	}
+	return ships
 }
 
 // zugspitze returns vendored inputs that state the Zugspitze's elevation, with the German lead of Germany, and a draft resting on them.

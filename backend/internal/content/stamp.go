@@ -20,23 +20,12 @@ import (
 // re-stamps an edited judgement under status edited when its text passes the shipped checks against cat.
 // It refuses to accept an unverified draft or an invalid item.
 func Stamp(judgements []Judgement, res Resolution, cat *country.Catalogue, status Status, pattern string) ([]Judgement, []string, error) {
-	if status != StatusAccepted && status != StatusRejected && status != StatusEdited {
-		return nil, nil, fmt.Errorf("status %q is not accepted, rejected or edited", status)
-	}
-	if _, err := path.Match(pattern, ""); err != nil {
-		return nil, nil, fmt.Errorf("ids %q: %w", pattern, err)
-	}
-	exact := !strings.ContainsAny(pattern, `*?[\`)
-	if status == StatusEdited && !exact {
-		return nil, nil, errors.New("a glob never stamps an edited judgement; name the id exactly")
+	exact, err := stampPattern(status, pattern)
+	if err != nil {
+		return nil, nil, err
 	}
 	out := slices.Clone(judgements)
-	index := map[string]int{}
-	for i, j := range out {
-		if _, seen := index[j.ID]; !seen {
-			index[j.ID] = i
-		}
-	}
+	index := firstIndex(out)
 	var stamped, skipped, refused []string
 	for _, rs := range res.Items {
 		if rs.Item == nil {
@@ -79,6 +68,32 @@ func Stamp(judgements []Judgement, res Resolution, cat *country.Catalogue, statu
 	}
 	slices.SortStableFunc(out, func(a, b Judgement) int { return strings.Compare(a.ID, b.ID) })
 	return out, stamped, nil
+}
+
+// stampPattern checks a stamp's status and pattern and reports whether the pattern is an exact id.
+func stampPattern(status Status, pattern string) (bool, error) {
+	if status != StatusAccepted && status != StatusRejected && status != StatusEdited {
+		return false, fmt.Errorf("status %q is not accepted, rejected or edited", status)
+	}
+	if _, err := path.Match(pattern, ""); err != nil {
+		return false, fmt.Errorf("ids %q: %w", pattern, err)
+	}
+	exact := !strings.ContainsAny(pattern, `*?[\`)
+	if status == StatusEdited && !exact {
+		return false, errors.New("a glob never stamps an edited judgement; name the id exactly")
+	}
+	return exact, nil
+}
+
+// firstIndex maps each judgement id to the index of its first occurrence.
+func firstIndex(judgements []Judgement) map[string]int {
+	index := map[string]int{}
+	for i, j := range judgements {
+		if _, seen := index[j.ID]; !seen {
+			index[j.ID] = i
+		}
+	}
+	return index
 }
 
 // stampOne decides one matched item under its judgement old, if judged: the judgement it gets, or why it is skipped

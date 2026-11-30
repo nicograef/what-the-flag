@@ -343,14 +343,7 @@ func (r *resolver) judge(file string, it Item, j Judgement, judged bool) {
 		kind = KindPhrases
 	}
 	if !judged {
-		switch {
-		case len(rs.Unverified) > 0:
-			r.itemStatus(rs, StatusUnverified, slices.Concat(rs.Unverified, rs.Invalid)...)
-		case len(rs.Invalid) > 0:
-			r.itemStatus(rs, StatusInvalid, rs.Invalid...)
-		default:
-			r.itemStatus(rs, StatusGenerated)
-		}
+		r.unjudged(rs)
 		return
 	}
 	if j.Status == StatusWritten {
@@ -369,15 +362,7 @@ func (r *resolver) judge(file string, it Item, j Judgement, judged bool) {
 	}
 	switch j.Status {
 	case StatusAccepted:
-		if len(rs.Unverified) > 0 {
-			r.problem(r.curated, j.ID, "an unverified draft cannot be accepted, only edited with its own https source: %s",
-				strings.Join(rs.Unverified, "; "))
-			r.itemStatus(rs, StatusUnverified, rs.Unverified...)
-			return
-		}
-		if len(rs.Invalid) > 0 {
-			r.problem(r.curated, j.ID, "an invalid item cannot be accepted, only edited: %s", strings.Join(rs.Invalid, "; "))
-			r.itemStatus(rs, StatusInvalid, rs.Invalid...)
+		if !r.acceptable(rs, j) {
 			return
 		}
 		r.ship(it.ID, form)
@@ -392,6 +377,34 @@ func (r *resolver) judge(file string, it Item, j Judgement, judged bool) {
 	case StatusRejected, StatusWritten, StatusGenerated, StatusStale, StatusUnverified, StatusInvalid:
 	}
 	r.itemStatus(rs, j.Status)
+}
+
+// unjudged sets the status of a generated item no judgement names.
+func (r *resolver) unjudged(rs Resolved) {
+	switch {
+	case len(rs.Unverified) > 0:
+		r.itemStatus(rs, StatusUnverified, slices.Concat(rs.Unverified, rs.Invalid)...)
+	case len(rs.Invalid) > 0:
+		r.itemStatus(rs, StatusInvalid, rs.Invalid...)
+	default:
+		r.itemStatus(rs, StatusGenerated)
+	}
+}
+
+// acceptable reports whether an accepted item may ship; when not, it records why.
+func (r *resolver) acceptable(rs Resolved, j Judgement) bool {
+	if len(rs.Unverified) > 0 {
+		r.problem(r.curated, j.ID, "an unverified draft cannot be accepted, only edited with its own https source: %s",
+			strings.Join(rs.Unverified, "; "))
+		r.itemStatus(rs, StatusUnverified, rs.Unverified...)
+		return false
+	}
+	if len(rs.Invalid) > 0 {
+		r.problem(r.curated, j.ID, "an invalid item cannot be accepted, only edited: %s", strings.Join(rs.Invalid, "; "))
+		r.itemStatus(rs, StatusInvalid, rs.Invalid...)
+		return false
+	}
+	return true
 }
 
 // write resolves a judgement whose id no generated file holds: only a written item may have one.
