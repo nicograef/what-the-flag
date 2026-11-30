@@ -26,7 +26,7 @@ function text(de: string, en: string): Item {
   return { kind: "text", text: { de, en } };
 }
 
-/** Real flag keys, `country.FlagKey` of the alpha-2 code, so the flags render. */
+/** Real flag keys, the importer's `flagKey` of the alpha-2 code, so the flags render. */
 const flags = {
   DE: "b7720d2173",
   FR: "3bcc2e1ca0",

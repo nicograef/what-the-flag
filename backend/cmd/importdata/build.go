@@ -1,6 +1,8 @@
 package main
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"fmt"
 	"maps"
 	"regexp"
@@ -96,7 +98,7 @@ func build(src sources) (country.Dataset, []string) {
 			BlockedCallingCodes: append([]string{}, blockedCodes[code]...),
 			Borders:             append([]string{}, borders[code]...),
 			BlockedBorders:      append([]string{}, blockedBorders[code]...),
-			FlagKey:             country.FlagKey(code),
+			FlagKey:             flagKey(code),
 			Lookalikes:          append([]string{}, lookalikes[code]...),
 		})
 	}
@@ -143,6 +145,13 @@ func build(src sources) (country.Dataset, []string) {
 	ds := country.Dataset{Countries: countries, Labels: labels}
 	validate(ds, &b.p)
 	return ds, b.p
+}
+
+// flagKey returns the key that names a country's flag file, from its upper-case alpha-2 code.
+// The key hides the code from casual inspection only: anyone who knows the scheme reverses it.
+func flagKey(code string) string {
+	sum := sha256.Sum256([]byte("wtf-flag:" + code))
+	return hex.EncodeToString(sum[:])[:10]
 }
 
 // buildPool returns the sorted pool: UN members after the unMember overrides, plus poolAdditions.
