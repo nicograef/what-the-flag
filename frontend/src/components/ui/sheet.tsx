@@ -29,7 +29,10 @@ export function Sheet({
 
   useEffect(() => {
     const dialog = ref.current;
-    if (!dialog || !opener) return;
+    if (!dialog || !opener) {
+      // oxlint-disable-next-line unicorn/no-useless-undefined -- consistent-return needs a value beside the cleanup.
+      return undefined;
+    }
     dialog.showModal();
     return () => {
       dialog.close();
@@ -38,6 +41,7 @@ export function Sheet({
   }, [opener]);
 
   return (
+    // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions -- Escape closes through the native cancel; the click serves only backdrop taps.
     <dialog
       ref={ref}
       aria-labelledby={titleId}

@@ -23,10 +23,10 @@ function RankRow({ entry }: { entry: Entry }): ReactNode {
   const topThree = entry.rank <= 3;
   return (
     <li
-      aria-current={entry.own ? "true" : undefined}
+      aria-current={entry.own === true ? "true" : undefined}
       className={cn(
         "flex min-h-[46px] items-center gap-3 border-b border-rule px-5 last:border-b-0",
-        entry.own && "outline-2 -outline-offset-2 outline-emphasis",
+        entry.own === true && "outline-2 -outline-offset-2 outline-emphasis",
       )}
     >
       <span
@@ -49,7 +49,7 @@ function RankRow({ entry }: { entry: Entry }): ReactNode {
         >
           {entry.name}
         </span>
-        {entry.own && (
+        {entry.own === true && (
           <span className="shrink-0 text-[15px] font-medium text-foreground-muted">
             {t.youSuffix}
           </span>
@@ -74,7 +74,7 @@ function Board({ entries }: { entries: Entry[] }): ReactNode {
   return (
     <ol className="-mx-5 mt-3.5 flex flex-col border-t-2 border-rule text-[19px]">
       {entries.map((entry, i) => (
-        // Names repeat and ranks tie; the position is the entry's identity.
+        // oxlint-disable-next-line react/no-array-index-key -- names repeat and ranks tie; the position is the entry's identity.
         <RankRow key={i} entry={entry} />
       ))}
     </ol>

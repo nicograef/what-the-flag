@@ -14,6 +14,13 @@ export interface StatCell {
   emphasis?: boolean;
 }
 
+/** The value's colour: the record ground's ink, the emphasis, or muted glyphs on a plain value. */
+function valueTone(cell: StatCell, record: boolean): string | false {
+  if (record) return "text-record-ink";
+  if (cell.emphasis === true) return "text-emphasis";
+  return cell.to === undefined && "[&>svg]:text-foreground-muted";
+}
+
 /** One or two labelled numbers under a 2 px rule. `record` draws it on the gold record ground. */
 export function StatPair({
   cells,
@@ -49,11 +56,7 @@ export function StatPair({
         );
         const valueClass = cn(
           "flex min-h-11 items-center gap-2 text-[32px] leading-none font-black font-stretch-[75%]",
-          record
-            ? "text-record-ink"
-            : cell.emphasis
-              ? "text-emphasis"
-              : cell.to === undefined && "[&>svg]:text-foreground-muted",
+          valueTone(cell, record),
         );
         return (
           <div key={cell.label} className="flex min-w-0 flex-col">
