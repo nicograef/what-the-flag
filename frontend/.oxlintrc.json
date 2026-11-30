@@ -46,10 +46,16 @@
     "jsx-a11y/prefer-tag-over-role": "off",
     // A page wires many small modules; the import count is no smell here.
     "import/max-dependencies": "off",
-    // Stylesheets and font faces are imported for their side effect.
+    // Stylesheets, font faces and the jest-dom matchers are imported for their side effect.
     "import/no-unassigned-import": [
       "error",
-      { "allow": ["**/*.css", "@fontsource*/**"] }
+      {
+        "allow": [
+          "**/*.css",
+          "@fontsource*/**",
+          "@testing-library/jest-dom/vitest"
+        ]
+      }
     ]
   },
   "overrides": [

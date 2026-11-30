@@ -5,17 +5,17 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+it("detectLocale: stored value wins", () => {
+  localStorage.setItem("wtf.locale", "en");
+  vi.spyOn(navigator, "language", "get").mockReturnValue("de-DE");
+
+  expect(detectLocale()).toBe("en");
+});
+
 it.each([
-  { name: "stored value wins", stored: "en", language: "de-DE", want: "en" },
-  { name: "de-AT is German", stored: null, language: "de-AT", want: "de" },
-  {
-    name: "fr falls back to English",
-    stored: null,
-    language: "fr",
-    want: "en",
-  },
-])("detectLocale: $name", ({ stored, language, want }) => {
-  if (stored) localStorage.setItem("wtf.locale", stored);
+  { name: "de-AT is German", language: "de-AT", want: "de" },
+  { name: "fr falls back to English", language: "fr", want: "en" },
+])("detectLocale: $name", ({ language, want }) => {
   vi.spyOn(navigator, "language", "get").mockReturnValue(language);
 
   expect(detectLocale()).toBe(want);

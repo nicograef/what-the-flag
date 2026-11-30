@@ -3,7 +3,7 @@ import { ApiError } from "@/lib/api";
 
 const maxRetries = 2;
 
-function shouldRetry(failureCount: number, error: unknown): boolean {
+export function shouldRetry(failureCount: number, error: unknown): boolean {
   if (failureCount >= maxRetries) return false;
   return (
     error instanceof ApiError &&

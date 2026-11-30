@@ -4,7 +4,7 @@ import { unknownPlayer } from "@/features/play/fake-run";
 import { FakeApi } from "@/test/fake-api";
 import { renderRoute } from "@/test/render";
 
-it("credits: the page lists the six data sources", async () => {
+it("credits: the page lists the six data sources", () => {
   renderRoute("/credits", {
     api: new FakeApi().respond("GET /api/me", unknownPlayer),
   });
@@ -35,5 +35,5 @@ it("credits: the page lists the six data sources", async () => {
   ]);
   expect(
     screen.getByRole("link", { name: "Alle Angaben im Detail" }),
-  ).toHaveAttribute("href", expect.stringMatching(/\/NOTICE$/));
+  ).toHaveAttribute("href", expect.stringMatching(/\/NOTICE$/u));
 });

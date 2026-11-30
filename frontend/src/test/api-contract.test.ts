@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { z } from "zod/mini";
+import { z } from "zod/mini";
 import { getLeaderboard } from "@/features/leaderboard/api";
 import {
   answerQuestion,
@@ -62,7 +62,7 @@ describe("backend responses", () => {
 
   it("questionTypes holds exactly the backend's question types", () => {
     expect(new Set(questionTypes)).toEqual(
-      new Set(golden("question-types") as string[]),
+      new Set(z.array(z.string()).parse(golden("question-types"))),
     );
   });
 });

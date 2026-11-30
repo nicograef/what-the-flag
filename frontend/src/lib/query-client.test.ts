@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { ApiError } from "@/lib/api";
-import { createQueryClient } from "@/lib/query-client";
+import { shouldRetry } from "@/lib/query-client";
 
 it.each([
   {
@@ -34,8 +34,5 @@ it.each([
     retried: false,
   },
 ])("query retry on $name: $retried", ({ failureCount, error, retried }) => {
-  const { retry } = createQueryClient().getDefaultOptions().queries ?? {};
-  if (typeof retry !== "function") throw new Error("retry is no function");
-
-  expect(retry(failureCount, error)).toBe(retried);
+  expect(shouldRetry(failureCount, error)).toBe(retried);
 });
