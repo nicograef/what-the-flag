@@ -30,6 +30,21 @@ func PhraseLanguages(c country.Country) []string {
 // country, a country where it is neither, too few words, a word key outside the five, a dir or lang out of shape, a missing or misplaced
 // transliteration.
 func CheckPhraseSet(set country.PhraseSet, cat *country.Catalogue) []string {
+	reasons := idReasons(set, cat)
+	if !validLang(set.Lang, set.Language) {
+		reasons = append(reasons, fmt.Sprintf("lang %q is not %s or %s plus subtags", set.Lang, set.Language, set.Language))
+	}
+	if set.Dir != DirLTR && set.Dir != DirRTL {
+		reasons = append(reasons, fmt.Sprintf("dir %q is not %s or %s", set.Dir, DirLTR, DirRTL))
+	}
+	if n := len(set.Words); n < minWords {
+		reasons = append(reasons, fmt.Sprintf("%d words, under %d", n, minWords))
+	}
+	return append(reasons, wordReasons(set.Words)...)
+}
+
+// idReasons returns why a phrase set's id and language could not ship against the pool.
+func idReasons(set country.PhraseSet, cat *country.Catalogue) []string {
 	var reasons []string
 	pid, err := ParseID(set.ID)
 	switch {
@@ -54,17 +69,15 @@ func CheckPhraseSet(set country.PhraseSet, cat *country.Catalogue) []string {
 	if err == nil && pid.Code != "" && !slices.ContainsFunc(cat.Pool(), func(c country.Country) bool { return c.Code == pid.Code }) {
 		reasons = append(reasons, "unknown pool code "+pid.Code)
 	}
-	if !validLang(set.Lang, set.Language) {
-		reasons = append(reasons, fmt.Sprintf("lang %q is not %s or %s plus subtags", set.Lang, set.Language, set.Language))
-	}
-	if set.Dir != DirLTR && set.Dir != DirRTL {
-		reasons = append(reasons, fmt.Sprintf("dir %q is not %s or %s", set.Dir, DirLTR, DirRTL))
-	}
-	if n := len(set.Words); n < minWords {
-		reasons = append(reasons, fmt.Sprintf("%d words, under %d", n, minWords))
-	}
+	return reasons
+}
+
+// wordReasons returns why a phrase set's words could not ship: a key outside the five or repeated, an empty word, a
+// missing or misplaced transliteration.
+func wordReasons(words []country.Word) []string {
+	var reasons []string
 	seen := map[string]bool{}
-	for _, w := range set.Words {
+	for _, w := range words {
 		switch {
 		case !slices.Contains(country.WordKeys, w.Key):
 			reasons = append(reasons, fmt.Sprintf("word key %q is none of %s", w.Key, strings.Join(country.WordKeys, ", ")))
