@@ -27,6 +27,7 @@ type board struct {
 }
 
 func newBoard(t *testing.T) *board {
+	t.Helper()
 	return &board{t: t, tx: postgres.TestTx(t), now: time.Now().Truncate(time.Microsecond)}
 }
 

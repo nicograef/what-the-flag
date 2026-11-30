@@ -228,6 +228,7 @@ func pinQuestion(t *testing.T, runID string, position int, typ, prompt, target s
 // pinFactCard returns a golden edit hook that checks the result's did-you-know card is a fact with an https
 // source, then replaces it with a fixed fact, as the run id picks which of the target's facts it shows.
 func pinFactCard(t *testing.T) func(map[string]any) {
+	t.Helper()
 	return func(state map[string]any) {
 		t.Helper()
 		res, _ := state["result"].(map[string]any)
