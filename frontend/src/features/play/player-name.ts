@@ -2,7 +2,8 @@
 const maxNameLength = 20;
 
 function nameLength(raw: string): number {
-  return Array.from(raw.normalize("NFKC").trim().replace(/\s+/g, " ")).length;
+  return Array.from(raw.normalize("NFKC").trim().replaceAll(/\s+/gu, " "))
+    .length;
 }
 
 /**

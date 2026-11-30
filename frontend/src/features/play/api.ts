@@ -107,7 +107,7 @@ export type Fact = z.infer<typeof factSchema>;
 /** A content card's source; only an https URL reaches a link's href. */
 const sourceSchema = z.object({
   name: z.string(),
-  url: z.url({ protocol: /^https$/ }),
+  url: z.url({ protocol: /^https$/u }),
 });
 
 const factCardSchema = z.object({

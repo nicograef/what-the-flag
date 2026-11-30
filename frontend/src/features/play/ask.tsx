@@ -31,15 +31,7 @@ export function Ask({
 
   let tile: ReactNode;
   let word: ReactNode;
-  if (status !== null) {
-    tile =
-      status === "timedOut" ? (
-        <Clock aria-hidden="true" className="size-7" strokeWidth={2.4} />
-      ) : (
-        <Glyph kind="too_fast" className="size-7" />
-      );
-    word = status === "timedOut" ? t.timedOut : t.tooFastShort;
-  } else {
+  if (status === null) {
     tile = <Glyph kind={typeKinds[type].answer} className="size-7" />;
     if (isNot(type)) {
       const { pill, rest } = t.notAsk[type];
@@ -52,6 +44,14 @@ export function Ask({
     } else {
       word = t.ask[typeKinds[type].answer];
     }
+  } else {
+    tile =
+      status === "timedOut" ? (
+        <Clock aria-hidden="true" className="size-7" strokeWidth={2.4} />
+      ) : (
+        <Glyph kind="too_fast" className="size-7" />
+      );
+    word = status === "timedOut" ? t.timedOut : t.tooFastShort;
   }
 
   return (

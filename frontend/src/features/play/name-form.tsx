@@ -2,9 +2,9 @@ import {
   useId,
   useRef,
   useState,
-  type FormEvent,
   type ReactNode,
   type Ref,
+  type SubmitEvent,
 } from "react";
 import { Button } from "@/components/ui/button";
 import { HoldButton } from "@/components/ui/hold-button";
@@ -60,7 +60,7 @@ export function NameForm({
   const fieldError =
     start.error instanceof ApiError && start.error.field === "name";
 
-  function submit(event: FormEvent<HTMLFormElement>): void {
+  function submit(event: SubmitEvent<HTMLFormElement>): void {
     event.preventDefault();
     if (start.isPending) return;
     start.mutate(name);
@@ -79,6 +79,7 @@ export function NameForm({
       <input
         id={inputId}
         name="name"
+        // oxlint-disable-next-line jsx-a11y/autocomplete-valid -- "nickname" is a WHATWG autofill field name.
         autoComplete="nickname"
         placeholder={t.namePlaceholder}
         value={name}
