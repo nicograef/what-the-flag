@@ -14,7 +14,7 @@ import { useMessages } from "@/lib/i18n/messages";
 const armingMs = 400;
 
 /** The revealed options: the correct one and the player's pick, null for no pick. */
-interface Marks {
+export interface Marks {
   correct: number;
   chosen: number | null;
 }
@@ -137,6 +137,7 @@ export function QuestionCard({
           )}
         >
           {question.options.map((option, i) => (
+            // oxlint-disable-next-line react/no-array-index-key -- An option is its index; the answer sends that index.
             <li key={`${position}-${i}`}>
               <AnswerOption
                 item={option}

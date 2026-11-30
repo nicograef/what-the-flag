@@ -52,7 +52,23 @@ interface Resumed {
   position: number;
 }
 
-interface UseRun {
+/** The question of the first state after mount, when its clock had already run. */
+function resumedOf(first: LoadedRun | null): Resumed | null {
+  const served = first?.state.question;
+  if (!first || !served) return null;
+  const leftMs =
+    Date.parse(served.deadline) - Date.parse(first.state.serverNow);
+  return leftMs < served.limitMs ? { position: served.position } : null;
+}
+
+/** An answer's error as it shows: a 409 only says the server has an answer, which the refetch shows. */
+function shownError(error: Error | null): Error | null {
+  return error instanceof ApiError && error.code === "not_current_question"
+    ? null
+    : error;
+}
+
+export interface UseRun {
   query: UseQueryResult<LoadedRun>;
   /** The outcome of the last answer while it shows; the query is disabled meanwhile. */
   reveal: Outcome | null;
@@ -118,6 +134,7 @@ export function useRun(
       try {
         for (let attempt = 0; ; attempt++) {
           try {
+            // oxlint-disable-next-line no-await-in-loop -- Each retry waits for the attempt before it.
             return await answerQuestion(api, runId, body);
           } catch (err) {
             if (
@@ -129,6 +146,7 @@ export function useRun(
             }
           }
           setRetrying(true);
+          // oxlint-disable-next-line no-await-in-loop -- The back-off sits between two attempts.
           await new Promise<void>((resolve) => {
             const timer = setTimeout(
               resolve,
@@ -161,7 +179,10 @@ export function useRun(
   });
 
   useEffect(() => {
-    if (!reveal) return;
+    if (reveal === null) {
+      // oxlint-disable-next-line unicorn/no-useless-undefined -- consistent-return needs a value beside the cleanup.
+      return undefined;
+    }
     const delay = delayOf.current(reveal);
     let slow: ReturnType<typeof setTimeout> | undefined;
     const timer = setTimeout(() => {
@@ -194,15 +215,7 @@ export function useRun(
   // The first state after mount tells whether this mount resumed a question whose clock ran.
   const [first, setFirst] = useState<LoadedRun | null>(null);
   if (first === null && query.data) setFirst(query.data);
-  const served = first?.state.question;
-  let resumed: Resumed | null = null;
-  if (first && served) {
-    const leftMs =
-      Date.parse(served.deadline) - Date.parse(first.state.serverNow);
-    if (leftMs < served.limitMs) {
-      resumed = { position: served.position };
-    }
-  }
+  const resumed = resumedOf(first);
 
   // A question the server already answered takes nothing more, also when the refetch after its reveal failed.
   const answered =
@@ -240,6 +253,7 @@ export function useRun(
   const retryNow = useCallback(() => wake.current?.(), []);
 
   const { error, variables } = mutation;
+  // An error belongs to the question it answered; a refetch that moves on drops it.
   return {
     query,
     reveal,
@@ -249,13 +263,8 @@ export function useRun(
     isRetrying,
     retryNow,
     resumed,
-    // An error belongs to the question it answered; a refetch that moves on drops it. A 409
-    // only says the server has an answer, which the refetch shows.
     answerError:
-      variables?.position === question?.position &&
-      !(error instanceof ApiError && error.code === "not_current_question")
-        ? error
-        : null,
+      variables?.position === question?.position ? shownError(error) : null,
     answer: send,
     expire,
     holdChange,

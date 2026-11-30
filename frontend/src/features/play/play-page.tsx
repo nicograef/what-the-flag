@@ -1,21 +1,26 @@
 import { useQuery } from "@tanstack/react-query";
 import { CircleAlert, Timer, WifiOff } from "lucide-react";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Link, useParams } from "react-router";
 import { cn } from "cn";
 import { messages as appMessages } from "@/app/messages";
 import { Banner } from "@/components/ui/banner";
 import { Button, buttonClass } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
-import { isTooFast, meQuery, type Outcome } from "@/features/play/api";
+import {
+  isTooFast,
+  meQuery,
+  type Outcome,
+  type Question,
+} from "@/features/play/api";
 import type { AskStatus } from "@/features/play/ask";
 import { isNot } from "@/features/play/kinds";
 import { messages, playError } from "@/features/play/messages";
 import { PlayHeader } from "@/features/play/play-header";
-import { QuestionCard } from "@/features/play/question-card";
+import { QuestionCard, type Marks } from "@/features/play/question-card";
 import { RunResult } from "@/features/play/run-result";
 import { TimerBar } from "@/features/play/timer-bar";
-import { useRun } from "@/features/play/use-run";
+import { useRun, type UseRun } from "@/features/play/use-run";
 import { ApiError, useApiClient } from "@/lib/api";
 import { useLocale, type Locale } from "@/lib/i18n/locale";
 import { useMessages } from "@/lib/i18n/messages";
@@ -29,6 +34,13 @@ function passedTarget(record: number | null, score: number): boolean {
   return record !== null && score === record + 1;
 }
 
+/** The options a shown reveal marks; null while nothing shows. */
+function marksOf(shown: Outcome | null): Marks | null {
+  return shown === null
+    ? null
+    : { correct: shown.correctOption, chosen: shown.chosenOption };
+}
+
 /** The reveal's spoken outcome, its option status and the slow-network hint; empty while nothing shows. */
 function revealText(
   shown: Outcome | null,
@@ -40,7 +52,7 @@ function revealText(
   let status: AskStatus = null;
   // Only a slow network earns the line; a quick load would flash it.
   let hint = "";
-  if (shown?.correct) {
+  if (shown?.correct === true) {
     outcome = passedTarget(best, shown.score)
       ? `${t.correct} ${t.toastRecord}`
       : t.correct;
@@ -55,7 +67,7 @@ function revealText(
 }
 
 /** A NOT question repaints the dark tokens violet, so it looks the same in both themes. */
-const notTokens = {
+const notTokens: Record<`--${string}`, string> = {
   "--surface": "var(--not-ink)",
   "--option": "var(--not-option)",
   "--foreground": "var(--not-foreground)",
@@ -65,7 +77,7 @@ const notTokens = {
   "--action": "var(--not-foreground)",
   "--action-ink": "var(--not-ink)",
   "--timer-track": "var(--not-ink)",
-} as CSSProperties;
+};
 
 function RunLoading(): ReactNode {
   const app = useMessages(appMessages);
@@ -145,8 +157,6 @@ function RunError({
 }
 
 function Run({ runId }: { runId: string }): ReactNode {
-  const t = useMessages(messages);
-  const { locale } = useLocale();
   const api = useApiClient();
   // Read once at mount: the record stays the run's target even when the player beats it.
   const me = useQuery({
@@ -154,9 +164,98 @@ function Run({ runId }: { runId: string }): ReactNode {
     staleTime: Infinity,
     refetchOnWindowFocus: false,
   });
-  const best = me.data?.best ?? null;
+  const run = useRun(runId, (outcome) =>
+    outcome.correct ? revealMs : missRevealMs,
+  );
+  const { query } = run;
+
+  if (query.isPending) return <RunLoading />;
+  // A failed refetch keeps the last state, so the run stays playable under the error.
+  const failure = query.isError ? (
+    <RunError
+      error={query.error}
+      retrying={query.isFetching}
+      onRetry={() => void query.refetch()}
+      banner={query.data !== undefined}
+    />
+  ) : null;
+  if (query.data === undefined) return failure;
+
+  const { state, receivedAt } = query.data;
+  if (state.result)
+    return <RunResult name={state.name} result={state.result} />;
+  if (!state.question) return null;
+  return (
+    <RunQuestion
+      run={run}
+      question={state.question}
+      serverNow={state.serverNow}
+      receivedAt={receivedAt}
+      runScore={state.score}
+      best={me.data?.best ?? null}
+      failure={failure}
+    />
+  );
+}
+
+/** The banners over a question: a failed refetch, a lost answer's retry, a resumed clock. */
+function RunBanners({
+  failure,
+  retrying,
+  resumed,
+  onRetryNow,
+}: {
+  failure: ReactNode;
+  retrying: boolean;
+  resumed: boolean;
+  onRetryNow: () => void;
+}): ReactNode {
+  const t = useMessages(messages);
+  if (failure === null && !retrying && !resumed) return null;
+  return (
+    <div className="mt-3 flex flex-col gap-2">
+      {failure}
+      {retrying && (
+        <Banner
+          tone="danger"
+          icon={<WifiOff aria-hidden="true" />}
+          action={{ label: t.offlineRetry, onClick: onRetryNow }}
+        >
+          {t.offline}
+        </Banner>
+      )}
+      {resumed && (
+        <Banner tone="warning" icon={<Timer aria-hidden="true" />}>
+          {t.resumed}
+        </Banner>
+      )}
+    </div>
+  );
+}
+
+/** The run's current question with its timer, header, banners and the answer's error. */
+function RunQuestion({
+  run,
+  question,
+  serverNow,
+  receivedAt,
+  runScore,
+  best,
+  failure,
+}: {
+  run: UseRun;
+  question: Question;
+  serverNow: string;
+  receivedAt: number;
+  /** The run's score in its state, before a shown reveal adds to it. */
+  runScore: number;
+  best: number | null;
+  /** The failed refetch's banner; null without one. */
+  failure: ReactNode;
+}): ReactNode {
+  const t = useMessages(messages);
+  const { locale } = useLocale();
   const {
-    query,
     reveal,
     slowNext,
     busy,
@@ -168,34 +267,15 @@ function Run({ runId }: { runId: string }): ReactNode {
     answer,
     expire,
     holdChange,
-  } = useRun(runId, (outcome) => (outcome.correct ? revealMs : missRevealMs));
-
-  if (query.isPending) return <RunLoading />;
-  // A failed refetch keeps the last state, so the run stays playable under the error.
-  const failure = query.isError && (
-    <RunError
-      error={query.error}
-      retrying={query.isFetching}
-      onRetry={() => void query.refetch()}
-      banner={query.data !== undefined}
-    />
-  );
-  if (!query.data) return failure;
-
-  const { state, receivedAt } = query.data;
-  if (state.result)
-    return <RunResult name={state.name} result={state.result} />;
-  const question = state.question;
-  if (!question) return null;
+  } = run;
 
   // A refetch can land before the reveal clears; marks belong to their own position only.
   const shown = reveal?.position === question.position ? reveal : null;
-  const score = shown?.score ?? state.score;
+  const score = shown?.score ?? runScore;
   const not = isNot(question.type);
 
-  const resumedHere = resumed?.position === question.position && !shown;
+  const resumedHere = resumed?.position === question.position && shown === null;
   const { outcome, status, hint } = revealText(shown, best, slowNext, t);
-
   return (
     <section
       className={cn(
@@ -214,7 +294,7 @@ function Run({ runId }: { runId: string }): ReactNode {
         key={`timer-${question.position}`}
         deadline={question.deadline}
         limitMs={question.limitMs}
-        serverNow={state.serverNow}
+        serverNow={serverNow}
         receivedAt={receivedAt}
         // The server's clock runs on while a lost answer retries; an expiry then finds the answer latched.
         paused={busy && !isRetrying}
@@ -226,32 +306,15 @@ function Run({ runId }: { runId: string }): ReactNode {
         pop={shown?.correct ?? false}
         not={not}
       />
-      {(failure || isRetrying || resumedHere) && (
-        <div className="mt-3 flex flex-col gap-2">
-          {failure}
-          {isRetrying && (
-            <Banner
-              tone="danger"
-              icon={<WifiOff aria-hidden="true" />}
-              action={{ label: t.offlineRetry, onClick: retryNow }}
-            >
-              {t.offline}
-            </Banner>
-          )}
-          {resumedHere && (
-            <Banner tone="warning" icon={<Timer aria-hidden="true" />}>
-              {t.resumed}
-            </Banner>
-          )}
-        </div>
-      )}
+      <RunBanners
+        failure={failure}
+        retrying={isRetrying}
+        resumed={resumedHere}
+        onRetryNow={retryNow}
+      />
       <QuestionCard
         question={question}
-        marks={
-          shown
-            ? { correct: shown.correctOption, chosen: shown.chosenOption }
-            : null
-        }
+        marks={marksOf(shown)}
         sending={isRetrying ? sending : null}
         status={status}
         outcome={outcome}

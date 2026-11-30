@@ -240,8 +240,10 @@ function drawWordmark(
   ctx.translate(markX, y - markSize / 2);
   ctx.scale(markSize / 32, markSize / 32);
   ctx.fillStyle = palette["foreground-muted"];
+  // oxlint-disable-next-line unicorn/no-array-fill-with-reference-type -- A canvas fill, not Array#fill.
   ctx.fill(new Path2D(brandMark.pole));
   ctx.fillStyle = palette.accent;
+  // oxlint-disable-next-line unicorn/no-array-fill-with-reference-type -- A canvas fill, not Array#fill.
   ctx.fill(new Path2D(brandMark.pennant));
   ctx.restore();
   ctx.textAlign = "left";
@@ -249,22 +251,27 @@ function drawWordmark(
   ctx.fillText(brand, markX + markSize + markGap, y);
 }
 
+/** The dare's text and the span of the name inside it. */
+interface Dare {
+  text: string;
+  nameStart: number;
+  nameEnd: number;
+}
+
 /** The dare in runs of one colour, the characters from `nameStart` to `nameEnd` in accent. */
 function drawDare(
   ctx: CanvasRenderingContext2D,
   boxes: Box[],
   lines: Line[],
-  dare: string,
-  nameStart: number,
-  nameEnd: number,
+  { text: dare, nameStart, nameEnd }: Dare,
 ): void {
   lines.forEach((line, i) => {
-    const box = boxes[i];
-    if (!box) return;
+    const box = boxes.at(i);
+    if (box === undefined) return;
     const end = line.start + line.text.length;
     const cuts = [line.start, nameStart, nameEnd, end]
       .map((cut) => Math.min(Math.max(cut, line.start), end))
-      .sort((a, b) => a - b);
+      .toSorted((a, b) => a - b);
     let x = width / 2 - measure(ctx, line.text) / 2;
     for (let c = 0; c < cuts.length - 1; c++) {
       const from = cuts[c] ?? end;
@@ -286,8 +293,7 @@ function drawMedallion(
   ctx: CanvasRenderingContext2D,
   family: string,
   layout: StoryLayout,
-  score: number,
-  inARow: string,
+  { score, inARow }: { score: number; inARow: string },
 ): void {
   const discY = centreY(layout.medallion);
   for (const [radius, token] of [
@@ -315,8 +321,8 @@ function drawLines(
   boxes: Box[],
 ): void {
   lines.forEach((line, i) => {
-    const box = boxes[i];
-    if (box) ctx.fillText(line, width / 2, centreY(box));
+    const box = boxes.at(i);
+    if (box !== undefined) ctx.fillText(line, width / 2, centreY(box));
   });
 }
 
@@ -329,7 +335,7 @@ export async function paintStory(
   strings: StoryStrings,
 ): Promise<StoryImage | null> {
   // jsdom has no font loading API, so the painter stops here before touching a canvas.
-  if (typeof document.fonts === "undefined") return null;
+  if (document.fonts === undefined) return null;
   const [before, after] = dareParts(strings.dare);
   const dare = before + run.name + after;
   const nameStart = before.length;
@@ -370,8 +376,11 @@ export async function paintStory(
   ctx.fillRect(0, 0, width, height);
   drawWordmark(ctx, family, layout.wordmark, strings.brand);
   setFont(ctx, family, 800, dareFit.size);
-  drawDare(ctx, layout.dare, dareFit.lines, dare, nameStart, nameEnd);
-  drawMedallion(ctx, family, layout, run.score, strings.inARow);
+  drawDare(ctx, layout.dare, dareFit.lines, { text: dare, nameStart, nameEnd });
+  drawMedallion(ctx, family, layout, {
+    score: run.score,
+    inARow: strings.inARow,
+  });
   ctx.fillStyle = palette["foreground-muted"];
   setFont(ctx, family, 700, 56);
   drawLines(ctx, targetLines, layout.target);
@@ -379,9 +388,9 @@ export async function paintStory(
   setFont(ctx, family, 700, linkFit.size);
   drawLines(ctx, linkFit.lines, layout.link);
 
-  const blob = await new Promise<Blob | null>((resolve) =>
-    canvas.toBlob(resolve, "image/png"),
-  );
+  const blob = await new Promise<Blob | null>((resolve) => {
+    canvas.toBlob(resolve, "image/png");
+  });
   if (!blob) return null;
   return {
     canvas,

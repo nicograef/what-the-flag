@@ -1,12 +1,6 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { Share } from "lucide-react";
-import {
-  useEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type ReactNode,
-} from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "cn";
 import { Button } from "@/components/ui/button";
 import { StatPair, type StatCell } from "@/components/ui/stat-pair";
@@ -25,7 +19,7 @@ import { useMessages } from "@/lib/i18n/messages";
 const resultGuardMs = 1000;
 
 /** The gold record ground: ink on gold, its cards stay dark through `.theme-dark`. */
-const recordTokens = {
+const recordTokens: Record<`--${string}`, string> = {
   "--background": "var(--record-background)",
   "--foreground": "var(--record-ink)",
   "--foreground-muted": "var(--record-ink)",
@@ -35,7 +29,7 @@ const recordTokens = {
   "--outline": "var(--record-ink)",
   "--rule": "var(--record-ink)",
   "--danger": "var(--record-ink)",
-} as CSSProperties;
+};
 
 type ResultAction = "shareRecord" | "shareRun" | "playAgain";
 
@@ -103,6 +97,12 @@ export function RunResult({
       ]
     : [{ label: t.record, value: best.score, glyph: "trophy" }, rank];
 
+  const actionLabel: Record<ResultAction, string> = {
+    playAgain: t.playAgain,
+    shareRun: t.shareRun(score),
+    shareRecord: t.shareRecord,
+  };
+
   function action(kind: ResultAction, primary: boolean): ReactNode {
     const share = kind !== "playAgain";
     return (
@@ -118,11 +118,7 @@ export function RunResult({
         }
       >
         {share && <Share aria-hidden="true" />}
-        {kind === "playAgain"
-          ? t.playAgain
-          : kind === "shareRun"
-            ? t.shareRun(score)
-            : t.shareRecord}
+        {actionLabel[kind]}
       </Button>
     );
   }
@@ -191,7 +187,7 @@ export function RunResult({
         story={{
           name,
           score,
-          link: shareUrl(result.shareId).replace(/^https?:\/\//, ""),
+          link: shareUrl(result.shareId).replace(/^https?:\/\//u, ""),
         }}
         onClose={() => setOpener(null)}
       />
