@@ -301,11 +301,22 @@ func answer(t *testing.T, c *client, runID string, position int, option *int) ou
 	return decodeQuiz[outcome](t, c.post("/api/runs/"+runID+"/answers", answerBody{position, option}), http.StatusOK)
 }
 
-// answerCorrectly waits out quiz.MinAnswer, under which a correct answer counts as wrong.
+// answerCorrectly ages the served question past quiz.MinAnswer, under which a correct answer counts as wrong.
 func answerCorrectly(t *testing.T, c *client, runID string, position int) outcome {
 	t.Helper()
-	time.Sleep(quiz.MinAnswer + 50*time.Millisecond)
+	ageServed(t, runID, position)
 	return answer(t, c, runID, position, new(correctOption(t, runID, position)))
+}
+
+// ageServed moves the serving of runID's question at position one second back, past quiz.MinAnswer.
+func ageServed(t *testing.T, runID string, position int) {
+	t.Helper()
+	tag, err := postgres.TestPool(t).Exec(context.Background(),
+		`UPDATE run_answers SET served_at = served_at - interval '1 second' WHERE run_id = $1 AND position = $2`,
+		runID, position)
+	if err != nil || tag.RowsAffected() != 1 {
+		t.Fatalf("age question %d of %s: %v, %d rows", position, runID, err, tag.RowsAffected())
+	}
 }
 
 func TestRun(t *testing.T) {
@@ -332,7 +343,7 @@ func TestRun(t *testing.T) {
 	for position := range 2 {
 		var got outcome
 		if position == 0 {
-			time.Sleep(quiz.MinAnswer + 50*time.Millisecond)
+			ageServed(t, s.RunID, 0)
 			got = decodeGolden[outcome](t, "outcome-correct", c.post("/api/runs/"+s.RunID+"/answers",
 				answerBody{0, new(correctOption(t, s.RunID, 0))}), http.StatusOK, nil)
 		} else {
@@ -747,6 +758,15 @@ func hideSharer(t *testing.T, shareID string) {
 	}
 }
 
+// setScore stores score as the score of the run behind shareID.
+func setScore(t *testing.T, shareID string, score int) {
+	t.Helper()
+	if _, err := postgres.TestPool(t).Exec(context.Background(),
+		`UPDATE runs SET score = $2 WHERE share_id = $1`, shareID, score); err != nil {
+		t.Fatalf("set score of %s: %v", shareID, err)
+	}
+}
+
 func TestSharePreviewImage(t *testing.T) {
 	srv := newServer(t)
 	t.Run("renders", func(t *testing.T) {
@@ -762,10 +782,7 @@ func TestSharePreviewImage(t *testing.T) {
 			shareID := finishedShare(t, c, tt.name, 1)
 			// Playing to 123 takes minutes, so the stored score is set directly; the hide keeps it off the top list.
 			t.Cleanup(func() { hideSharer(t, shareID) })
-			if _, err := postgres.TestPool(t).Exec(context.Background(),
-				`UPDATE runs SET score = $2 WHERE share_id = $1`, shareID, tt.score); err != nil {
-				t.Fatalf("set score of %s: %v", shareID, err)
-			}
+			setScore(t, shareID, tt.score)
 			path := "/api/shares/" + shareID + "/preview.png"
 			resp := c.get(path + tt.query)
 			png := expectPreview(t, resp)
@@ -820,8 +837,9 @@ func TestSharePreviewPage(t *testing.T) {
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			c := newClient(t, srv)
-			shareID := finishedShare(t, c, "Zoë", 4)
+			shareID := finishedShare(t, c, "Zoë", 0)
 			t.Cleanup(func() { hideSharer(t, shareID) })
+			setScore(t, shareID, 4)
 			resp := c.getPage("/api/shares/"+shareID+"/preview", tt.lang, tt.host)
 			if cookies := resp.Header.Values("Set-Cookie"); len(cookies) != 0 {
 				t.Fatalf("the preview page set cookies %v", cookies)
