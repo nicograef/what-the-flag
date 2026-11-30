@@ -28,56 +28,31 @@ func (s sharedPool) Pool() []country.Country { return s.pool }
 func TestGenerate(t *testing.T) {
 	s := newSpace(realCatalogue(t))
 	const runs, shards = 200, 8
+	// Each shard writes only its own entries, which are read once the group has returned.
+	nots := make([]int, shards)
+	asked := make([]map[string]bool, shards)
 	// The group returns once every parallel shard has finished.
 	t.Run("runs", func(t *testing.T) {
 		for shard := range uint64(shards) {
+			asked[shard] = map[string]bool{}
 			t.Run("", func(t *testing.T) {
 				t.Parallel()
 				for seed := shard; seed < runs; seed += shards {
-					checkRun(t, s, seed)
+					nots[shard] += checkRun(t, s, seed, asked[shard])
 				}
 			})
 		}
 	})
-	t.Run("five-country catalogue", fiveCountries)
-}
-
-// TestNotCap plays seeded runs over the real catalogue. While other types still fit, a NOT question never follows
-// a NOT question, and a position and the four before it hold at most the level's NOT maximum.
-func TestNotCap(t *testing.T) {
-	cat := realCatalogue(t)
-	nots := 0
-	for seed := range uint64(40) {
-		rnd := newRand(seed)
-		var stored []Question
-		for len(cat.pool)-len(stored) > 20 {
-			q, err := Generate(cat, stored, rnd)
-			if err != nil {
-				t.Fatalf("seed %d position %d: %v", seed, len(stored), err)
-			}
-			position := len(stored)
-			stored = append(stored, q)
-			if !q.Type.Not {
-				continue
-			}
-			nots++
-			if position > 0 && stored[position-1].Type.Not {
-				t.Fatalf("seed %d position %d: %s follows a NOT question", seed, position, q.Type.ID())
-			}
-			n := 0
-			for _, p := range stored[max(0, position-4):] {
-				if p.Type.Not {
-					n++
-				}
-			}
-			if want := map[bool]int{true: 2, false: 1}[levelAt(position) == 10]; levelAt(position) < 5 || n > want {
-				t.Fatalf("seed %d position %d level %d: %d NOT questions within five positions", seed, position, levelAt(position), n)
-			}
+	if slices.Max(nots) == 0 {
+		t.Error("no NOT question was asked")
+	}
+	// The owner ruled that level 10 still asks many types: every type of its window.
+	for _, ty := range window(maxLevel) {
+		if !slices.ContainsFunc(asked, func(m map[string]bool) bool { return m[ty.ID()] }) {
+			t.Errorf("level %d never asks %s", maxLevel, ty.ID())
 		}
 	}
-	if nots == 0 {
-		t.Fatal("no NOT question was asked")
-	}
+	t.Run("five-country catalogue", fiveCountries)
 }
 
 // partialFirst holds, by code, the pool countries that fewer than all three level 1 types can ask about, and how
@@ -230,36 +205,11 @@ func TestTypeWeight(t *testing.T) {
 	}
 }
 
-// TestLevelTenVariety pins the owner's ruling that level 10 still asks many types: over seeded runs, its
-// questions ask every type of its window.
-func TestLevelTenVariety(t *testing.T) {
-	cat := realCatalogue(t)
-	asked := map[string]bool{}
-	for seed := range uint64(20) {
-		rnd := newRand(seed)
-		var stored []Question
-		for len(stored) < 65 {
-			q, err := Generate(cat, stored, rnd)
-			if err != nil {
-				t.Fatalf("seed %d position %d: %v", seed, len(stored), err)
-			}
-			if levelAt(len(stored)) == maxLevel {
-				asked[q.Type.ID()] = true
-			}
-			stored = append(stored, q)
-		}
-	}
-	for _, ty := range window(maxLevel) {
-		if !asked[ty.ID()] {
-			t.Errorf("level %d never asks %s", maxLevel, ty.ID())
-		}
-	}
-}
-
 // checkRun generates one cycle of a run's questions from position 0 and checks each against the question rules,
 // its level's type window, the variety rules and the order of the candidate groups, then that the next cycle starts
-// with another target.
-func checkRun(t *testing.T, s space, seed uint64) {
+// with another target. While more than 20 targets remain, it records the types asked at maxLevel in asked and
+// returns the number of NOT questions.
+func checkRun(t *testing.T, s space, seed uint64, asked map[string]bool) int {
 	t.Helper()
 	pool := s.cat.pool
 	regionSize := map[string]int{}
@@ -269,6 +219,7 @@ func checkRun(t *testing.T, s space, seed uint64) {
 	rnd := newRand(seed)
 	used := map[string]bool{}
 	var stored []Question
+	nots := 0
 	for position := 0; ; position++ {
 		level := min(10, 1+position/5)
 		q, err := Generate(s.cat, stored, rnd)
@@ -279,7 +230,7 @@ func checkRun(t *testing.T, s space, seed uint64) {
 			if q.Target == stored[position-1].Target {
 				t.Fatalf("seed %d position %d: target %s repeats back to back across cycles", seed, position, q.Target)
 			}
-			return
+			return nots
 		}
 		fail := func(format string, args ...any) {
 			t.Helper()
@@ -295,6 +246,24 @@ func checkRun(t *testing.T, s space, seed uint64) {
 			}
 			if position > 0 && q.Type == stored[position-1].Type {
 				fail("type %s twice in a row", q.Type.ID())
+			}
+			if level == maxLevel {
+				asked[q.Type.ID()] = true
+			}
+			if q.Type.Not {
+				nots++
+				if position > 0 && stored[position-1].Type.Not {
+					fail("%s follows a NOT question", q.Type.ID())
+				}
+				n := 1
+				for _, p := range stored[max(0, position-4):] {
+					if p.Type.Not {
+						n++
+					}
+				}
+				if want := map[bool]int{true: 2, false: 1}[level == maxLevel]; level < 5 || n > want {
+					fail("%d NOT questions within five positions at level %d", n, level)
+				}
 			}
 			if a := q.Type.Answer; a == AttrLanguage || a == AttrCurrency {
 				for _, p := range stored[max(0, position-7):] {
