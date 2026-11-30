@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { clampName } from "@/features/play/player-name";
+import { fitName } from "@/features/play/player-name";
 
 const adlam = "\u{1E900}";
 
@@ -26,6 +26,6 @@ it.each([
     raw: "é".repeat(20),
     want: "é".repeat(20),
   },
-])("clampName: $name", ({ raw, want }) => {
-  expect(clampName(raw)).toBe(want);
+])("fitName: $name", ({ raw, want }) => {
+  expect(fitName("", raw)).toBe(want);
 });

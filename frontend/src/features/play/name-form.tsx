@@ -1,5 +1,6 @@
 import {
   useId,
+  useRef,
   useState,
   type FormEvent,
   type ReactNode,
@@ -8,7 +9,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { HoldButton } from "@/components/ui/hold-button";
 import { messages, playError } from "@/features/play/messages";
-import { clampName } from "@/features/play/player-name";
+import { fitName } from "@/features/play/player-name";
 import { useStartRun } from "@/features/play/use-start-run";
 import { ApiError } from "@/lib/api";
 import { useLocale } from "@/lib/i18n/locale";
@@ -40,6 +41,21 @@ export function NameForm({
   const hintId = useId();
   const errorId = useId();
   const start = useStartRun(fromShare);
+  // The value before an IME composition, which may run past the cap until it commits; null outside one.
+  const beforeComposition = useRef<string | null>(null);
+
+  function fit(input: HTMLInputElement, before: string): void {
+    const fitted = fitName(before, input.value);
+    if (fitted !== input.value) {
+      // Writing the value here keeps React from writing it back, which would move the caret to the end.
+      const fromEnd =
+        input.value.length - (input.selectionEnd ?? input.value.length);
+      input.value = fitted;
+      const caret = Math.max(0, fitted.length - fromEnd);
+      input.setSelectionRange(caret, caret);
+    }
+    setTyped(fitted);
+  }
 
   const fieldError =
     start.error instanceof ApiError && start.error.field === "name";
@@ -66,7 +82,18 @@ export function NameForm({
         autoComplete="nickname"
         placeholder={t.namePlaceholder}
         value={name}
-        onChange={(e) => setTyped(clampName(e.target.value))}
+        onChange={(e) => {
+          if (beforeComposition.current === null) fit(e.target, name);
+          else setTyped(e.target.value);
+        }}
+        onCompositionStart={() => {
+          beforeComposition.current = name;
+        }}
+        onCompositionEnd={(e) => {
+          const before = beforeComposition.current ?? name;
+          beforeComposition.current = null;
+          fit(e.currentTarget, before);
+        }}
         aria-invalid={fieldError}
         aria-describedby={fieldError ? `${errorId} ${hintId}` : hintId}
         autoCapitalize="none"
