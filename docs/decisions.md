@@ -4,7 +4,7 @@ Decisions that still constrain the code, each with its reason. Numbers are stabl
 
 - D01: The Origin check compares `Origin` with the `Host` header, with no allow-list. Caddy and the Vite proxy keep `Host`.
 - D02: The flag key is a reversible hash of the country code, obfuscation only. The server clock is the anti-cheat.
-- D04: The API sends `{de, en}` texts and never negotiates language. A language switch then needs no request.
+- D04: The JSON API sends `{de, en}` texts and never negotiates language; only the crawler's preview page reads `Accept-Language`. A language switch then needs no request.
 - D05: Contract tests run Go HTTP tests on the real handler chain; there is no OpenAPI document. The only client ships in the same release.
 - D07: Integration tests never truncate; aggregate tests run in a rolled-back transaction. Parallel packages share one database.
 - D10: The client key is the last `X-Forwarded-For` hop, IPv6 per /64. Caddy sets that hop, and one home network holds one /64.

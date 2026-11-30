@@ -34,7 +34,7 @@ const recordTokens: Record<`--${string}`, string> = {
 type ResultAction = "shareRecord" | "shareRun" | "playAgain";
 
 /**
- * The end of a run: the score, a stat pair, the learning and did-you-know cards, and two actions in
+ * The end of a run: the score, a stat pair, the learning and did-you-know cards, and up to two actions in
  * a sticky bar that ignores activation for the first second. A new record turns the screen gold.
  */
 export function RunResult({

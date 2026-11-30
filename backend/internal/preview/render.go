@@ -105,7 +105,7 @@ type line struct {
 func face(f *opentype.Font, size float64) font.Face {
 	ff, err := opentype.NewFace(f, &opentype.FaceOptions{Size: size, DPI: 72, Hinting: font.HintingNone})
 	if err != nil {
-		// NewFace fails only on a non-positive size or DPI, which no caller passes.
+		// NewFace in x/image v0.48.0 never returns an error.
 		panic(fmt.Sprintf("preview: face at %v px: %v", size, err))
 	}
 	return ff

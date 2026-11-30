@@ -396,7 +396,7 @@ func readTerritoryLanguages(root *os.Root) (map[string]map[string]float64, error
 			if err != nil {
 				return nil, fmt.Errorf("%s: %s %s: %w", territoryInfoPath, territory, code, err)
 			}
-			// CLDR splits some languages by script, as ff_Adlm and ff_Latn; the language keeps its largest share.
+			// CLDR splits some languages by script, as ff and ff_Adlm; the language keeps its largest share.
 			base, _, _ := strings.Cut(code, "_")
 			langs[base] = max(langs[base], share)
 		}

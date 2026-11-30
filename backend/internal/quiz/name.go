@@ -11,7 +11,7 @@ import (
 const (
 	// maxNameRunes caps a player name, counted after normalization.
 	maxNameRunes = 20
-	// maxStackedMarks caps the nonspacing marks on one letter or digit, which stack vertically.
+	// maxStackedMarks caps the nonspacing and enclosing marks on one letter or digit, which stack vertically.
 	maxStackedMarks = 4
 	// maxGenericMarks caps the script-neutral combining marks on one letter or digit,
 	// the ones Zalgo text stacks.

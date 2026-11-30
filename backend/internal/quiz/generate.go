@@ -144,7 +144,7 @@ func unusedTargets(pool []country.Country, stored []Question) []*country.Country
 	return unused
 }
 
-// recentAnswers returns the language and currency correct answers of the varietyWindow positions before the next.
+// recentAnswers returns the language and currency correct answers of the varietyWindow-1 positions before the next.
 func recentAnswers(stored []Question) map[string]bool {
 	recent := map[string]bool{}
 	for _, q := range stored[max(0, len(stored)-varietyWindow+1):] {

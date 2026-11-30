@@ -58,7 +58,7 @@ jobs:
               - 'backend/**'
               - 'data/**'  # the importer's inputs
               - 'frontend/public/flags/**'  # the importer's output
-              - 'scripts/setup-dev-tools.sh'  # pins the lint and tool versions
+              - 'scripts/setup-dev-tools.sh'  # pins the golangci-lint version
               - '.github/workflows/ci.yml'
             frontend:
               - 'frontend/**'

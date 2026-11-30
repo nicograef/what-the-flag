@@ -19,7 +19,7 @@ var pinned = map[string]any{
 	"runId":     "00000000-0000-4000-8000-000000000003",
 	"serverNow": "2026-01-01T12:00:00.123456Z",
 	"deadline":  "2026-01-01T12:00:15.123456Z",
-	// A flag key hashes the flag file, which a data refresh changes.
+	// A flag key is a hash of the country code; the goldens hold a placeholder instead.
 	"flagKey":     "0123456789",
 	"flag":        "0123456789",
 	"chosenFlag":  "0123456789",

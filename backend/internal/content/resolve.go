@@ -44,7 +44,7 @@ type Resolution struct {
 	Facts map[string][]country.Fact
 	// PhraseSets holds each pool country's shipped phrase sets as phraseSetsFor resolves them.
 	PhraseSets map[string][]country.PhraseSet
-	// Problems are the gate failures; while any remains, nothing but the derived files is written.
+	// Problems are the gate failures; while any remains, a build writes only the derived files.
 	Problems []string
 }
 

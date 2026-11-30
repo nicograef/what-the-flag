@@ -79,7 +79,7 @@ export function FlagGrid(): ReactNode {
 const headline =
   "text-[60px] leading-[0.95] font-black text-balance font-stretch-[70%]";
 
-/** The one home screen: a rule sentence for an unknown player, record and rank for a known one. */
+/** The one home screen: record and rank once the player has an ended run, else a rule sentence. */
 function Home({ me, fromShare }: { me: Me; fromShare: boolean }): ReactNode {
   const t = useMessages(messages);
   const playRef = useRef<HTMLButtonElement>(null);
