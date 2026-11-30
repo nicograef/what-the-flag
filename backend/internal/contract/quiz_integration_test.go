@@ -971,7 +971,7 @@ func TestReadRateLimit(t *testing.T) {
 	if res == nil {
 		t.Fatal("an ended run has no result")
 	}
-	// Every read route shares one bucket: a burst of 120, then one more read every 500 ms.
+	// The leaderboard and share reads share one bucket: a burst of 120, then one more read every 500 ms.
 	paths := []string{"/api/leaderboard", "/api/shares/" + res.ShareID}
 	for i := 0; ; i++ {
 		resp := c.get(paths[i%len(paths)])

@@ -310,9 +310,9 @@ func (r *resolver) edit(form shipping, rs Resolved, j Judgement) (shipping, []st
 	return form, editReasons(r.guard, form.country, j, rs)
 }
 
-// editReasons returns why a fact's edited text cannot ship: the shipped checks, and the copy guard on a draft's cited
-// leads. An edit with its own source is checked like a written item. One without keeps to the item: a draft's edit
-// to its refs, which an unverified draft has lost, and a derived item's edit to its basis.
+// editReasons returns why a fact's edited text cannot ship: the shipped checks, and the copy guard on every lead its
+// country's call sends. An edit with its own source is checked like a written item. One without keeps to the item:
+// a draft's edit to its refs, which an unverified draft has lost, and a derived item's edit to its basis.
 func editReasons(guard *CardValueGuard, c country.Country, j Judgement, rs Resolved) []string {
 	reasons := checkShipped(guard, *j.Text, c)
 	if rs.Draft == nil {

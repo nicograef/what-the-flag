@@ -11,7 +11,7 @@ const (
 	English Locale = "en"
 )
 
-// Texts are a locale's preview strings. Each takes the sharer's score; the dare target is one more.
+// Texts are a locale's preview strings. Title, Description and Alt take the sharer's score; Description names the target, one more than the score.
 type Texts struct {
 	Title        func(name string, score int) string
 	Description  func(score int) string

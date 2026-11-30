@@ -9,9 +9,8 @@ import (
 	"github.com/nicograef/what-the-flag/internal/country"
 )
 
-// contentStage runs stage 6a, which renders the derived files, and stage 6b, which judges every item
-// against the dataset just built. Warnings are the derive stage's warn lines. The error is a derive failure;
-// gate problems sit in res.Problems.
+// contentStage renders the derived files, then judges every item against the dataset just built.
+// Warnings are the derive stage's warn lines. The error is a derive failure; gate problems sit in res.Problems.
 func contentStage(ds country.Dataset, src sources) (derived map[string][]byte, warnings []string, res content.Resolution, err error) {
 	facts, warnings, problems := deriveFacts(src, ds)
 	pages := map[string][]byte{}

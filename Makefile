@@ -206,7 +206,7 @@ db-shell:      ## Open psql shell in running PostgreSQL container
 
 .PHONY: db-migrate
 
-# The `migrate` service is a one-shot; `run` starts postgres first when `make db` is not running.
+# The `migrate` service is a one-shot; `up -d --wait` starts postgres first when `make db` is not running.
 # --no-recreate and --no-deps leave a running postgres container alone: a POSTGRES_DB other than
 # its own would otherwise make compose recreate it under every other connection.
 db-migrate:    ## Apply pending migrations to the `make db` database

@@ -69,7 +69,7 @@ GROUP BY q.type, q.target
 HAVING count(*) >= 10
 ORDER BY miss_share DESC, answers DESC, q.type, q.target;
 
--- The level is quiz.Level of the 0-based position. A timeout is a null answer or the late open answer of an ended run.
+-- The level is quiz's levelAt of the 0-based position: one per five questions, capped at 10. A timeout is a null answer or the late open answer of an ended run.
 \echo 'Miss share by type and level'
 SELECT q.type, least(10, 1 + a.position / 5) AS level, count(*) AS answers,
   round(avg((a.correct IS NOT TRUE)::int), 3) AS miss_share,
