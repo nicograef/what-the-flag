@@ -14,6 +14,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"reflect"
 	"strconv"
 	"strings"
 	"sync"
@@ -184,9 +185,12 @@ func poolCodeIn(codes map[string]bool, v any) (string, bool) {
 	return "", false
 }
 
-// poolCodes is the set of pool country codes, parsed from the embedded dataset once.
-var poolCodes = sync.OnceValues(func() (map[string]bool, error) {
-	cat, err := country.Load()
+// catalogue is the embedded catalogue, parsed once.
+var catalogue = sync.OnceValues(country.Load)
+
+// poolCodes is the set of pool country codes.
+func poolCodes() (map[string]bool, error) {
+	cat, err := catalogue()
 	if err != nil {
 		return nil, err
 	}
@@ -195,7 +199,7 @@ var poolCodes = sync.OnceValues(func() (map[string]bool, error) {
 		codes[c.Code] = true
 	}
 	return codes, nil
-})
+}
 
 // correctOption reads the correct option of a run's question at position from the database.
 func correctOption(t *testing.T, runID string, position int) int {
@@ -257,7 +261,7 @@ func pinFactCard(t *testing.T) func(map[string]any) {
 // poolCountry returns the pool country with code from the embedded catalogue.
 func poolCountry(t *testing.T, code string) *country.Country {
 	t.Helper()
-	cat, err := country.Load()
+	cat, err := catalogue()
 	if err != nil {
 		t.Fatalf("load catalogue: %v", err)
 	}
@@ -271,18 +275,19 @@ func poolCountry(t *testing.T, code string) *country.Country {
 	return nil
 }
 
-// startFactRun calls start until quiz.PickDidYouKnow gives DE a fact card for the run, since a run missed on DE
-// pins its card with pinFactCard.
-func startFactRun(t *testing.T, start func() started) started {
+// startCardRun calls start until quiz.PickDidYouKnow gives code a phrase card for the run, or a fact card when
+// phrases is false, so a golden of a run missed on code holds that kind of card.
+func startCardRun(t *testing.T, code string, phrases bool, start func() started) started {
 	t.Helper()
-	de := poolCountry(t, "DE")
+	target := poolCountry(t, code)
 	for range 32 {
 		s := start()
-		if card := quiz.PickDidYouKnow(de, quiz.RunID(uuid.MustParse(s.RunID))); card != nil && card.Fact != nil {
+		card := quiz.PickDidYouKnow(target, quiz.RunID(uuid.MustParse(s.RunID)))
+		if card != nil && (phrases && card.Phrases != nil || !phrases && card.Fact != nil) {
 			return s
 		}
 	}
-	t.Fatal("32 runs drew no fact card for DE")
+	t.Fatalf("32 runs drew no card of the asked kind for %s", code)
 	return started{}
 }
 
@@ -321,7 +326,7 @@ func ageServed(t *testing.T, runID string, position int) {
 
 func TestRun(t *testing.T) {
 	c := newClient(t, newServer(t))
-	s := startFactRun(t, func() started {
+	s := startCardRun(t, "DE", false, func() started {
 		return decodeGolden[started](t, "start", c.post("/api/runs", map[string]any{"name": "  Ada   Lovelace "}),
 			http.StatusCreated, nil)
 	})
@@ -362,10 +367,10 @@ func TestRun(t *testing.T) {
 	want := outcome{Position: 2, ChosenOption: &wrong, CorrectOption: right, Finished: true, Score: 2}
 	got := decodeGolden[outcome](t, "outcome-wrong",
 		c.post("/api/runs/"+s.RunID+"/answers", answerBody{2, &wrong}), http.StatusOK, nil)
-	if !sameOutcome(got, want) {
+	if !reflect.DeepEqual(got, want) {
 		t.Fatalf("wrong answer = %+v, want %+v", got, want)
 	}
-	if got := answer(t, c, s.RunID, 2, &right); !sameOutcome(got, want) {
+	if got := answer(t, c, s.RunID, 2, &right); !reflect.DeepEqual(got, want) {
 		t.Fatalf("repeat answer = %+v, want the stored %+v", got, want)
 	}
 
@@ -392,23 +397,16 @@ func TestRun(t *testing.T) {
 	}
 }
 
-func sameOutcome(a, b outcome) bool {
-	return a.Position == b.Position && a.Correct == b.Correct && a.TimedOut == b.TimedOut &&
-		(a.ChosenOption == nil) == (b.ChosenOption == nil) &&
-		(a.ChosenOption == nil || *a.ChosenOption == *b.ChosenOption) &&
-		a.CorrectOption == b.CorrectOption && a.Finished == b.Finished && a.Score == b.Score
-}
-
 func TestTimeout(t *testing.T) {
 	c := newClient(t, newServer(t))
 
 	t.Run("null answer", func(t *testing.T) {
-		s := startFactRun(t, func() started { return startRun(t, c, map[string]any{"name": "silent"}) })
+		s := startCardRun(t, "DE", false, func() started { return startRun(t, c, map[string]any{"name": "silent"}) })
 		readState(t, c, s.RunID)
 		pinQuestion(t, s.RunID, 0, "flag_name", "", "DE")
 		got := decodeGolden[outcome](t, "outcome-timeout",
 			c.post("/api/runs/"+s.RunID+"/answers", answerBody{0, nil}), http.StatusOK, nil)
-		if want := (outcome{TimedOut: true, Finished: true}); !sameOutcome(got, want) {
+		if want := (outcome{TimedOut: true, Finished: true}); !reflect.DeepEqual(got, want) {
 			t.Fatalf("null answer = %+v, want %+v", got, want)
 		}
 		end := decodeGolden[runState](t, "run-timeout", c.get("/api/runs/"+s.RunID), http.StatusOK, pinFactCard(t))
@@ -456,18 +454,8 @@ func expectStoredTimeout(t *testing.T, runID string) {
 // TestDidYouKnowPhrases pins a miss on HU, whose one phrase set is phrases.hu, in a run that
 // PickDidYouKnow gives phrases, so the golden holds the phrase card.
 func TestDidYouKnowPhrases(t *testing.T) {
-	hu := poolCountry(t, "HU")
 	c := newClient(t, newServer(t))
-	var s started
-	for i := 0; ; i++ {
-		if i == 32 {
-			t.Fatal("32 runs drew no phrase card for HU")
-		}
-		s = startRun(t, c, map[string]any{"name": "phrases"})
-		if card := quiz.PickDidYouKnow(hu, quiz.RunID(uuid.MustParse(s.RunID))); card != nil && card.Phrases != nil {
-			break
-		}
-	}
+	s := startCardRun(t, "HU", true, func() started { return startRun(t, c, map[string]any{"name": "phrases"}) })
 	readState(t, c, s.RunID)
 	pinQuestion(t, s.RunID, 0, "flag_name", "", "HU")
 	answer(t, c, s.RunID, 0, new(1))
@@ -991,24 +979,7 @@ func TestReadRateLimit(t *testing.T) {
 	}
 	// The leaderboard, me and share reads share one bucket: a burst of 120, then one more read every 500 ms.
 	paths := []string{"/api/leaderboard", "/api/me", "/api/shares/" + res.ShareID}
-	for i := 0; ; i++ {
-		resp := c.get(paths[i%len(paths)])
-		if resp.StatusCode == http.StatusOK {
-			_ = resp.Body.Close()
-			if i >= 160 {
-				t.Fatalf("%d reads allowed, want a refusal after the burst of 120", i+1)
-			}
-			continue
-		}
-		if i < 120 {
-			t.Fatalf("read %d: status %d, want 200 within the burst", i+1, resp.StatusCode)
-		}
-		if retry, err := strconv.Atoi(resp.Header.Get("Retry-After")); err != nil || retry < 1 {
-			t.Fatalf("Retry-After = %q, want whole seconds", resp.Header.Get("Retry-After"))
-		}
-		expectError(t, resp, http.StatusTooManyRequests, "rate_limited")
-		break
-	}
+	exhaust(t, c, paths, 120, 160)
 	decodeQuiz[leaderboard](t, newClient(t, srv).get(paths[0]), http.StatusOK)
 }
 
@@ -1018,25 +989,32 @@ func TestPreviewRateLimit(t *testing.T) {
 	shareID := finishedShare(t, c, "crawled", 0)
 	// The image and the page share the preview bucket: a burst of 240, then one more request every 250 ms.
 	paths := []string{"/api/shares/" + shareID + "/preview.png", "/api/shares/" + shareID + "/preview"}
+	exhaust(t, c, paths, 240, 480)
+	if got := decode[shared](t, c.get("/api/shares/"+shareID), http.StatusOK); got != (shared{"crawled", 0}) {
+		t.Fatalf("share after the preview bucket ran dry = %+v, want crawled with 0", got)
+	}
+}
+
+// exhaust gets paths in turn with c until a request is refused, which must come after burst requests and
+// before ceiling ones, and checks the refusal.
+func exhaust(t *testing.T, c *client, paths []string, burst, ceiling int) {
+	t.Helper()
 	for i := 0; ; i++ {
 		resp := c.get(paths[i%len(paths)])
 		if resp.StatusCode == http.StatusOK {
 			_ = resp.Body.Close()
-			if i >= 480 {
-				t.Fatalf("%d previews allowed, want a refusal after the burst of 240", i+1)
+			if i >= ceiling {
+				t.Fatalf("%d requests allowed, want a refusal after the burst of %d", i+1, burst)
 			}
 			continue
 		}
-		if i < 240 {
-			t.Fatalf("preview %d: status %d, want 200 within the burst", i+1, resp.StatusCode)
+		if i < burst {
+			t.Fatalf("request %d: status %d, want 200 within the burst", i+1, resp.StatusCode)
 		}
 		if retry, err := strconv.Atoi(resp.Header.Get("Retry-After")); err != nil || retry < 1 {
 			t.Fatalf("Retry-After = %q, want whole seconds", resp.Header.Get("Retry-After"))
 		}
 		expectError(t, resp, http.StatusTooManyRequests, "rate_limited")
-		break
-	}
-	if got := decode[shared](t, c.get("/api/shares/"+shareID), http.StatusOK); got != (shared{"crawled", 0}) {
-		t.Fatalf("share after the preview bucket ran dry = %+v, want crawled with 0", got)
+		return
 	}
 }
