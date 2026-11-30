@@ -72,6 +72,7 @@ func (it Item) Hash() string {
 // Status is a judgement's status in a curated file, or an item's resolved status.
 type Status string
 
+// The statuses a judgement records or an item resolves to.
 const (
 	StatusGenerated Status = "generated"
 	StatusAccepted  Status = "accepted"

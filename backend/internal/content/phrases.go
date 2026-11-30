@@ -87,7 +87,7 @@ func wordReasons(words []country.Word) []string {
 		seen[w.Key] = true
 		switch {
 		case strings.TrimSpace(w.Word) == "":
-			reasons = append(reasons, fmt.Sprintf("%s has no word", w.Key))
+			reasons = append(reasons, w.Key+" has no word")
 		case !latin(w.Word) && w.Transliteration == "":
 			reasons = append(reasons, fmt.Sprintf("%s %q is not in Latin script and has no transliteration", w.Key, w.Word))
 		case latin(w.Word) && w.Transliteration != "":

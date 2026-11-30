@@ -13,6 +13,7 @@ var dataset []byte
 // LabelKind names the attribute a label code belongs to.
 type LabelKind string
 
+// The label kinds a catalogue holds.
 const (
 	LabelLanguage LabelKind = "language"
 	LabelCurrency LabelKind = "currency"

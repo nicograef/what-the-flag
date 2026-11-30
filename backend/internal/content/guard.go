@@ -82,7 +82,8 @@ func (g *cardValueGuard) Check(text country.Names, target country.Country) []str
 		what  string
 		names country.Names
 	}
-	labels := []label{{"capital", target.Capital}}
+	labels := make([]label, 0, 2+len(target.OtherRegions)+len(target.Languages)+len(target.Currencies)+len(target.Borders))
+	labels = append(labels, label{"capital", target.Capital})
 	for _, r := range append([]string{target.Region}, target.OtherRegions...) {
 		n, _ := g.cat.Label(country.LabelRegion, r)
 		labels = append(labels, label{"continent", n})
