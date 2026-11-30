@@ -6,7 +6,7 @@
 #
 # What it does:
 #   1. Reaches E2E_BASE_URL (https://<host>:<port>) on 127.0.0.1, trusting any certificate.
-#   2. Checks health, a new run, its first question, a null answer that ends the run by timeout, the result's share id,
+#   2. Checks health, a new run, its first question, a correct answer, a null answer that ends the run by timeout, the result's share id,
 #      the share's name and score, the player cookie through /api/me, the leaderboard, the SPA route of the share link,
 #      a crawler's preview page and image on that link, the CSP header, the web app manifest's type, the service
 #      worker's type and caching and every asset it precaches, then the migration version of the stack's database
@@ -57,9 +57,20 @@ body="$(req "$E2E_BASE_URL/api/runs/$RUN_ID")" || fail question "request failed"
 expect question "$body" '.status == "playing" and .question.position == 0'
 ok question
 
-# A playing run has no share, so the smoke run ends at once by timeout.
+# Only a finished run with a score above 0 has a share, so the smoke run answers one question correctly;
+# the stack's database names the correct option. An answer under 300 ms after the question counts as wrong.
+correct="$(docker compose exec -T postgres psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -tAc \
+  "SELECT correct_index FROM run_questions WHERE run_id = '$RUN_ID' AND position = 0")" || fail answer "query failed"
+[[ "$correct" =~ ^[0-3]$ ]] || fail answer "correct_index is '$correct'"
+sleep 0.5
+req -o /dev/null -X POST -H 'Content-Type: application/json' -H "Origin: $E2E_BASE_URL" \
+  --data "{\"position\":0,\"option\":$correct}" "$E2E_BASE_URL/api/runs/$RUN_ID/answers" || fail answer "request failed"
+body="$(req "$E2E_BASE_URL/api/runs/$RUN_ID")" || fail answer "request failed"
+expect answer "$body" '.status == "playing" and .question.position == 1'
+ok answer
+
 body="$(req -X POST -H 'Content-Type: application/json' -H "Origin: $E2E_BASE_URL" \
-  --data '{"position":0,"option":null}' "$E2E_BASE_URL/api/runs/$RUN_ID/answers")" || fail timeout "request failed"
+  --data '{"position":1,"option":null}' "$E2E_BASE_URL/api/runs/$RUN_ID/answers")" || fail timeout "request failed"
 expect timeout "$body" '.finished'
 ok timeout
 
@@ -69,7 +80,7 @@ SHARE_ID="$(jq -r .result.shareId <<<"$body")"
 ok result
 
 body="$(req "$E2E_BASE_URL/api/shares/$SHARE_ID")" || fail share "request failed"
-expect share "$body" '. == {"name": "smoke", "score": 0}'
+expect share "$body" '. == {"name": "smoke", "score": 1}'
 ok share
 
 body="$(req -b "$JAR" "$E2E_BASE_URL/api/me")" || fail me "request failed"
