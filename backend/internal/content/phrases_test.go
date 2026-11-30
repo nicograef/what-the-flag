@@ -71,7 +71,7 @@ func TestCheckPhraseSet(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			set := tt.base()
 			tt.set(&set)
-			reasons := CheckPhraseSet(set, cat)
+			reasons := checkPhraseSet(set, cat)
 			switch {
 			case tt.reason == "" && len(reasons) > 0:
 				t.Errorf("reasons %q, want none", reasons)
@@ -103,7 +103,7 @@ func TestPhraseSetsFor(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			var got []string
-			for _, s := range PhraseSetsFor(tt.c, shipped) {
+			for _, s := range phraseSetsFor(tt.c, shipped) {
 				got = append(got, s.ID)
 			}
 			if !slices.Equal(got, tt.want) {

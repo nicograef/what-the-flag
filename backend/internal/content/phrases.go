@@ -26,10 +26,10 @@ func PhraseLanguages(c country.Country) []string {
 	return slices.Concat(c.Languages, c.RegionalLanguages)
 }
 
-// CheckPhraseSet returns why a phrase set could not ship: its id, a language neither official nor regional in a pool
+// checkPhraseSet returns why a phrase set could not ship: its id, a language neither official nor regional in a pool
 // country, a country where it is neither, too few words, a word key outside the five, a dir or lang out of shape, a missing or misplaced
 // transliteration.
-func CheckPhraseSet(set country.PhraseSet, cat *country.Catalogue) []string {
+func checkPhraseSet(set country.PhraseSet, cat *country.Catalogue) []string {
 	reasons := idReasons(set, cat)
 	if !validLang(set.Lang, set.Language) {
 		reasons = append(reasons, fmt.Sprintf("lang %q is not %s or %s plus subtags", set.Lang, set.Language, set.Language))
@@ -131,9 +131,9 @@ func latin(s string) bool {
 	return true
 }
 
-// PhraseSetsFor returns a country's phrase sets among the shipped ones: per official or regional language, the set
+// phraseSetsFor returns a country's phrase sets among the shipped ones: per official or regional language, the set
 // limited to the country, else the unlimited set; sorted by id.
-func PhraseSetsFor(c country.Country, shipped []country.PhraseSet) []country.PhraseSet {
+func phraseSetsFor(c country.Country, shipped []country.PhraseSet) []country.PhraseSet {
 	byID := map[string]country.PhraseSet{}
 	for _, s := range shipped {
 		byID[s.ID] = s

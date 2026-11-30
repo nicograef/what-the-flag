@@ -129,13 +129,13 @@ func LoadInputs(fsys fs.FS) (Files, error) {
 	if f.Drafts, f.Calls, err = ReadDrafted(fsys); err != nil {
 		return Files{}, err
 	}
-	if f.Heritage, err = ReadHeritage(fsys); err != nil {
+	if f.Heritage, err = readHeritage(fsys); err != nil {
 		return Files{}, err
 	}
-	if f.Sitelinks, err = ReadSitelinks(fsys); err != nil {
+	if f.Sitelinks, err = readSitelinks(fsys); err != nil {
 		return Files{}, err
 	}
-	if f.Leads, err = ReadLeads(fsys); err != nil {
+	if f.Leads, err = readLeads(fsys); err != nil {
 		return Files{}, err
 	}
 	return f, nil

@@ -111,7 +111,7 @@ func stampOne(old Judgement, judged bool, rs Resolved, cat *country.Catalogue, s
 	return next, "", ""
 }
 
-// checkEdit returns why an edit could not ship: a fact's runs editReasons, a phrase set's CheckPhraseSet on the edited set.
+// checkEdit returns why an edit could not ship: a fact's runs editReasons, a phrase set's checkPhraseSet on the edited set.
 func checkEdit(j Judgement, rs Resolved, cat *country.Catalogue) []string {
 	it := *rs.Item
 	pid, err := ParseID(it.ID)
@@ -124,7 +124,7 @@ func checkEdit(j Judgement, rs Resolved, cat *country.Catalogue) []string {
 		}
 		set := it.phraseSet()
 		set.Words = j.Words
-		return CheckPhraseSet(set, cat)
+		return checkPhraseSet(set, cat)
 	}
 	if j.Text == nil {
 		return []string{"an edited judgement needs a text"}
@@ -134,7 +134,7 @@ func checkEdit(j Judgement, rs Resolved, cat *country.Catalogue) []string {
 	if i < 0 {
 		return []string{"unknown pool code " + pid.Code}
 	}
-	return editReasons(NewCardValueGuard(cat), pool[i], j, rs)
+	return editReasons(newCardValueGuard(cat), pool[i], j, rs)
 }
 
 // MarshalCurated renders a curated file from its current content: the judgements replaced and sorted by id, every other

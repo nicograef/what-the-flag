@@ -10,8 +10,8 @@ import (
 )
 
 const (
-	// GeographyPath is the vendored Wikidata geography query result, CRLF as served.
-	GeographyPath   = "data/sources/wikidata/geography.csv"
+	// geographyPath is the vendored Wikidata geography query result, CRLF as served.
+	geographyPath   = "data/sources/wikidata/geography.csv"
 	geographyHeader = "iso2,property,item,labelEn,labelDe,elevation,country"
 	entityPrefix    = "http://www.wikidata.org/entity/"
 )
@@ -46,7 +46,7 @@ type GeographyRow struct {
 
 // ReadGeography reads the vendored geography CSV and rejects a wrong header, property, entity or elevation.
 func ReadGeography(fsys fs.FS) ([]GeographyRow, error) {
-	records, err := ReadCSV(fsys, GeographyPath, geographyHeader)
+	records, err := ReadCSV(fsys, geographyPath, geographyHeader)
 	if err != nil {
 		return nil, err
 	}
@@ -56,21 +56,21 @@ func ReadGeography(fsys fs.FS) ([]GeographyRow, error) {
 		row := GeographyRow{
 			Code: rec[0], Property: rec[1], Label: country.Names{En: rec[3], De: rec[4]}, Elevation: rec[5],
 		}
-		if row.Item, err = entityRow(GeographyPath, i, row.Code, "item", rec[2]); err != nil {
+		if row.Item, err = entityRow(geographyPath, i, row.Code, "item", rec[2]); err != nil {
 			return nil, err
 		}
-		if row.Country, err = entityRow(GeographyPath, i, row.Code, "country", rec[6]); err != nil {
+		if row.Country, err = entityRow(geographyPath, i, row.Code, "country", rec[6]); err != nil {
 			return nil, err
 		}
 		switch row.Property {
 		case PropHighestPoint, PropLowestPoint, PropDrivingSide:
 		default:
 			return nil, fmt.Errorf("%s:%d: property %q is none of %s, %s and %s",
-				GeographyPath, line, row.Property, PropHighestPoint, PropLowestPoint, PropDrivingSide)
+				geographyPath, line, row.Property, PropHighestPoint, PropLowestPoint, PropDrivingSide)
 		}
 		if row.Elevation != "" {
 			if _, err := strconv.ParseFloat(row.Elevation, 64); err != nil {
-				return nil, fmt.Errorf("%s:%d: elevation %q is no number", GeographyPath, line, row.Elevation)
+				return nil, fmt.Errorf("%s:%d: elevation %q is no number", geographyPath, line, row.Elevation)
 			}
 		}
 		rows[i] = row

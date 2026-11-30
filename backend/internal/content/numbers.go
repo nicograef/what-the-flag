@@ -40,8 +40,8 @@ func FormatNumber(lang string, v float64, decimals int) string {
 	return b.String()
 }
 
-// Number is one number a text shows: its value, the unit of its shown precision and its text.
-type Number struct {
+// number is one number a text shows: its value, the unit of its shown precision and its text.
+type number struct {
 	Value float64
 	Unit  float64
 	Text  string
@@ -52,11 +52,11 @@ var numberRes = map[string]*regexp.Regexp{
 	"en": regexp.MustCompile(`(?:^|[^\p{L}\p{N}])(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)`),
 }
 
-// NumbersIn returns the numbers a text in lang shows. A whole number's unit is its last non-zero place,
+// numbersIn returns the numbers a text in lang shows. A whole number's unit is its last non-zero place,
 // but at least its second digit: "810.000" is shown to the ten thousand, "1.000" to the hundred, "20" to the one.
-func NumbersIn(lang, text string) []Number {
+func numbersIn(lang, text string) []number {
 	group, decimal := separators(lang)
-	var nums []Number
+	var nums []number
 	for _, m := range numberRes[lang].FindAllStringSubmatch(text, -1) {
 		whole, frac, _ := strings.Cut(strings.ReplaceAll(m[1], group, ""), decimal)
 		v, err := strconv.ParseFloat(whole+"."+frac+"0", 64)
@@ -69,18 +69,18 @@ func NumbersIn(lang, text string) []Number {
 			zeros := min(len(whole)-len(strings.TrimRight(whole, "0")), max(0, len(whole)-2))
 			unit = math.Pow(10, float64(zeros))
 		}
-		nums = append(nums, Number{Value: v, Unit: unit, Text: m[1]})
+		nums = append(nums, number{Value: v, Unit: unit, Text: m[1]})
 	}
 	return nums
 }
 
 // Shows reports whether v, rounded to the number's shown precision, is the number.
-func (n Number) Shows(v float64) bool {
+func (n number) Shows(v float64) bool {
 	return math.Abs(math.Round(v/n.Unit)*n.Unit-n.Value) < n.Unit/1000
 }
 
-// NumberCheck returns each number of a text that equals no basis value at the text's shown precision.
-func NumberCheck(text country.Names, basis map[string]string) []string {
+// numberCheck returns each number of a text that equals no basis value at the text's shown precision.
+func numberCheck(text country.Names, basis map[string]string) []string {
 	var values []float64
 	for _, s := range basis {
 		if v, err := strconv.ParseFloat(s, 64); err == nil {
@@ -95,7 +95,7 @@ func NumberCheck(text country.Names, basis map[string]string) []string {
 func unmatchedNumbers(text country.Names, values []float64, what string) []string {
 	var bad []string
 	for _, t := range []struct{ lang, text string }{{"de", text.De}, {"en", text.En}} {
-		for _, n := range NumbersIn(t.lang, t.text) {
+		for _, n := range numbersIn(t.lang, t.text) {
 			if !slices.ContainsFunc(values, n.Shows) {
 				bad = append(bad, fmt.Sprintf("%s %q equals no %s", t.lang, n.Text, what))
 			}

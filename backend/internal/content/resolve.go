@@ -27,12 +27,12 @@ type Resolved struct {
 	// source ships it.
 	Unverified []string
 	// Draft holds what a draft is checked against, nil for any other item.
-	Draft *DraftInputs
+	Draft *draftInputs
 }
 
-// DraftInputs are what a draft is checked against: its country's vendored statements for the fact check, and every
+// draftInputs are what a draft is checked against: its country's vendored statements for the fact check, and every
 // lead its country's call sends for the copy guard, as a draft may copy a lead it does not cite.
-type DraftInputs struct {
+type draftInputs struct {
 	Statements []Statement
 	Leads      []Lead
 }
@@ -42,7 +42,7 @@ type Resolution struct {
 	Items []Resolved // sorted by id
 	// Facts holds each pool country's shipped facts, sorted by id.
 	Facts map[string][]country.Fact
-	// PhraseSets holds each pool country's shipped phrase sets as PhraseSetsFor resolves them.
+	// PhraseSets holds each pool country's shipped phrase sets as phraseSetsFor resolves them.
 	PhraseSets map[string][]country.PhraseSet
 	// Problems are the gate failures; while any remains, nothing but the derived files is written.
 	Problems []string
@@ -51,7 +51,7 @@ type Resolution struct {
 // Resolve judges every generated item, derived or drafted, by its curated judgement and checks the shipped ones.
 func Resolve(files Files, cat *country.Catalogue) Resolution {
 	r := &resolver{
-		cat: cat, pool: map[string]country.Country{}, guard: NewCardValueGuard(cat),
+		cat: cat, pool: map[string]country.Country{}, guard: newCardValueGuard(cat),
 		drafts: map[string]Draft{}, statements: Statements(files), files: files, leads: map[string][]Lead{},
 		res: Resolution{Facts: map[string][]country.Fact{}, PhraseSets: map[string][]country.PhraseSet{}},
 	}
@@ -71,7 +71,7 @@ func Resolve(files Files, cat *country.Catalogue) Resolution {
 		r.res.Facts[code] = facts
 	}
 	for _, c := range cat.Pool() {
-		if sets := PhraseSetsFor(c, r.sets); len(sets) > 0 {
+		if sets := phraseSetsFor(c, r.sets); len(sets) > 0 {
 			r.res.PhraseSets[c.Code] = sets
 		}
 	}
@@ -81,7 +81,7 @@ func Resolve(files Files, cat *country.Catalogue) Resolution {
 type resolver struct {
 	cat   *country.Catalogue
 	pool  map[string]country.Country
-	guard *CardValueGuard
+	guard *cardValueGuard
 	// drafts holds the drafted file's drafts by id, statements each country's vendored statements.
 	drafts     map[string]Draft
 	statements map[string][]Statement
@@ -158,7 +158,7 @@ func (r *resolver) target(file, id string) (country.Country, error) {
 }
 
 // checkShipped returns why a text could not ship for its country: a missing language, its length, the card-value guard.
-func checkShipped(guard *CardValueGuard, text country.Names, c country.Country) []string {
+func checkShipped(guard *cardValueGuard, text country.Names, c country.Country) []string {
 	var reasons []string
 	for _, t := range []struct{ lang, text string }{{"de", text.De}, {"en", text.En}} {
 		switch n := utf8.RuneCountInString(t.text); {
@@ -189,7 +189,7 @@ type shipping struct {
 // check returns why the form could not ship.
 func (r *resolver) check(s shipping) []string {
 	if s.set.ID != "" {
-		return CheckPhraseSet(s.set, r.cat)
+		return checkPhraseSet(s.set, r.cat)
 	}
 	return append(checkShipped(r.guard, s.text, s.country), CopyGuard(s.text, s.leads)...)
 }
@@ -289,7 +289,7 @@ func (r *resolver) generatedForm(file string, it Item) (shipping, Resolved, bool
 			leads = CountryLeads(r.files, c.Code)
 			r.leads[c.Code] = leads
 		}
-		rs.Draft = &DraftInputs{Statements: r.statements[c.Code], Leads: leads}
+		rs.Draft = &draftInputs{Statements: r.statements[c.Code], Leads: leads}
 		rs.Unverified = FactCheck(it.Text, it.Refs, rs.Draft.Statements)
 		form.leads = rs.Draft.Leads
 	}
@@ -313,11 +313,11 @@ func (r *resolver) edit(form shipping, rs Resolved, j Judgement) (shipping, []st
 // editReasons returns why a fact's edited text cannot ship: the shipped checks, and the copy guard on every lead its
 // country's call sends. An edit with its own source is checked like a written item. One without keeps to the item:
 // a draft's edit to its refs, which an unverified draft has lost, and a derived item's edit to its basis.
-func editReasons(guard *CardValueGuard, c country.Country, j Judgement, rs Resolved) []string {
+func editReasons(guard *cardValueGuard, c country.Country, j Judgement, rs Resolved) []string {
 	reasons := checkShipped(guard, *j.Text, c)
 	if rs.Draft == nil {
 		if j.Source == nil {
-			reasons = append(reasons, NumberCheck(*j.Text, rs.Item.Basis)...)
+			reasons = append(reasons, numberCheck(*j.Text, rs.Item.Basis)...)
 		}
 		return reasons
 	}

@@ -16,7 +16,7 @@ import (
 
 // The vendored Wikidata query results the draft tool reads, every field quoted.
 const (
-	HeritagePath    = "data/sources/wikidata/heritage.csv"
+	heritagePath    = "data/sources/wikidata/heritage.csv"
 	heritageHeader  = "iso2,site,labelEn,labelDe,articleDe,articleEn,sitelinks"
 	SitelinksPath   = "data/sources/wikidata/sitelinks.csv"
 	sitelinksHeader = "iso2,item,articleDe,articleEn"
@@ -29,9 +29,9 @@ const (
 	WorldHeritageSite = "Q9259"
 )
 
-// TopSitesPerCountry is how many of a country's heritage sites the draft tool reads: those with the most sitelinks,
+// topSitesPerCountry is how many of a country's heritage sites the draft tool reads: those with the most sitelinks,
 // which the fetch script vendors leads for.
-const TopSitesPerCountry = 3
+const topSitesPerCountry = 3
 
 // HeritageRow is one item with a World Heritage Site designation in one country.
 type HeritageRow struct {
@@ -65,9 +65,9 @@ type Statement struct {
 	ValueLabel   country.Names
 }
 
-// ReadHeritage reads the vendored heritage query result and rejects a wrong header, entity or sitelink count.
-func ReadHeritage(fsys fs.FS) ([]HeritageRow, error) {
-	records, err := ReadCSV(fsys, HeritagePath, heritageHeader)
+// readHeritage reads the vendored heritage query result and rejects a wrong header, entity or sitelink count.
+func readHeritage(fsys fs.FS) ([]HeritageRow, error) {
+	records, err := ReadCSV(fsys, heritagePath, heritageHeader)
 	if err != nil {
 		return nil, err
 	}
@@ -76,19 +76,19 @@ func ReadHeritage(fsys fs.FS) ([]HeritageRow, error) {
 		row := HeritageRow{
 			Code: rec[0], Label: country.Names{En: rec[2], De: rec[3]}, Article: country.Names{De: rec[4], En: rec[5]},
 		}
-		if row.Site, err = entityRow(HeritagePath, i, rec[0], "site", rec[1]); err != nil {
+		if row.Site, err = entityRow(heritagePath, i, rec[0], "site", rec[1]); err != nil {
 			return nil, err
 		}
 		if row.Sitelinks, err = strconv.Atoi(rec[6]); err != nil || row.Sitelinks < 0 {
-			return nil, fmt.Errorf("%s:%d: sitelinks %q is no count", HeritagePath, i+2, rec[6])
+			return nil, fmt.Errorf("%s:%d: sitelinks %q is no count", heritagePath, i+2, rec[6])
 		}
 		rows[i] = row
 	}
 	return rows, nil
 }
 
-// ReadSitelinks reads the vendored sitelinks query result and rejects a wrong header, an entity or a code twice.
-func ReadSitelinks(fsys fs.FS) ([]SitelinkRow, error) {
+// readSitelinks reads the vendored sitelinks query result and rejects a wrong header, an entity or a code twice.
+func readSitelinks(fsys fs.FS) ([]SitelinkRow, error) {
 	records, err := ReadCSV(fsys, SitelinksPath, sitelinksHeader)
 	if err != nil {
 		return nil, err
@@ -109,9 +109,9 @@ func ReadSitelinks(fsys fs.FS) ([]SitelinkRow, error) {
 	return rows, nil
 }
 
-// TopSites returns a country's heritage sites with the most sitelinks, ties by the lower Q number, at most
-// TopSitesPerCountry, in rank order; the fetch script ranks them alike.
-func TopSites(heritage []HeritageRow, code string) []HeritageRow {
+// topSites returns a country's heritage sites with the most sitelinks, ties by the lower Q number, at most
+// topSitesPerCountry, in rank order; the fetch script ranks them alike.
+func topSites(heritage []HeritageRow, code string) []HeritageRow {
 	var sites []HeritageRow
 	for _, h := range heritage {
 		if h.Code == code {
@@ -121,13 +121,13 @@ func TopSites(heritage []HeritageRow, code string) []HeritageRow {
 	slices.SortFunc(sites, func(a, b HeritageRow) int {
 		return cmp.Or(cmp.Compare(b.Sitelinks, a.Sitelinks), cmp.Compare(qNumber(a.Site), qNumber(b.Site)))
 	})
-	return sites[:min(len(sites), TopSitesPerCountry)]
+	return sites[:min(len(sites), topSitesPerCountry)]
 }
 
 func qNumber(qid string) int {
 	n, err := strconv.Atoi(strings.TrimPrefix(qid, "Q"))
 	if err != nil {
-		panic(err) // ReadHeritage checked every QID
+		panic(err) // readHeritage checked every QID
 	}
 	return n
 }
@@ -159,7 +159,7 @@ func Statements(f Files) map[string][]Statement {
 		}
 	}
 	for code := range items {
-		for _, h := range TopSites(f.Heritage, code) {
+		for _, h := range topSites(f.Heritage, code) {
 			if h.Label.De != "" && h.Label.En != "" {
 				add(code, Statement{Ref: Ref{h.Site, PropHeritage, WorldHeritageSite}, SubjectLabel: h.Label})
 			}

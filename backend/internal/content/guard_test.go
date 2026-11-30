@@ -57,7 +57,7 @@ func pool(cat *country.Catalogue, code string) country.Country {
 
 func TestCardValueGuard(t *testing.T) {
 	cat := testCatalogue()
-	guard := NewCardValueGuard(cat)
+	guard := newCardValueGuard(cat)
 	tests := []struct {
 		name   string
 		target string
