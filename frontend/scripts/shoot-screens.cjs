@@ -185,10 +185,11 @@ async function main() {
   });
   await server.listen();
   const base = server.resolvedUrls.local[0];
-  const browser = await chromium.launch();
   const failures = [];
   const written = [];
+  let browser;
   try {
+    browser = await chromium.launch();
     for (const shot of shots) {
       const { id, theme, size } = shot;
       const file = path.join(
@@ -204,7 +205,7 @@ async function main() {
       }
     }
   } finally {
-    await browser.close();
+    await browser?.close();
     await server.close();
   }
   process.stdout.write(`${written.length} PNGs in ${outDir}\n`);
