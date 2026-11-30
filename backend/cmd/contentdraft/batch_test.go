@@ -199,6 +199,25 @@ func TestDraftBatch(t *testing.T) {
 		}
 	})
 
+	t.Run("malformed model reply stops batch", func(t *testing.T) {
+		files, cat := batchFixture()
+		de := plan(t, files, cat, []string{"DE"})
+		for _, tt := range []struct{ reply, want string }{
+			{reply: recorded(t, "de-truncated.json"), want: "the call for DE failed, so the batch stops: the reply does not fit the schema: invalid character '\\n' in string"},
+			{reply: `{"drafts": [], "note": "extra"}`, want: `the call for DE failed, so the batch stops: the reply does not fit the schema: json: unknown field "note"`},
+			{reply: `{"drafts": []} {}`, want: "the call for DE failed, so the batch stops: the reply holds data after its object"},
+			{reply: `{}`, want: "the call for DE failed, so the batch stops: the reply has no drafts array"},
+		} {
+			saved, _, err := batchWith(files, de, func(context.Context, request) (string, error) { return tt.reply, nil })
+			if err == nil || err.Error() != tt.want {
+				t.Errorf("reply %.30q: error %v, want %s", tt.reply, err, tt.want)
+			}
+			if saved != nil {
+				t.Errorf("reply %.30q: the failed call saved the drafted file", tt.reply)
+			}
+		}
+	})
+
 	t.Run("bad anchor dropped", func(t *testing.T) {
 		var log string
 		for _, reply := range []string{"ml-bad-anchor.json", "ml-own-item.json"} {
