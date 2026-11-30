@@ -54,16 +54,24 @@ func requireReason(p *problems, name, reason string) {
 	}
 }
 
+type labelKey struct{ kind, label string }
+
 // validate checks every entry against the schema and the cross-entry invariants.
 func validate(ds country.Dataset, p *problems) {
-	countries := ds.Countries
-	byCode := make(map[string]country.Country, len(countries))
-	for _, c := range countries {
+	byCode := make(map[string]country.Country, len(ds.Countries))
+	for _, c := range ds.Countries {
 		byCode[c.Code] = c
 	}
-	type labelKey struct{ kind, label string }
+	owner := validateCountries(ds, byCode, p)
+	validateBorders(ds.Countries, byCode, p)
+	validateCallingCodes(ds.Countries, p)
+	validateLanguageLabels(ds.Labels.Languages, owner, p)
+}
+
+// validateCountries checks each entry's schema, labels, lookalikes and language statuses, and returns the country that holds each name and capital label.
+func validateCountries(ds country.Dataset, byCode map[string]country.Country, p *problems) map[labelKey]string {
 	owner := map[labelKey]string{}
-	for _, c := range countries {
+	for _, c := range ds.Countries {
 		if !codeRe.MatchString(c.Code) {
 			p.add("%s: code is not an upper-case alpha-2 code", c.Code)
 		}
@@ -108,7 +116,11 @@ func validate(ds country.Dataset, p *problems) {
 			}
 		}
 	}
-	// Borders are symmetric, and so are blocked borders; no pair is both.
+	return owner
+}
+
+// validateBorders checks that borders are symmetric, and so are blocked borders; no pair is both.
+func validateBorders(countries []country.Country, byCode map[string]country.Country, p *problems) {
 	for _, c := range countries {
 		for _, l := range []struct {
 			name   string
@@ -133,7 +145,11 @@ func validate(ds country.Dataset, p *problems) {
 			}
 		}
 	}
-	// +1 is the only calling code with several holders; a blocked calling code is never the country's own.
+}
+
+// validateCallingCodes checks that +1 is the only calling code with several holders and that a blocked calling
+// code is never the country's own.
+func validateCallingCodes(countries []country.Country, p *problems) {
 	holders := map[string][]string{}
 	for _, c := range countries {
 		if c.CallingCode != "" {
@@ -148,9 +164,12 @@ func validate(ds country.Dataset, p *problems) {
 			p.add("calling code %s has several holders %v; only +1 may", code, h)
 		}
 	}
-	// A language option named like a country reads as that country and gives it away.
-	for _, code := range slices.Sorted(maps.Keys(ds.Labels.Languages)) {
-		l := ds.Labels.Languages[code]
+}
+
+// validateLanguageLabels reports a language label named like a country: the option reads as that country and gives it away.
+func validateLanguageLabels(languages map[string]country.LanguageLabel, owner map[labelKey]string, p *problems) {
+	for _, code := range slices.Sorted(maps.Keys(languages)) {
+		l := languages[code]
 		for _, k := range []labelKey{{"country de", l.De}, {"country en", l.En}} {
 			if holder, ok := owner[k]; ok {
 				p.add("language %s: label %q is the country name of %s", code, k.label, holder)
