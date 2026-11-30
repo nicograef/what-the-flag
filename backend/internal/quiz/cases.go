@@ -17,7 +17,7 @@ type Case struct {
 // Cases enumerates the question space: every type with every pool target and, for a prompt type, every prompt.
 func Cases(cat Catalogue) []Case {
 	pool := cat.Pool()
-	var cases []Case
+	cases := make([]Case, 0, len(Types)*len(pool))
 	for _, t := range Types {
 		for i := range pool {
 			cases = append(cases, targetCases(cat, pool, t, &pool[i])...)

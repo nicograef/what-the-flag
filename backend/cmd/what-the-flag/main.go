@@ -1,3 +1,4 @@
+// Command what-the-flag serves the quiz API on :8080 over the Postgres database the DB_HOST and POSTGRES_* variables name.
 package main
 
 import (

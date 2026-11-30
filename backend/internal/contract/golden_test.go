@@ -10,7 +10,7 @@ import (
 	"github.com/nicograef/what-the-flag/internal/quiz"
 )
 
-// update rewrites the golden files: go test -tags=integration ./internal/contract -update
+// update rewrites the golden files when the contract tests run with -update.
 var update = flag.Bool("update", false, "rewrite the golden files in testdata")
 
 // pinned replaces the non-null values that differ between test runs; the frontend schemas must still accept them.

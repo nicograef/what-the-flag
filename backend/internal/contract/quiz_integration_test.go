@@ -502,9 +502,9 @@ func TestRunErrors(t *testing.T) {
 }
 
 // answerWrong ends a run with a wrong answer at position.
-func answerWrong(t *testing.T, c *client, runID string, position int) outcome {
+func answerWrong(t *testing.T, c *client, runID string, position int) {
 	t.Helper()
-	return answer(t, c, runID, position, new((correctOption(t, runID, position)+1)%4))
+	answer(t, c, runID, position, new((correctOption(t, runID, position)+1)%4))
 }
 
 func TestStartFromShare(t *testing.T) {

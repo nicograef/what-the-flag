@@ -344,8 +344,9 @@ func (f fakeCatalogue) Family(_ country.LabelKind, code string) string { return 
 
 // fivePool is a catalogue of AA to EE in the given regions; AA's flag looks like every other.
 func fivePool(regions ...string) fakeCatalogue {
-	var cat fakeCatalogue
-	for i, code := range []string{"AA", "BB", "CC", "DD", "EE"} {
+	codes := []string{"AA", "BB", "CC", "DD", "EE"}
+	cat := make(fakeCatalogue, 0, len(codes))
+	for i, code := range codes {
 		c := country.Country{
 			Code:       code,
 			Name:       country.Names{De: "N" + code, En: "N" + code},
@@ -439,7 +440,7 @@ func fiveCountries(t *testing.T) {
 		cat := fivePool("R1", "R2", "R3", "R4", "R5")
 		for seed := range uint64(20) {
 			rnd := newRand(seed)
-			var stored []Question
+			stored := make([]Question, 0, 3*len(cat))
 			for range 3 * len(cat) {
 				q, err := Generate(cat, stored, rnd)
 				if err != nil {

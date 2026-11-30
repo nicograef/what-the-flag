@@ -7,6 +7,7 @@ import "github.com/nicograef/what-the-flag/internal/country"
 // Attr is one attribute a question prompts with or asks for.
 type Attr string
 
+// The attributes a question can show or ask for.
 const (
 	AttrName     Attr = "name"
 	AttrFlag     Attr = "flag"

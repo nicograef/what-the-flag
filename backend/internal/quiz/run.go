@@ -12,6 +12,7 @@ const (
 // EndReason says why a run ended; it is empty while the run plays.
 type EndReason string
 
+// The end reasons: a wrong answer, or no answer within Limit plus Grace.
 const (
 	EndWrong   EndReason = "wrong"
 	EndTimeout EndReason = "timeout"
