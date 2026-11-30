@@ -57,6 +57,7 @@ type question struct {
 	shown
 	Deadline time.Time `json:"deadline"`
 	LimitMs  int64     `json:"limitMs"`
+	GraceMs  int64     `json:"graceMs"`
 }
 
 type result struct {
@@ -148,7 +149,8 @@ func (p *presenter) state(st quiz.RunState) (runState, error) {
 		if err != nil {
 			return runState{}, err
 		}
-		out.Question = &question{shown: q, Deadline: st.Question.Deadline, LimitMs: quiz.Limit.Milliseconds()}
+		out.Question = &question{shown: q, Deadline: st.Question.Deadline, LimitMs: quiz.Limit.Milliseconds(),
+			GraceMs: quiz.Grace.Milliseconds()}
 	}
 	if st.Result != nil {
 		out.Status = "finished"

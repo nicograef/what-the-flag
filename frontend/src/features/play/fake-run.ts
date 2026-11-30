@@ -117,6 +117,7 @@ export function fakeRun(
           position: run.score,
           deadline,
           limitMs: 15_000,
+          graceMs: 2000,
         },
         result: null,
       };

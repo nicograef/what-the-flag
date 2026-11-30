@@ -25,8 +25,6 @@ interface LoadedRun {
   receivedAt: number;
 }
 
-/** How long past the deadline the server still accepts an answer. */
-const graceMs = 2000;
 /** How long the next state may load after a reveal before the screen says it is coming. */
 const slowNextMs = 500;
 /** The waits between retries of an answer lost to the network. */
@@ -190,7 +188,7 @@ export function useRun(
       data.receivedAt +
       Date.parse(question.deadline) -
       Date.parse(data.state.serverNow) +
-      graceMs;
+      question.graceMs;
   });
 
   // The first state after mount tells whether this mount resumed a question whose clock ran.

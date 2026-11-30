@@ -43,6 +43,7 @@ type question struct {
 	Options  [4]item   `json:"options"`
 	Deadline time.Time `json:"deadline"`
 	LimitMs  int64     `json:"limitMs"`
+	GraceMs  int64     `json:"graceMs"`
 }
 
 type missed struct {

@@ -57,12 +57,13 @@ const questionSchema = z.object({
   options: z.tuple([itemSchema, itemSchema, itemSchema, itemSchema]),
   deadline: z.iso.datetime({ offset: true }),
   limitMs: z.int().check(z.positive()),
+  graceMs: z.int().check(z.positive()),
 });
 
 export type Question = z.infer<typeof questionSchema>;
 
 const missedSchema = z.extend(
-  z.omit(questionSchema, { deadline: true, limitMs: true }),
+  z.omit(questionSchema, { deadline: true, limitMs: true, graceMs: true }),
   {
     correctOption: optionIndexSchema,
     chosenOption: z.nullable(optionIndexSchema),
