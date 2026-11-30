@@ -2,6 +2,7 @@
 // Playwright comes through NODE_PATH, which only CommonJS honours.
 const fs = require("node:fs");
 const path = require("node:path");
+const { inspect } = require("node:util");
 const { chromium } = require("playwright");
 
 const sizes = [
@@ -33,8 +34,8 @@ async function result(page, wrong) {
 /** Scrolls the result to its end, where the sticky actions no longer cover the did-you-know card. */
 async function toEnd(page) {
   await page.evaluate(() => {
-    const main = document.querySelector("main");
-    if (main) main.scrollTop = main.scrollHeight;
+    const scroller = document.querySelector("main");
+    if (scroller) scroller.scrollTop = scroller.scrollHeight;
   });
   await page.waitForTimeout(100);
 }
@@ -48,15 +49,17 @@ function nativeShare(outcome) {
       }
     : () => {
         Object.defineProperty(navigator, "share", {
-          value: async () => {
-            throw new DOMException("denied", "NotAllowedError");
-          },
+          value: () =>
+            Promise.reject(new DOMException("denied", "NotAllowedError")),
         });
         Object.defineProperty(navigator, "canShare", { value: () => true });
       };
 }
 
-/** Opens the record's share sheet after `prepare` ran in the page, past the paint and the rise. */
+/**
+ * Opens the record's share sheet after `prepare` ran in the page, past the paint and the rise.
+ * @param {() => void} [prepare]
+ */
 async function shareSheet(page, prepare) {
   await result(page, "Forint");
   if (prepare) await page.evaluate(prepare);
@@ -111,7 +114,9 @@ const steps = {
     }),
   "share-sheet-paint-failed": (page) =>
     shareSheet(page, () => {
-      HTMLCanvasElement.prototype.toBlob = (done) => done(null);
+      HTMLCanvasElement.prototype.toBlob = (done) => {
+        done(null);
+      };
     }),
   "share-sheet-copied": async (page) => {
     await shareSheet(page, () => {
@@ -132,12 +137,41 @@ const steps = {
   privacy: async () => {},
 };
 
+/**
+ * Shoots one screen in one theme and size into `file`, throwing on a page error.
+ * @param {string} base
+ * @param {{ id: string, theme: string, size: { width: number, height: number } }} shot
+ * @param {string} file
+ */
+async function shoot(browser, base, shot, file) {
+  const { id, theme, size } = shot;
+  const page = await browser.newPage({ viewport: size });
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  try {
+    await page.emulateMedia({ colorScheme: theme });
+    await page.goto(`${base}scripts/screens.html?screen=${id}`);
+    await page.locator("#root > *").first().waitFor({ timeout: 10_000 });
+    await steps[id](page);
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(150);
+    if (errors.length > 0) throw new Error(errors.join("; "));
+    await page.screenshot({ path: file, fullPage: true });
+    if (!fs.existsSync(file)) throw new Error("no PNG written");
+  } finally {
+    await page.close();
+  }
+}
+
 async function main() {
   const [outName, ...only] = process.argv.slice(2);
   if (!outName) throw new Error("usage: shoot-screens.cjs <out-dir> [ids…]");
   const unknown = only.filter((id) => !(id in steps));
   if (unknown.length > 0) throw new Error(`unknown ids: ${unknown.join(" ")}`);
   const ids = only.length > 0 ? only : Object.keys(steps);
+  const shots = ids.flatMap((id) =>
+    themes.flatMap((theme) => sizes.map((size) => ({ id, theme, size }))),
+  );
   const outDir = path.join("/tmp/wtf-ui", outName);
   fs.mkdirSync(outDir, { recursive: true });
 
@@ -155,50 +189,33 @@ async function main() {
   const failures = [];
   const written = [];
   try {
-    for (const id of ids) {
-      for (const theme of themes) {
-        for (const size of sizes) {
-          const file = path.join(
-            outDir,
-            `${id}-${theme}-${size.width}x${size.height}.png`,
-          );
-          const page = await browser.newPage({ viewport: size });
-          const errors = [];
-          page.on("pageerror", (error) => errors.push(error.message));
-          try {
-            await page.emulateMedia({ colorScheme: theme });
-            await page.goto(`${base}scripts/screens.html?screen=${id}`);
-            await page
-              .locator("#root > *")
-              .first()
-              .waitFor({ timeout: 10_000 });
-            await steps[id](page);
-            await page.evaluate(() => document.fonts.ready);
-            await page.waitForTimeout(150);
-            if (errors.length > 0) throw new Error(errors.join("; "));
-            await page.screenshot({ path: file, fullPage: true });
-            if (!fs.existsSync(file)) throw new Error("no PNG written");
-            written.push(file);
-          } catch (error) {
-            failures.push(`${path.basename(file)}: ${error.message}`);
-          } finally {
-            await page.close();
-          }
-        }
+    for (const shot of shots) {
+      const { id, theme, size } = shot;
+      const file = path.join(
+        outDir,
+        `${id}-${theme}-${size.width}x${size.height}.png`,
+      );
+      try {
+        // oxlint-disable-next-line no-await-in-loop -- one page at a time keeps the shots' timings steady.
+        await shoot(browser, base, shot, file);
+        written.push(file);
+      } catch (error) {
+        failures.push(`${path.basename(file)}: ${error.message}`);
       }
     }
   } finally {
     await browser.close();
     await server.close();
   }
-  console.log(`${written.length} PNGs in ${outDir}`);
+  process.stdout.write(`${written.length} PNGs in ${outDir}\n`);
   if (failures.length > 0) {
-    console.error(failures.join("\n"));
-    process.exit(1);
+    process.stderr.write(`${failures.join("\n")}\n`);
+    process.exitCode = 1;
   }
 }
 
+// oxlint-disable-next-line unicorn/prefer-top-level-await -- CommonJS has no top-level await.
 main().catch((error) => {
-  console.error(error);
-  process.exit(1);
+  process.stderr.write(`${inspect(error)}\n`);
+  process.exitCode = 1;
 });

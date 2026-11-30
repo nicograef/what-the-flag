@@ -57,6 +57,16 @@
       // UI components export their class builders; Fast Refresh reloads these modules whole.
       "files": ["src/components/ui/**"],
       "rules": { "react/only-export-components": "off" }
+    },
+    {
+      // Playwright comes through NODE_PATH and is no dependency, so its values have no types here.
+      "files": ["scripts/**"],
+      "rules": {
+        "typescript/no-unsafe-assignment": "off",
+        "typescript/no-unsafe-call": "off",
+        "typescript/no-unsafe-member-access": "off",
+        "typescript/no-unsafe-return": "off"
+      }
     }
   ]
 }
