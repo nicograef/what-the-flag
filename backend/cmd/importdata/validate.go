@@ -75,19 +75,7 @@ func validateCountries(ds country.Dataset, byCode map[string]country.Country, p 
 		if !codeRe.MatchString(c.Code) {
 			p.add("%s: code is not an upper-case alpha-2 code", c.Code)
 		}
-		for _, k := range []labelKey{
-			{"country de", c.Name.De}, {"country en", c.Name.En},
-			{"primary-capital de", c.Capital.De}, {"primary-capital en", c.Capital.En},
-		} {
-			if k.label == "" {
-				p.add("%s: no %s label", c.Code, k.kind)
-				continue
-			}
-			if prev, ok := owner[k]; ok {
-				p.add("%s and %s share the %s label %q", prev, c.Code, k.kind, k.label)
-			}
-			owner[k] = c.Code
-		}
+		claimLabels(c, owner, p)
 		if _, ok := ds.Labels.Regions[c.Region]; !ok {
 			p.add("%s: region %q is not one of %v", c.Code, c.Region, slices.Sorted(maps.Keys(regionLabels)))
 		}
@@ -102,21 +90,42 @@ func validateCountries(ds country.Dataset, byCode map[string]country.Country, p 
 				p.add("%s: lookalike %s does not list it back", c.Code, other)
 			}
 		}
-		// Each language has one status per country: official, regional or blocked.
-		status := map[string]string{}
-		for _, l := range []struct {
-			name  string
-			codes []string
-		}{{"languages", c.Languages}, {"regionalLanguages", c.RegionalLanguages}, {"blockedLanguages", c.BlockedLanguages}} {
-			for _, lang := range l.codes {
-				if prev, ok := status[lang]; ok {
-					p.add("%s: language %s is in both %s and %s", c.Code, lang, prev, l.name)
-				}
-				status[lang] = l.name
-			}
-		}
+		validateLanguageStatuses(c, p)
 	}
 	return owner
+}
+
+// claimLabels records c as the owner of its name and capital labels, reporting an empty or shared one.
+func claimLabels(c country.Country, owner map[labelKey]string, p *problems) {
+	for _, k := range []labelKey{
+		{"country de", c.Name.De}, {"country en", c.Name.En},
+		{"primary-capital de", c.Capital.De}, {"primary-capital en", c.Capital.En},
+	} {
+		if k.label == "" {
+			p.add("%s: no %s label", c.Code, k.kind)
+			continue
+		}
+		if prev, ok := owner[k]; ok {
+			p.add("%s and %s share the %s label %q", prev, c.Code, k.kind, k.label)
+		}
+		owner[k] = c.Code
+	}
+}
+
+// validateLanguageStatuses checks that each language has one status per country: official, regional or blocked.
+func validateLanguageStatuses(c country.Country, p *problems) {
+	status := map[string]string{}
+	for _, l := range []struct {
+		name  string
+		codes []string
+	}{{"languages", c.Languages}, {"regionalLanguages", c.RegionalLanguages}, {"blockedLanguages", c.BlockedLanguages}} {
+		for _, lang := range l.codes {
+			if prev, ok := status[lang]; ok {
+				p.add("%s: language %s is in both %s and %s", c.Code, lang, prev, l.name)
+			}
+			status[lang] = l.name
+		}
+	}
 }
 
 // validateBorders checks that borders are symmetric, and so are blocked borders; no pair is both.

@@ -29,99 +29,26 @@ var mledozeSource = country.Source{Name: "mledoze/countries", URL: "https://gith
 // landlocked flags and the vendored Wikidata geography, so equal inputs give equal facts.
 // It returns the warn lines of the geography values it skips, and the problems that fail the derive stage.
 func deriveFacts(src sources, ds country.Dataset) ([]content.Item, []string, []string) {
-	var p problems
-	mledoze := map[string]mledozeCountry{}
-	for _, m := range src.mledoze {
-		mledoze[m.Code] = m
-	}
-	byCode := map[string]country.Country{}
-	for _, c := range ds.Countries {
-		byCode[c.Code] = c
-		if mledoze[c.Code].Area <= 0 {
-			p.add("%s: mledoze gives no area", c.Code)
-		}
-	}
-	germany, ok := byCode["DE"]
-	if !ok {
-		p.add("DE is not in the pool, so no area compares with it")
-	}
+	mledoze, p := mledozeAreas(src, ds)
 	if len(p) > 0 {
 		return nil, nil, p
 	}
 
 	items, warnings := deriveGeography(src.content.Geography, ds.Countries)
-	add := func(c country.Country, kind, de, en string, basis map[string]string) {
-		items = append(items, newFact(c, kind, de, en, mledozeSource, basis))
-	}
-	areaText := func(area float64) string { return strconv.FormatFloat(area, 'f', -1, 64) }
 	ranks := areaRanks(ds.Countries, mledoze)
 	for _, c := range ds.Countries {
 		m := mledoze[c.Code]
 		if m.Landlocked {
-			add(c, content.KindLandlocked, "Binnenstaat: kein Zugang zum offenen Meer.", "landlocked: no access to the open sea.",
-				map[string]string{"landlocked": "true"})
-			doubly := len(c.Borders) > 0
-			for _, b := range c.Borders {
-				doubly = doubly && mledoze[b].Landlocked
-			}
-			if doubly {
-				add(c, content.KindDoublyLandlocked,
-					"doppelter Binnenstaat: Auch alle Nachbarländer haben keinen Zugang zum offenen Meer.",
-					"doubly landlocked: every neighbour is landlocked too.",
-					map[string]string{"landlocked": "true", "landlockedNeighbours": strings.Join(c.Borders, " ")})
-			}
+			items = append(items, landlockedFacts(c, mledoze)...)
 		}
-
 		if r, ok := ranks[c.Code]; ok {
-			basis := map[string]string{"area": areaText(m.Area), r.order + "Rank": strconv.Itoa(r.rank), "band": strconv.Itoa(r.band)}
-			de, en := map[string]string{"largest": "größte", "smallest": "kleinste"}[r.order], r.order
-			if r.band == 1 {
-				add(c, content.KindAreaRank, "Fläche: "+de+"s Land der Welt.", "area: the "+en+" country in the world.", basis)
-			} else {
-				add(c, content.KindAreaRank,
-					fmt.Sprintf("Fläche: eines der %s %sn Länder der Welt.", content.FormatNumber("de", float64(r.band), 0), de),
-					fmt.Sprintf("area: one of the %s %s countries in the world.", content.FormatNumber("en", float64(r.band), 0), en), basis)
-			}
+			items = append(items, areaRankFact(c, m, r))
 		}
-
 		// A neighbour's text names Germany, a learning-card value of it, so the card-value guard would block it.
-		if c.Code != germany.Code && !slices.Contains(c.Borders, germany.Code) {
-			ratio := m.Area / mledoze[germany.Code].Area
-			basis := map[string]string{"area": areaText(m.Area), "germanyArea": areaText(mledoze[germany.Code].Area)}
-			switch {
-			case ratio >= 2:
-				basis["ratio"] = strconv.FormatFloat(ratio, 'f', 4, 64)
-				add(c, content.KindAreaVsGermany,
-					"Fläche: etwa "+ratioText("de", ratio)+"-mal so groß wie Deutschland.",
-					"area: about "+ratioText("en", ratio)+" times the size of Germany.", basis)
-			case ratio <= 0.5:
-				basis["ratio"] = strconv.FormatFloat(1/ratio, 'f', 4, 64)
-				add(c, content.KindAreaVsGermany,
-					"Fläche: Deutschland ist etwa "+ratioText("de", 1/ratio)+"-mal so groß.",
-					"area: Germany is about "+ratioText("en", 1/ratio)+" times its size.", basis)
-			}
+		if c.Code != "DE" && !slices.Contains(c.Borders, "DE") {
+			items = append(items, areaVsGermanyFacts(c, m, mledoze["DE"])...)
 		}
-
-		if len(c.Currencies) == 1 {
-			cur := c.Currencies[0]
-			others := otherHolders(ds.Countries, c.Code, func(o country.Country) bool { return slices.Contains(o.Currencies, cur) })
-			if n := len(others); n > 0 {
-				de, en := shared(n, "wird auch in einem weiteren Land verwendet.", "wird auch in %s weiteren Ländern verwendet.",
-					"also used in one other country.", "also used in %s other countries.")
-				add(c, content.KindCurrencyShared, "Währung: "+de, "currency: "+en,
-					map[string]string{"currency": cur, "alsoIn": strings.Join(others, " "), "count": strconv.Itoa(n)})
-			}
-		}
-
-		if c.CallingCode != "" {
-			others := otherHolders(ds.Countries, c.Code, func(o country.Country) bool { return o.CallingCode == c.CallingCode })
-			if n := len(others); n > 0 {
-				de, en := shared(n, "geteilt mit einem weiteren Land.", "geteilt mit %s weiteren Ländern.",
-					"shared with one other country.", "shared with %s other countries.")
-				add(c, content.KindCallingCodeShared, "Landesvorwahl: "+de, "calling code: "+en,
-					map[string]string{"callingCode": c.CallingCode, "sharedWith": strings.Join(others, " "), "count": strconv.Itoa(n)})
-			}
-		}
+		items = append(items, sharedFacts(c, ds.Countries)...)
 	}
 
 	for _, it := range items {
@@ -133,6 +60,103 @@ func deriveFacts(src sources, ds country.Dataset) ([]content.Item, []string, []s
 	}
 	slices.SortFunc(items, func(a, b content.Item) int { return strings.Compare(a.ID, b.ID) })
 	return items, warnings, p
+}
+
+// mledozeAreas indexes mledoze by code and reports a pool country without an area, or a pool without Germany.
+func mledozeAreas(src sources, ds country.Dataset) (map[string]mledozeCountry, problems) {
+	var p problems
+	mledoze := map[string]mledozeCountry{}
+	for _, m := range src.mledoze {
+		mledoze[m.Code] = m
+	}
+	hasGermany := false
+	for _, c := range ds.Countries {
+		hasGermany = hasGermany || c.Code == "DE"
+		if mledoze[c.Code].Area <= 0 {
+			p.add("%s: mledoze gives no area", c.Code)
+		}
+	}
+	if !hasGermany {
+		p.add("DE is not in the pool, so no area compares with it")
+	}
+	return mledoze, p
+}
+
+func areaText(area float64) string { return strconv.FormatFloat(area, 'f', -1, 64) }
+
+// landlockedFacts renders a landlocked country's landlocked fact and, when every neighbour is landlocked too,
+// its doubly-landlocked fact.
+func landlockedFacts(c country.Country, mledoze map[string]mledozeCountry) []content.Item {
+	items := []content.Item{newFact(c, content.KindLandlocked, "Binnenstaat: kein Zugang zum offenen Meer.",
+		"landlocked: no access to the open sea.", mledozeSource, map[string]string{"landlocked": "true"})}
+	doubly := len(c.Borders) > 0
+	for _, b := range c.Borders {
+		doubly = doubly && mledoze[b].Landlocked
+	}
+	if doubly {
+		items = append(items, newFact(c, content.KindDoublyLandlocked,
+			"doppelter Binnenstaat: Auch alle Nachbarländer haben keinen Zugang zum offenen Meer.",
+			"doubly landlocked: every neighbour is landlocked too.", mledozeSource,
+			map[string]string{"landlocked": "true", "landlockedNeighbours": strings.Join(c.Borders, " ")}))
+	}
+	return items
+}
+
+// areaRankFact renders a country's place among the largest or smallest countries.
+func areaRankFact(c country.Country, m mledozeCountry, r areaRank) content.Item {
+	basis := map[string]string{"area": areaText(m.Area), r.order + "Rank": strconv.Itoa(r.rank), "band": strconv.Itoa(r.band)}
+	de, en := map[string]string{"largest": "größte", "smallest": "kleinste"}[r.order], r.order
+	if r.band == 1 {
+		return newFact(c, content.KindAreaRank, "Fläche: "+de+"s Land der Welt.", "area: the "+en+" country in the world.", mledozeSource, basis)
+	}
+	return newFact(c, content.KindAreaRank,
+		fmt.Sprintf("Fläche: eines der %s %sn Länder der Welt.", content.FormatNumber("de", float64(r.band), 0), de),
+		fmt.Sprintf("area: one of the %s %s countries in the world.", content.FormatNumber("en", float64(r.band), 0), en),
+		mledozeSource, basis)
+}
+
+// areaVsGermanyFacts compares a country's area with Germany's when one is at least twice the other.
+func areaVsGermanyFacts(c country.Country, m, germany mledozeCountry) []content.Item {
+	ratio := m.Area / germany.Area
+	basis := map[string]string{"area": areaText(m.Area), "germanyArea": areaText(germany.Area)}
+	switch {
+	case ratio >= 2:
+		basis["ratio"] = strconv.FormatFloat(ratio, 'f', 4, 64)
+		return []content.Item{newFact(c, content.KindAreaVsGermany,
+			"Fläche: etwa "+ratioText("de", ratio)+"-mal so groß wie Deutschland.",
+			"area: about "+ratioText("en", ratio)+" times the size of Germany.", mledozeSource, basis)}
+	case ratio <= 0.5:
+		basis["ratio"] = strconv.FormatFloat(1/ratio, 'f', 4, 64)
+		return []content.Item{newFact(c, content.KindAreaVsGermany,
+			"Fläche: Deutschland ist etwa "+ratioText("de", 1/ratio)+"-mal so groß.",
+			"area: Germany is about "+ratioText("en", 1/ratio)+" times its size.", mledozeSource, basis)}
+	}
+	return nil
+}
+
+// sharedFacts renders the facts of a sole currency and a calling code that other pool countries share.
+func sharedFacts(c country.Country, countries []country.Country) []content.Item {
+	var items []content.Item
+	if len(c.Currencies) == 1 {
+		cur := c.Currencies[0]
+		others := otherHolders(countries, c.Code, func(o country.Country) bool { return slices.Contains(o.Currencies, cur) })
+		if n := len(others); n > 0 {
+			de, en := shared(n, "wird auch in einem weiteren Land verwendet.", "wird auch in %s weiteren Ländern verwendet.",
+				"also used in one other country.", "also used in %s other countries.")
+			items = append(items, newFact(c, content.KindCurrencyShared, "Währung: "+de, "currency: "+en, mledozeSource,
+				map[string]string{"currency": cur, "alsoIn": strings.Join(others, " "), "count": strconv.Itoa(n)}))
+		}
+	}
+	if c.CallingCode != "" {
+		others := otherHolders(countries, c.Code, func(o country.Country) bool { return o.CallingCode == c.CallingCode })
+		if n := len(others); n > 0 {
+			de, en := shared(n, "geteilt mit einem weiteren Land.", "geteilt mit %s weiteren Ländern.",
+				"shared with one other country.", "shared with %s other countries.")
+			items = append(items, newFact(c, content.KindCallingCodeShared, "Landesvorwahl: "+de, "calling code: "+en, mledozeSource,
+				map[string]string{"callingCode": c.CallingCode, "sharedWith": strings.Join(others, " "), "count": strconv.Itoa(n)}))
+		}
+	}
+	return items
 }
 
 // newFact returns a derived fact whose text opens with the country's name before a dash.
@@ -154,7 +178,7 @@ func wikidataSource(qid string) country.Source {
 // It skips a property with several values or a point with several elevations, a lowest point below landFloor,
 // which lies under the sea, and a point without a de or en label, and returns one warn line per kind of skip.
 func deriveGeography(rows []content.GeographyRow, countries []country.Country) (items []content.Item, warnings []string) {
-	var several, undersea, unlabelled []string
+	var skips geographySkips
 	byKey := map[[2]string][]content.GeographyRow{}
 	for _, r := range rows {
 		k := [2]string{r.Code, r.Property}
@@ -162,73 +186,88 @@ func deriveGeography(rows []content.GeographyRow, countries []country.Country) (
 	}
 	for _, c := range countries {
 		for _, prop := range []string{content.PropHighestPoint, content.PropLowestPoint, content.PropDrivingSide} {
-			rs := byKey[[2]string{c.Code, prop}]
-			if len(rs) == 0 {
-				continue
+			if it, ok := skips.fact(c, prop, byKey[[2]string{c.Code, prop}]); ok {
+				items = append(items, it)
 			}
-			if len(rs) > 1 {
-				what := c.Code + " " + prop
-				if !slices.ContainsFunc(rs, func(r content.GeographyRow) bool { return r.Item != rs[0].Item }) {
-					what += " elevation"
-				}
-				several = append(several, what)
-				continue
-			}
-			r := rs[0]
-			if prop == content.PropDrivingSide {
-				if r.Item == content.LeftHandTraffic {
-					items = append(items, newFact(c, content.KindDrivingSide, "Straßenverkehr: Hier fährt man links.",
-						"traffic: drives on the left.", wikidataSource(r.Country), map[string]string{"drivingSide": r.Item}))
-				}
-				continue
-			}
-			if r.Elevation == "" {
-				continue
-			}
-			elevation, err := strconv.ParseFloat(r.Elevation, 64)
-			if err != nil {
-				panic(err) // content.ReadGeography parsed it
-			}
-			// Elevations show as whole metres, so a lowest point needs one whole metre below sea level.
-			metres := math.Round(elevation)
-			if prop == content.PropLowestPoint && metres >= 0 {
-				continue
-			}
-			if prop == content.PropLowestPoint && elevation < landFloor {
-				undersea = append(undersea, c.Code+" "+prop+" "+r.Item+" ("+r.Elevation+" m)")
-				continue
-			}
-			if r.Label.De == "" || r.Label.En == "" {
-				unlabelled = append(unlabelled, c.Code+" "+prop+" "+r.Item)
-				continue
-			}
-			basis := map[string]string{"point": r.Item, "elevation": r.Elevation}
-			if prop == content.PropHighestPoint {
-				items = append(items, newFact(c, content.KindHighestPoint,
-					"höchster Punkt: "+r.Label.De+", "+content.FormatNumber("de", metres, 0)+" m.",
-					"highest point: "+r.Label.En+", "+content.FormatNumber("en", metres, 0)+" m.", wikidataSource(r.Item), basis))
-				continue
-			}
-			basis["belowSeaLevel"] = strconv.FormatFloat(-elevation, 'f', -1, 64)
-			items = append(items, newFact(c, content.KindLowestPoint,
-				"tiefster Punkt: "+r.Label.De+", "+content.FormatNumber("de", -metres, 0)+" m unter dem Meeresspiegel.",
-				"lowest point: "+r.Label.En+", "+content.FormatNumber("en", -metres, 0)+" m below sea level.", wikidataSource(r.Item), basis))
 		}
 	}
+	return items, skips.lines()
+}
+
+// geographySkips collects the geography values deriveGeography skips, by kind of skip.
+type geographySkips struct {
+	several, undersea, unlabelled []string
+}
+
+// fact renders a country's fact from its rows of one geography property, or records why it gives none.
+func (s *geographySkips) fact(c country.Country, prop string, rs []content.GeographyRow) (content.Item, bool) {
+	if len(rs) == 0 {
+		return content.Item{}, false
+	}
+	if len(rs) > 1 {
+		what := c.Code + " " + prop
+		if !slices.ContainsFunc(rs, func(r content.GeographyRow) bool { return r.Item != rs[0].Item }) {
+			what += " elevation"
+		}
+		s.several = append(s.several, what)
+		return content.Item{}, false
+	}
+	r := rs[0]
+	if prop == content.PropDrivingSide {
+		if r.Item != content.LeftHandTraffic {
+			return content.Item{}, false
+		}
+		return newFact(c, content.KindDrivingSide, "Straßenverkehr: Hier fährt man links.",
+			"traffic: drives on the left.", wikidataSource(r.Country), map[string]string{"drivingSide": r.Item}), true
+	}
+	if r.Elevation == "" {
+		return content.Item{}, false
+	}
+	elevation, err := strconv.ParseFloat(r.Elevation, 64)
+	if err != nil {
+		panic(err) // content.ReadGeography parsed it
+	}
+	// Elevations show as whole metres, so a lowest point needs one whole metre below sea level.
+	metres := math.Round(elevation)
+	if prop == content.PropLowestPoint && metres >= 0 {
+		return content.Item{}, false
+	}
+	if prop == content.PropLowestPoint && elevation < landFloor {
+		s.undersea = append(s.undersea, c.Code+" "+prop+" "+r.Item+" ("+r.Elevation+" m)")
+		return content.Item{}, false
+	}
+	if r.Label.De == "" || r.Label.En == "" {
+		s.unlabelled = append(s.unlabelled, c.Code+" "+prop+" "+r.Item)
+		return content.Item{}, false
+	}
+	basis := map[string]string{"point": r.Item, "elevation": r.Elevation}
+	if prop == content.PropHighestPoint {
+		return newFact(c, content.KindHighestPoint,
+			"höchster Punkt: "+r.Label.De+", "+content.FormatNumber("de", metres, 0)+" m.",
+			"highest point: "+r.Label.En+", "+content.FormatNumber("en", metres, 0)+" m.", wikidataSource(r.Item), basis), true
+	}
+	basis["belowSeaLevel"] = strconv.FormatFloat(-elevation, 'f', -1, 64)
+	return newFact(c, content.KindLowestPoint,
+		"tiefster Punkt: "+r.Label.De+", "+content.FormatNumber("de", -metres, 0)+" m unter dem Meeresspiegel.",
+		"lowest point: "+r.Label.En+", "+content.FormatNumber("en", -metres, 0)+" m below sea level.", wikidataSource(r.Item), basis), true
+}
+
+// lines returns one warn line per kind of skip.
+func (s *geographySkips) lines() []string {
 	var lines []string
-	if len(several) > 0 {
+	if len(s.several) > 0 {
 		lines = append(lines, fmt.Sprintf("%d Wikidata geography values have several rows and give no fact: %s",
-			len(several), strings.Join(several, ", ")))
+			len(s.several), strings.Join(s.several, ", ")))
 	}
-	if len(undersea) > 0 {
+	if len(s.undersea) > 0 {
 		lines = append(lines, fmt.Sprintf("%d Wikidata lowest points lie below the %v m floor of dry land and give no fact: %s",
-			len(undersea), landFloor, strings.Join(undersea, ", ")))
+			len(s.undersea), landFloor, strings.Join(s.undersea, ", ")))
 	}
-	if len(unlabelled) > 0 {
+	if len(s.unlabelled) > 0 {
 		lines = append(lines, fmt.Sprintf("%d Wikidata points lack a de or en label and give no fact: %s",
-			len(unlabelled), strings.Join(unlabelled, ", ")))
+			len(s.unlabelled), strings.Join(s.unlabelled, ", ")))
 	}
-	return items, lines
+	return lines
 }
 
 // areaRank places a country in an area band: the 1, 5 or 10 largest or smallest of the pool.

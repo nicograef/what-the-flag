@@ -58,7 +58,7 @@ func build(src sources) (country.Dataset, []string) {
 	lookalikes := b.lookalikes()
 	otherRegions := b.otherRegions()
 	languages := b.codeLists("languages", b.src.overrides.Languages, func(c mledozeCountry) []string {
-		var codes []string
+		codes := make([]string, 0, len(c.Languages))
 		for _, code := range c.Languages {
 			if alias, ok := src.languageAliases[code]; ok {
 				code = alias
@@ -137,16 +137,21 @@ func (b *builder) labels(countries []country.Country) country.Labels {
 	}
 	b.languageLabels(labels.Languages)
 	b.languageFamilies(labels.Languages)
+	b.checkCurrencyUnits(labels.Currencies)
+	return labels
+}
+
+// checkCurrencyUnits reports each currency unit with an empty field or no pool country using it.
+func (b *builder) checkCurrencyUnits(used map[string]country.CurrencyLabel) {
 	for _, code := range slices.Sorted(maps.Keys(b.src.currencyUnits)) {
 		u := b.src.currencyUnits[code]
 		if u.De == "" || u.En == "" || u.Family == "" {
 			b.p.add("%s %s: de, en or family is empty in %+v", currencyUnitsPath, code, u)
 		}
-		if _, used := labels.Currencies[code]; !used {
+		if _, ok := used[code]; !ok {
 			b.p.add("%s %s: no pool country uses it", currencyUnitsPath, code)
 		}
 	}
-	return labels
 }
 
 // flagKey returns the key that names a country's flag file, from its upper-case alpha-2 code.
@@ -159,26 +164,7 @@ func flagKey(code string) string {
 // buildPool returns the sorted pool: UN members after the unMember overrides, plus poolAdditions.
 func (b *builder) buildPool() []string {
 	o := b.src.overrides
-	unMember := map[string]bool{}
-	for code, c := range b.byCode {
-		unMember[code] = c.UNMember
-	}
-	for _, code := range slices.Sorted(maps.Keys(o.UNMember)) {
-		ov := o.UNMember[code]
-		requireReason(&b.p, "unMember "+code, ov.Reason)
-		c, ok := b.byCode[code]
-		switch {
-		case !ok:
-			b.p.add("unMember %s: not a mledoze code", code)
-		case ov.Value == nil:
-			b.p.add("unMember %s: no value", code)
-		case *ov.Value == c.UNMember:
-			b.p.add("unMember %s: equals the source value %t", code, c.UNMember)
-		default:
-			unMember[code] = *ov.Value
-		}
-	}
-
+	unMember := b.unMembers()
 	var pool []string
 	for code, member := range unMember {
 		if member {
@@ -209,6 +195,30 @@ func (b *builder) buildPool() []string {
 		b.p.add("pool count is %d, want %d", len(pool), wantPool)
 	}
 	return pool
+}
+
+// unMembers returns each mledoze code's UN membership after the unMember overrides.
+func (b *builder) unMembers() map[string]bool {
+	unMember := map[string]bool{}
+	for code, c := range b.byCode {
+		unMember[code] = c.UNMember
+	}
+	ov := b.src.overrides.UNMember
+	for _, code := range slices.Sorted(maps.Keys(ov)) {
+		requireReason(&b.p, "unMember "+code, ov[code].Reason)
+		c, ok := b.byCode[code]
+		switch {
+		case !ok:
+			b.p.add("unMember %s: not a mledoze code", code)
+		case ov[code].Value == nil:
+			b.p.add("unMember %s: no value", code)
+		case *ov[code].Value == c.UNMember:
+			b.p.add("unMember %s: equals the source value %t", code, c.UNMember)
+		default:
+			unMember[code] = *ov[code].Value
+		}
+	}
+	return unMember
 }
 
 // countryNames takes English from mledoze and German from CLDR, then applies countryNames.

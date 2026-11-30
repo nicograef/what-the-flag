@@ -342,10 +342,18 @@ func readCLDR(root *os.Root, src *sources) error {
 			}
 		}
 	}
+	if src.languageAliases, err = readLanguageAliases(root); err != nil {
+		return err
+	}
+	src.territoryLanguages, err = readTerritoryLanguages(root)
+	return err
+}
 
+// readLanguageAliases reads CLDR's language aliases, each code to its replacement.
+func readLanguageAliases(root *os.Root) (map[string]string, error) {
 	raw, err := root.ReadFile(cldrAliasesPath)
 	if err != nil {
-		return err
+		return nil, err
 	}
 	var aliases struct {
 		Supplemental struct {
@@ -359,15 +367,20 @@ func readCLDR(root *os.Root, src *sources) error {
 		} `json:"supplemental"`
 	}
 	if err := json.Unmarshal(raw, &aliases); err != nil {
-		return fmt.Errorf("%s: %w", cldrAliasesPath, err)
+		return nil, fmt.Errorf("%s: %w", cldrAliasesPath, err)
 	}
-	src.languageAliases = map[string]string{}
+	out := map[string]string{}
 	for code, a := range aliases.Supplemental.Metadata.Alias.LanguageAlias {
-		src.languageAliases[code] = a.Replacement
+		out[code] = a.Replacement
 	}
+	return out, nil
+}
 
-	if raw, err = root.ReadFile(territoryInfoPath); err != nil {
-		return err
+// readTerritoryLanguages reads each territory's language population shares, in percent.
+func readTerritoryLanguages(root *os.Root) (map[string]map[string]float64, error) {
+	raw, err := root.ReadFile(territoryInfoPath)
+	if err != nil {
+		return nil, err
 	}
 	var info struct {
 		Supplemental struct {
@@ -379,23 +392,23 @@ func readCLDR(root *os.Root, src *sources) error {
 		} `json:"supplemental"`
 	}
 	if err := json.Unmarshal(raw, &info); err != nil {
-		return fmt.Errorf("%s: %w", territoryInfoPath, err)
+		return nil, fmt.Errorf("%s: %w", territoryInfoPath, err)
 	}
-	src.territoryLanguages = map[string]map[string]float64{}
+	out := map[string]map[string]float64{}
 	for territory, t := range info.Supplemental.TerritoryInfo {
 		langs := map[string]float64{}
 		for code, l := range t.LanguagePopulation {
 			share, err := strconv.ParseFloat(l.PopulationPercent, 64)
 			if err != nil {
-				return fmt.Errorf("%s: %s %s: %w", territoryInfoPath, territory, code, err)
+				return nil, fmt.Errorf("%s: %s %s: %w", territoryInfoPath, territory, code, err)
 			}
 			// CLDR splits some languages by script, as ff_Adlm and ff_Latn; the language keeps its largest share.
 			base, _, _ := strings.Cut(code, "_")
 			langs[base] = max(langs[base], share)
 		}
-		src.territoryLanguages[territory] = langs
+		out[territory] = langs
 	}
-	return nil
+	return out, nil
 }
 
 // readScripts fills the likely script of each language tag and the direction of each script.

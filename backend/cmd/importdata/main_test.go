@@ -45,26 +45,8 @@ func TestJudgeFailureWritesOnlyDerived(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			root := t.TempDir()
-			if err := os.CopyFS(filepath.Join(root, "data"), os.DirFS("../../../data")); err != nil {
-				t.Fatal(err)
-			}
-			derived := filepath.Join(root, "data", "generated", "facts.derived.json")
-			fresh, err := fs.ReadFile(os.DirFS(root), "data/generated/facts.derived.json")
-			if err != nil {
-				t.Fatal(err)
-			}
-			if err := os.Remove(derived); err != nil {
-				t.Fatal(err)
-			}
-			if tt.derived == committed {
-				tt.derived = string(fresh)
-			}
-			if tt.derived != "" {
-				if err := os.WriteFile(derived, []byte(tt.derived), 0o600); err != nil {
-					t.Fatal(err)
-				}
-			}
+			root := copyData(t)
+			replaceDerived(t, root, tt.derived)
 			if err := os.WriteFile(filepath.Join(root, "data", "facts.json"), []byte(tt.curated), 0o600); err != nil {
 				t.Fatal(err)
 			}
@@ -74,17 +56,7 @@ func TestJudgeFailureWritesOnlyDerived(t *testing.T) {
 				t.Fatalf("exit %d, want %d with %q; stderr:\n%s", code, tt.code, tt.stderr, stderr.String())
 			}
 			after := snapshot(t, root)
-			var data []string
-			owned := false
-			for name, sum := range after {
-				switch {
-				case !strings.HasPrefix(name, "data/"):
-					owned = true
-				case before[name] != sum:
-					data = append(data, name)
-				}
-			}
-			slices.Sort(data)
+			data, owned := changes(before, after)
 			if !slices.Equal(data, tt.data) || owned != tt.owned {
 				t.Fatalf("run changed %q under data/ and wrote the dataset and flags: %t; want %q and %t", data, owned, tt.data, tt.owned)
 			}
@@ -117,10 +89,7 @@ func TestRunRejectsFlags(t *testing.T) {
 
 func TestJudgePhraseSetIntoItsOwnFile(t *testing.T) {
 	const ids = "phrases.hu"
-	root := t.TempDir()
-	if err := os.CopyFS(filepath.Join(root, "data"), os.DirFS("../../../data")); err != nil {
-		t.Fatal(err)
-	}
+	root := copyData(t)
 	clearJudgements(t, root, "data/facts.json", "data/phrase-sets.json")
 	before := snapshot(t, root)
 	var stderr bytes.Buffer
@@ -162,6 +131,57 @@ func TestJudgePhraseSetIntoItsOwnFile(t *testing.T) {
 	if len(committed.WiktionaryCodes) == 0 || !reflect.DeepEqual(file.WiktionaryCodes, committed.WiktionaryCodes) {
 		t.Errorf("wiktionaryCodes %s, want the committed %s", file.WiktionaryCodes, committed.WiktionaryCodes)
 	}
+}
+
+// copyData returns a temporary root holding a copy of the committed data directory.
+func copyData(t *testing.T) string {
+	t.Helper()
+	root := t.TempDir()
+	if err := os.CopyFS(filepath.Join(root, "data"), os.DirFS("../../../data")); err != nil {
+		t.Fatal(err)
+	}
+	return root
+}
+
+// replaceDerived replaces the derived fact file under root with derived: none when empty, the committed one for committed.
+func replaceDerived(t *testing.T, root, derived string) {
+	t.Helper()
+	const name = "data/generated/facts.derived.json"
+	r, err := os.OpenRoot(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = r.Close() }()
+	fresh, err := r.ReadFile(name)
+	if err == nil {
+		err = r.Remove(name)
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	if derived == committed {
+		derived = string(fresh)
+	}
+	if derived == "" {
+		return
+	}
+	if err := r.WriteFile(name, []byte(derived), 0o600); err != nil {
+		t.Fatal(err)
+	}
+}
+
+// changes returns the sorted files under data/ whose hash differs between the snapshots, and whether after holds a file outside data/.
+func changes(before, after map[string][32]byte) (data []string, owned bool) {
+	for name, sum := range after {
+		switch {
+		case !strings.HasPrefix(name, "data/"):
+			owned = true
+		case before[name] != sum:
+			data = append(data, name)
+		}
+	}
+	slices.Sort(data)
+	return data, owned
 }
 
 // clearJudgements empties the judgements of curated files under root, so a test stamps

@@ -25,23 +25,7 @@ func (b *builder) codeLists(section string, ov map[string]listOverride, source f
 		if len(o.Add) == 0 && len(o.Remove) == 0 {
 			b.p.add("%s: adds and removes nothing", name)
 		}
-		list := lists[code]
-		for _, r := range o.Remove {
-			i := slices.Index(list, r)
-			if i < 0 {
-				b.p.add("%s: removes %s, which %v does not hold", name, r, list)
-				continue
-			}
-			list = slices.Delete(list, i, i+1)
-		}
-		for _, a := range o.Add {
-			if slices.Contains(list, a) {
-				b.p.add("%s: adds %s, which %v already holds", name, a, list)
-				continue
-			}
-			list = append(list, a)
-		}
-		lists[code] = list
+		lists[code] = b.editList(name, lists[code], o)
 	}
 	for _, code := range b.pool {
 		list := lists[code]
@@ -56,6 +40,26 @@ func (b *builder) codeLists(section string, ov map[string]listOverride, source f
 		lists[code] = list
 	}
 	return lists
+}
+
+// editList applies an override's removals, then its additions, to list.
+func (b *builder) editList(name string, list []string, o listOverride) []string {
+	for _, r := range o.Remove {
+		i := slices.Index(list, r)
+		if i < 0 {
+			b.p.add("%s: removes %s, which %v does not hold", name, r, list)
+			continue
+		}
+		list = slices.Delete(list, i, i+1)
+	}
+	for _, a := range o.Add {
+		if slices.Contains(list, a) {
+			b.p.add("%s: adds %s, which %v already holds", name, a, list)
+			continue
+		}
+		list = append(list, a)
+	}
+	return list
 }
 
 // officialUseOnly validates the countries whose listed languages are only in official use.
@@ -106,16 +110,14 @@ func (b *builder) callingCodes() (codes map[string]string, blocked map[string][]
 			b.p.add("%s: removes no code and blocks none", name)
 		}
 		delete(codes, code)
-		for i, c := range o.Blocked {
-			if slices.Contains(o.Blocked[:i], c) {
-				b.p.add("%s: blocks %s twice", name, c)
-				continue
-			}
-			blocked[code] = append(blocked[code], c)
-		}
-		slices.Sort(blocked[code])
+		blocked[code] = b.blockedCodes(name, o.Blocked)
 	}
-	// A blocked code no other country holds would block nothing.
+	b.checkBlockedCodes(codes, blocked)
+	return codes, blocked
+}
+
+// checkBlockedCodes reports a blocked code no other pool country holds, as it would block nothing.
+func (b *builder) checkBlockedCodes(codes map[string]string, blocked map[string][]string) {
 	for _, code := range slices.Sorted(maps.Keys(blocked)) {
 		for _, c := range blocked[code] {
 			if !slices.ContainsFunc(b.pool, func(o string) bool { return o != code && codes[o] == c }) {
@@ -123,7 +125,20 @@ func (b *builder) callingCodes() (codes map[string]string, blocked map[string][]
 			}
 		}
 	}
-	return codes, blocked
+}
+
+// blockedCodes returns an override's sorted blocked codes, each once.
+func (b *builder) blockedCodes(name string, codes []string) []string {
+	var out []string
+	for i, c := range codes {
+		if slices.Contains(codes[:i], c) {
+			b.p.add("%s: blocks %s twice", name, c)
+			continue
+		}
+		out = append(out, c)
+	}
+	slices.Sort(out)
+	return out
 }
 
 // recognitionBlocked holds the countries whose every land border is blocked: whether the border exists depends on
@@ -134,39 +149,10 @@ var recognitionBlocked = []string{"PS", "XK"}
 // minus the remove overrides, with every border of a recognitionBlocked country and every blocked override moved
 // to the blocked borders. It reports a border only one side lists.
 func (b *builder) borders() (borders, blocked map[string][]string) {
-	alpha2 := make(map[string]string, len(b.src.mledoze))
-	for _, c := range b.src.mledoze {
-		alpha2[c.Code3] = c.Code
-	}
-	edges := map[[2]string]bool{}
-	for _, code := range b.pool {
-		for _, a3 := range b.byCode[code].Borders {
-			other, ok := alpha2[a3]
-			switch {
-			case !ok:
-				b.p.add("%s: border %s is no mledoze code", code, a3)
-			case b.inPool(other):
-				edges[[2]string{code, other}] = true
-			}
-		}
-	}
+	edges := b.mledozeBorders()
 	ov := b.src.overrides.Borders
-	pair := func(section string, e borderPair) ([2]string, bool) {
-		name := fmt.Sprintf("borders.%s %v", section, e.Pair)
-		requireReason(&b.p, name, e.Reason)
-		requireSource(&b.p, name, e.Source)
-		switch {
-		case len(e.Pair) != 2 || !b.inPool(e.Pair[0]) || !b.inPool(e.Pair[1]):
-			b.p.add("%s: not two pool codes", name)
-		case e.Pair[0] >= e.Pair[1]:
-			b.p.add("%s: codes must be distinct and ascending", name)
-		default:
-			return [2]string{e.Pair[0], e.Pair[1]}, true
-		}
-		return [2]string{}, false
-	}
 	for _, e := range ov.Remove {
-		p, ok := pair("remove", e)
+		p, ok := b.overridePair("remove", e)
 		if !ok {
 			continue
 		}
@@ -181,22 +167,7 @@ func (b *builder) borders() (borders, blocked map[string][]string) {
 			b.p.add("%s: border %s is not listed back", e[0], e[1])
 		}
 	}
-	blockedPairs := map[[2]string]bool{}
-	for e := range edges {
-		if slices.Contains(recognitionBlocked, e[0]) || slices.Contains(recognitionBlocked, e[1]) {
-			blockedPairs[[2]string{min(e[0], e[1]), max(e[0], e[1])}] = true
-		}
-	}
-	for _, e := range ov.Blocked {
-		p, ok := pair("blocked", e)
-		if !ok {
-			continue
-		}
-		if blockedPairs[p] {
-			b.p.add("borders.blocked %v: already blocked", e.Pair)
-		}
-		blockedPairs[p] = true
-	}
+	blockedPairs := b.blockedBorderPairs(edges, ov.Blocked)
 	borders, blocked = map[string][]string{}, map[string][]string{}
 	for p := range blockedPairs {
 		delete(edges, p)
@@ -213,4 +184,63 @@ func (b *builder) borders() (borders, blocked map[string][]string) {
 		}
 	}
 	return borders, blocked
+}
+
+// mledozeBorders returns the directed borders mledoze lists between pool countries.
+func (b *builder) mledozeBorders() map[[2]string]bool {
+	alpha2 := make(map[string]string, len(b.src.mledoze))
+	for _, c := range b.src.mledoze {
+		alpha2[c.Code3] = c.Code
+	}
+	edges := map[[2]string]bool{}
+	for _, code := range b.pool {
+		for _, a3 := range b.byCode[code].Borders {
+			other, ok := alpha2[a3]
+			switch {
+			case !ok:
+				b.p.add("%s: border %s is no mledoze code", code, a3)
+			case b.inPool(other):
+				edges[[2]string{code, other}] = true
+			}
+		}
+	}
+	return edges
+}
+
+// overridePair validates a borders override entry and returns its ascending pair.
+func (b *builder) overridePair(section string, e borderPair) ([2]string, bool) {
+	name := fmt.Sprintf("borders.%s %v", section, e.Pair)
+	requireReason(&b.p, name, e.Reason)
+	requireSource(&b.p, name, e.Source)
+	switch {
+	case len(e.Pair) != 2 || !b.inPool(e.Pair[0]) || !b.inPool(e.Pair[1]):
+		b.p.add("%s: not two pool codes", name)
+	case e.Pair[0] >= e.Pair[1]:
+		b.p.add("%s: codes must be distinct and ascending", name)
+	default:
+		return [2]string{e.Pair[0], e.Pair[1]}, true
+	}
+	return [2]string{}, false
+}
+
+// blockedBorderPairs returns the ascending pairs of every border of a recognitionBlocked country and every
+// blocked override.
+func (b *builder) blockedBorderPairs(edges map[[2]string]bool, overrides []borderPair) map[[2]string]bool {
+	blockedPairs := map[[2]string]bool{}
+	for e := range edges {
+		if slices.Contains(recognitionBlocked, e[0]) || slices.Contains(recognitionBlocked, e[1]) {
+			blockedPairs[[2]string{min(e[0], e[1]), max(e[0], e[1])}] = true
+		}
+	}
+	for _, e := range overrides {
+		p, ok := b.overridePair("blocked", e)
+		if !ok {
+			continue
+		}
+		if blockedPairs[p] {
+			b.p.add("borders.blocked %v: already blocked", e.Pair)
+		}
+		blockedPairs[p] = true
+	}
+	return blockedPairs
 }

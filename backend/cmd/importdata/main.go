@@ -85,13 +85,8 @@ func run(rootDir string, o options, stdout, stderr io.Writer) int {
 		}
 		return 1
 	}
-	switch {
-	case o.judge != "" && (o.check || o.ids == ""):
-		return fail("-judge takes -ids and no -check")
-	case o.judge == "" && o.ids != "":
-		return fail("-ids takes -judge")
-	case o.judge != "" && o.kind() != content.KindFact && o.kind() != content.KindPhrases:
-		return fail(fmt.Sprintf("-ids %q must start with %s. or %s., which names the curated file", o.ids, content.KindFact, content.KindPhrases))
+	if msg := o.usageError(); msg != "" {
+		return fail(msg)
 	}
 	root, err := os.OpenRoot(rootDir)
 	if err != nil {
@@ -112,17 +107,7 @@ func run(rootDir string, o options, stdout, stderr io.Writer) int {
 		return judge(root, src.content, st, o, stdout, fail)
 	}
 	if o.check {
-		diffs, err := compare(root, st.all)
-		if err != nil {
-			return fail(err.Error())
-		}
-		if len(diffs) > 0 {
-			diffs = append(diffs, "The generated files are stale; run `make data` and commit them.")
-		}
-		if diffs = append(diffs, st.res.Problems...); len(diffs) > 0 {
-			return fail(diffs...)
-		}
-		return 0
+		return check(root, st, fail)
 	}
 	if len(st.res.Problems) > 0 {
 		if err := write(root, st.derived, []string{content.GeneratedDir}); err != nil {
@@ -136,6 +121,34 @@ func run(rootDir string, o options, stdout, stderr io.Writer) int {
 	}
 	for _, w := range st.warnings {
 		_, _ = fmt.Fprintln(stderr, "warn: "+w)
+	}
+	return 0
+}
+
+// usageError returns why the flags do not combine, empty when they do.
+func (o options) usageError() string {
+	switch {
+	case o.judge != "" && (o.check || o.ids == ""):
+		return "-judge takes -ids and no -check"
+	case o.judge == "" && o.ids != "":
+		return "-ids takes -judge"
+	case o.judge != "" && o.kind() != content.KindFact && o.kind() != content.KindPhrases:
+		return fmt.Sprintf("-ids %q must start with %s. or %s., which names the curated file", o.ids, content.KindFact, content.KindPhrases)
+	}
+	return ""
+}
+
+// check fails when a generated file is stale or the gate has problems.
+func check(root *os.Root, st stages, fail func(...string) int) int {
+	diffs, err := compare(root, st.all)
+	if err != nil {
+		return fail(err.Error())
+	}
+	if len(diffs) > 0 {
+		diffs = append(diffs, "The generated files are stale; run `make data` and commit them.")
+	}
+	if diffs = append(diffs, st.res.Problems...); len(diffs) > 0 {
+		return fail(diffs...)
 	}
 	return 0
 }

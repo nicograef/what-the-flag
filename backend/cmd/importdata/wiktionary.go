@@ -80,57 +80,76 @@ func extractPhrases(pages map[string][]byte) (phraseTables, error) {
 // readTerms adds every term of a table under key. A transliteration belongs to the term before it in the same row,
 // and to that term's variants before it, which a slash joins, such as 謝謝 / 谢谢. A term marked for checking is skipped.
 func readTerms(table *html.Node, key string, tables phraseTables) {
-	// last holds the code and index of each term a transliteration would belong to.
-	type ref struct {
-		code string
-		i    int
-	}
-	var last []ref
-	variant := false
-	row := 0
-	var walk func(n *html.Node)
-	walk = func(n *html.Node) {
-		for c := n.FirstChild; c != nil; c = c.NextSibling {
-			switch {
-			case c.Type != html.ElementNode:
-			case hasClass(c, "ttbc"):
-				last = nil
-			case c.DataAtom == atom.Li || c.DataAtom == atom.Dd:
-				if c.DataAtom == atom.Li {
-					row++
-				}
-				last = nil
-				walk(c)
-				last = nil
-			case c.DataAtom == atom.Span && hasClass(c, "tr"):
-				for _, r := range last {
-					if t := &tables[r.code][key][r.i]; t.tr == "" {
-						t.tr = text(c)
-					}
-				}
-				last = nil
-			case c.DataAtom == atom.Span && hasClass(c, "Zsym") && strings.Contains(text(c), "/"):
-				variant = len(last) > 0
-			case c.DataAtom == atom.Span && attr(c, "lang") != "":
-				code := attr(c, "lang")
-				if tables[code] == nil {
-					tables[code] = map[string][]phraseTerm{}
-				}
-				script, _, _ := strings.Cut(attr(c, "class"), " ")
-				tables[code][key] = append(tables[code][key], phraseTerm{word: termWord(c), script: script, row: row})
-				r := ref{code, len(tables[code][key]) - 1}
-				if variant {
-					last = append(last, r)
-				} else {
-					last = []ref{r}
-				}
-				variant = false
-			default:
-				walk(c)
+	r := termReader{key: key, tables: tables}
+	r.walk(table)
+}
+
+// termRef is the code and index of a term in a phraseTables.
+type termRef struct {
+	code string
+	i    int
+}
+
+// termReader walks one translation table.
+type termReader struct {
+	key    string
+	tables phraseTables
+	// last holds each term a transliteration would belong to.
+	last    []termRef
+	variant bool
+	row     int
+}
+
+func (r *termReader) walk(n *html.Node) {
+	for c := n.FirstChild; c != nil; c = c.NextSibling {
+		switch {
+		case c.Type != html.ElementNode:
+		case hasClass(c, "ttbc"):
+			r.last = nil
+		case c.DataAtom == atom.Li || c.DataAtom == atom.Dd:
+			if c.DataAtom == atom.Li {
+				r.row++
 			}
+			r.last = nil
+			r.walk(c)
+			r.last = nil
+		case c.DataAtom == atom.Span && hasClass(c, "tr"):
+			r.addTransliteration(text(c))
+		case c.DataAtom == atom.Span && hasClass(c, "Zsym") && strings.Contains(text(c), "/"):
+			r.variant = len(r.last) > 0
+		case c.DataAtom == atom.Span && attr(c, "lang") != "":
+			r.addTerm(c)
+		default:
+			r.walk(c)
 		}
 	}
-	walk(table)
+}
+
+// addTransliteration gives tr to each term it belongs to that has none yet.
+func (r *termReader) addTransliteration(tr string) {
+	for _, ref := range r.last {
+		if t := &r.tables[ref.code][r.key][ref.i]; t.tr == "" {
+			t.tr = tr
+		}
+	}
+	r.last = nil
+}
+
+// addTerm adds a term span's word, joining it to the terms before it when a slash made it their variant.
+func (r *termReader) addTerm(c *html.Node) {
+	code := attr(c, "lang")
+	if r.tables[code] == nil {
+		r.tables[code] = map[string][]phraseTerm{}
+	}
+	script, _, _ := strings.Cut(attr(c, "class"), " ")
+	r.tables[code][r.key] = append(r.tables[code][r.key], phraseTerm{word: termWord(c), script: script, row: r.row})
+	ref := termRef{code, len(r.tables[code][r.key]) - 1}
+	if r.variant {
+		r.last = append(r.last, ref)
+	} else {
+		r.last = []termRef{ref}
+	}
+	r.variant = false
 }
 
 func attr(n *html.Node, name string) string {
