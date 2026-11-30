@@ -105,12 +105,12 @@ it("reveals a correct answer, then shows the next question", async () => {
 
 it("keeps the question under a failed refetch and retries it", async () => {
   const { api, ids, user } = await startPlaying();
-  api.fail(`GET /api/runs/${ids.runId}`, 503, "database_unavailable");
+  api.fail(`GET /api/runs/${ids.runId}`, 500, "internal");
 
   await answer(user, "Deutschland");
 
   expect(await screen.findByRole("alert", {}, slow)).toHaveTextContent(
-    "Die Datenbank ist gerade nicht erreichbar.",
+    "Auf dem Server ist ein Fehler aufgetreten.",
   );
   expect(
     screen.getByRole("heading", { name: "Welches Land hat diese Flagge?" }),
@@ -183,15 +183,11 @@ it("refetches without an alert after a 409 for a position the server never serve
 
 it("answers again with the same option after a failed answer", async () => {
   const { api, ids, user } = await startPlaying();
-  api.failOnce(
-    `POST /api/runs/${ids.runId}/answers`,
-    503,
-    "database_unavailable",
-  );
+  api.failOnce(`POST /api/runs/${ids.runId}/answers`, 500, "internal");
 
   await answer(user, "Deutschland");
   expect(await screen.findByRole("alert")).toHaveTextContent(
-    "Die Datenbank ist gerade nicht erreichbar.",
+    "Auf dem Server ist ein Fehler aufgetreten.",
   );
   await answer(user, "Deutschland");
 

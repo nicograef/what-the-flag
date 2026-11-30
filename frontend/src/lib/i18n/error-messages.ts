@@ -10,7 +10,6 @@ const messages = defineMessages({
     body_too_large: "Die Anfrage war zu groß.",
     unsupported_media_type: "Die Anfrage hatte ein falsches Format.",
     internal: "Auf dem Server ist ein Fehler aufgetreten.",
-    database_unavailable: "Die Datenbank ist gerade nicht erreichbar.",
     rate_limited:
       "Zu viele Anfragen auf einmal. Warte kurz und versuch es noch einmal.",
     network: "Der Server ist nicht erreichbar. Prüfe deine Verbindung.",
@@ -24,7 +23,6 @@ const messages = defineMessages({
     body_too_large: "The request was too large.",
     unsupported_media_type: "The request had the wrong format.",
     internal: "Something went wrong on the server.",
-    database_unavailable: "The database is unavailable right now.",
     rate_limited: "Too many requests at once. Wait a moment and try again.",
     network: "The server is unreachable. Check your connection.",
     invalid_response: "The server answered unexpectedly.",

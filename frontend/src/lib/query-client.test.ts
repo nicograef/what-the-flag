@@ -12,7 +12,7 @@ it.each([
   {
     name: "503",
     failureCount: 1,
-    error: new ApiError(503, "database_unavailable", "m"),
+    error: new ApiError(503, "internal", "m"),
     retried: true,
   },
   {
