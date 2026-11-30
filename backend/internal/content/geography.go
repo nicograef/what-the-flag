@@ -56,10 +56,10 @@ func ReadGeography(fsys fs.FS) ([]GeographyRow, error) {
 		row := GeographyRow{
 			Code: rec[0], Property: rec[1], Label: country.Names{En: rec[3], De: rec[4]}, Elevation: rec[5],
 		}
-		if row.Item, err = entityRow(geographyPath, i, row.Code, "item", rec[2]); err != nil {
+		if row.Item, err = EntityRow(geographyPath, i, row.Code, "item", rec[2]); err != nil {
 			return nil, err
 		}
-		if row.Country, err = entityRow(geographyPath, i, row.Code, "country", rec[6]); err != nil {
+		if row.Country, err = EntityRow(geographyPath, i, row.Code, "country", rec[6]); err != nil {
 			return nil, err
 		}
 		switch row.Property {

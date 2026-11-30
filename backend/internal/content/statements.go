@@ -76,7 +76,7 @@ func readHeritage(fsys fs.FS) ([]HeritageRow, error) {
 		row := HeritageRow{
 			Code: rec[0], Label: country.Names{En: rec[2], De: rec[3]}, Article: country.Names{De: rec[4], En: rec[5]},
 		}
-		if row.Site, err = entityRow(heritagePath, i, rec[0], "site", rec[1]); err != nil {
+		if row.Site, err = EntityRow(heritagePath, i, rec[0], "site", rec[1]); err != nil {
 			return nil, err
 		}
 		if row.Sitelinks, err = strconv.Atoi(rec[6]); err != nil || row.Sitelinks < 0 {
@@ -97,7 +97,7 @@ func readSitelinks(fsys fs.FS) ([]SitelinkRow, error) {
 	seen := map[string]bool{}
 	for i, rec := range records {
 		row := SitelinkRow{Code: rec[0], Article: country.Names{De: rec[2], En: rec[3]}}
-		if row.Item, err = entityRow(SitelinksPath, i, rec[0], "item", rec[1]); err != nil {
+		if row.Item, err = EntityRow(SitelinksPath, i, rec[0], "item", rec[1]); err != nil {
 			return nil, err
 		}
 		if seen[row.Code] {
@@ -192,8 +192,8 @@ func ReadCSV(fsys fs.FS, name, header string) ([][]string, error) {
 	return records[1:], nil
 }
 
-// entityRow checks a record's iso2 and reads its entity URI as a QID; i is the record's index after the header.
-func entityRow(name string, i int, iso2, field, uri string) (string, error) {
+// EntityRow checks a record's iso2 and reads its entity URI as a QID; i is the record's index after the header.
+func EntityRow(name string, i int, iso2, field, uri string) (string, error) {
 	if !iso2Re.MatchString(iso2) {
 		return "", fmt.Errorf("%s:%d: iso2 %q is not two capital letters", name, i+2, iso2)
 	}

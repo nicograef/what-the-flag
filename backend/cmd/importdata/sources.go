@@ -494,11 +494,17 @@ func readCapitals(root *os.Root) ([]capitalRow, error) {
 	}
 	rows := make([]capitalRow, len(records))
 	for i, rec := range records {
-		rows[i] = capitalRow{
-			Code:  rec[0],
-			QID:   rec[1][strings.LastIndex(rec[1], "/")+1:],
-			Names: country.Names{En: rec[2], De: rec[3]},
+		row := capitalRow{Code: rec[0], Names: country.Names{En: rec[2], De: rec[3]}}
+		// capitals.rq's capital is OPTIONAL, so a country without one has an empty URI.
+		switch {
+		case rec[1] != "":
+			if row.QID, err = content.EntityRow(capitalsPath, i, rec[0], "capital", rec[1]); err != nil {
+				return nil, err
+			}
+		case !codeRe.MatchString(rec[0]):
+			return nil, fmt.Errorf("%s:%d: iso2 %q is not two capital letters", capitalsPath, i+2, rec[0])
 		}
+		rows[i] = row
 	}
 	return rows, nil
 }
