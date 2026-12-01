@@ -15,7 +15,9 @@ RELEASE_TIMEOUT="${RELEASE_TIMEOUT:-300}"   # seconds to wait for the tag's rele
 HEALTH_TRIES="${HEALTH_TRIES:-20}"          # health polls, 3 s apart
 
 PROD_FILE="docker-compose.prod.yml"
-IMAGE_PATTERN='ghcr\.io/nicograef/what-the-flag-(migrate|backend|edge):v[0-9]+\.[0-9]+\.[0-9]+'
+APP_IMAGE='ghcr\.io/nicograef/what-the-flag-(migrate|backend|edge)'
+SEMVER_TAG='v[0-9]+\.[0-9]+\.[0-9]+'
+IMAGE_PATTERN="$APP_IMAGE:$SEMVER_TAG"
 
 RED='\033[0;31m'
 GREEN='\033[0;32m'
@@ -58,6 +60,7 @@ run() {
 [[ -n "$DOMAIN" ]] || error "set DOMAIN, the production host, such as DOMAIN=what-the-flag.de"
 [[ -z "$DRY_RUN" || "$DRY_RUN" == 1 ]] || error "DRY_RUN must be 1 or unset (got '$DRY_RUN')"
 TAG="v$VERSION"
+DEPLOY_CMD="git -C $PROD_DIR pull --ff-only && $MAKE -C $PROD_DIR prod-deploy DOMAIN=$DOMAIN"
 if [[ "$DRY_RUN" == 1 ]]; then
   warn "DRY_RUN=1: the tag push, commit, push, pull and deploy are printed, not run."
 fi
@@ -116,7 +119,7 @@ run git tag -a "$TAG" -m "$TAG"
 RESUME="A local tag $TAG exists but is not pushed. Delete it with \`git tag -d $TAG\` and rerun."
 run git push origin "$TAG"
 
-stage 2 "release images" "Tag $TAG is pushed. Fix and rerun its release.yml run (gh run rerun <id>), then pin, commit and push $PROD_FILE by hand and run stage 4: git -C $PROD_DIR pull --ff-only && $MAKE -C $PROD_DIR prod-deploy DOMAIN=$DOMAIN"
+stage 2 "release images" "Tag $TAG is pushed. Fix and rerun its release.yml run (gh run rerun <id>), then pin, commit and push $PROD_FILE by hand and run stage 4: $DEPLOY_CMD"
 if [[ "$DRY_RUN" == 1 ]]; then
   run gh run watch "<release.yml run of $TAG>" --exit-status
 else
@@ -135,11 +138,11 @@ else
   log "The $TAG images are built."
 fi
 
-stage 3 "pin" "The $TAG images exist. Set the three app image tags in $PROD_FILE to $TAG, commit only that file as 'chore(release): pin $TAG', push main, then run stage 4: git -C $PROD_DIR pull --ff-only && $MAKE -C $PROD_DIR prod-deploy DOMAIN=$DOMAIN"
+stage 3 "pin" "The $TAG images exist. Set the three app image tags in $PROD_FILE to $TAG, commit only that file as 'chore(release): pin $TAG', push main, then run stage 4: $DEPLOY_CMD"
 PINNED="$(mktemp)"
 trap 'rm -f "$PINNED"' EXIT
-sed -E "s#(ghcr\\.io/nicograef/what-the-flag-(migrate|backend|edge)):v[0-9]+\\.[0-9]+\\.[0-9]+#\\1:$TAG#" "$PROD_FILE" > "$PINNED"
-[[ "$(grep -cE "what-the-flag-(migrate|backend|edge):$TAG" "$PINNED")" == 3 ]] || error "pinning did not set three image tags to $TAG."
+sed -E "s#($APP_IMAGE):$SEMVER_TAG#\\1:$TAG#" "$PROD_FILE" > "$PINNED"
+[[ "$(grep -cE "$APP_IMAGE:$TAG" "$PINNED")" == 3 ]] || error "pinning did not set three image tags to $TAG."
 if [[ "$DRY_RUN" == 1 ]]; then
   diff -u "$PROD_FILE" "$PINNED" || true
 else
@@ -147,10 +150,10 @@ else
 fi
 run git commit --quiet -m "chore(release): pin $TAG" -- "$PROD_FILE"
 PIN_SHA="$(git rev-parse HEAD)"
-RESUME="A local commit pins $TAG but is not pushed. Run \`git pull --rebase\` and \`git push origin main\`, then stage 4: git -C $PROD_DIR pull --ff-only && $MAKE -C $PROD_DIR prod-deploy DOMAIN=$DOMAIN"
+RESUME="A local commit pins $TAG but is not pushed. Run \`git pull --rebase\` and \`git push origin main\`, then stage 4: $DEPLOY_CMD"
 run git push origin main
 
-stage 4 "deploy" "main pins $TAG. Run by hand: git -C $PROD_DIR pull --ff-only && $MAKE -C $PROD_DIR prod-deploy DOMAIN=$DOMAIN"
+stage 4 "deploy" "main pins $TAG. Run by hand: $DEPLOY_CMD"
 run git -C "$PROD_DIR" pull --ff-only
 if [[ "$DRY_RUN" != 1 ]]; then
   PULLED="$(git -C "$PROD_DIR" rev-parse HEAD)"

@@ -26,6 +26,8 @@ fail() { echo "FAIL $1: $2" >&2; exit 1; }
 # -k: the stack's certificate comes from Caddy's local CA. The stack is on loopback, so no proxy applies.
 EDGE=(-sS -k --noproxy '*' --resolve "$HOST:$PORT:127.0.0.1")
 req() { curl -f "${EDGE[@]}" "$@"; }
+post() { req -X POST -H 'Content-Type: application/json' -H "Origin: $E2E_BASE_URL" "$@"; }
+sql() { docker compose exec -T postgres psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -tAc "$1"; }
 
 JAR="$(mktemp)"
 trap 'rm -f "$JAR" "$JAR.png"' EXIT
@@ -37,8 +39,7 @@ body="$(req "$E2E_BASE_URL/api/health")" || fail health "request failed"
 expect health "$body" '. == {"status": "ok"}'
 ok health
 
-out="$(req -c "$JAR" -w '\n%{http_code}' -X POST -H 'Content-Type: application/json' -H "Origin: $E2E_BASE_URL" \
-  --data '{"name":"smoke"}' "$E2E_BASE_URL/api/runs")" || fail run "request failed"
+out="$(post -c "$JAR" -w '\n%{http_code}' --data '{"name":"smoke"}' "$E2E_BASE_URL/api/runs")" || fail run "request failed"
 body="$(sed '$d' <<<"$out")"
 [[ "$(tail -n1 <<<"$out")" == 201 ]] || fail run "status $(tail -n1 <<<"$out"), body $body"
 expect run "$body" 'keys == ["runId"] and (.runId | type == "string")'
@@ -51,18 +52,15 @@ ok question
 
 # Only a finished run with a score above 0 has a share, so the smoke run answers one question correctly;
 # the stack's database names the correct option. An answer under 300 ms after the question counts as wrong.
-correct="$(docker compose exec -T postgres psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -tAc \
-  "SELECT correct_index FROM run_questions WHERE run_id = '$RUN_ID' AND position = 0")" || fail answer "query failed"
+correct="$(sql "SELECT correct_index FROM run_questions WHERE run_id = '$RUN_ID' AND position = 0")" || fail answer "query failed"
 [[ "$correct" =~ ^[0-3]$ ]] || fail answer "correct_index is '$correct'"
 sleep 0.5
-req -o /dev/null -X POST -H 'Content-Type: application/json' -H "Origin: $E2E_BASE_URL" \
-  --data "{\"position\":0,\"option\":$correct}" "$E2E_BASE_URL/api/runs/$RUN_ID/answers" || fail answer "request failed"
+post -o /dev/null --data "{\"position\":0,\"option\":$correct}" "$E2E_BASE_URL/api/runs/$RUN_ID/answers" || fail answer "request failed"
 body="$(req "$E2E_BASE_URL/api/runs/$RUN_ID")" || fail answer "request failed"
 expect answer "$body" '.status == "playing" and .question.position == 1'
 ok answer
 
-body="$(req -X POST -H 'Content-Type: application/json' -H "Origin: $E2E_BASE_URL" \
-  --data '{"position":1,"option":null}' "$E2E_BASE_URL/api/runs/$RUN_ID/answers")" || fail timeout "request failed"
+body="$(post --data '{"position":1,"option":null}' "$E2E_BASE_URL/api/runs/$RUN_ID/answers")" || fail timeout "request failed"
 expect timeout "$body" '.finished'
 ok timeout
 
@@ -123,8 +121,7 @@ done
 ok sw
 
 LATEST="$(find database/migrations -name '*.up.sql' | sed -E 's#.*/0*([0-9]+)_[^/]*$#\1#' | sort -n | tail -n1)"
-got="$(docker compose exec -T postgres psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -tAc 'SELECT version, dirty FROM schema_migrations')" \
-  || fail migrations "query failed"
+got="$(sql 'SELECT version, dirty FROM schema_migrations')" || fail migrations "query failed"
 [[ "$got" == "$LATEST|f" ]] || fail migrations "got '$got', want '$LATEST|f'"
 ok migrations
 

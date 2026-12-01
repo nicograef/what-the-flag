@@ -45,6 +45,7 @@ USER_AGENT="what-the-flag-data-fetch/1.0 (https://what-the-flag.de)"
 
 info()  { printf '[INFO]  %s\n' "$1"; }
 fatal() { printf '[ERROR] %s\n' "$1" >&2; exit 1; }
+fetch() { curl --silent --show-error --fail --retry 3 --user-agent "$USER_AGENT" "$@"; }
 
 for cmd in git curl jq; do
   command -v "$cmd" >/dev/null 2>&1 || fatal "Missing required command '$cmd'."
@@ -115,16 +116,14 @@ if selected wikidata; then
   info "Wikidata capitals, geography, heritage sites and sitelinks"
   mkdir -p "$STAGE/wikidata"
   for query in "$QUERY_FILE" "$GEOGRAPHY_QUERY"; do
-    curl --silent --show-error --fail --retry 3 --retry-delay 65 \
-      --header 'Accept: text/csv' --user-agent "$USER_AGENT" \
+    fetch --retry-delay 65 --header 'Accept: text/csv' \
       --data-urlencode "query@$query" --output "$STAGE/wikidata/$(basename "$query" .rq).csv" \
       "$SPARQL_ENDPOINT"
   done
   # Every field is quoted, so the wikipedia source reads these CSVs with one jq pattern.
   for query in "$HERITAGE_QUERY" "$SITELINKS_QUERY"; do
     name="$(basename "$query" .rq)"
-    curl --silent --show-error --fail --retry 3 --retry-delay 65 \
-      --header 'Accept: application/sparql-results+json' --user-agent "$USER_AGENT" \
+    fetch --retry-delay 65 --header 'Accept: application/sparql-results+json' \
       --data-urlencode "query@$query" --output "$WORK_DIR/$name.json" "$SPARQL_ENDPOINT"
     jq -r '.head.vars as $vars | ($vars | join(",")),
       (.results.bindings[] as $row | [$vars[] | $row[.].value // ""] | @csv)' \
@@ -138,7 +137,7 @@ if selected wiktionary; then
   echo "entry,title,revision,url" > "$STAGE/wiktionary/manifest.csv"
   for spec in "${WIKTIONARY_ENTRIES[@]}"; do
     IFS='|' read -r entry title pos <<< "$spec"
-    curl --silent --show-error --fail --retry 3 --user-agent "$USER_AGENT" --get \
+    fetch --get \
       --data-urlencode "page=$title" --data 'action=parse&prop=sections|revid&format=json&formatversion=2' \
       --output "$WORK_DIR/sections.json" "$WIKTIONARY_API"
     revision="$(jq -e '.parse.revid' "$WORK_DIR/sections.json")" || fatal "No revision of Wiktionary $title"
@@ -148,7 +147,7 @@ if selected wiktionary; then
       | ($s | map(select(.line == $pos and (.number | startswith($en + "."))))[0].number) as $p
       | $s | map(select(.line == "Translations" and (.number | startswith($p + "."))))[0].index' \
       "$WORK_DIR/sections.json")" || fatal "No English $pos Translations section in Wiktionary $title"
-    curl --silent --show-error --fail --retry 3 --user-agent "$USER_AGENT" --get \
+    fetch --get \
       --data "action=parse&oldid=$revision&section=$index&prop=text&disableeditsection=1&disablelimitreport=1&format=json&formatversion=2" \
       --output "$WORK_DIR/section.json" "$WIKTIONARY_API"
     jq -er '.parse.text' "$WORK_DIR/section.json" > "$STAGE/wiktionary/$entry.html" \
@@ -156,8 +155,7 @@ if selected wiktionary; then
     jq -rn --arg e "$entry" --arg t "$title" --arg r "$revision" \
       '[$e, $t, $r, "https://en.wiktionary.org/wiki/" + ($t | gsub(" "; "_"))] | @csv' >> "$STAGE/wiktionary/manifest.csv"
   done
-  curl --silent --show-error --fail --retry 3 --user-agent "$USER_AGENT" \
-    --output "$STAGE/wiktionary/LICENSE" "$CC_BY_SA_LEGALCODE"
+  fetch --output "$STAGE/wiktionary/LICENSE" "$CC_BY_SA_LEGALCODE"
 fi
 
 if selected wikipedia; then
@@ -182,7 +180,7 @@ if selected wikipedia; then
   for batch in "$WORK_DIR"/batch-*; do
     lang="$(cut -f1 "$batch" | head -n1)"
     titles="$(cut -f3 "$batch" | paste -sd '|')"
-    curl --silent --show-error --fail --retry 3 --user-agent "$USER_AGENT" --get \
+    fetch --get \
       --data-urlencode "titles=$titles" \
       --data 'action=query&prop=extracts|revisions&exintro=1&explaintext=1&exlimit=20&rvprop=ids&redirects=1&format=json&formatversion=2' \
       --output "$WORK_DIR/extracts.json" "https://$lang.wikipedia.org/w/api.php"
@@ -203,8 +201,7 @@ if selected wikipedia; then
     done < "$batch"
   done
   { echo "id,lang,title,revision,url"; LC_ALL=C sort "$WORK_DIR/manifest.body"; } > "$STAGE/wikipedia/manifest.csv"
-  curl --silent --show-error --fail --retry 3 --user-agent "$USER_AGENT" \
-    --output "$STAGE/wikipedia/LICENSE" "$CC_BY_SA_LEGALCODE"
+  fetch --output "$STAGE/wikipedia/LICENSE" "$CC_BY_SA_LEGALCODE"
 fi
 
 for source in mledoze-countries cldr wiktionary wikipedia flag-icons; do
