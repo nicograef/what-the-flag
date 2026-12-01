@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { cn } from "cn";
 import { Glyph, type Kind } from "@/components/ui/glyphs";
 import {
+  flagSrc,
   isTooFast,
   type Fact,
   type Label,
@@ -30,7 +31,7 @@ function FlagImage({
   const [width, height] = size === "row" ? [64, 48] : [44, 33];
   return (
     <img
-      src={`/flags/${flagKey}.svg`}
+      src={flagSrc(flagKey)}
       alt=""
       width={width}
       height={height}
@@ -157,42 +158,35 @@ export function LearningCard({
 
   function row(option: number, correct: boolean): ReactNode {
     const item = missed.options[option];
-    const country = correct ? fact.name : fact.chosenCountry;
+    let flagKey: string | null = null;
+    let text: string;
+    let country: string | undefined;
     if (item.kind === "flag") {
-      return (
-        <AnswerRow
-          key={option}
-          correct={correct}
-          flagKey={item.flagKey}
-          text={country?.[locale] ?? ""}
-        />
-      );
-    }
-    const text = item.text[locale];
-    if (answer === "name" || answer === "neighbour") {
-      const correctFlag = answer === "name" ? fact.flag : fact.correctFlag;
-      return (
-        <AnswerRow
-          key={option}
-          correct={correct}
-          flagKey={correct ? correctFlag : fact.chosenFlag}
-          text={text}
-        />
-      );
+      flagKey = item.flagKey;
+      text = (correct ? fact.name : fact.chosenCountry)?.[locale] ?? "";
+    } else {
+      text = item.text[locale];
+      if (answer === "name" || answer === "neighbour") {
+        const correctFlag = answer === "name" ? fact.flag : fact.correctFlag;
+        flagKey = correct ? correctFlag : fact.chosenFlag;
+      } else if (!correct) {
+        country = fact.chosenCountry?.[locale];
+      }
     }
     return (
       <AnswerRow
         key={option}
         correct={correct}
-        flagKey={null}
+        flagKey={flagKey}
         text={text}
-        country={correct ? undefined : fact.chosenCountry?.[locale]}
+        country={country}
       />
     );
   }
 
+  const targetLine = answer !== "name" && answer !== "flag";
   // The answer's kind links prompt and answer; a country or flag answer leaves it to the prompt.
-  const linked: Kind = answer === "name" || answer === "flag" ? prompt : answer;
+  const linked: Kind = targetLine ? answer : prompt;
   const facts: FactRow[] =
     prompt === "regional_language"
       ? [
@@ -204,7 +198,6 @@ export function LearningCard({
           },
         ]
       : factRows(fact, locale, t.kinds);
-  const targetLine = answer !== "name" && answer !== "flag";
 
   return (
     <section

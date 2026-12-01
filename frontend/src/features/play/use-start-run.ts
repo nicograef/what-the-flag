@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
-import { meKey, startRun, type Me } from "@/features/play/api";
+import { markMeStale, meKey, startRun, type Me } from "@/features/play/api";
 import { useApiClient } from "@/lib/api";
 
 /** Starts a fresh run under a name and opens it; `fromShare` marks a run started from a share page. */
@@ -17,10 +17,7 @@ export function useStartRun(fromShare = false) {
         meKey,
         (old) => old && { ...old, lastName: name },
       );
-      void queryClient.invalidateQueries({
-        queryKey: meKey,
-        refetchType: "none",
-      });
+      void markMeStale(queryClient);
       await navigate(`/play/${runId}`);
     },
   });

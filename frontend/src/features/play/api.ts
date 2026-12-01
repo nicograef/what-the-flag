@@ -1,4 +1,4 @@
-import { queryOptions } from "@tanstack/react-query";
+import { queryOptions, type QueryClient } from "@tanstack/react-query";
 import { z } from "zod/mini";
 import type { ApiClient } from "@/lib/api";
 
@@ -48,6 +48,10 @@ const itemSchema = z.discriminatedUnion("kind", [
 
 export type Item = z.infer<typeof itemSchema>;
 
+export function flagSrc(flagKey: string): string {
+  return `/flags/${flagKey}.svg`;
+}
+
 const optionIndexSchema = z.int().check(z.minimum(0), z.maximum(3));
 
 const questionSchema = z.object({
@@ -61,6 +65,11 @@ const questionSchema = z.object({
 });
 
 export type Question = z.infer<typeof questionSchema>;
+
+/** A question's ms left when its state arrived, on the server's clock. */
+export function leftAtArrivalMs(deadline: string, serverNow: string): number {
+  return Date.parse(deadline) - Date.parse(serverNow);
+}
 
 const missedSchema = z.extend(
   z.omit(questionSchema, { deadline: true, limitMs: true, graceMs: true }),
@@ -232,7 +241,15 @@ export function fetchMe(api: ApiClient): Promise<Me> {
 
 export const meKey = ["me"] as const;
 
-/** The requester's player; starting or finishing a run invalidates it. */
+/** The requester's player; starting or finishing a run marks it stale. */
 export function meQuery(api: ApiClient) {
   return queryOptions({ queryKey: meKey, queryFn: () => fetchMe(api) });
+}
+
+/** Marks the player stale without refetching it now. */
+export function markMeStale(queryClient: QueryClient): Promise<void> {
+  return queryClient.invalidateQueries({
+    queryKey: meKey,
+    refetchType: "none",
+  });
 }

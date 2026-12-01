@@ -338,16 +338,32 @@ describe("play header", () => {
   });
 });
 
-describe("ask slot", () => {
-  it("shows the timeout in the ask and marks no pick", async () => {
-    const setNow = clock();
-    await startPlaying();
-
-    setNow(15_000);
+it.each([
+  {
+    case: "timeout",
+    text: "Zeit abgelaufen",
+    end: async () => {
+      const setNow = clock();
+      await startPlaying();
+      setNow(15_000);
+    },
+  },
+  {
+    case: "too-fast answer",
+    text: "Zu schnell",
+    end: async () => {
+      const { user } = await startPlaying(sampleQuestions, { tooFast: true });
+      await answer(user, "Deutschland");
+    },
+  },
+])(
+  "ask slot: shows a $case in the ask and marks no pick",
+  async ({ text, end }) => {
+    await end();
 
     const ask = screen.getByRole("heading", { level: 1 });
     await waitFor(() => {
-      expect(ask).toHaveTextContent("Zeit abgelaufen");
+      expect(ask).toHaveTextContent(text);
     });
     expect(
       screen.getByRole("button", {
@@ -357,27 +373,8 @@ describe("ask slot", () => {
     expect(
       screen.queryByRole("button", { name: /deine Antwort/u }),
     ).not.toBeInTheDocument();
-  });
-
-  it("shows a too-fast answer in the ask and marks no pick", async () => {
-    const { user } = await startPlaying(sampleQuestions, { tooFast: true });
-
-    await answer(user, "Deutschland");
-
-    const ask = screen.getByRole("heading", { level: 1 });
-    await waitFor(() => {
-      expect(ask).toHaveTextContent("Zu schnell");
-    });
-    expect(
-      screen.getByRole("button", {
-        name: /^Deutschland\s*, richtige Antwort$/u,
-      }),
-    ).toBeInTheDocument();
-    expect(
-      screen.queryByRole("button", { name: /deine Antwort/u }),
-    ).not.toBeInTheDocument();
-  });
-});
+  },
+);
 
 describe("hold to answer", () => {
   it("a 200 ms touch hold answers", async () => {

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { Item } from "@/features/play/api";
+import { flagSrc, type Item } from "@/features/play/api";
 import { useLocale } from "@/lib/i18n/locale";
 
 /** A flag as an image sized by `width`/`height` and `className`, any other item as its label. */
@@ -20,7 +20,7 @@ export function ItemView({
   if (item.kind === "flag") {
     return (
       <img
-        src={`/flags/${item.flagKey}.svg`}
+        src={flagSrc(item.flagKey)}
         alt={alt}
         width={width}
         height={height}

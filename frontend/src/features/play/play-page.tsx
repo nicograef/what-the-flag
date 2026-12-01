@@ -16,6 +16,7 @@ import {
 import type { AskStatus } from "@/features/play/ask";
 import { isNot } from "@/features/play/kinds";
 import { messages, playError } from "@/features/play/messages";
+import { PlayErrorAlert } from "@/features/play/play-error-alert";
 import { PlayHeader } from "@/features/play/play-header";
 import { QuestionCard, type Marks } from "@/features/play/question-card";
 import { RunResult } from "@/features/play/run-result";
@@ -24,10 +25,6 @@ import { useRun, type UseRun } from "@/features/play/use-run";
 import { ApiError, useApiClient } from "@/lib/api";
 import { useLocale, type Locale } from "@/lib/i18n/locale";
 import { useMessages } from "@/lib/i18n/messages";
-
-/** How long an outcome shows: a correct answer, a miss. */
-const revealMs = 650;
-const missRevealMs = 1300;
 
 /** Whether a correct answer that reached `score` just passed the record; null is no record yet. */
 function passedTarget(record: number | null, score: number): boolean {
@@ -163,9 +160,7 @@ function Run({ runId }: { runId: string }): ReactNode {
     staleTime: Infinity,
     refetchOnWindowFocus: false,
   });
-  const run = useRun(runId, (outcome) =>
-    outcome.correct ? revealMs : missRevealMs,
-  );
+  const run = useRun(runId);
   const { query } = run;
 
   if (query.isPending) return <RunLoading />;
@@ -252,12 +247,12 @@ function RunQuestion({
   failure: ReactNode;
 }): ReactNode {
   const t = useMessages(messages);
-  const { locale } = useLocale();
   const {
-    reveal,
+    reveal: shown,
     slowNext,
     busy,
     sending,
+    clockPaused,
     isRetrying,
     retryNow,
     resumed,
@@ -267,12 +262,8 @@ function RunQuestion({
     holdChange,
   } = run;
 
-  // A refetch can land before the reveal clears; marks belong to their own position only.
-  const shown = reveal?.position === question.position ? reveal : null;
   const score = shown?.score ?? runScore;
   const not = isNot(question.type);
-
-  const resumedHere = resumed?.position === question.position && shown === null;
   const { outcome, status, hint } = revealText(shown, best, slowNext, t);
   return (
     <section
@@ -294,8 +285,7 @@ function RunQuestion({
         limitMs={question.limitMs}
         serverNow={serverNow}
         receivedAt={receivedAt}
-        // The server's clock runs on while a lost answer retries; an expiry then finds the answer latched.
-        paused={busy && !isRetrying}
+        paused={clockPaused}
         onExpire={expire}
       />
       <PlayHeader
@@ -307,13 +297,13 @@ function RunQuestion({
       <RunBanners
         failure={failure}
         retrying={isRetrying}
-        resumed={resumedHere}
+        resumed={resumed}
         onRetryNow={retryNow}
       />
       <QuestionCard
         question={question}
         marks={marksOf(shown)}
-        sending={isRetrying ? sending : null}
+        sending={sending}
         status={status}
         outcome={outcome}
         hint={hint}
@@ -321,11 +311,7 @@ function RunQuestion({
         onAnswer={answer}
         onHoldChange={holdChange}
       />
-      {answerError && (
-        <p role="alert" className="mt-3 text-[15px] text-danger">
-          {playError(answerError, locale)}
-        </p>
-      )}
+      {answerError && <PlayErrorAlert error={answerError} className="mt-3" />}
     </section>
   );
 }

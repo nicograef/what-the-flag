@@ -8,11 +8,11 @@ import {
 } from "react";
 import { Button } from "@/components/ui/button";
 import { HoldButton } from "@/components/ui/hold-button";
-import { messages, playError } from "@/features/play/messages";
+import { messages } from "@/features/play/messages";
+import { PlayErrorAlert } from "@/features/play/play-error-alert";
 import { fitName } from "@/features/play/player-name";
 import { useStartRun } from "@/features/play/use-start-run";
 import { ApiError } from "@/lib/api";
-import { useLocale } from "@/lib/i18n/locale";
 import { useMessages } from "@/lib/i18n/messages";
 
 /** The start: a hold to start a fresh run, the share page's hold to accept a dare, or a plain Play button. */
@@ -32,7 +32,6 @@ export function NameForm({
   playRef?: Ref<HTMLButtonElement>;
 }): ReactNode {
   const t = useMessages(messages);
-  const { locale } = useLocale();
   const [typed, setTyped] = useState<string | null>(null);
   const name = typed ?? lastName ?? "";
   const inputId = useId();
@@ -101,11 +100,7 @@ export function NameForm({
         enterKeyHint="go"
         className="h-14 w-full min-w-0 rounded border-2 border-outline bg-surface px-4 text-xl font-semibold placeholder:text-foreground-muted aria-invalid:border-danger"
       />
-      {start.isError && (
-        <p id={errorId} role="alert" className="text-[15px] text-danger">
-          {playError(start.error, locale)}
-        </p>
-      )}
+      {start.isError && <PlayErrorAlert error={start.error} id={errorId} />}
       {action === "play" ? (
         <Button
           ref={playRef}

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { leftAtArrivalMs } from "@/features/play/api";
 import { messages } from "@/features/play/messages";
 import { useMessages } from "@/lib/i18n/messages";
 
@@ -13,8 +14,10 @@ function remainingMs(
   serverNow: string,
   receivedAt: number,
 ): number {
-  const atArrival = Date.parse(deadline) - Date.parse(serverNow);
-  return Math.max(0, atArrival - (performance.now() - receivedAt));
+  return Math.max(
+    0,
+    leftAtArrivalMs(deadline, serverNow) - (performance.now() - receivedAt),
+  );
 }
 
 /**

@@ -4,15 +4,14 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "cn";
 import { Button } from "@/components/ui/button";
 import { StatPair, type StatCell } from "@/components/ui/stat-pair";
-import { meKey, type RunResultData } from "@/features/play/api";
+import { markMeStale, type RunResultData } from "@/features/play/api";
 import { Confetti } from "@/features/play/confetti";
 import { DidYouKnowCard } from "@/features/play/did-you-know-card";
 import { LearningCard } from "@/features/play/learning-card";
-import { messages, playError } from "@/features/play/messages";
+import { messages } from "@/features/play/messages";
+import { PlayErrorAlert } from "@/features/play/play-error-alert";
 import { ShareSheet } from "@/features/play/share-sheet";
-import { buildShareText, shareUrl } from "@/features/play/share-text";
 import { useStartRun } from "@/features/play/use-start-run";
-import { useLocale } from "@/lib/i18n/locale";
 import { useMessages } from "@/lib/i18n/messages";
 
 /** How long after the result renders its buttons ignore activation. */
@@ -45,7 +44,6 @@ export function RunResult({
   result: RunResultData;
 }): ReactNode {
   const t = useMessages(messages);
-  const { locale } = useLocale();
   const queryClient = useQueryClient();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const [guarded, setGuarded] = useState(true);
@@ -69,10 +67,7 @@ export function RunResult({
   }, []);
 
   useEffect(() => {
-    void queryClient.invalidateQueries({
-      queryKey: meKey,
-      refetchType: "none",
-    });
+    void markMeStale(queryClient);
   }, [queryClient]);
 
   const rank: StatCell = {
@@ -169,26 +164,13 @@ export function RunResult({
         </div>
         {/* Below 600 px of height a sticky bar would cover too much of the result, so it scrolls with it. */}
         <div className="-mx-5 mt-auto flex flex-col gap-2 bg-background px-5 pt-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] [@media(min-height:600px)]:sticky [@media(min-height:600px)]:bottom-0">
-          {again.isError && (
-            <p role="alert" className="text-[15px] text-danger">
-              {playError(again.error, locale)}
-            </p>
-          )}
+          {again.isError && <PlayErrorAlert error={again.error} />}
           {actions.map((kind, i) => action(kind, i === 0))}
         </div>
       </div>
       <ShareSheet
         opener={opener}
-        {...buildShareText(locale, {
-          name,
-          score,
-          shareId: result.shareId,
-        })}
-        story={{
-          name,
-          score,
-          link: shareUrl(result.shareId).replace(/^https?:\/\//u, ""),
-        }}
+        run={{ name, score, shareId: result.shareId }}
         onClose={() => setOpener(null)}
       />
     </section>

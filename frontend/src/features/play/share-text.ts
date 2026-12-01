@@ -14,9 +14,9 @@ export function dareParts(
   return [before, after];
 }
 
-/** The share link of a run, on the page's origin; the one place that forms it. */
-export function shareUrl(shareId: string): string {
-  return `${window.location.origin}/s/${shareId}`;
+/** The share link of a run on the page's host, without the scheme; the one place that forms it. */
+export function shareLink(shareId: string): string {
+  return `${window.location.host}/s/${shareId}`;
 }
 
 /** What a share sends: a daring line with name and score, and the share link. It names no question, option or country. */
@@ -26,7 +26,7 @@ export function buildShareText(
 ): { message: string; url: string } {
   return {
     message: messages[locale].shareText(run.name, run.score),
-    url: shareUrl(run.shareId),
+    url: `${window.location.protocol}//${shareLink(run.shareId)}`,
   };
 }
 

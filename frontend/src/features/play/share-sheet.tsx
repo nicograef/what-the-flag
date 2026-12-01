@@ -4,9 +4,14 @@ import { messages as appMessages } from "@/app/messages";
 import { Button, buttonClass } from "@/components/ui/button";
 import { Sheet } from "@/components/ui/sheet";
 import { messages } from "@/features/play/messages";
-import { buildShareData } from "@/features/play/share-text";
+import {
+  buildShareData,
+  buildShareText,
+  shareLink,
+} from "@/features/play/share-text";
 import type { StoryRun } from "@/features/play/story-image";
 import { useStoryImage } from "@/features/play/use-story-image";
+import { useLocale } from "@/lib/i18n/locale";
 import { useMessages } from "@/lib/i18n/messages";
 import { cn } from "cn";
 
@@ -20,21 +25,23 @@ type Status = "copied" | "copyFailed" | "shareFailed";
  */
 export function ShareSheet({
   opener,
-  message,
-  url,
-  story,
+  run,
   onClose,
 }: {
   /** The share button that opened the sheet; null while it is closed. */
   opener: HTMLElement | null;
-  /** The daring line, without the link. */
-  message: string;
-  url: string;
-  story: StoryRun;
+  run: { name: string; score: number; shareId: string };
   onClose: () => void;
 }): ReactNode {
   const t = useMessages(messages);
   const app = useMessages(appMessages);
+  const { locale } = useLocale();
+  const { message, url } = buildShareText(locale, run);
+  const story = {
+    name: run.name,
+    score: run.score,
+    link: shareLink(run.shareId),
+  };
 
   return (
     <Sheet

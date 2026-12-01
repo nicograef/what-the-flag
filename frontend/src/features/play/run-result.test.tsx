@@ -269,31 +269,30 @@ it("learning card neighbour flags: shows the correct option's and the pick's fla
   expect(card.textContent).toMatch(/^PolenItalienDeutschland/u);
 });
 
-describe("learning card after a timeout", () => {
-  it("shows the correct row only", async () => {
-    const setNow = clock();
-    await startPlaying();
+it.each([
+  {
+    case: "a timeout",
+    end: async () => {
+      const setNow = clock();
+      await startPlaying();
+      setNow(15_000);
+    },
+  },
+  {
+    case: "a too-fast pick",
+    end: async () => {
+      const { user } = await startPlaying(sampleQuestions, { tooFast: true });
+      await answer(user, "Deutschland");
+    },
+  },
+])("learning card after $case: shows the correct row only", async ({ end }) => {
+  await end();
 
-    setNow(15_000);
-
-    const card = await learningCard();
-    expect(within(card).getByRole("img", { name: "Richtig" })).toBeVisible();
-    expect(
-      within(card).queryByRole("img", { name: "Deine Wahl" }),
-    ).not.toBeInTheDocument();
-  });
-
-  it("shows the correct row only after a too-fast pick", async () => {
-    const { user } = await startPlaying(sampleQuestions, { tooFast: true });
-
-    await answer(user, "Deutschland");
-
-    const card = await learningCard();
-    expect(within(card).getByRole("img", { name: "Richtig" })).toBeVisible();
-    expect(
-      within(card).queryByRole("img", { name: "Deine Wahl" }),
-    ).not.toBeInTheDocument();
-  });
+  const card = await learningCard();
+  expect(within(card).getByRole("img", { name: "Richtig" })).toBeVisible();
+  expect(
+    within(card).queryByRole("img", { name: "Deine Wahl" }),
+  ).not.toBeInTheDocument();
 });
 
 it("did-you-know fact: shows the sentence and its source link", async () => {
