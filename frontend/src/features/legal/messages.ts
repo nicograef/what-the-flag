@@ -3,19 +3,17 @@ import { defineMessages } from "@/lib/i18n/messages";
 /** The contact address for privacy requests, the same in both languages. */
 export const contactEmail = "graef.nico@gmail.com";
 
-export interface PrivacySection {
+interface PrivacySection {
   title: string;
   paragraphs: string[];
 }
 
 export const messages = defineMessages<{
-  title: string;
   intro: string;
   contactLabel: string;
   sections: PrivacySection[];
 }>({
   de: {
-    title: "Datenschutz",
     intro:
       "What The Flag kommt ohne Konto, ohne Werbung und ohne Tracking aus. Hier steht, welche Daten trotzdem anfallen.",
     contactLabel: "Kontakt",
@@ -77,7 +75,6 @@ export const messages = defineMessages<{
     ],
   },
   en: {
-    title: "Privacy",
     intro:
       "What The Flag works without an account, without ads and without tracking. This page says which data it still handles.",
     contactLabel: "Contact",

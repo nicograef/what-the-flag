@@ -10,6 +10,7 @@ import {
   fakeRun,
   type FakeQuestion,
   type FakeRunOptions,
+  unknownPlayer,
 } from "@/features/play/fake-run";
 import { createApiClient } from "@/lib/api";
 import { setLocale } from "@/lib/i18n/locale";
@@ -239,6 +240,14 @@ const returning: Json = {
   worldBest: 23,
 };
 
+/** A page screen: a returning player opens `path`. */
+function page(path: string): (api: FakeApi) => string {
+  return (api) => {
+    api.respond("GET /api/me", returning);
+    return path;
+  };
+}
+
 /** A run screen: the fake run over `questions`, opened on its first question. */
 function run(
   questions: Questions,
@@ -267,27 +276,16 @@ const record = run([{ ...capitalCurrency, didYouKnow: flagName.didYouKnow }], {
 /** Each screen sets up its fake server and returns the path it opens. */
 const screens: Record<string, (api: FakeApi) => string> = {
   "home-first": (api) => {
-    api.respond("GET /api/me", {
-      lastName: null,
-      best: null,
-      worldRank: null,
-      worldBest: null,
-    });
+    api.respond("GET /api/me", unknownPlayer);
     return "/";
   },
-  "home-returning": (api) => {
-    api.respond("GET /api/me", returning);
-    return "/";
-  },
+  "home-returning": page("/"),
   share: (api) => {
     api.respond("GET /api/me", returning);
     api.respond("GET /api/shares/demo", { name: "Kim", score: 27 });
     return "/s/demo";
   },
-  "not-found": (api) => {
-    api.respond("GET /api/me", returning);
-    return "/gibt-es-nicht";
-  },
+  "not-found": page("/gibt-es-nicht"),
   "play-flag": run([flagName]),
   "play-capital": run([capitalCurrency]),
   "play-flags": run([capitalFlag]),
@@ -320,14 +318,8 @@ const screens: Record<string, (api: FakeApi) => string> = {
     api.respond("GET /api/leaderboard", { top });
     return "/leaderboard";
   },
-  credits: (api) => {
-    api.respond("GET /api/me", returning);
-    return "/credits";
-  },
-  privacy: (api) => {
-    api.respond("GET /api/me", returning);
-    return "/privacy";
-  },
+  credits: page("/credits"),
+  privacy: page("/privacy"),
 };
 
 const id = new URLSearchParams(location.search).get("screen") ?? "legend";

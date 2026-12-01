@@ -20,10 +20,6 @@ const slopPx = 12;
 /** A click this long after a touch release still belongs to that touch. */
 const touchClickMs = 800;
 
-function useCoarsePointer(): boolean {
-  return useMedia("(pointer: coarse)");
-}
-
 type Phase = "ready" | "holding";
 
 interface HoldOptions {
@@ -207,7 +203,7 @@ export function HoldButton({
   /** Receives the button, so a form's start can call `requestSubmit()`. */
   onCommit: (button: HTMLButtonElement) => void;
 }): ReactNode {
-  const coarse = useCoarsePointer();
+  const coarse = useMedia("(pointer: coarse)");
   const ref = useRef<HTMLButtonElement>(null);
   const { holding, handlers } = useHold({
     ready: !guarded,

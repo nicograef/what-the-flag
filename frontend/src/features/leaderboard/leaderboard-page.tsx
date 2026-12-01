@@ -6,6 +6,7 @@ import { cn } from "cn";
 import { messages as appMessages } from "@/app/messages";
 import { Button, buttonClass } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
+import { pageTitle } from "@/components/ui/page-title";
 import { StatPair } from "@/components/ui/stat-pair";
 import { getLeaderboard, type Entry } from "@/features/leaderboard/api";
 import { messages } from "@/features/leaderboard/messages";
@@ -169,9 +170,7 @@ export function LeaderboardPage(): ReactNode {
   return (
     <section className="flex flex-1 flex-col">
       <div className="flex flex-col gap-3 pt-1">
-        <h1 className="text-5xl leading-none font-black font-stretch-[70%]">
-          {app.leaderboard}
-        </h1>
+        <h1 className={pageTitle}>{app.leaderboard}</h1>
         {own && own.worldRank !== null && own.worldBest !== null && (
           <StatPair
             cells={[

@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { createListeners } from "@/lib/listeners";
 import { readItem, writeItem } from "@/lib/storage";
 
 export type Locale = "de" | "en";
@@ -6,7 +7,7 @@ export type Locale = "de" | "en";
 const storageKey = "wtf.locale";
 
 let current: Locale | null = null;
-const listeners = new Set<() => void>();
+const { subscribe, notify } = createListeners();
 
 function isLocale(value: unknown): value is Locale {
   return value === "de" || value === "en";
@@ -27,20 +28,13 @@ function getLocale(): Locale {
 export function setLocale(locale: Locale): void {
   current = locale;
   writeItem(storageKey, locale);
-  for (const listener of listeners) listener();
+  notify();
 }
 
 /** Forgets the in-memory choice, so the next read detects again. Test setup only. */
 export function resetLocaleStore(): void {
   current = null;
-  for (const listener of listeners) listener();
-}
-
-function subscribe(listener: () => void): () => void {
-  listeners.add(listener);
-  return () => {
-    listeners.delete(listener);
-  };
+  notify();
 }
 
 export function useLocale(): {

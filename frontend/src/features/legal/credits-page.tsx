@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { messages as appMessages } from "@/app/messages";
 import { creditsMessages } from "@/features/legal/messages";
-import { sectionTitle } from "@/features/legal/section-title";
+import { LegalPage, sectionTitle } from "@/features/legal/legal-page";
 import { useMessages } from "@/lib/i18n/messages";
 
 const noticeUrl = "https://github.com/nicograef/what-the-flag/blob/main/NOTICE";
@@ -13,15 +13,7 @@ export function CreditsPage(): ReactNode {
   const t = useMessages(creditsMessages);
 
   return (
-    <div className="flex flex-col gap-5 pt-1">
-      <div className="flex flex-col gap-2.5">
-        <h1 className="text-5xl leading-none font-black font-stretch-[70%]">
-          {app.creditsLink}
-        </h1>
-        <p className="text-[17px] leading-[1.4] text-foreground-muted">
-          {t.creditsIntro}
-        </p>
-      </div>
+    <LegalPage title={app.creditsLink} intro={t.creditsIntro}>
       <section aria-labelledby="sources" className="flex flex-col gap-1.5">
         <h2 id="sources" className={sectionTitle}>
           {t.sourcesTitle}
@@ -63,6 +55,6 @@ export function CreditsPage(): ReactNode {
           <ArrowUpRight aria-hidden="true" className="size-4" strokeWidth={3} />
         </a>
       </section>
-    </div>
+    </LegalPage>
   );
 }

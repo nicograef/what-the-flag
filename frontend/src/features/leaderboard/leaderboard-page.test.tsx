@@ -6,6 +6,7 @@ import {
   unknownPlayer,
 } from "@/features/play/fake-run";
 import { FakeApi, type Json } from "@/test/fake-api";
+import { routeCalls } from "@/test/play";
 import { renderRoute } from "@/test/render";
 
 function server(top: Json[], me: Json = unknownPlayer): FakeApi {
@@ -137,9 +138,7 @@ it("refetches a failed list once however often the retry is tapped", async () =>
     screen.getByRole("button", { name: "Erneut versuchen" }),
   ).toHaveAttribute("aria-disabled", "true");
   expect(await entries()).toHaveLength(1);
-  expect(
-    api.calls.filter((c) => c.route === "GET /api/leaderboard"),
-  ).toHaveLength(3);
+  expect(routeCalls(api, "GET /api/leaderboard")).toBe(3);
 });
 
 it("is reached through the header link", async () => {

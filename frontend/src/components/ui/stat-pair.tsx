@@ -24,18 +24,13 @@ function valueTone(cell: StatCell, record: boolean): string | false {
 export function StatPair({
   cells,
   tone,
-  label,
 }: {
   cells: StatCell[];
   tone?: "record";
-  /** The list's accessible name, where the page has more than one. */
-  label?: string;
 }): ReactNode {
   const record = tone === "record";
   return (
     <dl
-      role={label === undefined ? undefined : "group"}
-      aria-label={label}
       className={cn(
         "grid grid-cols-2 gap-3 border-t-2 pt-2.5",
         record ? "border-record-ink text-record-ink" : "border-rule",

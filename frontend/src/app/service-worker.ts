@@ -1,4 +1,5 @@
 import type { DataRouter } from "react-router";
+import { hasTrait } from "@/app/route-traits";
 
 /** Whether a worker controls the page, and whether a newer one replaced the worker the page loaded with. */
 export type Staleness = { controlled: boolean; stale: boolean };
@@ -13,8 +14,8 @@ export function withActiveWorker(s: Staleness, active: boolean): Staleness {
   return active ? { ...s, controlled: true } : s;
 }
 
-export function reloadsOn(stale: boolean, path: string): boolean {
-  return stale && !path.startsWith("/play/");
+export function reloadsOn(stale: boolean, playing: boolean): boolean {
+  return stale && !playing;
 }
 
 /**
@@ -39,7 +40,11 @@ export function registerServiceWorker(
   router.subscribe((state) => {
     if (state.location.key === lastKey) return;
     lastKey = state.location.key;
-    if (reloadsOn(staleness.stale, state.location.pathname)) {
+    const playing = hasTrait(
+      state.matches.map((match): unknown => match.route.handle),
+      "playing",
+    );
+    if (reloadsOn(staleness.stale, playing)) {
       window.location.reload();
     }
   });

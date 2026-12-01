@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { createListeners } from "@/lib/listeners";
 import { readItem, writeItem } from "@/lib/storage";
 
 /** Chrome's install event; lib DOM does not type it. */
@@ -21,11 +22,7 @@ const storageKey = "wtf.installHidden";
 let held: BeforeInstallPromptEvent | null = null;
 /** Set on hide, so blocked storage hides the row for this page. */
 let hidden = false;
-const listeners = new Set<() => void>();
-
-function notify(): void {
-  for (const listener of listeners) listener();
-}
+const { subscribe, notify } = createListeners();
 
 /** Holds back the browser's install prompt for the install row; runs before the first render. */
 export function listenForInstallPrompt(): void {
@@ -76,13 +73,6 @@ export function resetInstallStore(): void {
   held = null;
   hidden = false;
   notify();
-}
-
-function subscribe(listener: () => void): () => void {
-  listeners.add(listener);
-  return () => {
-    listeners.delete(listener);
-  };
 }
 
 export function useInstallOffer(): {

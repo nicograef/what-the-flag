@@ -40,10 +40,15 @@ function jsonResponse(status: number, body: unknown): Response {
   });
 }
 
-type Reply = {
-  status: number;
-  body: Json | ((call: FakeCall) => Json | StatusReply);
-};
+function envelope(code: string, field?: string): Json {
+  const error: Json = { code, message: `fake ${code}` };
+  if (field !== undefined) error.field = field;
+  return { error };
+}
+
+type ReplyBody = Json | ((call: FakeCall) => Json | StatusReply);
+
+type Reply = { status: number; body: ReplyBody };
 
 /** The fake server behind `createApiClient`; an unknown route rejects with its name. */
 export class FakeApi {
@@ -52,19 +57,13 @@ export class FakeApi {
   /** One-shot replies that take the place of a route's next fetches, in order. */
   private readonly upsets = new Map<string, Upset[]>();
 
-  respond(
-    route: string,
-    body: Json | ((call: FakeCall) => Json | StatusReply),
-    status = 200,
-  ): this {
+  respond(route: string, body: ReplyBody, status = 200): this {
     this.replies.set(route, { status, body });
     return this;
   }
 
   fail(route: string, status: number, code: string, field?: string): this {
-    const error: Json = { code, message: `fake ${code}` };
-    if (field !== undefined) error.field = field;
-    return this.respond(route, { error }, status);
+    return this.respond(route, envelope(code, field), status);
   }
 
   /**
@@ -113,9 +112,7 @@ export class FakeApi {
       });
     }
     if (upset?.kind === "error") {
-      return jsonResponse(upset.status, {
-        error: { code: upset.code, message: `fake ${upset.code}` },
-      });
+      return jsonResponse(upset.status, envelope(upset.code));
     }
     if (upset?.kind === "lost" && !upset.delivered) {
       throw new TypeError("Failed to fetch");

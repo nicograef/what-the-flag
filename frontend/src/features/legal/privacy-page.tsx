@@ -1,21 +1,15 @@
 import type { ReactNode } from "react";
+import { messages as appMessages } from "@/app/messages";
+import { LegalPage, sectionTitle } from "@/features/legal/legal-page";
 import { contactEmail, messages } from "@/features/legal/messages";
-import { sectionTitle } from "@/features/legal/section-title";
 import { useMessages } from "@/lib/i18n/messages";
 
 export function PrivacyPage(): ReactNode {
+  const app = useMessages(appMessages);
   const t = useMessages(messages);
 
   return (
-    <div className="flex flex-col gap-5 pt-1">
-      <div className="flex flex-col gap-2.5">
-        <h1 className="text-5xl leading-none font-black font-stretch-[70%]">
-          {t.title}
-        </h1>
-        <p className="text-[17px] leading-[1.4] text-foreground-muted">
-          {t.intro}
-        </p>
-      </div>
+    <LegalPage title={app.privacyLink} intro={t.intro}>
       {t.sections.map((section) => (
         <section
           key={section.title}
@@ -39,6 +33,6 @@ export function PrivacyPage(): ReactNode {
           {contactEmail}
         </a>
       </section>
-    </div>
+    </LegalPage>
   );
 }
