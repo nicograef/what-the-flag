@@ -323,7 +323,7 @@ func (s space) checkDistractors(fail func(string, ...any), q Question, level int
 	flag := q.Type.Prompt == AttrFlag || q.Type.Answer == AttrFlag
 	clashes := func(c *country.Country) bool {
 		return def[c.Code] || slices.ContainsFunc(q.Options[:], func(o string) bool {
-			l, ol := answerText(c, q.Type.Answer), s.text(q.Type.Answer, o)
+			l, ol := AnswerText(c, q.Type.Answer), s.text(q.Type.Answer, o)
 			return l.De == ol.De || l.En == ol.En || (flag && slices.Contains(s.byCode[o].Lookalikes, c.Code))
 		})
 	}

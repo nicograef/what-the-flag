@@ -128,7 +128,7 @@ func (h *Handler) start(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) state(w http.ResponseWriter, r *http.Request) {
-	id, ok := runID(w, r)
+	id, ok := pathID[quiz.RunID](w, r, errUnparsableRun)
 	if !ok {
 		return
 	}
@@ -151,7 +151,7 @@ type answerRequest struct {
 }
 
 func (h *Handler) answer(w http.ResponseWriter, r *http.Request) {
-	id, ok := runID(w, r)
+	id, ok := pathID[quiz.RunID](w, r, errUnparsableRun)
 	if !ok {
 		return
 	}
@@ -165,7 +165,7 @@ func (h *Handler) answer(w http.ResponseWriter, r *http.Request) {
 		httpx.MapError(w, r, err, errorTable)
 		return
 	}
-	httpx.WriteJSON(w, http.StatusOK, presentOutcome(out))
+	httpx.WriteJSON(w, http.StatusOK, outcome(out))
 }
 
 type leaderboardResponse struct {
@@ -176,14 +176,10 @@ func (h *Handler) leaderboard(w http.ResponseWriter, r *http.Request) {
 	if !h.allowRead(w, r) {
 		return
 	}
-	id, known, err := h.player(r.Context(), w, r)
+	own, err := h.requester(r.Context(), w, r)
 	if err != nil {
 		httpx.WriteError(w, r, err)
 		return
-	}
-	var own *quiz.PlayerID
-	if known {
-		own = &id
 	}
 	top, err := h.svc.Global(r.Context(), own)
 	if err != nil {
@@ -193,22 +189,14 @@ func (h *Handler) leaderboard(w http.ResponseWriter, r *http.Request) {
 	httpx.WriteJSON(w, http.StatusOK, leaderboardResponse{Top: presentEntries(top)})
 }
 
-func runID(w http.ResponseWriter, r *http.Request) (quiz.RunID, bool) {
+// pathID parses the path's id; an unparsable one answers with unparsable.
+func pathID[T ~[16]byte](w http.ResponseWriter, r *http.Request, unparsable error) (T, bool) {
 	id, err := uuid.Parse(r.PathValue("id"))
 	if err != nil {
-		httpx.MapError(w, r, errUnparsableRun, errorTable)
-		return quiz.RunID{}, false
+		httpx.MapError(w, r, unparsable, errorTable)
+		return T{}, false
 	}
-	return quiz.RunID(id), true
-}
-
-func shareID(w http.ResponseWriter, r *http.Request) (quiz.ShareID, bool) {
-	id, err := uuid.Parse(r.PathValue("id"))
-	if err != nil {
-		httpx.MapError(w, r, errUnparsableShare, errorTable)
-		return quiz.ShareID{}, false
-	}
-	return quiz.ShareID(id), true
+	return T(id), true
 }
 
 type meResponse struct {
@@ -222,21 +210,17 @@ func (h *Handler) me(w http.ResponseWriter, r *http.Request) {
 	if !h.allowRead(w, r) {
 		return
 	}
-	id, known, err := h.player(r.Context(), w, r)
+	player, err := h.requester(r.Context(), w, r)
 	if err != nil {
 		httpx.WriteError(w, r, err)
 		return
-	}
-	var player *quiz.PlayerID
-	if known {
-		player = &id
 	}
 	me, err := h.svc.Me(r.Context(), player)
 	if err != nil {
 		httpx.WriteError(w, r, err)
 		return
 	}
-	httpx.WriteJSON(w, http.StatusOK, meResponse{LastName: me.LastName, Best: me.Best, WorldRank: me.WorldRank, WorldBest: me.WorldBest})
+	httpx.WriteJSON(w, http.StatusOK, meResponse(me))
 }
 
 type shareResponse struct {
@@ -249,7 +233,7 @@ func (h *Handler) share(w http.ResponseWriter, r *http.Request) {
 	if !h.allowRead(w, r) {
 		return
 	}
-	id, ok := shareID(w, r)
+	id, ok := pathID[quiz.ShareID](w, r, errUnparsableShare)
 	if !ok {
 		return
 	}
@@ -258,5 +242,5 @@ func (h *Handler) share(w http.ResponseWriter, r *http.Request) {
 		httpx.MapError(w, r, err, errorTable)
 		return
 	}
-	httpx.WriteJSON(w, http.StatusOK, shareResponse{Name: shared.Name, Score: shared.Score})
+	httpx.WriteJSON(w, http.StatusOK, shareResponse(shared))
 }

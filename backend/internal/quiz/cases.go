@@ -89,14 +89,20 @@ func currencyCases(cat Catalogue, pool []country.Country, t QuestionType, target
 		}
 		return nil
 	}
+	var continent []*country.Country
+	for i := range pool {
+		if pool[i].Region == target.Region {
+			continent = append(continent, &pool[i])
+		}
+	}
 	var cases []Case
 	for _, code := range unitCodes(cat, pool) {
 		if contestsCurrency(cat, target, code) {
 			continue
 		}
 		n := 0
-		for i := range pool {
-			if pool[i].Region == target.Region && paysWith(cat, &pool[i], code) {
+		for _, c := range continent {
+			if paysWith(cat, c, code) {
 				n++
 			}
 		}
@@ -208,9 +214,15 @@ func sharesNameWord(a, b *country.Country) bool {
 
 // sharesWord reports whether two labels share a word, words split at spaces and hyphens.
 func sharesWord(a, b string) bool {
-	words := func(s string) []string {
-		return strings.FieldsFunc(s, func(r rune) bool { return r == ' ' || r == '-' })
-	}
-	bw := words(b)
-	return slices.ContainsFunc(words(a), func(w string) bool { return slices.Contains(bw, w) })
+	return hasWordOf(labelWords(a), b)
+}
+
+func labelWords(s string) []string {
+	return strings.FieldsFunc(s, func(r rune) bool { return r == ' ' || r == '-' })
+}
+
+// hasWordOf reports whether label holds one of words.
+func hasWordOf(words []string, label string) bool {
+	lw := labelWords(label)
+	return slices.ContainsFunc(words, func(w string) bool { return slices.Contains(lw, w) })
 }

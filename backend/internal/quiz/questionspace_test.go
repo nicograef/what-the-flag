@@ -228,7 +228,7 @@ func (s space) paysWith(o *country.Country, code string) bool {
 func (s space) text(a Attr, option string) country.Names {
 	if a.identifiesCountry() || a == AttrNeighbour {
 		if c := s.byCode[option]; c != nil {
-			return answerText(c, a)
+			return AnswerText(c, a)
 		}
 		return country.Names{}
 	}

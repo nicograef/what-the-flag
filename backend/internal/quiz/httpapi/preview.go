@@ -21,7 +21,7 @@ func (h *Handler) previewImage(w http.ResponseWriter, r *http.Request) {
 	if !h.allowPreview(w, r) {
 		return
 	}
-	id, ok := shareID(w, r)
+	id, ok := pathID[quiz.ShareID](w, r, errUnparsableShare)
 	if !ok {
 		return
 	}

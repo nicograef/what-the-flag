@@ -175,7 +175,7 @@ func (p *presenter) result(id quiz.RunID, r *quiz.Result) (*result, error) {
 		EndReason:  string(r.EndReason),
 		Last:       missed{shown: q, CorrectOption: last.Question.Correct, ChosenOption: last.Chosen},
 		GlobalRank: r.GlobalRank,
-		Best:       best{Score: r.Best.Score, IsNew: r.Best.IsNew, Previous: r.Best.Previous},
+		Best:       best(r.Best),
 		ShareID:    uuid.UUID(r.ShareID),
 	}
 	f, err := p.fact(last)
@@ -196,9 +196,9 @@ func (p *presenter) didYouKnow(card *quiz.DidYouKnow) (*didYouKnow, error) {
 		return &didYouKnow{Kind: "fact", Text: f.Text, Source: f.Source}, nil
 	}
 	set := card.Phrases
-	language, ok := p.cat.Label(country.LabelLanguage, set.Language)
-	if !ok {
-		return nil, fmt.Errorf("no %s label for %q", country.LabelLanguage, set.Language)
+	language, err := p.names(country.LabelLanguage, set.Language)
+	if err != nil {
+		return nil, err
 	}
 	return &didYouKnow{Kind: "phrases", Language: language, Lang: set.Lang, Dir: set.Dir, Words: set.Words, Source: set.Source}, nil
 }
@@ -210,11 +210,10 @@ func (p *presenter) fact(last *quiz.Missed) (*fact, error) {
 		return nil, fmt.Errorf("unknown target %q", q.Target)
 	}
 	f := &fact{Name: target.Name, Flag: target.FlagKey, Capital: target.Capital}
-	region, err := p.labels(country.LabelRegion, []string{target.Region})
-	if err != nil {
+	var err error
+	if f.Region, err = p.names(country.LabelRegion, target.Region); err != nil {
 		return nil, err
 	}
-	f.Region = region[0]
 	if f.Languages, err = p.labels(country.LabelLanguage, target.Languages); err != nil {
 		return nil, err
 	}
@@ -248,13 +247,21 @@ func (p *presenter) fact(last *quiz.Missed) (*fact, error) {
 func (p *presenter) labels(kind country.LabelKind, codes []string) ([]country.Names, error) {
 	out := make([]country.Names, len(codes))
 	for i, code := range codes {
-		n, ok := p.cat.Label(kind, code)
-		if !ok {
-			return nil, fmt.Errorf("no %s label for %q", kind, code)
+		n, err := p.names(kind, code)
+		if err != nil {
+			return nil, err
 		}
 		out[i] = n
 	}
 	return out, nil
+}
+
+func (p *presenter) names(kind country.LabelKind, code string) (country.Names, error) {
+	n, ok := p.cat.Label(kind, code)
+	if !ok {
+		return country.Names{}, fmt.Errorf("no %s label for %q", kind, code)
+	}
+	return n, nil
 }
 
 func holders(pool []country.Country, language string) []country.Names {
@@ -302,21 +309,19 @@ func (p *presenter) option(a quiz.Attr, code string) (item, error) {
 }
 
 func (p *presenter) label(kind country.LabelKind, code string) (item, error) {
-	names, ok := p.cat.Label(kind, code)
-	if !ok {
-		return item{}, fmt.Errorf("no %s label for %q", kind, code)
+	n, err := p.names(kind, code)
+	if err != nil {
+		return item{}, err
 	}
-	return textItem(names), nil
+	return textItem(n), nil
 }
 
 func countryItem(c *country.Country, a quiz.Attr) (item, error) {
 	switch a {
 	case quiz.AttrFlag:
 		return item{Kind: "flag", FlagKey: c.FlagKey}, nil
-	case quiz.AttrName, quiz.AttrNeighbour:
-		return textItem(c.Name), nil
-	case quiz.AttrCapital:
-		return textItem(c.Capital), nil
+	case quiz.AttrName, quiz.AttrNeighbour, quiz.AttrCapital:
+		return textItem(quiz.AnswerText(c, a)), nil
 	case quiz.AttrRegion, quiz.AttrLanguage, quiz.AttrCurrency, quiz.AttrRegionalLanguage, quiz.AttrCallingCode:
 	}
 	return item{}, fmt.Errorf("attribute %q does not identify a country", a)
@@ -326,22 +331,10 @@ func textItem(n country.Names) item {
 	return item{Kind: "text", Text: &n}
 }
 
-func presentOutcome(o quiz.Outcome) outcome {
-	return outcome{
-		Position:      o.Position,
-		Correct:       o.Correct,
-		TimedOut:      o.TimedOut,
-		ChosenOption:  o.ChosenOption,
-		CorrectOption: o.CorrectOption,
-		Finished:      o.Finished,
-		Score:         o.Score,
-	}
-}
-
 func presentEntries(es []quiz.Entry) []entry {
 	out := make([]entry, len(es))
 	for i, e := range es {
-		out[i] = entry{Rank: e.Rank, Name: e.Name, Score: e.Score, Own: e.Own}
+		out[i] = entry(e)
 	}
 	return out
 }

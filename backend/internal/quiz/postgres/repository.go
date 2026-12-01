@@ -5,7 +5,6 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"slices"
 	"time"
 
 	"github.com/google/uuid"
@@ -52,7 +51,7 @@ func (r *Repository) InRun(ctx context.Context, id quiz.RunID, fn func(quiz.Unit
 		if err != nil {
 			return err
 		}
-		u := &unit{q: q, run: run, saved: map[int]quiz.Answer{}}
+		u := &unit{q: q, run: run, savedRow: rowOf(run), saved: map[int]quiz.Answer{}}
 		for _, a := range run.Answers {
 			u.saved[a.Position] = a
 		}
@@ -117,11 +116,28 @@ func loadRun(ctx context.Context, q *db.Queries, id quiz.RunID) (*quiz.Run, erro
 	return run, nil
 }
 
-// unit is one InRun transaction. saved holds each answer as stored, so SaveRun writes only changed ones.
+// unit is one InRun transaction. savedRow holds the run row and saved each answer as stored, so SaveRun
+// writes only changed ones.
 type unit struct {
-	q     *db.Queries
-	run   *quiz.Run
-	saved map[int]quiz.Answer
+	q        *db.Queries
+	run      *quiz.Run
+	savedRow runRow
+	saved    map[int]quiz.Answer
+}
+
+// runRow is what UpdateRun writes of a run.
+type runRow struct {
+	score      int
+	finishedAt *time.Time
+	endReason  quiz.EndReason
+}
+
+func rowOf(r *quiz.Run) runRow {
+	return runRow{score: r.Score, finishedAt: r.FinishedAt, endReason: r.EndReason}
+}
+
+func sameRow(a, b runRow) bool {
+	return a.score == b.score && sameTime(a.finishedAt, b.finishedAt) && a.endReason == b.endReason
 }
 
 func (u *unit) Run() *quiz.Run { return u.run }
@@ -178,21 +194,24 @@ func (u *unit) Questions(ctx context.Context) ([]quiz.Question, error) {
 	return stored, nil
 }
 
-// SaveRun writes the run row and every answer that differs from its stored state, in position order,
+// SaveRun writes the run row and every answer that differ from their stored state, answers in position order,
 // so a resolved answer is written before the next open one.
 func (u *unit) SaveRun(ctx context.Context, r *quiz.Run) error {
-	var reason *string
-	if r.EndReason != "" {
-		reason = new(string(r.EndReason))
-	}
-	err := u.q.UpdateRun(ctx, db.UpdateRunParams{
-		ID:         uuid.UUID(r.ID),
-		Score:      int32(r.Score),
-		FinishedAt: r.FinishedAt,
-		EndReason:  reason,
-	})
-	if err != nil {
-		return fmt.Errorf("update run: %w", err)
+	if row := rowOf(r); !sameRow(u.savedRow, row) {
+		var reason *string
+		if r.EndReason != "" {
+			reason = new(string(r.EndReason))
+		}
+		err := u.q.UpdateRun(ctx, db.UpdateRunParams{
+			ID:         uuid.UUID(r.ID),
+			Score:      int32(r.Score),
+			FinishedAt: r.FinishedAt,
+			EndReason:  reason,
+		})
+		if err != nil {
+			return fmt.Errorf("update run: %w", err)
+		}
+		u.savedRow = row
 	}
 	for _, a := range r.Answers {
 		if old, ok := u.saved[a.Position]; ok && sameAnswer(old, a) {
@@ -231,16 +250,24 @@ func samePtr[T comparable](a, b *T) bool {
 	return (a == nil) == (b == nil) && (a == nil || *a == *b)
 }
 
+var typesByID = func() map[string]quiz.QuestionType {
+	m := make(map[string]quiz.QuestionType, len(quiz.Types))
+	for _, t := range quiz.Types {
+		m[t.ID()] = t
+	}
+	return m
+}()
+
 func toQuestion(row db.RunQuestion) (quiz.Question, error) {
 	q := quiz.Question{Target: row.Target, Correct: int(row.CorrectIndex)}
 	if row.Prompt != nil {
 		q.Prompt = *row.Prompt
 	}
-	i := slices.IndexFunc(quiz.Types, func(t quiz.QuestionType) bool { return t.ID() == row.Type })
-	if i < 0 {
+	t, ok := typesByID[row.Type]
+	if !ok {
 		return quiz.Question{}, fmt.Errorf("unknown question type %q", row.Type)
 	}
-	q.Type = quiz.Types[i]
+	q.Type = t
 	if len(row.Options) != len(q.Options) {
 		return quiz.Question{}, fmt.Errorf("question has %d options", len(row.Options))
 	}

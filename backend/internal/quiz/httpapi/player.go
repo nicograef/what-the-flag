@@ -74,6 +74,15 @@ func (h *Handler) player(ctx context.Context, w http.ResponseWriter, r *http.Req
 	return id, ok, nil
 }
 
+// requester is player as the service takes it: nil for no player.
+func (h *Handler) requester(ctx context.Context, w http.ResponseWriter, r *http.Request) (*quiz.PlayerID, error) {
+	id, known, err := h.player(ctx, w, r)
+	if err != nil || !known {
+		return nil, err
+	}
+	return &id, nil
+}
+
 // startPlayer returns the PlayerFunc of a run start: the requester's player, or a fresh one under a fresh key.
 func (h *Handler) startPlayer(w http.ResponseWriter, r *http.Request) quiz.PlayerFunc {
 	return func(ctx context.Context) (quiz.PlayerID, error) {

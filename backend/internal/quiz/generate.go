@@ -105,7 +105,11 @@ type varietyStep struct {
 // Generate draws the question at position len(stored) of a run whose questions by position are stored.
 // It tries the level's window in weightedOrder, then every type, each pass relaxing the variety rules by varietySteps.
 func Generate(cat Catalogue, stored []Question, rnd Rand) (Question, error) {
-	pool := cat.Pool()
+	return generate(cat, cat.Pool(), stored, rnd)
+}
+
+// generate is Generate over a pool the caller already holds, since Catalogue.Pool clones it.
+func generate(cat Catalogue, pool []country.Country, stored []Question, rnd Rand) (Question, error) {
 	unused := unusedTargets(pool, stored)
 	level := levelAt(len(stored))
 	steps := varietySteps(stored, level)

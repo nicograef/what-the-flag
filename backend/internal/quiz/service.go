@@ -6,6 +6,8 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+
+	"github.com/nicograef/what-the-flag/internal/country"
 )
 
 // Service runs the quiz use cases over the ports.
@@ -13,13 +15,14 @@ type Service struct {
 	repo   Repository
 	boards Leaderboards
 	cat    Catalogue
+	pool   []country.Country
 	clock  Clock
 	rnd    Rand
 }
 
 // NewService returns a Service over the given ports.
 func NewService(repo Repository, boards Leaderboards, cat Catalogue, clock Clock, rnd Rand) *Service {
-	return &Service{repo: repo, boards: boards, cat: cat, clock: clock, rnd: rnd}
+	return &Service{repo: repo, boards: boards, cat: cat, pool: cat.Pool(), clock: clock, rnd: rnd}
 }
 
 // RunState is a run as its player sees it: the open question while it plays, the result once it ended.
@@ -105,16 +108,19 @@ func (s *Service) State(ctx context.Context, id RunID) (RunState, error) {
 		now := s.now()
 		r := uow.Run()
 		r.Expire(now)
+		var served *Question
 		if !r.Finished() && r.open() == nil {
-			if err := s.serveNext(ctx, uow, r, now); err != nil {
+			q, err := s.serveNext(ctx, uow, r, now)
+			if err != nil {
 				return err
 			}
+			served = &q
 		}
 		if err := uow.SaveRun(ctx, r); err != nil {
 			return fmt.Errorf("save run: %w", err)
 		}
 		var err error
-		st, err = s.state(ctx, uow, r, now)
+		st, err = s.state(ctx, uow, r, now, served)
 		return err
 	})
 	if err != nil || st.Result == nil {
@@ -174,34 +180,38 @@ func (s *Service) Share(ctx context.Context, id ShareID) (SharedRun, error) {
 	return shared, nil
 }
 
-// serveNext serves the question at the run's next position, drawing and storing it first.
-func (s *Service) serveNext(ctx context.Context, uow UnitOfWork, r *Run, now time.Time) error {
+// serveNext serves the question at the run's next position, drawing and storing it first, and returns it.
+func (s *Service) serveNext(ctx context.Context, uow UnitOfWork, r *Run, now time.Time) (Question, error) {
 	position := r.Score
 	stored, err := uow.Questions(ctx)
 	if err != nil {
-		return fmt.Errorf("read questions: %w", err)
+		return Question{}, fmt.Errorf("read questions: %w", err)
 	}
 	if len(stored) != position {
-		return fmt.Errorf("run stores %d questions before position %d", len(stored), position)
+		return Question{}, fmt.Errorf("run stores %d questions before position %d", len(stored), position)
 	}
-	q, err := Generate(s.cat, stored, s.rnd)
+	q, err := generate(s.cat, s.pool, stored, s.rnd)
 	if err != nil {
-		return err
+		return Question{}, err
 	}
 	if err := uow.AddQuestion(ctx, position, q); err != nil {
-		return fmt.Errorf("add question: %w", err)
+		return Question{}, fmt.Errorf("add question: %w", err)
 	}
-	return r.Serve(position, now)
+	return q, r.Serve(position, now)
 }
 
-func (s *Service) state(ctx context.Context, uow UnitOfWork, r *Run, now time.Time) (RunState, error) {
+// state returns the run as its player sees it; served is the open question when this request served it, else nil.
+func (s *Service) state(ctx context.Context, uow UnitOfWork, r *Run, now time.Time, served *Question) (RunState, error) {
 	st := RunState{ID: r.ID, Name: r.Name, Score: r.Score, Now: now}
 	if a := r.open(); a != nil {
-		q, err := storedQuestion(ctx, uow, a.Position)
-		if err != nil {
-			return RunState{}, err
+		if served == nil {
+			q, err := storedQuestion(ctx, uow, a.Position)
+			if err != nil {
+				return RunState{}, err
+			}
+			served = &q
 		}
-		st.Question = &Served{Position: a.Position, Question: q, Deadline: a.ServedAt.Add(Limit)}
+		st.Question = &Served{Position: a.Position, Question: *served, Deadline: a.ServedAt.Add(Limit)}
 		return st, nil
 	}
 	if !r.Finished() {

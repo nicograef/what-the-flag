@@ -129,9 +129,9 @@ type Question struct {
 	Correct int
 }
 
-// answerText is what a country option displays; a flag displays its flag key, a neighbour its name.
+// AnswerText is what a country option displays; a flag displays its flag key, a neighbour its name.
 // A value-valued attribute has no country text.
-func answerText(c *country.Country, a Attr) country.Names {
+func AnswerText(c *country.Country, a Attr) country.Names {
 	switch a {
 	case AttrName, AttrNeighbour:
 		return c.Name

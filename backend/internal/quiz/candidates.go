@@ -249,6 +249,7 @@ func neighbourSets(pool []country.Country, target *country.Country, not bool) op
 	if not {
 		sets.TrueGroups = make([][]string, len(sets.False))
 	}
+	de, en := labelWords(target.Name.De), labelWords(target.Name.En)
 	for i := range pool {
 		o := &pool[i]
 		switch g := group(o); {
@@ -256,7 +257,7 @@ func neighbourSets(pool []country.Country, target *country.Country, not bool) op
 			if not {
 				sets.TrueGroups[g] = append(sets.TrueGroups[g], o.Code)
 			}
-		case o.Code == target.Code || sharesNameWord(target, o):
+		case o.Code == target.Code || hasWordOf(de, o.Name.De) || hasWordOf(en, o.Name.En):
 			if !slices.Contains(sets.Contested, o.Code) {
 				sets.Contested = append(sets.Contested, o.Code)
 			}
@@ -322,7 +323,7 @@ func optionText(cat Catalogue, pool []country.Country, a Attr, option string) (c
 		if c == nil {
 			return country.Names{}, false
 		}
-		return answerText(c, a), true
+		return AnswerText(c, a), true
 	}
 	return cat.Label(a.LabelKind(), option)
 }
