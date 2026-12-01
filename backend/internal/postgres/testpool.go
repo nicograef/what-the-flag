@@ -5,7 +5,6 @@ package postgres
 import (
 	"context"
 	"os"
-	"sync"
 	"testing"
 
 	"github.com/jackc/pgx/v5"
@@ -14,20 +13,10 @@ import (
 	"github.com/nicograef/what-the-flag/internal/config"
 )
 
-var (
-	testPoolsMu sync.Mutex
-	testPools   = map[testing.TB]*pgxpool.Pool{}
-)
-
-// TestPool returns tb's pool on the database the environment names, opening it on first use and closing it
+// TestPool opens a pool on the database the environment names and closes it
 // in Cleanup. Missing environment fails the test, never skips it.
 func TestPool(tb testing.TB) *pgxpool.Pool {
 	tb.Helper()
-	testPoolsMu.Lock()
-	defer testPoolsMu.Unlock()
-	if pool, ok := testPools[tb]; ok {
-		return pool
-	}
 	dbURL, err := config.DatabaseURL(os.Getenv)
 	if err != nil {
 		tb.Fatalf("test database: %v", err)
@@ -37,13 +26,7 @@ func TestPool(tb testing.TB) *pgxpool.Pool {
 	if err != nil {
 		tb.Fatalf("test database: %v", err)
 	}
-	testPools[tb] = pool
-	tb.Cleanup(func() {
-		testPoolsMu.Lock()
-		delete(testPools, tb)
-		testPoolsMu.Unlock()
-		pool.Close()
-	})
+	tb.Cleanup(pool.Close)
 	return pool
 }
 
