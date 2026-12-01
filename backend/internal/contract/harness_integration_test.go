@@ -4,6 +4,7 @@
 package contract
 
 import (
+	"bytes"
 	"crypto/rand"
 	"encoding/json"
 	"errors"
@@ -52,9 +53,9 @@ func newClient(t *testing.T, srv *httptest.Server) *client {
 	return &client{t: t, http: &http.Client{Transport: srv.Client().Transport, Jar: jar}, base: srv.URL, ip: ip.String()}
 }
 
-// do sends a request. Unsafe methods carry Origin, Content-Type and a JSON
+// newRequest builds a request from this client. Unsafe methods carry Origin, Content-Type and a JSON
 // body ({} when body is nil), as the frontend's client does.
-func (c *client) do(method, path string, body any) *http.Response {
+func (c *client) newRequest(method, path string, body any) *http.Request {
 	c.t.Helper()
 	var reader io.Reader
 	unsafe := method != http.MethodGet && method != http.MethodHead
@@ -77,31 +78,33 @@ func (c *client) do(method, path string, body any) *http.Response {
 		req.Header.Set("Origin", c.base)
 		req.Header.Set("Content-Type", "application/json")
 	}
+	return req
+}
+
+func (c *client) send(req *http.Request) *http.Response {
+	c.t.Helper()
 	resp, err := c.http.Do(req)
 	if err != nil {
-		c.t.Fatalf("%s %s: %v", method, path, err)
+		c.t.Fatalf("%s %s: %v", req.Method, req.URL.RequestURI(), err)
 	}
 	return resp
+}
+
+func (c *client) do(method, path string, body any) *http.Response {
+	c.t.Helper()
+	return c.send(c.newRequest(method, path, body))
 }
 
 func (c *client) get(path string) *http.Response { return c.do(http.MethodGet, path, nil) }
 
 func (c *client) getPage(path, lang, host string) *http.Response {
 	c.t.Helper()
-	req, err := http.NewRequestWithContext(c.t.Context(), http.MethodGet, c.base+path, nil)
-	if err != nil {
-		c.t.Fatalf("new request: %v", err)
-	}
-	req.Header.Set("X-Forwarded-For", c.ip)
+	req := c.newRequest(http.MethodGet, path, nil)
 	req.Header.Set("Accept-Language", lang)
 	if host != "" {
 		req.Host = host
 	}
-	resp, err := c.http.Do(req)
-	if err != nil {
-		c.t.Fatalf("GET %s: %v", path, err)
-	}
-	return resp
+	return c.send(req)
 }
 
 func (c *client) post(path string, body any) *http.Response {
@@ -111,15 +114,25 @@ func (c *client) post(path string, body any) *http.Response {
 // decode checks the status and decodes the body strictly, which pins the wire shape.
 func decode[T any](t *testing.T, resp *http.Response, status int) T {
 	t.Helper()
+	return decodeBody[T](t, readBody(t, resp), resp.StatusCode, status)
+}
+
+func readBody(t *testing.T, resp *http.Response) []byte {
+	t.Helper()
 	defer func() { _ = resp.Body.Close() }()
 	body, err := io.ReadAll(resp.Body)
 	if err != nil {
 		t.Fatalf("read body: %v", err)
 	}
-	if resp.StatusCode != status {
-		t.Fatalf("status = %d, want %d; body %s", resp.StatusCode, status, body)
+	return body
+}
+
+func decodeBody[T any](t *testing.T, body []byte, gotStatus, status int) T {
+	t.Helper()
+	if gotStatus != status {
+		t.Fatalf("status = %d, want %d; body %s", gotStatus, status, body)
 	}
-	dec := json.NewDecoder(strings.NewReader(string(body)))
+	dec := json.NewDecoder(bytes.NewReader(body))
 	dec.DisallowUnknownFields()
 	var v T
 	if err := dec.Decode(&v); err != nil {
@@ -146,4 +159,11 @@ func expectError(t *testing.T, resp *http.Response, status int, code string) api
 		t.Fatalf("error = %+v, want code %q and a message", env.Error, code)
 	}
 	return env.Error
+}
+
+func expectNoCookies(t *testing.T, resp *http.Response, what string) {
+	t.Helper()
+	if cookies := resp.Header.Values("Set-Cookie"); len(cookies) != 0 {
+		t.Fatalf("%s sets cookies %v", what, cookies)
+	}
 }

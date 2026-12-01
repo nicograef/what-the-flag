@@ -147,7 +147,7 @@ func TestRequestLog(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			var logs bytes.Buffer
-			h := RequestID(slog.New(slog.NewJSONHandler(&logs, nil)))(RequestLog(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+			h := RequestID(slog.New(slog.NewJSONHandler(&logs, nil)))(RequestLog("/api/health")(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 				w.WriteHeader(tt.status)
 			})))
 			h.ServeHTTP(httptest.NewRecorder(), httptest.NewRequestWithContext(t.Context(), tt.method, tt.path, nil))

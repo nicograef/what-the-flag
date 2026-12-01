@@ -38,7 +38,7 @@ func New(d Deps) http.Handler {
 	mux.HandleFunc("/api/", httpx.NotFound)
 	return httpx.Chain(mux,
 		httpx.RequestID(d.Log),
-		httpx.RequestLog,
+		httpx.RequestLog(health.Path),
 		httpx.Recover,
 		httpx.CheckOrigin,
 		httpx.RequireJSON,

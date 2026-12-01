@@ -28,13 +28,15 @@ type envelopeError struct {
 	Field   string `json:"field,omitempty"`
 }
 
+var errInternal = &Error{Status: http.StatusInternalServerError, Code: "internal", Message: "internal server error"}
+
 // WriteError writes an *Error as its envelope. Any other error is logged and
 // answered with 500 internal.
 func WriteError(w http.ResponseWriter, r *http.Request, err error) {
 	var apiErr *Error
 	if !errors.As(err, &apiErr) {
 		Logger(r.Context()).Error("request failed", "err", err)
-		apiErr = &Error{Status: http.StatusInternalServerError, Code: "internal", Message: "internal server error"}
+		apiErr = errInternal
 	}
 	WriteJSON(w, apiErr.Status, envelope{Error: envelopeError{
 		Code:    apiErr.Code,

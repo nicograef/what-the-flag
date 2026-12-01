@@ -18,11 +18,7 @@ func TestRateLimit(t *testing.T) {
 			_ = resp.Body.Close()
 		}
 	}
-	resp := c.post("/api/runs", map[string]any{"name": "limit"})
-	if retry, err := strconv.Atoi(resp.Header.Get("Retry-After")); err != nil || retry < 1 {
-		t.Fatalf("Retry-After = %q, want whole seconds", resp.Header.Get("Retry-After"))
-	}
-	expectError(t, resp, http.StatusTooManyRequests, "rate_limited")
+	expectRateLimited(t, c.post("/api/runs", map[string]any{"name": "limit"}))
 	startRun(t, newClient(t, srv), map[string]any{"name": "other"})
 }
 
@@ -68,10 +64,15 @@ func exhaust(t *testing.T, c *client, paths []string, burst, ceiling int) {
 		if i < burst {
 			t.Fatalf("request %d: status %d, want 200 within the burst", i+1, resp.StatusCode)
 		}
-		if retry, err := strconv.Atoi(resp.Header.Get("Retry-After")); err != nil || retry < 1 {
-			t.Fatalf("Retry-After = %q, want whole seconds", resp.Header.Get("Retry-After"))
-		}
-		expectError(t, resp, http.StatusTooManyRequests, "rate_limited")
+		expectRateLimited(t, resp)
 		return
 	}
+}
+
+func expectRateLimited(t *testing.T, resp *http.Response) {
+	t.Helper()
+	if retry, err := strconv.Atoi(resp.Header.Get("Retry-After")); err != nil || retry < 1 {
+		t.Fatalf("Retry-After = %q, want whole seconds", resp.Header.Get("Retry-After"))
+	}
+	expectError(t, resp, http.StatusTooManyRequests, "rate_limited")
 }

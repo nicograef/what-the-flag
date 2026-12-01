@@ -9,6 +9,9 @@ import (
 	"github.com/nicograef/what-the-flag/internal/httpx"
 )
 
+// Path is the route the container healthcheck polls.
+const Path = "/api/health"
+
 const pingTimeout = 2 * time.Second
 
 // Pinger is the database check; a *pgxpool.Pool meets it.
@@ -28,7 +31,7 @@ func NewHandler(p Pinger) *Handler {
 
 // Register adds the health route to mux.
 func (h *Handler) Register(mux *http.ServeMux) {
-	mux.HandleFunc("GET /api/health", h.get)
+	mux.HandleFunc("GET "+Path, h.get)
 }
 
 func (h *Handler) get(w http.ResponseWriter, r *http.Request) {

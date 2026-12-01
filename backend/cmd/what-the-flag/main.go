@@ -42,6 +42,7 @@ func run(log *slog.Logger) error {
 	if err != nil {
 		return err
 	}
+	defer pool.Close()
 	srv := &http.Server{
 		Addr:              addr,
 		Handler:           app.New(app.Deps{Pool: pool, Log: log}),
@@ -59,16 +60,13 @@ func run(log *slog.Logger) error {
 	}()
 	select {
 	case err := <-serveErr:
-		pool.Close()
 		return err
 	case <-ctx.Done():
 	}
 
 	shutdownCtx, cancel := context.WithTimeout(context.Background(), shutdownTimeout)
 	defer cancel()
-	err = srv.Shutdown(shutdownCtx)
-	pool.Close()
-	if err != nil {
+	if err := srv.Shutdown(shutdownCtx); err != nil {
 		return err
 	}
 	log.Info("server stopped")

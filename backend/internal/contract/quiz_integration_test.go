@@ -3,9 +3,7 @@
 package contract
 
 import (
-	"bytes"
 	"encoding/json"
-	"io"
 	"net/http"
 	"reflect"
 	"strings"
@@ -123,11 +121,11 @@ type answerBody struct {
 // decodeQuiz is decode that first fails on any JSON string equal to a pool code.
 func decodeQuiz[T any](t *testing.T, resp *http.Response, status int) T {
 	t.Helper()
-	body, err := io.ReadAll(resp.Body)
-	_ = resp.Body.Close()
-	if err != nil {
-		t.Fatalf("read body: %v", err)
-	}
+	return decodeQuizBody[T](t, readBody(t, resp), resp.StatusCode, status)
+}
+
+func decodeQuizBody[T any](t *testing.T, body []byte, gotStatus, status int) T {
+	t.Helper()
 	var v any
 	if err := json.Unmarshal(body, &v); err != nil {
 		t.Fatalf("parse %s: %v", body, err)
@@ -139,20 +137,14 @@ func decodeQuiz[T any](t *testing.T, resp *http.Response, status int) T {
 	if code, ok := poolCodeIn(codes, v); ok {
 		t.Fatalf("response carries pool code %q: %s", code, body)
 	}
-	resp.Body = io.NopCloser(bytes.NewReader(body))
-	return decode[T](t, resp, status)
+	return decodeBody[T](t, body, gotStatus, status)
 }
 
 func decodeGolden[T any](t *testing.T, name string, resp *http.Response, status int, edit func(map[string]any)) T {
 	t.Helper()
-	body, err := io.ReadAll(resp.Body)
-	_ = resp.Body.Close()
-	if err != nil {
-		t.Fatalf("read body: %v", err)
-	}
+	body := readBody(t, resp)
 	golden(t, name, body, edit)
-	resp.Body = io.NopCloser(bytes.NewReader(body))
-	return decodeQuiz[T](t, resp, status)
+	return decodeQuizBody[T](t, body, resp.StatusCode, status)
 }
 
 func poolCodeIn(codes map[string]bool, v any) (string, bool) {
@@ -177,7 +169,7 @@ func poolCodeIn(codes map[string]bool, v any) (string, bool) {
 
 var catalogue = sync.OnceValues(country.Load)
 
-func poolCodes() (map[string]bool, error) {
+var poolCodes = sync.OnceValues(func() (map[string]bool, error) {
 	cat, err := catalogue()
 	if err != nil {
 		return nil, err
@@ -187,7 +179,7 @@ func poolCodes() (map[string]bool, error) {
 		codes[c.Code] = true
 	}
 	return codes, nil
-}
+})
 
 func correctOption(t *testing.T, runID string, position int) int {
 	t.Helper()

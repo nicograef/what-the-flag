@@ -33,7 +33,7 @@ const brand = "What The Flag"
 // Render paints the card's preview in the locale and encodes it as a PNG. A name with a rune the embedded
 // faces lack paints the dare without a name.
 func Render(card Card, locale Locale) ([]byte, error) {
-	t := textsFor(locale)
+	_, t := textsFor(locale)
 	dare, nameStart, nameEnd := t.DareNameless, 0, 0
 	if card.Name != "" && covers(card.Name) {
 		before, after, _ := strings.Cut(t.Dare("\x00"), "\x00")

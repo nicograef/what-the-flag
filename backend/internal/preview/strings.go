@@ -19,6 +19,7 @@ type texts struct {
 	DareNameless string
 	InARow       string
 	Alt          func(name string, score int) string
+	OGLocale     string
 }
 
 var localeTexts = map[Locale]texts{
@@ -33,6 +34,7 @@ var localeTexts = map[Locale]texts{
 		Alt: func(name string, score int) string {
 			return fmt.Sprintf("%s mit %d in Folge bei What The Flag", name, score)
 		},
+		OGLocale: "de_DE",
 	},
 	English: {
 		Title:        func(name string, score int) string { return fmt.Sprintf("%s challenges you: %d in a row", name, score) },
@@ -43,12 +45,14 @@ var localeTexts = map[Locale]texts{
 		Alt: func(name string, score int) string {
 			return fmt.Sprintf("%s with %d in a row on What The Flag", name, score)
 		},
+		OGLocale: "en_US",
 	},
 }
 
-func textsFor(locale Locale) texts {
+// textsFor returns locale and its texts, or German and its texts for a locale without any.
+func textsFor(locale Locale) (Locale, texts) {
 	if t, ok := localeTexts[locale]; ok {
-		return t
+		return locale, t
 	}
-	return localeTexts[German]
+	return German, localeTexts[German]
 }

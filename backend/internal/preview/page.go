@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"fmt"
 	"html/template"
+	"strconv"
 )
 
 // page is the preview page a crawler gets for a share link. html/template escapes every field.
@@ -23,8 +24,8 @@ var page = template.Must(template.New("page").Parse(`<!doctype html>
 {{with .OGLocale}}<meta property="og:locale" content="{{.}}">
 {{end}}<meta property="og:image" content="{{.Image}}">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="{{.Width}}">
-<meta property="og:image:height" content="{{.Height}}">
+<meta property="og:image:width" content="` + strconv.Itoa(width) + `">
+<meta property="og:image:height" content="` + strconv.Itoa(height) + `">
 <meta property="og:image:alt" content="{{.Alt}}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{.Title}}">
@@ -42,10 +43,7 @@ type pageData struct {
 	Lang, OGLocale          string
 	Title, Description, Alt string
 	URL, Link, Image        string
-	Width, Height           int
 }
-
-var ogLocales = map[Locale]string{German: "de_DE", English: "en_US"}
 
 // generic is the page for a share link without a visible finished run: the site's fixed metas from
 // frontend/index.html and the static og.png.
@@ -56,28 +54,21 @@ var generic = mustExecute(pageData{
 	Alt:         "What The Flag: a gold flag beside the name on a navy background",
 	Link:        "https://what-the-flag.de/",
 	Image:       "https://what-the-flag.de/og.png",
-	Width:       1200,
-	Height:      630,
 })
 
 // Page renders the preview page of card in locale. shareURL is the share link and imageURL the preview
 // image's absolute URL; both must be absolute https URLs.
 func Page(card Card, locale Locale, shareURL, imageURL string) ([]byte, error) {
-	t := textsFor(locale)
-	if _, ok := ogLocales[locale]; !ok {
-		locale = German
-	}
+	locale, t := textsFor(locale)
 	return execute(pageData{
 		Lang:        string(locale),
-		OGLocale:    ogLocales[locale],
+		OGLocale:    t.OGLocale,
 		Title:       t.Title(card.Name, card.Score),
 		Description: t.Description(card.Score),
 		Alt:         t.Alt(card.Name, card.Score),
 		URL:         shareURL,
 		Link:        shareURL,
 		Image:       imageURL,
-		Width:       width,
-		Height:      height,
 	})
 }
 

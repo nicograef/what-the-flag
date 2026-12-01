@@ -74,9 +74,7 @@ func TestPlayerKey(t *testing.T) {
 	}
 
 	resp = newClient(t, srv).post("/api/runs", map[string]any{"name": "   "})
-	if cookies := resp.Header.Values("Set-Cookie"); len(cookies) != 0 {
-		t.Fatalf("rejected start set cookies %v", cookies)
-	}
+	expectNoCookies(t, resp, "a rejected start")
 	expectError(t, resp, http.StatusBadRequest, "invalid_name")
 }
 
@@ -108,9 +106,7 @@ func TestOwnRowByPlayer(t *testing.T) {
 	}
 
 	resp = newClient(t, srv).get("/api/leaderboard")
-	if cookies := resp.Header.Values("Set-Cookie"); len(cookies) != 0 {
-		t.Fatalf("a read without a key set cookies %v", cookies)
-	}
+	expectNoCookies(t, resp, "a read without a key")
 	// The global list holds every run the database holds, so its golden keeps the first row with fixed values.
 	fresh := decodeGolden[leaderboard](t, "leaderboard", resp, http.StatusOK, func(m map[string]any) {
 		top := m["top"].([]any)[:1]
@@ -129,9 +125,7 @@ func TestMe(t *testing.T) {
 	srv := newServer(t)
 	c := newClient(t, srv)
 	resp := c.get("/api/me")
-	if cookies := resp.Header.Values("Set-Cookie"); len(cookies) != 0 {
-		t.Fatalf("/api/me without a key set cookies %v", cookies)
-	}
+	expectNoCookies(t, resp, "/api/me without a key")
 	if got := decode[me](t, resp, http.StatusOK); got != (me{}) {
 		t.Fatalf("/api/me without a key = %+v, want every field null", got)
 	}

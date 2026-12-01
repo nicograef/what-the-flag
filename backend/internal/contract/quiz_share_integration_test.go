@@ -28,20 +28,26 @@ func TestShare(t *testing.T) {
 	path := "/api/shares/" + shareID
 
 	resp := c.get(path)
-	if cookies := resp.Header.Values("Set-Cookie"); len(cookies) != 0 {
-		t.Fatalf("a share read with the sharer's key set cookies %v", cookies)
-	}
+	expectNoCookies(t, resp, "a share read with the sharer's key")
 	if got := decodeGolden[shared](t, "share", resp, http.StatusOK, nil); got != (shared{"sharer", 1}) {
 		t.Fatalf("share = %+v, want sharer with 1", got)
 	}
 
-	scoreless := finishedShare(t, newClient(t, srv), "scoreless", 0)
-	for _, id := range []string{"nope", "00000000-0000-4000-8000-000000000000", playingShare(t, srv), scoreless} {
+	for _, id := range missingShares(t, srv) {
 		expectError(t, c.get("/api/shares/"+id), http.StatusNotFound, "share_not_found")
 	}
 
 	hideSharer(t, shareID)
 	expectError(t, c.get(path), http.StatusNotFound, "share_not_found")
+}
+
+// missingShares returns share ids that must answer 404: malformed, unknown, still playing, hidden and scoreless.
+func missingShares(t *testing.T, srv *httptest.Server) []string {
+	t.Helper()
+	hidden := finishedShare(t, newClient(t, srv), "hidden", 1)
+	hideSharer(t, hidden)
+	scoreless := finishedShare(t, newClient(t, srv), "scoreless", 0)
+	return []string{"nope", "00000000-0000-4000-8000-000000000000", playingShare(t, srv), hidden, scoreless}
 }
 
 func finishedShare(t *testing.T, c *client, name string, score int) string {
@@ -103,9 +109,7 @@ func TestSharePreviewImage(t *testing.T) {
 			path := "/api/shares/" + shareID + "/preview.png"
 			resp := c.get(path + tt.query)
 			png := expectPreview(t, resp)
-			if cookies := resp.Header.Values("Set-Cookie"); len(cookies) != 0 {
-				t.Fatalf("%s: the preview image set cookies %v", tt.file, cookies)
-			}
+			expectNoCookies(t, resp, tt.file+": the preview image")
 			other := "?l=en"
 			if strings.Contains(tt.query, "l=en") {
 				other = ""
@@ -118,9 +122,7 @@ func TestSharePreviewImage(t *testing.T) {
 	})
 	t.Run("not_found", func(t *testing.T) {
 		c := newClient(t, srv)
-		hidden := finishedShare(t, c, "hidden", 1)
-		hideSharer(t, hidden)
-		for _, id := range []string{"nope", "00000000-0000-4000-8000-000000000000", playingShare(t, srv), hidden} {
+		for _, id := range missingShares(t, srv) {
 			expectError(t, c.get("/api/shares/"+id+"/preview.png"), http.StatusNotFound, "share_not_found")
 		}
 	})
@@ -151,9 +153,7 @@ func TestSharePreviewPage(t *testing.T) {
 			t.Cleanup(func() { hideSharer(t, shareID) })
 			setScore(t, shareID, 4)
 			resp := c.getPage("/api/shares/"+shareID+"/preview", tt.lang, tt.host)
-			if cookies := resp.Header.Values("Set-Cookie"); len(cookies) != 0 {
-				t.Fatalf("the preview page set cookies %v", cookies)
-			}
+			expectNoCookies(t, resp, "the preview page")
 			lang, metas := expectPage(t, resp, http.StatusOK)
 			shareURL := tt.origin + "/s/" + shareID
 			image := tt.origin + "/api/shares/" + shareID + "/preview.png?l=" + tt.l + "&v=1"
@@ -177,10 +177,7 @@ func TestSharePreviewPage(t *testing.T) {
 	}
 	t.Run("not_found", func(t *testing.T) {
 		c := newClient(t, srv)
-		hidden := finishedShare(t, c, "hidden", 1)
-		hideSharer(t, hidden)
-		scoreless := finishedShare(t, newClient(t, srv), "scoreless", 0)
-		for _, id := range []string{"nope", "00000000-0000-4000-8000-000000000000", playingShare(t, srv), hidden, scoreless} {
+		for _, id := range missingShares(t, srv) {
 			_, metas := expectPage(t, c.get("/api/shares/"+id+"/preview"), http.StatusNotFound)
 			if metas["og:image"] != "https://what-the-flag.de/og.png" || metas["og:title"] != "What The Flag" {
 				t.Fatalf("%s: og:image %q, og:title %q, want the generic page", id, metas["og:image"], metas["og:title"])

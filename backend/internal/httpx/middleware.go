@@ -65,26 +65,25 @@ func (s *statusRecorder) Write(b []byte) (int, error) {
 
 func (s *statusRecorder) Unwrap() http.ResponseWriter { return s.ResponseWriter }
 
-// healthPath is the route the container healthcheck polls.
-const healthPath = "/api/health"
-
 // RequestLog logs one line per request with method, path, status and duration.
-// A successful health check goes unlogged, so the probes do not crowd out the capped log.
-func RequestLog(next http.Handler) http.Handler {
-	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		start := time.Now()
-		rec := &statusRecorder{ResponseWriter: w}
-		next.ServeHTTP(rec, r)
-		if r.Method == http.MethodGet && r.URL.Path == healthPath && rec.status == http.StatusOK {
-			return
-		}
-		Logger(r.Context()).Info("request",
-			"method", r.Method,
-			"path", r.URL.Path,
-			"status", rec.status,
-			"duration_ms", time.Since(start).Milliseconds(),
-		)
-	})
+// A successful GET of quiet goes unlogged, so health probes do not crowd out the capped log.
+func RequestLog(quiet string) func(http.Handler) http.Handler {
+	return func(next http.Handler) http.Handler {
+		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			start := time.Now()
+			rec := &statusRecorder{ResponseWriter: w}
+			next.ServeHTTP(rec, r)
+			if r.Method == http.MethodGet && r.URL.Path == quiet && rec.status == http.StatusOK {
+				return
+			}
+			Logger(r.Context()).Info("request",
+				"method", r.Method,
+				"path", r.URL.Path,
+				"status", rec.status,
+				"duration_ms", time.Since(start).Milliseconds(),
+			)
+		})
+	}
 }
 
 // Recover turns a handler panic into a logged 500 internal.
@@ -106,7 +105,7 @@ func recoverPanic(w http.ResponseWriter, r *http.Request) {
 		panic(v)
 	}
 	Logger(r.Context()).Error("panic", "panic", v)
-	WriteError(w, r, &Error{Status: http.StatusInternalServerError, Code: "internal", Message: "internal server error"})
+	WriteError(w, r, errInternal)
 }
 
 func unsafeMethod(method string) bool {
