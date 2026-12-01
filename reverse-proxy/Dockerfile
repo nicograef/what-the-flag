@@ -27,6 +27,6 @@ COPY --from=build /app/dist /srv
 # <<< stack: frontend
 
 # Any 2xx or 3xx on port 80 proves Caddy answers; the HTTPS redirect is a 308.
-# busybox wget ships in the Alpine base.
+# nc sends one request and follows no redirect: busybox wget follows it and leaves a zombie ssl_client per check.
 HEALTHCHECK --interval=10s --timeout=3s --start-period=10s --retries=5 \
-  CMD wget -S -O /dev/null http://127.0.0.1:80/ 2>&1 | grep -qE 'HTTP/1.[01] [23][0-9][0-9]'
+  CMD printf 'GET / HTTP/1.0\r\n\r\n' | nc -w 2 127.0.0.1 80 | grep -qE '^HTTP/1.[01] [23][0-9][0-9]'
