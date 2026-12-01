@@ -51,8 +51,7 @@ func (b *builder) blockedLanguages(official, regional, community map[string][]st
 	for _, code := range slices.Sorted(maps.Keys(ov)) {
 		o, name := ov[code], "blockedLanguages "+code
 		requireReason(&b.p, name, o.Reason)
-		if !b.inPool(code) {
-			b.p.add("%s: not a pool code", name)
+		if !b.inPoolOrReport(name, code) {
 			continue
 		}
 		if len(o.Languages) == 0 {

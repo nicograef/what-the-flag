@@ -71,16 +71,9 @@ func extractPhrases(pages map[string][]byte) (phraseTables, error) {
 			return nil, fmt.Errorf("wiktionary %s: %d translation tables with the gloss %q, want 1; the page or its pinned gloss changed",
 				entry, len(found), pin.gloss)
 		}
-		readTerms(found[0], pin.key, tables)
+		(&termReader{key: pin.key, tables: tables}).walk(found[0])
 	}
 	return tables, nil
-}
-
-// readTerms adds every term of a table under key. A transliteration belongs to the term before it in the same row,
-// and to that term's variants before it, which a slash joins, such as 謝謝 / 谢谢. A term marked for checking is skipped.
-func readTerms(table *html.Node, key string, tables phraseTables) {
-	r := termReader{key: key, tables: tables}
-	r.walk(table)
 }
 
 type termRef struct {
@@ -88,6 +81,8 @@ type termRef struct {
 	i    int
 }
 
+// termReader adds every term of a table under key. A transliteration belongs to the term before it in the same row,
+// and to that term's variants before it, which a slash joins, such as 謝謝 / 谢谢. A term marked for checking is skipped.
 type termReader struct {
 	key    string
 	tables phraseTables

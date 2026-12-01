@@ -42,6 +42,22 @@ func (b *builder) inPool(code string) bool {
 	return ok
 }
 
+func (b *builder) inPoolOrReport(name, code string) bool {
+	if !b.inPool(code) {
+		b.p.add("%s: not a pool code", name)
+		return false
+	}
+	return true
+}
+
+// nonNil makes an empty list serialise as [] instead of null.
+func nonNil(s []string) []string {
+	if s == nil {
+		return []string{}
+	}
+	return s
+}
+
 func build(src sources) (country.Dataset, []string) {
 	b := &builder{src: src, byCode: make(map[string]mledozeCountry, len(src.mledoze))}
 	for _, c := range src.mledoze {
@@ -86,18 +102,18 @@ func build(src sources) (country.Dataset, []string) {
 			Capital:             c.primary,
 			Region:              b.byCode[code].Region,
 			Subregion:           b.byCode[code].Subregion,
-			OtherRegions:        append([]string{}, otherRegions[code]...),
+			OtherRegions:        nonNil(otherRegions[code]),
 			Languages:           languages[code],
 			OfficialUseOnly:     officialUseOnly[code],
-			RegionalLanguages:   append([]string{}, regional[code]...),
-			BlockedLanguages:    append([]string{}, blocked[code]...),
+			RegionalLanguages:   nonNil(regional[code]),
+			BlockedLanguages:    nonNil(blocked[code]),
 			Currencies:          currencies[code],
 			CallingCode:         callingCodes[code],
-			BlockedCallingCodes: append([]string{}, blockedCodes[code]...),
-			Borders:             append([]string{}, borders[code]...),
-			BlockedBorders:      append([]string{}, blockedBorders[code]...),
+			BlockedCallingCodes: nonNil(blockedCodes[code]),
+			Borders:             nonNil(borders[code]),
+			BlockedBorders:      nonNil(blockedBorders[code]),
 			FlagKey:             flagKey(code),
-			Lookalikes:          append([]string{}, lookalikes[code]...),
+			Lookalikes:          nonNil(lookalikes[code]),
 		})
 	}
 	ds := country.Dataset{Countries: countries, Labels: b.labels(countries)}
@@ -223,8 +239,7 @@ func (b *builder) countryNames() map[string]country.Names {
 	}
 	ov := b.src.overrides.CountryNames
 	for _, code := range slices.Sorted(maps.Keys(ov)) {
-		if !b.inPool(code) {
-			b.p.add("countryNames %s: not a pool code", code)
+		if !b.inPoolOrReport("countryNames "+code, code) {
 			continue
 		}
 		names[code] = applyLabels(&b.p, "countryNames "+code, names[code], ov[code])
@@ -279,8 +294,7 @@ func (b *builder) otherRegions() map[string][]string {
 		if o.Source != "" {
 			requireSource(&b.p, name, o.Source)
 		}
-		if !b.inPool(code) {
-			b.p.add("%s: not a pool code", name)
+		if !b.inPoolOrReport(name, code) {
 			continue
 		}
 		if len(o.Regions) == 0 {

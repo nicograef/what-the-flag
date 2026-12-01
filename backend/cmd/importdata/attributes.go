@@ -17,8 +17,7 @@ func (b *builder) codeLists(section string, ov map[string]listOverride, source f
 		if o.Source != "" {
 			requireSource(&b.p, name, o.Source)
 		}
-		if !b.inPool(code) {
-			b.p.add("%s: not a pool code", name)
+		if !b.inPoolOrReport(name, code) {
 			continue
 		}
 		if len(o.Add) == 0 && len(o.Remove) == 0 {
@@ -33,10 +32,7 @@ func (b *builder) codeLists(section string, ov map[string]listOverride, source f
 		if len(list) == 0 {
 			b.p.add("%s: no %s", code, section)
 		}
-		if list == nil {
-			list = []string{}
-		}
-		lists[code] = list
+		lists[code] = nonNil(list)
 	}
 	return lists
 }
@@ -67,8 +63,7 @@ func (b *builder) officialUseOnly() map[string]bool {
 		name := "officialUseOnly " + code
 		requireReason(&b.p, name, ov[code].Reason)
 		requireSource(&b.p, name, ov[code].Source)
-		if !b.inPool(code) {
-			b.p.add("%s: not a pool code", name)
+		if !b.inPoolOrReport(name, code) {
 			continue
 		}
 		out[code] = true
@@ -98,8 +93,7 @@ func (b *builder) callingCodes() (codes map[string]string, blocked map[string][]
 		o, name := ov[code], "callingCodes "+code
 		requireReason(&b.p, name, o.Reason)
 		requireSource(&b.p, name, o.Source)
-		if !b.inPool(code) {
-			b.p.add("%s: not a pool code", name)
+		if !b.inPoolOrReport(name, code) {
 			continue
 		}
 		if _, held := codes[code]; !held && len(o.Blocked) == 0 {

@@ -144,7 +144,7 @@ func copyData(t *testing.T) string {
 // replaceDerived replaces the derived fact file under root with derived: none when empty, the committed one for committed.
 func replaceDerived(t *testing.T, root, derived string) {
 	t.Helper()
-	const name = "data/generated/facts.derived.json"
+	const name = content.DerivedFactsPath
 	r, err := os.OpenRoot(root)
 	if err != nil {
 		t.Fatal(err)

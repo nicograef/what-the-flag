@@ -275,15 +275,23 @@ func readSources(root *os.Root) (sources, error) {
 }
 
 func readMledoze(root *os.Root) ([]mledozeCountry, error) {
-	raw, err := root.ReadFile(mledozePath)
-	if err != nil {
+	var countries []mledozeCountry
+	if err := readJSON(root, mledozePath, &countries); err != nil {
 		return nil, err
 	}
-	var countries []mledozeCountry
-	if err := json.Unmarshal(raw, &countries); err != nil {
-		return nil, fmt.Errorf("%s: %w", mledozePath, err)
-	}
 	return countries, nil
+}
+
+// readJSON leaves a read error unwrapped, as it names the path already.
+func readJSON(root *os.Root, name string, v any) error {
+	raw, err := root.ReadFile(name)
+	if err != nil {
+		return err
+	}
+	if err := json.Unmarshal(raw, v); err != nil {
+		return fmt.Errorf("%s: %w", name, err)
+	}
+	return nil
 }
 
 type cldrLocale struct {
@@ -295,15 +303,11 @@ type cldrLocale struct {
 
 func readCLDRLocale(root *os.Root, lang, file string) (cldrLocale, error) {
 	p := path.Join(cldrDir, lang, file)
-	raw, err := root.ReadFile(p)
-	if err != nil {
-		return cldrLocale{}, err
-	}
 	var doc struct {
 		Main map[string]cldrLocale `json:"main"`
 	}
-	if err := json.Unmarshal(raw, &doc); err != nil {
-		return cldrLocale{}, fmt.Errorf("%s: %w", p, err)
+	if err := readJSON(root, p, &doc); err != nil {
+		return cldrLocale{}, err
 	}
 	loc, ok := doc.Main[lang]
 	if !ok {
@@ -345,10 +349,6 @@ func readCLDR(root *os.Root, src *sources) error {
 }
 
 func readLanguageAliases(root *os.Root) (map[string]string, error) {
-	raw, err := root.ReadFile(cldrAliasesPath)
-	if err != nil {
-		return nil, err
-	}
 	var aliases struct {
 		Supplemental struct {
 			Metadata struct {
@@ -360,8 +360,8 @@ func readLanguageAliases(root *os.Root) (map[string]string, error) {
 			} `json:"metadata"`
 		} `json:"supplemental"`
 	}
-	if err := json.Unmarshal(raw, &aliases); err != nil {
-		return nil, fmt.Errorf("%s: %w", cldrAliasesPath, err)
+	if err := readJSON(root, cldrAliasesPath, &aliases); err != nil {
+		return nil, err
 	}
 	out := map[string]string{}
 	for code, a := range aliases.Supplemental.Metadata.Alias.LanguageAlias {
@@ -372,10 +372,6 @@ func readLanguageAliases(root *os.Root) (map[string]string, error) {
 
 // readTerritoryLanguages returns population shares in percent.
 func readTerritoryLanguages(root *os.Root) (map[string]map[string]float64, error) {
-	raw, err := root.ReadFile(territoryInfoPath)
-	if err != nil {
-		return nil, err
-	}
 	var info struct {
 		Supplemental struct {
 			TerritoryInfo map[string]struct {
@@ -385,8 +381,8 @@ func readTerritoryLanguages(root *os.Root) (map[string]map[string]float64, error
 			} `json:"territoryInfo"`
 		} `json:"supplemental"`
 	}
-	if err := json.Unmarshal(raw, &info); err != nil {
-		return nil, fmt.Errorf("%s: %w", territoryInfoPath, err)
+	if err := readJSON(root, territoryInfoPath, &info); err != nil {
+		return nil, err
 	}
 	out := map[string]map[string]float64{}
 	for territory, t := range info.Supplemental.TerritoryInfo {
@@ -406,17 +402,13 @@ func readTerritoryLanguages(root *os.Root) (map[string]map[string]float64, error
 }
 
 func readScripts(root *os.Root, src *sources) error {
-	raw, err := root.ReadFile(likelySubtagsPath)
-	if err != nil {
-		return err
-	}
 	var likely struct {
 		Supplemental struct {
 			LikelySubtags map[string]string `json:"likelySubtags"`
 		} `json:"supplemental"`
 	}
-	if err := json.Unmarshal(raw, &likely); err != nil {
-		return fmt.Errorf("%s: %w", likelySubtagsPath, err)
+	if err := readJSON(root, likelySubtagsPath, &likely); err != nil {
+		return err
 	}
 	src.likelyScripts = map[string]string{}
 	for tag, full := range likely.Supplemental.LikelySubtags {
@@ -425,16 +417,13 @@ func readScripts(root *os.Root, src *sources) error {
 			src.likelyScripts[tag] = parts[1]
 		}
 	}
-	if raw, err = root.ReadFile(scriptMetaPath); err != nil {
-		return err
-	}
 	var meta struct {
 		ScriptMetadata map[string]struct {
 			RTL string `json:"rtl"`
 		} `json:"scriptMetadata"`
 	}
-	if err := json.Unmarshal(raw, &meta); err != nil {
-		return fmt.Errorf("%s: %w", scriptMetaPath, err)
+	if err := readJSON(root, scriptMetaPath, &meta); err != nil {
+		return err
 	}
 	src.scriptDirs = map[string]string{}
 	for script, m := range meta.ScriptMetadata {

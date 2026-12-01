@@ -155,15 +155,11 @@ func sharedFacts(c country.Country, countries []country.Country) []content.Item 
 
 func newFact(c country.Country, kind, de, en string, source country.Source, basis map[string]string) content.Item {
 	return content.Item{
-		ID:     "fact." + c.Code + "." + kind,
+		ID:     content.KindFact + "." + c.Code + "." + kind,
 		Text:   country.Names{De: c.Name.De + " – " + de, En: c.Name.En + " – " + en},
 		Source: source,
 		Basis:  basis,
 	}
-}
-
-func wikidataSource(qid string) country.Source {
-	return country.Source{Name: "Wikidata", URL: "https://www.wikidata.org/wiki/" + qid}
 }
 
 // deriveGeography skips a property with several values or a point with several elevations, a lowest point below
@@ -207,7 +203,7 @@ func (s *geographySkips) fact(c country.Country, prop string, rs []content.Geogr
 			return content.Item{}, false
 		}
 		return newFact(c, content.KindDrivingSide, "Straßenverkehr: Hier fährt man links.",
-			"traffic: drives on the left.", wikidataSource(r.Country), map[string]string{"drivingSide": r.Item}), true
+			"traffic: drives on the left.", content.WikidataSource(r.Country), map[string]string{"drivingSide": r.Item}), true
 	}
 	if r.Elevation == "" {
 		return content.Item{}, false
@@ -233,12 +229,12 @@ func (s *geographySkips) fact(c country.Country, prop string, rs []content.Geogr
 	if prop == content.PropHighestPoint {
 		return newFact(c, content.KindHighestPoint,
 			"höchster Punkt: "+r.Label.De+", "+content.FormatNumber("de", metres, 0)+" m.",
-			"highest point: "+r.Label.En+", "+content.FormatNumber("en", metres, 0)+" m.", wikidataSource(r.Item), basis), true
+			"highest point: "+r.Label.En+", "+content.FormatNumber("en", metres, 0)+" m.", content.WikidataSource(r.Item), basis), true
 	}
 	basis["belowSeaLevel"] = strconv.FormatFloat(-elevation, 'f', -1, 64)
 	return newFact(c, content.KindLowestPoint,
 		"tiefster Punkt: "+r.Label.De+", "+content.FormatNumber("de", -metres, 0)+" m unter dem Meeresspiegel.",
-		"lowest point: "+r.Label.En+", "+content.FormatNumber("en", -metres, 0)+" m below sea level.", wikidataSource(r.Item), basis), true
+		"lowest point: "+r.Label.En+", "+content.FormatNumber("en", -metres, 0)+" m below sea level.", content.WikidataSource(r.Item), basis), true
 }
 
 func (s *geographySkips) lines() []string {
