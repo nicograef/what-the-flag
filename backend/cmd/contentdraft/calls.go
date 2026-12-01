@@ -50,12 +50,10 @@ func planCalls(files content.Files, cat *country.Catalogue, scope []string, redr
 	for _, c := range cat.Pool() {
 		pool[c.Code] = c
 	}
-	items := map[string]string{}
-	for _, s := range files.Sitelinks {
-		items[s.Code] = s.Item
-	}
+	items := content.CountryItems(files)
 	statements := content.Statements(files)
 	derivedCovered, covered := coveredAnchors(files)
+	contract := contractVersion()
 	seen := map[string]bool{}
 	for _, code := range scope {
 		c, ok := pool[code]
@@ -68,12 +66,12 @@ func planCalls(files content.Files, cat *country.Catalogue, scope []string, redr
 			return nil, nil, fmt.Errorf("%s has no Wikidata item in %s", code, content.SitelinksPath)
 		}
 		seen[code] = true
-		leads := content.CountryLeads(files, code)
+		leads := content.CountryLeads(files, code, items[code])
 		cl := call{Code: code, Item: items[code], Statements: statements[code], Leads: leads, Covered: covered[code]}
 		user := renderInput(c, items[code], statements[code], cl.Covered, leads)
 		cl.Request = request{Code: code, System: factPrompt, User: user, Schema: factSchema(leadIDs(leads))}
 		hashed := renderInput(c, items[code], statements[code], derivedCovered[code], leads)
-		sum := sha256.Sum256([]byte(contractVersion() + "\x00" + hashed))
+		sum := sha256.Sum256([]byte(contract + "\x00" + hashed))
 		cl.InputsHash = hex.EncodeToString(sum[:])
 		if rec, ok := files.Calls[code]; ok && rec.InputsHash == cl.InputsHash && !redraft {
 			skipped = append(skipped, cl)
@@ -123,16 +121,22 @@ func coveredAnchors(files content.Files) (derived, withJudged map[string][]strin
 	for code, anchors := range set {
 		judgedSet[code] = maps.Clone(anchors)
 	}
-	judged := map[string]bool{}
-	for _, j := range files.Facts {
-		judged[j.ID] = true
-	}
+	judged := curatedIDs(files)
 	for _, d := range files.Drafts {
 		if id, err := content.ParseID(d.ID); err == nil && judged[d.ID] {
 			add(judgedSet, id.Code, id.Key)
 		}
 	}
 	return sortedAnchors(set), sortedAnchors(judgedSet)
+}
+
+// curatedIDs returns the ids a curated fact entry holds.
+func curatedIDs(files content.Files) map[string]bool {
+	ids := make(map[string]bool, len(files.Facts))
+	for _, j := range files.Facts {
+		ids[j.ID] = true
+	}
+	return ids
 }
 
 func sortedAnchors(set map[string]map[string]bool) map[string][]string {

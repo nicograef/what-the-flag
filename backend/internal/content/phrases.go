@@ -50,18 +50,21 @@ func idReasons(set country.PhraseSet, cat *country.Catalogue) []string {
 	case pid.Lang != set.Language:
 		reasons = append(reasons, fmt.Sprintf("the id names language %s, the set %s", pid.Lang, set.Language))
 	}
-	spoken := false
+	spoken, known := false, false
 	for _, c := range cat.Pool() {
-		has := slices.Contains(PhraseLanguages(c), set.Language)
+		has := slices.Contains(c.Languages, set.Language) || slices.Contains(c.RegionalLanguages, set.Language)
 		spoken = spoken || has
-		if err == nil && pid.Code == c.Code && !has {
-			reasons = append(reasons, fmt.Sprintf("limited to %s, where %s is neither official nor regional", c.Code, set.Language))
+		if err == nil && pid.Code == c.Code {
+			known = true
+			if !has {
+				reasons = append(reasons, fmt.Sprintf("limited to %s, where %s is neither official nor regional", c.Code, set.Language))
+			}
 		}
 	}
 	if !spoken {
 		reasons = append(reasons, fmt.Sprintf("language %q is neither official nor regional in a pool country", set.Language))
 	}
-	if err == nil && pid.Code != "" && !slices.ContainsFunc(cat.Pool(), func(c country.Country) bool { return c.Code == pid.Code }) {
+	if err == nil && pid.Code != "" && !known {
 		reasons = append(reasons, "unknown pool code "+pid.Code)
 	}
 	return reasons

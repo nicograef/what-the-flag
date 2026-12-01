@@ -18,8 +18,6 @@ import (
 // maxDrafts is the most drafts a call yields, as the prompt contract asks for up to three.
 const maxDrafts = 3
 
-const wikidataPage = "https://www.wikidata.org/wiki/"
-
 var anchorRe = regexp.MustCompile(`^[QP]\d+$`)
 
 type reply struct {
@@ -53,10 +51,7 @@ func decodeReply(raw string) (reply, error) {
 // written even when every draft was dropped. A failed call stops the batch; the finished calls stay recorded.
 func runBatch(ctx context.Context, w io.Writer, draft func(context.Context, request) (string, error), modelID string, files content.Files, calls []call, save func([]byte) error) error {
 	logf := func(format string, args ...any) { _, _ = fmt.Fprintf(w, format, args...) }
-	curated := map[string]bool{}
-	for _, j := range files.Facts {
-		curated[j.ID] = true
-	}
+	curated := curatedIDs(files)
 	drafts := slices.Clone(files.Drafts)
 	records := maps.Clone(files.Calls)
 	if records == nil {
@@ -122,7 +117,7 @@ func (c call) dropReason(i int, d replyDraft, seen, curated map[string]bool) str
 		return fmt.Sprintf("lead %q is not one the call sent", d.Lead)
 	case slices.Contains(c.Covered, d.Anchor):
 		return "the anchor is covered"
-	case curated["fact."+c.Code+"."+d.Anchor]:
+	case curated[content.KindFact+"."+c.Code+"."+d.Anchor]:
 		return "a curated entry holds the id"
 	}
 	if hits := content.CopyGuard(d.Text, c.Leads); len(hits) > 0 {
@@ -146,10 +141,10 @@ func (c call) uncitedAnchor(d replyDraft) string {
 }
 
 func (c call) keep(d replyDraft, modelID, contract string) content.Draft {
-	source := country.Source{Name: "Wikidata", URL: wikidataPage + d.Anchor}
+	source := content.WikidataSource(d.Anchor)
 	if d.Anchor[0] == 'P' {
 		// A property's statement sits on the country's item page, under the property's anchor.
-		source.URL = wikidataPage + c.Item + "#" + d.Anchor
+		source = content.WikidataSource(c.Item + "#" + d.Anchor)
 	}
 	basis := map[string]string{}
 	for _, r := range d.Refs {
@@ -167,7 +162,7 @@ func (c call) keep(d replyDraft, modelID, contract string) content.Draft {
 	}
 	return content.Draft{
 		Item: content.Item{
-			ID: "fact." + c.Code + "." + d.Anchor, Text: d.Text, Source: source, Basis: basis, Refs: d.Refs,
+			ID: content.KindFact + "." + c.Code + "." + d.Anchor, Text: d.Text, Source: source, Basis: basis, Refs: d.Refs,
 		},
 		Lead: d.Lead, Model: modelID, Contract: contract,
 	}

@@ -28,13 +28,15 @@ type Resolved struct {
 	Unverified []string
 	// Draft holds what a draft is checked against, nil for any other item.
 	Draft *draftInputs
+	// form is the generated item's form as it would ship, which an edit starts from.
+	form shipping
 }
 
 // draftInputs are what a draft is checked against: its country's vendored statements for the fact check, and every
 // lead its country's call sends for the copy guard, as a draft may copy a lead it does not cite.
 type draftInputs struct {
 	Statements []Statement
-	Leads      []Lead
+	leads      []paddedLead
 }
 
 // Resolution is the judged state of every content item.
@@ -52,7 +54,8 @@ type Resolution struct {
 func Resolve(files Files, cat *country.Catalogue) Resolution {
 	r := &resolver{
 		cat: cat, pool: map[string]country.Country{}, guard: newCardValueGuard(cat),
-		drafts: map[string]Draft{}, statements: Statements(files), files: files, leads: map[string][]Lead{},
+		drafts: map[string]Draft{}, statements: Statements(files), files: files,
+		items: CountryItems(files), leads: map[string][]paddedLead{},
 		res: Resolution{Facts: map[string][]country.Fact{}, PhraseSets: map[string][]country.PhraseSet{}},
 	}
 	for _, c := range cat.Pool() {
@@ -86,8 +89,9 @@ type resolver struct {
 	drafts     map[string]Draft
 	statements map[string][]Statement
 	files      Files
-	// leads caches each country's CountryLeads.
-	leads map[string][]Lead
+	// items holds each country's CountryItems entry, leads caches each country's padded CountryLeads.
+	items map[string]string
+	leads map[string][]paddedLead
 	// curated is the curated file of the kind being resolved.
 	curated string
 	// sets holds every shipped phrase set.
@@ -178,14 +182,14 @@ type shipping struct {
 	set     country.PhraseSet
 	source  country.Source
 	// leads are the vendored leads a draft's text must not copy.
-	leads []Lead
+	leads []paddedLead
 }
 
 func (r *resolver) check(s shipping) []string {
 	if s.set.ID != "" {
 		return checkPhraseSet(s.set, r.cat)
 	}
-	return append(checkShipped(r.guard, s.text, s.country), CopyGuard(s.text, s.leads)...)
+	return append(checkShipped(r.guard, s.text, s.country), copyGuard(s.text, s.leads)...)
 }
 
 func (r *resolver) ship(id string, s shipping) {
@@ -195,10 +199,6 @@ func (r *resolver) ship(id string, s shipping) {
 		return
 	}
 	r.res.Facts[s.country.Code] = append(r.res.Facts[s.country.Code], country.Fact{ID: id, Text: s.text, Source: s.source})
-}
-
-func (r *resolver) status(id string, s Status, reasons ...string) {
-	r.res.Items = append(r.res.Items, Resolved{ID: id, Status: s, Reasons: reasons})
 }
 
 func (r *resolver) itemStatus(rs Resolved, s Status, reasons ...string) {
@@ -260,42 +260,44 @@ func (r *resolver) checkFields(kind string, j Judgement) bool {
 	return good
 }
 
-func (r *resolver) generatedForm(file string, it Item) (shipping, Resolved, bool) {
+func (r *resolver) generatedForm(file string, it Item) (Resolved, bool) {
 	rs := Resolved{ID: it.ID, Item: &it}
 	if pid, err := ParseID(it.ID); err == nil && pid.Kind == KindPhrases {
-		form := shipping{set: it.phraseSet(), source: it.Source}
-		rs.Invalid = r.check(form)
-		return form, rs, true
+		rs.form = shipping{set: it.phraseSet(), source: it.Source}
+		rs.Invalid = r.check(rs.form)
+		return rs, true
 	}
 	c, err := r.target(file, it.ID)
 	if err != nil {
-		return shipping{}, Resolved{}, false
+		return Resolved{}, false
 	}
-	form := shipping{text: it.Text, country: c, source: it.Source}
+	rs.form = shipping{text: it.Text, country: c, source: it.Source}
 	if _, ok := r.drafts[it.ID]; ok {
 		leads, ok := r.leads[c.Code]
 		if !ok {
-			leads = CountryLeads(r.files, c.Code)
+			leads = padLeads(CountryLeads(r.files, c.Code, r.items[c.Code]))
 			r.leads[c.Code] = leads
 		}
-		rs.Draft = &draftInputs{Statements: r.statements[c.Code], Leads: leads}
+		rs.Draft = &draftInputs{Statements: r.statements[c.Code], leads: leads}
 		rs.Unverified = FactCheck(it.Text, it.Refs, rs.Draft.Statements)
-		form.leads = rs.Draft.Leads
+		rs.form.leads = leads
 	}
-	rs.Invalid = r.check(form)
-	return form, rs, true
+	rs.Invalid = r.check(rs.form)
+	return rs, true
 }
 
-func (r *resolver) edit(form shipping, rs Resolved, j Judgement) (shipping, []string) {
+// editedForm returns a judged item's form under its edit, and why that form cannot ship.
+func editedForm(guard *cardValueGuard, cat *country.Catalogue, rs Resolved, j Judgement) (shipping, []string) {
+	form := rs.form
 	if j.Source != nil {
 		form.source = *j.Source
 	}
 	if form.set.ID != "" {
 		form.set.Words = j.Words
-		return form, r.check(form)
+		return form, checkPhraseSet(form.set, cat)
 	}
 	form.text = *j.Text
-	return form, editReasons(r.guard, form.country, j, rs)
+	return form, editReasons(guard, form.country, j, rs)
 }
 
 // editReasons returns why a fact's edited text cannot ship: the shipped checks, and the copy guard on every lead its
@@ -309,7 +311,7 @@ func editReasons(guard *cardValueGuard, c country.Country, j Judgement, rs Resol
 		}
 		return reasons
 	}
-	reasons = append(reasons, CopyGuard(*j.Text, rs.Draft.Leads)...)
+	reasons = append(reasons, copyGuard(*j.Text, rs.Draft.leads)...)
 	switch {
 	case j.Source != nil:
 	case len(rs.Unverified) > 0:
@@ -321,12 +323,12 @@ func editReasons(guard *cardValueGuard, c country.Country, j Judgement, rs Resol
 }
 
 func (r *resolver) judge(file string, it Item, j Judgement, judged bool) {
-	form, rs, ok := r.generatedForm(file, it)
+	rs, ok := r.generatedForm(file, it)
 	if !ok {
 		return
 	}
 	kind := KindFact
-	if form.set.ID != "" {
+	if rs.form.set.ID != "" {
 		kind = KindPhrases
 	}
 	if !judged {
@@ -352,9 +354,9 @@ func (r *resolver) judge(file string, it Item, j Judgement, judged bool) {
 		if !r.acceptable(rs, j) {
 			return
 		}
-		r.ship(it.ID, form)
+		r.ship(it.ID, rs.form)
 	case StatusEdited:
-		edited, reasons := r.edit(form, rs, j)
+		edited, reasons := editedForm(r.guard, r.cat, rs, j)
 		if len(reasons) > 0 {
 			r.problem(r.curated, j.ID, "the edited %s cannot ship: %s", map[string]string{KindFact: "text", KindPhrases: "set"}[kind], strings.Join(reasons, "; "))
 			r.itemStatus(rs, StatusInvalid, reasons...)
@@ -422,14 +424,7 @@ func (r *resolver) write(j Judgement) {
 	if !r.checkFields(KindFact, j) {
 		return
 	}
-	form := shipping{text: *j.Text, country: c, source: *j.Source}
-	if reasons := r.check(form); len(reasons) > 0 {
-		r.problem(r.curated, j.ID, "the written text cannot ship: %s", strings.Join(reasons, "; "))
-		r.status(j.ID, StatusInvalid, reasons...)
-		return
-	}
-	r.ship(j.ID, form)
-	r.status(j.ID, StatusWritten)
+	r.shipWritten(j.ID, "text", shipping{text: *j.Text, country: c, source: *j.Source})
 }
 
 // writePhraseSet resolves a written phrase set, whose language is its id's.
@@ -437,15 +432,19 @@ func (r *resolver) writePhraseSet(pid ID, j Judgement) {
 	if !r.checkFields(KindPhrases, j) {
 		return
 	}
-	form := shipping{
+	r.shipWritten(j.ID, "set", shipping{
 		set:    country.PhraseSet{ID: j.ID, Language: pid.Lang, Lang: j.Lang, Dir: j.Dir, Words: j.Words, Source: *j.Source},
 		source: *j.Source,
-	}
+	})
+}
+
+// shipWritten ships a written item's form when it passes the shipped checks; what names it in the problem.
+func (r *resolver) shipWritten(id, what string, form shipping) {
 	if reasons := r.check(form); len(reasons) > 0 {
-		r.problem(r.curated, j.ID, "the written set cannot ship: %s", strings.Join(reasons, "; "))
-		r.status(j.ID, StatusInvalid, reasons...)
+		r.problem(r.curated, id, "the written %s cannot ship: %s", what, strings.Join(reasons, "; "))
+		r.itemStatus(Resolved{ID: id}, StatusInvalid, reasons...)
 		return
 	}
-	r.ship(j.ID, form)
-	r.status(j.ID, StatusWritten)
+	r.ship(id, form)
+	r.itemStatus(Resolved{ID: id}, StatusWritten)
 }

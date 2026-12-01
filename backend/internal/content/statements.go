@@ -130,13 +130,19 @@ func qNumber(qid string) int {
 	return n
 }
 
-// Statements returns each country's vendored statements, sorted by ref; a country without a sitelinks row gets none.
-// A site without a label is left out, as no text could name it.
-func Statements(f Files) map[string][]Statement {
-	items := map[string]string{}
+// CountryItems maps each country code with a sitelinks row to its Wikidata item.
+func CountryItems(f Files) map[string]string {
+	items := make(map[string]string, len(f.Sitelinks))
 	for _, s := range f.Sitelinks {
 		items[s.Code] = s.Item
 	}
+	return items
+}
+
+// Statements returns each country's vendored statements, sorted by ref; a country without a sitelinks row gets none.
+// A site without a label is left out, as no text could name it.
+func Statements(f Files) map[string][]Statement {
+	items := CountryItems(f)
 	byCode := map[string]map[Ref]Statement{}
 	add := func(code string, s Statement) {
 		if byCode[code] == nil {

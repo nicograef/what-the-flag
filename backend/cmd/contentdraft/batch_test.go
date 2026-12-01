@@ -38,23 +38,26 @@ func batch(t *testing.T, files content.Files, cat *country.Catalogue, scope []st
 	for code, name := range replies {
 		raw[code] = recorded(t, name)
 	}
-	saved, log, runErr := ingest(t, files, calls, agentDir(t, calls, raw))
+	saved, log, runErr := ingest(t, files, calls, agentDir(t, calls, raw, false), false)
 	if saved != nil {
-		var err error
-		if files.Drafts, files.Calls, err = content.ReadDrafted(fstest.MapFS{content.DraftedFactsPath: {Data: saved}}); err != nil {
-			t.Fatal(err)
-		}
+		files.Drafts, files.Calls = readSaved(t, saved)
 	}
 	return files, len(calls), log, runErr
 }
 
 func plan(t *testing.T, files content.Files, cat *country.Catalogue, scope []string) []call {
 	t.Helper()
-	calls, _, err := planCalls(files, cat, scope, false)
+	calls, _ := mustPlan(t, files, cat, scope, false)
+	return calls
+}
+
+func readSaved(t *testing.T, saved []byte) ([]content.Draft, map[string]content.CallRecord) {
+	t.Helper()
+	drafts, calls, err := content.ReadDrafted(fstest.MapFS{content.DraftedFactsPath: {Data: saved}})
 	if err != nil {
 		t.Fatal(err)
 	}
-	return calls
+	return drafts, calls
 }
 
 func batchWith(files content.Files, calls []call, draft func(context.Context, request) (string, error)) ([]byte, string, error) {
@@ -67,10 +70,10 @@ func batchWith(files content.Files, calls []call, draft func(context.Context, re
 	return saved, log.String(), err
 }
 
-func agentDir(t *testing.T, calls []call, replies map[string]string) string {
+func agentDir(t *testing.T, calls []call, replies map[string]string, redraft bool) string {
 	t.Helper()
 	dir := t.TempDir()
-	if err := export(io.Discard, dir, calls, nil, false); err != nil {
+	if err := export(io.Discard, dir, calls, nil, redraft); err != nil {
 		t.Fatal(err)
 	}
 	for code, raw := range replies {
@@ -81,9 +84,9 @@ func agentDir(t *testing.T, calls []call, replies map[string]string) string {
 	return dir
 }
 
-func ingest(t *testing.T, files content.Files, calls []call, dir string) ([]byte, string, error) {
+func ingest(t *testing.T, files content.Files, calls []call, dir string, redraft bool) ([]byte, string, error) {
 	t.Helper()
-	m, err := newReplyFiles(dir, calls, false)
+	m, err := newReplyFiles(dir, calls, redraft)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -247,28 +250,12 @@ func testBatchRedraftKeepsJudgedDrafts(t *testing.T) {
 	if calls, _, err := planCalls(files, cat, mlScope, false); err != nil || len(calls) != 0 {
 		t.Fatalf("without redraft: %d calls, error %v; want ML skipped", len(calls), err)
 	}
-	calls, _, err := planCalls(files, cat, mlScope, true)
+	calls, _ := mustPlan(t, files, cat, mlScope, true)
+	saved, log, err := ingest(t, files, calls, agentDir(t, calls, map[string]string{"ML": recorded(t, "ml-judged.json")}, true), true)
 	if err != nil {
 		t.Fatal(err)
 	}
-	dir := t.TempDir()
-	if err := export(io.Discard, dir, calls, nil, true); err != nil {
-		t.Fatal(err)
-	}
-	if err := os.WriteFile(filepath.Join(dir, "ML.json"), []byte(recorded(t, "ml-judged.json")), 0o600); err != nil {
-		t.Fatal(err)
-	}
-	replies, err := newReplyFiles(dir, calls, true)
-	if err != nil {
-		t.Fatal(err)
-	}
-	saved, log, err := batchWith(files, calls, replies.draft)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if files.Drafts, files.Calls, err = content.ReadDrafted(fstest.MapFS{content.DraftedFactsPath: {Data: saved}}); err != nil {
-		t.Fatal(err)
-	}
+	files.Drafts, files.Calls = readSaved(t, saved)
 	if want := []string{"fact.ML.P1622", "fact.ML.Q503823", "fact.ML.Q9427"}; !slices.Equal(draftIDs(files), want) {
 		t.Fatalf("drafts %v, want %v", draftIDs(files), want)
 	}
@@ -281,7 +268,7 @@ func testBatchRedraftKeepsJudgedDrafts(t *testing.T) {
 func testBatchIngestRefusesARedraftMismatch(t *testing.T) {
 	files, cat := batchFixture()
 	calls := plan(t, files, cat, mlScope)
-	_, err := newReplyFiles(agentDir(t, calls, nil), calls, true)
+	_, err := newReplyFiles(agentDir(t, calls, nil, false), calls, true)
 	if err == nil || !strings.Contains(err.Error(), "has redraft false, the ingest true") {
 		t.Errorf("error %v, want the mismatch refused", err)
 	}
@@ -289,7 +276,7 @@ func testBatchIngestRefusesARedraftMismatch(t *testing.T) {
 
 func testBatchIngestScopeDiffersFromExport(t *testing.T) {
 	files, cat := batchFixture()
-	dir := agentDir(t, plan(t, files, cat, []string{"ML", "DE"}), nil)
+	dir := agentDir(t, plan(t, files, cat, []string{"ML", "DE"}), nil, false)
 	_, err := newReplyFiles(dir, plan(t, files, cat, mlScope), false)
 	if err == nil || !strings.Contains(err.Error(), "are not the exported countries [DE ML]") {
 		t.Errorf("error %v, want the scope refused", err)
@@ -301,7 +288,7 @@ func testBatchBadReplyFileStopsIngest(t *testing.T) {
 		`"refs": [{"subject": "Q183", "property": "P1622", "value": "Q14565199"}], "lead": ""}]}`
 	files, cat := batchFixture()
 	de := plan(t, files, cat, []string{"DE"})
-	if _, _, err := ingest(t, files, de, agentDir(t, de, map[string]string{"DE": valid})); err != nil {
+	if _, _, err := ingest(t, files, de, agentDir(t, de, map[string]string{"DE": valid}, false), false); err != nil {
 		t.Fatalf("a reply in the schema failed: %v", err)
 	}
 	for _, tt := range []struct {
@@ -331,19 +318,16 @@ func testBatchBadReplyFileStopsIngest(t *testing.T) {
 		if tt.reply != "" {
 			replies["DE"] = tt.reply
 		}
-		dir := agentDir(t, plan(t, files, cat, []string{"ML", "DE"}), replies)
+		dir := agentDir(t, plan(t, files, cat, []string{"ML", "DE"}), replies, false)
 		if tt.changeAfterExport {
 			i := slices.IndexFunc(files.Leads, func(l content.Lead) bool { return l.ID == "en:Q183" })
 			files.Leads[i].Text = "Germany is a federal republic in Central Europe."
 		}
-		saved, _, err := ingest(t, files, plan(t, files, cat, []string{"ML", "DE"}), dir)
+		saved, _, err := ingest(t, files, plan(t, files, cat, []string{"ML", "DE"}), dir, false)
 		if err == nil || !strings.Contains(err.Error(), "the call for DE failed") || !strings.Contains(err.Error(), tt.want) {
 			t.Fatalf("%s: error %v, want DE's call failed: %s", tt.name, err, tt.want)
 		}
-		_, calls, err := content.ReadDrafted(fstest.MapFS{content.DraftedFactsPath: {Data: saved}})
-		if err != nil {
-			t.Fatal(err)
-		}
+		_, calls := readSaved(t, saved)
 		if _, ok := calls["ML"]; !ok {
 			t.Errorf("%s: the finished ML call is not recorded", tt.name)
 		}

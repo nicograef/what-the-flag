@@ -5,7 +5,6 @@ import (
 	"io/fs"
 	"path"
 	"regexp"
-	"slices"
 	"strings"
 )
 
@@ -71,14 +70,13 @@ func readLeads(fsys fs.FS) ([]Lead, error) {
 }
 
 // CountryLeads returns the leads a country's draft call sends, and so the leads its drafts must not copy: its own
-// article's, then those of its top heritage sites in rank order, each de before en. A country without a sitelinks row
-// has none.
-func CountryLeads(f Files, code string) []Lead {
-	i := slices.IndexFunc(f.Sitelinks, func(s SitelinkRow) bool { return s.Code == code })
-	if i < 0 {
+// article's, then those of its top heritage sites in rank order, each de before en. item is the country's CountryItems
+// entry; a country without one has none.
+func CountryLeads(f Files, code, item string) []Lead {
+	if item == "" {
 		return nil
 	}
-	entities := []string{f.Sitelinks[i].Item}
+	entities := []string{item}
 	for _, s := range topSites(f.Heritage, code) {
 		entities = append(entities, s.Site)
 	}

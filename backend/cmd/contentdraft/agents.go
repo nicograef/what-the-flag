@@ -1,7 +1,6 @@
 package main
 
 import (
-	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
@@ -10,6 +9,8 @@ import (
 	"os"
 	"slices"
 	"unicode/utf8"
+
+	"github.com/nicograef/what-the-flag/internal/content"
 )
 
 // exportedRequest holds the system, user and schema a paid call sends. InputsHash binds the agent's reply to the
@@ -43,7 +44,8 @@ func export(w io.Writer, dir string, calls, skipped []call, redraft bool) error 
 	countries := make([]string, len(calls))
 	for i, c := range calls {
 		countries[i] = c.Code
-		raw, err := marshalExport(exportedRequest{
+		// Unescaped, as the user message is tagged data.
+		raw, err := content.MarshalUnescaped(exportedRequest{
 			Country: c.Code, InputsHash: c.InputsHash, Item: c.Item, LeadIDs: leadIDs(c.Leads),
 			System: c.Request.System, User: c.Request.User, Schema: c.Request.Schema, MaxTokens: maxTokens,
 		})
@@ -57,7 +59,7 @@ func export(w io.Writer, dir string, calls, skipped []call, redraft bool) error 
 			return err
 		}
 	}
-	raw, err := marshalExport(exportIndex{Countries: countries, Redraft: redraft})
+	raw, err := content.MarshalUnescaped(exportIndex{Countries: countries, Redraft: redraft})
 	if err != nil {
 		return err
 	}
@@ -74,18 +76,6 @@ func export(w io.Writer, dir string, calls, skipped []call, redraft bool) error 
 type exportIndex struct {
 	Countries []string `json:"countries"`
 	Redraft   bool     `json:"redraft"`
-}
-
-// marshalExport keeps <, > and & unescaped, as the user message is tagged data.
-func marshalExport(v any) ([]byte, error) {
-	var b bytes.Buffer
-	enc := json.NewEncoder(&b)
-	enc.SetEscapeHTML(false)
-	enc.SetIndent("", "  ")
-	if err := enc.Encode(v); err != nil {
-		return nil, err
-	}
-	return b.Bytes(), nil
 }
 
 // replyFiles drafts an ingest's calls from the replies Claude Code agents wrote to <dir>/<CC>.json.
@@ -119,13 +109,17 @@ func newReplyFiles(dir string, calls []call, redraft bool) (replyFiles, error) {
 	return replyFiles{dir: dir, hashes: hashes}, nil
 }
 
-func readExport(dir, name string, v any) error {
+func readExportFile(dir, name string) ([]byte, error) {
 	root, err := os.OpenRoot(dir)
 	if err != nil {
-		return err
+		return nil, err
 	}
 	defer func() { _ = root.Close() }()
-	raw, err := root.ReadFile(name)
+	return root.ReadFile(name)
+}
+
+func readExport(dir, name string, v any) error {
+	raw, err := readExportFile(dir, name)
 	if err != nil {
 		return err
 	}
@@ -145,12 +139,7 @@ func (m replyFiles) draft(_ context.Context, req request) (string, error) {
 	if exported.InputsHash != m.hashes[req.Code] {
 		return "", errors.New("inputs changed since export; re-export")
 	}
-	root, err := os.OpenRoot(m.dir)
-	if err != nil {
-		return "", err
-	}
-	defer func() { _ = root.Close() }()
-	raw, err := root.ReadFile(req.Code + ".json")
+	raw, err := readExportFile(m.dir, req.Code+".json")
 	if err != nil {
 		return "", err
 	}

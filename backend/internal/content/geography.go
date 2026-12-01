@@ -26,6 +26,11 @@ const (
 // LeftHandTraffic is the Wikidata item a P1622 statement names for left-hand traffic.
 const LeftHandTraffic = "Q11920728"
 
+// WikidataSource is the source citing a Wikidata page; page is a QID, optionally with a "#" anchor.
+func WikidataSource(page string) country.Source {
+	return country.Source{Name: "Wikidata", URL: "https://www.wikidata.org/wiki/" + page}
+}
+
 var (
 	iso2Re = regexp.MustCompile(`^[A-Z]{2}$`)
 	qidRe  = regexp.MustCompile(`^Q[1-9]\d*$`)

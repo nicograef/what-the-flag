@@ -83,6 +83,30 @@ func (it itemJSON) item() Item {
 	return Item{ID: it.ID, Text: it.Text, Language: it.Language, Lang: it.Lang, Dir: it.Dir, Words: it.Words, Source: it.Source, Basis: it.Basis}
 }
 
+func (it Item) json() itemJSON {
+	return itemJSON{
+		ID: it.ID, Text: it.Text, Language: it.Language, Lang: it.Lang, Dir: it.Dir, Words: it.Words,
+		Source: it.Source, Basis: it.Basis, Hash: it.Hash(),
+	}
+}
+
+// checkHash fails when a read item's stored hash is not its own; what names it in the error.
+func checkHash(name, what string, it Item, stored string) error {
+	if h := it.Hash(); stored != h {
+		return fmt.Errorf("%s: %s: hash %q is not the %s's hash %q", name, it.ID, stored, what, h)
+	}
+	return nil
+}
+
+// marshalIndented renders v as two-space indented JSON with a trailing newline.
+func marshalIndented(v any) ([]byte, error) {
+	raw, err := json.MarshalIndent(v, "", "  ")
+	if err != nil {
+		return nil, err
+	}
+	return append(raw, '\n'), nil
+}
+
 // Load reads every content file from a file system rooted at the repository, for readers of the committed state.
 // An absent generated or drafted file reads as empty; the curated files and the vendored sources must exist.
 func Load(fsys fs.FS) (Files, error) {
@@ -162,8 +186,8 @@ func readItems(fsys fs.FS, name string) ([]Item, error) {
 	items := make([]Item, len(file.Items))
 	for i, it := range file.Items {
 		items[i] = it.item()
-		if h := items[i].Hash(); it.Hash != h {
-			return nil, fmt.Errorf("%s: %s: hash %q is not the item's hash %q", name, it.ID, it.Hash, h)
+		if err := checkHash(name, "item", items[i], it.Hash); err != nil {
+			return nil, err
 		}
 	}
 	return items, nil
@@ -192,8 +216,8 @@ func ReadDrafted(fsys fs.FS) ([]Draft, map[string]CallRecord, error) {
 	for i, d := range file.Items {
 		it := d.item()
 		it.Refs = d.Refs
-		if h := it.Hash(); d.Hash != h {
-			return nil, nil, fmt.Errorf("%s: %s: hash %q is not the draft's hash %q", DraftedFactsPath, d.ID, d.Hash, h)
+		if err := checkHash(DraftedFactsPath, "draft", it, d.Hash); err != nil {
+			return nil, nil, err
 		}
 		drafts[i] = Draft{Item: it, Lead: d.Lead, Model: d.Model, Contract: d.Contract}
 	}
@@ -227,16 +251,9 @@ func MarshalItems(items []Item) ([]byte, error) {
 		Items []itemJSON `json:"items"`
 	}{Items: make([]itemJSON, len(sorted))}
 	for i, it := range sorted {
-		file.Items[i] = itemJSON{
-			ID: it.ID, Text: it.Text, Language: it.Language, Lang: it.Lang, Dir: it.Dir, Words: it.Words,
-			Source: it.Source, Basis: it.Basis, Hash: it.Hash(),
-		}
+		file.Items[i] = it.json()
 	}
-	raw, err := json.MarshalIndent(file, "", "  ")
-	if err != nil {
-		return nil, err
-	}
-	return append(raw, '\n'), nil
+	return marshalIndented(file)
 }
 
 // MarshalDrafted renders the drafted file: its drafts sorted by id, each with its hash, and the calls map.
@@ -250,14 +267,7 @@ func MarshalDrafted(drafts []Draft, calls map[string]CallRecord) ([]byte, error)
 		file.Calls = map[string]CallRecord{}
 	}
 	for i, d := range sorted {
-		file.Items[i] = draftJSON{
-			itemJSON: itemJSON{ID: d.ID, Text: d.Text, Source: d.Source, Basis: d.Basis, Hash: d.Hash()},
-			Refs:     d.Refs, Lead: d.Lead, Model: d.Model, Contract: d.Contract,
-		}
+		file.Items[i] = draftJSON{itemJSON: d.json(), Refs: d.Refs, Lead: d.Lead, Model: d.Model, Contract: d.Contract}
 	}
-	raw, err := json.MarshalIndent(file, "", "  ")
-	if err != nil {
-		return nil, err
-	}
-	return append(raw, '\n'), nil
+	return marshalIndented(file)
 }

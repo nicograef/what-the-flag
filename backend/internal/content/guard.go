@@ -127,17 +127,34 @@ const copyRun = 8
 // CopyGuard returns each text that shares copyRun consecutive normalised words with a lead in its own language,
 // so a fact keeps no CC BY-SA sentence of a lead it was drafted from.
 func CopyGuard(text country.Names, leads []Lead) []string {
+	return copyGuard(text, padLeads(leads))
+}
+
+// paddedLead is a lead with its text padded once, as the copy guard checks it against every text of its country.
+type paddedLead struct {
+	id, lang string
+	text     padded
+}
+
+func padLeads(leads []Lead) []paddedLead {
+	out := make([]paddedLead, len(leads))
+	for i, l := range leads {
+		out[i] = paddedLead{id: l.ID, lang: l.Lang, text: pad(l.Text)}
+	}
+	return out
+}
+
+func copyGuard(text country.Names, leads []paddedLead) []string {
 	var hits []string
 	for _, t := range []struct{ lang, text string }{{"de", text.De}, {"en", text.En}} {
 		words := strings.Fields(normalise(t.text))
 		for _, l := range leads {
-			if l.Lang != t.lang {
+			if l.lang != t.lang {
 				continue
 			}
-			lead := string(pad(l.Text))
 			for i := 0; i+copyRun <= len(words); i++ {
-				if run := strings.Join(words[i:i+copyRun], " "); strings.Contains(lead, " "+run+" ") {
-					hits = append(hits, fmt.Sprintf("%s shares %d consecutive words with lead %s: %q", t.lang, copyRun, l.ID, run))
+				if run := strings.Join(words[i:i+copyRun], " "); strings.Contains(string(l.text), " "+run+" ") {
+					hits = append(hits, fmt.Sprintf("%s shares %d consecutive words with lead %s: %q", t.lang, copyRun, l.id, run))
 					break
 				}
 			}

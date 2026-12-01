@@ -124,28 +124,14 @@ func stampOne(old Judgement, judged bool, rs Resolved, cat *country.Catalogue, s
 }
 
 func checkEdit(j Judgement, rs Resolved, cat *country.Catalogue) []string {
-	it := *rs.Item
-	pid, err := ParseID(it.ID)
-	if err != nil {
-		return []string{err.Error()}
-	}
-	if pid.Kind == KindPhrases {
-		if j.Words == nil {
-			return []string{"an edited phrase set needs words"}
-		}
-		set := it.phraseSet()
-		set.Words = j.Words
-		return checkPhraseSet(set, cat)
-	}
-	if j.Text == nil {
+	switch {
+	case rs.form.set.ID != "" && j.Words == nil:
+		return []string{"an edited phrase set needs words"}
+	case rs.form.set.ID == "" && j.Text == nil:
 		return []string{"an edited judgement needs a text"}
 	}
-	pool := cat.Pool()
-	i := slices.IndexFunc(pool, func(c country.Country) bool { return c.Code == pid.Code })
-	if i < 0 {
-		return []string{"unknown pool code " + pid.Code}
-	}
-	return editReasons(newCardValueGuard(cat), pool[i], j, rs)
+	_, reasons := editedForm(newCardValueGuard(cat), cat, rs, j)
+	return reasons
 }
 
 // MarshalCurated replaces the judgements of a curated file, sorted by id, and writes every other top-level key back
@@ -169,11 +155,16 @@ func MarshalCurated(current []byte, judgements []Judgement) ([]byte, error) {
 		return nil, err
 	}
 	file["judgements"] = list.Bytes()
+	return MarshalUnescaped(file)
+}
+
+// MarshalUnescaped renders v as two-space indented JSON with a trailing newline, keeping &, < and > as typed.
+func MarshalUnescaped(v any) ([]byte, error) {
 	var buf bytes.Buffer
-	enc = json.NewEncoder(&buf)
+	enc := json.NewEncoder(&buf)
 	enc.SetEscapeHTML(false)
 	enc.SetIndent("", "  ")
-	if err := enc.Encode(file); err != nil {
+	if err := enc.Encode(v); err != nil {
 		return nil, err
 	}
 	return buf.Bytes(), nil
