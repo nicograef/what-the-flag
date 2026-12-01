@@ -101,14 +101,7 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: backend/go.mod  # relative to the repo root
-          cache: false
-      # The one writer of the Go cache, so the cache holds this job's full build; other Go jobs only restore it.
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            ~/go/pkg/mod
-            ~/.cache/go-build
-          key: go-ci-${{ runner.os }}-${{ hashFiles('backend/go.mod', 'backend/go.sum') }}
+          cache-dependency-path: backend/go.sum
 
       - name: Download dependencies
         run: go mod download
@@ -155,13 +148,7 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: backend/go.mod
-          cache: false
-      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            ~/go/pkg/mod
-            ~/.cache/go-build
-          key: go-ci-${{ runner.os }}-${{ hashFiles('backend/go.mod', 'backend/go.sum') }}
+          cache-dependency-path: backend/go.sum
 
       # scripts/setup-dev-tools.sh holds the pin, so CI and a dev machine run one golangci-lint.
       - name: Read the golangci-lint version
@@ -298,7 +285,7 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: ${{ matrix.module }}/go.mod
-          cache: false
+          cache-dependency-path: ${{ matrix.module }}/go.sum
 
       - name: govulncheck
         run: go tool govulncheck ./...
@@ -373,13 +360,7 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: backend/go.mod
-          cache: false
-      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            ~/go/pkg/mod
-            ~/.cache/go-build
-          key: go-ci-${{ runner.os }}-${{ hashFiles('backend/go.mod', 'backend/go.sum') }}
+          cache-dependency-path: backend/go.sum
 
       - name: Download dependencies
         run: go mod download
