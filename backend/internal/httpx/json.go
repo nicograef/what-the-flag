@@ -38,8 +38,7 @@ func ReadJSON(w http.ResponseWriter, r *http.Request, dst any) error {
 			err = errors.New("unexpected data after the JSON value")
 		}
 	}
-	var tooLarge *http.MaxBytesError
-	if errors.As(err, &tooLarge) {
+	if _, ok := errors.AsType[*http.MaxBytesError](err); ok {
 		return &Error{Status: http.StatusRequestEntityTooLarge, Code: "body_too_large", Message: "request body exceeds 1 MiB"}
 	}
 	return &Error{Status: http.StatusBadRequest, Code: "invalid_json", Message: err.Error()}

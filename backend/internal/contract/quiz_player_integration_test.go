@@ -109,8 +109,15 @@ func TestOwnRowByPlayer(t *testing.T) {
 	expectNoCookies(t, resp, "a read without a key")
 	// The global list holds every run the database holds, so its golden keeps the first row with fixed values.
 	fresh := decodeGolden[leaderboard](t, "leaderboard", resp, http.StatusOK, func(m map[string]any) {
-		top := m["top"].([]any)[:1]
-		first := top[0].(map[string]any)
+		top, ok := m["top"].([]any)
+		if !ok || len(top) == 0 {
+			t.Fatalf("the global list has no top rows: %v", m["top"])
+		}
+		top = top[:1]
+		first, ok := top[0].(map[string]any)
+		if !ok {
+			t.Fatalf("the first top row is not an object: %v", top[0])
+		}
 		first["name"], first["rank"], first["score"] = "me", 1, 0
 		m["top"] = top
 	})

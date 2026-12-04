@@ -28,7 +28,7 @@ func planFixture() (content.Files, *country.Catalogue) {
 			{Code: "ML", Site: "Q503823", Label: country.Names{De: "Grabmal von Askia", En: "Tomb of Askia"}, Sitelinks: 40},
 		},
 		DerivedFacts: []content.Item{{ID: "fact.ML.highest-point"}, {ID: "fact.ML.landlocked"}},
-		Drafts:       []content.Draft{{Item: content.Item{ID: "fact.ML.Q9427"}}, {Item: content.Item{ID: "fact.ML.Q503823"}}},
+		Drafts:       []content.Draft{{ID: "fact.ML.Q9427"}, {ID: "fact.ML.Q503823"}},
 		Facts:        []content.Judgement{{ID: "fact.ML.Q9427", Status: content.StatusAccepted, Hash: "0123456789ab"}},
 		Leads: []content.Lead{
 			{ID: "de:Q912", Lang: "de", Entity: "Q912", Title: "Mali", Text: "Mali ist ein Binnenstaat in Westafrika."},

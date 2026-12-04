@@ -120,9 +120,19 @@ func TestCompileSchema(t *testing.T) {
 	if _, err := compileSchema(factSchema([]string{"de:Q912"}), "schema"); err != nil {
 		t.Fatalf("the fact schema does not compile: %v", err)
 	}
-	draft := func(s map[string]any) map[string]any {
-		return s["properties"].(map[string]any)["drafts"].(map[string]any)["items"].(map[string]any)
+	// at walks the schema's nested objects along keys.
+	at := func(s map[string]any, keys ...string) map[string]any {
+		t.Helper()
+		for _, k := range keys {
+			next, ok := s[k].(map[string]any)
+			if !ok {
+				t.Fatalf("the schema has no object at %q", k)
+			}
+			s = next
+		}
+		return s
 	}
+	draft := func(s map[string]any) map[string]any { return at(s, "properties", "drafts", "items") }
 	for _, tt := range []struct {
 		name, want string
 		edit       func(s map[string]any)
@@ -131,12 +141,11 @@ func TestCompileSchema(t *testing.T) {
 			func(s map[string]any) { draft(s)["maxItems"] = 3 }},
 		{"keyword value of another type", `schema.drafts[].text.de: the schema keyword "minLength" has a value of type float64`,
 			func(s map[string]any) {
-				draft(s)["properties"].(map[string]any)["text"].(map[string]any)["properties"].(map[string]any)["de"] =
-					map[string]any{"type": "string", "minLength": 1.0}
+				at(draft(s), "properties", "text", "properties")["de"] = map[string]any{"type": "string", "minLength": 1.0}
 			}},
 		{"enum of another type", `schema.drafts[].lead: the schema keyword "enum" has a value of type []interface {}`,
 			func(s map[string]any) {
-				draft(s)["properties"].(map[string]any)["lead"] = map[string]any{"type": "string", "enum": []any{""}}
+				at(draft(s), "properties")["lead"] = map[string]any{"type": "string", "enum": []any{""}}
 			}},
 	} {
 		s := factSchema(nil)

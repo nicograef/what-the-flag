@@ -161,9 +161,7 @@ func (c call) keep(d replyDraft, modelID, contract string) content.Draft {
 		basis["lead"], basis["leadRevision"] = l.ID, l.Revision
 	}
 	return content.Draft{
-		Item: content.Item{
-			ID: content.KindFact + "." + c.Code + "." + d.Anchor, Text: d.Text, Source: source, Basis: basis, Refs: d.Refs,
-		},
+		ID: content.KindFact + "." + c.Code + "." + d.Anchor, Text: d.Text, Source: source, Basis: basis, Refs: d.Refs,
 		Lead: d.Lead, Model: modelID, Contract: contract,
 	}
 }

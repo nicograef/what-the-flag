@@ -179,12 +179,13 @@ func zugspitze() (Files, Draft) {
 			URL:  "https://de.wikipedia.org/wiki/Deutschland",
 			Text: "Deutschlands Zugspitze ist mit 2962 Metern über dem Meeresspiegel der höchste Gipfel des Wettersteingebirges."}},
 	}
-	draft := Draft{Item: Item{
+	draft := Draft{
 		ID:     "fact.DE.Q3375",
 		Text:   country.Names{De: "Deutschland – die Zugspitze ragt 2.962 m auf.", En: "Germany – the Zugspitze rises 2,962 m."},
 		Source: country.Source{Name: "Wikipedia", URL: "https://de.wikipedia.org/wiki/Deutschland"},
 		Basis:  map[string]string{"Q3375 P2044": "2962", "lead": "de:Q183", "leadRevision": "1"},
 		Refs:   []Ref{{"Q3375", PropElevation, "2962"}},
-	}, Lead: "de:Q183"}
+		Lead:   "de:Q183",
+	}
 	return files, draft
 }

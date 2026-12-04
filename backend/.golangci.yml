@@ -64,6 +64,7 @@ linters:
     - godot
     - godox
     - gomoddirectives
+    - modernize
   exclusions:
     warn-unused: true
     rules:
@@ -150,6 +151,13 @@ linters:
     exhaustive:
       # A default branch does not excuse a missing case.
       default-signifies-exhaustive: false
+    errcheck:
+      check-type-assertions: true
+    iface:
+      enable:
+        - identical
+        - unused
+        - opaque
     gocritic:
       enabled-tags:
         - diagnostic
@@ -166,7 +174,3 @@ formatters:
 issues:
   max-issues-per-linter: 0
   max-same-issues: 0
-
-output:
-  sort-order:
-    - file

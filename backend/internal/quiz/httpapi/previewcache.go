@@ -95,7 +95,11 @@ func (c *previewCache) cached(key previewKey) ([]byte, bool) {
 		return nil, false
 	}
 	c.order.MoveToFront(el)
-	return el.Value.(*cachedPreview).png, true
+	p, ok := el.Value.(*cachedPreview)
+	if !ok {
+		return nil, false
+	}
+	return p.png, true
 }
 
 func (c *previewCache) store(key previewKey, png []byte) {
@@ -109,6 +113,8 @@ func (c *previewCache) store(key previewKey, png []byte) {
 	if c.order.Len() > cacheSize {
 		oldest := c.order.Back()
 		c.order.Remove(oldest)
-		delete(c.entries, oldest.Value.(*cachedPreview).key)
+		if p, ok := oldest.Value.(*cachedPreview); ok {
+			delete(c.entries, p.key)
+		}
 	}
 }

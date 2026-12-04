@@ -312,7 +312,7 @@ func nameCapitalShareWord(c *country.Country) bool {
 func labelsShareWord(a, b country.Names) bool {
 	for _, n := range [][2]string{{a.De, b.De}, {a.En, b.En}} {
 		other := strings.Fields(strings.ReplaceAll(n[1], "-", " "))
-		for _, w := range strings.Fields(strings.ReplaceAll(n[0], "-", " ")) {
+		for w := range strings.FieldsSeq(strings.ReplaceAll(n[0], "-", " ")) {
 			if slices.Contains(other, w) {
 				return true
 			}
