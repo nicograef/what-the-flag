@@ -44,7 +44,7 @@ func keyHash(key []byte) []byte {
 }
 
 // setPlayerCookie (re-)sets the player cookie, which restarts its lifetime. HttpOnly keeps the key out of
-// script-writable storage, which Safari deletes after 7 days without interaction (D14).
+// script-writable storage, which Safari deletes after 7 days without interaction.
 func setPlayerCookie(w http.ResponseWriter, key []byte) {
 	http.SetCookie(w, &http.Cookie{
 		Name:     playerCookie,

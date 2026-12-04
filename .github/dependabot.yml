@@ -67,7 +67,7 @@ updates:
         patterns:
           - "*"
 
-  # The docker ecosystem parses Dockerfiles only, so compose image tags need this entry.
+  # The docker ecosystem parses no compose files, so compose image tags need this entry.
   - package-ecosystem: "docker-compose"
     directory: "/"
     schedule:
