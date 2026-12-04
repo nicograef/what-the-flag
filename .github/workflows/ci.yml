@@ -4,8 +4,9 @@
 # `timeout-minutes` on every job: GitHub's default is six hours. Each value sits well
 # above the job's longest recent run (`gh run view RUN_ID --json jobs`).
 #
-# A push to main runs every gate job whatever its path filter says: a release tag goes on
-# a main commit, and release.yml builds only when that commit's run passed.
+# The `changes` job runs scripts/changed-areas.sh over scripts/areas, the map `make check` reads,
+# and each area job runs only when its area changed. A push diffs against its `before` commit.
+# The schedule, a manual dispatch and release.yml's call run every area.
 name: CI
 
 on:
@@ -15,80 +16,62 @@ on:
   # has already run, so `changes`, `pins` and `secrets` skip it, and the jobs behind them follow.
   pull_request:
     branches: [main]
-  # Advisories change without a code change; the schedule runs only the security jobs.
+  # Advisories and gitleaks rules change without a code change; the schedule runs every area.
   schedule:
     - cron: "0 4 * * 1"
+  workflow_dispatch:
+  # release.yml calls this workflow with all: true, so a release never rests on a scoped run.
+  workflow_call:
+    inputs:
+      all:
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 # The event name keeps a scheduled run and a push to main from cancelling each other.
+# A push to the default branch never cancels: each diffs against its own `before`,
+# so a cancelled run would leave its push unchecked.
 concurrency:
   group: ci-${{ github.event_name }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != format('refs/heads/{0}', github.event.repository.default_branch) }}
 
 jobs:
-  # Skipped on schedule and on a same-repo PR, and so is every job that needs it without `!cancelled()`.
+  # A same-repo PR skips it and every area job: the push run already checked the commit.
   changes:
-    if: ${{ github.event_name == 'push' || github.event.pull_request.head.repo.fork }}
+    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    # paths-filter lists a pull request's files through the API.
-    permissions:
-      contents: read
-      pull-requests: read
     outputs:
-      backend: ${{ steps.changes.outputs.backend }}
-      frontend: ${{ steps.changes.outputs.frontend }}
-      database: ${{ steps.changes.outputs.database }}
-      e2e: ${{ steps.changes.outputs.e2e }}
+      docs: ${{ steps.areas.outputs.docs == 'true' }}
+      ci: ${{ steps.areas.outputs.ci == 'true' }}
+      backend: ${{ steps.areas.outputs.backend == 'true' }}
+      frontend: ${{ steps.areas.outputs.frontend == 'true' }}
+      database: ${{ steps.areas.outputs.database == 'true' }}
+      e2e: ${{ steps.areas.outputs.e2e == 'true' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          # Full history puts the push's base commit and origin/main on disk, so paths-filter
-          # never runs its own `git fetch`, which has no credentials in a private repo.
+          # Full history puts the base commit and origin/main on disk for the diff.
           fetch-depth: 0
-      - name: Check for changes
-        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
-        id: changes
-        with:
-          filters: |
-            backend:
-              - 'backend/**'
-              - 'data/**'  # the importer's inputs
-              - 'frontend/public/flags/**'  # the importer's output
-              - 'scripts/setup-dev-tools.sh'  # pins the golangci-lint version
-              - '.github/workflows/ci.yml'
-            frontend:
-              - 'frontend/**'
-              - 'backend/internal/contract/testdata/**'
-              - '.node-version'
-              - '.github/workflows/ci.yml'
-            database:
-              - 'database/**'
-              - 'docker-compose.prod.yml'  # the postgres image the restore drill runs
-              - '.github/workflows/ci.yml'
-            e2e:
-              - 'backend/**'
-              - 'frontend/**'
-              - 'database/**'
-              - 'reverse-proxy/**'
-              - 'docker-compose.prod.yml'
-              - 'docker-compose.e2e.yml'
-              - 'scripts/e2e-stack.sh'
-              - 'scripts/smoke.sh'
-              - 'Makefile'  # the job runs `make e2e`
-              - 'data/**'  # the backend image ships its licences
-              - 'LICENSE'
-              - 'NOTICE'
-              - '.github/workflows/ci.yml'
+      # bash runs with pipefail, so a failing selector fails the job instead of selecting nothing.
+      - name: Select the changed areas
+        id: areas
+        shell: bash
+        env:
+          ALL: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || inputs.all == true }}
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ "$ALL" = true ]; then set -- --all; else set -- --base "$BASE"; fi
+          scripts/changed-areas.sh "$@" | sed 's/$/=true/' | tee -a "$GITHUB_OUTPUT"
 
   # >>> stack: go
   backend-ci:
     needs: changes
     # database: the generated code reads the schema.
-    if: ${{ needs.changes.outputs.backend == 'true' || needs.changes.outputs.database == 'true' || github.ref == 'refs/heads/main' }}
+    if: ${{ needs.changes.outputs.backend == 'true' || needs.changes.outputs.database == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults:
@@ -135,7 +118,7 @@ jobs:
   # A separate job, for caching.
   backend-golangci:
     needs: changes
-    if: ${{ needs.changes.outputs.backend == 'true' || github.ref == 'refs/heads/main' }}
+    if: ${{ needs.changes.outputs.backend == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     defaults:
@@ -169,7 +152,7 @@ jobs:
   # >>> stack: frontend
   frontend-ci:
     needs: changes
-    if: ${{ needs.changes.outputs.frontend == 'true' || github.ref == 'refs/heads/main' }}
+    if: ${{ needs.changes.outputs.frontend == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     defaults:
@@ -210,9 +193,10 @@ jobs:
         run: pnpm run build
   # <<< stack: frontend
 
+  # Every code area ships in the production stack the job builds.
   e2e:
     needs: changes
-    if: ${{ needs.changes.outputs.e2e == 'true' || github.ref == 'refs/heads/main' }}
+    if: ${{ needs.changes.outputs.e2e == 'true' || needs.changes.outputs.backend == 'true' || needs.changes.outputs.frontend == 'true' || needs.changes.outputs.database == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -222,6 +206,51 @@ jobs:
 
       - name: Build the stack and run the smoke checks
         run: make e2e
+
+  # The prose check lives in the public handbook; its main branch sets the caps, as a local clone does.
+  docs:
+    needs: changes
+    if: ${{ needs.changes.outputs.docs == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: nicograef/handbook
+          path: .handbook  # untracked here, so check-docs never scans it
+          persist-credentials: false
+
+      # prettier comes from the frontend's lockfile.
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: frontend/package.json
+          run_install: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: "pnpm"
+          cache-dependency-path: frontend/pnpm-lock.yaml
+
+      - name: Prettier and prose check
+        run: make check-docs HANDBOOK="$GITHUB_WORKSPACE/.handbook"
+
+  workflows:
+    needs: changes
+    if: ${{ needs.changes.outputs.ci == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: actionlint
+        run: make check-ci
 
   pins:
     if: ${{ github.event_name == 'push' || github.event.pull_request.head.repo.fork }}
@@ -263,12 +292,11 @@ jobs:
       - name: gitleaks
         run: gitleaks git --redact --no-banner .
 
-  # The stack scans run on the weekly schedule too, when `changes` is skipped;
-  # !cancelled() lets them run past that skip.
+  # A push runs a stack scan only when its code changed; the weekly run selects every area.
   # >>> stack: go
   security-go:
     needs: changes
-    if: ${{ !cancelled() && (github.event_name == 'schedule' || github.ref == 'refs/heads/main' || needs.changes.outputs.backend == 'true') }}
+    if: ${{ needs.changes.outputs.backend == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     strategy:
@@ -300,7 +328,7 @@ jobs:
   # >>> stack: frontend
   security-node:
     needs: changes
-    if: ${{ !cancelled() && (github.event_name == 'schedule' || github.ref == 'refs/heads/main' || needs.changes.outputs.frontend == 'true') }}
+    if: ${{ needs.changes.outputs.frontend == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     defaults:
@@ -328,7 +356,7 @@ jobs:
   # >>> stack: database
   backend-integration-tests:
     needs: changes
-    if: ${{ needs.changes.outputs.backend == 'true' || needs.changes.outputs.database == 'true' || github.ref == 'refs/heads/main' }}
+    if: ${{ needs.changes.outputs.backend == 'true' || needs.changes.outputs.database == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     services:
@@ -388,7 +416,7 @@ jobs:
   # current schema through `up` alone. The rollback is a backup restore, drilled below.
   upgrade-path:
     needs: changes
-    if: ${{ needs.changes.outputs.database == 'true' || github.ref == 'refs/heads/main' }}
+    if: ${{ needs.changes.outputs.database == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
@@ -460,3 +488,36 @@ jobs:
           echo "version/tables: source $WANT, restored $GOT"
           [ "$GOT" = "$WANT" ]
   # <<< stack: database
+
+  # The one check branch protection would require: a skipped job passes, a failed or cancelled one fails.
+  ci-ok:
+    if: ${{ always() }}
+    needs:
+      - changes
+      - docs
+      - workflows
+      - e2e
+      - pins
+      - secrets
+      # >>> stack: go
+      - backend-ci
+      - backend-golangci
+      - security-go
+      # <<< stack: go
+      # >>> stack: frontend
+      - frontend-ci
+      - security-node
+      # <<< stack: frontend
+      # >>> stack: database
+      - backend-integration-tests
+      - upgrade-path
+      # <<< stack: database
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every job passed or skipped
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "results: $RESULTS"
+          case " $RESULTS " in *" failure "*|*" cancelled "*) exit 1 ;; esac
