@@ -33,19 +33,42 @@ fe:            ## Start frontend dev server
 	cd $(FRONTEND_DIR) && pnpm dev
 # <<< stack: frontend
 
-# `check` runs the steps of ci.yml's backend and frontend gate and scan jobs, test shuffling included.
-# `be-integration` and `e2e` mirror two more CI jobs; upgrade-path, pins and secrets run only in CI.
-# The docs scan needs HANDBOOK, the path of a handbook clone, in the environment; CI runs the stack gates only.
+# `check` runs `check-<area>` for each area scripts/changed-areas.sh selects from scripts/areas.
+# `check-all` runs every area plus the audits; the audits stay out of `check`, so a new advisory
+# cannot turn a push red without a code change. `be-integration` and `e2e` mirror CI jobs;
+# upgrade-path, pins and secrets run only in CI.
 # The draft tool's prompts are model input, not prose: an edit changes the contract and redrafts every call.
 
-.PHONY: check push-gate hooks
+# The digest is the image index of the release; update it together with the version.
+ACTIONLINT_IMAGE := rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
 
-check:         ## Run all checks
+.PHONY: check check-all check-docs check-ci check-e2e hooks
+
+# The selector runs in the recipe, not in $(shell): its failure then stops make.
+check:         ## Run the checks of the areas changed since origin/main, dirty tree and untracked files included
+	@areas="$$(scripts/changed-areas.sh)" || exit 1; \
+	targets="$$(for a in $$areas; do printf 'check-%s ' "$$a"; done)"; \
+	echo "check: $${targets:-no area changed}"; \
+	[ -z "$$areas" ] || $(MAKE) --no-print-directory $$targets
+
+check-all:     ## Run the checks of every area; the gate for critical changes and releases
+	@areas="$$(scripts/changed-areas.sh --list)" || exit 1; \
+	$(MAKE) --no-print-directory $$(for a in $$areas; do printf 'check-%s ' "$$a"; done)
+
+# The prose scan needs HANDBOOK, the path of a handbook clone; CI's docs job checks one out.
+check-docs:    ## Docs: prettier, prose caps and history words of the Markdown (prose scan needs HANDBOOK)
+	cd $(FRONTEND_DIR) && pnpm install --frozen-lockfile
+	cd $(FRONTEND_DIR) && pnpm exec prettier --check ../*.md ../docs
 	@if [ -x "$(HANDBOOK)/plugin/scripts/check-docs.sh" ]; then \
 	  git ls-files -z '*.md' ':!backend/cmd/contentdraft/prompts' | xargs -0 -r "$(HANDBOOK)/plugin/scripts/check-docs.sh"; \
-	else echo "check: no handbook clone at $(HANDBOOK); docs scan skipped"; fi
+	else echo "check-docs: no handbook clone at $(HANDBOOK); docs scan skipped"; fi
 
-push-gate: check ## Run before every push; a slow repo points it at its affected-modules target
+check-ci:      ## CI: actionlint over .github/workflows (needs Docker)
+	docker run --rm --network none --user "$$(id -u):$$(id -g)" -v "$$PWD:/repo:ro" -w /repo $(ACTIONLINT_IMAGE) -color
+
+# The production stack takes minutes to build, so the e2e area runs only in CI's e2e job.
+check-e2e:     ## E2E: runs in CI's e2e job; `make e2e` runs it locally
+	@echo "check-e2e: CI's e2e job builds the production stack and runs the smoke checks"
 
 # --git-path resolves core.hooksPath and a linked worktree's shared hooks dir. Run it from the
 # main checkout: the link is absolute, and a removed worktree would leave it dangling.
@@ -61,15 +84,17 @@ hooks:         ## Install the pre-push hook; refuses to replace a foreign one
 	esac
 
 # >>> stack: go
-.PHONY: be-check be-preflight
-check: be-check
+.PHONY: check-backend check-database be-preflight be-audit
+check-all: be-audit
+# sqlc diff reads the schema, so a migration runs the Go gate, as backend-ci does in CI.
+check-database: check-backend ## Database: the Go gate; CI's integration and upgrade-path jobs apply the migrations
 
 # Runs before anything that starts the go command: a toolchain line would make it download first.
 be-preflight:
 	cd $(BACKEND_DIR) && { ! grep -q '^toolchain ' go.mod || { echo 'go.mod has a toolchain line: run go get toolchain@none'; exit 1; }; }
 	! git grep --untracked -n '^//go:build' -- '*.go' | grep -v ':1://go:build integration$$'
 
-be-check: be-preflight data-check ## Backend: Go gate (modules, generated code, vet, lint and format, build, tests, vulns)
+check-backend: be-preflight data-check ## Backend: Go gate (modules, generated code, vet, lint and format, build, tests)
 	cd $(BACKEND_DIR) && go mod verify
 	cd $(BACKEND_DIR) && go mod tidy -diff
 	cd $(BACKEND_DIR) && go tool sqlc diff
@@ -77,6 +102,8 @@ be-check: be-preflight data-check ## Backend: Go gate (modules, generated code, 
 	cd $(BACKEND_DIR) && golangci-lint run
 	cd $(BACKEND_DIR) && go build ./...
 	cd $(BACKEND_DIR) && go test -shuffle=on -race ./...
+
+be-audit:      ## Backend: vulnerabilities the module's code can reach
 	cd $(BACKEND_DIR) && go tool govulncheck ./...
 
 .PHONY: be-integration
@@ -130,16 +157,19 @@ content-count: ## Print each pool country's shipped facts, fewest first, and the
 # <<< stack: go
 
 # >>> stack: frontend
-.PHONY: fe-check
-check: fe-check
+.PHONY: check-frontend fe-audit
+check-all: fe-audit
 
-fe-check:      ## Frontend: pnpm gate (install, format, lint, types, tests, build, audit)
+check-frontend: ## Frontend: pnpm gate (install, format, lint, types, tests, build)
 	cd $(FRONTEND_DIR) && pnpm install --frozen-lockfile
 	cd $(FRONTEND_DIR) && pnpm run format:check
 	cd $(FRONTEND_DIR) && pnpm run lint
 	cd $(FRONTEND_DIR) && pnpm run typecheck
 	cd $(FRONTEND_DIR) && pnpm run test
 	cd $(FRONTEND_DIR) && pnpm run build
+
+# Reads pnpm-lock.yaml, so no install. Blocking from "high" upward.
+fe-audit:      ## Frontend: known vulnerabilities in pnpm-lock.yaml
 	cd $(FRONTEND_DIR) && pnpm audit --audit-level high
 # <<< stack: frontend
 
@@ -233,7 +263,7 @@ hide:          ## Hide every run of a run's or share's player from the leaderboa
 
 # Every documented target stands in exactly one CLASS_* list, and `make help` prints the
 # lists as its sections. A target in none prints under UNCLASSIFIED.
-CLASS_developer := db be fe be-check be-integration data data-check data-review content-judge content-draft content-export content-ingest content-count fe-check check push-gate hooks e2e up down logs db-shell db-migrate stats hide help
+CLASS_developer := db be fe check-backend check-database be-audit be-integration data data-check data-review content-judge content-draft content-export content-ingest content-count check-frontend fe-audit check check-all check-docs check-ci check-e2e hooks e2e up down logs db-shell db-migrate stats hide help
 CLASS_production := prod-deploy prod-down prod-logs prod-migrate prod-stats prod-hide prod-ship
 
 HELP_WIDTH ?= 96

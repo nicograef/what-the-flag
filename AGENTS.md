@@ -11,6 +11,9 @@ A Go backend on Postgres serves a React SPA through a Caddy edge.
 Local stack in start order: `make db`, `make db-migrate`, `make be`, `make fe`. `make help` lists every target.
 Run `make hooks` once per clone.
 
+Gate: `make check` runs the areas `scripts/areas` selects for the change; the pre-push hook runs it.
+`make check-all` runs every area and the audits, for a critical change.
+
 ## Layout
 
 | Path             | Holds                                                                                |
@@ -20,7 +23,7 @@ Run `make hooks` once per clone.
 | `database/`      | Migrations, `stats.sql` and the `migrate` image                                      |
 | `reverse-proxy/` | The Caddyfile and the edge image, which bakes in the SPA                             |
 | `data/`          | Vendored country sources, curated data files, generated content and the data licence |
-| `scripts/`       | Deploy, backup, e2e stack, smoke and data-fetch scripts                              |
+| `scripts/`       | Deploy, backup, e2e stack, smoke, data-fetch and gate scripts, and the area map      |
 | `docs/`          | Game rules and glossary                                                              |
 
 ## Rules

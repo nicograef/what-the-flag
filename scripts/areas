@@ -1,0 +1,23 @@
+# areas – the path map scripts/changed-areas.sh reads; `make check` and CI's changes job run the areas it selects.
+# One line per area: `name pattern...`. Patterns are bash globs, and * crosses /.
+# A path selects every area it matches; a path no line matches selects every area.
+# shared: build, CI, toolchain and selector files; a shared path selects every area.
+# none: selects nothing, and only applies when no real area matches; the ops scripts have no gate.
+# Each area needs a `check-<area>` target in the Makefile and a job in ci.yml.
+shared Makefile scripts/areas scripts/changed-areas.sh .github/workflows/ci.yml scripts/setup-dev-tools.sh
+none .gitignore .gitleaksignore .editorconfig .env.example .vscode/* .claude/* .devcontainer/* docker-compose.yml scripts/backup-postgres.sh scripts/fetch-data-sources.sh scripts/make-help.awk scripts/pre-push.sh scripts/prod-init.sh scripts/prod-ship.sh
+docs *.md
+ci .github/*
+
+# data/: the importer's inputs; frontend/public/flags/: its output.
+backend backend/* data/* frontend/public/flags/*
+
+# The contract testdata are the fake server's fixtures.
+frontend frontend/* backend/internal/contract/testdata/* .node-version
+
+# docker-compose.prod.yml: the postgres image the restore drill runs.
+database database/* docker-compose.prod.yml
+
+# The production stack's other inputs; a backend, frontend or database change runs the e2e job too.
+# LICENSE and NOTICE ship in the backend image.
+e2e reverse-proxy/* docker-compose.prod.yml docker-compose.e2e.yml scripts/e2e-stack.sh scripts/smoke.sh LICENSE NOTICE
