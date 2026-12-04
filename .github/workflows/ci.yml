@@ -123,10 +123,6 @@ jobs:
       - name: Check generated dataset is current
         run: go run ./cmd/importdata -check
 
-      - name: Check format
-        shell: bash
-        run: go tool goimports -l . | (! grep .)
-
       - name: Vet
         run: go vet ./...
 
@@ -293,6 +289,12 @@ jobs:
 
       - name: govulncheck
         run: go tool govulncheck ./...
+
+      # Schedule only: unreachable code is debt to review, not a push blocker.
+      # A deadcode crash fails the step; a negated pipe would read green.
+      - name: deadcode
+        if: github.event_name == 'schedule'
+        run: out=$(go tool deadcode -test ./...) && echo "$out" && test -z "$out"
   # <<< stack: go
 
   # >>> stack: frontend

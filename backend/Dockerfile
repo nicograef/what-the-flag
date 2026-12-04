@@ -14,7 +14,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
 COPY . .
 RUN --mount=type=cache,target=/go/pkg/mod \
     --mount=type=cache,target=/root/.cache/go-build \
-    CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/app ./cmd/what-the-flag
+    CGO_ENABLED=0 go build -trimpath -ldflags="-s" -o /out/app ./cmd/what-the-flag
 
 # Alpine rather than distroless: its busybox wget probes the health endpoint, so the app needs no probe flag.
 FROM alpine:3.24

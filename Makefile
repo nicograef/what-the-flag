@@ -49,11 +49,10 @@ be-preflight:
 	cd $(BACKEND_DIR) && { ! grep -q '^toolchain ' go.mod || { echo 'go.mod has a toolchain line: run go get toolchain@none'; exit 1; }; }
 	! git grep --untracked -n '^//go:build' -- '*.go' | grep -v ':1://go:build integration$$'
 
-be-check: be-preflight data-check ## Backend: Go gate (modules, generated code, format, vet, lint, build, tests, vulns)
+be-check: be-preflight data-check ## Backend: Go gate (modules, generated code, vet, lint and format, build, tests, vulns)
 	cd $(BACKEND_DIR) && go mod verify
 	cd $(BACKEND_DIR) && go mod tidy -diff
 	cd $(BACKEND_DIR) && go tool sqlc diff
-	cd $(BACKEND_DIR) && bash -o pipefail -c 'go tool goimports -l . | (! grep .)'
 	cd $(BACKEND_DIR) && go vet ./...
 	cd $(BACKEND_DIR) && golangci-lint run
 	cd $(BACKEND_DIR) && go build ./...
