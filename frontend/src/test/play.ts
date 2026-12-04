@@ -5,7 +5,7 @@ import {
   sampleQuestions,
   type FakeQuestion,
   type FakeRunOptions,
-} from "@/features/play/fake-run";
+} from "@/test/fake-run";
 import { FakeApi } from "@/test/fake-api";
 import { renderRoute } from "@/test/render";
 

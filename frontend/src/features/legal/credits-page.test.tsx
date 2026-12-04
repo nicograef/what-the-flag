@@ -1,6 +1,6 @@
 import { screen, within } from "@testing-library/react";
 import { expect, it } from "vitest";
-import { unknownPlayer } from "@/features/play/fake-run";
+import { unknownPlayer } from "@/test/fake-run";
 import { FakeApi } from "@/test/fake-api";
 import { renderRoute } from "@/test/render";
 

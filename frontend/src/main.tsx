@@ -4,7 +4,7 @@ import { RouterProvider } from "react-router/dom";
 import { Providers } from "@/app/providers";
 import { router } from "@/app/router";
 import { registerServiceWorker } from "@/app/service-worker";
-import { listenForInstallPrompt } from "@/features/install/install-offer";
+import { listenForInstallPrompt } from "@/features/play/install-offer";
 import { createApiClient } from "@/lib/api";
 import { createQueryClient } from "@/lib/query-client";
 import "./index.css";

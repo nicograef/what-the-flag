@@ -52,7 +52,7 @@ const woff2Only = {
 
 // A .ts test runs in Node unless it is listed here as needing the DOM.
 const domTsTests = [
-  "src/features/install/manifest.test.ts",
+  "src/features/play/manifest.test.ts",
   "src/features/play/share-text.test.ts",
   "src/lib/i18n/locale.test.ts",
 ];

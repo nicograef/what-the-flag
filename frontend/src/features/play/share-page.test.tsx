@@ -1,10 +1,6 @@
 import { screen } from "@testing-library/react";
 import { expect, it } from "vitest";
-import {
-  fakeRun,
-  sampleQuestions,
-  unknownPlayer,
-} from "@/features/play/fake-run";
+import { fakeRun, sampleQuestions, unknownPlayer } from "@/test/fake-run";
 import { FakeApi } from "@/test/fake-api";
 import { renderRoute } from "@/test/render";
 

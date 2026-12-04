@@ -3,19 +3,14 @@ import { CircleAlert, Timer, WifiOff } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link, useParams } from "react-router";
 import { cn } from "cn";
-import { messages as appMessages } from "@/app/messages";
+import { messages as appMessages, playError } from "@/app/messages";
 import { Banner } from "@/components/ui/banner";
 import { Button, buttonClass } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
-import {
-  isTooFast,
-  meQuery,
-  type Outcome,
-  type Question,
-} from "@/features/play/api";
+import { isTooFast, type Outcome, type Question } from "@/features/play/api";
 import type { AskStatus } from "@/features/play/ask";
 import { isNot } from "@/features/play/kinds";
-import { messages, playError } from "@/features/play/messages";
+import { messages } from "@/features/play/messages";
 import { PlayErrorAlert } from "@/features/play/play-error-alert";
 import { PlayHeader } from "@/features/play/play-header";
 import { QuestionCard, type Marks } from "@/features/play/question-card";
@@ -25,6 +20,7 @@ import { useRun, type UseRun } from "@/features/play/use-run";
 import { ApiError, useApiClient } from "@/lib/api";
 import { useLocale, type Locale } from "@/lib/i18n/locale";
 import { useMessages } from "@/lib/i18n/messages";
+import { meQuery } from "@/lib/player";
 
 /** Whether a correct answer that reached `score` just passed the record; null is no record yet. */
 function passedTarget(record: number | null, score: number): boolean {

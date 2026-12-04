@@ -3,13 +3,12 @@ import { z } from "zod/mini";
 import { getLeaderboard } from "@/features/leaderboard/api";
 import {
   answerQuestion,
-  fetchMe,
   getRun,
+  getShare,
   questionTypes,
-  startRun,
 } from "@/features/play/api";
-import { getShare } from "@/features/share/api";
 import type { ApiClient } from "@/lib/api";
+import { fetchMe, startRun } from "@/lib/player";
 
 // The backend's contract tests write these from real responses; `-update` regenerates them.
 const goldens: Record<string, unknown> = import.meta.glob(

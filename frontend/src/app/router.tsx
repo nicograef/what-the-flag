@@ -7,7 +7,7 @@ import { PrivacyPage } from "@/features/legal/privacy-page";
 import { LeaderboardPage } from "@/features/leaderboard/leaderboard-page";
 import { HomePage } from "@/features/play/home-page";
 import { PlayPage } from "@/features/play/play-page";
-import { SharePage } from "@/features/share/share-page";
+import { SharePage } from "@/features/play/share-page";
 
 const playing: RouteTraits = { playing: true };
 const footer: RouteTraits = { footer: true };

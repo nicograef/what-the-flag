@@ -2,8 +2,8 @@ import { Smartphone, X } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { messages as appMessages } from "@/app/messages";
 import { Sheet } from "@/components/ui/sheet";
-import { useInstallOffer } from "@/features/install/install-offer";
-import { messages } from "@/features/install/messages";
+import { useInstallOffer } from "@/features/play/install-offer";
+import { messages } from "@/features/play/messages";
 import { useMessages } from "@/lib/i18n/messages";
 
 /**

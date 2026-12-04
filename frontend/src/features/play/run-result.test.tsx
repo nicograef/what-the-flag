@@ -15,7 +15,7 @@ import {
   type Mock,
 } from "vitest";
 import type { QuestionType } from "@/features/play/api";
-import { sampleQuestions, type FakeQuestion } from "@/features/play/fake-run";
+import { sampleQuestions, type FakeQuestion } from "@/test/fake-run";
 import { answer, press } from "@/test/answer";
 import {
   advance,

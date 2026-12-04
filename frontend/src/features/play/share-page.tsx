@@ -2,19 +2,18 @@ import { useQuery } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { useParams } from "react-router";
 import { StatPair } from "@/components/ui/stat-pair";
-import { meQuery } from "@/features/play/api";
+import { shareQuery } from "@/features/play/api";
 import { FlagGrid, HomePage } from "@/features/play/home-page";
-import { messages as playMessages } from "@/features/play/messages";
+import { messages } from "@/features/play/messages";
 import { NameForm } from "@/features/play/name-form";
 import { dareParts, dareTarget } from "@/features/play/share-text";
-import { shareQuery } from "@/features/share/api";
-import { messages } from "@/features/share/messages";
 import { useApiClient } from "@/lib/api";
 import { useMessages } from "@/lib/i18n/messages";
+import { meQuery } from "@/lib/player";
 
 /** "{name} fordert dich heraus" with the name in emphasis, wherever the locale puts it. */
 function ChallengedBy({ name }: { name: string }): ReactNode {
-  const t = useMessages(playMessages);
+  const t = useMessages(messages);
   const [before, after] = dareParts(t.challengedBy);
   return (
     <h1 className="text-[44px] leading-none font-black font-stretch-[70%]">
@@ -30,7 +29,6 @@ function ChallengedBy({ name }: { name: string }): ReactNode {
  * The start works at once and never waits for the share.
  */
 export function SharePage(): ReactNode {
-  const play = useMessages(playMessages);
   const t = useMessages(messages);
   const api = useApiClient();
   const shareId = useParams().shareId ?? "";
@@ -64,7 +62,7 @@ export function SharePage(): ReactNode {
       <div className="flex flex-1 flex-col justify-center gap-2.5">
         {head}
         <p className="text-base leading-[1.35] text-foreground-muted">
-          {play.rules}
+          {t.rules}
         </p>
       </div>
       <NameForm

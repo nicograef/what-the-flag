@@ -50,7 +50,8 @@ A Go backend on Postgres serves a React SPA through a Caddy edge.
 ### Frontend
 
 - Code lives in `features/<name>/`. File names are kebab-case.
-- Components reach the server only through feature API functions over `ApiClient`.
+- A feature imports `app/`, `components/`, `lib/` and itself; `components/` and `lib/` import no feature.
+- Components reach the server only through API functions over `ApiClient`: a feature's `api.ts` or `src/lib/player.ts`.
 - Feature tests fake the server only via `FakeApi` and `renderRoute()`.
 - Visual changes have no snapshot tests. The screenshot harness shoots every screen in both themes:
   `node scripts/shoot-screens.cjs <out-dir> [ids…]` in `frontend/` writes to `/tmp/wtf-ui/<out-dir>`.

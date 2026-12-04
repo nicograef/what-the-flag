@@ -1,4 +1,4 @@
-import { queryOptions, type QueryClient } from "@tanstack/react-query";
+import { queryOptions } from "@tanstack/react-query";
 import { z } from "zod/mini";
 import type { ApiClient } from "@/lib/api";
 
@@ -196,18 +196,6 @@ export function isTooFast(answer: {
   return answer.chosenOption === answer.correctOption;
 }
 
-const startedSchema = z.object({ runId: z.uuid() });
-
-type Started = z.infer<typeof startedSchema>;
-
-/** `fromShare` marks a run started from a share page. */
-export function startRun(
-  api: ApiClient,
-  body: { name: string; fromShare?: boolean },
-): Promise<Started> {
-  return api.post("/api/runs", startedSchema, body);
-}
-
 export function getRun(api: ApiClient, runId: string): Promise<RunState> {
   return api.get(`/api/runs/${encodeURIComponent(runId)}`, runStateSchema);
 }
@@ -225,31 +213,21 @@ export function answerQuestion(
   );
 }
 
-/** What the server knows of the requester's player; every field is null for an unknown one. */
-const meSchema = z.object({
-  lastName: z.nullable(z.string()),
-  best: z.nullable(z.int().check(z.minimum(0))),
-  worldRank: z.nullable(z.int().check(z.minimum(1))),
-  worldBest: z.nullable(z.int().check(z.minimum(0))),
+const shareSchema = z.object({
+  name: z.string(),
+  score: z.int().check(z.minimum(1)),
 });
 
-export type Me = z.infer<typeof meSchema>;
+export type Share = z.infer<typeof shareSchema>;
 
-export function fetchMe(api: ApiClient): Promise<Me> {
-  return api.get("/api/me", meSchema);
+/** The name and score a share link shows; only a finished, visible run with a score above 0 has one, any other is a 404. */
+export function getShare(api: ApiClient, shareId: string): Promise<Share> {
+  return api.get(`/api/shares/${encodeURIComponent(shareId)}`, shareSchema);
 }
 
-export const meKey = ["me"] as const;
-
-/** The requester's player; starting or finishing a run marks it stale. */
-export function meQuery(api: ApiClient) {
-  return queryOptions({ queryKey: meKey, queryFn: () => fetchMe(api) });
-}
-
-/** Marks the player stale without refetching it now. */
-export function markMeStale(queryClient: QueryClient): Promise<void> {
-  return queryClient.invalidateQueries({
-    queryKey: meKey,
-    refetchType: "none",
+export function shareQuery(api: ApiClient, shareId: string) {
+  return queryOptions({
+    queryKey: ["share", shareId],
+    queryFn: () => getShare(api, shareId),
   });
 }

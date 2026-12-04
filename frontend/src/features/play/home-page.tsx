@@ -5,14 +5,14 @@ import { cn } from "cn";
 import { messages as appMessages } from "@/app/messages";
 import { Banner } from "@/components/ui/banner";
 import { StatPair, type StatCell } from "@/components/ui/stat-pair";
-import { InstallRow } from "@/features/install/install-row";
-import { meQuery, type Me } from "@/features/play/api";
+import { InstallRow } from "@/features/play/install-row";
 import { messages } from "@/features/play/messages";
 import { NameForm } from "@/features/play/name-form";
 import { useApiClient } from "@/lib/api";
 import { errorMessage } from "@/lib/i18n/error-messages";
 import { useLocale } from "@/lib/i18n/locale";
 import { useMessages } from "@/lib/i18n/messages";
+import { meQuery, type Me } from "@/lib/player";
 
 /** Stripe colours, top to bottom or left to right, by country code; "disc" is Japan's red disc on white. */
 const gridFlags: {

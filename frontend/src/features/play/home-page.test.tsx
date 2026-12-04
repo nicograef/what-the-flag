@@ -10,12 +10,8 @@ import { afterEach, beforeAll, expect, it, vi } from "vitest";
 import {
   listenForInstallPrompt,
   resetInstallStore,
-} from "@/features/install/install-offer";
-import {
-  fakeRun,
-  sampleQuestions,
-  unknownPlayer,
-} from "@/features/play/fake-run";
+} from "@/features/play/install-offer";
+import { fakeRun, sampleQuestions, unknownPlayer } from "@/test/fake-run";
 import { FakeApi } from "@/test/fake-api";
 import { setMedia } from "@/test/media";
 import { advance, routeCalls, touch } from "@/test/play";

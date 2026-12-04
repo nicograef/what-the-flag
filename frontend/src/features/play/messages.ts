@@ -1,15 +1,11 @@
 import type { Kind } from "@/components/ui/glyphs";
 import type { QuestionType } from "@/features/play/api";
 import type { AnswerKind, NotType } from "@/features/play/kinds";
-import { ApiError } from "@/lib/api";
-import { errorMessage } from "@/lib/i18n/error-messages";
-import type { Locale } from "@/lib/i18n/locale";
 import { defineMessages } from "@/lib/i18n/messages";
 
 export const messages = defineMessages<{
   headline: string;
   rules: string;
-  play: string;
   nameLabel: string;
   namePublic: string;
   namePlaceholder: string;
@@ -79,12 +75,19 @@ export const messages = defineMessages<{
   challengedBy: (name: string) => string;
   inARow: string;
   target: (n: number) => string;
-  errors: Record<"invalid_name" | "run_not_found", string>;
+  sharedScore: string;
+  yourTarget: string;
+  installRow: string;
+  installHide: string;
+  installSheetTitle: string;
+  installSheetBody: string;
+  installStep1: string;
+  installStep2: string;
+  installStep3: string;
 }>({
   de: {
     headline: "Wie weit kommst du?",
     rules: "15 Sekunden pro Frage. Ein Fehler beendet das Spiel.",
-    play: "Spielen",
     nameLabel: "Name",
     namePublic: "steht öffentlich in der Rangliste",
     namePlaceholder: "z. B. Kim",
@@ -213,16 +216,20 @@ export const messages = defineMessages<{
     challengedBy: (name) => `${name} fordert dich heraus`,
     inARow: "in Folge",
     target: (n) => `Eigenes Spiel, gleiche Regeln. Schaffst du ${n}?`,
-    errors: {
-      invalid_name:
-        "Erlaubt sind 1 bis 20 Zeichen mit mindestens einem Buchstaben oder einer Ziffer: Buchstaben, Ziffern, Leerzeichen, _, - und Punkt.",
-      run_not_found: "Dieses Spiel gibt es nicht.",
-    },
+    sharedScore: "Geschafft",
+    yourTarget: "Dein Ziel",
+    installRow: "Als App installieren",
+    installHide: "Ausblenden",
+    installSheetTitle: "Zum Home-Bildschirm",
+    installSheetBody:
+      "Dann startet What The Flag wie eine App, ohne Browserleiste.",
+    installStep1: "Öffne das Teilen-Menü des Browsers.",
+    installStep2: "Wähle „Zum Home-Bildschirm“.",
+    installStep3: "Tippe auf „Hinzufügen“.",
   },
   en: {
     headline: "How far can you get?",
     rules: "15 seconds per question. One miss ends the game.",
-    play: "Play",
     nameLabel: "Name",
     namePublic: "shows publicly on the leaderboard",
     namePlaceholder: "e.g. Kim",
@@ -360,24 +367,15 @@ export const messages = defineMessages<{
     challengedBy: (name) => `${name} challenges you`,
     inARow: "in a row",
     target: (n) => `Your own game, same rules. Can you get ${n}?`,
-    errors: {
-      invalid_name:
-        "Use 1 to 20 characters with at least one letter or digit: letters, digits, spaces, _, - and full stops.",
-      run_not_found: "This game does not exist.",
-    },
+    sharedScore: "Reached",
+    yourTarget: "Your target",
+    installRow: "Install as an app",
+    installHide: "Hide",
+    installSheetTitle: "Add to Home Screen",
+    installSheetBody:
+      "What The Flag then opens like an app, without the browser bar.",
+    installStep1: "Open the browser's share menu.",
+    installStep2: 'Choose "Add to Home Screen".',
+    installStep3: 'Tap "Add".',
   },
 });
-
-type ErrorCode = keyof (typeof messages)["de"]["errors"];
-
-function isErrorCode(code: string): code is ErrorCode {
-  return Object.hasOwn(messages.de.errors, code);
-}
-
-/** The text for an error: this feature's codes first, then the generic ones. */
-export function playError(err: unknown, locale: Locale): string {
-  if (err instanceof ApiError && isErrorCode(err.code)) {
-    return messages[locale].errors[err.code];
-  }
-  return errorMessage(err, locale);
-}

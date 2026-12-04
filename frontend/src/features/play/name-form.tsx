@@ -6,14 +6,15 @@ import {
   type Ref,
   type SubmitEvent,
 } from "react";
+import { messages as appMessages } from "@/app/messages";
 import { Button } from "@/components/ui/button";
 import { HoldButton } from "@/components/ui/hold-button";
 import { messages } from "@/features/play/messages";
 import { PlayErrorAlert } from "@/features/play/play-error-alert";
 import { fitName } from "@/features/play/player-name";
-import { useStartRun } from "@/features/play/use-start-run";
 import { ApiError } from "@/lib/api";
 import { useMessages } from "@/lib/i18n/messages";
+import { useStartRun } from "@/lib/use-start-run";
 
 /** The start: a hold to start a fresh run, the share page's hold to accept a dare, or a plain Play button. */
 type StartAction = "start" | "accept" | "play";
@@ -32,6 +33,7 @@ export function NameForm({
   playRef?: Ref<HTMLButtonElement>;
 }): ReactNode {
   const t = useMessages(messages);
+  const app = useMessages(appMessages);
   const [typed, setTyped] = useState<string | null>(null);
   const name = typed ?? lastName ?? "";
   const inputId = useId();
@@ -108,7 +110,7 @@ export function NameForm({
           guarded={start.isPending}
           className="w-full"
         >
-          {t.play}
+          {app.play}
         </Button>
       ) : (
         <HoldButton

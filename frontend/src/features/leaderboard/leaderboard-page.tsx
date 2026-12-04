@@ -3,20 +3,19 @@ import { CircleAlert, Trophy } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { cn } from "cn";
-import { messages as appMessages } from "@/app/messages";
+import { messages as appMessages, playError } from "@/app/messages";
 import { Button, buttonClass } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { pageTitle } from "@/components/ui/page-title";
 import { StatPair } from "@/components/ui/stat-pair";
 import { getLeaderboard, type Entry } from "@/features/leaderboard/api";
 import { messages } from "@/features/leaderboard/messages";
-import { meQuery, type Me } from "@/features/play/api";
-import { messages as playMessages, playError } from "@/features/play/messages";
-import { useStartRun } from "@/features/play/use-start-run";
 import { useApiClient } from "@/lib/api";
 import { errorMessage } from "@/lib/i18n/error-messages";
 import { useLocale } from "@/lib/i18n/locale";
 import { useMessages } from "@/lib/i18n/messages";
+import { meQuery, type Me } from "@/lib/player";
+import { useStartRun } from "@/lib/use-start-run";
 
 function RankRow({ entry }: { entry: Entry }): ReactNode {
   const t = useMessages(messages);
@@ -83,7 +82,7 @@ function Board({ entries }: { entries: Entry[] }): ReactNode {
 
 /** The sticky action: a run under the last name, or home to pick one. */
 function PlayAction({ me }: { me: Me | undefined }): ReactNode {
-  const play = useMessages(playMessages);
+  const app = useMessages(appMessages);
   const { locale } = useLocale();
   const lastName = me?.lastName ?? null;
   const start = useStartRun();
@@ -97,7 +96,7 @@ function PlayAction({ me }: { me: Me | undefined }): ReactNode {
       )}
       {lastName === null ? (
         <Link to="/" className={cn(buttonClass(), "w-full")}>
-          {play.play}
+          {app.play}
         </Link>
       ) : (
         <Button
@@ -105,7 +104,7 @@ function PlayAction({ me }: { me: Me | undefined }): ReactNode {
           className="w-full"
           onClick={() => start.mutate(lastName)}
         >
-          {play.play}
+          {app.play}
         </Button>
       )}
     </div>

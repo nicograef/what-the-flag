@@ -4,15 +4,16 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "cn";
 import { Button } from "@/components/ui/button";
 import { StatPair, type StatCell } from "@/components/ui/stat-pair";
-import { markMeStale, type RunResultData } from "@/features/play/api";
+import type { RunResultData } from "@/features/play/api";
 import { Confetti } from "@/features/play/confetti";
 import { DidYouKnowCard } from "@/features/play/did-you-know-card";
 import { LearningCard } from "@/features/play/learning-card";
 import { messages } from "@/features/play/messages";
 import { PlayErrorAlert } from "@/features/play/play-error-alert";
 import { ShareSheet } from "@/features/play/share-sheet";
-import { useStartRun } from "@/features/play/use-start-run";
 import { useMessages } from "@/lib/i18n/messages";
+import { markMeStale } from "@/lib/player";
+import { useStartRun } from "@/lib/use-start-run";
 
 /** How long after the result renders its buttons ignore activation. */
 const resultGuardMs = 1000;

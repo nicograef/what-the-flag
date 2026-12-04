@@ -11,7 +11,7 @@ import {
   type FakeQuestion,
   type FakeRunOptions,
   unknownPlayer,
-} from "@/features/play/fake-run";
+} from "@/test/fake-run";
 import { createApiClient } from "@/lib/api";
 import { setLocale } from "@/lib/i18n/locale";
 import { createQueryClient } from "@/lib/query-client";

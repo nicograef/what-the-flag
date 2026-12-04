@@ -1,6 +1,6 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { sampleQuestions, unknownPlayer } from "@/features/play/fake-run";
+import { sampleQuestions, unknownPlayer } from "@/test/fake-run";
 import { FakeApi } from "@/test/fake-api";
 import { answer } from "@/test/answer";
 import {

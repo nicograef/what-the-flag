@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "cn";
-import { playError } from "@/features/play/messages";
+import { playError } from "@/app/messages";
 import { useLocale } from "@/lib/i18n/locale";
 
 export function PlayErrorAlert({
