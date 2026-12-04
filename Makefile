@@ -63,7 +63,7 @@ be-check: be-preflight data-check ## Backend: Go gate (modules, generated code, 
 .PHONY: be-integration
 
 be-integration: ## Backend: integration tests against the `make db` database (TEST_ARGS passes go test flags)
-	cd $(BACKEND_DIR) && go test -tags=integration -race $(TEST_ARGS) ./...
+	cd $(BACKEND_DIR) && go test -tags=integration -count=1 -shuffle=on -race $(TEST_ARGS) ./...
 
 .PHONY: data data-check data-review content-judge content-draft content-export content-ingest content-count
 
