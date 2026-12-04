@@ -8,7 +8,8 @@ Its names, capitals and flags imply no political position.
 - A question asks about one target country and shows four options; exactly one is correct.
 - A NOT question shows three options that hold the relation; the correct one does not. A pill marks it: NOT in English, KEIN, KEINE or NICHT in German.
 - A question type pairs a prompt with an answer. Its tier is the higher rank of its two subjects, plus 2 when neither is the name. A NOT type adds 1.
-- Subject ranks: flag, name and continent 1; capital 2; neighbour 3; official language 4. Currency 5; calling code 7; regional language 8.
+- Subject ranks: flag, name and continent 1; capital 2; neighbour 3; official language 4.
+- Higher subject ranks: currency 5; calling code 7; regional language 8.
 
 | Tier | Question types (prompt → answer) |
 | --- | --- |
