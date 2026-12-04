@@ -110,7 +110,7 @@ it("lists the script faces before any local-only face", () => {
     .map((family) => family.trim().replaceAll('"', ""));
   const localOnly = Array.from(
     css.matchAll(/@font-face\s*\{([^}]*)\}/gu),
-    (m) => m[1] ?? "",
+    ([, body = ""]) => body,
   )
     .filter((body) => !body.includes("url("))
     .map((body) => capture(body, /font-family: "([^"]+)"/u));
