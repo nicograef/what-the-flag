@@ -35,10 +35,15 @@ fe:            ## Start frontend dev server
 
 # `check` runs the steps of ci.yml's backend and frontend gate and scan jobs, test shuffling included.
 # `be-integration` and `e2e` mirror two more CI jobs; upgrade-path, pins and secrets run only in CI.
+# The docs scan needs HANDBOOK, the path of a handbook clone, in the environment; CI runs the stack gates only.
+# The draft tool's prompts are model input, not prose: an edit changes the contract and redrafts every call.
 
 .PHONY: check
 
 check:         ## Run all checks
+	@if [ -x "$(HANDBOOK)/plugin/scripts/check-docs.sh" ]; then \
+	  git ls-files -z '*.md' ':!backend/cmd/contentdraft/prompts' | xargs -0 -r "$(HANDBOOK)/plugin/scripts/check-docs.sh"; \
+	else echo "check: no handbook clone at $(HANDBOOK); docs scan skipped"; fi
 
 # >>> stack: go
 .PHONY: be-check be-preflight
