@@ -11,35 +11,35 @@ Its names, capitals and flags imply no political position.
 - Subject ranks: flag, name and continent 1; capital 2; neighbour 3; official language 4.
 - Higher subject ranks: currency 5; calling code 7; regional language 8.
 
-| Tier | Question types (prompt → answer) |
-| --- | --- |
-| 1 | flag → name, name → flag, name → continent |
-| 2 | name → capital, capital → name, continent → NOT name |
-| 3 | name → neighbour, flag → continent |
-| 4 | name → official language, name → NOT neighbour, capital → continent, flag → capital, capital → flag |
-| 5 | name → currency, currency → name, name → NOT official language, capital → neighbour |
-| 6 | currency → NOT name, flag → official language, capital → official language, capital → NOT neighbour |
-| 7 | name → calling code, calling code → name, flag → currency, capital → currency |
-| 8 | regional language → name |
-| 9 | calling code → capital, calling code → neighbour |
-| 10 | calling code → NOT neighbour |
+| Tier | Question types (prompt → answer)                                                                    |
+| ---- | --------------------------------------------------------------------------------------------------- |
+| 1    | flag → name, name → flag, name → continent                                                          |
+| 2    | name → capital, capital → name, continent → NOT name                                                |
+| 3    | name → neighbour, flag → continent                                                                  |
+| 4    | name → official language, name → NOT neighbour, capital → continent, flag → capital, capital → flag |
+| 5    | name → currency, currency → name, name → NOT official language, capital → neighbour                 |
+| 6    | currency → NOT name, flag → official language, capital → official language, capital → NOT neighbour |
+| 7    | name → calling code, calling code → name, flag → currency, capital → currency                       |
+| 8    | regional language → name                                                                            |
+| 9    | calling code → capital, calling code → neighbour                                                    |
+| 10   | calling code → NOT neighbour                                                                        |
 
 ## Levels
 
 A run climbs one level every five questions. The player never sees the level.
 
 | Level | Questions | Type tiers | Wrong options first from | NOT maximum in five |
-| --- | --- | --- | --- | --- |
-| 1 | 1–5 | 1 | the continent | 0 |
-| 2 | 6–10 | 1–2 | the continent | 0 |
-| 3 | 11–15 | 1–3 | the continent | 0 |
-| 4 | 16–20 | 1–4 | the subregion | 0 |
-| 5 | 21–25 | 1–5 | the subregion | 1 |
-| 6 | 26–30 | 2–6 | the subregion | 1 |
-| 7 | 31–35 | 3–7 | the subregion | 1 |
-| 8 | 36–40 | 4–8 | the subregion | 1 |
-| 9 | 41–45 | 5–9 | the subregion | 1 |
-| 10 | 46+ | 4–10 | the subregion | 2 |
+| ----- | --------- | ---------- | ------------------------ | ------------------- |
+| 1     | 1–5       | 1          | the continent            | 0                   |
+| 2     | 6–10      | 1–2        | the continent            | 0                   |
+| 3     | 11–15     | 1–3        | the continent            | 0                   |
+| 4     | 16–20     | 1–4        | the subregion            | 0                   |
+| 5     | 21–25     | 1–5        | the subregion            | 1                   |
+| 6     | 26–30     | 2–6        | the subregion            | 1                   |
+| 7     | 31–35     | 3–7        | the subregion            | 1                   |
+| 8     | 36–40     | 4–8        | the subregion            | 1                   |
+| 9     | 41–45     | 5–9        | the subregion            | 1                   |
+| 10    | 46+       | 4–10       | the subregion            | 2                   |
 
 - Type weights: 3 for the level's own tier, 2 one tier away, 1 further. Level 10 weighs every type 1.
 - The target is drawn uniformly among the cycle's open countries the type can ask about. When none fits, the window goes.

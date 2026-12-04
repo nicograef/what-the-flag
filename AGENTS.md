@@ -13,15 +13,15 @@ Run `make hooks` once per clone.
 
 ## Layout
 
-| Path | Holds |
-| --- | --- |
-| `backend/` | The Go module: `cmd/` binaries, `internal/` domains, sqlc config and queries |
-| `frontend/` | The React SPA |
-| `database/` | Migrations, `stats.sql` and the `migrate` image |
-| `reverse-proxy/` | The Caddyfile and the edge image, which bakes in the SPA |
-| `data/` | Vendored country sources, curated data files, generated content and the data licence |
-| `scripts/` | Deploy, backup, e2e stack, smoke and data-fetch scripts |
-| `docs/` | Game rules and glossary |
+| Path             | Holds                                                                                |
+| ---------------- | ------------------------------------------------------------------------------------ |
+| `backend/`       | The Go module: `cmd/` binaries, `internal/` domains, sqlc config and queries         |
+| `frontend/`      | The React SPA                                                                        |
+| `database/`      | Migrations, `stats.sql` and the `migrate` image                                      |
+| `reverse-proxy/` | The Caddyfile and the edge image, which bakes in the SPA                             |
+| `data/`          | Vendored country sources, curated data files, generated content and the data licence |
+| `scripts/`       | Deploy, backup, e2e stack, smoke and data-fetch scripts                              |
+| `docs/`          | Game rules and glossary                                                              |
 
 ## Rules
 
