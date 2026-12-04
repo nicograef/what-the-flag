@@ -98,6 +98,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # Before setup-go and the go command: a toolchain line makes them download it first.
+      - name: Check toolchain line and build tags
+        working-directory: .
+        run: make be-preflight
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: backend/go.mod  # relative to the repo root
@@ -122,13 +126,6 @@ jobs:
       - name: Check format
         shell: bash
         run: go tool goimports -l . | (! grep .)
-
-      - name: Check toolchain line
-        run: "! grep -q '^toolchain ' go.mod || { echo 'go.mod has a toolchain line: run go get toolchain@none'; exit 1; }"
-
-      - name: Check build tags
-        shell: bash
-        run: "! git grep --untracked -n '^//go:build' -- '*.go' | grep -v ':1://go:build integration$'"
 
       - name: Vet
         run: go vet ./...
