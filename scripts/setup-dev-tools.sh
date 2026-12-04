@@ -31,21 +31,33 @@ ensure_cmd go "Install Go (see .devcontainer/devcontainer.json features)."
 GO_BIN_PATH="$(go env GOPATH)/bin"
 export PATH="$GO_BIN_PATH:$PATH"
 
-# CI's golangci-lint step reads GOLANGCI_LINT_VERSION from this file. Built from source: a prebuilt
-# binary lags the Go version it can analyze, and some proxies block GitHub release downloads.
+# CI's golangci-lint action reads GOLANGCI_LINT_VERSION from this file and installs the same prebuilt binary.
+# The digests are the release's checksums.txt entries; update them together with the version.
 GOLANGCI_LINT_VERSION="v2.15.0"
-GO_TOOLCHAIN="go$(sed -n 's/^go //p' "$PROJECT_ROOT/backend/go.mod")"
+GOLANGCI_LINT_SHA256_AMD64="9b7fe6a6bf6334b98decf8d86b11415ea7889afdabdd1959fdce23af2a9ebcea"
+GOLANGCI_LINT_SHA256_ARM64="b4d8f17068b35ee6060cc2f69a16fb48740d706fbba81661c318649c114a6998"
 
 info "Ensuring golangci-lint ($GOLANGCI_LINT_VERSION)..."
 if [ "v$(golangci-lint version --short 2>/dev/null | sed 's/^v//')" = "$GOLANGCI_LINT_VERSION" ]; then
   info "golangci-lint already installed: $GOLANGCI_LINT_VERSION"
 else
-  GOTOOLCHAIN="$GO_TOOLCHAIN" GOBIN="$GO_BIN_PATH" \
-    go install "github.com/golangci/golangci-lint/v2/cmd/golangci-lint@${GOLANGCI_LINT_VERSION}"
+  case "$(uname -m)" in
+    x86_64) lint_arch=amd64 lint_sha="$GOLANGCI_LINT_SHA256_AMD64" ;;
+    aarch64 | arm64) lint_arch=arm64 lint_sha="$GOLANGCI_LINT_SHA256_ARM64" ;;
+    *) fatal "No golangci-lint digest for $(uname -m)." ;;
+  esac
+  lint_dir="golangci-lint-${GOLANGCI_LINT_VERSION#v}-linux-$lint_arch"
+  lint_tmp="$(mktemp -d)"
+  curl -fsSLo "$lint_tmp/lint.tar.gz" \
+    "https://github.com/golangci/golangci-lint/releases/download/$GOLANGCI_LINT_VERSION/$lint_dir.tar.gz"
+  echo "$lint_sha  $lint_tmp/lint.tar.gz" | sha256sum -c -
+  tar -xzf "$lint_tmp/lint.tar.gz" -C "$lint_tmp"
+  mkdir -p "$GO_BIN_PATH" && install -m 755 "$lint_tmp/$lint_dir/golangci-lint" "$GO_BIN_PATH/golangci-lint"
+  rm -rf "${lint_tmp:?}"
   hash -r
 fi
 
-# goimports, sqlc and govulncheck are go.mod tools, pinned in go.mod and run through `go tool`.
+# goimports, sqlc, govulncheck and deadcode are go.mod tools, pinned in go.mod and run through `go tool`.
 
 echo "  go:             $(go version)"
 echo "  golangci-lint:  $(golangci-lint --version | head -n 1)"
