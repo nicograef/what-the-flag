@@ -9,6 +9,7 @@ A Go backend on Postgres serves a React SPA through a Caddy edge.
 ## Make targets
 
 Local stack in start order: `make db`, `make db-migrate`, `make be`, `make fe`. `make help` lists every target.
+Run `make hooks` once per clone.
 
 ## Layout
 

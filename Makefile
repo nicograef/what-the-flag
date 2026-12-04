@@ -38,12 +38,27 @@ fe:            ## Start frontend dev server
 # The docs scan needs HANDBOOK, the path of a handbook clone, in the environment; CI runs the stack gates only.
 # The draft tool's prompts are model input, not prose: an edit changes the contract and redrafts every call.
 
-.PHONY: check
+.PHONY: check push-gate hooks
 
 check:         ## Run all checks
 	@if [ -x "$(HANDBOOK)/plugin/scripts/check-docs.sh" ]; then \
 	  git ls-files -z '*.md' ':!backend/cmd/contentdraft/prompts' | xargs -0 -r "$(HANDBOOK)/plugin/scripts/check-docs.sh"; \
 	else echo "check: no handbook clone at $(HANDBOOK); docs scan skipped"; fi
+
+push-gate: check ## Run before every push; a slow repo points it at its affected-modules target
+
+# --git-path resolves core.hooksPath and a linked worktree's shared hooks dir. Run it from the
+# main checkout: the link is absolute, and a removed worktree would leave it dangling.
+hooks:         ## Install the pre-push hook; refuses to replace a foreign one
+	@hook="$$(git rev-parse --path-format=absolute --git-path hooks)/pre-push"; \
+	src="$$(git rev-parse --show-toplevel)/scripts/pre-push.sh"; \
+	case "$$(readlink "$$hook")" in \
+	  */scripts/pre-push.sh) echo "hooks: $$hook already links to $$(readlink "$$hook")" ;; \
+	  *) if [ -e "$$hook" ] || [ -L "$$hook" ]; then \
+	       echo "hooks: $$hook is not ours; move it aside first" >&2; exit 1; \
+	     fi; \
+	     mkdir -p "$$(dirname "$$hook")" && ln -s "$$src" "$$hook" && echo "hooks: $$hook -> $$src" ;; \
+	esac
 
 # >>> stack: go
 .PHONY: be-check be-preflight
@@ -218,7 +233,7 @@ hide:          ## Hide every run of a run's or share's player from the leaderboa
 
 # Every documented target stands in exactly one CLASS_* list, and `make help` prints the
 # lists as its sections. A target in none prints under UNCLASSIFIED.
-CLASS_developer := db be fe be-check be-integration data data-check data-review content-judge content-draft content-export content-ingest content-count fe-check check e2e up down logs db-shell db-migrate stats hide help
+CLASS_developer := db be fe be-check be-integration data data-check data-review content-judge content-draft content-export content-ingest content-count fe-check check push-gate hooks e2e up down logs db-shell db-migrate stats hide help
 CLASS_production := prod-deploy prod-down prod-logs prod-migrate prod-stats prod-hide prod-ship
 
 HELP_WIDTH ?= 96
