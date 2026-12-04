@@ -53,7 +53,7 @@ function AnswerRow({
   flagKey: string | null;
   text: string;
   /** The country one pool country holds for a value pick, in small muted text. */
-  country?: string;
+  country?: string | undefined;
 }): ReactNode {
   const t = useMessages(messages);
   const Icon = correct ? Check : X;

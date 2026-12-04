@@ -40,7 +40,7 @@ export interface FakeQuestion {
     FakeCountry | null,
   ];
   /** The did-you-know card a miss of this question sends; none by default. */
-  didYouKnow?: Json;
+  didYouKnow?: Json | undefined;
 }
 
 export interface FakeRunOptions {

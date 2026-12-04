@@ -32,7 +32,7 @@ export function Button({
   ...props
 }: ComponentProps<"button"> & {
   variant?: Variant;
-  guarded?: boolean;
+  guarded?: boolean | undefined;
 }): ReactNode {
   function click(event: MouseEvent<HTMLButtonElement>): void {
     if (guarded) {

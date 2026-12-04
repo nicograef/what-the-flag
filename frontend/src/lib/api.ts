@@ -15,13 +15,13 @@ export interface ApiClient {
 export class ApiError extends Error {
   readonly status: number;
   readonly code: string;
-  readonly field?: string;
+  readonly field: string | undefined;
 
   constructor(
     status: number,
     code: string,
     message: string,
-    options?: { field?: string; cause?: unknown },
+    options?: { field?: string | undefined; cause?: unknown },
   ) {
     super(message, { cause: options?.cause });
     this.name = "ApiError";

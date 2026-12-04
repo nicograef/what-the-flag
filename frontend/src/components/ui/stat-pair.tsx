@@ -26,7 +26,7 @@ export function StatPair({
   tone,
 }: {
   cells: StatCell[];
-  tone?: "record";
+  tone?: "record" | undefined;
 }): ReactNode {
   const record = tone === "record";
   return (
