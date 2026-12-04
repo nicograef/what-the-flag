@@ -60,7 +60,7 @@ A Go backend on Postgres serves a React SPA through a Caddy edge.
 ### Backend
 
 - A domain (`quiz`, `country`) is a pure core in `internal/<domain>/`; its adapters, where it has any, sit in `internal/<domain>/postgres` and `internal/<domain>/httpapi`.
-  A `depguard` rule in `backend/.golangci.yml` keeps HTTP and database imports out of every domain core; a new domain joins its file list.
+  A `depguard` rule in `backend/.golangci.yml` keeps HTTP and database imports out of every domain core; an infrastructure package joins its exception list.
 - `internal/content` is pure; only the importer, the review dump and the draft tool import it. Only the draft tool imports the Anthropic SDK.
 - `internal/preview` is pure; only the quiz HTTP adapter imports it.
 - `internal/health` is infrastructure, not a domain: its handler serves `GET /api/health` over a database `Pinger`.

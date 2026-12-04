@@ -123,6 +123,13 @@ jobs:
         shell: bash
         run: go tool goimports -l . | (! grep .)
 
+      - name: Check toolchain line
+        run: "! grep -q '^toolchain ' go.mod || { echo 'go.mod has a toolchain line: run go get toolchain@none'; exit 1; }"
+
+      - name: Check build tags
+        shell: bash
+        run: "! git grep --untracked -n '^//go:build' -- '*.go' | grep -v ':1://go:build integration$'"
+
       - name: Vet
         run: go vet ./...
 

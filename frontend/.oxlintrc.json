@@ -11,6 +11,9 @@
     "vitest",
     "promise"
   ],
+  "options": {
+    "reportUnusedDisableDirectives": "error"
+  },
   "categories": {
     "correctness": "error",
     "suspicious": "error",

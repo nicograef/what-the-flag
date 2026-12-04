@@ -41,10 +41,15 @@ fe:            ## Start frontend dev server
 check:         ## Run all checks
 
 # >>> stack: go
-.PHONY: be-check
+.PHONY: be-check be-preflight
 check: be-check
 
-be-check: data-check ## Backend: Go gate (modules, generated code, format, vet, lint, build, tests, vulns)
+# Runs before anything that starts the go command: a toolchain line would make it download first.
+be-preflight:
+	cd $(BACKEND_DIR) && { ! grep -q '^toolchain ' go.mod || { echo 'go.mod has a toolchain line: run go get toolchain@none'; exit 1; }; }
+	! git grep --untracked -n '^//go:build' -- '*.go' | grep -v ':1://go:build integration$$'
+
+be-check: be-preflight data-check ## Backend: Go gate (modules, generated code, format, vet, lint, build, tests, vulns)
 	cd $(BACKEND_DIR) && go mod verify
 	cd $(BACKEND_DIR) && go mod tidy -diff
 	cd $(BACKEND_DIR) && go tool sqlc diff
@@ -67,7 +72,7 @@ CONTENT_MODEL ?= claude-opus-5-5
 data:          ## Regenerate the country dataset, flags, derived facts and phrase sets from data/
 	cd $(BACKEND_DIR) && go run ./cmd/importdata
 
-data-check:    ## Fail when a generated file differs from the importer's output or a judgement fails the gate
+data-check: be-preflight ## Fail when a generated file differs from the importer's output or a judgement fails the gate
 	cd $(BACKEND_DIR) && go run ./cmd/importdata -check
 
 data-review:   ## Print one fixed-seed question per case and every unjudged content item as Markdown

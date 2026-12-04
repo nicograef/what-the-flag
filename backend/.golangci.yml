@@ -62,7 +62,10 @@ linters:
     - durationcheck
     - nilnesserr
     - godot
+    - godox
+    - gomoddirectives
   exclusions:
+    warn-unused: true
     rules:
       # Contract tests hand each response to decode or expectError, which close it;
       # bodyclose does not follow a response into the function it is passed to.
@@ -83,10 +86,14 @@ linters:
         # A domain core imports neither HTTP nor database code; its adapters live in subpackages.
         domain-core:
           files:
-            - "**/internal/quiz/*.go"
-            - "**/internal/country/*.go"
-            - "**/internal/content/*.go"
-            - "**/internal/preview/*.go"
+            - "**/internal/*/*.go"
+            - "!**/internal/app/**"
+            - "!**/internal/config/**"
+            - "!**/internal/contract/**"
+            - "!**/internal/health/**"
+            - "!**/internal/httpx/**"
+            - "!**/internal/postgres/**"
+            - "!**/internal/ratelimit/**"
           deny:
             - pkg: net/http
               desc: a domain core is pure; HTTP belongs in its httpapi adapter
@@ -131,7 +138,13 @@ linters:
           deny:
             - pkg: github.com/nicograef/what-the-flag/internal/preview
               desc: only the quiz HTTP adapter renders link previews
+    nolintlint:
+      require-explanation: true
+      require-specific: true
     gosec:
+      config:
+        global:
+          nosec: true
       excludes:
         - G115 # integer-conversion overflow: false positives on bounded casts
     exhaustive:
@@ -145,10 +158,14 @@ linters:
         - hugeParam # passing structs by value is a readability choice, not a bug
         - rangeValCopy
 
-# goimports, not gofumpt: gopls formats with goimports rules on save, so editor and CI agree.
+# goimports, not gofumpt: gopls applies gofmt and editors organize imports on save, so editor and CI agree.
 formatters:
   enable:
     - goimports
+
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
 
 output:
   sort-order:
