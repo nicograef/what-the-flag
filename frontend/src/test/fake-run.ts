@@ -100,7 +100,9 @@ export function fakeRun(
   const deadline = new Date(Date.parse(serverNow) + remainingMs).toISOString();
 
   function at(position: number): FakeQuestion {
-    return questions[position % questions.length];
+    const question = questions[position % questions.length];
+    if (question === undefined) throw new Error("fakeRun needs a question");
+    return question;
   }
 
   function wire(q: FakeQuestion): { [key: string]: Json } {
@@ -252,7 +254,7 @@ const europe = label("Europa", "Europe");
 const euro = label("Euro", "Euro");
 
 /** Three questions: a flag prompt, a text prompt, flag options. */
-export const sampleQuestions: FakeQuestion[] = [
+export const sampleQuestions: [FakeQuestion, FakeQuestion, FakeQuestion] = [
   {
     type: "flag_name",
     prompt: flag("0000000001"),

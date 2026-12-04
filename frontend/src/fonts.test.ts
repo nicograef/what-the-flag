@@ -31,10 +31,10 @@ function capture(text: string, pattern: RegExp): string {
 function ranges(css: string): Range[] {
   return Array.from(
     css.matchAll(/unicode-range:([^;]+);/gu),
-    (m) => m[1],
+    (m) => m[1] ?? "",
   ).flatMap((list) =>
     list.split(",").map((part): Range => {
-      const [from, to = from] = part.trim().slice(2).split("-");
+      const [from = "", to = from] = part.trim().slice(2).split("-");
       return [
         Number.parseInt(from.replaceAll("?", "0"), 16),
         Number.parseInt(to.replaceAll("?", "f"), 16),
@@ -61,7 +61,7 @@ const cjkLanguages = new Set(["ja", "zh", "ko"]);
 
 /** The code points of a phrase set's words and transliterations, as `U+XXXX c` labels, that no face in its ranges covers. */
 function uncoveredIn(set: PhraseSet, base: Range[], cjk: Range[]): string[] {
-  const declared = cjkLanguages.has(set.lang.split("-")[0]) ? cjk : base;
+  const declared = cjkLanguages.has(set.lang.split("-")[0] ?? "") ? cjk : base;
   const text = set.words
     .map((w) => w.word + (w.transliteration ?? ""))
     .join("")
@@ -110,7 +110,7 @@ it("lists the script faces before any local-only face", () => {
     .map((family) => family.trim().replaceAll('"', ""));
   const localOnly = Array.from(
     css.matchAll(/@font-face\s*\{([^}]*)\}/gu),
-    (m) => m[1],
+    (m) => m[1] ?? "",
   )
     .filter((body) => !body.includes("url("))
     .map((body) => capture(body, /font-family: "([^"]+)"/u));

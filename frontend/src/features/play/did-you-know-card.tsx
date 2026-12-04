@@ -17,7 +17,7 @@ export function DidYouKnowCard({
   const t = useMessages(messages);
   const { locale } = useLocale();
   const titleId = useId();
-  const lang = card.kind === "phrases" ? card.lang.split("-")[0] : "";
+  const lang = card.kind === "phrases" ? (card.lang.split("-")[0] ?? "") : "";
   useEffect(() => {
     // Offline or after a deploy the fetch can fail; the words then stay in the system font.
     if (cjk.has(lang)) import("@/noto-cjk.css").catch(() => {});

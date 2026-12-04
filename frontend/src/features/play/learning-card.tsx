@@ -158,6 +158,7 @@ export function LearningCard({
 
   function row(option: number, correct: boolean): ReactNode {
     const item = missed.options[option];
+    if (item === undefined) return null;
     let flagKey: string | null = null;
     let text: string;
     let country: string | undefined;
