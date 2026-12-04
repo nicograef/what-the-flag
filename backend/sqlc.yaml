@@ -5,6 +5,7 @@ sql:
     engine: postgresql
     schema: ../database/migrations
     queries: sqlc/queries/quiz.sql
+    strict_function_checks: true
     gen:
       go:
         package: db
