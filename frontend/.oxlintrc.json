@@ -12,6 +12,7 @@
     "promise"
   ],
   "options": {
+    "typeAware": true,
     "reportUnusedDisableDirectives": "error"
   },
   "categories": {
@@ -24,7 +25,8 @@
     "react/rules-of-hooks": "error",
     "react/only-export-components": ["error", { "allowConstantExport": true }],
     "complexity": ["error", { "max": 15 }],
-    "max-lines": ["error", { "max": 600 }],
+    "max-statements": ["error", 50],
+    "max-lines": ["error", { "max": 600, "skipBlankLines": true }],
     "max-depth": ["error", 4],
     "max-params": ["error", 4],
     "no-nested-ternary": "error",
@@ -33,6 +35,18 @@
     "import/no-cycle": "error",
     "typescript/no-explicit-any": "error",
     "typescript/no-non-null-assertion": "error",
+    "typescript/no-misused-promises": "error",
+    "typescript/switch-exhaustiveness-check": "error",
+    "typescript/no-unsafe-assignment": "error",
+    "typescript/no-unsafe-return": "error",
+    "typescript/no-unsafe-member-access": "error",
+    "typescript/no-unsafe-call": "error",
+    "typescript/no-unsafe-argument": "error",
+    "typescript/only-throw-error": "error",
+    "typescript/no-deprecated": "error",
+    "typescript/ban-ts-comment": "error",
+    "vitest/no-focused-tests": "error",
+    "vitest/no-disabled-tests": "error",
     "typescript/consistent-type-imports": "error",
     // tsconfig noImplicitReturns checks this and knows an effect may return nothing or its cleanup.
     "typescript/consistent-return": "off",
@@ -64,6 +78,42 @@
     ]
   },
   "overrides": [
+    {
+      "files": ["src/components/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@/features/**", "**/features/**"],
+                "message": "shared UI imports no feature"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/lib/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@/features/**", "**/features/**"],
+                "message": "shared code imports no feature"
+              },
+              {
+                "group": ["@/components/**", "**/components/**"],
+                "message": "lib/ imports no components/"
+              }
+            ]
+          }
+        ]
+      }
+    },
     {
       // UI components export their class builders; Fast Refresh reloads these modules whole.
       "files": ["src/components/ui/**"],
