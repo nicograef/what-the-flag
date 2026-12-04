@@ -1,14 +1,14 @@
 # Game rules
 
-What The Flag asks about the 197 countries of the quiz pool: the 193 UN members, Vatican City, Palestine, Kosovo and Taiwan.
+What The Flag asks about the 197 countries of the quiz pool. They are the 193 UN members, Vatican City, Palestine, Kosovo and Taiwan.
 Its names, capitals and flags imply no political position.
 
 ## Questions
 
 - A question asks about one target country and shows four options; exactly one is correct.
 - A NOT question shows three options that hold the relation; the correct one does not. A pill marks it: NOT in English, KEIN, KEINE or NICHT in German.
-- A question type pairs a prompt with an answer. Its tier is the higher rank of its two subjects, plus 2 when neither is the name, plus 1 for NOT.
-- Subject ranks: flag, name and continent 1; capital 2; neighbour 3; official language 4; currency 5; calling code 7; regional language 8.
+- A question type pairs a prompt with an answer. Its tier is the higher rank of its two subjects, plus 2 when neither is the name. A NOT type adds 1.
+- Subject ranks: flag, name and continent 1; capital 2; neighbour 3; official language 4. Currency 5; calling code 7; regional language 8.
 
 | Tier | Question types (prompt → answer) |
 | --- | --- |
@@ -45,7 +45,7 @@ A run climbs one level every five questions. The player never sees the level.
 - No type comes twice in a row. No language or currency is the correct answer twice within eight questions.
 - Five consecutive questions hold at most the level's NOT maximum, and no NOT follows another.
 - These rules yield only when no other type or target fits.
-- A run moves through the pool in cycles: no target twice per cycle, and no new cycle opens on the previous target.
+- A run moves through the pool in cycles, with no target twice per cycle. No new cycle opens on the previous target.
 
 ## Options
 
@@ -53,7 +53,7 @@ A run climbs one level every five questions. The player never sees the level.
 - Levels 1 to 3: the target's continent, then the pool. From level 4: its subregion, its continent, then the pool.
 - Neighbour answers at every level: the neighbours' neighbours, the subregion, the continent, then the pool.
 - A continent of fewer than eight countries counts as the pool. A value option belongs to the best group of any holder.
-- No wrong option is one a player could defend, such as a second continent or a language the target holds with any status.
+- No wrong option is one a player could defend. Examples: a second continent, or a language the target holds with any status.
 - No two options show the same text.
 - Two flags a player cannot tell apart are a look-alike pair, such as Indonesia and Monaco. They never share a flag question.
 - A flag question never offers a look-alike's continent, language or currency as a wrong option.
@@ -93,11 +93,11 @@ A run climbs one level every five questions. The player never sees the level.
 
 - A calling code is the ITU country code, such as +49; the NANP countries share +1.
 - A code names a country only when exactly one country holds it and no country uses it in practice.
-- A country listed under `callingCodes` in `data/overrides.json`, such as Vatican City, has no calling code in the quiz, and the codes it uses never name a country.
+- A country listed under `callingCodes` in `data/overrides.json`, such as Vatican City, has no calling code in the quiz. The codes it uses never name a country.
 
 ## Runs
 
-- A name has 1 to 20 characters after NFKC normalisation and trimming: letters with combining marks, digits, spaces, `_`, `-` and `.`, with one letter or digit.
+- A name has 1 to 20 characters after NFKC normalisation and trimming. It holds letters with combining marks, digits, spaces, `_`, `-` and `.`, at least one a letter or digit.
 - Names are public on the leaderboard and need not be unique.
 - The server serves one question at a time and starts its clock when it serves it.
 - A question shows 15 seconds; the server accepts an answer for 2 more seconds.

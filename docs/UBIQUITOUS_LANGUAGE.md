@@ -41,7 +41,7 @@
 | Draft | A content item the draft tool writes with a Claude model (`content.Draft`). | AI fact, LLM fact |
 | Written item | A content item a curator writes under an id no generator holds. | custom fact |
 | Judgement | A curated entry that accepts, edits, rejects or writes an item, stamped with its hash. | approval, override |
-| Stale judgement | A judgement whose hash no longer matches its item; it fails the gate. | outdated judgement |
+| Stale judgement | A judgement whose hash does not match its item; it fails the gate. | outdated judgement |
 | Shipped item | An accepted, edited or written item; the only kind the catalogue carries. | live item |
 | Anchor | The Wikidata entity or property a draft rests on, the last part of its id. | topic |
 | Unverified draft | A draft whose fact check fails against the current vendored data; it ships only as an edit with its own source. | blocked fact |
