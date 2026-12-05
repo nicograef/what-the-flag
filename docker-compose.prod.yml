@@ -42,7 +42,7 @@ services:
           cpus: "1.0"
 
   migrate:
-    image: ghcr.io/nicograef/what-the-flag-migrate:v1.0.1 # same tag as backend; database/Dockerfile
+    image: ghcr.io/nicograef/what-the-flag-migrate:v1.0.2 # same tag as backend; database/Dockerfile
     restart: "no"
     logging: *default-logging
     # The password must be URL-safe (.env.example).
@@ -62,7 +62,7 @@ services:
   # The release tag is the deploy version: bump it in git, never float on `latest`.
   # scripts/prod-init.sh reads it here and refuses a downgrade.
   backend:
-    image: ghcr.io/nicograef/what-the-flag-backend:v1.0.1
+    image: ghcr.io/nicograef/what-the-flag-backend:v1.0.2
     restart: unless-stopped
     logging: *default-logging
     environment:
@@ -89,7 +89,7 @@ services:
 
   # The edge image bakes in reverse-proxy/Caddyfile and the SPA build (reverse-proxy/Dockerfile).
   reverse-proxy:
-    image: ghcr.io/nicograef/what-the-flag-edge:v1.0.1 # same tag as backend
+    image: ghcr.io/nicograef/what-the-flag-edge:v1.0.2 # same tag as backend
     restart: unless-stopped
     logging: *default-logging
     ports:
