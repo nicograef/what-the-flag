@@ -101,19 +101,8 @@ PROD_UPSTREAM="$(git -C "$PROD_DIR" rev-parse --abbrev-ref '@{u}' 2>/dev/null ||
 git merge-base --is-ancestor "$(git -C "$PROD_DIR" rev-parse HEAD)" origin/main \
   || error "$PROD_DIR's HEAD is not an ancestor of origin/main; a pull would not fast-forward."
 
-stage 1 "CI and tag" "Nothing was changed. Fix the cause and rerun."
-CI_RUN="$(gh run list --workflow ci.yml --branch main --event push --commit "$SHA" \
-  --json databaseId,status,conclusion --jq '.[0] // empty')"
-[[ -n "$CI_RUN" ]] || error "no CI push run on main for $SHA."
-CI_ID="$(jq -r .databaseId <<<"$CI_RUN")"
-if [[ "$(jq -r .status <<<"$CI_RUN")" != completed ]]; then
-  log "CI run $CI_ID on $SHA is still running; waiting…"
-  gh run watch "$CI_ID" --exit-status >/dev/null || error "CI run $CI_ID on $SHA failed."
-else
-  CI="$(jq -r .conclusion <<<"$CI_RUN")"
-  [[ "$CI" == success ]] || error "CI on $SHA is '$CI', not success."
-fi
-log "CI on $SHA passed."
+stage 1 "tag" "Nothing was changed. Fix the cause and rerun."
+# The tag's release.yml run calls ci.yml with `all: true`, the gate; a push run on main is scoped and may not exist.
 
 run git tag -a "$TAG" -m "$TAG"
 RESUME="A local tag $TAG exists but is not pushed. Delete it with \`git tag -d $TAG\` and rerun."
