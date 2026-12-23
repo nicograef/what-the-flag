@@ -1,4 +1,4 @@
-import { fireEvent, screen } from "@testing-library/react";
+import { screen, waitFor } from "@testing-library/react";
 import { expect, it } from "vitest";
 import { fakeRun, sampleQuestions, unknownPlayer } from "@/test/fake-run";
 import { FakeApi, type Json } from "@/test/fake-api";
@@ -127,27 +127,25 @@ it("keeps the focus on the page while a failed first load retries", async () => 
   expect(await entries()).toHaveLength(1);
 });
 
-it("refetches a failed list once however often the retry is tapped", async () => {
+it("keeps the loaded list when a refetch fails", async () => {
   const api = server([{ rank: 1, name: "Ada", score: 12 }]);
   const { user } = renderRoute("/leaderboard", { api });
   await entries();
-  // A refetch that fails keeps the cached list, so the failure shows with data in the cache.
   api
     .failOnce("GET /api/leaderboard", 404, "not_found")
-    .delayOnce("GET /api/leaderboard", 200);
+    .respond("GET /api/me", returning);
   await user.click(screen.getByRole("link", { name: "What The Flag" }));
   await user.click(await screen.findByRole("link", { name: "Rangliste" }));
 
-  await user.click(
-    await screen.findByRole("button", { name: "Erneut versuchen" }),
-  );
-  fireEvent.click(screen.getByRole("button", { name: "Erneut versuchen" }));
-
-  expect(
-    screen.getByRole("button", { name: "Erneut versuchen" }),
-  ).toHaveAttribute("aria-disabled", "true");
+  // The own record arrives with a request sent beside the failed one.
+  expect(await screen.findByText("Dein Rekord")).toBeInTheDocument();
+  await waitFor(() => {
+    expect(routeCalls(api, "GET /api/leaderboard")).toBe(2);
+  });
   expect(await entries()).toHaveLength(1);
-  expect(routeCalls(api, "GET /api/leaderboard")).toBe(3);
+  expect(
+    screen.queryByRole("button", { name: "Erneut versuchen" }),
+  ).not.toBeInTheDocument();
 });
 
 it("is reached through the header link", async () => {

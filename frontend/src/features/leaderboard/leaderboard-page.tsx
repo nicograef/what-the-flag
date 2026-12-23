@@ -110,11 +110,9 @@ function PlayAction({ me }: { me: Me | undefined }): ReactNode {
 
 function Failure({
   error,
-  retrying,
   onRetry,
 }: {
   error: Error;
-  retrying: boolean;
   onRetry: () => void;
 }): ReactNode {
   const app = useMessages(appMessages);
@@ -124,7 +122,7 @@ function Failure({
       <p role="alert" className="text-xl font-bold text-balance">
         {errorMessage(error, locale)}
       </p>
-      <Button className="w-full" guarded={retrying} onClick={onRetry}>
+      <Button className="w-full" onClick={onRetry}>
         {app.retry}
       </Button>
     </EmptyState>
@@ -145,11 +143,10 @@ export function LeaderboardPage(): ReactNode {
 
   let body: ReactNode;
   if (world.isPending) body = <Loading />;
-  else if (world.isError) {
+  else if (world.data === undefined) {
     body = (
       <Failure
         error={world.error}
-        retrying={world.isFetching}
         onRetry={() => {
           // The retry unmounts its own button; the heading takes the focus.
           headingRef.current?.focus();
