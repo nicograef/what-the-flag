@@ -35,7 +35,7 @@ function MarkIcon({
   return (
     <span
       aria-hidden="true"
-      className="absolute top-2 right-2 flex size-[30px] items-center justify-center rounded-full bg-foreground"
+      className="absolute top-2 right-2 flex size-[30px] items-center justify-center rounded-full bg-background"
     >
       <Icon
         className={cn(
