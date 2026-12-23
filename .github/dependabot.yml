@@ -10,6 +10,16 @@ updates:
         patterns:
           - "*"
 
+  # The Features only; the base image tag moves by hand.
+  - package-ecosystem: "devcontainers"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      devcontainers:
+        patterns:
+          - "*"
+
   # >>> stack: go
   - package-ecosystem: "gomod"
     directory: "/backend"

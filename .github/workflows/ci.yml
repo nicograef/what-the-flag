@@ -80,6 +80,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # Before setup-go and the go command: a toolchain line makes them download it first.
+      - name: Check toolchain line and build tags
+        run: make be-preflight
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: backend/go.mod
@@ -335,7 +338,8 @@ jobs:
 
       # >>> stack: go
       - name: Run Go integration tests
-        run: go test -tags=integration -count=1 -shuffle=on -v -race ./...
+        working-directory: .
+        run: make be-integration TEST_ARGS=-v
       # <<< stack: go
 
   # Migrations are forward-only: a database on the previous release must reach the
