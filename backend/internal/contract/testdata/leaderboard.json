@@ -2,8 +2,14 @@
   "top": [
     {
       "name": "me",
+      "own": true,
       "rank": 1,
-      "score": 0
+      "score": 10001
+    },
+    {
+      "name": "other",
+      "rank": 2,
+      "score": 10000
     }
   ]
 }

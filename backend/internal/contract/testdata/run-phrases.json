@@ -11,10 +11,10 @@
     "didYouKnow": {
       "dir": "ltr",
       "kind": "phrases",
-      "lang": "hu",
+      "lang": "el",
       "language": {
-        "de": "Ungarisch",
-        "en": "Hungarian"
+        "de": "Griechisch",
+        "en": "Greek"
       },
       "source": {
         "name": "Wiktionary",
@@ -23,32 +23,37 @@
       "words": [
         {
           "key": "hello",
-          "word": "szia"
+          "transliteration": "geia",
+          "word": "γεια"
         },
         {
           "key": "thanks",
-          "word": "köszönöm"
+          "transliteration": "efcharistó",
+          "word": "ευχαριστώ"
         },
         {
           "key": "bye",
-          "word": "viszlát"
+          "transliteration": "antío",
+          "word": "αντίο"
         },
         {
           "key": "yes",
-          "word": "igen"
+          "transliteration": "nai",
+          "word": "ναι"
         },
         {
           "key": "no",
-          "word": "nem"
+          "transliteration": "óchi",
+          "word": "όχι"
         }
       ]
     },
     "endReason": "wrong",
     "fact": {
-      "callingCode": "+36",
+      "callingCode": "+30",
       "capital": {
-        "de": "Budapest",
-        "en": "Budapest"
+        "de": "Athen",
+        "en": "Athens"
       },
       "chosenCountry": {
         "de": "Deutschland",
@@ -58,49 +63,37 @@
       "correctFlag": null,
       "currencies": [
         {
-          "de": "Forint",
-          "en": "Forint"
+          "de": "Euro",
+          "en": "Euro"
         }
       ],
       "flag": "0123456789",
       "languages": [
         {
-          "de": "Ungarisch",
-          "en": "Hungarian"
+          "de": "Griechisch",
+          "en": "Greek"
         }
       ],
       "name": {
-        "de": "Ungarn",
-        "en": "Hungary"
+        "de": "Griechenland",
+        "en": "Greece"
       },
       "neighbours": [
         {
-          "de": "Österreich",
-          "en": "Austria"
+          "de": "Albanien",
+          "en": "Albania"
         },
         {
-          "de": "Kroatien",
-          "en": "Croatia"
+          "de": "Bulgarien",
+          "en": "Bulgaria"
         },
         {
-          "de": "Rumänien",
-          "en": "Romania"
+          "de": "Nordmazedonien",
+          "en": "North Macedonia"
         },
         {
-          "de": "Serbien",
-          "en": "Serbia"
-        },
-        {
-          "de": "Slowenien",
-          "en": "Slovenia"
-        },
-        {
-          "de": "Slowakei",
-          "en": "Slovakia"
-        },
-        {
-          "de": "Ukraine",
-          "en": "Ukraine"
+          "de": "Türkei",
+          "en": "Türkiye"
         }
       ],
       "region": {
@@ -116,8 +109,8 @@
         {
           "kind": "text",
           "text": {
-            "de": "Ungarn",
-            "en": "Hungary"
+            "de": "Griechenland",
+            "en": "Greece"
           }
         },
         {

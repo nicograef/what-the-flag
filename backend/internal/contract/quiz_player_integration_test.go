@@ -3,12 +3,23 @@
 package contract
 
 import (
+	"crypto/rand"
+	"crypto/sha256"
+	"encoding/base64"
 	"net/http"
+	"net/http/httptest"
 	"net/url"
 	"strings"
 	"testing"
+	"time"
 
+	"github.com/google/uuid"
+
+	"github.com/nicograef/what-the-flag/internal/country"
 	"github.com/nicograef/what-the-flag/internal/postgres"
+	"github.com/nicograef/what-the-flag/internal/quiz"
+	"github.com/nicograef/what-the-flag/internal/quiz/httpapi"
+	quizpg "github.com/nicograef/what-the-flag/internal/quiz/postgres"
 )
 
 func runPlayer(t *testing.T, runID string) string {
@@ -107,26 +118,62 @@ func TestOwnRowByPlayer(t *testing.T) {
 
 	resp = newClient(t, srv).get("/api/leaderboard")
 	expectNoCookies(t, resp, "a read without a key")
-	// The global list holds every run the database holds, so its golden keeps the first row with fixed values.
-	fresh := decodeGolden[leaderboard](t, "leaderboard", resp, http.StatusOK, func(m map[string]any) {
-		top, ok := m["top"].([]any)
-		if !ok || len(top) == 0 {
-			t.Fatalf("the global list has no top rows: %v", m["top"])
-		}
-		top = top[:1]
-		first, ok := top[0].(map[string]any)
-		if !ok {
-			t.Fatalf("the first top row is not an object: %v", top[0])
-		}
-		first["name"], first["rank"], first["score"] = "me", 1, 0
-		m["top"] = top
-	})
-	for _, e := range fresh.Top {
+	for _, e := range decodeQuiz[leaderboard](t, resp, http.StatusOK).Top {
 		if e.Own {
 			t.Fatalf("a request without a key got an own row: %+v", e)
 		}
 	}
 }
+
+// TestLeaderboardGolden ranks two runs above every committed one in a rolled-back transaction, so the golden always
+// holds the requester's own row and another player's.
+func TestLeaderboardGolden(t *testing.T) {
+	cat, err := country.Load()
+	if err != nil {
+		t.Fatalf("load countries: %v", err)
+	}
+	tx := postgres.TestTx(t)
+	players := quizpg.NewPlayers(tx)
+	store := func(name string, score int) (key []byte) {
+		t.Helper()
+		key = make([]byte, 32)
+		_, _ = rand.Read(key)
+		hash := sha256.Sum256(key)
+		id, err := players.Create(t.Context(), hash[:])
+		if err != nil {
+			t.Fatalf("create player %s: %v", name, err)
+		}
+		if _, err := tx.Exec(t.Context(), `
+			INSERT INTO runs (id, player_id, name, started_at, score, finished_at, end_reason)
+			VALUES ($1, $2, $3, now() - interval '1 hour', $4, now() - interval '1 minute', 'wrong')`,
+			uuid.New(), uuid.UUID(id), name, score); err != nil {
+			t.Fatalf("insert run of %s: %v", name, err)
+		}
+		return key
+	}
+	key := store("me", 10001)
+	store("other", 10000)
+
+	svc := quiz.NewService(nil, quizpg.NewLeaderboards(tx), cat, wallClock{}, nil)
+	mux := http.NewServeMux()
+	httpapi.NewHandler(svc, players, cat, httpapi.NewLimits(time.Now)).Register(mux)
+	req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/api/leaderboard", nil)
+	req.Header.Set("Cookie", "wtf_player="+base64.RawURLEncoding.EncodeToString(key))
+	rec := httptest.NewRecorder()
+	mux.ServeHTTP(rec, req)
+
+	decodeGolden[leaderboard](t, "leaderboard", rec.Result(), http.StatusOK, func(m map[string]any) {
+		top, ok := m["top"].([]any)
+		if !ok || len(top) < 2 {
+			t.Fatalf("top = %v, want at least the two stored runs", m["top"])
+		}
+		m["top"] = top[:2]
+	})
+}
+
+type wallClock struct{}
+
+func (wallClock) Now() time.Time { return time.Now() }
 
 func TestMe(t *testing.T) {
 	srv := newServer(t)

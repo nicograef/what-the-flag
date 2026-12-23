@@ -445,13 +445,13 @@ func expectStoredTimeout(t *testing.T, runID string) {
 	}
 }
 
-// TestDidYouKnowPhrases pins a miss on HU, whose one phrase set is phrases.hu, in a run that
-// PickDidYouKnow gives phrases, so the golden holds the phrase card.
+// TestDidYouKnowPhrases pins a miss on GR, whose one phrase set is phrases.el, in a run that
+// PickDidYouKnow gives phrases, so the golden holds the phrase card with transliterations.
 func TestDidYouKnowPhrases(t *testing.T) {
 	c := newClient(t, newServer(t))
-	s := startCardRun(t, "HU", true, func() started { return startRun(t, c, map[string]any{"name": "phrases"}) })
+	s := startCardRun(t, "GR", true, func() started { return startRun(t, c, map[string]any{"name": "phrases"}) })
 	readState(t, c, s.RunID)
-	pinQuestion(t, s.RunID, 0, "flag_name", "", "HU")
+	pinQuestion(t, s.RunID, 0, "flag_name", "", "GR")
 	answer(t, c, s.RunID, 0, new(1))
 	end := decodeGolden[runState](t, "run-phrases", c.get("/api/runs/"+s.RunID), http.StatusOK, nil)
 	var card struct {
@@ -463,8 +463,8 @@ func TestDidYouKnowPhrases(t *testing.T) {
 		t.Fatalf("state after a miss = %+v, want a result", end)
 	}
 	if err := json.Unmarshal(end.Result.DidYouKnow, &card); err != nil || card.Kind != "phrases" ||
-		card.Lang != "hu" || len(card.Words) != 5 {
-		t.Fatalf("didYouKnow = %s, want phrases in hu with five words", end.Result.DidYouKnow)
+		card.Lang != "el" || len(card.Words) != 5 {
+		t.Fatalf("didYouKnow = %s, want phrases in el with five words", end.Result.DidYouKnow)
 	}
 }
 
