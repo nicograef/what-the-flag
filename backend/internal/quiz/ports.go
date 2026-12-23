@@ -19,6 +19,7 @@ type PlayerID uuid.UUID
 
 // Catalogue is the country pool and its labels; *country.Catalogue meets it.
 type Catalogue interface {
+	// Pool returns the shared pool, which no caller may change.
 	Pool() []country.Country
 	Label(kind country.LabelKind, code string) (country.Names, bool)
 	Family(kind country.LabelKind, code string) string

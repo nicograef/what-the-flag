@@ -4,7 +4,6 @@ import (
 	_ "embed"
 	"encoding/json"
 	"fmt"
-	"slices"
 )
 
 //go:embed dataset/countries.json
@@ -23,7 +22,7 @@ const (
 )
 
 // Catalogue holds the country pool and its attribute labels in memory.
-// Nothing mutates it after Load, and callers never mutate the nested slices, so concurrent reads are safe.
+// Nothing mutates it after Load, and callers never change the pool, so concurrent reads are safe.
 type Catalogue struct {
 	pool   []Country
 	labels Labels
@@ -51,9 +50,9 @@ func NewCatalogue(ds Dataset) *Catalogue {
 	return &Catalogue{pool: ds.Countries, labels: ds.Labels, callingCodes: codes}
 }
 
-// Pool returns every pool country sorted by code, in a fresh outer slice.
+// Pool returns every pool country sorted by code; the slice is shared and read-only.
 func (c *Catalogue) Pool() []Country {
-	return slices.Clone(c.pool)
+	return c.pool
 }
 
 // Label returns the names of an attribute code, such as a country's language, currency or region.

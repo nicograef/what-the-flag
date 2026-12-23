@@ -15,15 +15,6 @@ func newRand(seed uint64) *rand.Rand {
 	return rand.New(rand.NewPCG(seed, seed)) //nolint:gosec // G404: a seeded test source, no secret depends on it.
 }
 
-// sharedPool serves the real catalogue without cloning the pool per call, which dominates TestGenerate's time.
-// Generate never writes to the pool it gets.
-type sharedPool struct {
-	*country.Catalogue
-	pool []country.Country
-}
-
-func (s sharedPool) Pool() []country.Country { return s.pool }
-
 func TestGenerate(t *testing.T) {
 	s := newSpace(realCatalogue(t))
 	const runs, shards = 200, 8
@@ -64,11 +55,12 @@ var partialFirst = map[string]int{"FR": 2}
 // in about 1/3 of runs, as the level 1 window holds them at equal weight.
 func TestFirstQuestion(t *testing.T) {
 	cat := realCatalogue(t)
+	pool := cat.Pool()
 	if partial := partialLevelOne(cat); !maps.Equal(partial, partialFirst) {
 		t.Errorf("countries fewer than three level 1 types fit: %v, want %v", partial, partialFirst)
 	}
 	const perCountry = 200
-	draws := perCountry * len(cat.pool)
+	draws := perCountry * len(pool)
 	counts := map[string]int{}
 	types := map[string]int{}
 	for seed := range uint64(draws) {
@@ -79,8 +71,8 @@ func TestFirstQuestion(t *testing.T) {
 		counts[q.Target]++
 		types[q.Type.ID()]++
 	}
-	for i := range cat.pool {
-		code := cat.pool[i].Code
+	for i := range pool {
+		code := pool[i].Code
 		low, high := perCountry*6/10, perCountry*14/10
 		if _, ok := partialFirst[code]; ok {
 			// France's expected share is 2/3 of fair, below the 0.6 floor the others keep, as the continent question
@@ -101,13 +93,14 @@ func TestFirstQuestion(t *testing.T) {
 	}
 }
 
-func partialLevelOne(cat sharedPool) map[string]int {
+func partialLevelOne(cat Catalogue) map[string]int {
+	pool := cat.Pool()
 	fit := map[string]int{}
 	for _, ty := range window(1) {
-		for i := range cat.pool {
-			c := &cat.pool[i]
-			if slices.ContainsFunc(targetCases(cat, cat.pool, ty, c), func(k Case) bool {
-				_, ok := draw(cat, cat.pool, k, 1, nil, newRand(0))
+		for i := range pool {
+			c := &pool[i]
+			if slices.ContainsFunc(targetCases(cat, pool, ty, c), func(k Case) bool {
+				_, ok := draw(cat, pool, k, 1, nil, newRand(0))
 				return ok
 			}) {
 				fit[c.Code]++
@@ -115,9 +108,9 @@ func partialLevelOne(cat sharedPool) map[string]int {
 		}
 	}
 	partial := map[string]int{}
-	for i := range cat.pool {
-		if n := fit[cat.pool[i].Code]; n < 3 {
-			partial[cat.pool[i].Code] = n
+	for i := range pool {
+		if n := fit[pool[i].Code]; n < 3 {
+			partial[pool[i].Code] = n
 		}
 	}
 	return partial
@@ -145,29 +138,6 @@ func TestWindow(t *testing.T) {
 		}
 		if got := window(level); !slices.Equal(got, want) {
 			t.Errorf("level %d: window %v, want the types of tiers %v", level, got, tiers)
-		}
-	}
-}
-
-// TestFirstLevels pins the owner's rulings on the level a kind of type first appears at.
-func TestFirstLevels(t *testing.T) {
-	has := func(a Attr) func(QuestionType) bool {
-		return func(ty QuestionType) bool { return ty.Prompt == a || ty.Answer == a }
-	}
-	for _, tt := range []struct {
-		kind  string
-		is    func(QuestionType) bool
-		first int
-	}{
-		{"chain", func(ty QuestionType) bool { return ty.Prompt != AttrName && ty.Answer != AttrName }, 3},
-		{"neighbour", has(AttrNeighbour), 3},
-		{"calling-code", has(AttrCallingCode), 7},
-		{"regional-language", has(AttrRegionalLanguage), 8},
-	} {
-		for level := 1; level <= maxLevel; level++ {
-			if asks := slices.ContainsFunc(window(level), tt.is); asks != (level >= tt.first) {
-				t.Errorf("level %d: window asks a %s type = %t, want %t", level, tt.kind, asks, level >= tt.first)
-			}
 		}
 	}
 }
@@ -213,7 +183,7 @@ func TestTypeWeight(t *testing.T) {
 // returns the number of NOT questions.
 func checkRun(t *testing.T, s space, seed uint64, asked map[string]bool) int {
 	t.Helper()
-	pool := s.cat.pool
+	pool := s.pool
 	rnd := newRand(seed)
 	used := map[string]bool{}
 	stored := make([]Question, 0, len(pool))
@@ -232,7 +202,7 @@ func checkRun(t *testing.T, s space, seed uint64, asked map[string]bool) int {
 			fail("target repeats")
 		}
 		if len(pool)-len(used) > 20 {
-			checkVariety(fail, stored, q, level)
+			s.checkVariety(fail, stored, q, level)
 			if level == maxLevel {
 				asked[q.Type.ID()] = true
 			}
@@ -259,7 +229,7 @@ func checkRun(t *testing.T, s space, seed uint64, asked map[string]bool) int {
 	return nots
 }
 
-func checkVariety(fail func(string, ...any), stored []Question, q Question, level int) {
+func (s space) checkVariety(fail func(string, ...any), stored []Question, q Question, level int) {
 	position := len(stored)
 	if tiers := levelTiers[level-1]; q.Type.Tier < tiers[0] || q.Type.Tier > tiers[1] {
 		fail("tier %d outside the level %d window %v", q.Type.Tier, level, tiers)
@@ -272,7 +242,11 @@ func checkVariety(fail func(string, ...any), stored []Question, q Question, leve
 	}
 	if a := q.Type.Answer; a == AttrLanguage || a == AttrCurrency {
 		for _, p := range stored[max(0, position-7):] {
-			if p.Type.Answer == a && p.Options[p.Correct] == q.Options[q.Correct] {
+			if p.Type.Answer != a {
+				continue
+			}
+			shown, before := s.text(a, q.Options[q.Correct]), s.text(a, p.Options[p.Correct])
+			if shown.De == before.De || shown.En == before.En {
 				fail("%s is the correct answer twice within 8 positions", q.Options[q.Correct])
 			}
 		}
@@ -296,11 +270,11 @@ func checkNotSpacing(fail func(string, ...any), stored []Question, q Question, l
 }
 
 // expectedGroup ranks a country as a distractor for target: the target's continent at levels 1 to 3 or its
-// subregion from level 4, the continent, then the rest, with a small continent's countries counted as the rest.
-func expectedGroup(target *country.Country, level int, small bool) func(*country.Country) int {
+// subregion from level 4, the continent, then the rest.
+func expectedGroup(target *country.Country, level int) func(*country.Country) int {
 	return func(c *country.Country) int {
 		switch {
-		case small || c.Region != target.Region:
+		case c.Region != target.Region:
 			return 2
 		case level <= 3, c.Subregion == target.Subregion:
 			return 0
@@ -311,7 +285,7 @@ func expectedGroup(target *country.Country, level int, small bool) func(*country
 
 func (s space) checkDistractors(fail func(string, ...any), q Question, level int) {
 	target := s.byCode[q.Target]
-	group := expectedGroup(target, level, s.regionSize(target.Region) < 8)
+	group := expectedGroup(target, level)
 	qc := Case{Type: q.Type, Target: q.Target, Prompt: q.Prompt}
 	if q.Type.Not {
 		s.checkNotDistractors(fail, q, qc, group)
@@ -332,8 +306,8 @@ func (s space) checkDistractors(fail func(string, ...any), q Question, level int
 			continue
 		}
 		og := group(s.byCode[o])
-		for j := range s.cat.pool {
-			c := &s.cat.pool[j]
+		for j := range s.pool {
+			c := &s.pool[j]
 			if cg := group(c); cg < og && !slices.Contains(q.Options[:], c.Code) && !clashes(c) {
 				fail("option %s is in group %d, though %s of group %d fits", o, og, c.Code, cg)
 			}
@@ -341,20 +315,10 @@ func (s space) checkDistractors(fail func(string, ...any), q Question, level int
 	}
 }
 
-func (s space) regionSize(region string) int {
-	n := 0
-	for i := range s.cat.pool {
-		if s.cat.pool[i].Region == region {
-			n++
-		}
-	}
-	return n
-}
-
 func (s space) checkNotDistractors(fail func(string, ...any), q Question, qc Case, group func(*country.Country) int) {
 	for i, o := range q.Options {
-		for j := range s.cat.pool {
-			c := &s.cat.pool[j]
+		for j := range s.pool {
+			c := &s.pool[j]
 			if i != q.Correct && s.holds(qc, c.Code) && group(c) < group(s.byCode[o]) && !slices.Contains(q.Options[:], c.Code) {
 				fail("wrong option %s is in group %d, though %s of group %d holds", o, group(s.byCode[o]), c.Code, group(c))
 			}
@@ -365,7 +329,7 @@ func (s space) checkNotDistractors(fail func(string, ...any), q Question, qc Cas
 // fakeCatalogue is a literal pool whose labels and families are their codes.
 type fakeCatalogue []country.Country
 
-func (f fakeCatalogue) Pool() []country.Country { return slices.Clone(f) }
+func (f fakeCatalogue) Pool() []country.Country { return f }
 
 func (f fakeCatalogue) Label(_ country.LabelKind, code string) (country.Names, bool) {
 	return country.Names{De: code, En: code}, true

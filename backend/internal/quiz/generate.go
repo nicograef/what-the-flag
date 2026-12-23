@@ -105,14 +105,10 @@ type varietyStep struct {
 // Generate draws the question at position len(stored) of a run whose questions by position are stored.
 // It tries the level's window in weightedOrder, then every type, each pass relaxing the variety rules by varietySteps.
 func Generate(cat Catalogue, stored []Question, rnd Rand) (Question, error) {
-	return generate(cat, cat.Pool(), stored, rnd)
-}
-
-// generate is Generate over a pool the caller already holds, since Catalogue.Pool clones it.
-func generate(cat Catalogue, pool []country.Country, stored []Question, rnd Rand) (Question, error) {
+	pool := cat.Pool()
 	unused := unusedTargets(pool, stored)
 	level := levelAt(len(stored))
-	steps := varietySteps(stored, level)
+	steps := varietySteps(cat, pool, stored, level)
 	for p, pass := range [][]QuestionType{window(level), Types} {
 		for _, step := range steps {
 			// A level without NOT questions keeps them out of its window; only the pass over every type may ask one.
@@ -148,23 +144,39 @@ func unusedTargets(pool []country.Country, stored []Question) []*country.Country
 	return unused
 }
 
-// recentAnswers returns the language and currency correct answers of the varietyWindow-1 positions before the next.
-func recentAnswers(stored []Question) map[string]bool {
+// recentAnswers returns the language and currency correct answers of the varietyWindow-1 positions before the next,
+// a currency with every code that shows the same unit name in de or en.
+func recentAnswers(cat Catalogue, pool []country.Country, stored []Question) map[string]bool {
 	recent := map[string]bool{}
 	for _, q := range stored[max(0, len(stored)-varietyWindow+1):] {
+		answer := q.Options[q.Correct]
 		if q.Type.Answer == AttrLanguage || q.Type.Answer == AttrCurrency {
-			recent[q.Options[q.Correct]] = true
+			recent[answer] = true
+		}
+		if q.Type.Answer == AttrCurrency {
+			addSameUnit(recent, cat, pool, answer)
 		}
 	}
 	return recent
 }
 
+func addSameUnit(codes map[string]bool, cat Catalogue, pool []country.Country, currency string) {
+	unit, _ := cat.Label(country.LabelCurrency, currency)
+	for i := range pool {
+		for _, code := range pool[i].Currencies {
+			if l, _ := cat.Label(country.LabelCurrency, code); l.De == unit.De || l.En == unit.En {
+				codes[code] = true
+			}
+		}
+	}
+}
+
 // varietySteps returns the next question's variety steps at level: all rules, then the value rule and the NOT cap,
 // then the NOT cap, then none. A step that would retry the one before, because nothing more was skipped or
 // avoided, is left out.
-func varietySteps(stored []Question, level int) []varietyStep {
+func varietySteps(cat Catalogue, pool []country.Country, stored []Question, level int) []varietyStep {
 	position := len(stored)
-	recent := recentAnswers(stored)
+	recent := recentAnswers(cat, pool, stored)
 	var last QuestionType
 	if position > 0 {
 		last = stored[position-1].Type

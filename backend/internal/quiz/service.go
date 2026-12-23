@@ -6,8 +6,6 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-
-	"github.com/nicograef/what-the-flag/internal/country"
 )
 
 // Service runs the quiz use cases over the ports.
@@ -15,14 +13,13 @@ type Service struct {
 	repo   Repository
 	boards Leaderboards
 	cat    Catalogue
-	pool   []country.Country
 	clock  Clock
 	rnd    Rand
 }
 
 // NewService returns a Service over the given ports.
 func NewService(repo Repository, boards Leaderboards, cat Catalogue, clock Clock, rnd Rand) *Service {
-	return &Service{repo: repo, boards: boards, cat: cat, pool: cat.Pool(), clock: clock, rnd: rnd}
+	return &Service{repo: repo, boards: boards, cat: cat, clock: clock, rnd: rnd}
 }
 
 // RunState is a run as its player sees it: the open question while it plays, the result once it ended.
@@ -190,7 +187,7 @@ func (s *Service) serveNext(ctx context.Context, uow UnitOfWork, r *Run, now tim
 	if len(stored) != position {
 		return Question{}, fmt.Errorf("run stores %d questions before position %d", len(stored), position)
 	}
-	q, err := generate(s.cat, s.pool, stored, s.rnd)
+	q, err := Generate(s.cat, stored, s.rnd)
 	if err != nil {
 		return Question{}, err
 	}
@@ -214,12 +211,9 @@ func (s *Service) state(ctx context.Context, uow UnitOfWork, r *Run, now time.Ti
 		st.Question = &Served{Position: a.Position, Question: *served, Deadline: a.ServedAt.Add(Limit)}
 		return st, nil
 	}
-	if !r.Finished() {
-		return st, nil
-	}
 	a := r.answer(r.Score)
 	if a == nil {
-		return RunState{}, fmt.Errorf("finished run has no answer at position %d", r.Score)
+		return RunState{}, fmt.Errorf("run without an open question has no answer at position %d", r.Score)
 	}
 	q, err := storedQuestion(ctx, uow, a.Position)
 	if err != nil {

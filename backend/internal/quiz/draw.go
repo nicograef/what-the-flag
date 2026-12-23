@@ -12,8 +12,7 @@ func Draw(cat Catalogue, c Case, level int, rnd Rand) (Question, bool) {
 	return draw(cat, cat.Pool(), c, level, nil, rnd)
 }
 
-// draw is Draw over a pool the caller already holds, since Catalogue.Pool clones it.
-// A drawn correct option avoids the codes in avoid; a correct option only avoid holds draws no question.
+// draw is Draw with codes to avoid. A drawn correct option avoids the codes in avoid; a correct option only avoid holds draws no question.
 func draw(cat Catalogue, pool []country.Country, c Case, level int, avoid map[string]bool, rnd Rand) (Question, bool) {
 	sets := candidates(cat, pool, c, level)
 	if c.Type.Not {

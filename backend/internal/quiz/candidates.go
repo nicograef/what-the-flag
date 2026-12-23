@@ -6,9 +6,6 @@ import (
 	"github.com/nicograef/what-the-flag/internal/country"
 )
 
-// minRegion is the region size, target included, from which distractor countries come from the target's region first.
-const minRegion = 8
-
 // optionSets splits a case's candidate options: True holds the relation, Contested could be defended though it
 // does not, False holds the rest in ordered groups. TrueGroups, for a NOT case only, orders the true set by the same groups.
 type optionSets struct {
@@ -28,7 +25,7 @@ func candidates(cat Catalogue, pool []country.Country, c Case, level int) option
 	if c.Type.Answer == AttrNeighbour {
 		return neighbourSets(pool, target, c.Type.Not)
 	}
-	group := distractorGroup(pool, target, level)
+	group := distractorGroup(target, level)
 	if c.Type.Answer.identifiesCountry() {
 		return countrySets(cat, pool, c, target, group)
 	}
@@ -37,11 +34,10 @@ func candidates(cat Catalogue, pool []country.Country, c Case, level int) option
 
 // distractorGroup returns a pool country's false group: 0 for the target's subregion from level 4 or its continent
 // at levels 1 to 3, 1 for the rest of the continent, 2 for the rest of the pool.
-func distractorGroup(pool []country.Country, target *country.Country, level int) func(*country.Country) int {
-	continent := regionSize(pool, target.Region) >= minRegion
+func distractorGroup(target *country.Country, level int) func(*country.Country) int {
 	return func(o *country.Country) int {
 		switch {
-		case !continent || o.Region != target.Region:
+		case o.Region != target.Region:
 			return 2
 		case level > 3 && o.Subregion != target.Subregion:
 			return 1
@@ -277,14 +273,13 @@ func neighbourGroup(pool []country.Country, target *country.Country) func(*count
 			twoHop[far] = true
 		}
 	}
-	continent := regionSize(pool, target.Region) >= minRegion
 	return func(o *country.Country) int {
 		switch {
 		case twoHop[o.Code] && !slices.Contains(target.Borders, o.Code):
 			return 0
-		case continent && o.Subregion == target.Subregion:
+		case o.Subregion == target.Subregion:
 			return 1
-		case continent && o.Region == target.Region:
+		case o.Region == target.Region:
 			return 2
 		}
 		return 3
@@ -346,14 +341,4 @@ func continents(pool []country.Country) []string {
 	}
 	slices.Sort(out)
 	return out
-}
-
-func regionSize(pool []country.Country, region string) int {
-	n := 0
-	for i := range pool {
-		if pool[i].Region == region {
-			n++
-		}
-	}
-	return n
 }

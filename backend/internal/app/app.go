@@ -54,4 +54,4 @@ type systemRand struct{}
 
 func (systemRand) IntN(n int) int { return rand.IntN(n) } //nolint:gosec // G404: no secret depends on question draws.
 
-func (systemRand) Shuffle(n int, swap func(i, j int)) { rand.Shuffle(n, swap) } //nolint:gosec // G404: as IntN.
+func (systemRand) Shuffle(n int, swap func(i, j int)) { rand.Shuffle(n, swap) }

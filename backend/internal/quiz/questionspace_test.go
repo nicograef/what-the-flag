@@ -10,29 +10,31 @@ import (
 	"github.com/nicograef/what-the-flag/internal/country"
 )
 
-func realCatalogue(t *testing.T) sharedPool {
+func realCatalogue(t *testing.T) *country.Catalogue {
 	t.Helper()
 	loaded, err := country.Load()
 	if err != nil {
 		t.Fatalf("Load: %v", err)
 	}
-	return sharedPool{loaded, loaded.Pool()}
+	return loaded
 }
 
 // space checks cases and questions against the raw catalogue lists, independently of candidates().
 // Nothing writes to it after newSpace, so parallel runs share it.
 type space struct {
-	cat    sharedPool
+	cat    *country.Catalogue
+	pool   []country.Country
 	byCode map[string]*country.Country
 	def    map[Case]map[string]bool
 }
 
-func newSpace(cat sharedPool) space {
-	byCode := make(map[string]*country.Country, len(cat.pool))
-	for i := range cat.pool {
-		byCode[cat.pool[i].Code] = &cat.pool[i]
+func newSpace(cat *country.Catalogue) space {
+	pool := cat.Pool()
+	byCode := make(map[string]*country.Country, len(pool))
+	for i := range pool {
+		byCode[pool[i].Code] = &pool[i]
 	}
-	s := space{cat: cat, byCode: byCode, def: map[Case]map[string]bool{}}
+	s := space{cat: cat, pool: pool, byCode: byCode, def: map[Case]map[string]bool{}}
 	for _, c := range Cases(cat) {
 		s.def[c] = s.defensibleOf(c)
 	}
@@ -97,7 +99,7 @@ func (s space) neighbourDefensible(target *country.Country) codeSet {
 	out.add(target.Code)
 	out.add(target.Borders...)
 	out.add(target.BlockedBorders...)
-	for _, o := range s.cat.pool {
+	for _, o := range s.pool {
 		if namesShareWord(target, &o) {
 			out.add(o.Code)
 		}
@@ -135,9 +137,9 @@ func (s space) countryDefensible(c Case, target *country.Country) codeSet {
 }
 
 func (s space) addPoolCodes(out codeSet, arguable func(*country.Country) bool) {
-	for i := range s.cat.pool {
-		if arguable(&s.cat.pool[i]) {
-			out.add(s.cat.pool[i].Code)
+	for i := range s.pool {
+		if arguable(&s.pool[i]) {
+			out.add(s.pool[i].Code)
 		}
 	}
 }
@@ -201,7 +203,7 @@ func (s space) addFamilies(out codeSet, a Attr) {
 	if len(families) == 0 {
 		return
 	}
-	for _, o := range s.cat.pool {
+	for _, o := range s.pool {
 		lists := [][]string{o.Currencies}
 		if a == AttrLanguage {
 			lists = [][]string{o.Languages, o.RegionalLanguages, o.BlockedLanguages}
@@ -339,7 +341,7 @@ func TestQuestionSpace(t *testing.T) {
 	for _, c := range cases {
 		name := fmt.Sprintf("%s %s [%s]", c.Type.ID(), c.Target, c.Prompt)
 		s.checkCaseRules(t, c, name)
-		sets := candidates(cat, cat.pool, c, c.Type.Tier)
+		sets := candidates(cat, s.pool, c, c.Type.Tier)
 		n := s.checkSets(t, c, name, sets)
 		// Region types have five continents, so every case of theirs is thin.
 		if n < 6 && c.Type.Answer != AttrRegion {
@@ -369,7 +371,7 @@ func (s space) checkCaseRules(t *testing.T, c Case, name string) {
 	// A referring calling code names one country: exactly one holds it and none blocks it.
 	if c.Type.Prompt == AttrCallingCode && c.Type.Answer != AttrName {
 		var holders, blockers []string
-		for _, o := range s.cat.pool {
+		for _, o := range s.pool {
 			if o.CallingCode == c.Prompt {
 				holders = append(holders, o.Code)
 			}
@@ -389,7 +391,7 @@ func (s space) checkNotCurrencyCase(t *testing.T, c Case, name string) {
 	t.Helper()
 	target, unit := s.byCode[c.Target], s.text(AttrCurrency, c.Prompt)
 	onContinent := 0
-	for _, o := range s.cat.pool {
+	for _, o := range s.pool {
 		if o.Region == target.Region && s.paysWith(&o, c.Prompt) {
 			onContinent++
 		}
@@ -456,10 +458,11 @@ func (s space) checkDraw(t *testing.T, c Case, name string, sets optionSets, n i
 
 func TestGiveaways(t *testing.T) {
 	cat := realCatalogue(t)
+	pool := cat.Pool()
 	var giveaways []string
-	for i := range cat.pool {
-		if nameCapitalShareWord(&cat.pool[i]) {
-			giveaways = append(giveaways, cat.pool[i].Code)
+	for i := range pool {
+		if nameCapitalShareWord(&pool[i]) {
+			giveaways = append(giveaways, pool[i].Code)
 		}
 	}
 	wantGiveaways := []string{"AD", "CD", "CG", "CL", "DJ", "GT", "GW", "KW", "LU", "MC", "MX", "PA", "SG", "SM", "ST", "SV", "VA"}
@@ -476,8 +479,8 @@ func TestGiveaways(t *testing.T) {
 		if !ty.Prompt.identifiesCountry() || !slices.Contains(plain, ty.Answer) || ty.Not {
 			continue
 		}
-		for i := range cat.pool {
-			code := cat.pool[i].Code
+		for i := range pool {
+			code := pool[i].Code
 			has := present[ty.ID()+" "+code]
 			skipped := namesCapital(ty) && slices.Contains(wantGiveaways, code)
 			if has == skipped {

@@ -43,7 +43,7 @@ A run climbs one level every five questions. The player never sees the level.
 
 - Type weights: 3 for the level's own tier, 2 one tier away, 1 further. Level 10 weighs every type 1.
 - The target is drawn uniformly among the cycle's open countries the type can ask about. When none fits, the window goes.
-- No type comes twice in a row. No language or currency is the correct answer twice within eight questions.
+- No type comes twice in a row. No language or currency unit is the correct answer twice within eight questions.
 - Five consecutive questions hold at most the level's NOT maximum, and no NOT follows another.
 - These rules yield only when no other type or target fits.
 - A run moves through the pool in cycles, with no target twice per cycle. No new cycle opens on the previous target.
@@ -53,7 +53,7 @@ A run climbs one level every five questions. The player never sees the level.
 - Wrong options are drawn group by group, at random within a group.
 - Levels 1 to 3: the target's continent, then the pool. From level 4: its subregion, its continent, then the pool.
 - Neighbour answers at every level: the neighbours' neighbours, the subregion, the continent, then the pool.
-- A continent of fewer than eight countries counts as the pool. A value option belongs to the best group of any holder.
+- A value option belongs to the best group of any holder.
 - No wrong option is one a player could defend. Examples: a second continent, or a language the target holds with any status.
 - No two options show the same text.
 - Two flags a player cannot tell apart are a look-alike pair, such as Indonesia and Monaco. They never share a flag question.
