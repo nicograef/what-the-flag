@@ -289,7 +289,17 @@ const screens: Record<string, (api: FakeApi) => string> = {
   "play-flag": run([flagName]),
   "play-capital": run([capitalCurrency]),
   "play-flags": run([capitalFlag]),
+  "play-flags-reveal": run([capitalFlag]),
   "play-not": run([currencyNotName]),
+  "play-not-error": (api) => {
+    const path = run([currencyNotName])(api);
+    api.fail(
+      `POST /api/runs/${path.slice("/play/".length)}/answers`,
+      500,
+      "internal",
+    );
+    return path;
+  },
   "play-reveal": run([flagName]),
   "play-timeout": run([flagName], { remainingMs: 1500 }),
   "play-toofast": run([flagName], { tooFast: true }),

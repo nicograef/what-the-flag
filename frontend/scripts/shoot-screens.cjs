@@ -76,7 +76,17 @@ const steps = {
   "play-flag": (page) => armed(page, "Frankreich"),
   "play-capital": (page) => armed(page, "Euro"),
   "play-flags": (page) => page.waitForTimeout(900),
+  "play-flags-reveal": async (page) => {
+    await page.waitForTimeout(900);
+    await page.locator("main button").first().click();
+    await page.waitForTimeout(300);
+  },
   "play-not": (page) => armed(page, "USA"),
+  "play-not-error": async (page) => {
+    await pick(page, "USA");
+    await page.getByRole("alert").waitFor();
+    await page.waitForTimeout(300);
+  },
   "play-reveal": async (page) => {
     await pick(page, "Frankreich");
     await page.waitForTimeout(300);
