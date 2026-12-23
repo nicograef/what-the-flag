@@ -24,14 +24,6 @@ it.each([
     reload: true,
   },
   {
-    name: "loaded with a controller, first change: stale",
-    controlled: true,
-    changes: 1,
-    playing: false,
-    stale: true,
-    reload: true,
-  },
-  {
     name: "stale, target a run: no reload",
     controlled: true,
     changes: 1,

@@ -8,7 +8,7 @@ import {
 } from "@/features/play/story-image";
 import { useLocale } from "@/lib/i18n/locale";
 
-export type StoryImageState =
+type StoryImageState =
   | { state: "painting"; image: null; url: null }
   | { state: "ready"; image: StoryImage; url: string }
   | { state: "failed"; image: null; url: null };
