@@ -40,7 +40,18 @@ func TestRunRateLimit(t *testing.T) {
 	srv := newServer(t)
 	c := newClient(t, srv)
 	s := playScore(t, c, map[string]any{"name": "looper"}, 1)
-	exhaust(t, c, []string{"/api/runs/" + s.RunID}, 600, 6000)
+	path := "/api/runs/" + s.RunID
+	exhaust(t, c, []string{path}, 600, 6000)
+	// Answers share the bucket, which refills every 50 ms, so one of far fewer than a burst is refused.
+	for range 100 {
+		resp := c.post(path+"/answers", map[string]any{"position": 0, "option": 0})
+		if resp.StatusCode == http.StatusTooManyRequests {
+			expectRateLimited(t, resp)
+			return
+		}
+		_ = resp.Body.Close()
+	}
+	t.Fatal("100 answers allowed after the run bucket ran dry")
 }
 
 func TestPreviewRateLimit(t *testing.T) {

@@ -18,9 +18,6 @@ import (
 // previewImage answers a share link's preview image, resolving the share before the preview cache so a
 // hide takes effect at once. `l=en` picks English, anything else German; the image URL's `v` only busts caches.
 func (h *Handler) previewImage(w http.ResponseWriter, r *http.Request) {
-	if !h.allowPreview(w, r) {
-		return
-	}
 	id, ok := pathID[quiz.ShareID](w, r, errUnparsableShare)
 	if !ok {
 		return
@@ -61,9 +58,6 @@ var pageLocales = language.NewMatcher([]language.Tag{language.German, language.E
 // Accept-Language's first supported locale, German otherwise. A share id that names no visible finished run
 // with a score above 0 gets the generic page with 404.
 func (h *Handler) previewPage(w http.ResponseWriter, r *http.Request) {
-	if !h.allowPreview(w, r) {
-		return
-	}
 	id, err := uuid.Parse(r.PathValue("id"))
 	if err != nil {
 		writePage(w, http.StatusNotFound, preview.GenericPage())
@@ -103,7 +97,7 @@ func writePage(w http.ResponseWriter, status int, page []byte) {
 	w.Header().Set("Content-Length", strconv.Itoa(len(page)))
 	w.Header().Set("Cache-Control", "no-cache")
 	w.WriteHeader(status)
-	_, _ = w.Write(page) //nolint:gosec // G705: html/template escaped every field of page.
+	_, _ = w.Write(page)
 }
 
 // requestHost returns the request's host and its name without a port, lowercased and without a trailing dot,
