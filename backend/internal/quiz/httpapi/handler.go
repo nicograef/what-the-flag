@@ -22,12 +22,14 @@ type Handler struct {
 	preview   *previewCache
 }
 
-// Limits rate-limit run starts, reads and link previews. Each kind has a bucket per client key and per
+// Limits rate-limit run starts, run reads, other reads and link previews. Each kind has a bucket per client key and per
 // network key; run starts also share a global bucket.
 type Limits struct {
 	Start          *ratelimit.Limiter
 	StartNetwork   *ratelimit.Limiter
 	StartGlobal    *ratelimit.Limiter
+	Run            *ratelimit.Limiter
+	RunNetwork     *ratelimit.Limiter
 	Read           *ratelimit.Limiter
 	ReadNetwork    *ratelimit.Limiter
 	Preview        *ratelimit.Limiter
@@ -38,9 +40,12 @@ type Limits struct {
 // burst and refills four times as fast.
 func NewLimits(now func() time.Time) Limits {
 	return Limits{
-		Start:          ratelimit.New(60, 5*time.Second, now),
-		StartNetwork:   ratelimit.New(240, 1250*time.Millisecond, now),
-		StartGlobal:    ratelimit.New(600, 100*time.Millisecond, now),
+		Start:        ratelimit.New(60, 5*time.Second, now),
+		StartNetwork: ratelimit.New(240, 1250*time.Millisecond, now),
+		StartGlobal:  ratelimit.New(600, 100*time.Millisecond, now),
+		// A run read serves every question, so its bucket fits a school class behind one IPv4 address.
+		Run:            ratelimit.New(600, 50*time.Millisecond, now),
+		RunNetwork:     ratelimit.New(2400, 12500*time.Microsecond, now),
 		Read:           ratelimit.New(120, 500*time.Millisecond, now),
 		ReadNetwork:    ratelimit.New(480, 125*time.Millisecond, now),
 		Preview:        ratelimit.New(240, 250*time.Millisecond, now),
@@ -69,6 +74,11 @@ func (h *Handler) allowStart(w http.ResponseWriter, r *http.Request) bool {
 	steps := clientSteps(r, h.limits.Start, h.limits.StartNetwork)
 	ok, wait := ratelimit.AllowAll(append(steps, ratelimit.Step{Limiter: h.limits.StartGlobal})...)
 	return allowed(w, r, ok, wait, "too many run starts; retry later")
+}
+
+func (h *Handler) allowRun(w http.ResponseWriter, r *http.Request) bool {
+	ok, wait := ratelimit.AllowAll(clientSteps(r, h.limits.Run, h.limits.RunNetwork)...)
+	return allowed(w, r, ok, wait, "too many run reads; retry later")
 }
 
 func (h *Handler) allowRead(w http.ResponseWriter, r *http.Request) bool {
@@ -128,6 +138,9 @@ func (h *Handler) start(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) state(w http.ResponseWriter, r *http.Request) {
+	if !h.allowRun(w, r) {
+		return
+	}
 	id, ok := pathID[quiz.RunID](w, r, errUnparsableRun)
 	if !ok {
 		return

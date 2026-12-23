@@ -36,6 +36,13 @@ func TestReadRateLimit(t *testing.T) {
 	decodeQuiz[leaderboard](t, newClient(t, srv).get(paths[0]), http.StatusOK)
 }
 
+func TestRunRateLimit(t *testing.T) {
+	srv := newServer(t)
+	c := newClient(t, srv)
+	s := playScore(t, c, map[string]any{"name": "looper"}, 1)
+	exhaust(t, c, []string{"/api/runs/" + s.RunID}, 600, 6000)
+}
+
 func TestPreviewRateLimit(t *testing.T) {
 	srv := newServer(t)
 	c := newClient(t, srv)
