@@ -33,9 +33,9 @@ export PATH="$GO_BIN_PATH:$PATH"
 
 # CI's golangci-lint action reads GOLANGCI_LINT_VERSION from this file and installs the same prebuilt binary.
 # The digests are the release's checksums.txt entries; update them together with the version.
-GOLANGCI_LINT_VERSION="v2.15.0"
-GOLANGCI_LINT_SHA256_AMD64="9b7fe6a6bf6334b98decf8d86b11415ea7889afdabdd1959fdce23af2a9ebcea"
-GOLANGCI_LINT_SHA256_ARM64="b4d8f17068b35ee6060cc2f69a16fb48740d706fbba81661c318649c114a6998"
+GOLANGCI_LINT_VERSION="v2.16.0"
+GOLANGCI_LINT_SHA256_AMD64="9bb2f6f4a1d527a30f4dbf185efcb6435e86578f3bef62eb0a476467ca15e758"
+GOLANGCI_LINT_SHA256_ARM64="528fd13315d32c624407cbd1f8e0193cbb469c3911ff5c998fbc5a40091e1066"
 
 info "Ensuring golangci-lint ($GOLANGCI_LINT_VERSION)..."
 if [ "v$(golangci-lint version --short 2>/dev/null | sed 's/^v//')" = "$GOLANGCI_LINT_VERSION" ]; then
