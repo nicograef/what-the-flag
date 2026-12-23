@@ -53,7 +53,7 @@ Gate: `make check` runs the areas `scripts/areas` selects for the change; the pr
 
 - A domain (`quiz`, `country`) is a pure core in `internal/<domain>/`; its adapters, where it has any, sit in `internal/<domain>/postgres` and `internal/<domain>/httpapi`.
   A `depguard` rule in `backend/.golangci.yml` keeps HTTP and database imports out of every domain core; an infrastructure package joins its exception list.
-- `internal/content` is pure; only the importer, the review dump and the draft tool import it. Only the draft tool imports the Anthropic SDK.
+- `internal/content` is pure; only the importer, the review dump and the draft tool import it.
 - `internal/preview` is pure; only the quiz HTTP adapter imports it.
 - `internal/health` is infrastructure, not a domain: its handler serves `GET /api/health` over a database `Pinger`.
 - Wiring lives in `internal/app/app.go`.
@@ -71,7 +71,6 @@ Gate: `make check` runs the areas `scripts/areas` selects for the change; the pr
 - The CLDR diff only warns, as CLDR counts diaspora languages; the curator decides each.
 - A fact round: `make content-export`, agents write `<CC>.json` replies into `DIR`, `make content-ingest`, `make data-review`, `make content-judge`.
 - Rounds repeat over the codes `make content-count` lists.
-- `make content-draft SPEND=1` runs only after the owner approves that batch's dry run.
 
 ### Release
 

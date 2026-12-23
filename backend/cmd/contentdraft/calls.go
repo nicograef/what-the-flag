@@ -24,6 +24,17 @@ var propertyLabels = map[string]string{
 	content.PropHeritage:     "heritage designation",
 }
 
+// maxTokens is the output budget the export states per call, thinking included.
+const maxTokens = 4000
+
+// request carries the country it drafts for, which the model never receives.
+type request struct {
+	Code   string
+	System string
+	User   string
+	Schema map[string]any
+}
+
 type call struct {
 	Code string
 	// Item is the country's Wikidata item; Statements and Leads are the ones the call sends.

@@ -114,13 +114,6 @@ linters:
               desc: a domain core is pure; the health handler is infrastructure
             - pkg: github.com/nicograef/what-the-flag/internal/app
               desc: the wiring depends on the cores, not the reverse
-        anthropic-sdk:
-          files:
-            - $all
-            - "!**/cmd/contentdraft/**"
-          deny:
-            - pkg: github.com/anthropics/anthropic-sdk-go
-              desc: only the draft tool calls the API
         content-importers:
           files:
             - $all

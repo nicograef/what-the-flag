@@ -115,7 +115,7 @@ be-audit:      ## Backend: vulnerabilities the module's code can reach
 be-integration: ## Backend: integration tests against the `make db` database (TEST_ARGS passes go test flags)
 	cd $(BACKEND_DIR) && go test -tags=integration -count=1 -shuffle=on -race $(TEST_ARGS) ./...
 
-.PHONY: data data-check data-review content-judge content-draft content-export content-ingest content-count
+.PHONY: data data-check data-review content-judge content-export content-ingest content-count
 
 CONTENT_MODEL ?= claude-opus-5-5
 
@@ -134,14 +134,8 @@ content-judge: ## Stamp judgements in a curated file (STATUS=accepted|rejected|e
 	  || { echo 'Error: set STATUS=accepted|rejected|edited and IDS=<id or glob>' >&2; exit 1; }
 	cd $(BACKEND_DIR) && go run ./cmd/importdata -judge="$$STATUS" -ids="$$IDS"
 
-# SCOPE and SPEND reach the shell only as quoted variables (the top-level `export`), never as recipe text.
-# Only a SPEND on the make command line spends; one from .env or the shell environment dry-runs.
-content-draft: ## Dry-run a draft batch, or spend with SPEND=1 after the owner's approval (SCOPE=<country codes>)
-	cd $(BACKEND_DIR) && go run ./cmd/contentdraft -scope="$$SCOPE" -model="$$CONTENT_MODEL" \
-	  -spend=$(if $(filter command line,$(origin SPEND)),"$$SPEND",0)
-
 # SCOPE and DIR reach the shell only as quoted variables; a relative DIR is relative to the directory make runs in.
-# Only a REDRAFT on the make command line redrafts, as only such a SPEND spends.
+# Only a REDRAFT on the make command line redrafts; one from .env or the shell environment does not.
 define content-dir
 @test -n "$$SCOPE" && test -n "$$DIR" || { echo 'Error: set SCOPE=<country codes> and DIR=<path>' >&2; exit 1; }
 case "$$DIR" in /*) dir="$$DIR" ;; *) dir="$(CURDIR)/$$DIR" ;; esac; \
@@ -263,7 +257,7 @@ hide:          ## Hide every run of a run's or share's player from the leaderboa
 
 # Every documented target stands in exactly one CLASS_* list, and `make help` prints the
 # lists as its sections. A target in none prints under UNCLASSIFIED.
-CLASS_developer := db be fe check-backend check-database be-audit be-integration data data-check data-review content-judge content-draft content-export content-ingest content-count check-frontend fe-audit check check-all check-docs check-ci check-e2e hooks e2e up down logs db-shell db-migrate stats hide help
+CLASS_developer := db be fe check-backend check-database be-audit be-integration data data-check data-review content-judge content-export content-ingest content-count check-frontend fe-audit check check-all check-docs check-ci check-e2e hooks e2e up down logs db-shell db-migrate stats hide help
 CLASS_production := prod-deploy prod-down prod-logs prod-stats prod-hide prod-ship
 
 HELP_WIDTH ?= 96

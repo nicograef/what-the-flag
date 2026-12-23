@@ -1,7 +1,6 @@
 package main
 
 import (
-	"context"
 	"io"
 	"io/fs"
 	"os"
@@ -60,10 +59,10 @@ func readSaved(t *testing.T, saved []byte) ([]content.Draft, map[string]content.
 	return drafts, calls
 }
 
-func batchWith(files content.Files, calls []call, draft func(context.Context, request) (string, error)) ([]byte, string, error) {
+func batchWith(files content.Files, calls []call, draft func(request) (string, error)) ([]byte, string, error) {
 	var log strings.Builder
 	var saved []byte
-	err := runBatch(context.Background(), &log, draft, "claude-opus-5-5", files, calls, func(raw []byte) error {
+	err := runBatch(&log, draft, "claude-opus-5-5", files, calls, func(raw []byte) error {
 		saved = raw
 		return nil
 	})
@@ -210,7 +209,7 @@ func testBatchMalformedModelReplyStopsBatch(t *testing.T) {
 		{reply: `{"drafts": []} {}`, want: "the call for DE failed, so the batch stops: the reply holds data after its object"},
 		{reply: `{}`, want: "the call for DE failed, so the batch stops: the reply has no drafts array"},
 	} {
-		saved, _, err := batchWith(files, de, func(context.Context, request) (string, error) { return tt.reply, nil })
+		saved, _, err := batchWith(files, de, func(request) (string, error) { return tt.reply, nil })
 		if err == nil || err.Error() != tt.want {
 			t.Errorf("reply %.30q: error %v, want %s", tt.reply, err, tt.want)
 		}

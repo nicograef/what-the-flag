@@ -1,7 +1,6 @@
 package main
 
 import (
-	"context"
 	"encoding/json"
 	"io/fs"
 	"os"
@@ -11,37 +10,6 @@ import (
 
 	"github.com/nicograef/what-the-flag/internal/country"
 )
-
-func TestDryRun(t *testing.T) {
-	tokens := map[string]int64{"ml input": 8123, "de input": 9000}
-	counted := 0
-	countTokens := func(_ context.Context, req request) (int64, error) {
-		counted++
-		return tokens[req.User], nil
-	}
-	calls := []call{
-		{Code: "ML", Covered: []string{"P610", "Q1454300"}, Request: request{User: "ml input"}},
-		{Code: "DE", Request: request{User: "de input"}},
-	}
-	var out strings.Builder
-	if err := dryRun(context.Background(), &out, "claude-opus-5-5", countTokens, calls, []call{{Code: "FR"}}); err != nil {
-		t.Fatal(err)
-	}
-	want := `model: claude-opus-5-5
-call ML: 8123 input tokens; covered: P610 Q1454300
-call DE: 9000 input tokens; covered: none
-skip FR: inputs unchanged since its recorded call
-2 calls, 1 skipped
-input tokens: 17123
-worst-case output tokens: 8000 (2 calls × 4000, thinking included)
-`
-	if out.String() != want {
-		t.Errorf("output:\n%s\nwant:\n%s", out.String(), want)
-	}
-	if counted != 2 {
-		t.Errorf("counted %d calls, want 2", counted)
-	}
-}
 
 func TestExport(t *testing.T) {
 	files, cat := batchFixture()
@@ -72,35 +40,19 @@ func TestExport(t *testing.T) {
 			MaxTokens    int
 		}
 		readJSON(t, dir, c.Code+".request.json", &got)
-		paid, err := json.Marshal(messageParams("claude-opus-5-5", c.Request))
+		schema, err := json.Marshal(c.Request.Schema)
 		if err != nil {
 			t.Fatal(err)
 		}
-		var sent struct {
-			System []struct {
-				Text string `json:"text"`
-			} `json:"system"`
-			Messages []struct {
-				Content []struct {
-					Text string `json:"text"`
-				} `json:"content"`
-			} `json:"messages"`
-			OutputConfig struct {
-				Format struct {
-					Schema any `json:"schema"`
-				} `json:"format"`
-			} `json:"output_config"`
-			MaxTokens int `json:"max_tokens"`
-		}
-		if err := json.Unmarshal(paid, &sent); err != nil {
+		var wantSchema any
+		if err := json.Unmarshal(schema, &wantSchema); err != nil {
 			t.Fatal(err)
 		}
-		if got.System != sent.System[0].Text || got.User != sent.Messages[0].Content[0].Text {
-			t.Errorf("%s: the exported system or user message differs from the paid call's", c.Code)
+		if got.System != c.Request.System || got.User != c.Request.User {
+			t.Errorf("%s: the exported system or user message differs from the planned call's", c.Code)
 		}
-		if !reflect.DeepEqual(got.Schema, sent.OutputConfig.Format.Schema) || got.MaxTokens != sent.MaxTokens {
-			t.Errorf("%s: schema %v and max tokens %d, want the paid call's %v and %d",
-				c.Code, got.Schema, got.MaxTokens, sent.OutputConfig.Format.Schema, sent.MaxTokens)
+		if !reflect.DeepEqual(got.Schema, wantSchema) || got.MaxTokens != 4000 {
+			t.Errorf("%s: schema %v and max tokens %d, want the planned call's %v and 4000", c.Code, got.Schema, got.MaxTokens, wantSchema)
 		}
 	}
 }

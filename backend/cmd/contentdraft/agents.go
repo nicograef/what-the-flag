@@ -1,7 +1,6 @@
 package main
 
 import (
-	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -13,8 +12,7 @@ import (
 	"github.com/nicograef/what-the-flag/internal/content"
 )
 
-// exportedRequest holds the system, user and schema a paid call sends. InputsHash binds the agent's reply to the
-// inputs it was drafted from.
+// exportedRequest holds a call's request. InputsHash binds the agent's reply to the inputs it was drafted from.
 type exportedRequest struct {
 	Country    string         `json:"country"`
 	InputsHash string         `json:"inputsHash"`
@@ -130,8 +128,8 @@ func readExport(dir, name string, v any) error {
 }
 
 // draft fails when the inputs changed since export, as the reply would be recorded under inputs it was not drafted
-// from. It checks the schema itself, as the API enforces it only on a paid call.
-func (m replyFiles) draft(_ context.Context, req request) (string, error) {
+// from.
+func (m replyFiles) draft(req request) (string, error) {
 	var exported exportedRequest
 	if err := readExport(m.dir, req.Code+".request.json", &exported); err != nil {
 		return "", err

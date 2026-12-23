@@ -45,7 +45,6 @@
 | Shipped item         | An accepted, edited or written item; the only kind the catalogue carries.                                       | live item                  |
 | Anchor               | The Wikidata entity or property a draft rests on, the last part of its id.                                      | topic                      |
 | Unverified draft     | A draft whose fact check fails against the current vendored data; it ships only as an edit with its own source. | blocked fact               |
-| Paid batch           | One `make content-draft SPEND=1` invocation.                                                                    | job, run                   |
 | Run                  | One player's pass through freshly drawn questions until the first miss; its id is private.                      | game, round, session       |
 | Cycle                | A stretch of a run in which each pool country is the target at most once.                                       | lap                        |
 | Share id             | A run's public id, which a share link carries.                                                                  | public run id              |

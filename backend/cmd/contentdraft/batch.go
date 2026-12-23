@@ -1,7 +1,6 @@
 package main
 
 import (
-	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -49,7 +48,7 @@ func decodeReply(raw string) (reply, error) {
 
 // runBatch saves after each call: unjudged drafts give way to the kept ones, judged ones stay, and the calls entry is
 // written even when every draft was dropped. A failed call stops the batch; the finished calls stay recorded.
-func runBatch(ctx context.Context, w io.Writer, draft func(context.Context, request) (string, error), modelID string, files content.Files, calls []call, save func([]byte) error) error {
+func runBatch(w io.Writer, draft func(request) (string, error), modelID string, files content.Files, calls []call, save func([]byte) error) error {
 	logf := func(format string, args ...any) { _, _ = fmt.Fprintf(w, format, args...) }
 	curated := curatedIDs(files)
 	drafts := slices.Clone(files.Drafts)
@@ -59,7 +58,7 @@ func runBatch(ctx context.Context, w io.Writer, draft func(context.Context, requ
 	}
 	contract := contractVersion()
 	for _, c := range calls {
-		raw, err := draft(ctx, c.Request)
+		raw, err := draft(c.Request)
 		var rep reply
 		if err == nil {
 			rep, err = decodeReply(raw)
