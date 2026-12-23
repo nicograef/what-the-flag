@@ -5,7 +5,8 @@
 # above the job's longest recent run (`gh run view RUN_ID --json jobs`).
 #
 # The `changes` job runs scripts/changed-areas.sh over scripts/areas, the map `make check` reads,
-# and each area job runs only when its area changed. A push diffs against its `before` commit.
+# and each area job runs its `make check-<area>` only when its area changed. A push to main diffs against its `before`
+# commit; a branch push diffs against its merge-base with main, so the tip's run covers the whole branch.
 # The schedule, a manual dispatch and release.yml's call run every area.
 name: CI
 
@@ -62,7 +63,8 @@ jobs:
         shell: bash
         env:
           ALL: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || inputs.all == true }}
-          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+          # The all-zero SHA makes the selector take the merge-base with main.
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && github.event.before || '0000000000000000000000000000000000000000' }}
         run: |
           if [ "$ALL" = true ]; then set -- --all; else set -- --base "$BASE"; fi
           scripts/changed-areas.sh "$@" | sed 's/$/=true/' | tee -a "$GITHUB_OUTPUT"
@@ -73,57 +75,7 @@ jobs:
     # database: the generated code reads the schema.
     if: ${{ needs.changes.outputs.backend == 'true' || needs.changes.outputs.database == 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    defaults:
-      run:
-        working-directory: ./backend
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      # Before setup-go and the go command: a toolchain line makes them download it first.
-      - name: Check toolchain line and build tags
-        working-directory: .
-        run: make be-preflight
-      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-        with:
-          go-version-file: backend/go.mod  # relative to the repo root
-          cache-dependency-path: backend/go.sum
-
-      - name: Download dependencies
-        run: go mod download
-
-      - name: Verify dependencies
-        run: go mod verify
-
-      - name: Verify go.mod/go.sum are tidy
-        run: go mod tidy -diff
-
-      # sqlc is a go.mod tool and reads database/migrations.
-      - name: Check generated code is current
-        run: go tool sqlc diff
-
-      - name: Check generated dataset is current
-        run: go run ./cmd/importdata -check
-
-      - name: Vet
-        run: go vet ./...
-
-      - name: Build
-        run: go build -v ./...
-
-      - name: Test
-        run: go test -v -shuffle=on -race ./...
-
-  # A separate job, for caching.
-  backend-golangci:
-    needs: changes
-    if: ${{ needs.changes.outputs.backend == 'true' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    defaults:
-      run:
-        working-directory: ./backend
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -136,17 +88,19 @@ jobs:
       # scripts/setup-dev-tools.sh holds the pin, so CI and a dev machine run one golangci-lint.
       - name: Read the golangci-lint version
         id: lint-version
-        working-directory: .
         run: |
           VERSION="$(sed -n 's/^GOLANGCI_LINT_VERSION="\(.*\)"$/\1/p' scripts/setup-dev-tools.sh)"
           [ -n "$VERSION" ] || { echo "No GOLANGCI_LINT_VERSION in scripts/setup-dev-tools.sh."; exit 1; }
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
-      - name: golangci-lint
-        uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
+      - name: Install golangci-lint
+        uses: golangci/golangci-lint-action@7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6 # v10.0.0
         with:
           version: ${{ steps.lint-version.outputs.version }}
-          working-directory: ./backend
+          install-only: true
+
+      - name: Gate
+        run: make check-backend
   # <<< stack: go
 
   # >>> stack: frontend
@@ -155,9 +109,6 @@ jobs:
     if: ${{ needs.changes.outputs.frontend == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    defaults:
-      run:
-        working-directory: ./frontend
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -168,29 +119,14 @@ jobs:
           package_json_file: frontend/package.json  # relative to the repo root
           run_install: false
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
           cache: "pnpm"
           cache-dependency-path: frontend/pnpm-lock.yaml
 
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Check formatting
-        run: pnpm run format:check
-
-      - name: Run lint
-        run: pnpm run lint
-
-      - name: Typecheck
-        run: pnpm run typecheck
-
-      - name: Run tests
-        run: pnpm run test
-
-      - name: Build
-        run: pnpm run build
+      - name: Gate
+        run: make check-frontend
   # <<< stack: frontend
 
   # Every code area ships in the production stack the job builds.
@@ -230,7 +166,7 @@ jobs:
           package_json_file: frontend/package.json
           run_install: false
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
           cache: "pnpm"
@@ -299,29 +235,23 @@ jobs:
     if: ${{ needs.changes.outputs.backend == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    strategy:
-      fail-fast: false
-      matrix:
-        module: [backend]  # one entry per go.mod
-    defaults:
-      run:
-        working-directory: ./${{ matrix.module }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version-file: ${{ matrix.module }}/go.mod
-          cache-dependency-path: ${{ matrix.module }}/go.sum
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
 
-      - name: govulncheck
-        run: go tool govulncheck ./...
+      - name: Audit
+        run: make be-audit
 
       # Schedule only: unreachable code is debt to review, not a push blocker.
       # A deadcode crash fails the step; a negated pipe would read green.
       - name: deadcode
         if: github.event_name == 'schedule'
+        working-directory: backend
         run: out=$(go tool deadcode -test ./...) && echo "$out" && test -z "$out"
   # <<< stack: go
 
@@ -331,9 +261,6 @@ jobs:
     if: ${{ needs.changes.outputs.frontend == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    defaults:
-      run:
-        working-directory: ./frontend
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -344,13 +271,12 @@ jobs:
           package_json_file: frontend/package.json
           run_install: false
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
 
-      # Reads pnpm-lock.yaml, so no install.
-      - name: pnpm audit
-        run: pnpm audit --audit-level high
+      - name: Audit
+        run: make fe-audit
   # <<< stack: frontend
 
   # >>> stack: database
@@ -488,36 +414,3 @@ jobs:
           echo "version/tables: source $WANT, restored $GOT"
           [ "$GOT" = "$WANT" ]
   # <<< stack: database
-
-  # The one check branch protection would require: a skipped job passes, a failed or cancelled one fails.
-  ci-ok:
-    if: ${{ always() }}
-    needs:
-      - changes
-      - docs
-      - workflows
-      - e2e
-      - pins
-      - secrets
-      # >>> stack: go
-      - backend-ci
-      - backend-golangci
-      - security-go
-      # <<< stack: go
-      # >>> stack: frontend
-      - frontend-ci
-      - security-node
-      # <<< stack: frontend
-      # >>> stack: database
-      - backend-integration-tests
-      - upgrade-path
-      # <<< stack: database
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - name: Every job passed or skipped
-        env:
-          RESULTS: ${{ join(needs.*.result, ' ') }}
-        run: |
-          echo "results: $RESULTS"
-          case " $RESULTS " in *" failure "*|*" cancelled "*) exit 1 ;; esac
