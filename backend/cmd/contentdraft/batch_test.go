@@ -59,7 +59,7 @@ func readSaved(t *testing.T, saved []byte) ([]content.Draft, map[string]content.
 	return drafts, calls
 }
 
-func batchWith(files content.Files, calls []call, draft func(request) (string, error)) ([]byte, string, error) {
+func batchWith(files content.Files, calls []call, draft func(call) ([]byte, error)) ([]byte, string, error) {
 	var log strings.Builder
 	var saved []byte
 	err := runBatch(&log, draft, "claude-opus-5-5", files, calls, func(raw []byte) error {
@@ -179,7 +179,7 @@ func testBatchGuardFailureNotWritten(t *testing.T) {
 func testBatchFailedCallStopsBatch(t *testing.T) {
 	files, cat := batchFixture()
 	files, _, _, err := batch(t, files, cat, []string{"ML", "DE"}, map[string]string{"ML": "ml-kept.json", "DE": "de-truncated.json"})
-	if err == nil || !strings.Contains(err.Error(), "the call for DE failed") || !strings.Contains(err.Error(), "the reply is no JSON") {
+	if err == nil || !strings.Contains(err.Error(), "the call for DE failed") || !strings.Contains(err.Error(), "the reply does not fit the schema") {
 		t.Fatalf("error %v, want DE's call failed on its truncated reply", err)
 	}
 	if _, ok := files.Calls["DE"]; ok {
@@ -205,14 +205,17 @@ func testBatchMalformedModelReplyStopsBatch(t *testing.T) {
 	files, cat := batchFixture()
 	de := plan(t, files, cat, []string{"DE"})
 	for _, tt := range []struct{ reply, want string }{
-		{reply: recorded(t, "de-truncated.json"), want: "the call for DE failed, so the batch stops: the reply does not fit the schema: invalid character '\\n' in string"},
-		{reply: `{"drafts": [], "note": "extra"}`, want: `the call for DE failed, so the batch stops: the reply does not fit the schema: json: unknown field "note"`},
-		{reply: `{"drafts": []} {}`, want: "the call for DE failed, so the batch stops: the reply holds data after its object"},
-		{reply: `{}`, want: "the call for DE failed, so the batch stops: the reply has no drafts array"},
+		{reply: recorded(t, "de-truncated.json"), want: "invalid character '\\n' in string"},
+		{reply: `{"drafts": [], "note": "extra"}`, want: `unknown object member name "note"`},
+		{reply: `{"drafts": []} {}`, want: "after top-level value"},
+		{reply: `{"drafts": []}}`, want: "after top-level value"},
+		{reply: `{}`, want: "the reply has no drafts array"},
+		{reply: `{"drafts": [{"anchor": "P1622", "text": {"de": "Deutschland – Rechtsverkehr."}, "refs": [], "lead": ""}]}`,
+			want: "draft 1 of the reply lacks a de or en text"},
 	} {
-		saved, _, err := batchWith(files, de, func(request) (string, error) { return tt.reply, nil })
-		if err == nil || err.Error() != tt.want {
-			t.Errorf("reply %.30q: error %v, want %s", tt.reply, err, tt.want)
+		saved, _, err := batchWith(files, de, func(call) ([]byte, error) { return []byte(tt.reply), nil })
+		if err == nil || !strings.HasPrefix(err.Error(), "the call for DE failed, so the batch stops: ") || !strings.Contains(err.Error(), tt.want) {
+			t.Errorf("reply %.30q: error %v, want DE's call failed: %s", tt.reply, err, tt.want)
 		}
 		if saved != nil {
 			t.Errorf("reply %.30q: the failed call saved the drafted file", tt.reply)
@@ -331,19 +334,19 @@ func testBatchBadReplyFileStopsIngest(t *testing.T) {
 		changeAfterExport bool
 	}{
 		{name: "missing reply", want: "no such file"},
-		{name: "empty text", want: "reply.drafts[0].text.de is shorter than 1 characters",
+		{name: "empty text", want: "draft 1 of the reply lacks a de or en text",
 			reply: `{"drafts": [{"anchor": "P1622", "text": {"de": "", "en": "Germany – traffic keeps right."}, ` +
 				`"refs": [{"subject": "Q183", "property": "P1622", "value": "Q14565199"}], "lead": ""}]}`},
-		{name: "no refs", want: "reply.drafts[0].refs holds 0 items, fewer than 1",
+		{name: "no refs", want: "draft 1 of the reply cites no ref",
 			reply: `{"drafts": [{"anchor": "P1622", "text": {"de": "Deutschland – Rechtsverkehr.", "en": "Germany – traffic keeps right."}, ` +
 				`"refs": [], "lead": ""}]}`},
-		{name: "lead of another call", want: `reply.drafts[0].lead is "de:Q912"`,
+		{name: "lead of another call", want: `draft 1 of the reply names the lead "de:Q912", which the call did not send`,
 			reply: `{"drafts": [{"anchor": "P1622", "text": {"de": "Deutschland – Rechtsverkehr.", "en": "Germany – traffic keeps right."}, ` +
 				`"refs": [{"subject": "Q183", "property": "P1622", "value": "Q14565199"}], "lead": "de:Q912"}]}`},
-		{name: "unknown key", want: `reply.drafts[0] holds the unknown key "note"`,
+		{name: "unknown key", want: `unknown object member name "note"`,
 			reply: `{"drafts": [{"anchor": "P1622", "note": "extra", "text": {"de": "Deutschland – Rechtsverkehr.", "en": "Germany – traffic keeps right."}, ` +
 				`"refs": [{"subject": "Q183", "property": "P1622", "value": "Q14565199"}], "lead": ""}]}`},
-		{name: "missing lead", want: `reply.drafts[0] lacks "lead"`,
+		{name: "missing lead", want: "draft 1 of the reply names no lead",
 			reply: `{"drafts": [{"anchor": "P1622", "text": {"de": "Deutschland – Rechtsverkehr.", "en": "Germany – traffic keeps right."}, ` +
 				`"refs": [{"subject": "Q183", "property": "P1622", "value": "Q14565199"}]}]}`},
 		{name: "inputs changed since export", want: "inputs changed since export; re-export", reply: valid, changeAfterExport: true},

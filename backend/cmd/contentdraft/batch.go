@@ -1,7 +1,7 @@
 package main
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 	"errors"
 	"fmt"
 	"io"
@@ -27,28 +27,53 @@ type replyDraft struct {
 	Anchor string        `json:"anchor"`
 	Text   country.Names `json:"text"`
 	Refs   []content.Ref `json:"refs"`
-	Lead   string        `json:"lead"`
+	// Lead is nil when the reply leaves it out, and empty when the draft rests on the statements alone.
+	Lead *string `json:"lead"`
 }
 
-func decodeReply(raw string) (reply, error) {
-	dec := json.NewDecoder(strings.NewReader(raw))
-	dec.DisallowUnknownFields()
+// decodeReply fails on a reply an agent must correct, as a dropped draft is recorded and not asked for again.
+func (c call) decodeReply(raw []byte) (reply, error) {
 	var r reply
-	if err := dec.Decode(&r); err != nil {
+	if err := json.Unmarshal(raw, &r, json.RejectUnknownMembers(true)); err != nil {
 		return reply{}, fmt.Errorf("the reply does not fit the schema: %w", err)
-	}
-	if dec.More() {
-		return reply{}, errors.New("the reply holds data after its object")
 	}
 	if r.Drafts == nil {
 		return reply{}, errors.New("the reply has no drafts array")
 	}
+	for i, d := range r.Drafts {
+		if why := c.schemaBreach(d); why != "" {
+			return reply{}, fmt.Errorf("draft %d of the reply %s", i+1, why)
+		}
+	}
 	return r, nil
+}
+
+func (c call) schemaBreach(d replyDraft) string {
+	switch {
+	case d.Text.De == "" || d.Text.En == "":
+		return "lacks a de or en text"
+	case len(d.Refs) == 0:
+		return "cites no ref"
+	case d.Lead == nil:
+		return "names no lead; an empty one means none"
+	case *d.Lead != "" && c.lead(*d.Lead) == nil:
+		return fmt.Sprintf("names the lead %q, which the call did not send", *d.Lead)
+	}
+	return ""
+}
+
+// lead returns the lead the call sent under id, nil for none.
+func (c call) lead(id string) *content.Lead {
+	i := slices.IndexFunc(c.Leads, func(l content.Lead) bool { return l.ID == id })
+	if i < 0 {
+		return nil
+	}
+	return &c.Leads[i]
 }
 
 // runBatch saves after each call: unjudged drafts give way to the kept ones, judged ones stay, and the calls entry is
 // written even when every draft was dropped. A failed call stops the batch; the finished calls stay recorded.
-func runBatch(w io.Writer, draft func(request) (string, error), modelID string, files content.Files, calls []call, save func([]byte) error) error {
+func runBatch(w io.Writer, draft func(call) ([]byte, error), modelID string, files content.Files, calls []call, save func([]byte) error) error {
 	logf := func(format string, args ...any) { _, _ = fmt.Fprintf(w, format, args...) }
 	curated := curatedIDs(files)
 	drafts := slices.Clone(files.Drafts)
@@ -58,10 +83,10 @@ func runBatch(w io.Writer, draft func(request) (string, error), modelID string, 
 	}
 	contract := contractVersion()
 	for _, c := range calls {
-		raw, err := draft(c.Request)
+		raw, err := draft(c)
 		var rep reply
 		if err == nil {
-			rep, err = decodeReply(raw)
+			rep, err = c.decodeReply(raw)
 		}
 		if err != nil {
 			return fmt.Errorf("the call for %s failed, so the batch stops: %w", c.Code, err)
@@ -112,8 +137,6 @@ func (c call) dropReason(i int, d replyDraft, seen, curated map[string]bool) str
 		return reason
 	}
 	switch {
-	case d.Lead != "" && !slices.ContainsFunc(c.Leads, func(l content.Lead) bool { return l.ID == d.Lead }):
-		return fmt.Sprintf("lead %q is not one the call sent", d.Lead)
 	case slices.Contains(c.Covered, d.Anchor):
 		return "the anchor is covered"
 	case curated[content.KindFact+"."+c.Code+"."+d.Anchor]:
@@ -154,13 +177,12 @@ func (c call) keep(d replyDraft, modelID, contract string) content.Draft {
 			basis[key] = r.Value
 		}
 	}
-	if i := slices.IndexFunc(c.Leads, func(l content.Lead) bool { return l.ID == d.Lead }); i >= 0 {
-		l := c.Leads[i]
+	if l := c.lead(*d.Lead); l != nil {
 		source = country.Source{Name: "Wikipedia", URL: l.URL}
 		basis["lead"], basis["leadRevision"] = l.ID, l.Revision
 	}
 	return content.Draft{
 		ID: content.KindFact + "." + c.Code + "." + d.Anchor, Text: d.Text, Source: source, Basis: basis, Refs: d.Refs,
-		Lead: d.Lead, Model: modelID, Contract: contract,
+		Lead: *d.Lead, Model: modelID, Contract: contract,
 	}
 }

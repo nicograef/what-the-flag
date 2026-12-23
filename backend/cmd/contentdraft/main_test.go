@@ -68,46 +68,6 @@ func readJSON(t *testing.T, dir, name string, v any) {
 	}
 }
 
-func TestCompileSchema(t *testing.T) {
-	if _, err := compileSchema(factSchema([]string{"de:Q912"}), "schema"); err != nil {
-		t.Fatalf("the fact schema does not compile: %v", err)
-	}
-	// at walks the schema's nested objects along keys.
-	at := func(s map[string]any, keys ...string) map[string]any {
-		t.Helper()
-		for _, k := range keys {
-			next, ok := s[k].(map[string]any)
-			if !ok {
-				t.Fatalf("the schema has no object at %q", k)
-			}
-			s = next
-		}
-		return s
-	}
-	draft := func(s map[string]any) map[string]any { return at(s, "properties", "drafts", "items") }
-	for _, tt := range []struct {
-		name, want string
-		edit       func(s map[string]any)
-	}{
-		{"keyword without check, where no reply reaches", `schema.drafts[]: the schema keyword "maxItems" has no check`,
-			func(s map[string]any) { draft(s)["maxItems"] = 3 }},
-		{"keyword value of another type", `schema.drafts[].text.de: the schema keyword "minLength" has a value of type float64`,
-			func(s map[string]any) {
-				at(draft(s), "properties", "text", "properties")["de"] = map[string]any{"type": "string", "minLength": 1.0}
-			}},
-		{"enum of another type", `schema.drafts[].lead: the schema keyword "enum" has a value of type []interface {}`,
-			func(s map[string]any) {
-				at(draft(s), "properties")["lead"] = map[string]any{"type": "string", "enum": []any{""}}
-			}},
-	} {
-		s := factSchema(nil)
-		tt.edit(s)
-		if _, err := compileSchema(s, "schema"); err == nil || err.Error() != tt.want {
-			t.Errorf("%s: error %v, want %s", tt.name, err, tt.want)
-		}
-	}
-}
-
 func TestPrintCounts(t *testing.T) {
 	cat := country.NewCatalogue(country.Dataset{Countries: []country.Country{
 		{Code: "DE", Name: country.Names{De: "Deutschland", En: "Germany"}},

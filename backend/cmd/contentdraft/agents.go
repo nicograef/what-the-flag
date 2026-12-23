@@ -7,7 +7,6 @@ import (
 	"io"
 	"os"
 	"slices"
-	"unicode/utf8"
 
 	"github.com/nicograef/what-the-flag/internal/content"
 )
@@ -78,8 +77,7 @@ type exportIndex struct {
 
 // replyFiles drafts an ingest's calls from the replies Claude Code agents wrote to <dir>/<CC>.json.
 type replyFiles struct {
-	dir    string
-	hashes map[string]string
+	dir string
 }
 
 // newReplyFiles requires each planned call to be exported and each exported country to be planned or skipped. A
@@ -92,19 +90,18 @@ func newReplyFiles(dir string, calls, skipped []call, redraft bool) (replyFiles,
 	if index.Redraft != redraft {
 		return replyFiles{}, fmt.Errorf("the export in %s has redraft %t, the ingest %t; ingest as exported", dir, index.Redraft, redraft)
 	}
-	hashes := make(map[string]string, len(calls))
 	for _, c := range calls {
 		if !slices.Contains(index.Countries, c.Code) {
 			return replyFiles{}, fmt.Errorf("%s does not export %s; ingest the export's scope or re-export", dir, c.Code)
 		}
-		hashes[c.Code] = c.InputsHash
 	}
 	for _, code := range index.Countries {
-		if _, planned := hashes[code]; !planned && !slices.ContainsFunc(skipped, func(c call) bool { return c.Code == code }) {
+		isCode := func(c call) bool { return c.Code == code }
+		if !slices.ContainsFunc(calls, isCode) && !slices.ContainsFunc(skipped, isCode) {
 			return replyFiles{}, fmt.Errorf("the scope leaves out %s, which %s exports; ingest the export's scope", code, dir)
 		}
 	}
-	return replyFiles{dir: dir, hashes: hashes}, nil
+	return replyFiles{dir: dir}, nil
 }
 
 func readExportFile(dir, name string) ([]byte, error) {
@@ -129,174 +126,13 @@ func readExport(dir, name string, v any) error {
 
 // draft fails when the inputs changed since export, as the reply would be recorded under inputs it was not drafted
 // from.
-func (m replyFiles) draft(req request) (string, error) {
+func (m replyFiles) draft(c call) ([]byte, error) {
 	var exported exportedRequest
-	if err := readExport(m.dir, req.Code+".request.json", &exported); err != nil {
-		return "", err
+	if err := readExport(m.dir, c.Code+".request.json", &exported); err != nil {
+		return nil, err
 	}
-	if exported.InputsHash != m.hashes[req.Code] {
-		return "", errors.New("inputs changed since export; re-export")
+	if exported.InputsHash != c.InputsHash {
+		return nil, errors.New("inputs changed since export; re-export")
 	}
-	raw, err := readExportFile(m.dir, req.Code+".json")
-	if err != nil {
-		return "", err
-	}
-	schema, err := compileSchema(req.Schema, "schema")
-	if err != nil {
-		return "", err
-	}
-	var v any
-	if err := json.Unmarshal(raw, &v); err != nil {
-		return "", fmt.Errorf("the reply is no JSON: %w", err)
-	}
-	if err := schema.conform(v, "reply"); err != nil {
-		return "", fmt.Errorf("the reply leaves the schema: %w", err)
-	}
-	return string(raw), nil
-}
-
-// schemaNode is a compiled reply schema: the subset of JSON Schema factSchema uses.
-type schemaNode struct {
-	typ        string
-	properties map[string]*schemaNode
-	required   []string
-	closed     bool // additionalProperties is false
-	items      *schemaNode
-	minItems   int
-	minLength  int
-	enum       []string
-}
-
-// compileSchema fails on a keyword or keyword type it has no check for, so no schema edit goes unchecked, even where
-// no reply reaches.
-func compileSchema(schema map[string]any, at string) (*schemaNode, error) {
-	n := &schemaNode{}
-	for k, v := range schema {
-		ok, err := n.compileKeyword(k, v, at)
-		if err != nil {
-			return nil, err
-		}
-		if !ok {
-			return nil, fmt.Errorf("%s: the schema keyword %q has a value of type %T", at, k, v)
-		}
-	}
-	switch {
-	case n.typ != "object" && n.typ != "array" && n.typ != "string":
-		return nil, fmt.Errorf("%s: the schema type %q has no check", at, n.typ)
-	case n.typ == "array" && n.items == nil:
-		return nil, fmt.Errorf("%s: an array schema without items", at)
-	}
-	return n, nil
-}
-
-func (n *schemaNode) compileKeyword(k string, v any, at string) (ok bool, err error) {
-	ok = true
-	switch k {
-	case "type":
-		n.typ, ok = v.(string)
-	case "properties":
-		var props map[string]any
-		if props, ok = v.(map[string]any); ok {
-			n.properties = make(map[string]*schemaNode, len(props))
-			for name, p := range props {
-				if n.properties[name], err = compileSubschema(p, at+"."+name); err != nil {
-					return false, err
-				}
-			}
-		}
-	case "required":
-		n.required, ok = v.([]string)
-	case "additionalProperties":
-		var additional bool
-		additional, ok = v.(bool)
-		n.closed = !additional
-	case "items":
-		if n.items, err = compileSubschema(v, at+"[]"); err != nil {
-			return false, err
-		}
-	case "minItems":
-		n.minItems, ok = v.(int)
-	case "minLength":
-		n.minLength, ok = v.(int)
-	case "enum":
-		n.enum, ok = v.([]string)
-	default:
-		return false, fmt.Errorf("%s: the schema keyword %q has no check", at, k)
-	}
-	return ok, nil
-}
-
-func compileSubschema(v any, at string) (*schemaNode, error) {
-	m, ok := v.(map[string]any)
-	if !ok {
-		return nil, fmt.Errorf("%s: a subschema of type %T", at, v)
-	}
-	return compileSchema(m, at)
-}
-
-func (n *schemaNode) conform(v any, at string) error {
-	switch n.typ {
-	case "object":
-		return n.conformObject(v, at)
-	case "array":
-		return n.conformArray(v, at)
-	case "string":
-		return n.conformString(v, at)
-	}
-	return nil
-}
-
-func (n *schemaNode) conformObject(v any, at string) error {
-	obj, ok := v.(map[string]any)
-	if !ok {
-		return fmt.Errorf("%s is no object", at)
-	}
-	for _, k := range n.required {
-		if _, ok := obj[k]; !ok {
-			return fmt.Errorf("%s lacks %q", at, k)
-		}
-	}
-	for k, val := range obj {
-		sub, ok := n.properties[k]
-		if !ok {
-			if n.closed {
-				return fmt.Errorf("%s holds the unknown key %q", at, k)
-			}
-			continue
-		}
-		if err := sub.conform(val, at+"."+k); err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-func (n *schemaNode) conformArray(v any, at string) error {
-	arr, ok := v.([]any)
-	if !ok {
-		return fmt.Errorf("%s is no array", at)
-	}
-	if len(arr) < n.minItems {
-		return fmt.Errorf("%s holds %d items, fewer than %d", at, len(arr), n.minItems)
-	}
-	for i, val := range arr {
-		if err := n.items.conform(val, fmt.Sprintf("%s[%d]", at, i)); err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-func (n *schemaNode) conformString(v any, at string) error {
-	s, ok := v.(string)
-	if !ok {
-		return fmt.Errorf("%s is no string", at)
-	}
-	if utf8.RuneCountInString(s) < n.minLength {
-		return fmt.Errorf("%s is shorter than %d characters", at, n.minLength)
-	}
-	if n.enum != nil && !slices.Contains(n.enum, s) {
-		return fmt.Errorf("%s is %q, none of %q", at, s, n.enum)
-	}
-	return nil
+	return readExportFile(m.dir, c.Code+".json")
 }
