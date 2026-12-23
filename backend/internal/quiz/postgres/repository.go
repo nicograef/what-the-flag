@@ -44,9 +44,10 @@ func (r *Repository) CreateRun(ctx context.Context, run quiz.Run) error {
 	})
 }
 
-// InRun calls fn in one transaction with the run row locked FOR UPDATE; fn's error rolls it back.
+// InRun calls fn in one transaction with the run row locked FOR UPDATE; an error or panic in fn rolls it back.
 func (r *Repository) InRun(ctx context.Context, id quiz.RunID, fn func(quiz.UnitOfWork) error) error {
-	return r.inTx(ctx, func(q *db.Queries) error {
+	return pgx.BeginFunc(ctx, r.db, func(tx pgx.Tx) error {
+		q := db.New(tx)
 		run, err := loadRun(ctx, q, id)
 		if err != nil {
 			return err
@@ -57,27 +58,6 @@ func (r *Repository) InRun(ctx context.Context, id quiz.RunID, fn func(quiz.Unit
 		}
 		return fn(u)
 	})
-}
-
-// inTx calls fn in one transaction, which fn's error rolls back.
-func (r *Repository) inTx(ctx context.Context, fn func(*db.Queries) error) (err error) {
-	tx, err := r.db.Begin(ctx)
-	if err != nil {
-		return fmt.Errorf("begin: %w", err)
-	}
-	defer func() {
-		if err != nil {
-			// The rollback error adds nothing to err, which already explains the failure.
-			_ = tx.Rollback(ctx)
-		}
-	}()
-	if err := fn(db.New(tx)); err != nil {
-		return err
-	}
-	if err := tx.Commit(ctx); err != nil {
-		return fmt.Errorf("commit: %w", err)
-	}
-	return nil
 }
 
 func loadRun(ctx context.Context, q *db.Queries, id quiz.RunID) (*quiz.Run, error) {
