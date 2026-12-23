@@ -291,6 +291,36 @@ it("answers nothing when the time runs out", async () => {
   ).toBeInTheDocument();
 });
 
+it("shows the result once the grace is over after a failed timeout answer", async () => {
+  const { api, ids } = await startPlaying();
+  api.failOnce(`POST /api/runs/${ids.runId}/answers`, 500, "internal");
+
+  await advance(15_000);
+  await advance(100);
+  expect(screen.getByRole("alert")).toHaveTextContent(
+    "Auf dem Server ist ein Fehler aufgetreten.",
+  );
+  await advance(2500);
+
+  expect(
+    screen.getByRole("heading", { name: "0 richtig in Folge" }),
+  ).toBeInTheDocument();
+  expect(answers(api)).toEqual([{ position: 0, option: null }]);
+});
+
+it("holds the full reveal of an answer given inside the grace", async () => {
+  const { api, ids } = await startPlaying();
+  api.failOnce(`POST /api/runs/${ids.runId}/answers`, 500, "internal");
+  await advance(15_000);
+  await advance(1800);
+
+  fireEvent.click(screen.getByRole("button", { name: "Deutschland" }));
+  await advance(500);
+
+  expect(screen.getByText("Richtig!")).toBeInTheDocument();
+  expect(routeCalls(api, `GET /api/runs/${ids.runId}`)).toBe(1);
+});
+
 it("shows the resume banner on a reload mid-question", async () => {
   const setNow = clock(1_000);
   await startPlaying(sampleQuestions, { remainingMs: 5_000 });

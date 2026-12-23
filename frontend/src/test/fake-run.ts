@@ -68,6 +68,8 @@ interface RunRecord {
   } | null;
   /** Each resolved position's outcome, which a repeated answer gets back, as the server does. */
   outcomes: Map<number, { [key: string]: Json }>;
+  /** The open question's position and the `performance.now()` instant of its first read. */
+  served: { position: number; at: number } | null;
 }
 
 /** The `GET /api/me` body for a visitor the server does not know. */
@@ -79,7 +81,8 @@ export const unknownPlayer: { [key: string]: Json } = {
 };
 
 const fakeShareId = "00000000-0000-4000-8000-0000000000aa";
-const serverNow = "2026-01-01T12:00:00.000000Z";
+const servedAt = Date.parse("2026-01-01T12:00:00Z");
+const graceMs = 2000;
 
 function runId(n: number): string {
   return `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
@@ -97,7 +100,7 @@ export function fakeRun(
 ): { runId: string; shareId: string } {
   const { remainingMs = 15_000, globalRank = 1, tooFast = false } = options;
   const runs: RunRecord[] = [];
-  const deadline = new Date(Date.parse(serverNow) + remainingMs).toISOString();
+  const deadline = new Date(servedAt + remainingMs).toISOString();
 
   function at(position: number): FakeQuestion {
     const question = questions[position % questions.length];
@@ -109,12 +112,25 @@ export function fakeRun(
     return { type: q.type, prompt: q.prompt, options: q.options };
   }
 
+  /** The time since the open question's first read; past the grace it ends the run, as the server does. */
+  function clockRun(run: RunRecord): number {
+    if (run.served?.position !== run.score) {
+      run.served = { position: run.score, at: performance.now() };
+    }
+    const elapsed = performance.now() - run.served.at;
+    if (elapsed > remainingMs + graceMs) {
+      run.ended ??= { reason: "timeout", chosen: null };
+    }
+    return elapsed;
+  }
+
   function state(run: RunRecord): Json {
+    const elapsed = clockRun(run);
     const base = {
       id: run.id,
       name: run.name,
       score: run.score,
-      serverNow,
+      serverNow: new Date(servedAt + elapsed).toISOString(),
     };
     if (!run.ended) {
       return {
@@ -125,7 +141,7 @@ export function fakeRun(
           position: run.score,
           deadline,
           limitMs: 15_000,
-          graceMs: 2000,
+          graceMs,
         },
         result: null,
       };
@@ -214,6 +230,7 @@ export function fakeRun(
       score: 0,
       ended: null,
       outcomes: new Map(),
+      served: null,
     };
     runs.push(run);
     api.respond(`GET /api/runs/${run.id}`, () => state(run));

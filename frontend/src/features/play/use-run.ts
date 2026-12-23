@@ -33,6 +33,8 @@ const missRevealMs = 1300;
 const slowNextMs = 500;
 /** The waits between retries of an answer lost to the network. */
 const backoffMs = [500, 1000, 2000];
+/** How long past the grace a failed timeout reads the run. */
+const graceMarginMs = 100;
 
 function runQueryOptions(api: ApiClient, runId: string, enabled: boolean) {
   return queryOptions({
@@ -129,6 +131,10 @@ export function useRun(runId: string): UseRun {
   const cutoff = useRef(Infinity);
   /** Ends the running back-off wait early. */
   const wake = useRef<(() => void) | null>(null);
+  /** The refetch after a failed timeout, which waits for the grace to end. */
+  const lateRefetch = useRef<ReturnType<typeof setTimeout> | undefined>(
+    undefined,
+  );
   /** Set once the run screen unmounts: a lost answer then stops retrying. */
   const unmounted = useRef(false);
   useEffect(() => {
@@ -136,12 +142,11 @@ export function useRun(runId: string): UseRun {
     return () => {
       unmounted.current = true;
       wake.current?.();
+      clearTimeout(lateRefetch.current);
     };
   }, []);
 
   const mutation = useMutation({
-    // Offline, an answer fails and retries here instead of pausing until the browser is online.
-    networkMode: "always",
     mutationFn: async (body: { position: number; option: number | null }) => {
       try {
         for (let attempt = 0; ; attempt++) {
@@ -177,11 +182,22 @@ export function useRun(runId: string): UseRun {
       }
     },
     onSuccess: setReveal,
-    onError: (_err, { position }) => {
+    onError: (_err, { position, option }) => {
       // The answer did not count, so the question takes another one.
       if (latch.current === position) latch.current = null;
-      // A 409 means the server has an answer already: a lost response or another tab. The fresh state shows it.
-      void refetch();
+      if (option !== null) {
+        // A 409 means the server has an answer already: a lost response or another tab. The fresh state shows it.
+        void refetch();
+        return;
+      }
+      if (unmounted.current) return;
+      // The server ends a run only after the grace, so an earlier read still shows the open question.
+      lateRefetch.current = setTimeout(
+        () => {
+          if (latch.current === null) void refetch();
+        },
+        Math.max(0, cutoff.current - performance.now() + graceMarginMs),
+      );
     },
   });
 
