@@ -1,8 +1,7 @@
 package content
 
 import (
-	"encoding/json"
-	jsonv2 "encoding/json/v2"
+	"encoding/json/v2"
 	"errors"
 	"fmt"
 	"io/fs"
@@ -96,15 +95,6 @@ func checkHash(name, what string, it Item, stored string) error {
 		return fmt.Errorf("%s: %s: hash %q is not the %s's hash %q", name, it.ID, stored, what, h)
 	}
 	return nil
-}
-
-// marshalIndented renders v as two-space indented JSON with a trailing newline.
-func marshalIndented(v any) ([]byte, error) {
-	raw, err := json.MarshalIndent(v, "", "  ")
-	if err != nil {
-		return nil, err
-	}
-	return append(raw, '\n'), nil
 }
 
 // Load reads every content file from a file system rooted at the repository, for readers of the committed state.
@@ -233,7 +223,7 @@ func ReadStrict(fsys fs.FS, name string, v any) error {
 	if err != nil {
 		return err
 	}
-	if err := jsonv2.Unmarshal(raw, v, jsonv2.RejectUnknownMembers(true)); err != nil {
+	if err := json.Unmarshal(raw, v, json.RejectUnknownMembers(true)); err != nil {
 		return fmt.Errorf("%s: %w", name, err)
 	}
 	return nil
@@ -248,7 +238,7 @@ func MarshalItems(items []Item) ([]byte, error) {
 	for i, it := range sorted {
 		file.Items[i] = it.json()
 	}
-	return marshalIndented(file)
+	return MarshalUnescaped(file)
 }
 
 // MarshalDrafted renders the drafted file: its drafts sorted by id, each with its hash, and the calls map.
@@ -264,5 +254,5 @@ func MarshalDrafted(drafts []Draft, calls map[string]CallRecord) ([]byte, error)
 	for i, d := range sorted {
 		file.Items[i] = draftJSON{itemJSON: d.json(), Refs: d.Refs, Lead: d.Lead, Model: d.Model, Contract: d.Contract}
 	}
-	return marshalIndented(file)
+	return MarshalUnescaped(file)
 }

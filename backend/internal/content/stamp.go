@@ -134,27 +134,18 @@ func checkEdit(j Judgement, rs Resolved, cat *country.Catalogue) []string {
 	return reasons
 }
 
-// MarshalCurated replaces the judgements of a curated file, sorted by id, and writes every other top-level key back
-// unchanged. It keeps &, < and > as typed.
+// MarshalCurated replaces the judgements of a curated file, in the order given, and writes every other top-level key
+// back unchanged. It keeps &, < and > as typed.
 func MarshalCurated(current []byte, judgements []Judgement) ([]byte, error) {
 	var file map[string]json.RawMessage
 	if err := json.Unmarshal(current, &file); err != nil {
 		return nil, fmt.Errorf("the curated file: %w", err)
 	}
-	if file == nil {
-		file = map[string]json.RawMessage{}
-	}
-	sorted := slices.SortedStableFunc(slices.Values(judgements), func(a, b Judgement) int { return strings.Compare(a.ID, b.ID) })
-	if sorted == nil {
-		sorted = []Judgement{}
-	}
-	var list bytes.Buffer
-	enc := json.NewEncoder(&list)
-	enc.SetEscapeHTML(false)
-	if err := enc.Encode(sorted); err != nil {
+	list, err := MarshalUnescaped(judgements)
+	if err != nil {
 		return nil, err
 	}
-	file["judgements"] = list.Bytes()
+	file["judgements"] = list
 	return MarshalUnescaped(file)
 }
 
