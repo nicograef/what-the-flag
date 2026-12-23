@@ -46,18 +46,24 @@ ACTIONLINT_IMAGE := rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47e
 
 # The selector runs in the recipe, not in $(shell): its failure then stops make.
 # A green run on a clean tree stamps HEAD; scripts/pre-push.sh then pushes that commit ungated.
-STAMP_CHECK = [ -n "$$(git status --porcelain)" ] || git rev-parse HEAD > "$$(git rev-parse --git-path check-stamp)"
+# It stamps only the HEAD it started on. `make -n` runs these recipes too, as they name $(MAKE), and must not stamp.
+CLEAN_HEAD = $$([ -n "$$(git status --porcelain)" ] || git rev-parse HEAD)
+DRY_RUN_FLAG = $(findstring n,$(firstword -$(MAKEFLAGS)))
+STAMP_CHECK = [ -n "$(DRY_RUN_FLAG)" ] || [ -z "$$head" ] || [ "$$head" != "$(CLEAN_HEAD)" ] || \
+	  echo "$$head" > "$$(git rev-parse --git-path check-stamp)"
 check:         ## Run the checks of the areas changed since origin/main, dirty tree and untracked files included
-	@areas="$$(scripts/changed-areas.sh)" || exit 1; \
+	@head="$(CLEAN_HEAD)"; \
+	areas="$$(scripts/changed-areas.sh)" || exit 1; \
 	targets="$$(for a in $$areas; do printf 'check-%s ' "$$a"; done)"; \
 	echo "check: $${targets:-no area changed}"; \
 	if [ -n "$$areas" ]; then $(MAKE) --no-print-directory $$targets || exit 1; fi; \
 	$(STAMP_CHECK)
 
 check-all:     ## Run the checks of every area; the gate for critical changes and releases
-	@areas="$$(scripts/changed-areas.sh --list)" || exit 1; \
-	$(MAKE) --no-print-directory $$(for a in $$areas; do printf 'check-%s ' "$$a"; done)
-	@$(STAMP_CHECK)
+	@head="$(CLEAN_HEAD)"; \
+	areas="$$(scripts/changed-areas.sh --list)" || exit 1; \
+	$(MAKE) --no-print-directory $$(for a in $$areas; do printf 'check-%s ' "$$a"; done) || exit 1; \
+	$(STAMP_CHECK)
 
 # The prose scan runs a handbook clone's script; CI's docs job checks one out and passes its path.
 HANDBOOK ?= $(HOME)/r/handbook
