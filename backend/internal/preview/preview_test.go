@@ -63,7 +63,7 @@ func TestStrings(t *testing.T) {
 		{German, "Mia fordert dich heraus", "Du wirst herausgefordert", "in Folge"},
 		{English, "Mia challenges you", "You are challenged", "in a row"},
 	} {
-		_, s := textsFor(tt.locale)
+		s := localeTexts[tt.locale]
 		got := []string{s.Dare("Mia"), s.DareNameless, s.InARow}
 		want := []string{tt.dare, tt.nameless, tt.row}
 		for i := range want {

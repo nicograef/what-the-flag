@@ -48,11 +48,3 @@ var localeTexts = map[Locale]texts{
 		OGLocale: "en_US",
 	},
 }
-
-// textsFor returns locale and its texts, or German and its texts for a locale without any.
-func textsFor(locale Locale) (Locale, texts) {
-	if t, ok := localeTexts[locale]; ok {
-		return locale, t
-	}
-	return German, localeTexts[German]
-}
