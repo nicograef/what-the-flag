@@ -38,17 +38,14 @@ type HeritageRow struct {
 	Code string
 	Site string // QID
 	// Label holds the site's de and en labels, empty where Wikidata has none.
-	Label country.Names
-	// Article holds the titles of the site's de and en Wikipedia articles, empty where it has none.
-	Article   country.Names
+	Label     country.Names
 	Sitelinks int
 }
 
-// SitelinkRow is a country's Wikidata item and the titles of its de and en Wikipedia articles.
+// SitelinkRow is a country's Wikidata item.
 type SitelinkRow struct {
-	Code    string
-	Item    string // QID
-	Article country.Names
+	Code string
+	Item string // QID
 }
 
 // Ref is a statement ref: a Wikidata subject entity, a property and the value it holds, a QID or a literal.
@@ -72,9 +69,7 @@ func readHeritage(fsys fs.FS) ([]HeritageRow, error) {
 	}
 	rows := make([]HeritageRow, len(records))
 	for i, rec := range records {
-		row := HeritageRow{
-			Code: rec[0], Label: country.Names{En: rec[2], De: rec[3]}, Article: country.Names{De: rec[4], En: rec[5]},
-		}
+		row := HeritageRow{Code: rec[0], Label: country.Names{En: rec[2], De: rec[3]}}
 		if row.Site, err = EntityRow(heritagePath, i, rec[0], "site", rec[1]); err != nil {
 			return nil, err
 		}
@@ -94,7 +89,7 @@ func readSitelinks(fsys fs.FS) ([]SitelinkRow, error) {
 	rows := make([]SitelinkRow, len(records))
 	seen := map[string]bool{}
 	for i, rec := range records {
-		row := SitelinkRow{Code: rec[0], Article: country.Names{De: rec[2], En: rec[3]}}
+		row := SitelinkRow{Code: rec[0]}
 		if row.Item, err = EntityRow(SitelinksPath, i, rec[0], "item", rec[1]); err != nil {
 			return nil, err
 		}
