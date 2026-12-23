@@ -1,8 +1,8 @@
 package content
 
 import (
-	"bytes"
 	"encoding/json"
+	jsonv2 "encoding/json/v2"
 	"errors"
 	"fmt"
 	"io/fs"
@@ -227,19 +227,14 @@ func ReadDrafted(fsys fs.FS) ([]Draft, map[string]CallRecord, error) {
 	return drafts, file.Calls, nil
 }
 
-// ReadStrict decodes a JSON file into v and rejects unknown fields and trailing data.
+// ReadStrict decodes a JSON file into v and rejects unknown fields, duplicate keys and trailing data.
 func ReadStrict(fsys fs.FS, name string, v any) error {
 	raw, err := fs.ReadFile(fsys, name)
 	if err != nil {
 		return err
 	}
-	dec := json.NewDecoder(bytes.NewReader(raw))
-	dec.DisallowUnknownFields()
-	if err := dec.Decode(v); err != nil {
+	if err := jsonv2.Unmarshal(raw, v, jsonv2.RejectUnknownMembers(true)); err != nil {
 		return fmt.Errorf("%s: %w", name, err)
-	}
-	if dec.More() {
-		return fmt.Errorf("%s: data after the top-level value", name)
 	}
 	return nil
 }
