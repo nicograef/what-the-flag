@@ -52,6 +52,8 @@ cleanup() {
 }
 trap cleanup EXIT
 
+# At 0 the prune would delete the dump this run writes.
+[[ "$RETENTION_DAYS" =~ ^[1-9][0-9]*$ ]] || error "RETENTION_DAYS must be a whole number of 1 or more: $RETENTION_DAYS"
 command -v docker >/dev/null 2>&1      || error "docker is not installed."
 docker compose version >/dev/null 2>&1 || error "docker compose plugin is not installed."
 
