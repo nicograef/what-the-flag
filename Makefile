@@ -45,18 +45,21 @@ ACTIONLINT_IMAGE := rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47e
 .PHONY: check check-all check-docs check-ci check-e2e hooks
 
 # The selector runs in the recipe, not in $(shell): its failure then stops make.
+# A green run on a clean tree stamps HEAD; scripts/pre-push.sh then pushes that commit ungated.
 check:         ## Run the checks of the areas changed since origin/main, dirty tree and untracked files included
 	@areas="$$(scripts/changed-areas.sh)" || exit 1; \
 	targets="$$(for a in $$areas; do printf 'check-%s ' "$$a"; done)"; \
 	echo "check: $${targets:-no area changed}"; \
-	[ -z "$$areas" ] || $(MAKE) --no-print-directory $$targets
+	if [ -n "$$areas" ]; then $(MAKE) --no-print-directory $$targets || exit 1; fi; \
+	[ -n "$$(git status --porcelain)" ] || git rev-parse HEAD > "$$(git rev-parse --git-path check-stamp)"
 
 check-all:     ## Run the checks of every area; the gate for critical changes and releases
 	@areas="$$(scripts/changed-areas.sh --list)" || exit 1; \
 	$(MAKE) --no-print-directory $$(for a in $$areas; do printf 'check-%s ' "$$a"; done)
 
-# The prose scan needs HANDBOOK, the path of a handbook clone; CI's docs job checks one out.
-check-docs:    ## Docs: prettier, prose caps and history words of the Markdown (prose scan needs HANDBOOK)
+# The prose scan runs a handbook clone's script; CI's docs job checks one out and passes its path.
+HANDBOOK ?= $(HOME)/r/handbook
+check-docs:    ## Docs: prettier, prose caps and history words of the Markdown (prose scan needs a handbook clone)
 	cd $(FRONTEND_DIR) && pnpm install --frozen-lockfile
 	cd $(FRONTEND_DIR) && pnpm exec prettier --check ../*.md ../docs
 	@if [ -x "$(HANDBOOK)/plugin/scripts/check-docs.sh" ]; then \
@@ -103,8 +106,9 @@ check-backend: be-preflight data-check ## Backend: Go gate (modules, generated c
 	cd $(BACKEND_DIR) && go build ./...
 	cd $(BACKEND_DIR) && go test -shuffle=on -race ./...
 
+# The scan runs on the Go release go.mod names: a newer local one hides its standard-library advisories.
 be-audit:      ## Backend: vulnerabilities the module's code can reach
-	cd $(BACKEND_DIR) && go tool govulncheck ./...
+	cd $(BACKEND_DIR) && GOTOOLCHAIN="go$$(go list -m -f '{{.GoVersion}}')" go tool govulncheck ./...
 
 .PHONY: be-integration
 
@@ -200,11 +204,7 @@ prod-down:     ## Stop production stack
 prod-logs:     ## Follow production logs
 	$(COMPOSE_PROD) logs -f
 
-.PHONY: prod-migrate prod-stats prod-hide
-
-# The `migrate` service's entrypoint holds the database URL, so ARGS replace only `up`.
-prod-migrate:  ## Run golang-migrate on the production database (ARGS="version", default up)
-	$(COMPOSE_PROD) run --rm migrate $(or $(ARGS),up)
+.PHONY: prod-stats prod-hide
 
 prod-stats:    ## Print the owner statistics of database/stats.sql from production
 	$(PSQL_PROD) < database/stats.sql
@@ -264,7 +264,7 @@ hide:          ## Hide every run of a run's or share's player from the leaderboa
 # Every documented target stands in exactly one CLASS_* list, and `make help` prints the
 # lists as its sections. A target in none prints under UNCLASSIFIED.
 CLASS_developer := db be fe check-backend check-database be-audit be-integration data data-check data-review content-judge content-draft content-export content-ingest content-count check-frontend fe-audit check check-all check-docs check-ci check-e2e hooks e2e up down logs db-shell db-migrate stats hide help
-CLASS_production := prod-deploy prod-down prod-logs prod-migrate prod-stats prod-hide prod-ship
+CLASS_production := prod-deploy prod-down prod-logs prod-stats prod-hide prod-ship
 
 HELP_WIDTH ?= 96
 

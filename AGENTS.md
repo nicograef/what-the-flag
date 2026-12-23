@@ -11,7 +11,7 @@ A Go backend on Postgres serves a React SPA through a Caddy edge.
 Local stack in start order: `make db`, `make db-migrate`, `make be`, `make fe`. `make help` lists every target.
 Run `make hooks` once per clone.
 
-Gate: `make check` runs the areas `scripts/areas` selects for the change; the pre-push hook runs it.
+Gate: `make check` runs the areas `scripts/areas` selects for the change; the pre-push hook runs it before a push to `main`.
 `make check-all` runs every area and the audits, for a critical change.
 
 ## Layout
