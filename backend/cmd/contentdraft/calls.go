@@ -13,8 +13,6 @@ import (
 	"github.com/nicograef/what-the-flag/internal/country"
 )
 
-const maxCalls = 200
-
 // propertyLabels names each property a statement holds, so the model reads what a ref says.
 var propertyLabels = map[string]string{
 	content.PropHighestPoint: "highest point",
@@ -51,9 +49,6 @@ type call struct {
 func planCalls(files content.Files, cat *country.Catalogue, scope []string, redraft bool) (calls, skipped []call, err error) {
 	if len(scope) == 0 {
 		return nil, nil, errors.New("the scope names no country code")
-	}
-	if len(scope) > maxCalls {
-		return nil, nil, fmt.Errorf("the scope holds %d countries; a batch makes at most %d calls", len(scope), maxCalls)
 	}
 	pool := map[string]country.Country{}
 	for _, c := range cat.Pool() {

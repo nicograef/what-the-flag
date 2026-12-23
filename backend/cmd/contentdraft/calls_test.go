@@ -1,7 +1,6 @@
 package main
 
 import (
-	"fmt"
 	"slices"
 	"strings"
 	"testing"
@@ -49,24 +48,11 @@ func byCode(calls []call, code string) call {
 }
 
 func TestPlanCalls(t *testing.T) {
-	t.Run("scope over 200 calls fails", testPlanScopeOver200CallsFails)
 	t.Run("covered anchors reach the call", testPlanCoveredAnchorsReachTheCall)
 	t.Run("unchanged inputs hash skips", testPlanUnchangedInputsHashSkips)
 	t.Run("redraft plans an unchanged call", testPlanRedraftPlansAnUnchangedCall)
 	t.Run("judging a draft leaves the hash unchanged", testPlanJudgingADraftLeavesTheHashUnchanged)
 	t.Run("changed lead changes only its country's hash", testPlanChangedLeadChangesOnlyItsCountrySHash)
-}
-
-func testPlanScopeOver200CallsFails(t *testing.T) {
-	files, cat := planFixture()
-	scope := make([]string, 0, 201)
-	for i := range 201 {
-		scope = append(scope, fmt.Sprintf("%c%c", 'A'+i/26, 'A'+i%26))
-	}
-	_, _, err := planCalls(files, cat, scope, false)
-	if err == nil || !strings.Contains(err.Error(), "at most 200 calls") {
-		t.Fatalf("err = %v, want the 200-call cap", err)
-	}
 }
 
 func testPlanCoveredAnchorsReachTheCall(t *testing.T) {
