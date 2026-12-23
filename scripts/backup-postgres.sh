@@ -8,6 +8,7 @@
 # Cron runs the clone's own copy, so `git pull` keeps it current (the handbook's guides/backup-restore.md, Daily backup).
 # BACKUP_PING_URL (dead-man's switch) comes from COMPOSE_DIR's .env and is pinged only after a verified backup;
 # set but empty in the environment, as prod-init.sh does, it skips the ping.
+# A failure posts its error line to <URL>/fail, which alerts at once.
 
 set -euo pipefail
 # Dumps hold every row of the database; keep them owner-only.
@@ -28,7 +29,8 @@ NC='\033[0m'
 
 log()   { echo -e "${GREEN}[INFO]${NC}  $*"; }
 warn()  { echo -e "${YELLOW}[WARN]${NC}  $*"; }
-error() { echo -e "${RED}[ERROR]${NC} $*" >&2; exit 1; }
+FAILURE=""   # the error line the EXIT trap posts to <URL>/fail
+error() { FAILURE="$*"; echo -e "${RED}[ERROR]${NC} $*" >&2; exit 1; }
 
 # Cron runs with a bare environment. Only this one key is parsed; sourcing would execute the file as shell code.
 [[ -d "$COMPOSE_DIR" ]] || error "COMPOSE_DIR not found: $COMPOSE_DIR"
@@ -39,6 +41,16 @@ if [[ -z "${BACKUP_PING_URL+set}" ]]; then
   BACKUP_PING_URL="${BACKUP_PING_URL#[\"\']}"
   BACKUP_PING_URL="${BACKUP_PING_URL%[\"\']}"
 fi
+
+temp_file=""
+cleanup() {
+  local rc=$?
+  rm -f "$temp_file"
+  if (( rc != 0 )) && [[ -n "$BACKUP_PING_URL" ]]; then
+    curl -fsS --max-time 10 --data-raw "${FAILURE:-backup-postgres.sh failed with exit $rc}" "$BACKUP_PING_URL/fail" >/dev/null || true
+  fi
+}
+trap cleanup EXIT
 
 command -v docker >/dev/null 2>&1      || error "docker is not installed."
 docker compose version >/dev/null 2>&1 || error "docker compose plugin is not installed."
@@ -51,9 +63,6 @@ cd "$COMPOSE_DIR"
 timestamp="$(date +%Y%m%d-%H%M%S)"
 final_file="$BACKUP_DIR/backup-$timestamp.dump"
 temp_file="$BACKUP_DIR/.backup-$timestamp.dump.tmp"
-
-cleanup() { rm -f "$temp_file"; }
-trap cleanup EXIT
 
 # Single-quote the inner command so POSTGRES_* expand inside the container, not on
 # the host. -T disables the pseudo-TTY so the binary dump is not CR/LF-corrupted.
@@ -76,7 +85,8 @@ log "Verified backup written: $final_file"
 [[ -z "$BACKUP_RESULT_FILE" ]] || printf '%s\n' "$final_file" > "$BACKUP_RESULT_FILE"
 
 log "Pruning backups older than $RETENTION_DAYS days…"
-find "$BACKUP_DIR" -maxdepth 1 -name 'backup-*.dump' -mtime +"$RETENTION_DAYS" -delete
+# -mtime +N matches N+1 whole days or more, so N-1 prunes at RETENTION_DAYS.
+find "$BACKUP_DIR" -maxdepth 1 -name 'backup-*.dump' -mtime +$((RETENTION_DAYS - 1)) -delete
 
 if [[ -z "$BACKUP_PING_URL" ]]; then
   warn "BACKUP_PING_URL unset — skipping success ping."

@@ -73,7 +73,8 @@ cd "$(git rev-parse --show-toplevel)"
 
 BRANCH="$(git rev-parse --abbrev-ref HEAD)"
 [[ "$BRANCH" == main ]] || error "must be on main (currently on $BRANCH)"
-git diff --quiet HEAD -- "$PROD_FILE" || error "$PROD_FILE has uncommitted changes; commit or drop them first."
+# The whole tree: stage 3's push runs the pre-push gate over it, after the tag is public.
+[[ -z "$(git status --porcelain)" ]] || error "the checkout has uncommitted changes; commit or drop them first."
 [[ "$(grep -cE "$IMAGE_PATTERN" "$PROD_FILE")" == 3 ]] || error "$PROD_FILE does not pin exactly three app images."
 
 if git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then

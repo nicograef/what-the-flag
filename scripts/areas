@@ -19,5 +19,5 @@ frontend frontend/* backend/internal/contract/testdata/* .node-version
 database database/* docker-compose.prod.yml
 
 # The production stack's other inputs; a backend, frontend or database change runs the e2e job too.
-# LICENSE and NOTICE ship in the backend image.
+# LICENSE and NOTICE ship in the backend and edge images.
 e2e reverse-proxy/* docker-compose.prod.yml docker-compose.e2e.yml scripts/e2e-stack.sh scripts/smoke.sh LICENSE NOTICE
