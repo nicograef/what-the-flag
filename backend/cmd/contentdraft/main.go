@@ -31,11 +31,11 @@ type options struct {
 func parseOptions(args []string) (options, error) {
 	var o options
 	fs := flag.NewFlagSet("contentdraft", flag.ContinueOnError)
-	fs.StringVar(&o.scope, "scope", "", "the country codes of the batch, space-separated")
+	fs.StringVar(&o.scope, "scope", "", "the country codes -export plans, space-separated")
 	fs.StringVar(&o.modelID, "model", "", "the Claude model id -replies stamps on each draft; make content-ingest passes CONTENT_MODEL")
 	fs.StringVar(&o.exportDir, "export", "", "write each call's request to this directory for Claude Code agents")
-	fs.StringVar(&o.repliesDir, "replies", "", "run the agents' replies in this directory, one <CC>.json per call, through the batch")
-	fs.BoolVar(&o.redraft, "redraft", false, "plan every scope country, also one whose inputs are unchanged since its recorded call")
+	fs.StringVar(&o.repliesDir, "replies", "", "ingest the agents' replies in this -export directory, one <CC>.json per call")
+	fs.BoolVar(&o.redraft, "redraft", false, "export every scope country, also one whose inputs are unchanged since its recorded call")
 	fs.BoolVar(&o.count, "count", false, "print each pool country's shipped facts and the codes below -min")
 	fs.IntVar(&o.minFacts, "min", 3, "the fewest shipped facts -count accepts per country")
 	fs.StringVar(&o.root, "root", "..", "the repository root")
@@ -54,6 +54,10 @@ func (o options) combine() error {
 		return errors.New("-count reads the shipped facts, so it takes no batch flag")
 	case !o.count && (o.exportDir == "") == (o.repliesDir == ""):
 		return errors.New("name exactly one of -export, -replies and -count")
+	case o.exportDir != "" && strings.TrimSpace(o.scope) == "":
+		return errors.New("-scope: no country code")
+	case o.repliesDir != "" && (o.scope != "" || o.redraft):
+		return errors.New("-replies takes the scope and redraft of its export, so it takes neither flag")
 	case o.repliesDir != "" && o.modelID == "":
 		return errors.New("-model: no model id")
 	}
@@ -81,21 +85,14 @@ func run(args []string, w io.Writer) error {
 	if o.count {
 		return printCounts(w, cat, content.Resolve(files, cat).Facts, o.minFacts)
 	}
+	if o.repliesDir != "" {
+		return ingest(w, o.repliesDir, o.modelID, files, cat, saveDrafted(r))
+	}
 	calls, skipped, err := planCalls(files, cat, strings.Fields(o.scope), o.redraft)
 	if err != nil {
 		return err
 	}
-	if o.exportDir != "" {
-		return export(w, o.exportDir, calls, skipped, o.redraft)
-	}
-	replies, err := newReplyFiles(o.repliesDir, calls, skipped, o.redraft)
-	if err != nil {
-		return err
-	}
-	if err := printSkipped(w, skipped); err != nil {
-		return err
-	}
-	return runBatch(w, replies.draft, o.modelID, files, calls, saveDrafted(r))
+	return export(w, o.exportDir, calls, skipped, o.redraft)
 }
 
 func saveDrafted(r *os.Root) func([]byte) error {

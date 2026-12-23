@@ -3,7 +3,6 @@ package main
 import (
 	"crypto/sha256"
 	"encoding/hex"
-	"errors"
 	"fmt"
 	"maps"
 	"slices"
@@ -22,15 +21,6 @@ var propertyLabels = map[string]string{
 	content.PropHeritage:     "heritage designation",
 }
 
-// maxTokens is the output budget the export states per call, thinking included.
-const maxTokens = 4000
-
-type request struct {
-	System string
-	User   string
-	Schema map[string]any
-}
-
 type call struct {
 	Code string
 	// Item is the country's Wikidata item; Statements and Leads are the ones the call sends.
@@ -39,7 +29,7 @@ type call struct {
 	Leads      []content.Lead
 	// Covered holds the anchors a derived fact or a judged draft already covers, sorted.
 	Covered []string
-	Request request
+	User    string
 	// InputsHash is the SHA-256 over the contract version and everything the call sends but the judged drafts, so
 	// judging a draft never re-calls its country and replaces its unjudged drafts.
 	InputsHash string
@@ -47,9 +37,6 @@ type call struct {
 
 // planCalls splits off, unless redraft, the calls whose inputs hash equals the one the drafted file records.
 func planCalls(files content.Files, cat *country.Catalogue, scope []string, redraft bool) (calls, skipped []call, err error) {
-	if len(scope) == 0 {
-		return nil, nil, errors.New("the scope names no country code")
-	}
 	pool := map[string]country.Country{}
 	for _, c := range cat.Pool() {
 		pool[c.Code] = c
@@ -72,8 +59,7 @@ func planCalls(files content.Files, cat *country.Catalogue, scope []string, redr
 		seen[code] = true
 		leads := content.CountryLeads(files, code, items[code])
 		cl := call{Code: code, Item: items[code], Statements: statements[code], Leads: leads, Covered: covered[code]}
-		user := renderInput(c, items[code], statements[code], cl.Covered, leads)
-		cl.Request = request{System: factPrompt, User: user, Schema: factSchema(leadIDs(leads))}
+		cl.User = renderInput(c, items[code], statements[code], cl.Covered, leads)
 		hashed := renderInput(c, items[code], statements[code], derivedCovered[code], leads)
 		sum := sha256.Sum256([]byte(contract + "\x00" + hashed))
 		cl.InputsHash = hex.EncodeToString(sum[:])

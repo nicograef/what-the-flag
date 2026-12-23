@@ -137,19 +137,17 @@ content-judge: ## Stamp judgements in a curated file (STATUS=accepted|rejected|e
 	cd $(BACKEND_DIR) && go run ./cmd/importdata -judge="$$STATUS" -ids="$$IDS"
 
 # SCOPE and DIR reach the shell only as quoted variables; a relative DIR is relative to the directory make runs in.
+content-dir = case "$$DIR" in /*) dir="$$DIR" ;; *) dir="$(CURDIR)/$$DIR" ;; esac
+
 # Only a REDRAFT on the make command line redrafts; one from .env or the shell environment does not.
-define content-dir
-@test -n "$$SCOPE" && test -n "$$DIR" || { echo 'Error: set SCOPE=<country codes> and DIR=<path>' >&2; exit 1; }
-case "$$DIR" in /*) dir="$$DIR" ;; *) dir="$(CURDIR)/$$DIR" ;; esac; \
-  cd $(BACKEND_DIR) && go run ./cmd/contentdraft -scope="$$SCOPE" \
-  -redraft=$(if $(filter command line,$(origin REDRAFT)),"$$REDRAFT",0) $(1)="$$dir"
-endef
-
 content-export: ## Write each draft call's request to DIR for Claude Code agents (SCOPE=<codes>, DIR=<path>, REDRAFT=1 re-asks unchanged countries)
-	$(call content-dir,-export)
+	@test -n "$$SCOPE" && test -n "$$DIR" || { echo 'Error: set SCOPE=<country codes> and DIR=<path>' >&2; exit 1; }
+	$(content-dir); cd $(BACKEND_DIR) && go run ./cmd/contentdraft -scope="$$SCOPE" \
+	  -redraft=$(if $(filter command line,$(origin REDRAFT)),"$$REDRAFT",0) -export="$$dir"
 
-content-ingest: ## Run the drafted replies in DIR through the batch checks (SCOPE, DIR, REDRAFT as exported)
-	$(call content-dir,-model="$$CONTENT_MODEL" -replies)
+content-ingest: ## Run the agents' replies in the export's DIR through the batch checks (DIR=<path>)
+	@test -n "$$DIR" || { echo 'Error: set DIR=<path>' >&2; exit 1; }
+	$(content-dir); cd $(BACKEND_DIR) && go run ./cmd/contentdraft -model="$$CONTENT_MODEL" -replies="$$dir"
 
 # MIN reaches the shell only as a quoted variable.
 content-count: ## Print each pool country's shipped facts, fewest first, and the codes below MIN (default 3)

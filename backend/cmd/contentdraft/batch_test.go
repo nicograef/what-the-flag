@@ -37,7 +37,7 @@ func batch(t *testing.T, files content.Files, cat *country.Catalogue, scope []st
 	for code, name := range replies {
 		raw[code] = recorded(t, name)
 	}
-	saved, log, runErr := ingest(t, files, calls, agentDir(t, calls, raw, false), false)
+	saved, log, runErr := ingestDir(files, cat, agentDir(t, calls, raw, false))
 	if saved != nil {
 		files.Drafts, files.Calls = readSaved(t, saved)
 	}
@@ -59,10 +59,11 @@ func readSaved(t *testing.T, saved []byte) ([]content.Draft, map[string]content.
 	return drafts, calls
 }
 
-func batchWith(files content.Files, calls []call, draft func(call) ([]byte, error)) ([]byte, string, error) {
+// ingestDir returns the drafted file saved last, nil for none, the log and the error.
+func ingestDir(files content.Files, cat *country.Catalogue, dir string) ([]byte, string, error) {
 	var log strings.Builder
 	var saved []byte
-	err := runBatch(&log, draft, "claude-opus-5-5", files, calls, func(raw []byte) error {
+	err := ingest(&log, dir, "claude-opus-5-5", files, cat, func(raw []byte) error {
 		saved = raw
 		return nil
 	})
@@ -81,15 +82,6 @@ func agentDir(t *testing.T, calls []call, replies map[string]string, redraft boo
 		}
 	}
 	return dir
-}
-
-func ingest(t *testing.T, files content.Files, calls []call, dir string, redraft bool) ([]byte, string, error) {
-	t.Helper()
-	m, err := newReplyFiles(dir, calls, nil, redraft)
-	if err != nil {
-		t.Fatal(err)
-	}
-	return batchWith(files, calls, m.draft)
 }
 
 func recorded(t *testing.T, name string) string {
@@ -119,8 +111,6 @@ func TestDraftBatch(t *testing.T) {
 	t.Run("malformed model reply stops batch", testBatchMalformedModelReplyStopsBatch)
 	t.Run("bad anchor dropped", testBatchBadAnchorDropped)
 	t.Run("redraft keeps judged drafts", testBatchRedraftKeepsJudgedDrafts)
-	t.Run("ingest refuses a redraft mismatch", testBatchIngestRefusesARedraftMismatch)
-	t.Run("ingest scope differs from export", testBatchIngestScopeDiffersFromExport)
 	t.Run("stopped ingest resumes", testBatchStoppedIngestResumes)
 	t.Run("bad reply file stops ingest", testBatchBadReplyFileStopsIngest)
 }
@@ -179,7 +169,7 @@ func testBatchGuardFailureNotWritten(t *testing.T) {
 func testBatchFailedCallStopsBatch(t *testing.T) {
 	files, cat := batchFixture()
 	files, _, _, err := batch(t, files, cat, []string{"ML", "DE"}, map[string]string{"ML": "ml-kept.json", "DE": "de-truncated.json"})
-	if err == nil || !strings.Contains(err.Error(), "the call for DE failed") || !strings.Contains(err.Error(), "the reply does not fit the schema") {
+	if err == nil || !strings.Contains(err.Error(), "the call for DE failed") || !strings.Contains(err.Error(), "DE.json: ") {
 		t.Fatalf("error %v, want DE's call failed on its truncated reply", err)
 	}
 	if _, ok := files.Calls["DE"]; ok {
@@ -213,7 +203,7 @@ func testBatchMalformedModelReplyStopsBatch(t *testing.T) {
 		{reply: `{"drafts": [{"anchor": "P1622", "text": {"de": "Deutschland – Rechtsverkehr."}, "refs": [], "lead": ""}]}`,
 			want: "draft 1 of the reply lacks a de or en text"},
 	} {
-		saved, _, err := batchWith(files, de, func(call) ([]byte, error) { return []byte(tt.reply), nil })
+		saved, _, err := ingestDir(files, cat, agentDir(t, de, map[string]string{"DE": tt.reply}, false))
 		if err == nil || !strings.HasPrefix(err.Error(), "the call for DE failed, so the batch stops: ") || !strings.Contains(err.Error(), tt.want) {
 			t.Errorf("reply %.30q: error %v, want DE's call failed: %s", tt.reply, err, tt.want)
 		}
@@ -254,7 +244,7 @@ func testBatchRedraftKeepsJudgedDrafts(t *testing.T) {
 		t.Fatalf("without redraft: %d calls, error %v; want ML skipped", len(calls), err)
 	}
 	calls, _ := mustPlan(t, files, cat, mlScope, true)
-	saved, log, err := ingest(t, files, calls, agentDir(t, calls, map[string]string{"ML": recorded(t, "ml-judged.json")}, true), true)
+	saved, log, err := ingestDir(files, cat, agentDir(t, calls, map[string]string{"ML": recorded(t, "ml-judged.json")}, true))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -268,38 +258,10 @@ func testBatchRedraftKeepsJudgedDrafts(t *testing.T) {
 	wantLogLines(t, log, `anchor "P1622": the anchor is covered`, `anchor "Q9427": the anchor is covered`)
 }
 
-func testBatchIngestRefusesARedraftMismatch(t *testing.T) {
-	files, cat := batchFixture()
-	calls := plan(t, files, cat, mlScope)
-	_, err := newReplyFiles(agentDir(t, calls, nil, false), calls, nil, true)
-	if err == nil || !strings.Contains(err.Error(), "has redraft false, the ingest true") {
-		t.Errorf("error %v, want the mismatch refused", err)
-	}
-}
-
-func testBatchIngestScopeDiffersFromExport(t *testing.T) {
-	for _, tt := range []struct {
-		exported, ingested []string
-		want               string
-	}{
-		{exported: []string{"ML", "DE"}, ingested: mlScope, want: "the scope leaves out DE"},
-		{exported: mlScope, ingested: []string{"ML", "DE"}, want: "does not export DE"},
-	} {
-		files, cat := batchFixture()
-		dir := agentDir(t, plan(t, files, cat, tt.exported), nil, false)
-		_, err := newReplyFiles(dir, plan(t, files, cat, tt.ingested), nil, false)
-		if err == nil || !strings.Contains(err.Error(), tt.want) {
-			t.Errorf("export %v, ingest %v: error %v, want %s", tt.exported, tt.ingested, err, tt.want)
-		}
-	}
-}
-
 func testBatchStoppedIngestResumes(t *testing.T) {
 	files, cat := batchFixture()
-	scope := []string{"ML", "DE"}
-	first := plan(t, files, cat, scope)
-	dir := agentDir(t, first, map[string]string{"ML": recorded(t, "ml-kept.json"), "DE": recorded(t, "de-truncated.json")}, false)
-	saved, _, err := ingest(t, files, first, dir, false)
+	dir := agentDir(t, plan(t, files, cat, []string{"ML", "DE"}), map[string]string{"ML": recorded(t, "ml-kept.json"), "DE": recorded(t, "de-truncated.json")}, false)
+	saved, _, err := ingestDir(files, cat, dir)
 	if err == nil || !strings.Contains(err.Error(), "the call for DE failed") {
 		t.Fatalf("error %v, want DE's call failed on its truncated reply", err)
 	}
@@ -307,15 +269,11 @@ func testBatchStoppedIngestResumes(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(dir, "DE.json"), []byte(`{"drafts": []}`), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	calls, skipped := mustPlan(t, files, cat, scope, false)
-	replies, err := newReplyFiles(dir, calls, skipped, false)
+	saved, log, err := ingestDir(files, cat, dir)
 	if err != nil {
 		t.Fatalf("the resumed ingest: %v", err)
 	}
-	saved, _, err = batchWith(files, calls, replies.draft)
-	if err != nil {
-		t.Fatal(err)
-	}
+	wantLogLines(t, log, "skip ML", "1 replies ingested")
 	if _, records := readSaved(t, saved); len(records) != 2 {
 		t.Errorf("call records %v, want ML's and DE's", records)
 	}
@@ -326,7 +284,7 @@ func testBatchBadReplyFileStopsIngest(t *testing.T) {
 		`"refs": [{"subject": "Q183", "property": "P1622", "value": "Q14565199"}], "lead": ""}]}`
 	files, cat := batchFixture()
 	de := plan(t, files, cat, []string{"DE"})
-	if _, _, err := ingest(t, files, de, agentDir(t, de, map[string]string{"DE": valid}, false), false); err != nil {
+	if _, _, err := ingestDir(files, cat, agentDir(t, de, map[string]string{"DE": valid}, false)); err != nil {
 		t.Fatalf("a reply in the schema failed: %v", err)
 	}
 	for _, tt := range []struct {
@@ -361,7 +319,7 @@ func testBatchBadReplyFileStopsIngest(t *testing.T) {
 			i := slices.IndexFunc(files.Leads, func(l content.Lead) bool { return l.ID == "en:Q183" })
 			files.Leads[i].Text = "Germany is a federal republic in Central Europe."
 		}
-		saved, _, err := ingest(t, files, plan(t, files, cat, []string{"ML", "DE"}), dir, false)
+		saved, _, err := ingestDir(files, cat, dir)
 		if err == nil || !strings.Contains(err.Error(), "the call for DE failed") || !strings.Contains(err.Error(), tt.want) {
 			t.Fatalf("%s: error %v, want DE's call failed: %s", tt.name, err, tt.want)
 		}

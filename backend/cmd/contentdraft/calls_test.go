@@ -64,8 +64,8 @@ func testPlanCoveredAnchorsReachTheCall(t *testing.T) {
 	if want := []string{"P610", "Q1454300", "Q9427"}; !slices.Equal(ml.Covered, want) {
 		t.Errorf("Covered = %v, want %v", ml.Covered, want)
 	}
-	if want := "<covered>P610 Q1454300 Q9427</covered>"; !strings.Contains(ml.Request.User, want) {
-		t.Errorf("the request lacks %q:\n%s", want, ml.Request.User)
+	if want := "<covered>P610 Q1454300 Q9427</covered>"; !strings.Contains(ml.User, want) {
+		t.Errorf("the request lacks %q:\n%s", want, ml.User)
 	}
 }
 

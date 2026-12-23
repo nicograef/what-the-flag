@@ -1,14 +1,12 @@
 package main
 
 import (
-	"encoding/json"
-	"errors"
 	"fmt"
 	"io"
 	"os"
-	"slices"
 
 	"github.com/nicograef/what-the-flag/internal/content"
+	"github.com/nicograef/what-the-flag/internal/country"
 )
 
 // exportedRequest holds a call's request. InputsHash binds the agent's reply to the inputs it was drafted from.
@@ -20,7 +18,6 @@ type exportedRequest struct {
 	System     string         `json:"system"`
 	User       string         `json:"user"`
 	Schema     map[string]any `json:"schema"`
-	MaxTokens  int            `json:"maxTokens"`
 }
 
 // export refuses a directory that holds files, as an old reply there would answer a new request.
@@ -41,10 +38,11 @@ func export(w io.Writer, dir string, calls, skipped []call, redraft bool) error 
 	countries := make([]string, len(calls))
 	for i, c := range calls {
 		countries[i] = c.Code
+		ids := leadIDs(c.Leads)
 		// Unescaped, as the user message is tagged data.
 		raw, err := content.MarshalUnescaped(exportedRequest{
-			Country: c.Code, InputsHash: c.InputsHash, Item: c.Item, LeadIDs: leadIDs(c.Leads),
-			System: c.Request.System, User: c.Request.User, Schema: c.Request.Schema, MaxTokens: maxTokens,
+			Country: c.Code, InputsHash: c.InputsHash, Item: c.Item, LeadIDs: ids,
+			System: factPrompt, User: c.User, Schema: factSchema(ids),
 		})
 		if err != nil {
 			return err
@@ -75,64 +73,24 @@ type exportIndex struct {
 	Redraft   bool     `json:"redraft"`
 }
 
-// replyFiles drafts an ingest's calls from the replies Claude Code agents wrote to <dir>/<CC>.json.
-type replyFiles struct {
-	dir string
-}
-
-// newReplyFiles requires each planned call to be exported and each exported country to be planned or skipped. A
-// skipped one was ingested by an earlier run, so an ingest that stopped resumes from the same export.
-func newReplyFiles(dir string, calls, skipped []call, redraft bool) (replyFiles, error) {
-	var index exportIndex
-	if err := readExport(dir, "index.json", &index); err != nil {
-		return replyFiles{}, err
-	}
-	if index.Redraft != redraft {
-		return replyFiles{}, fmt.Errorf("the export in %s has redraft %t, the ingest %t; ingest as exported", dir, index.Redraft, redraft)
-	}
-	for _, c := range calls {
-		if !slices.Contains(index.Countries, c.Code) {
-			return replyFiles{}, fmt.Errorf("%s does not export %s; ingest the export's scope or re-export", dir, c.Code)
-		}
-	}
-	for _, code := range index.Countries {
-		isCode := func(c call) bool { return c.Code == code }
-		if !slices.ContainsFunc(calls, isCode) && !slices.ContainsFunc(skipped, isCode) {
-			return replyFiles{}, fmt.Errorf("the scope leaves out %s, which %s exports; ingest the export's scope", code, dir)
-		}
-	}
-	return replyFiles{dir: dir}, nil
-}
-
-func readExportFile(dir, name string) ([]byte, error) {
+// ingest plans the calls exported to dir again and runs the replies Claude Code agents wrote to <dir>/<CC>.json
+// through the batch. It skips a country an earlier run ingested, so an ingest that stopped resumes from its export.
+func ingest(w io.Writer, dir, modelID string, files content.Files, cat *country.Catalogue, save func([]byte) error) error {
 	root, err := os.OpenRoot(dir)
-	if err != nil {
-		return nil, err
-	}
-	defer func() { _ = root.Close() }()
-	return root.ReadFile(name)
-}
-
-func readExport(dir, name string, v any) error {
-	raw, err := readExportFile(dir, name)
 	if err != nil {
 		return err
 	}
-	if err := json.Unmarshal(raw, v); err != nil {
-		return fmt.Errorf("%s: %w", name, err)
+	defer func() { _ = root.Close() }()
+	var index exportIndex
+	if err := content.ReadStrict(root.FS(), "index.json", &index); err != nil {
+		return err
 	}
-	return nil
-}
-
-// draft fails when the inputs changed since export, as the reply would be recorded under inputs it was not drafted
-// from.
-func (m replyFiles) draft(c call) ([]byte, error) {
-	var exported exportedRequest
-	if err := readExport(m.dir, c.Code+".request.json", &exported); err != nil {
-		return nil, err
+	calls, skipped, err := planCalls(files, cat, index.Countries, index.Redraft)
+	if err != nil {
+		return err
 	}
-	if exported.InputsHash != c.InputsHash {
-		return nil, errors.New("inputs changed since export; re-export")
+	if err := printSkipped(w, skipped); err != nil {
+		return err
 	}
-	return readExportFile(m.dir, c.Code+".json")
+	return runBatch(w, root.FS(), modelID, files, calls, save)
 }

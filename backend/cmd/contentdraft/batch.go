@@ -1,10 +1,10 @@
 package main
 
 import (
-	"encoding/json/v2"
 	"errors"
 	"fmt"
 	"io"
+	"io/fs"
 	"maps"
 	"regexp"
 	"slices"
@@ -31,11 +31,19 @@ type replyDraft struct {
 	Lead *string `json:"lead"`
 }
 
-// decodeReply fails on a reply an agent must correct, as a dropped draft is recorded and not asked for again.
-func (c call) decodeReply(raw []byte) (reply, error) {
+// readReply fails when the inputs changed since export, as the reply would be recorded under inputs it was not drafted
+// from. It also fails on a reply an agent must correct, as a dropped draft is recorded and not asked for again.
+func (c call) readReply(dir fs.FS) (reply, error) {
+	var exported exportedRequest
+	if err := content.ReadStrict(dir, c.Code+".request.json", &exported); err != nil {
+		return reply{}, err
+	}
+	if exported.InputsHash != c.InputsHash {
+		return reply{}, errors.New("inputs changed since export; re-export")
+	}
 	var r reply
-	if err := json.Unmarshal(raw, &r, json.RejectUnknownMembers(true)); err != nil {
-		return reply{}, fmt.Errorf("the reply does not fit the schema: %w", err)
+	if err := content.ReadStrict(dir, c.Code+".json", &r); err != nil {
+		return reply{}, err
 	}
 	if r.Drafts == nil {
 		return reply{}, errors.New("the reply has no drafts array")
@@ -73,7 +81,7 @@ func (c call) lead(id string) *content.Lead {
 
 // runBatch saves after each call: unjudged drafts give way to the kept ones, judged ones stay, and the calls entry is
 // written even when every draft was dropped. A failed call stops the batch; the finished calls stay recorded.
-func runBatch(w io.Writer, draft func(call) ([]byte, error), modelID string, files content.Files, calls []call, save func([]byte) error) error {
+func runBatch(w io.Writer, dir fs.FS, modelID string, files content.Files, calls []call, save func([]byte) error) error {
 	logf := func(format string, args ...any) { _, _ = fmt.Fprintf(w, format, args...) }
 	curated := curatedIDs(files)
 	drafts := slices.Clone(files.Drafts)
@@ -83,11 +91,7 @@ func runBatch(w io.Writer, draft func(call) ([]byte, error), modelID string, fil
 	}
 	contract := contractVersion()
 	for _, c := range calls {
-		raw, err := draft(c)
-		var rep reply
-		if err == nil {
-			rep, err = c.decodeReply(raw)
-		}
+		rep, err := c.readReply(dir)
 		if err != nil {
 			return fmt.Errorf("the call for %s failed, so the batch stops: %w", c.Code, err)
 		}
@@ -116,7 +120,7 @@ func runBatch(w io.Writer, draft func(call) ([]byte, error), modelID string, fil
 		}
 		logf("call %s: %d drafts kept, %d dropped\n", c.Code, len(kept), len(rep.Drafts)-len(kept))
 	}
-	logf("%d calls made\n", len(calls))
+	logf("%d replies ingested\n", len(calls))
 	return nil
 }
 

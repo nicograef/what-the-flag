@@ -37,10 +37,9 @@ func TestExport(t *testing.T) {
 		var got struct {
 			System, User string
 			Schema       any
-			MaxTokens    int
 		}
 		readJSON(t, dir, c.Code+".request.json", &got)
-		schema, err := json.Marshal(c.Request.Schema)
+		schema, err := json.Marshal(factSchema(leadIDs(c.Leads)))
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -48,11 +47,11 @@ func TestExport(t *testing.T) {
 		if err := json.Unmarshal(schema, &wantSchema); err != nil {
 			t.Fatal(err)
 		}
-		if got.System != c.Request.System || got.User != c.Request.User {
-			t.Errorf("%s: the exported system or user message differs from the planned call's", c.Code)
+		if got.System != factPrompt || got.User != c.User {
+			t.Errorf("%s: the exported system or user message differs from the fact prompt or the planned call's", c.Code)
 		}
-		if !reflect.DeepEqual(got.Schema, wantSchema) || got.MaxTokens != 4000 {
-			t.Errorf("%s: schema %v and max tokens %d, want the planned call's %v and 4000", c.Code, got.Schema, got.MaxTokens, wantSchema)
+		if !reflect.DeepEqual(got.Schema, wantSchema) {
+			t.Errorf("%s: schema %v, want the one over the call's leads %v", c.Code, got.Schema, wantSchema)
 		}
 	}
 }
