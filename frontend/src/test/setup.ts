@@ -7,6 +7,8 @@ import { installMatchMedia, resetMedia } from "@/test/media";
 
 installMatchMedia();
 installDialog();
+// jsdom only logs that `scrollTo` is not implemented.
+window.scrollTo = () => {};
 
 // Testing Library advances fake timers inside waitFor and findBy only where it sees Jest's API.
 Object.assign(globalThis, {

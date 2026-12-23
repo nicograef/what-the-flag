@@ -1,5 +1,5 @@
 import { screen } from "@testing-library/react";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { fakeRun, sampleQuestions, unknownPlayer } from "@/test/fake-run";
 import { FakeApi } from "@/test/fake-api";
 import { renderRoute } from "@/test/render";
@@ -37,4 +37,18 @@ it("credits and privacy: the links show on home and the share page only", async 
   expect(
     screen.queryByRole("link", { name: "Daten & Lizenzen" }),
   ).not.toBeInTheDocument();
+});
+
+it("a followed link opens the new page at its top", async () => {
+  const scrollTo = vi.spyOn(window, "scrollTo").mockReturnValue();
+  const { user } = renderRoute("/", {
+    api: new FakeApi().respond("GET /api/me", unknownPlayer),
+  });
+  expect(scrollTo).not.toHaveBeenCalled();
+
+  await user.click(screen.getByRole("link", { name: "Datenschutz" }));
+
+  await screen.findByRole("heading", { level: 1, name: /Datenschutz/u });
+  expect(scrollTo).toHaveBeenCalledExactlyOnceWith(0, 0);
+  scrollTo.mockRestore();
 });

@@ -1,6 +1,12 @@
-import type { ReactNode } from "react";
+import { useLayoutEffect, type ReactNode } from "react";
 import { cn } from "cn";
-import { Outlet, useMatches } from "react-router";
+import {
+  NavigationType,
+  Outlet,
+  useLocation,
+  useMatches,
+  useNavigationType,
+} from "react-router";
 import { Footer } from "@/app/footer";
 import { Navbar } from "@/app/navbar";
 import { hasTrait } from "@/app/route-traits";
@@ -10,6 +16,14 @@ export function Layout(): ReactNode {
   const handles = useMatches().map((match) => match.handle);
   const playing = hasTrait(handles, "playing");
   const footer = hasTrait(handles, "footer");
+  const { pathname } = useLocation();
+  const navigation = useNavigationType();
+
+  // A new page opens at its top; on back and forward the browser restores the scroll itself.
+  useLayoutEffect(() => {
+    if (navigation !== NavigationType.Pop) window.scrollTo(0, 0);
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- The pathname is the trigger.
+  }, [pathname, navigation]);
 
   return (
     <div className={cn("flex flex-col", playing ? "h-dvh" : "min-h-svh")}>
