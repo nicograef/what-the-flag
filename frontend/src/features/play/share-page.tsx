@@ -25,7 +25,7 @@ function ChallengedBy({ name }: { name: string }): ReactNode {
 }
 
 /**
- * `/s/:shareId`: the sharer's name, score and target, or home unchanged when the lookup fails in any way.
+ * `/s/:shareId`: the sharer's name, score and target, or home unchanged when the lookup fails without an earlier result.
  * The start works at once and never waits for the share.
  */
 export function SharePage(): ReactNode {
@@ -36,7 +36,7 @@ export function SharePage(): ReactNode {
   const share = useQuery(shareQuery(api, shareId));
   const found = share.data;
 
-  if (share.isError) return <HomePage fromShare />;
+  if (share.isError && !found) return <HomePage fromShare />;
 
   const head = found ? (
     <>

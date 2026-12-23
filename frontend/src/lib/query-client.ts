@@ -14,8 +14,13 @@ export function shouldRetry(failureCount: number, error: unknown): boolean {
 export function createQueryClient(): QueryClient {
   return new QueryClient({
     defaultOptions: {
-      queries: { retry: shouldRetry },
-      mutations: { retry: false },
+      // Offline, a request fails at once; TanStack's default holds it back and sends it on reconnect.
+      queries: {
+        retry: shouldRetry,
+        networkMode: "always",
+        refetchOnReconnect: true,
+      },
+      mutations: { retry: false, networkMode: "always" },
     },
   });
 }

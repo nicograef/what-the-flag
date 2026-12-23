@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { WifiOff } from "lucide-react";
 import { useRef, type ReactNode } from "react";
 import { cn } from "cn";
+import { Loading } from "@/app/loading";
 import { messages as appMessages } from "@/app/messages";
 import { Banner } from "@/components/ui/banner";
 import { StatPair, type StatCell } from "@/components/ui/stat-pair";
@@ -123,7 +124,7 @@ function Home({ me, fromShare }: { me: Me; fromShare: boolean }): ReactNode {
 }
 
 /**
- * The start page: a danger banner while `/api/me` fails, else the home screen in the state the
+ * The start page: a danger banner when `/api/me` fails without earlier data, else the home screen in the state the
  * player's last name picks. The share page renders it for a share it cannot find.
  */
 export function HomePage({
@@ -135,18 +136,36 @@ export function HomePage({
   const me = useQuery(meQuery(api));
   const app = useMessages(appMessages);
   const { locale } = useLocale();
+  const pageRef = useRef<HTMLDivElement>(null);
 
-  if (me.isPending) return null;
-  if (me.isError) {
-    return (
+  let page: ReactNode;
+  if (me.isPending) page = <Loading />;
+  else if (me.data === undefined) {
+    page = (
       <Banner
         tone="danger"
         icon={<WifiOff aria-hidden="true" />}
-        action={{ label: app.retry, onClick: () => void me.refetch() }}
+        action={{
+          label: app.retry,
+          onClick: () => {
+            // The retry unmounts its own button; the page takes the focus.
+            pageRef.current?.focus();
+            void me.refetch();
+          },
+        }}
       >
         {errorMessage(me.error, locale)}
       </Banner>
     );
-  }
-  return <Home me={me.data} fromShare={fromShare} />;
+  } else page = <Home me={me.data} fromShare={fromShare} />;
+
+  return (
+    <div
+      ref={pageRef}
+      tabIndex={-1}
+      className="flex flex-1 flex-col outline-none"
+    >
+      {page}
+    </div>
+  );
 }

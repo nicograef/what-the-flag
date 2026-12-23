@@ -59,6 +59,12 @@ export async function advance(ms: number): Promise<void> {
   await act(() => vi.advanceTimersByTimeAsync(ms));
 }
 
+/** The player comes back to the tab, which refetches the stale queries. */
+export async function refocus(): Promise<void> {
+  window.dispatchEvent(new Event("visibilitychange"));
+  await advance(100);
+}
+
 /** The option named `name` once arming has ended. */
 export async function armed(name: string): Promise<HTMLElement> {
   const option = screen.getByRole("button", { name });

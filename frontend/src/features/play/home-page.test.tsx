@@ -1,3 +1,4 @@
+import { onlineManager } from "@tanstack/react-query";
 import {
   act,
   cleanup,
@@ -14,7 +15,7 @@ import {
 import { fakeRun, sampleQuestions, unknownPlayer } from "@/test/fake-run";
 import { FakeApi } from "@/test/fake-api";
 import { setMedia } from "@/test/media";
-import { advance, routeCalls, touch } from "@/test/play";
+import { advance, refocus, routeCalls, touch } from "@/test/play";
 import { renderRoute } from "@/test/render";
 
 beforeAll(() => {
@@ -24,6 +25,7 @@ beforeAll(() => {
 afterEach(() => {
   vi.useRealTimers();
   resetInstallStore();
+  onlineManager.setOnline(true);
   Reflect.deleteProperty(navigator, "standalone");
 });
 
@@ -79,6 +81,7 @@ it("shows the error banner while /api/me fails", async () => {
     .reject("GET /api/me")
     .reject("GET /api/me")
     .reject("GET /api/me")
+    .delayOnce("GET /api/me", 50)
     .respond("GET /api/me", returning);
   const { user } = renderRoute("/", { api });
 
@@ -89,10 +92,38 @@ it("shows the error banner while /api/me fails", async () => {
 
   await user.click(screen.getByRole("button", { name: "Erneut versuchen" }));
 
+  expect(await screen.findByRole("status")).toHaveTextContent("Wird geladen …");
   expect(
     (await screen.findAllByRole("term")).map((dt) => dt.textContent),
   ).toEqual(["Rekord", "Platz"]);
   expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  expect(document.body).not.toHaveFocus();
+});
+
+it("keeps the typed name when a background refetch of /api/me fails", async () => {
+  vi.useFakeTimers();
+  const api = server();
+  const { user } = renderRoute("/", { api });
+  await user.type(await screen.findByLabelText("Name"), "Bea");
+  api.fail("GET /api/me", 429, "rate_limited");
+
+  await refocus();
+
+  expect(routeCalls(api, "GET /api/me")).toBe(2);
+  expect(screen.getByLabelText("Name")).toHaveValue("Bea");
+});
+
+it("a start while the browser is offline fails at once", async () => {
+  const api = server().reject("POST /api/runs");
+  const { user } = renderRoute("/", { api });
+  await user.type(await screen.findByLabelText("Name"), "Bea");
+  act(() => onlineManager.setOnline(false));
+
+  await user.click(screen.getByRole("button", { name: "Starten" }));
+
+  expect(await screen.findByRole("alert")).toHaveTextContent(
+    "Der Server ist nicht erreichbar. Prüfe deine Verbindung.",
+  );
 });
 
 it("stat pair: a known player sees record and rank, the rank linked", async () => {
