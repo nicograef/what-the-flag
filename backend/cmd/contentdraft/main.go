@@ -88,7 +88,7 @@ func run(args []string, w io.Writer) error {
 	if o.exportDir != "" {
 		return export(w, o.exportDir, calls, skipped, o.redraft)
 	}
-	replies, err := newReplyFiles(o.repliesDir, calls, o.redraft)
+	replies, err := newReplyFiles(o.repliesDir, calls, skipped, o.redraft)
 	if err != nil {
 		return err
 	}

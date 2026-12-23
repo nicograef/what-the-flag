@@ -82,9 +82,9 @@ type replyFiles struct {
 	hashes map[string]string
 }
 
-// newReplyFiles requires the planned calls to be exactly the exported countries, so no exported country is left out
-// silently and no unexported one is ingested.
-func newReplyFiles(dir string, calls []call, redraft bool) (replyFiles, error) {
+// newReplyFiles requires each planned call to be exported and each exported country to be planned or skipped. A
+// skipped one was ingested by an earlier run, so an ingest that stopped resumes from the same export.
+func newReplyFiles(dir string, calls, skipped []call, redraft bool) (replyFiles, error) {
 	var index exportIndex
 	if err := readExport(dir, "index.json", &index); err != nil {
 		return replyFiles{}, err
@@ -92,17 +92,17 @@ func newReplyFiles(dir string, calls []call, redraft bool) (replyFiles, error) {
 	if index.Redraft != redraft {
 		return replyFiles{}, fmt.Errorf("the export in %s has redraft %t, the ingest %t; ingest as exported", dir, index.Redraft, redraft)
 	}
-	planned := make([]string, len(calls))
 	hashes := make(map[string]string, len(calls))
-	for i, c := range calls {
-		planned[i] = c.Code
+	for _, c := range calls {
+		if !slices.Contains(index.Countries, c.Code) {
+			return replyFiles{}, fmt.Errorf("%s does not export %s; ingest the export's scope or re-export", dir, c.Code)
+		}
 		hashes[c.Code] = c.InputsHash
 	}
-	slices.Sort(planned)
-	exported := slices.Sorted(slices.Values(index.Countries))
-	if !slices.Equal(planned, exported) {
-		return replyFiles{}, fmt.Errorf("the planned calls %v are not the exported countries %v of %s; ingest the export's scope or re-export",
-			planned, exported, dir)
+	for _, code := range index.Countries {
+		if _, planned := hashes[code]; !planned && !slices.ContainsFunc(skipped, func(c call) bool { return c.Code == code }) {
+			return replyFiles{}, fmt.Errorf("the scope leaves out %s, which %s exports; ingest the export's scope", code, dir)
+		}
 	}
 	return replyFiles{dir: dir, hashes: hashes}, nil
 }

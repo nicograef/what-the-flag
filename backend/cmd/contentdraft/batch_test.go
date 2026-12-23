@@ -85,7 +85,7 @@ func agentDir(t *testing.T, calls []call, replies map[string]string, redraft boo
 
 func ingest(t *testing.T, files content.Files, calls []call, dir string, redraft bool) ([]byte, string, error) {
 	t.Helper()
-	m, err := newReplyFiles(dir, calls, redraft)
+	m, err := newReplyFiles(dir, calls, nil, redraft)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -121,6 +121,7 @@ func TestDraftBatch(t *testing.T) {
 	t.Run("redraft keeps judged drafts", testBatchRedraftKeepsJudgedDrafts)
 	t.Run("ingest refuses a redraft mismatch", testBatchIngestRefusesARedraftMismatch)
 	t.Run("ingest scope differs from export", testBatchIngestScopeDiffersFromExport)
+	t.Run("stopped ingest resumes", testBatchStoppedIngestResumes)
 	t.Run("bad reply file stops ingest", testBatchBadReplyFileStopsIngest)
 }
 
@@ -267,18 +268,53 @@ func testBatchRedraftKeepsJudgedDrafts(t *testing.T) {
 func testBatchIngestRefusesARedraftMismatch(t *testing.T) {
 	files, cat := batchFixture()
 	calls := plan(t, files, cat, mlScope)
-	_, err := newReplyFiles(agentDir(t, calls, nil, false), calls, true)
+	_, err := newReplyFiles(agentDir(t, calls, nil, false), calls, nil, true)
 	if err == nil || !strings.Contains(err.Error(), "has redraft false, the ingest true") {
 		t.Errorf("error %v, want the mismatch refused", err)
 	}
 }
 
 func testBatchIngestScopeDiffersFromExport(t *testing.T) {
+	for _, tt := range []struct {
+		exported, ingested []string
+		want               string
+	}{
+		{exported: []string{"ML", "DE"}, ingested: mlScope, want: "the scope leaves out DE"},
+		{exported: mlScope, ingested: []string{"ML", "DE"}, want: "does not export DE"},
+	} {
+		files, cat := batchFixture()
+		dir := agentDir(t, plan(t, files, cat, tt.exported), nil, false)
+		_, err := newReplyFiles(dir, plan(t, files, cat, tt.ingested), nil, false)
+		if err == nil || !strings.Contains(err.Error(), tt.want) {
+			t.Errorf("export %v, ingest %v: error %v, want %s", tt.exported, tt.ingested, err, tt.want)
+		}
+	}
+}
+
+func testBatchStoppedIngestResumes(t *testing.T) {
 	files, cat := batchFixture()
-	dir := agentDir(t, plan(t, files, cat, []string{"ML", "DE"}), nil, false)
-	_, err := newReplyFiles(dir, plan(t, files, cat, mlScope), false)
-	if err == nil || !strings.Contains(err.Error(), "are not the exported countries [DE ML]") {
-		t.Errorf("error %v, want the scope refused", err)
+	scope := []string{"ML", "DE"}
+	first := plan(t, files, cat, scope)
+	dir := agentDir(t, first, map[string]string{"ML": recorded(t, "ml-kept.json"), "DE": recorded(t, "de-truncated.json")}, false)
+	saved, _, err := ingest(t, files, first, dir, false)
+	if err == nil || !strings.Contains(err.Error(), "the call for DE failed") {
+		t.Fatalf("error %v, want DE's call failed on its truncated reply", err)
+	}
+	files.Drafts, files.Calls = readSaved(t, saved)
+	if err := os.WriteFile(filepath.Join(dir, "DE.json"), []byte(`{"drafts": []}`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	calls, skipped := mustPlan(t, files, cat, scope, false)
+	replies, err := newReplyFiles(dir, calls, skipped, false)
+	if err != nil {
+		t.Fatalf("the resumed ingest: %v", err)
+	}
+	saved, _, err = batchWith(files, calls, replies.draft)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, records := readSaved(t, saved); len(records) != 2 {
+		t.Errorf("call records %v, want ML's and DE's", records)
 	}
 }
 
