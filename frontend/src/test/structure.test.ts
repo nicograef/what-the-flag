@@ -19,20 +19,26 @@ function target(file: string, specifier: string): string {
   return specifier;
 }
 
-/** The imports of file that resolve into another feature, as `<file> imports <specifier>`. */
-function siblingImports(file: string, text: string): string[] {
+/** Whether a feature's file may import path; its tests may also use the test helpers and files outside src/. */
+function allowed(file: string, path: string): boolean {
+  if (!path.startsWith("/") || path.endsWith(".css")) return true;
+  if (/^\/src\/(?:app|components|lib)\//u.test(path)) return true;
+  if (/\.test\.tsx?$/u.test(file) && /^\/(?!src\/)|^\/src\/test\//u.test(path))
+    return true;
+  return featureOf(`${path}/`) === featureOf(file);
+}
+
+/** The imports of file outside its allow-list, as `<file> imports <specifier>`. */
+function forbiddenImports(file: string, text: string): string[] {
   return [...text.matchAll(SPECIFIER)]
     .map((match) => match[1] ?? "")
-    .filter((specifier) => {
-      const other = featureOf(`${target(file, specifier)}/`);
-      return other !== undefined && other !== featureOf(file);
-    })
+    .filter((specifier) => !allowed(file, target(file, specifier)))
     .map((specifier) => `${file} imports ${specifier}`);
 }
 
-test("no feature imports a sibling feature", () => {
+test("a feature imports only app/, components/, lib/ and itself", () => {
   const offenders = Object.entries(sources).flatMap(([file, text]) =>
-    siblingImports(file, text),
+    forbiddenImports(file, text),
   );
   expect(offenders).toEqual([]);
 });

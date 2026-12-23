@@ -115,6 +115,18 @@
       }
     },
     {
+      "files": ["src/features/**", "src/components/**"],
+      "rules": {
+        "no-restricted-globals": [
+          "error",
+          {
+            "name": "fetch",
+            "message": "reach the server through an API function over ApiClient"
+          }
+        ]
+      }
+    },
+    {
       // UI components export their class builders; Fast Refresh reloads these modules whole.
       "files": ["src/components/ui/**"],
       "rules": { "react/only-export-components": "off" }
