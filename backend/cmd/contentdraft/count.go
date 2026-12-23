@@ -11,7 +11,7 @@ import (
 )
 
 func printCounts(w io.Writer, cat *country.Catalogue, shipped map[string][]country.Fact, minFacts int) error {
-	pool := cat.Pool()
+	pool := slices.Clone(cat.Pool())
 	slices.SortFunc(pool, func(a, b country.Country) int {
 		return cmp.Or(cmp.Compare(len(shipped[a.Code]), len(shipped[b.Code])), cmp.Compare(a.Code, b.Code))
 	})
