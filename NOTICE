@@ -12,6 +12,8 @@ Data: ODbL-1.0, full text in data/LICENSE. These paths are ODbL-1.0:
   data/generated/
   data/drafted/
   backend/internal/country/dataset/
+The ODbL covers the database. The phrase texts in it (data/phrase-sets.json and what is built from it) come from
+Wiktionary and are CC BY-SA 4.0, full text in data/sources/wiktionary/LICENSE.
 
 The data is built from the sources below. Each vendored LICENSE keeps governing its files.
 

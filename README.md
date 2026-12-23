@@ -17,4 +17,4 @@ The server follows the handbook's [deploy guide](https://github.com/nicograef/ha
 
 ## Licence
 
-Code: MIT (`LICENSE`). Data: ODbL-1.0 (`data/LICENSE`). Credits: `NOTICE`.
+Code: MIT (`LICENSE`). Data: ODbL-1.0 (`data/LICENSE`), its phrase texts CC BY-SA 4.0. Credits: `NOTICE`.

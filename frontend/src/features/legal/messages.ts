@@ -192,7 +192,7 @@ export const creditsMessages = defineMessages({
     sourcesTitle: "Quellen",
     licenceTitle: "Lizenz",
     licenceText:
-      "Die Spieldaten stehen unter der ODbL 1.0, der Code unter der MIT-Lizenz.",
+      "Die Spieldaten stehen unter der ODbL 1.0, die Wörter aus Wiktionary unter CC BY-SA 4.0, der Code unter der MIT-Lizenz.",
     noticeLink: "Alle Angaben im Detail",
     sources: sources({
       "mledoze/countries": "Länderdaten",
@@ -209,7 +209,7 @@ export const creditsMessages = defineMessages({
     sourcesTitle: "Sources",
     licenceTitle: "Licence",
     licenceText:
-      "The game data is under the ODbL 1.0, the code under the MIT licence.",
+      "The game data is under the ODbL 1.0, the words from Wiktionary under CC BY-SA 4.0, the code under the MIT licence.",
     noticeLink: "All details",
     sources: sources({
       "mledoze/countries": "Country data",
