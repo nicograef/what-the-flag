@@ -3,7 +3,9 @@ import { CircleAlert, Trophy } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { cn } from "cn";
-import { messages as appMessages, playError } from "@/app/messages";
+import { Loading } from "@/app/loading";
+import { messages as appMessages } from "@/app/messages";
+import { PlayErrorAlert } from "@/app/play-error-alert";
 import { Button, buttonClass } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { pageTitle } from "@/components/ui/page-title";
@@ -83,17 +85,12 @@ function Board({ entries }: { entries: Entry[] }): ReactNode {
 /** The sticky action: a run under the last name, or home to pick one. */
 function PlayAction({ me }: { me: Me | undefined }): ReactNode {
   const app = useMessages(appMessages);
-  const { locale } = useLocale();
   const lastName = me?.lastName ?? null;
   const start = useStartRun();
 
   return (
     <div className="sticky bottom-0 -mx-5 mt-auto -mb-6 flex flex-col gap-2 border-t-2 border-rule bg-background px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
-      {start.isError && (
-        <p role="alert" className="text-[15px] text-danger">
-          {playError(start.error, locale)}
-        </p>
-      )}
+      {start.isError && <PlayErrorAlert error={start.error} />}
       {lastName === null ? (
         <Link to="/" className={cn(buttonClass(), "w-full")}>
           {app.play}
@@ -131,15 +128,6 @@ function Failure({
         {app.retry}
       </Button>
     </EmptyState>
-  );
-}
-
-function Loading(): ReactNode {
-  const app = useMessages(appMessages);
-  return (
-    <p role="status" className="sr-only">
-      {app.loading}
-    </p>
   );
 }
 

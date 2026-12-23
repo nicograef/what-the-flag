@@ -7,10 +7,10 @@ import {
   type SubmitEvent,
 } from "react";
 import { messages as appMessages } from "@/app/messages";
+import { PlayErrorAlert } from "@/app/play-error-alert";
 import { Button } from "@/components/ui/button";
 import { HoldButton } from "@/components/ui/hold-button";
 import { messages } from "@/features/play/messages";
-import { PlayErrorAlert } from "@/features/play/play-error-alert";
 import { fitName } from "@/features/play/player-name";
 import { ApiError } from "@/lib/api";
 import { useMessages } from "@/lib/i18n/messages";

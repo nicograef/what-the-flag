@@ -11,7 +11,6 @@ import { isTooFast, type Outcome, type Question } from "@/features/play/api";
 import type { AskStatus } from "@/features/play/ask";
 import { isNot } from "@/features/play/kinds";
 import { messages } from "@/features/play/messages";
-import { PlayErrorAlert } from "@/features/play/play-error-alert";
 import { PlayHeader } from "@/features/play/play-header";
 import { QuestionCard, type Marks } from "@/features/play/question-card";
 import { RunResult } from "@/features/play/run-result";
@@ -123,7 +122,7 @@ function RunError({
           </Link>
         ) : (
           <>
-            <Button className="w-full" guarded={retrying} onClick={onRetry}>
+            <Button className="w-full" onClick={onRetry}>
               {app.retry}
             </Button>
             <Link
@@ -243,6 +242,7 @@ function RunQuestion({
   failure: ReactNode;
 }): ReactNode {
   const t = useMessages(messages);
+  const { locale } = useLocale();
   const {
     reveal: shown,
     slowNext,
@@ -307,7 +307,13 @@ function RunQuestion({
         onAnswer={answer}
         onHoldChange={holdChange}
       />
-      {answerError && <PlayErrorAlert error={answerError} className="mt-3" />}
+      {answerError && (
+        <div className="mt-3">
+          <Banner tone="danger" icon={<CircleAlert aria-hidden="true" />}>
+            {playError(answerError, locale)}
+          </Banner>
+        </div>
+      )}
     </section>
   );
 }
