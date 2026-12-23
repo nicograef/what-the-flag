@@ -3,7 +3,7 @@
 #
 # Usage:
 #   scripts/changed-areas.sh               # merge-base with origin/<default> to the working tree, untracked files included
-#   scripts/changed-areas.sh --base SHA    # SHA to HEAD; CI passes main's `before`, the PR base, or zeros for a branch
+#   scripts/changed-areas.sh --base SHA    # SHA to HEAD; CI passes the `before` of a push to the default branch
 #   scripts/changed-areas.sh --all         # every area; CI's schedule, dispatch and workflow_call
 #   scripts/changed-areas.sh --list        # every area; make check-all
 #
