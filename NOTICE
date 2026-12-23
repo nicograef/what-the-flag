@@ -45,7 +45,7 @@ Wiktionary
   Pin:       the Translations section of each entry at the revision data/sources/wiktionary/manifest.csv
              records: hello 95835907, thank you 95726075, goodbye 95608437, yes 95824417,
              no/translations 95376935; fetched 2026-11-29
-  Licence:   CC BY-SA 4.0
+  Licence:   CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
   Copyright: the Wiktionary contributors, listed in each page's history
   Full text: data/sources/wiktionary/LICENSE
 
@@ -53,7 +53,7 @@ Wikipedia
   URL:       https://de.wikipedia.org, https://en.wikipedia.org
   Pin:       the plain-text lead of each article at the revision data/sources/wikipedia/manifest.csv
              records; fetched 2026-11-29
-  Licence:   CC BY-SA 4.0
+  Licence:   CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
   Copyright: the Wikipedia contributors, listed in each article's history
   Full text: data/sources/wikipedia/LICENSE
 
