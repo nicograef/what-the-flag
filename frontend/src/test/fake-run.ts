@@ -89,9 +89,8 @@ function runId(n: number): string {
 }
 
 /**
- * A stateful run server on `FakeApi`: the first run exists at once, and each
- * `POST /api/runs` creates the next one over the same questions, which a run asks in a loop.
- * It also answers `GET /api/me`. Every finished run carries the same share id.
+ * A stateful run server on `FakeApi`: the first run exists at once, and each `POST /api/runs` creates the next one.
+ * A run asks the questions in a loop, and every finished run carries the same share id.
  */
 export function fakeRun(
   api: FakeApi,

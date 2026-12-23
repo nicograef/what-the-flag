@@ -2,9 +2,8 @@ import { X } from "lucide-react";
 import { useEffect, useId, useRef, type ReactNode } from "react";
 
 /**
- * A bottom sheet on a native `<dialog>` opened with `showModal()`, so the page behind is inert.
- * It is open while `opener` is set; Escape, the close button and a tap on the backdrop close it,
- * and focus returns to `opener`. Passed in, because Safari does not focus a button on click.
+ * A bottom sheet on a native `<dialog>`, open while `opener` is set. Focus returns to `opener`, which the caller
+ * passes because Safari does not focus a button on click.
  */
 export function Sheet({
   opener,

@@ -45,9 +45,8 @@ interface Hold {
 }
 
 /**
- * Hold to activate. A touch or pen pointer commits 200 ms after `pointerdown` while it stays down
- * and within 12 px of the element. A click no touch preceded, so mouse, Enter, Space and
- * assistive tech, commits at once.
+ * A touch or pen commits after a 200 ms hold within 12 px of the element. A click no touch preceded, so mouse,
+ * keyboard and assistive tech, commits at once.
  */
 export function useHold({ ready, onCommit, onHoldChange }: HoldOptions): Hold {
   const [holding, setHolding] = useState(false);
