@@ -9,14 +9,14 @@ import (
 // Draw builds one question for c at a run level, or reports false when its options do not fit.
 // A NOT question's three wrong options come from the true set; its correct option is the target of a value prompt, else a false candidate.
 func Draw(cat Catalogue, c Case, level int, rnd Rand) (Question, bool) {
-	return draw(cat, cat.Pool(), c, level, nil, rnd)
+	return draw(cat, c, level, nil, rnd)
 }
 
 // draw is Draw with codes to avoid. A drawn correct option avoids the codes in avoid; a correct option only avoid holds draws no question.
-func draw(cat Catalogue, pool []country.Country, c Case, level int, avoid map[string]bool, rnd Rand) (Question, bool) {
-	sets := candidates(cat, pool, c, level)
+func draw(cat Catalogue, c Case, level int, avoid map[string]bool, rnd Rand) (Question, bool) {
+	sets := candidates(cat, c, level)
 	if c.Type.Not {
-		return drawNot(cat, pool, c, sets, avoid, rnd)
+		return drawNot(cat, c, sets, avoid, rnd)
 	}
 	correct := c.Target
 	if !slices.Contains(sets.True, correct) {
@@ -29,7 +29,7 @@ func draw(cat Catalogue, pool []country.Country, c Case, level int, avoid map[st
 		}
 		correct = fresh[rnd.IntN(len(fresh))]
 	}
-	f := newFitter(cat, pool, c.Type)
+	f := newFitter(cat, c.Type)
 	// The true and contested sets are marked, so no false candidate repeats their text or family.
 	for _, v := range slices.Concat(sets.True, sets.Contested) {
 		f.mark(v)
@@ -50,8 +50,8 @@ func draw(cat Catalogue, pool []country.Country, c Case, level int, avoid map[st
 
 // drawNot draws a NOT question: three wrong options over the true groups, then the correct option, which must
 // not repeat the text or family of any true or contested value.
-func drawNot(cat Catalogue, pool []country.Country, c Case, sets optionSets, avoid map[string]bool, rnd Rand) (Question, bool) {
-	f := newFitter(cat, pool, c.Type)
+func drawNot(cat Catalogue, c Case, sets optionSets, avoid map[string]bool, rnd Rand) (Question, bool) {
+	f := newFitter(cat, c.Type)
 	f.picked = []string{""}
 	for _, group := range sets.TrueGroups {
 		for _, v := range shuffle(group, rnd) {
@@ -92,7 +92,6 @@ func shuffle(codes []string, rnd Rand) []string {
 // between options: no shared text in de or en, no shared family, no look-alike flags.
 type fitter struct {
 	cat        Catalogue
-	pool       []country.Country
 	answer     Attr
 	kind       country.LabelKind
 	lookalikes bool
@@ -101,16 +100,16 @@ type fitter struct {
 	picked     []string
 }
 
-func newFitter(cat Catalogue, pool []country.Country, t QuestionType) *fitter {
+func newFitter(cat Catalogue, t QuestionType) *fitter {
 	return &fitter{
-		cat: cat, pool: pool, answer: t.Answer, kind: t.Answer.LabelKind(),
+		cat: cat, answer: t.Answer, kind: t.Answer.LabelKind(),
 		lookalikes: flagType(t) && t.Answer.identifiesCountry(), families: map[string]bool{},
 	}
 }
 
 // mark records v's text and family, so no later candidate repeats them.
 func (f *fitter) mark(v string) {
-	if l, ok := optionText(f.cat, f.pool, f.answer, v); ok {
+	if l, ok := optionText(f.cat, f.answer, v); ok {
 		f.texts = append(f.texts, l)
 	}
 	if fam := f.cat.Family(f.kind, v); f.kind != "" && fam != "" {
@@ -120,18 +119,18 @@ func (f *fitter) mark(v string) {
 
 // fits reports whether v has de and en text and clashes with no marked value and no picked option.
 func (f *fitter) fits(v string) bool {
-	l, ok := optionText(f.cat, f.pool, f.answer, v)
+	l, ok := optionText(f.cat, f.answer, v)
 	if !ok || l.De == "" || l.En == "" {
 		return false
 	}
-	if slices.ContainsFunc(f.texts, func(t country.Names) bool { return t.De == l.De || t.En == l.En }) {
+	if slices.ContainsFunc(f.texts, func(t country.Names) bool { return sharesText(t, l) }) {
 		return false
 	}
 	if f.kind != "" && f.families[f.cat.Family(f.kind, v)] {
 		return false
 	}
 	return !f.lookalikes || !slices.ContainsFunc(f.picked, func(p string) bool {
-		o := countryOf(f.pool, p)
+		o := countryOf(f.cat.Pool(), p)
 		return o != nil && slices.Contains(o.Lookalikes, v)
 	})
 }
@@ -146,6 +145,9 @@ func (f *fitter) question(c Case, rnd Rand) Question {
 	q.Prompt = c.Prompt
 	return q
 }
+
+// sharesText reports whether two texts are the same in de or in en.
+func sharesText(a, b country.Names) bool { return a.De == b.De || a.En == b.En }
 
 // shuffled builds the question from options whose first entry is the correct one.
 func shuffled(t QuestionType, target string, options []string, rnd Rand) Question {

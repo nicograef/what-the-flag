@@ -17,7 +17,8 @@ type optionSets struct {
 
 // candidates returns c's true, contested and false sets; the false set holds the three groups docs/game-rules.md
 // names, each in pool order. A neighbour case's sets come from neighbourSets.
-func candidates(cat Catalogue, pool []country.Country, c Case, level int) optionSets {
+func candidates(cat Catalogue, c Case, level int) optionSets {
+	pool := cat.Pool()
 	target := countryOf(pool, c.Target)
 	if target == nil {
 		return optionSets{}
@@ -27,9 +28,9 @@ func candidates(cat Catalogue, pool []country.Country, c Case, level int) option
 	}
 	group := distractorGroup(target, level)
 	if c.Type.Answer.identifiesCountry() {
-		return countrySets(cat, pool, c, target, group)
+		return countrySets(cat, c, target, group)
 	}
-	return valueSets(cat, pool, c, target, group)
+	return valueSets(cat, c, target, group)
 }
 
 // distractorGroup returns a pool country's false group: 0 for the target's subregion from level 4 or its continent
@@ -46,9 +47,9 @@ func distractorGroup(target *country.Country, level int) func(*country.Country) 
 	}
 }
 
-func countrySets(cat Catalogue, pool []country.Country, c Case, target *country.Country, group func(*country.Country) int) optionSets {
+func countrySets(cat Catalogue, c Case, target *country.Country, group func(*country.Country) int) optionSets {
 	var sets optionSets
-	sets.True, sets.Contested = promptSets(cat, pool, c, target)
+	sets.True, sets.Contested = promptSets(cat, c, target)
 	if flagType(c.Type) {
 		sets.Contested = append(sets.Contested, target.Lookalikes...)
 	}
@@ -56,6 +57,7 @@ func countrySets(cat Catalogue, pool []country.Country, c Case, target *country.
 	if c.Type.Not {
 		sets.TrueGroups = make([][]string, len(sets.False))
 	}
+	pool := cat.Pool()
 	for i := range pool {
 		code := pool[i].Code
 		switch g := group(&pool[i]); {
@@ -72,7 +74,7 @@ func countrySets(cat Catalogue, pool []country.Country, c Case, target *country.
 
 // promptSets returns the countries that answer a country case's prompt and those that arguably do.
 // A subject or referring prompt names the target, the one true answer; a value prompt's answers hold it.
-func promptSets(cat Catalogue, pool []country.Country, c Case, target *country.Country) (trueSet, contested []string) {
+func promptSets(cat Catalogue, c Case, target *country.Country) (trueSet, contested []string) {
 	prompt := c.Type.Prompt
 	if !c.Type.valuePrompt() {
 		prompt = AttrName
@@ -82,6 +84,7 @@ func promptSets(cat Catalogue, pool []country.Country, c Case, target *country.C
 		return []string{target.Code}, nil
 	case AttrRegionalLanguage, AttrCallingCode, AttrCurrency, AttrRegion:
 	}
+	pool := cat.Pool()
 	for i := range pool {
 		o := &pool[i]
 		if answersPrompt(cat, prompt, c.Prompt, o) {
@@ -128,11 +131,12 @@ func contestsPrompt(cat Catalogue, attr Attr, shown string, o *country.Country) 
 	return false
 }
 
-func valueSets(cat Catalogue, pool []country.Country, c Case, target *country.Country, group func(*country.Country) int) optionSets {
+func valueSets(cat Catalogue, c Case, target *country.Country, group func(*country.Country) int) optionSets {
+	pool := cat.Pool()
 	answer := c.Type.Answer
 	var sets optionSets
 	sets.True = slices.Clone(values(target, answer))
-	sets.Contested = contestedValues(cat, pool, answer, sets.True, directValues(pool, c, target))
+	sets.Contested = contestedValues(cat, answer, sets.True, directValues(pool, c, target))
 	// index maps each value to its entry in order and groups; a true or contested value maps to -1.
 	// trueGroup holds the best group of any country holding each true value.
 	index := make(map[string]int, 2*len(pool))
@@ -195,13 +199,13 @@ func directValues(pool []country.Country, c Case, target *country.Country) []str
 
 // contestedValues returns, in first-seen order and without the true values, the direct values and every pool
 // value in the family of a true or direct value.
-func contestedValues(cat Catalogue, pool []country.Country, answer Attr, trueSet, direct []string) []string {
+func contestedValues(cat Catalogue, answer Attr, trueSet, direct []string) []string {
 	seen := map[string]bool{}
 	for _, v := range trueSet {
 		seen[v] = true
 	}
 	var contested []string
-	for _, v := range slices.Concat(direct, familyValues(cat, pool, answer, slices.Concat(trueSet, direct))) {
+	for _, v := range slices.Concat(direct, familyValues(cat, answer, slices.Concat(trueSet, direct))) {
 		if !seen[v] {
 			seen[v] = true
 			contested = append(contested, v)
@@ -212,7 +216,7 @@ func contestedValues(cat Catalogue, pool []country.Country, answer Attr, trueSet
 
 // familyValues returns, in pool order and with repeats, every pool value of the answer's kind in the family of
 // one of vals.
-func familyValues(cat Catalogue, pool []country.Country, answer Attr, vals []string) []string {
+func familyValues(cat Catalogue, answer Attr, vals []string) []string {
 	kind := answer.LabelKind()
 	families := map[string]bool{}
 	for _, v := range vals {
@@ -224,6 +228,7 @@ func familyValues(cat Catalogue, pool []country.Country, answer Attr, vals []str
 		return nil
 	}
 	var inFamily []string
+	pool := cat.Pool()
 	for i := range pool {
 		for _, list := range valueLists(&pool[i], answer) {
 			for _, v := range list {
@@ -312,9 +317,9 @@ func valueLists(c *country.Country, a Attr) [][]string {
 }
 
 // optionText is what an option displays: a country's answer text or an attribute label.
-func optionText(cat Catalogue, pool []country.Country, a Attr, option string) (country.Names, bool) {
+func optionText(cat Catalogue, a Attr, option string) (country.Names, bool) {
 	if a.countryOption() {
-		c := countryOf(pool, option)
+		c := countryOf(cat.Pool(), option)
 		if c == nil {
 			return country.Names{}, false
 		}

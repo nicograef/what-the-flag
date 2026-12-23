@@ -341,7 +341,7 @@ func TestQuestionSpace(t *testing.T) {
 	for _, c := range cases {
 		name := fmt.Sprintf("%s %s [%s]", c.Type.ID(), c.Target, c.Prompt)
 		s.checkCaseRules(t, c, name)
-		sets := candidates(cat, s.pool, c, c.Type.Tier)
+		sets := candidates(cat, c, c.Type.Tier)
 		n := s.checkSets(t, c, name, sets)
 		// Region types have five continents, so every case of theirs is thin.
 		if n < 6 && c.Type.Answer != AttrRegion {

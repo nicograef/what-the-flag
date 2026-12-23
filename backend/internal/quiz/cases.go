@@ -20,7 +20,7 @@ func Cases(cat Catalogue) []Case {
 	cases := make([]Case, 0, len(Types)*len(pool))
 	for _, t := range Types {
 		for i := range pool {
-			cases = append(cases, targetCases(cat, pool, t, &pool[i])...)
+			cases = append(cases, targetCases(cat, t, &pool[i])...)
 		}
 	}
 	return cases
@@ -28,7 +28,8 @@ func Cases(cat Catalogue) []Case {
 
 // targetCases returns the cases of one type and target: one per prompt for a prompt type, else one,
 // and none for a target the type would give away.
-func targetCases(cat Catalogue, pool []country.Country, t QuestionType, target *country.Country) []Case {
+func targetCases(cat Catalogue, t QuestionType, target *country.Country) []Case {
+	pool := cat.Pool()
 	if !eligible(t, target) || (t.Answer == AttrNeighbour && len(neighbours(pool, target)) < neighboursNeeded(t)) {
 		return nil
 	}
@@ -43,7 +44,7 @@ func targetCases(cat Catalogue, pool []country.Country, t QuestionType, target *
 	case AttrRegion:
 		return regionCases(pool, t, target)
 	case AttrCurrency:
-		return currencyCases(cat, pool, t, target)
+		return currencyCases(cat, t, target)
 	case AttrName, AttrFlag, AttrCapital, AttrLanguage, AttrNeighbour:
 	}
 	if t.Not && t.Answer == AttrLanguage && (distinctFamilies(cat, target.Languages) < 3 || target.OfficialUseOnly) {
@@ -82,13 +83,14 @@ func distinctFamilies(cat Catalogue, langs []string) int {
 // currencyCases returns a currency prompt's cases: a positive one shows the target's first currency when the
 // target pays with its unit. A NOT case shows the first code of each unit, in sort order, that the target does not
 // arguably pay with and that at least three countries of the target's continent pay with.
-func currencyCases(cat Catalogue, pool []country.Country, t QuestionType, target *country.Country) []Case {
+func currencyCases(cat Catalogue, t QuestionType, target *country.Country) []Case {
 	if !t.Not {
 		if paysWith(cat, target, target.Currencies[0]) {
 			return []Case{{Type: t, Target: target.Code, Prompt: target.Currencies[0]}}
 		}
 		return nil
 	}
+	pool := cat.Pool()
 	var continent []*country.Country
 	for i := range pool {
 		if pool[i].Region == target.Region {
@@ -96,7 +98,7 @@ func currencyCases(cat Catalogue, pool []country.Country, t QuestionType, target
 		}
 	}
 	var cases []Case
-	for _, code := range unitCodes(cat, pool) {
+	for _, code := range unitCodes(cat) {
 		if contestsCurrency(cat, target, code) {
 			continue
 		}
@@ -114,10 +116,10 @@ func currencyCases(cat Catalogue, pool []country.Country, t QuestionType, target
 }
 
 // unitCodes returns the first currency code, in sort order, of each distinct unit label the pool uses.
-func unitCodes(cat Catalogue, pool []country.Country) []string {
+func unitCodes(cat Catalogue) []string {
 	var codes []string
-	for i := range pool {
-		codes = append(codes, pool[i].Currencies...)
+	for _, c := range cat.Pool() {
+		codes = append(codes, c.Currencies...)
 	}
 	slices.Sort(codes)
 	var out []string

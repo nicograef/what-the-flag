@@ -99,8 +99,8 @@ func partialLevelOne(cat Catalogue) map[string]int {
 	for _, ty := range window(1) {
 		for i := range pool {
 			c := &pool[i]
-			if slices.ContainsFunc(targetCases(cat, pool, ty, c), func(k Case) bool {
-				_, ok := draw(cat, pool, k, 1, nil, newRand(0))
+			if slices.ContainsFunc(targetCases(cat, ty, c), func(k Case) bool {
+				_, ok := draw(cat, k, 1, nil, newRand(0))
 				return ok
 			}) {
 				fit[c.Code]++

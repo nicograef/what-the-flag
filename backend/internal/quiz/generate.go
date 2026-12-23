@@ -105,10 +105,9 @@ type varietyStep struct {
 // Generate draws the question at position len(stored) of a run whose questions by position are stored.
 // It tries the level's window in weightedOrder, then every type, each pass relaxing the variety rules by varietySteps.
 func Generate(cat Catalogue, stored []Question, rnd Rand) (Question, error) {
-	pool := cat.Pool()
-	unused := unusedTargets(pool, stored)
+	unused := unusedTargets(cat.Pool(), stored)
 	level := levelAt(len(stored))
-	steps := varietySteps(cat, pool, stored, level)
+	steps := varietySteps(cat, stored, level)
 	for p, pass := range [][]QuestionType{window(level), Types} {
 		for _, step := range steps {
 			// A level without NOT questions keeps them out of its window; only the pass over every type may ask one.
@@ -119,7 +118,7 @@ func Generate(cat Catalogue, stored []Question, rnd Rand) (Question, error) {
 				if t == step.skip || (step.skipNot && t.Not) {
 					continue
 				}
-				if q, ok := drawType(cat, pool, t, unused, step, level, rnd); ok {
+				if q, ok := drawType(cat, t, unused, step, level, rnd); ok {
 					return q, nil
 				}
 			}
@@ -146,25 +145,24 @@ func unusedTargets(pool []country.Country, stored []Question) []*country.Country
 
 // recentAnswers returns the language and currency correct answers of the varietyWindow-1 positions before the next,
 // a currency with every code that shows the same unit name in de or en.
-func recentAnswers(cat Catalogue, pool []country.Country, stored []Question) map[string]bool {
+func recentAnswers(cat Catalogue, stored []Question) map[string]bool {
 	recent := map[string]bool{}
 	for _, q := range stored[max(0, len(stored)-varietyWindow+1):] {
-		answer := q.Options[q.Correct]
-		if q.Type.Answer == AttrLanguage || q.Type.Answer == AttrCurrency {
+		if answer := q.Options[q.Correct]; q.Type.Answer == AttrLanguage {
 			recent[answer] = true
-		}
-		if q.Type.Answer == AttrCurrency {
-			addSameUnit(recent, cat, pool, answer)
+		} else if q.Type.Answer == AttrCurrency {
+			addSameUnit(recent, cat, answer)
 		}
 	}
 	return recent
 }
 
-func addSameUnit(codes map[string]bool, cat Catalogue, pool []country.Country, currency string) {
+// addSameUnit adds every pool currency that shares currency's unit name, itself included.
+func addSameUnit(codes map[string]bool, cat Catalogue, currency string) {
 	unit, _ := cat.Label(country.LabelCurrency, currency)
-	for i := range pool {
-		for _, code := range pool[i].Currencies {
-			if l, _ := cat.Label(country.LabelCurrency, code); l.De == unit.De || l.En == unit.En {
+	for _, c := range cat.Pool() {
+		for _, code := range c.Currencies {
+			if l, _ := cat.Label(country.LabelCurrency, code); sharesText(l, unit) {
 				codes[code] = true
 			}
 		}
@@ -174,9 +172,9 @@ func addSameUnit(codes map[string]bool, cat Catalogue, pool []country.Country, c
 // varietySteps returns the next question's variety steps at level: all rules, then the value rule and the NOT cap,
 // then the NOT cap, then none. A step that would retry the one before, because nothing more was skipped or
 // avoided, is left out.
-func varietySteps(cat Catalogue, pool []country.Country, stored []Question, level int) []varietyStep {
+func varietySteps(cat Catalogue, stored []Question, level int) []varietyStep {
 	position := len(stored)
-	recent := recentAnswers(cat, pool, stored)
+	recent := recentAnswers(cat, stored)
 	var last QuestionType
 	if position > 0 {
 		last = stored[position-1].Type
@@ -203,7 +201,7 @@ func varietySteps(cat Catalogue, pool []country.Country, stored []Question, leve
 
 // drawType draws a question of type t at level for a uniform eligible target of unused that step does not
 // make stale, and one of its cases, also uniform.
-func drawType(cat Catalogue, pool []country.Country, t QuestionType, unused []*country.Country, step varietyStep, level int, rnd Rand) (Question, bool) {
+func drawType(cat Catalogue, t QuestionType, unused []*country.Country, step varietyStep, level int, rnd Rand) (Question, bool) {
 	targets := make([]*country.Country, 0, len(unused))
 	for _, c := range unused {
 		if eligible(t, c) && !stale(t, c, step.avoid) {
@@ -213,8 +211,8 @@ func drawType(cat Catalogue, pool []country.Country, t QuestionType, unused []*c
 	// A target without a case, or whose case draws no question, leaves the list, and another is picked.
 	for len(targets) > 0 {
 		i := rnd.IntN(len(targets))
-		if cases := targetCases(cat, pool, t, targets[i]); len(cases) > 0 {
-			if q, ok := draw(cat, pool, cases[rnd.IntN(len(cases))], level, step.avoid, rnd); ok {
+		if cases := targetCases(cat, t, targets[i]); len(cases) > 0 {
+			if q, ok := draw(cat, cases[rnd.IntN(len(cases))], level, step.avoid, rnd); ok {
 				return q, true
 			}
 		}
