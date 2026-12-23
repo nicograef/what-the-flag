@@ -8,6 +8,7 @@ import (
 	"mime"
 	"net/http"
 	"net/url"
+	"runtime/debug"
 	"slices"
 	"strings"
 	"time"
@@ -105,7 +106,7 @@ func recoverPanic(w http.ResponseWriter, r *http.Request) {
 	if err, ok := v.(error); ok && errors.Is(err, http.ErrAbortHandler) {
 		panic(v)
 	}
-	Logger(r.Context()).Error("panic", "panic", v)
+	Logger(r.Context()).Error("panic", "panic", v, "stack", string(debug.Stack()))
 	WriteError(w, r, errInternal)
 }
 

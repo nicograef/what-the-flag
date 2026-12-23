@@ -101,11 +101,9 @@ func TestWriteError(t *testing.T) {
 
 func TestMapError(t *testing.T) {
 	errTaken := errors.New("name taken")
-	errOther := errors.New("other")
 	table := []ErrorCode{
 		{Err: errTaken, Status: 409, Code: "name_taken", Field: "name"},
 		{Err: errTaken, Status: 400, Code: "second"},
-		{Err: errOther, Status: 422, Code: "other"},
 	}
 	tests := []struct {
 		name   string
