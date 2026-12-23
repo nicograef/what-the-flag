@@ -198,13 +198,33 @@ describe("ask and prompt kind", () => {
   } as const;
 
   it.each([
-    ["flag_name", "Land?", sampleQuestions[0].prompt, "Flagge"],
-    ["capital_name", "Land?", dollar, "Hauptstadt"],
-    ["name_not_neighbour", "KEINNachbar?", dollar, "Land"],
-  ] as const)("of %s", async (type, ask, prompt, image) => {
+    {
+      type: "flag_name",
+      ask: "Land?",
+      prompt: sampleQuestions[0].prompt,
+      image: "Flagge",
+      subject: "Flagge",
+    },
+    {
+      type: "capital_name",
+      ask: "Land?",
+      prompt: dollar,
+      image: "Hauptstadt",
+      subject: "Dollar",
+    },
+    {
+      type: "name_not_neighbour",
+      ask: "KEINNachbar?",
+      prompt: dollar,
+      image: "Land",
+      subject: "Dollar",
+    },
+  ] as const)("of $type", async ({ type, ask, prompt, image, subject }) => {
     await startPlaying([{ ...sampleQuestions[0], type, prompt }]);
 
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(ask);
+    const heading = screen.getByRole("heading", { level: 1 });
+    expect(heading.textContent).toBe(ask);
+    expect(heading).toHaveAccessibleDescription(subject);
     expect(screen.getAllByRole("img")).toEqual([
       screen.getByRole("img", { name: image }),
     ]);

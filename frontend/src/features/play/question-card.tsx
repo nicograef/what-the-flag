@@ -101,6 +101,7 @@ export function QuestionCard({
 }): ReactNode {
   const t = useMessages(messages);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const promptId = useId();
   const howId = useId();
   const { position } = question;
   const [armedAt, setArmedAt] = useState<number | null>(null);
@@ -121,12 +122,18 @@ export function QuestionCard({
       </div>
       <div
         key={position}
+        id={promptId}
         className="flex min-h-0 flex-1 flex-col items-center justify-center gap-2.5 py-4 text-center motion-safe:animate-enter short:py-2"
       >
         <Prompt question={question} />
       </div>
       <div className="flex flex-col gap-3.5">
-        <Ask ref={headingRef} question={question} status={status} />
+        <Ask
+          ref={headingRef}
+          question={question}
+          status={status}
+          describedBy={promptId}
+        />
         <p id={howId} className="sr-only">
           {t.answerHow}
         </p>

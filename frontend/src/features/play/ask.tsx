@@ -19,10 +19,13 @@ export type AskStatus = "timedOut" | "tooFast" | null;
 export function Ask({
   question,
   status,
+  describedBy,
   ref,
 }: {
   question: Pick<Question, "type" | "prompt">;
   status: AskStatus;
+  /** The id of the prompt, which the question sentence only points at. */
+  describedBy: string;
   ref: Ref<HTMLHeadingElement>;
 }): ReactNode {
   const t = useMessages(messages);
@@ -59,6 +62,7 @@ export function Ask({
       ref={ref}
       tabIndex={-1}
       aria-label={t.questions[type]}
+      aria-describedby={describedBy}
       className="flex items-center gap-3 text-[32px] leading-none font-extrabold font-stretch-[80%] outline-none"
     >
       <span
