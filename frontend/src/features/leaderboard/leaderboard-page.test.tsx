@@ -114,6 +114,19 @@ it("hints at an empty list", async () => {
   expect(screen.queryByRole("listitem")).not.toBeInTheDocument();
 });
 
+it("keeps the focus on the page while a failed first load retries", async () => {
+  const api = server([{ rank: 1, name: "Ada", score: 12 }]);
+  api.failOnce("GET /api/leaderboard", 404, "not_found");
+  const { user } = renderRoute("/leaderboard", { api });
+
+  await user.click(
+    await screen.findByRole("button", { name: "Erneut versuchen" }),
+  );
+
+  expect(screen.getByRole("heading", { name: "Rangliste" })).toHaveFocus();
+  expect(await entries()).toHaveLength(1);
+});
+
 it("refetches a failed list once however often the retry is tapped", async () => {
   const api = server([{ rank: 1, name: "Ada", score: 12 }]);
   const { user } = renderRoute("/leaderboard", { api });

@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { CircleAlert, Trophy } from "lucide-react";
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { Link } from "react-router";
 import { cn } from "cn";
 import { Loading } from "@/app/loading";
@@ -141,6 +141,8 @@ export function LeaderboardPage(): ReactNode {
     queryFn: () => getLeaderboard(api),
   });
 
+  const headingRef = useRef<HTMLHeadingElement>(null);
+
   let body: ReactNode;
   if (world.isPending) body = <Loading />;
   else if (world.isError) {
@@ -148,7 +150,11 @@ export function LeaderboardPage(): ReactNode {
       <Failure
         error={world.error}
         retrying={world.isFetching}
-        onRetry={() => void world.refetch()}
+        onRetry={() => {
+          // The retry unmounts its own button; the heading takes the focus.
+          headingRef.current?.focus();
+          void world.refetch();
+        }}
       />
     );
   } else body = <Board entries={world.data.top} />;
@@ -157,7 +163,13 @@ export function LeaderboardPage(): ReactNode {
   return (
     <section className="flex flex-1 flex-col">
       <div className="flex flex-col gap-3 pt-1">
-        <h1 className={pageTitle}>{app.leaderboard}</h1>
+        <h1
+          ref={headingRef}
+          tabIndex={-1}
+          className={cn(pageTitle, "outline-none")}
+        >
+          {app.leaderboard}
+        </h1>
         {own && own.worldRank !== null && own.worldBest !== null && (
           <StatPair
             cells={[
